@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head><meta name="robots" content="noindex,nofollow">
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Christopher Blake Head, Navigator’s Log R&amp;D (screen run by Claude [CL])" />
+  <meta name="dcterms.date" content="2026-11-26" />
+  <title>E-132 report. Robotic harvesting: a plants-to-machine work cell for each growth room</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<header id="title-block-header">
+<h1 class="title">E-132 report. Robotic harvesting: a plants-to-machine
+work cell for each growth room</h1>
+<p class="author">Christopher Blake Head, Navigator’s Log R&amp;D
+(screen run by Claude [CL])</p>
+<p class="date">2026-11-26</p>
+</header>
+<h1 id="e-132-report-robotic-harvesting">E-132 report: robotic
+harvesting</h1>
+<h2 id="plain-language-summary">Plain-language summary</h2>
+<ul>
+<li><strong>The design brings the plants to the robot.</strong> Trays
+come down from the racks to a fixed robot in the middle of each growth
+room. The robot does not hunt through crowded rows. Robots that pick in
+the row still miss about 4 fruits in 10 at their best.</li>
+<li><strong>The robot.</strong> An overhead gantry spans the room’s 2.71
+m work area. Under it sit floor stations:
+<ul>
+<li>a tumbling drum for potatoes, sweet potatoes and peanuts;</li>
+<li>a cutting table for wheat and beans;</li>
+<li>a fruit-picking stand for peppers;</li>
+<li>a tray wash and a reseeding station;</li>
+<li>bins, and a crew bench where every job can also be done by
+hand.</li>
+</ul></li>
+<li><strong>The racks are not crowded by it.</strong> Tray elevators
+bring the upper shelf down. The three walking lanes stay clear for crew
+and for escape.</li>
+<li><strong>Harvesting is a small job.</strong> Each room harvests only
+2 to 3 trays a day. The robot is busy about 1 to 3% of the time. So the
+design question is weight and reliability, not speed.</li>
+<li><strong>On the Moon a tumbling drum works 2.5 times slower.</strong>
+In one sixth of Earth’s gravity the drum must turn slower to tumble at
+all. Each tray takes about 12 minutes instead of 5. That is still only a
+few percent of the day.</li>
+<li><strong>Crew time drops from about 11.4 to about 3 to 5 hours a day
+(3.1 to 4.8 by variant)</strong> across the four rooms. That misses our
+goal of 25% of hand work, because watching and maintaining the robots
+takes most of what is left.</li>
+<li><strong>Weight decides the version.</strong>
+<ul>
+<li>The full version with robot shuttles in every corridor weighs 4.2 to
+7.8 t.</li>
+<li>The recommended lean version L has the crew carry trays to the shelf
+(about 4 minutes per harvest). It weighs 2.7 to 5.0 t.</li>
+<li>On Mars only the shared single cell (S) clearly pays for its
+weight.</li>
+</ul></li>
+<li><strong>One control failed first.</strong> Our made-up test crop was
+too small to catch a broken rule. We wrote amendment A1, fixed it, and
+the repaired control passed.</li>
+</ul>
+<p>This is a screen. Nothing here may be called “works” until the Earth
+bench test (DV-196, CTE-6) and the demonstrator (DV-189) run.</p>
+<h2 id="the-concept-frozen-before-the-run">The concept (frozen before
+the run)</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>Tag</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Overhead gantry</td>
+<td>GHR-Gn</td>
+<td>spans the 6.94 x 2.71 m work area on two rails 2.50 m up; bridge
+underside 2.32 m above the floor; vertical axis with a tool changer
+(tray gripper, knife, fruit picker, uprooting gripper)</td>
+</tr>
+<tr class="even">
+<td>Tray elevators</td>
+<td>TEL-Gn (8)</td>
+<td>at the work-area ends of the four tier rows; bring upper trays down
+to a 0.9 m shelf</td>
+</tr>
+<tr class="odd">
+<td>Handoff shelves</td>
+<td>HS-Gn (4)</td>
+<td>at the ends of the two outer rows</td>
+</tr>
+<tr class="even">
+<td>Tuber and pod drum</td>
+<td>TSD-Gn</td>
+<td>separates potatoes, sweet potatoes and peanuts from roots and
+media</td>
+</tr>
+<tr class="odd">
+<td>Cutting table</td>
+<td>CUT-Gn</td>
+<td>wheat heads and straw, dry beans</td>
+</tr>
+<tr class="even">
+<td>Picking stand</td>
+<td>PCK-Gn</td>
+<td>presents pepper trays to the fruit picker</td>
+</tr>
+<tr class="odd">
+<td>Wash and reseed</td>
+<td>WSH-Gn, RSD-Gn</td>
+<td>clean each tray and replant it</td>
+</tr>
+<tr class="even">
+<td>Bins and bench</td>
+<td>BIN-Gn, BIN-R-Gn, BNC-Gn</td>
+<td>produce, residue, crew manual work</td>
+</tr>
+<tr class="odd">
+<td>Corridor shuttles (base variant only)</td>
+<td>TS-Gn (6)</td>
+<td>fetch lower-rack trays; dropped in variant L</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-it-was-kept-honest">How it was kept honest</h2>
+<ul>
+<li><strong>Frozen first.</strong> Research notes, preregistration and
+script were hashed before the run (FROZEN_HASHES_E132.txt).</li>
+<li><strong>Control.</strong> A made-up crop that must overload the
+robot.
+<ul>
+<li><strong>First run: the control failed.</strong> The decoy (80 m2,
+1-day cycle, 120 s tool) gave 84% load, not over 100%. By our rule, the
+first run is void as a test of the robot-load rule.</li>
+<li><strong>Amendment A1</strong> (written before its run): the decoy
+was made large enough to fail by arithmetic (300 s tool). It gave 144%.
+<strong>Control passed.</strong></li>
+<li>The first-run numbers below are reported because A1 reran the same
+unchanged script.</li>
+</ul></li>
+<li><strong>Comparison.</strong> The same rooms by hand: BVAD 13.0 crew
+hours per m2 per year, and EDEN ISS 6.31 crew hours per kg.</li>
+</ul>
+<h2 id="results">Results</h2>
+<h3 id="workload-nominal-slow-case-in-brackets">Workload (nominal; slow
+case in brackets)</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Room</th>
+<th>Trays per day</th>
+<th>Gantry busy</th>
+<th>Drum busy, Earth / Mars / Moon (slow case)</th>
+<th>Fresh harvest</th>
+<th>Crew time left</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>G1</td>
+<td>2.22</td>
+<td>1.6% (2.8%)</td>
+<td>1.3 / 2.1 / 3.2%</td>
+<td>9.0 kg/day</td>
+<td>0.80 h/day</td>
+</tr>
+<tr class="even">
+<td>G2</td>
+<td>2.89</td>
+<td>0.8% (1.2%)</td>
+<td>1.7 / 2.8 / 4.3%</td>
+<td>5.9 kg/day</td>
+<td>0.75 h/day</td>
+</tr>
+<tr class="odd">
+<td>G3</td>
+<td>2.70</td>
+<td>0.9% (1.3%)</td>
+<td>0.5 / 0.7 / 1.1%</td>
+<td>1.6 kg/day</td>
+<td>0.75 h/day</td>
+</tr>
+<tr class="even">
+<td>G4</td>
+<td>2.44</td>
+<td>0.8% (1.2%)</td>
+<td>none</td>
+<td>1.7 kg/day</td>
+<td>0.75 h/day</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Shuttles</strong> (base variant) are under 1% busy.</li>
+<li><strong>G1 is the busiest room.</strong> It has peppers: about 8
+fruits a day. At the best robot success rate (61%), about 3 fruits a day
+fall back to crew. At today’s field rate (18%), about 7 do.</li>
+</ul>
+<h3 id="low-gravity-drum-radius-0.30-m-run-at-40-of-critical-speed">Low
+gravity (drum radius 0.30 m, run at 40% of critical speed)</h3>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Earth</th>
+<th>Mars</th>
+<th>Moon</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Critical speed</td>
+<td>54.6 rpm</td>
+<td>33.6 rpm</td>
+<td>22.2 rpm</td>
+</tr>
+<tr class="even">
+<td>Running speed</td>
+<td>21.8 rpm</td>
+<td>13.4 rpm</td>
+<td>8.9 rpm</td>
+</tr>
+<tr class="odd">
+<td>Time per tray</td>
+<td>300 s</td>
+<td>488 s</td>
+<td>738 s</td>
+</tr>
+<tr class="even">
+<td>Fall time over 0.30 m</td>
+<td>0.25 s</td>
+<td>0.40 s</td>
+<td>0.61 s</td>
+</tr>
+</tbody>
+</table>
+<p>A drum tumbles only below its critical speed, and that speed falls
+with gravity. On the Moon the drum must turn 2.5 times slower, so each
+tray takes 2.5 times longer. Falling parts take 2.5 times longer to
+land, so chutes and bins need more time or a gentle push.</p>
+<h3 id="fit-in-the-room">Fit in the room</h3>
+<ul>
+<li><strong>Floor.</strong> The stations need 9.9 m2 (with a 1.5 access
+factor) of the 10.7 m2 between the three crew lanes. That is tight but
+it passes. The three 1.0 m lanes stay clear.</li>
+<li><strong>Corridor clearing (base variant).</strong> A shuttle leaves
+its corridor half in 25.6 s, within the 30 s rule.</li>
+<li><strong>Gantry rail.</strong> At the wall the rail top (2.62 m)
+clears the liner (2.68 m) by about 60 mm. That is tight, and it is
+carried under HOLD 88.</li>
+</ul>
+<h3 id="variants-a1">Variants (A1)</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variant, four rooms</th>
+<th>Hardware</th>
+<th>Per crop area</th>
+<th>Crew time</th>
+<th>Moon break-even 28 kg/m2</th>
+<th>Mars break-even 10 kg/m2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Base: shuttles in every corridor</td>
+<td>4,160 to 7,840 kg</td>
+<td>13.0 to 24.5 kg/m2</td>
+<td>3.05 h/day</td>
+<td>pays</td>
+<td>does not pay</td>
+</tr>
+<tr class="even">
+<td><strong>L: crew fetch trays (recommended baseline
+[CL])</strong></td>
+<td>2,720 to 4,960 kg</td>
+<td>8.5 to 15.5 kg/m2</td>
+<td>3.74 h/day</td>
+<td>pays</td>
+<td>pays only at low mass</td>
+</tr>
+<tr class="odd">
+<td>S: one shared cell in the commons</td>
+<td>1,400 to 2,680 kg</td>
+<td>4.4 to 8.4 kg/m2</td>
+<td>4.76 h/day</td>
+<td>pays</td>
+<td>pays</td>
+</tr>
+<tr class="even">
+<td>By hand (BVAD)</td>
+<td>none</td>
+<td>none</td>
+<td>11.4 h/day</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The break-even is the hardware mass per m2 at which saved crew time
+pays for the weight (DV-147, E-017).</p>
+<h2 id="predictions">Predictions</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Prediction</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P1</td>
+<td>One gantry per room passes the load rule</td>
+<td>held (0.8 to 1.6%); first run void on control, confirmed under
+A1</td>
+</tr>
+<tr class="even">
+<td>P2</td>
+<td>G1 is the busiest</td>
+<td>held</td>
+</tr>
+<tr class="odd">
+<td>P3</td>
+<td>The Moon drum takes at least 2 times longer</td>
+<td>held (2.46 times)</td>
+</tr>
+<tr class="even">
+<td>P4</td>
+<td>Crew time left is 25% or less of hand work</td>
+<td><strong>failed</strong> (25 to 29% nominal; 51 to 58% slow
+case)</td>
+</tr>
+<tr class="odd">
+<td>P5</td>
+<td>Harvest hardware fits the 2,895 kg budget at low mass, not at
+high</td>
+<td><strong>failed</strong>: the base variant fits at neither (4,160 kg
+low)</td>
+</tr>
+<tr class="even">
+<td>P6</td>
+<td>The cell fits the work area with lanes clear</td>
+<td>held (0.76 m2 spare)</td>
+</tr>
+<tr class="odd">
+<td>A1-P1</td>
+<td>The repaired decoy fails</td>
+<td>held (144%)</td>
+</tr>
+<tr class="even">
+<td>A1-P2</td>
+<td>Variant L fits 2,895 kg at low mass</td>
+<td>held (2,720 kg)</td>
+</tr>
+<tr class="odd">
+<td>A1-P3</td>
+<td>S is lightest and costs the most crew time</td>
+<td>held</td>
+</tr>
+<tr class="even">
+<td>A1-P4</td>
+<td>No variant meets the 25% crew-time rule</td>
+<td>held</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-this-means">What this means</h2>
+<ul>
+<li><strong>Use the robot for what crews dislike.</strong> Harvesting is
+not a throughput problem for robots. The case for robots is crew time,
+consistency and the repetitive tuber, wheat and tray-washing work.</li>
+<li><strong>The biggest remaining crew cost is watching and maintaining
+the robots</strong>, assumed at 0.75 h per room per day. Measuring that
+is the most valuable next test.</li>
+<li>[CL] <strong>Recommendation (DR-49, pending Christopher):</strong>
+variant L in every room as the baseline. Keep S as the Mars option, and
+the corridor shuttles as an upgrade if crew time proves scarcer than
+mass.</li>
+</ul>
+<h2 id="not-covered-open">Not covered (open)</h2>
+<ul>
+<li><strong>HOLD 88 (OI-232).</strong> Gantry, drum and station
+hardware: real masses, power, reliability, and the 60 mm rail
+clearance.</li>
+<li><strong>HOLD 89 (OI-234).</strong> The tier block-planting schedule
+and the elevator duty.</li>
+<li><strong>HOLD 90 (OI-233).</strong> The drum for low gravity: speed,
+residence time, root and tuber damage.</li>
+<li><strong>Other crop care is not modeled:</strong> pruning,
+pollination of peppers, inspection, nutrient upkeep.</li>
+<li><strong>Shared-cell trips (variant S) are not modeled for
+egress.</strong> Crews carrying trays through the spine and hatches are
+not checked against the egress study.</li>
+</ul>
+<h2 id="drawing">Drawing</h2>
+<ul>
+<li><strong>New sheet.</strong> D-410 “Robotic harvest work cell
+(typical growth room)” has been added to Rev BA, which now has 25
+sheets. It holds:
+<ul>
+<li>a plan of the work area (variant L): stations, crew lanes,
+elevators, shelves and gantry rails;</li>
+<li>a section across the work area: bridge 2.32 m clear, crew 1.90 m,
+crown 5.09 m;</li>
+<li>tables for workload, low gravity and variants.</li>
+</ul></li>
+<li><strong>Check.</strong> check_e132d.py: D1 to D20 all PASS; frame
+check 0.</li>
+<li><strong>Package.</strong>
+E132/Mars_to_Table_Drawing_Package_Inc2_RevBA.pdf.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Arad et al. 2020, Journal of Field Robotics 37(6): SWEEPER, 24 s per
+fruit, 61% and 18% success.</li>
+<li>CROPS final report (WUR): 94 s, 33%.</li>
+<li>Zeidler et al. 2021, Life Sciences in Space Research: EDEN ISS crew
+time, 6.31 CM-h per kg.</li>
+<li>Wheeler et al., NASA Biomass Production Chamber (NTRS): 0.31 m2
+trays, crop cycles.</li>
+<li>MACARONS, arXiv 2210.04975: mover robot times.</li>
+<li>DLR EVE (EDEN LUNA), iSpaRo 2025 and IAC-24: rail-mounted greenhouse
+robot.</li>
+<li>BVAD (DV-089), E-017, E-047, E-049, DR-42, DR-46, E-127 (project
+catalog).</li>
+</ul>
+</body>
+</html>
