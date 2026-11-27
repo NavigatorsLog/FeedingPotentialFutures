@@ -204,11 +204,11 @@ machines run on ac mains (the oven is 3-phase 400 V), but the base gives
 120 V dc. So the galley needs its own inverter (INV-GAL-C1) and a galley
 panel with a power manager (PNL-GAL-C1) [CL]. I added both before
 drawing and said so in the preregistration.</li>
-<li><strong>Still open (on the sheets as HOLDs 77 to 80):</strong> the
-galley’s power feed (peak 27 kW, about 13.5 kW with the power manager,
-against 3.27 kW allowed today); which dishwasher sanitizer suits the
-water loop; a timed cooking trial; and specific models for six items
-that have only a spec.</li>
+<li><strong>Still open (on the sheets as <del>HOLDs 77 to 80</del> HOLDs
+121 to 124, corrected in Rev BN):</strong> the galley’s power feed (peak
+27 kW, about 13.5 kW with the power manager, against 3.27 kW allowed
+today); which dishwasher sanitizer suits the water loop; a timed cooking
+trial; and specific models for six items that have only a spec.</li>
 <li><strong>Every check passed:</strong> 8 galley checks, 20 drawing
 checks, 8 harvest checks. The decoys (a fryer, 100 degC steaming, beans
 not pressure-cooked) still fail, so the checker can still tell good from
@@ -288,9 +288,12 @@ pressure-cooked)</td>
 </tr>
 </tbody>
 </table>
-<p>Package: Mars_to_Table_Drawing_Package_Inc2_RevBM.pdf, 40 sheets,
-sha256
-13f7efa38a1adfc4aee148fecafb9405785f9e24a383cfa01a74739344681802.</p>
+<p>Package: <del>Mars_to_Table_Drawing_Package_Inc2_RevBM.pdf, 40
+sheets, sha256
+13f7efa38a1adfc4aee148fecafb9405785f9e24a383cfa01a74739344681802</del>
+(superseded: duplicate hold numbers). Current:
+Mars_to_Table_Drawing_Package_Inc2_RevBN.pdf, 40 sheets, sha256
+b0b7980a83fdf46a86efe8f3e611121bfa077db37512f72485bc5e363c720e40.</p>
 <h2 id="what-changed-on-the-drawings-rev-bm">What changed on the
 drawings (Rev BM)</h2>
 <ul>
@@ -314,8 +317,8 @@ PM-GAL-C1, then the eleven galley branches.</li>
 “combi oven (D-510)”.</li>
 <li><strong>D-200:</strong> HOLD 77 at PNL-C1 and a line saying the
 galley runs through K-GAL-C1, INV-GAL-C1 and PNL-GAL-C1.</li>
-<li><strong>D-003:</strong> HOLDs 77 to 80 and a row for OI-247 to
-250.</li>
+<li><strong>D-003:</strong> <del>HOLDs 77 to 80</del> HOLDs 121 to 124
+(Rev BN) and a row for OI-247 to 250.</li>
 <li><strong>D-001:</strong> one abbreviation entry for the product model
 codes.</li>
 </ul>
@@ -323,9 +326,13 @@ codes.</li>
 while drawing, reported as found</h2>
 <ol type="1">
 <li><strong>Hold numbers would have shifted.</strong> Adding a hold on
-D-200 (drawn early) renumbered every later hold. Fixed by giving the
-four new holds fixed numbers 77 to 80, after the reserved HOLD 76. No
-existing hold number moved.</li>
+D-200 (drawn early) renumbered every later hold. <del>Fixed by giving
+the four new holds fixed numbers 77 to 80, after the reserved HOLD 76.
+No existing hold number moved.</del> My fix in Rev BM was wrong: HOLDs
+77 to 80 were already in use (on D-201 and D-401), so Rev BM had four
+numbers used twice. Found while starting E-146 (load-shed plan v2 cites
+HOLD 78). Corrected in Rev BN: the galley holds are HOLDs 121 to 124,
+after the last register entry (120). See the correction below.</li>
 <li><strong>Abbreviation sheet full.</strong> Five product model codes
 did not fit. They are grouped under one entry (“Models”), and three
 existing entries were shortened (MT, OI, REQ) with their meaning
@@ -345,6 +352,26 @@ table alone holds all 8 rows.</li>
 <li>Several layout overlaps (title block, labels on lines) were found by
 D9, D14, D16, D18 and D20 and fixed by moving text.</li>
 </ol>
+<h2 id="correction-rev-bn-2026-11-27-about-1040-pt">Correction (Rev BN,
+2026-11-27, about 10:40 PT)</h2>
+<ul>
+<li><strong>What was wrong:</strong> Rev BM numbered the four new galley
+holds 77 to 80. Those numbers already belonged to existing holds on
+D-201 and D-401, so the register on D-003 listed four numbers twice. My
+report said “no existing hold number moved”, which was true, but I never
+checked that the new numbers were free.</li>
+<li><strong>Why the checks missed it:</strong> none of the 20 drawing
+checks tests that hold numbers are unique.</li>
+<li><strong>New check, added after the fact (so it is a repair, not a
+preregistered test):</strong> check_holds_unique.py. Every hold number
+in the register appears once, and every hold label on a sheet is in the
+register. Controls: Rev BL passes (no new holds), Rev BM fails with
+duplicates 77, 78, 79 and 80 (it catches the bug), Rev BN passes.</li>
+<li><strong>Fix:</strong> the galley holds are now HOLDs 121 to 124, the
+next free numbers. The builder now stops if a new hold number collides.
+All other checks were re-run on Rev BN: G1 to G8, D1 to D20, F1 to F8
+and the frame check pass; decoys still fail.</li>
+</ul>
 <h2 id="maturity-gate">Maturity gate</h2>
 <p>This is one look, on paper. The layout, the power manager rule and
 the inverter are design choices [CL], not tested facts. Claims stay at
@@ -355,12 +382,14 @@ look.</p>
 <ul>
 <li>OI-245 (galley drawings): <strong>closed</strong> by this
 revision.</li>
-<li>OI-247 (galley power feed and load-shed tiers): open, HOLD 77.</li>
-<li>OI-248 (dishwasher sanitizer and the water loop): open, HOLD
-78.</li>
-<li>OI-249 (timed cooking trial at cabin pressure): open, HOLD 79.</li>
+<li>OI-247 (galley power feed and load-shed tiers): open, <del>HOLD
+77</del> HOLD 121.</li>
+<li>OI-248 (dishwasher sanitizer and the water loop): open, <del>HOLD
+78</del> HOLD 122.</li>
+<li>OI-249 (timed cooking trial at cabin pressure): open, <del>HOLD
+79</del> HOLD 123.</li>
 <li>OI-250 (source the six spec-only items; VP-C1 metal base): open,
-HOLD 80.</li>
+<del>HOLD 80</del> HOLD 124.</li>
 </ul>
 <p>AI safety gate not passed; human review required (DR-25).</p>
 </body>
