@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head><meta name="robots" content="noindex,nofollow">
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Christopher Blake Head, Navigator’s Log R&amp;D (run by Claude [CL])" />
+  <meta name="dcterms.date" content="2026-11-26" />
+  <title>E-136 report. Reactor-to-base power chain</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<header id="title-block-header">
+<h1 class="title">E-136 report. Reactor-to-base power chain</h1>
+<p class="author">Christopher Blake Head, Navigator’s Log R&amp;D (run
+by Claude [CL])</p>
+<p class="date">2026-11-26</p>
+</header>
+<h1 id="e-136-report">E-136 report</h1>
+<h2 id="plain-language-summary">Plain-language summary</h2>
+<ul>
+<li><strong>The power cables change from dc to ac.</strong> NASA’s 2022
+reactor concept, which we copied, used high-voltage dc. NASA’s own power
+engineers now say that needs many switches stacked in series, and they
+have moved to 3,000 V ac. With ac, simple transformers change the
+voltage. Ac costs about 2.7 t more cable for four reactors. We switched
+[CL], recorded as DR-51 (proposed).</li>
+<li><strong>Moon cables cannot be buried.</strong> Lunar soil is such a
+good insulator that a buried cable would heat 144 K or more above the
+soil. They lie on the surface instead. On Mars, burial is fine: the
+cable warms only about 12 K.</li>
+<li><strong>We now count every loss on the way.</strong> Each reactor
+delivers about 92 kW to the base, not 97. So with one reactor out, the
+robots pause and the crop lights dim to about 95%. Before, we said full
+power. Three ways to restore full power:
+<ul>
+<li>ask for reactors of at least 107 kW;</li>
+<li>add a fifth reactor;</li>
+<li>accept the 5% dim.</li>
+</ul></li>
+<li><strong>The converter station at the base is now drawn</strong>
+(D-204), the same for Moon and Mars.</li>
+</ul>
+<h2 id="disclosure">Disclosure</h2>
+<ul>
+<li>Before freezing, I made a rough estimate that ac would cost 2 to 3 t
+and that Moon burial might run hot.</li>
+<li>The 5 t penalty limit and the 50 K burial limit were set after that
+look. Both are marked [CL].</li>
+</ul>
+<h2 id="control">Control</h2>
+<p><strong>Passed.</strong> The same code with E-091’s assumptions
+reproduced: - 303 kg of cable per unit; - light fractions 1.0, 1.0,
+0.607, 0.198, 0.</p>
+<p>A second code path (check_e136.txt) matches the cable masses, the
+one-out light fraction and the burial rise.</p>
+<h2 id="results">Results</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Rule</th>
+<th>Result</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R1 Transmission</td>
+<td>Loss limit 0.7 W/m governs: 2.14%, not 3%. Dc: 25.7 mm2, 425 kg per
+unit, 1,698 kg for four, but 10 to 16 flight switches in series per pole
+(175 to 300 V parts). Ac 3 kV, 1 kHz: 44.8 mm2 per phase, 1,109 kg per
+unit, 4,438 kg for four; penalty 2.74 t. 5 kV ac variant: 399 kg per
+unit</td>
+<td><strong>Ac adopted</strong> (prediction 2 to 3 t held)</td>
+</tr>
+<tr class="even">
+<td>R2 Converter channel</td>
+<td>95.9 kW in, 91.6 kW out, 573 A at 160 V, 4.27 kW heat. Station:
+2,291 A, 17.1 kW heat</td>
+<td>Reported</td>
+</tr>
+<tr class="odd">
+<td>R3 Cable laying</td>
+<td>0.7 W/m loss. Moon buried 0.3 m: 144 K (deep soil) to 660 K (surface
+soil). Mars buried: 12.5 K. On the surface: 4.8 to 42 K</td>
+<td><strong>Moon surface-laid, Mars buried</strong> (prediction
+held)</td>
+</tr>
+<tr class="even">
+<td>R4 One unit out</td>
+<td>Chain efficiency 91.6%. One out: 274.9 kW net, 261.2 kW allowed,
+load 272.7 kW (275.3 to 280.4 with harvest). Doesn’t fit even with the
+harvest paused: lights 94.9%. Two out: 56.2%. Three out: 17.6%. Full fit
+needs 107.4 kWe units</td>
+<td><strong>Fails full power</strong> (prediction “dims under 10%”
+held)</td>
+</tr>
+<tr class="odd">
+<td>R5 Peak, four units</td>
+<td>326.7 kW against 348.2 kW allowed</td>
+<td>Pass</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reserve days.</strong> The frozen input still carried E-091’s
+0.6 t food reserve, but DR-36 raised it to about 2.0 t. Reported both
+ways:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Units out</th>
+<th>Days at 0.6 t</th>
+<th>Days at 2.0 t</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2</td>
+<td>97</td>
+<td>322</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>51</td>
+<td>171</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fair-comparison-and-limits">Fair comparison and limits</h2>
+<ul>
+<li>Both transmission options use the same power, distance, loss limit
+and efficiency per stage.</li>
+<li>The dc chain (93.0%) is slightly more efficient than ac (91.6%). The
+dc stages are just as efficient but need stacked switches.</li>
+<li>The 0.7 W/m limit is NASA’s trade value. NASA gives no reason for
+it; we adopted it [CL].</li>
+<li>The cable bundle diameter (15 mm), the 0.3 m burial depth and the
+sink temperatures are assumptions.</li>
+<li>Transformer and rectifier masses are not known (HOLD 108).</li>
+</ul>
+<h2 id="maturity">Maturity</h2>
+<ul>
+<li>Single pass with a second code path.</li>
+<li><strong>The ac choice agrees with NASA Glenn’s current lunar grid
+work</strong>, an independent look.</li>
+</ul>
+<h2 id="drawings-rev-be-32-sheets">Drawings (Rev BE, 32 sheets)</h2>
+<ul>
+<li><strong>New:</strong> D-204 power chain and converter station.</li>
+<li><strong>Updated:</strong> D-201 and D-203 tables and notes (ac line,
+cable, one-out light fractions); D-403 shows the regolith cover; D-401
+cable note.</li>
+<li><strong>New holds:</strong> 107 to 109 (OI-240).</li>
+</ul>
+<p><strong>Sources</strong> - Klopp, Thomas and Csank 2025 (NTRS
+20250011012). - Pike 2026 (NTRS 20260004025). - Thomas 2023 ASCEND (NTRS
+20230014809). - Oleson et al. 2022 (NTRS 20220004670). - Hayne et
+al. 2017 (arXiv 1711.00977). - Grott et al. 2021 (doi
+10.1029/2021JE006861).</p>
+</body>
+</html>
