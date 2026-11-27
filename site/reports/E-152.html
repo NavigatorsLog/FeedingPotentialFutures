@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head><meta name="robots" content="noindex,nofollow">
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Christopher Blake Head, Navigator’s Log R&amp;D (run by Claude [CL])" />
+  <meta name="dcterms.date" content="2026-11-27" />
+  <title>E-152 report. A real direct-current main board for MDP-01 (HOLD 127, OI-98)</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<header id="title-block-header">
+<h1 class="title">E-152 report. A real direct-current main board for
+MDP-01 (HOLD 127, OI-98)</h1>
+<p class="author">Christopher Blake Head, Navigator’s Log R&amp;D (run
+by Claude [CL])</p>
+<p class="date">2026-11-27</p>
+</header>
+<h1 id="e-152-report">E-152 report</h1>
+<h2 id="plain-language-summary">Plain-language summary</h2>
+<ul>
+<li><strong>No ready-made direct-current switchboard turned up</strong>
+that fits the 2.35 m slot on the spine wall (DR-58).</li>
+<li><strong>The real breakers exist:</strong>
+<ul>
+<li>Schneider makes MasterPact NW air breakers for direct current up to
+4,000 A, all in one frame size;</li>
+<li>it also makes ComPacT NSX moulded-case breakers for direct current
+up to 1,200 A.</li>
+<li>Those cover the main and all seven feeders.</li>
+</ul></li>
+<li><strong>A custom box around them would be about 2.31 m
+long.</strong> That fits, but only by 4 cm. If the two big bus-feeder
+breakers stack one above the other, it drops to about 1.67 m.</li>
+<li><strong>So HOLD 127 stays open, but narrower:</strong> the maker
+must confirm a custom enclosure, and that these breakers interrupt
+direct current properly in the thin cabin air.</li>
+<li><strong>D-206 now names the breakers.</strong> Drawings are Rev
+BU.</li>
+</ul>
+<h2 id="frozen-before-searching">Frozen before searching</h2>
+<p>FROZEN_HASHES_E152.txt holds the preregistration and the E-151
+inputs, hashed at 22:31 UTC before the first search. The results file
+was hashed after the screen.</p>
+<h2 id="what-mdp-01-must-hold">What MDP-01 must hold</h2>
+<p>One 4,000 A main and seven feeders: two at 1,600 A, two at 600 A, and
+one each at 300 A, 250 A and 150 A. All at 160 V dc on an unearthed
+system, so both poles must break.</p>
+<h2 id="search">Search</h2>
+<ul>
+<li>Five fixed searches, in the order set out in the
+preregistration.</li>
+<li>Four follow-ups:
+<ul>
+<li>MasterPact NW DC poles and size;</li>
+<li>ComPacT NSX DC two-pole 630 A;</li>
+<li>ABB Enviline DCGear sizes (nothing found);</li>
+<li>MasterPact NW DC frame dimensions.</li>
+</ul></li>
+</ul>
+<h2 id="screen">Screen</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Candidate</th>
+<th>S1: dc protective rating at or above 4,000 A</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Schneider MasterPact NW DC with ComPacT NSX DC</td>
+<td>Pass. Schneider lists MasterPact NW DC as circuit-breakers
+protecting DC energized lines up to 4000 A, and the range covers ratings
+from 1000 to 4000 A in one unique size</td>
+<td>Component route (below)</td>
+</tr>
+<tr class="even">
+<td>Siemens SB3 4,000 A lineup (control C1)</td>
+<td>Fail: ac rated</td>
+<td>Decoy fails as required</td>
+</tr>
+<tr class="odd">
+<td>Siemens 3WL DC</td>
+<td>Fail. DC devices are only available as non-automatic air circuit
+breakers, so there is no protective trip</td>
+<td>Out</td>
+</tr>
+<tr class="even">
+<td>ABB Emax 2 MS/DC-E</td>
+<td>Fail: a switch-disconnector, not a protective breaker. The IEC range
+is developed for installations up to 1500V DC and 4000 A</td>
+<td>Out</td>
+</tr>
+<tr class="odd">
+<td>ABB SACE Emax DC (older range)</td>
+<td>Pass in principle: protection up to 1000V DC / 5000A</td>
+<td>No dimensions found</td>
+</tr>
+<tr class="even">
+<td>ABB Enviline DCGear</td>
+<td>Pass in principle: nominal voltage 750 V, rated service current up
+to 6000 A; it is traction switchgear</td>
+<td>No dimensions found</td>
+</tr>
+<tr class="odd">
+<td>Vertiv PowerBoard Flex</td>
+<td>Fail: ac. The 4000 A NW/MTZ2 section is 30.24 by 60.47 by 90.83 in,
+about 1.54 m deep, too deep anyway</td>
+<td>Out</td>
+</tr>
+<tr class="even">
+<td>Delta Flatpack2 380 V dc cabinet</td>
+<td>Fail: breaker rating up to 2500 A</td>
+<td>Out</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-component-route">The component route</h2>
+<ul>
+<li><strong>Main breaker:</strong>
+<ul>
+<li>A distributor copy of the maker’s data lists the MasterPact
+NW40NDC-C at 4000 A at 40 °C, 3P, N 35 kA 500 V DC.</li>
+<li>The same listing gives height 439 mm, width 441 mm, depth 594 mm,
+net weight 90…116 kg.</li>
+<li>Schneider’s own range page confirms the rating span; the dimensions
+came only through the distributor copy.</li>
+</ul></li>
+<li><strong>Bus feeders:</strong> two MasterPact NW DC at 1,600 A, same
+frame.</li>
+<li><strong>Module feeders:</strong>
+<ul>
+<li>Schneider lists ComPacT NSX DC circuit breakers for lines operating
+under 24 to 750 V DC: 1, 2, 3, and 4 poles up to 160 A; 3 and 4 poles
+from 250 to 630 A; 2 poles from 630 to 1200 A.</li>
+<li>The two-pole 630 A unit is rated 600V dc, width 185mm, height 350mm,
+depth 110mm.</li>
+</ul></li>
+<li><strong>Length estimate, using the frozen rule</strong> (breaker
+widths plus 0.20 m per section [CL]):</li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Layout</th>
+<th>Length</th>
+<th>Margin to 2.35 m</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Main, two bus-feeder breakers each in their own section, and one
+stacked moulded-case section</td>
+<td>2.31 m</td>
+<td>0.04 m</td>
+</tr>
+<tr class="even">
+<td>Two bus-feeder breakers stacked one above the other</td>
+<td>1.67 m</td>
+<td>0.68 m</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Section fit:</strong> passes if the enclosure is no deeper
+than the E-151 stand-in (0.97 m); the breaker itself is 0.59 m
+deep.</li>
+</ul>
+<h2 id="verdict-by-the-preregistered-rule">Verdict (by the preregistered
+rule)</h2>
+<ul>
+<li>Only the component route passes. No named DC switchboard does.</li>
+<li>So HOLD 127 stays, narrowed to: the maker confirms a custom
+enclosure around MasterPact NW DC and ComPacT NSX DC within the wall
+run.</li>
+<li>D-206 names the breaker family. No decision from Christopher is
+needed for this step.</li>
+</ul>
+<h2 id="assumptions-and-limits">Assumptions and limits</h2>
+<ul>
+<li><strong>The 0.20 m per-section allowance is my estimate
+[CL].</strong> The 4 cm margin is too thin to rely on; the stacked
+layout is the practical one, if the maker allows it.</li>
+<li><strong>Three poles on an unearthed 160 V system:</strong> the pole
+connection scheme (how the poles are wired across the two polarities)
+must come from the maker’s diagrams.</li>
+<li><strong>Thin air:</strong> interrupting direct current at 56.5 kPa
+in an oxygen-rich cabin is not covered by sea-level ratings. The maker
+must confirm, and it may need a test.</li>
+<li><strong>Fault level:</strong> the 35 kA breaking capacity of the N
+version is not yet checked against the short-circuit current, which the
+fault study will set. H versions are rated higher.</li>
+<li><strong>Sources:</strong> prices and some dimensions came through
+distributor listings of the maker’s data, not the maker’s own catalogue
+page.</li>
+</ul>
+<h2 id="drawings-rev-bu-43-sheets">Drawings (Rev BU, 43 sheets)</h2>
+<ul>
+<li><strong>D-206:</strong>
+<ul>
+<li>a new table of the MDP-01 breakers with the length estimate;</li>
+<li>note 5 on the component route;</li>
+<li>HOLD 127 reworded, same number.</li>
+</ul></li>
+<li><strong>D-001:</strong> the NW and NSX model codes added to the
+grouped models line.</li>
+</ul>
+<p><strong>Every check passes:</strong> - drawing checks D1 to D20, the
+frame check and hold uniqueness; - galley checks; - harvest checks F1 to
+F8.</p>
+<p>Package sha256
+1de216194ef37f24eff7c6b57f0ea64854298728af06322cb682b3600dddbef5.</p>
+<h2 id="maturity">Maturity</h2>
+<p>One look, desk sourcing.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Schneider Electric, MasterPact for Direct Current range page:
+https://se.com/th/en/product-range/2815-masterpact-for-direct-current
+and https://www.se.com/uk/en/product-range/2815</li>
+<li>MasterPact NW40NDC-C listing (distributor copy of maker data):
+https://electrika.com/catalogues/schneider-electric/schneider-electric–miscellaneous/schneider-electric-miscellaneous/masterpact-nw/48662/part/1125253</li>
+<li>Schneider Electric, ComPacT for DC networks:
+https://www.se.com/au/en/product-range/44215156-compact-for-dc-networks-new-generation/</li>
+<li>ComPacT NSX 2-pole 630 A dc listing (RS):
+https://uk.rs-online.com/web/p/mccbs/2607824</li>
+<li>Siemens 3WL catalogue extract (dc devices non-automatic only):
+https://www.scribd.com/document/330160710/ACBs-pdf</li>
+<li>ABB Emax 2 MS/DC-E:
+https://www.abb.com/global/en/areas/electrification/low-voltage/circuit-breakers/air-circuit-breakers/emax2/ms-dc-e</li>
+<li>ABB SACE Emax DC catalogue:
+https://library.e.abb.com/public/676fe10fedcd484280466863ab50a791/1SDC200012D0202.pdf</li>
+<li>ABB Enviline DCGear:
+https://new.abb.com/medium-voltage/switchgear/railway-switchgear/dc-traction-power-supply/dc-switchgear-and-vld/enviline-dcgear</li>
+<li>Vertiv PowerBoard Flex brochure:
+https://www.vertiv.com/4a76af/globalassets/products/critical-power/switchgear/vertiv-ei-switchgear-ul891/vertiv-ei-ul891-switchgear-brochure-sl-70901.pdf</li>
+<li>Delta Flatpack2 380 V dc:
+https://www.delta-emea.com/en-GB/products/indoor-systems/flatpack2-380-vdc-power-solutions</li>
+</ul>
+<p>AI safety gate not passed; human review required (DR-25).</p>
+</body>
+</html>
