@@ -1,0 +1,57 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-043 Report</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-043: 14-sol meal plan (REQ-012, OI-69)</h1>
+<p>Mars to Table, Navigator's Log R&amp;D. Run 2026-11-22. [CL] marks Claude-originated choices. The meal plan itself is the Google Sheet "Mars to Table 14-Sol Meal Plan v1" in this folder.</p>
+<h2>Plain-language summary</h2>
+<ul>
+<li>The 14-sol menu has 35 dishes: 7 breakfasts, 7 lunches, 14 dinners and 7 snacks. Over the two weeks it eats exactly the P8 greenhouse harvest and meets every nutrition target the rules set (the NIH Dietary Reference Intakes, using the highest adult value).</li>
+<li>Earth food is 49.7% of calories, just under the 50% limit. There is almost no slack: the greenhouse was sized to grow exactly half of 3,035 kcal, so at the full 3,035 kcal the plan only fits if the crew eats 0.5% more than P8 grows. If EVA snacks come from Earth, two 4-hour EVAs push Earth food to 51.5%, over the limit. The greenhouse needs a few percent of extra growing capacity.</li>
+<li>NASA's own exploration standard (JSC-67378) is stricter than the rules in three places, and the menu misses all three:
+  <ul>
+  <li>Iron: 22 mg against a cap of 8 mg. The crops alone give 15 mg.</li>
+  <li>Vitamin C: 100 mg against 125 mg.</li>
+  <li>Calcium: 1999 mg against a ceiling of 1,200 mg.</li>
+  </ul>
+  Changing portion sizes cannot fix any of these. The iron cap conflicts with any whole-grain, bean-rich diet.</li>
+<li>Three nutrients sit right at their limits:
+  <ul>
+  <li>Manganese, at the 11 mg upper limit. Whole-grain wheat brings most of it.</li>
+  <li>Sodium, at 2,300 mg.</li>
+  <li>Cholesterol, at 300 mg.</li>
+  </ul></li>
+<li>For a smaller crewmember eating 2,300 kcal, iron drops to 16.9 mg, short of the 18 mg a menstruating woman under 50 needs. Every other target still passes.</li>
+<li>My first menu draft was far too small (about 1,650 kcal) and could not eat the harvest. That draft is logged, and revision 2 is the plan.</li>
+</ul>
+<h2>Instrument</h2>
+<p>Composition: USDA SR28 flat files from a public GitHub copy (the USDA site is not reachable from this workspace), hashed. Control C0: SR28 reproduced the catalog composition for all 7 P8 crops: True. Targets were frozen before the run: inputs_frozen.json 506c9ee39a276ac8... (NUT_DATA). Frozen files were uploaded to Drive before the optimizer ran.</p>
+<h2>Tier 1 (enforced: rules plus DRI)</h2>
+<table border="1" cellpadding="4"><tr><th>Item</th><th>Plan (14-sol mean)</th><th>Target</th></tr>
+<tr><td>Energy</td><td>3005 kcal</td><td>3,035 kcal (band 3,005 to 3,065)</td></tr>
+<tr><td>Earth share of energy</td><td>49.69%</td><td>at most 50% (REQ-003)</td></tr>
+<tr><td>Protein</td><td>122 g; animal 51%</td><td>98 to 148 g (1.2 to 1.8 g/kg at 82 kg); animal at most 60%</td></tr>
+<tr><td>Fat / carbohydrate energy</td><td>28% / 59%</td><td>20 to 35% / 45 to 65%</td></tr>
+<tr><td>Fiber</td><td>65 g</td><td>at least 38 g</td></tr>
+<tr><td>Calcium / iron</td><td>1999 / 22.1 mg</td><td>at least 1,200 / 18 mg</td></tr>
+<tr><td>Vitamin C / vitamin D (food)</td><td>100 mg / 15.6 ug</td><td>at least 90 mg / 15 ug; plus 25 ug D3 supplement</td></tr>
+<tr><td>Manganese / sodium / cholesterol</td><td>11.0 mg / 2300 mg / 300 mg</td><td>at most 11 / 2,300 / 300 (all binding)</td></tr>
+</table>
+<p>All 25 lower-bound nutrients and 11 upper limits pass; the full table is on the Nutrition tab. Not assessed (absent from SR28): iodine, chromium, molybdenum, biotin, fluoride, chloride. Dry bean choline is blank in SR28 and counted as zero (conservative).</p>
+<h2>Tier 2 (JSC-67378, reported) and predictions</h2>
+<ul>
+<li>P1, Earth share at the limit with no margin: CONFIRMED. The plan sits at 3,005 kcal (1% below 3,035) with a margin of 9 kcal/sol. Exploratory: the full 3,035 kcal is feasible only by using the 0.5% crop rounding allowance.</li>
+<li>P2, JSC iron cap fails: CONFIRMED (22.1 mg against at most 8; crops alone 15.1). Exploratory: infeasible even at a cap of 18 mg.</li>
+<li>P3, JSC vitamin C at risk: CONFIRMED as a failure (100 mg against 125). Exploratory: 125 mg is infeasible with this pantry; it would need an Earth vitamin C source.</li>
+<li>P4, food-only vitamin D below 15 ug: WRONG. Food alone gives 15.6 ug (salmon, fortified milk, egg); with the supplement, 40.6 ug.</li>
+<li>Not predicted: calcium 1999 mg exceeds the JSC ceiling of 1,200 (exploratory: a 1,200 cap is infeasible); phosphorus to calcium 1.37 (passes, at most 1.5); sodium passes.</li>
+</ul>
+<h2>Controls</h2>
+<ul><li>C0 composition reproduction: PASS. N1 (Earth capped at 45% must be infeasible): infeasible, as required. N2 (no animal foods must fail B12): infeasible; no non-animal item supplies B12 in useful amounts, and the menu stays infeasible even without the B12 target, so animal foods carry several nutrients. P1 (independent recompute): check_e043.py reads the SQLite build of SR28, not the flat files, and reproduces energy, Earth share, crop totals, every Tier 1 bound, structure, variety and ingredient fields: PASS, no issues.</li></ul>
+<h2>Limits</h2>
+<ul>
+<li>The optimizer pushes many sols to the edges of the energy band (2,883 or 3,187 kcal) and some meals are large (lunches up to about 1,060 kcal; sweet potato up to 350 g per meal; about 700 g a sol). Earth share varies from 37% to 62% by sol, and sodium from about 1,870 to 3,290 mg by sol; the limits apply to the 14-sol mean. Sol 6 serves salmon at lunch and dinner. Acceptability is untested.</li>
+<li>Fiber is high (65 g) and potassium high (7.2 g, no food UL); vitamin A is mostly carotene, and preformed retinol (741 ug) is under the UL.</li>
+<li>Cooking losses are applied only to vitamin C and thiamin. Earth items are modeled by SR28 stand-ins (for example, canned chicken for thermostabilized chicken).</li>
+<li>One average crewmember at 3,035 kcal; individual plans scale the menu, and the 2,300 kcal check shows iron as the limiting nutrient.</li>
+<li>The rules' official meal plan template was not available; this sheet carries every field the rules list.</li>
+</ul>
+<h2>Files</h2><p>inputs_frozen.json, E043_preregistration.md, menu_design_rev1.json, menu_design_rev2.json, make_design_rev2.py, E043_design_log.md, ingredients_table.json, sr28.py, e043_run.py, check_e043.py, diagnose_e043.py, elastic_e043.py, explore_e043.py, E043_results_rev1.json, E043_results_rev2.json, E043_check.json, E043_exploratory.json, Meal_Plan_14_Sol_v1.xlsx (also as a Google Sheet).</p>
+</body></html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-053 Proposal v1.2 and claims audit</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-053 Proposal v1.2 and claims audit (OI-64)</h1>
+<p><i>Mars to Table, Navigator's Log R&amp;D, 2026-11-23. Claude-originated choices are marked [CL].</i></p>
+<h2>Plain-language summary</h2>
+<p>The proposal is now up to date. Version 1.2 uses the current crop plan (P9) and includes short sections for all four required pieces: the 14-sol meal plan, the concept of operations, the dimensioned layout and the BioSim model. A checking script, frozen before the draft was written, traced all 230 numbers back to their sources and confirmed that no old P8 number is presented as current. The first run failed on 5 numbers and 1 missing mark. One of the 5 was a real rounding error of mine (98.5 t should be 98.4 t); the rest were missing source tags. After fixes the draft passed, an independent script rebuilt the cost table from the raw results and matched it, and the version was frozen by hash as a review candidate. It is not shared anywhere; approval stays with Christopher.</p>
+<h2>Preregistration</h2>
+<p>Written and hashed before content v1.2 existed (prereg 66695ea0..., inputs 5a1c530a..., audit script e261cf48...), uploaded to Drive. Instrument: E-041 rules A1 to A6 unchanged, plus two new rules. A7 fails any sentence carrying a P8-only value unless it says P8 or superseded. A8 requires a section for each of REQ-012 to REQ-015 citing named claims, the P9 baseline citations (C-245, REQ-032, REQ-034, DR-06, DR-07, DR-09), no "not yet done" listing of the four deliverables, and the C-279 correction wherever C-272 or C-275 is cited. Decision rule: PASS needs zero failures on A1, A4 to A8 and A2 at most 2%; freeze needs PASS with no A2 failure left [CL].</p>
+<h2>Results</h2>
+<table border="1" cellpadding="4">
+<tr><th>Run</th><th>A1</th><th>A2</th><th>A4</th><th>A5</th><th>A6</th><th>A7</th><th>A8</th><th>Verdict</th></tr>
+<tr><td>1</td><td>1</td><td>5 of 230 (2.2%)</td><td>0</td><td>1</td><td>0</td><td>0</td><td>pass</td><td>FAIL</td></tr>
+<tr><td>2 (tags and one number fixed)</td><td>0</td><td>0 of 230</td><td>0</td><td>0</td><td>0</td><td>0</td><td>pass</td><td>PASS, freeze-ready</td></tr>
+<tr><td>3 (four wording fixes from self-review)</td><td>0</td><td>0 of 230</td><td>0</td><td>0</td><td>0</td><td>0</td><td>pass</td><td>PASS, frozen</td></tr>
+</table>
+<p>Run 1 failures, all logged in E053_fix_log.md: four numbers whose source was not among the cited tags (grown margin 2.5, grown share 52.5, NPR 7123.1, 14-day), one real error (Mars, unshielded, target power: E-046 gives 98.448 t, I wrote 98.5 t), and one Claude layout choice without its [CL] mark. A3 flagged one sentence using "measured" (C-214, maturity 2); it refers to the facilities' own published measurements and was kept [CL].</p>
+<p>After run 2 I reread the draft for meaning, since the audit checks traceability, not fairness. Four wording fixes followed: the executive summary said the crew "can survive" in BioSim, but only one patched configuration did (C-275, C-281); the day-85 startup wording now matches C-251; the 514-day sentence names the food-store patch; a duplicate [CL] sentence was removed. Run 3 passed with the same 230 numbers.</p>
+<h2>Controls</h2>
+<ul>
+<li>N1 fair baseline: proposal v1.1 fails A7 with 30 stale-P8 hits and A8 on all four deliverables, the baseline citations and the "not yet done" rule. The new rules see what they should. v1.1 now also fails A4 on C-226 and C-228, which were marked superseded after v1.1 passed E-041.</li>
+<li>N2: 117.1 t planted as 127.1 t fails A2. Detected.</li>
+<li>N3: sweet potato 416 planted as 706 fails A7. Detected.</li>
+<li>N4: v1.2 without the concept of operations section (8 sentences) fails A8. Detected.</li>
+<li>N5: an untagged numeric sentence fails A1. Detected.</li>
+</ul>
+<h2>Predictions</h2>
+<ul><li>P1 [CL] run 1 has 1 to 6 A2 failures: 5. Confirmed.</li><li>P2 [CL] run 1 passes A7 and A8: yes. Confirmed.</li><li>P3 [CL] v1.1 fails A7 with 15 or more hits: 30. Confirmed.</li></ul>
+<h2>Independent check</h2>
+<p>check_e053.py, written apart from the audit, rebuilt all nine cells of the cost table and eleven P9 figures from E046_partA_results.json rather than the catalog; all match. It confirmed every frozen and upstream hash and re-ran N1 to N5. ALL_OK.</p>
+<h2>Freeze</h2>
+<p>v1.2 frozen as a review candidate: content_v1_2.py f065f2b2..., Proposal_v1_2.html cc8297b2... (<s>b584af95</s> before the Appendix B fix, fix log item 12), sentences d74e1954..., audit run 3 f86b842f... (FROZEN_V1_2.txt). 130 sentences, 112 evidence IDs cited. Proposal v1.1 is annotated as superseded, not deleted.</p>
+<h2>Limits</h2>
+<ul>
+<li>The audit shows that numbers trace to cited sources and that the baseline is current. It does not show that the sources are right, that the summaries are fair, or that the design is good. The wording fixes in run 3 came from my own reread, which is one look; an outside reader is the next look.</li>
+<li>Maturity: most cited claims are 1 or 2 (models and plans). The proposal says so where it matters (meal acceptability untested, BioSim water not closed, power target unproven at scale).</li>
+<li>A2 matches a number anywhere in a cited source, so a right number attached to the wrong quantity in the same source would pass. The independent check covers the cost table and the P9 headline figures only.</li>
+</ul>
+<h2>Catalog</h2>
+<p>C-282: proposal v1.2 passes the E-053 audit. C-283: the stale-baseline and coverage rules detect v1.1. OI-64 updated: v1.2 frozen as a review candidate; Christopher's review and outside reading pending. OI-94 opened [CL]: outside read of v1.2 for fairness of summaries.</p>
+</body></html>

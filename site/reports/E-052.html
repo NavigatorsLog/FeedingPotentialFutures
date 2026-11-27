@@ -1,0 +1,68 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-052 Report: food system coupled to BioSim air and water (run 1 and Amendment A1)</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-052 Report: food system coupled to BioSim's air and water loops</h1>
+<p>Navigator's Log R&amp;D, Mars to Table. 2026-11-23. Status: run 1 complete and written up; Amendment A1 frozen and waiting for its Colab run. [CL] marks Claude-originated choices.</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li>The air controller worked. While the crew was alive, carbon dioxide and oxygen stayed in the safe range every day.</li>
+<li>The crew still died, on about day 66 in every scenario, because the drinking water ran out. That was my configuration's fault, not the food system design: BioSim keeps a standing pool of water under every crop tray (50 litres per square metre), and the water I gave the base (15,000 litres, a placeholder) was less than the trays alone needed (17,000 litres). The backup oxygen generator also ran nonstop and used another 1,560 litres, because I had not put it under control.</li>
+<li>Two things in BioSim itself look unusual, and both need checking before anything is reported: its dehumidifier only switches on when water vapour is more than half of the air, so no water is ever recovered from the air; and the crew never ate any of the grown food, which may be a small coding slip in how BioSim stores food. The second is tested directly in the next run.</li>
+<li>Amendment A1 fixes my mistakes (more water, oxygen generator under control, correct water-cut stress, Earth food in BioSim's calorie units) and runs BioSim twice: once as published, once with a one-line change to the food store. Results are reported separately for each.</li>
+</ul>
+
+<h2>Preregistered predictions and results (run 1, m2t_biosim v0.2.0, stock BioSim 9a45d55)</h2>
+<table border="1" cellpadding="4">
+<tr><th>Prediction</th><th>Result</th><th>Verdict</th></tr>
+<tr><td>K1 all five scenarios complete 12,330 ticks</td><td>All five ran 12,330 ticks (0.3 to 0.5 min each)</td><td>Held</td></tr>
+<tr><td>K2 no crew deaths in B0</td><td>All 15 crew died, days 65.9 to 66.4 (other scenarios 65.4 to 73.0)</td><td>Failed</td></tr>
+<tr><td>K3 crops produce food in B0</td><td>Grown food store reached 221 kg; biomass store peaked at 25.6 kg</td><td>Held</td></tr>
+<tr><td>K4 CO2 400 to 5,000 ppm and O2 30 to 38% for at least 95% of hours, B0</td><td>CO2 in band 21% of hours, O2 16%. While crew alive: 65 of 65 daily samples in band (CO2 1,238 to 1,635 ppm, O2 33.5 to 33.8%). Out-of-band hours all came after the crew died: CO2 store empty day 108, crop O2 built up to 43.5%, pressure 56.5 to 130 kPa</td><td>Failed</td></tr>
+<tr><td>K5 grown share of food eaten vs surrogate 40.9%</td><td>Not evaluable: the crew drew no measurable grown food (grown store rose and never fell while crew lived)</td><td>Not evaluable</td></tr>
+</table>
+<p>Decision rule: E-052 succeeds for the coupling question if K1 to K4 hold. <b>Run 1 does not succeed.</b> The stress events start on day 200, after the crew had died, so B1 to B4 were in effect nominal reruns and test nothing about the stresses.</p>
+
+<h2>Diagnosis (independent check: verify_e052_run1.py, PASS)</h2>
+<p>The check is a separate script from the analysis. It reads the raw traces with its own code, quotes the BioSim source lines from the pinned clone, and closes a water budget from first principles.</p>
+<h3>1. Water ran out (my configuration)</h3>
+<table border="1" cellpadding="4">
+<tr><th>Item (to day 65, when potable water reached zero)</th><th>Litres</th><th>Basis</th></tr>
+<tr><td>Starting water (potable 10,000 + grey 5,000, a configuration placeholder [CL])</td><td>14,983</td><td>trace</td></tr>
+<tr><td>Crop tray standing water, cohorts started by day 65 (242 m2 x 50 L/m2)</td><td>12,110</td><td>Shelf.java line 14; config cohort rule</td></tr>
+<tr><td>Backup oxygen generator at full power, capped at 1 L/h</td><td>1,560</td><td>OGS.java line 95; config</td></tr>
+<tr><td>Crew water vapour (15 x 0.1667 L/h x 17.5%)</td><td>683</td><td>CrewPerson.java lines 472, 484</td></tr>
+<tr><td>Unaccounted (dirty water and condensate stores, food water)</td><td>630 (4%)</td><td>closes within 10%</td></tr>
+</table>
+<p>In every scenario the first crew death came within a day of the potable store reaching zero (sampled daily: empty by day 65, first deaths day 65.4 to 66.0). Thirst is the likely cause from the timing; the saved log tail does not reach the deaths, so that is an inference.</p>
+<h3>2. No water is recovered from the air (BioSim behaviour, to be asked about)</h3>
+<p>BioSim's Dehumidifier removes water only when vapour is more than 52% of all air moles (Dehumidifier.java lines 19 and 41). Our air peaked at 33%, so it never ran. Vapour rose at exactly the crew's rate (583 mol per day) and stayed flat after the crew died. At BioSim's 23 C the air saturates at about 2,985 mol of vapour; we passed that on day 4. After that BioSim's crops transpire nothing, because the vapour pressure deficit is floored at zero (Plant.java line 394). BioSim's Fan class uses 0.0219 for a constant of the same name, which is why 0.52 looks like it may be meant as a relative humidity. I have not confirmed this and will ask it as a question, not report it as a bug.</p>
+<p>Consequence: in BioSim the crops' water use is far below the design's 2,337 kg per day of transpiration, so BioSim cannot yet test the condensate loop.</p>
+<h3>3. The crew never ate grown food (hypothesis, tested in A1)</h3>
+<p>Reading BioSim's FoodStore.java: addFoodMatterArray (line 125) subtracts the added mass from the same object that addFoodMatterMass (line 160) has just placed in the store. If that is right, every stored grown food item ends up with zero mass and zero calories, while the store's level still counts it. That matches what we saw. It is untested, so A1 includes a direct test (K7) before any report goes upstream.</p>
+<h3>4. Earth food units</h3>
+<p>BioSim counts untyped food, which is what an Earth food store holds, at 1,000 kcal per kg (FoodStore.calculateCaloriesSingular). Our Earth food is 4,723 kcal per kg, so run 1 gave the crew 21% of the design's Earth calories. It did not matter in run 1 because water ran out first. Separately, the crew drew 16.4 kg per day (16,400 BioSim kcal for 15 crew), which is lower than my reading of BioSim's crew energy formula (about 3,550 kcal per person per day). I cannot explain that yet; A1 records each person's calories consumed.</p>
+
+<h2>Amendment A1 (frozen before its run)</h2>
+<ol>
+<li>Water 40,000 L: potable 25,000, grey 15,000 [CL] (tray fill 17,000 + working 15,000 + unrecoverable crew vapour about 5,400, rounded up).</li>
+<li>Backup oxygen generator starts off; the controller runs it below 15 days of crew oxygen in store and stops it above 30 days [CL].</li>
+<li>B2 cuts only the crops' potable top-up; crew drinking water continues [CL]. Run 1 cut crew drinking water too, which REQ-015 B2 does not describe.</li>
+<li>Earth food store level in BioSim calorie units: 15,700 BioSim kg for 3,324 kg of real food [CL].</li>
+<li>More instrumentation: dirty water, condensate and dry waste stores, humidity, generator power, crew alive count, the crew's actual food flows and calories, full crew log lines.</li>
+<li>Two arms [CL]: stock BioSim, and BioSim with a one-line FoodStore change (store a copy of each added food item). Reported separately, never merged.</li>
+</ol>
+<p>New predictions: K1 to K5 as before, per arm; K6 potable water never reaches zero in B0; K7 stock arm shows zero grown food drawn while grown food is in store, patched arm shows some drawn. If the stock arm shows grown food eaten, my FoodStore reading is wrong and nothing is filed.</p>
+<p>Pre-run checks: static_check.py passes all 16 scenario files with v0.2.1; controller_test.py PASS, now covering the generator switch and the B2 change.</p>
+
+<h2>Frozen hashes</h2>
+<p>Run 1: prereg 923527bf3ba1c3b4...; package v0.2.0 fda2faed42bc691d....<br>
+A1: amendment 787605cf7de03145...; package v0.2.1 98eb099c137cc683...; params 39ae13afc1a38218...; notebook 902418c9c028811a...; verify_e052_run1.py 984be3fa6a3586464....</p>
+
+<h2>Limits</h2>
+<ul>
+<li>One run per scenario; BioSim's stochastic crop and crew deaths were not repeated.</li>
+<li>Cause of crew death inferred from timing.</li>
+<li>The FoodStore and Dehumidifier points come from reading code and are not confirmed; neither is reported upstream until A1 and a re-check.</li>
+<li>The 40,000 L and the generator thresholds are simulation choices [CL], not design values; whether the real growing system holds standing solution, and how much, is a new design open item.</li>
+</ul>
+<p>Claims C-267 to C-271. Open items OI-88 to OI-90. Files: E-052 Drive folder; D:\Active Projects\Mars to Table\03 Experiments\E-052 BioSim air and water coupling.</p>
+</body></html>

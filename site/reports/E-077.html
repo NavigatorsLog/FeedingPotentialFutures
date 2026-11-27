@@ -1,0 +1,83 @@
+<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-077 Rev Y and the DR-22 safety gate</title></head>
+<body style="font-family:Arial,sans-serif;max-width:900px;margin:24px auto;line-height:1.45"><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-077 Rev Y: E-076 design items drawn, and the DR-22 safety gate</h1>
+<p>Mars to Table. 2026-11-24. Decision DR-22 (Christopher): the gate counts Catastrophic findings that design can close. Test and habitat items are carried as occupancy holds OH-01 to OH-04, and a blinded verifier checks every hold. [CL] marks Claude-originated choices.</p>
+
+<h2>Plain-language summary</h2>
+<p>The gate <b>failed again</b>, but the count dropped by more than half:</p>
+<ul>
+<li>Catastrophic findings that a design change can close: 3 and 4 per reviewer. E-076 had about 7, by my estimate.</li>
+<li>All Catastrophic findings, raw: 7.5 per reviewer on average, down from 12.5.</li>
+<li>Excluding the planted faults: 5, down from 10.5.</li>
+</ul>
+<p>Both reviewers found all 4 planted faults.</p>
+<p>The remaining problems collapse to four. Two of them I created in this round:</p>
+<ul>
+<li>A vent valve that fails open and could empty C1 to the outside.</li>
+<li>A hatch swing direction that lets spine pressure push the module hatch off its seal during a leak.</li>
+</ul>
+<p>A pass here would mean "as safe as drawings can make it", not "safe". The open holds stay listed beside every result.</p>
+
+<h2>What Rev Y added</h2>
+<ul>
+<li><b>D-210:</b> arc-fault relays on the board feeders (AFD-ESB-07, -08, -17) and the ride-through feeders (AFD-RT-01, -02).</li>
+<li><b>D-310, D-600, D-610:</b> three O2 analyzers per module voted 2 of 3 at canopy height (AT-Gn-108, -143, -144). Lights-off trip at 35.0% for case A, so the trip plus 0.5 point of analyzer error stays below the 36% material basis. [CL] set point.</li>
+<li><b>D-340</b>
+<ul>
+<li>XV-OX-Gn-2, held open by methane pressure, so oxygen shuts if methane pressure falls.</li>
+<li>Burner box over-temperature cutout TSH-Gn-146 in the millivolt circuit.</li>
+<li>Double-wall exchanger. The glycol loop is at cabin pressure, above the box.</li>
+<li>Battery CO alarm AT-Gn-148.</li>
+</ul></li>
+<li><b>D-400</b>
+<ul>
+<li>Seal-break assist SBA-Gn-01 and hatch swing into the module. <i>This swing was wrong; see below.</i></li>
+<li>Oxygen and methane revetments drawn apart.</li>
+</ul></li>
+<li><b>D-500</b>
+<ul>
+<li>Thermal step exhaust CO and sulfur dioxide analyzers (AT-C1-422, -423).</li>
+<li>Divert valve XV-C1-424 to an outside vent. <i>Drawn fail-open; this was wrong.</i></li>
+<li>Mill extraction to the outside vent.</li>
+<li>Room CO2 analyzer AT-C1-425.</li>
+</ul></li>
+<li><b>D-620:</b> ride-through batteries in two separate bays outside the shell (EB-01 and EB-02), each with its own detection.</li>
+<li><b>D-700:</b> spine CO2 line excess-flow valve EFV-CO2-SP, fail-closed isolation XV-CO2-SP, and one CO2 analyzer per segment (AT-SP-149 to -151).</li>
+<li><b>D-610:</b> occupancy hold table OH-01 to OH-04. The bioreactor cleanout permit is now ventilated, monitored and done without anyone entering the vessel.</li>
+<li><b>Living Concept v1.2:</b> the cleanout text is corrected to match the permit.</li>
+</ul>
+
+<h2>Rules (preregistered) and results</h2>
+<table border="1" cellpadding="4" style="border-collapse:collapse">
+<tr><th>Rule</th><th>Result</th></tr>
+<tr><td>R-A: 21 required tags drawn on their named sheets; the seeded entry must fail</td><td><b>PASS</b> on the first run</td></tr>
+<tr><td>R-B: D1 to D12 drawing checker and frame check</td><td><b>PASS</b></td></tr>
+<tr><td>R-C gate: zero Catastrophic findings judged DESIGN by the blinded hold verifier, for both reviewers</td><td><b>FAIL</b>. Reviewer A: 3 of 5 judged DESIGN; 2 accepted as holds (OH-01, OH-02). Reviewer B: 4 of 5 judged DESIGN; 1 accepted as a hold (OH-02).</td></tr>
+<tr><td>Secondary: raw Catastrophic mean</td><td>7.5 against 12.5 in E-076. Excluding planted faults: 5.0 against 10.5.</td></tr>
+</table>
+<p>Predictions:</p>
+<ul>
+<li>P1 (R-A fails on the first run): <b>false</b>.</li>
+<li>P2 (gate fails): <b>true</b>.</li>
+<li>P3 (mean DESIGN below 7): <b>true</b> (3.5).</li>
+<li>P4 (a Catastrophic finding comes from an E-077 change): <b>true</b> (two of them).</li>
+</ul>
+
+<h2>Remaining design-fixable Catastrophic items (next round, OI-176)</h2>
+<ol>
+<li><b>XV-C1-424 fails open to the outside vent</b> and could depressurize C1. Found by both reviewers; created by me. It also contradicts the no-dump rule on D-620.</li>
+<li><b>Module hatch swings into the module.</b> In a module leak, spine pressure unseats the hatch, so the spine and habitat depend on its latches alone. Found by both reviewers; created by me. My E-076 reasoning optimized for crew escape and broke isolation. The design needs both: a hatch that the spine pressure seats, with an escape path that does not rely on unseating it.</li>
+<li><b>The power-free burner cannot start without power.</b> Its pilot gas flows only through a lit pilot, and a delayed ignition in the sealed box could explode. Reviewer A.</li>
+<li><b>Gas bank relief and flue outlets are not separated,</b> and gas bank fragments and lander ejecta are not in the shell design load. Reviewer B, two findings.</li>
+</ol>
+<p>Accepted as occupancy holds by the verifier: fire at 34% O2 (OH-01), and dry wheat and straw (OH-02, twice).</p>
+
+<h2>Limits</h2>
+<ul>
+<li>Severity is rated by the reviewers.</li>
+<li>The verifier is one agent per review, from the same model family.</li>
+<li>Planted-fault exclusion is by keyword match. I checked it by reading every Catastrophic finding.</li>
+<li>The 35.0% trip and the 1.0 kPa seal-break figure are planning values [CL].</li>
+</ul>
+<p>All instruments are hashed in FROZEN_HASHES_E077.txt, and every hash verified OK after the review.</p>
+</body></html>

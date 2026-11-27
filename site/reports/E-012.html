@@ -1,0 +1,118 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-012 Report</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-012 Report: At-Scale Cross-Checks and a Shielded vs Unshielded Volume Sensitivity</h1>
+<p>Mars to Table, Navigator's Log R&amp;D. Run 2026-11-22. Claude-originated decisions are marked [CL].</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li><b>Our numbers hold up against a full-size space greenhouse design.</b> DLR's 2017 lunar greenhouse study covers 658 m² of crops, bigger than ours.
+  <ul>
+  <li><b>Equipment mass</b> per m² is within 44% of theirs. Ours is heavier, so we're on the cautious side.</li>
+  <li><b>Pressurized space</b> per m² is within 5% of theirs.</li>
+  </ul>
+</li>
+<li><b>Their design also backs lower fan-and-pump power.</b> Their full-size greenhouse needs only about 0.25 kW of fans, pumps and controls per kW of light, which would put ours at about 136 to 158 kW in total instead of 311. That's now three independent lines pointing the same way:
+  <ul>
+  <li>Earth vertical farms (measured);</li>
+  <li>my E-009 air-design model;</li>
+  <li>DLR's full-size design.</li>
+  </ul>
+  None of them is a measurement of a space-style chamber at scale, so the 311 kW design figure still stands until the demonstrator test.</li>
+<li><b>The biggest lever found so far: does the greenhouse need radiation shielding?</b> Right now I charge the greenhouse as fully shielded crew space, the most expensive kind. NASA's planning book has a much cheaper rate for pressurized space that holds equipment and gets little crew time. If the greenhouse used that rate, the equivalent launch mass would roughly drop by two thirds:
+  <ul>
+  <li>Moon on nuclear power: 328 → 124 t</li>
+  <li>Mars: 396 → 131 t</li>
+  </ul>
+  That is a design decision with a real cost, because the crew who tend the plants would get more radiation. So I've flagged it rather than adopted it.</li>
+<li><b>Peanut height is now sourced</b> at about 40 to 75 cm, which fits two shelves. The volume doesn't change.</li>
+</ul>
+
+<h2>1. Frozen before the calculation</h2>
+<ul>
+<li>Preregistration <code>E012_preregistration.md</code>, SHA-256 <code>1cb38b287538143b79207e01e3d329f93abd11c54bacb36fa4eff112b304641f</code> (in Drive before the run).</li>
+<li>Inputs <code>inputs_frozen.json</code>, SHA-256 <code>f5e456c2df65de774ed9494cecbf4a8c3e205a0d286cdc98c8c87fef95bab8fd</code>.</li>
+<li>Script <code>e012_run.py</code>, SHA-256 <code>daf36720f23988c5d4093e27bb04ee21a70fcfbeecae67dcd3e6aba114fb5d8d</code>. Results <code>E012_results.json</code> (a6444ac5...).</li>
+<li>The run completed first time.</li>
+</ul>
+
+<h2>2. New sources</h2>
+<ul>
+<li><b>Zeidler et al. 2017</b>, Open Agriculture 2:116-132, DLR lunar Greenhouse Module (EXTRACT-FLAGGED, web fetch):
+  <ul>
+  <li>658 m² of cultivation.</li>
+  <li><b>Mass without margin, 78,804 kg:</b>
+    <ul>
+    <li>structure 52,549</li>
+    <li>lighting 10,568</li>
+    <li>air system 5,873</li>
+    <li>nutrient delivery 3,136</li>
+    <li>processing 1,883</li>
+    <li>thermal and power 2,631</li>
+    <li>plant health monitoring 1,769</li>
+    <li>horticulture 395</li>
+    </ul>
+    With the 20% system margin: 94,565 kg. Plus about 29 t of water.</li>
+  <li><b>Power without margin, 347.9 kW:</b>
+    <ul>
+    <li>lighting 277.8</li>
+    <li>air system 33.3</li>
+    <li>thermal and power 21.8</li>
+    <li>nutrient delivery 7.4</li>
+    <li>plant health monitoring 5.5</li>
+    <li>processing 2.2</li>
+    </ul>
+  </li>
+  <li><b>Volume:</b> four 620 m³ inflatable petals, five growth layers 1.5 m apart. Core volume not given.</li>
+  </ul>
+</li>
+<li><b>Peanut height</b> (SECONDARY, field and pot data):
+  <ul>
+  <li>field 41.5 to 68.4 cm (MDPI Microbiology Research 14:25);</li>
+  <li>pots 60 to 75 cm, control 74.7 ± 11.4 (ACS Omega 10:18);</li>
+  <li>Georgia Red main-stem length falls as the blue light fraction rises (SAE 2001-01-2275).</li>
+  </ul>
+</li>
+<li><b>NASA JSC VPGC:</b> 27 m³ main compartment for 10.5 m² of crop, about 2.6 m³/m². This is a second small analog matching EDEN.</li>
+<li><b>Lunar Palace 1:</b> a 500 m³, 160 m² facility with 58 m² of vegetation area (descriptive).</li>
+</ul>
+
+<h2>3. Decision rules (as committed)</h2>
+<ul>
+<li><b>R1, mass</b> (growth hardware, excluding structure, standing crop and water):
+  <ul>
+  <li>ours 57.4 kg/m²</li>
+  <li>GHM 39.9 kg/m² without margin (47.9 with margin)</li>
+  <li>ratio 1.44, inside ±50%</li>
+  </ul>
+  Verdict: <b>BVAD-based mass consistent with an at-scale design</b>. EDEN's subsystems come to 339 kg/m², 8.5x GHM: a strong small-scale effect. GHM's own structure is 80 kg/m².</li>
+<li><b>R2, non-lighting power:</b> GHM non-lighting is 70.1 kW, a ratio of 0.253 to lighting, or 0.107 kW/m². Applied to P5 that implies 136 kW (by ratio) or 158 kW (by area), against E-009 best at 196 kW (0.190 kW/m²) and the N1 design value of 311 kW. Verdict: <b>an at-scale space design supports non-lighting below the N1 design value</b>. Under the maturity gate the design value stays 311 kW.</li>
+<li><b>R3, volume:</b> ours 3.59 m³/m², GHM petals only 3.77 m³/m², ratio 0.95. Verdict: <b>E-011 total volume consistent with an at-scale design</b>.</li>
+<li><b>R4, shielding</b> (ESM in tonnes; Moon fission / Moon solar / Mars; nominal volume 1,648 m³):
+  <table border="1" cellpadding="4">
+  <tr><th>Power</th><th>Shielded</th><th>Unshielded (9.16 kg/m³)</th><th>Unshielded upper (13.4)</th><th>Reduction</th></tr>
+  <tr><td>310.8 kW</td><td>328.1 / 389.6 / 396.2</td><td><b>123.7 / 185.3 / 131.0</b></td><td>130.7 / 192.3 / 138.0</td><td>62% / 52% / 67%</td></tr>
+  <tr><td>196.1 kW</td><td>307.6 / 346.5 / 369.4</td><td><b>103.3 / 142.2 / 104.3</b></td><td>110.3 / 149.1 / 111.3</td><td>66% / 59% / 72%</td></tr>
+  </table>
+  The reductions are 38 to 83% across all volume and power cases. Under unshielded volume the ranking is Moon fission &lt; Mars &lt; Moon solar in every case: Mars nearly ties Moon fission, and power drives the gap to lunar solar. Verdict: <b>shielding choice is a first-order design decision</b>.</li>
+<li><b>R5:</b> nothing here changes the best estimate (328 / 390 / 396 t, shielded). R1 and R3 corroborate it. R2 bounds power from below. R4 is a design choice flagged for decision [CL].</li>
+</ul>
+
+<h2>4. Independent check</h2>
+<p><code>check_e012.py</code> (a86e3c0f...) recomputes the mass ratios, the power ratio, the volume ratio, and the shielded and unshielded ESM at Moon fission and Mars. All match. Output: <code>E012_check.json</code>.</p>
+
+<h2>5. What changes</h2>
+<ul>
+<li><b>Mass:</b> BVAD-based growth-hardware mass is corroborated within 1.44x by an at-scale design. The EDEN 14x warning was a small-scale effect. OI-37 is closed at maturity 2.</li>
+<li><b>Power:</b> three independent lines (measured Earth plant factories at 0.3 to 0.9, the E-009 model at 0.80, the GHM design at 0.25 kW of non-lighting per kW of light) all put non-lighting well below N1 (1.86). The demonstrator test (DV-109) is still what moves the design value.</li>
+<li><b>Volume:</b> about 1,650 m³ is corroborated within 5% by the GHM petals.</li>
+<li><b>New design decision, the largest lever found:</b> shielded vs unshielded greenhouse volume, worth about 200 to 265 t of ESM at the nominal case. The trade is crew radiation dose during plant care, which interacts with automation (OI-35) and crew time (C-128). New open item OI-39: a radiation and crew-dose trade study. This is a candidate decision for Christopher once the dose numbers exist.</li>
+</ul>
+
+<h2>6. Limits</h2>
+<ul>
+<li>GHM is a 2017 design concept, EXTRACT-FLAGGED, and its core volume is not given.</li>
+<li>Mass categories differ between sources.</li>
+<li>BVAD's unshielded factor assumes little crew interaction. A greenhouse needs daily tending unless heavily automated.</li>
+<li>Peanut height is from field and pot data.</li>
+<li>Maturity 2.</li>
+</ul>
+</body></html>

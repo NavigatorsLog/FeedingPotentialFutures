@@ -1,0 +1,101 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-009 Report</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-009 Report: Air-Handling Design Study for the P5 Growth Chamber</h1>
+<p>Mars to Table, Navigator's Log R&amp;D. Run 2026-11-22. Claude-originated decisions are marked [CL].</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li><b>The best air design brings the whole growing system to about 196 kW</b>, against the 311 kW design figure. It works like this:
+  <ul>
+  <li>move air with an 8 °C supply-to-return difference;</li>
+  <li>cool the LED fixtures with liquid;</li>
+  <li>re-warm only the dried slice of air, using that waste heat;</li>
+  <li>keep air resistance low.</li>
+  </ul>
+  On equivalent mass, that comes to about 167 t on the Moon with nuclear power, 190 t on Mars and 206 t on the Moon with solar.</li>
+<li><b>One choice matters far more than the rest: how you re-warm air after drying it.</b>
+  <ul>
+  <li>Re-warming all the air electrically: 353 kW.</li>
+  <li>Re-warming only the dried slice: 225 kW.</li>
+  <li>Using LED waste heat for it: 203 kW.</li>
+  </ul>
+  The other three choices move the total by only 7 to 22 kW each.</li>
+<li><b>The 311 kW design figure still stands</b> until something is measured. I wrote the pass/fail test now, before any demonstrator exists. If a real chamber built this way draws no more than about 1.0 kW of fans, pumps and controls per kW of light, the model passes and the design figure can drop.</li>
+<li><b>What's left after the air fix is equipment.</b> At the best design, about 71 of the 87 kW of non-lighting load is robots, controls, UV lamps and pumps, scaled up from a small DLR module. That's the next thing to check, and the small module's UV-C lamps are sized 6x larger than its own stated need.</li>
+<li>The site order never changes: Moon on nuclear power is cheapest, then Mars, then Moon on solar.</li>
+</ul>
+
+<h2>1. Frozen before the calculation</h2>
+<ul>
+<li>Preregistration <code>E009_preregistration.md</code>, SHA-256 <code>c473da81fc07f33e260b601722f983b38d3d56fc30373199bdac09fe159064a8</code> (in Drive before the run).</li>
+<li>Inputs <code>inputs_frozen.json</code>, SHA-256 <code>c46ac405f46216a9904f4fb08121406ca77ef1109b088e4179d5beb229faceb2</code>. These carry the full E-008 inputs.</li>
+<li>Script <code>e009_run.py</code>, SHA-256 <code>96775bf79ba5971102977839bf25ca7f6289fbb1b7820a7828a314ff15af31f8</code>. Results <code>E009_results.json</code> (fd98f335...), with all 81 designs.</li>
+<li>The script asserts that the nominal point reproduces E-008 X1 (225.396 kW). It did. The run completed first time.</li>
+</ul>
+
+<h2>2. Search for a measured large chamber (OI-33)</h2>
+<p>No measured large sealed LED facility reporting fan power separately from compressor power was found in this pass. The best measured data is a small cold-climate pilot farm (University of Manitoba thesis): lighting 46 to 75% of energy and HVAC 22 to 52%, with compressor and fans combined. OI-33 stays open, and that is why R4 keeps the design value.</p>
+
+<h2>3. Decision rules (as committed)</h2>
+<ul>
+<li><b>R1, best design:</b> ΔT 8 K, waste-heat reheat of the dehumidified stream, 41.2% of LED input to coolant, 166.5 Pa.
+  <ul>
+  <li>Airflow 7.8 kg/s; fans 3.2 kW.</li>
+  <li>Waste heat needed 14.4 kW, available 44.8 kW.</li>
+  <li>Non-lighting 87.3 kW (0.190 kW/m2, 0.80 per kW of light); <b>total 196.1 kW</b>.</li>
+  <li>ESM: Moon fission 166.9 t, Moon solar 205.8 t, Mars 189.7 t.</li>
+  </ul>
+</li>
+<li><b>R2, lever ranking</b> (swing in total kW from the nominal point):
+  <ul>
+  <li><b>reheat architecture 149.9</b> (353.3 / 225.4 / 203.4)</li>
+  <li>fan pressure drop 21.5 (221.5 / 225.4 / 243.0)</li>
+  <li>ΔT 13.4 (234.4 / 225.4 / 221.0)</li>
+  <li>LED liquid-cooling fraction 6.7 (230.3 / 225.4 / 223.6)</li>
+  </ul>
+  Largest lever: reheat.</li>
+<li><b>R3, robustness:</b> 72 of 81 designs are feasible; the 9 infeasible ones are waste-heat reheat with no LED liquid cooling. 27 of the 72 are at 225 kW or below; 51 of 72 are at 311 kW or below.</li>
+<li><b>R4, design value:</b> the design nominal stays <b>311 kW</b> (E-007 N1) under the maturity gate. Design target: <b>196 kW</b>. Bottom-up nominal: 225 kW.</li>
+<li><b>R5, demonstrator acceptance test</b> (preregistered): predicted non-lighting is 0.80 kW per kW of lighting (0.190 kW/m2).
+  <ul>
+  <li><b>Pass:</b> measured ≤ 1.00 kW per kW of lighting (≤ 0.238 kW/m2), excluding the heat-rejection compressor.</li>
+  <li>Pass means the model is validated and the design value moves to the measured figure.</li>
+  <li>Fail means the design value stays at 311 kW and the model is revised.</li>
+  </ul>
+</li>
+<li><b>R6, site ranking:</b> Moon fission &lt; Mars &lt; Moon solar for both the best design (196 kW) and the worst feasible design (863 kW: ΔT 3 K, electric whole-airflow reheat, no liquid cooling, 548.7 Pa). The worst design's ESM is 286 / 456 / 345 t.</li>
+</ul>
+
+<h2>4. What remains at the best design (from the results file, not a new run)</h2>
+<p>Non-lighting 87.3 kW breaks down as:</p>
+<ul>
+<li>robotics 19.1</li>
+<li>controls and monitoring 17.6</li>
+<li>UV-C 13.7</li>
+<li>nutrient delivery 11.1</li>
+<li>canopy fans 5.9</li>
+<li>internal thermal control 3.9</li>
+<li>air-handling fans 3.2</li>
+<li>power conversion about 12.8</li>
+</ul>
+<p>These component values are LAM-GTD per-m2 design figures scaled 20x. LAM-GTD's own UV-C is installed at 700 W against a computed need of 112 W, and its controls and monitoring are per-module loads. So the next lever is the component scaling, not air handling (new OI-35).</p>
+
+<h2>5. Independent check</h2>
+<p><code>check_e009.py</code> (c41e1406...) recomputes the best, nominal and worst designs with a closed-form airflow solution, written separately. All match. Output: <code>E009_check.json</code>.</p>
+
+<h2>6. What changes</h2>
+<ul>
+<li>New claim (maturity 2): with a sensible air design, the P5 growth system can plausibly run at about 196 to 225 kW. Reheat architecture is the dominant air-handling choice.</li>
+<li>The Earth demonstrator gains a preregistered acceptance test (R5). It is the route for the design value to move below 311 kW.</li>
+<li>Design range for planning: 196 kW (target) to 311 kW (design nominal), with 353 kW if electric whole-airflow reheat were used.</li>
+</ul>
+
+<h2>7. Limits</h2>
+<ul>
+<li>This inherits E-008's limits (LAM-GTD EXTRACT-FLAGGED; RH and coil temperature ASSUMED; average loads).</li>
+<li>The ΔT ceiling of 8 K is ASSUMED. If crops tolerate more, the optimum sits at the grid edge.</li>
+<li>Duct volume is ignored.</li>
+<li>Coolant pump power does not scale with capture fraction.</li>
+<li>Photon energy uses 550 nm.</li>
+<li>Maturity 2.</li>
+</ul>
+</body></html>

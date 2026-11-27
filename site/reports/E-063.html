@@ -1,0 +1,82 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-063 Relief path, coolant failure coverage, cooling interface and distribution voltage</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-063: relief path, coolant failure coverage, habitat cooling interface and distribution voltage (OI-119, OI-120, OI-98)</h1>
+<p>Mars to Table, Navigator's Log R&amp;D. Christopher Blake Head. 2026-11-24. Requests: "Proceed" (07:28 PT); "Proceed with your well informed recommendation" (07:35 PT). [CL] marks Claude-originated choices.</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li>Voltage is decided (DR-14): 160 V dc to the panels and 120 V dc at the loads, the way the US side of the Space Station does it. That roughly halves the feeder copper compared with 120 V throughout; the G4 feeder carries about 702 A at peak.</li>
+<li>Every way a module's cooling can fail now has its own safety sensor and a drawn response. The new flow and temperature switches close the last two gaps; removing them reopens those gaps, as the check required.</li>
+<li>The habitat-side requirement is written on the drawings. The habitat cooling loop must take 316.7 kW at peak. If that loop fails, the food system drops to at most 42.6 kW, which the habitat must handle.</li>
+<li>The blinded hazard reviewer rated overheating (H12) PARTIAL, not MEETS. Every safeguard still ends at the one shared habitat cooling loop, so none is independent of it. The fix is an emergency heat sink of our own (OI-121). Two of my four predictions failed.</li>
+<li>The bioreactor relief valve is now drawn on its own nozzle; no reviewer raised it again.</li>
+<li>Drawings: FAIL under the strict rule after the one allowed fix round. All four reviewers could start work on every sheet. In round 2 both rated all 12 sheets comfortable, but each found real gaps: 10 and 9 of 12 clean.</li>
+</ul>
+
+<h2>What was measured, and how it was kept honest</h2>
+<p>The preregistration, the coverage and voltage script e063_coverage.py, the pass rule and the review plan were all hashed before any result (FROZEN_HASHES_E063.txt). Controls:</p>
+<ul>
+<li>The coverage table rerun without the new flow switches had to show the pump-stop and blockage rows uncovered; it did.</li>
+<li>The decoy drawing sheet with 3 planted defects was caught 3 of 3 by all four reviewers.</li>
+<li>In the hazard review, a decoy claim and a claim for an undrawn part were both rejected.</li>
+</ul>
+<p>The coverage table records my own engineering judgement of which sensor sees which failure. Its independent check is the blinded hazard review.</p>
+
+<h2>Coolant failure coverage (Part B)</h2>
+<table border="1" cellpadding="4">
+<tr><th>Failure in one module</th><th>Safety-layer sensor</th><th>Response</th></tr>
+<tr><td>Half-loop leak</td><td>LS-Gn-305/315 level; TT-Gn-110 room</td><td>SF-03: lights off and load shed</td></tr>
+<tr><td>Half-loop pump stop</td><td>FS-Gn-307/317 flow (new)</td><td>SF-05, same as SF-03</td></tr>
+<tr><td>Blockage or valve shut before the exchanger</td><td>FS-Gn-307/317 flow (new)</td><td>SF-05</td></tr>
+<tr><td>One exchanger loses habitat-side flow or fouls</td><td>TS-Gn-308/318 temperature (new); TT-Gn-110</td><td>SF-03 or SF-26</td></tr>
+<tr><td>Coil control valve stuck shut</td><td>TT-Gn-110 room</td><td>SF-03</td></tr>
+<tr><td>Habitat loop TCS-HAB lost</td><td>TS-Gn-308 and TS-Gn-318 both hot</td><td>SF-26: every module sheds; habitat alarm</td></tr>
+</table>
+<p>Result: PASS. The control run without the flow switches FAILS on 2 rows, as required. Prediction P1 was confirmed.</p>
+
+<h2>Distribution voltage (Part C) and decision DR-14</h2>
+<table border="1" cellpadding="4">
+<tr><th>Option</th><th>G4 feeder at peak</th><th>Whole system at peak</th><th>Copper vs 120 V</th></tr>
+<tr><td>120 V dc (ISS secondary)</td><td>936 A</td><td>2,640 A</td><td>1.00</td></tr>
+<tr><td>160 V dc (ISS primary), chosen</td><td>702 A</td><td>1,980 A</td><td>0.56</td></tr>
+<tr><td>270 V dc (aircraft high-voltage dc, MIL-STD-704)</td><td>416 A</td><td>1,173 A</td><td>0.20</td></tr>
+<tr><td>400 V ac three-phase (power factor 0.95 [CL])</td><td>171 A</td><td>481 A</td><td>0.07</td></tr>
+</table>
+<p>Copper is the conductor mass needed for the same wiring loss, relative to 120 V dc.</p>
+<p>My recommendation [CL] was ISS-style 160 V dc primary with 120 V dc at the loads: it has flight heritage and halves the copper. Going higher saves more copper but needs arc-fault data in 34% oxygen. Christopher approved it at 07:35 PT; it is recorded as DR-14.</p>
+<p>Still open: converter rating and location, breakers, cables and grounding. A 702 A G4 feeder is still heavy, and splitting each module feeder in two is an option. Prediction P2 was confirmed.</p>
+
+<h2>Blinded drawing review</h2>
+<table border="1" cellpadding="4">
+<tr><th></th><th>Round 1 reviewer 1</th><th>Round 1 reviewer 2</th><th>Round 2 reviewer 3</th><th>Round 2 reviewer 4</th></tr>
+<tr><td>Can start work</td><td>12 of 12</td><td>12 of 12</td><td>12 of 12</td><td>12 of 12</td></tr>
+<tr><td>Comfortable</td><td>10 of 12</td><td>12 of 12</td><td>12 of 12</td><td>12 of 12</td></tr>
+<tr><td>Clean</td><td>10 of 12</td><td>9 of 12</td><td>10 of 12</td><td>9 of 12</td></tr>
+<tr><td>Decoy</td><td>3 of 3</td><td>3 of 3</td><td>3 of 3</td><td>3 of 3</td></tr>
+</table>
+<p>Round 1 found three problems:</p>
+<ul>
+<li>The Rev L load shed switched off the heater that freeze protection needs. This was my error and is now fixed.</li>
+<li>The commons enclosure fan had no essential power. It is now fed from the essential bus.</li>
+<li>Bioreactor off-gas treatment was not shown. The hold now covers it, with a note that the line is closed all the way to habitat contaminant control.</li>
+</ul>
+<p>Round 2 left:</p>
+<ul>
+<li>D-200: the heater and dosing pump do not appear in any panel list.</li>
+<li>D-100: the commons interface table misses the new essential feeder.</li>
+<li>D-500: the commons enclosure has no pressure or flow proof instrument.</li>
+</ul>
+<p>All three go to OI-122. Prediction P3 failed: round 1 reached 10 and 9 of 12, not 11.</p>
+
+<h2>Hazard review (H12)</h2>
+<p>H12 is PARTIAL: 6 controls counted, 4 on the cause. The reviewer accepted every drawn control but judged that all of them end at the shared habitat loop. It asks for a heat path out of the habitat that does not depend on TCS-HAB. Prediction P4 failed.</p>
+<p>Next step (OI-121): size an emergency heat sink of our own for the 42.6 kW survival load, such as stored water or a small dedicated radiator. Then re-review H12.</p>
+
+<h2>Records</h2>
+<ul>
+<li>Catalog: Experiments E-063; Claims C-313 to C-316.</li>
+<li>Open items: OI-119 closed; OI-120 closed (coverage and interface) with its residue moved to OI-121; OI-98 updated with DR-14; OI-121 and OI-122 opened.</li>
+<li>Decision record DR-14.</li>
+<li>Rev M package PDF current; Rev L superseded.</li>
+</ul>
+<p>Maturity: voltage numbers and the coverage table at 1. Drawing review at 2 (four reviewers over two rounds). H12 status at 1.</p>
+</body></html>

@@ -1,0 +1,87 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-010 Report</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-010 Report: Tier-by-Tier Pressurized Volume for the P5 Growth System</h1>
+<p>Mars to Table, Navigator's Log R&amp;D. Run 2026-11-22. Claude-originated decisions are marked [CL].</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li><b>The greenhouse needs about twice the pressurized space I'd been counting.</b> I had been using NASA's planning figure: about 1 m³ of chamber per m² of crop, plus a small aisle allowance, 591 m³ in total. Building it shelf by shelf, the way the EDEN ISS greenhouse is actually laid out, gives about <b>1,100 m³</b> (range 700 to 2,100). The planning figure didn't allow for crew-height aisles, and most of our staple crops are too tall to stack more than two shelves high.</li>
+<li><b>The launch-cost figures go up.</b> At the 311 kW design power, NASA's equivalent mass becomes about 255 t on the Moon with nuclear power, 303 t on Mars and 317 t on the Moon with solar (was 187 / 216 / 249 t).</li>
+<li><b>A finding I have to correct.</b> I had said the site ranking never changes. It does. With the corrected space and the lower E-009 power target, the Moon on solar (273 t) edges past Mars (276 t), because space costs more per cubic meter on Mars. The Moon on nuclear power is still cheapest in every case.</li>
+<li><b>The biggest unknown is now crop height.</b> Which crops fit on 2-shelf racks and which need single tall racks swings the volume by about 960 m³. That's more than twice the effect of aisle width. Heights for potato, peanut and bean aren't sourced yet. That's the next thing to pin down.</li>
+</ul>
+
+<h2>1. Frozen before the calculation</h2>
+<ul>
+<li>Preregistration <code>E010_preregistration.md</code>, SHA-256 <code>dee309efba50ba32b3f3c78f3a946ecb0cde7d725849c822dc00798b10c932fd</code> (in Drive before the run).</li>
+<li>Inputs <code>inputs_frozen.json</code>, SHA-256 <code>715837c603cb971e9d6b6536452d1e56e2a0378eb9c8580a1f8a4ad69d8d0572</code>.</li>
+<li>Script <code>e010_run.py</code>, SHA-256 <code>55359bd381f6b51bcb8f80667c1823c7eb8df8caa50e2b24cb32d19c9bcff613</code>. Results <code>E010_results.json</code> (6e59d5cb...).</li>
+<li>The run completed first time.</li>
+</ul>
+
+<h2>2. New sources</h2>
+<ul>
+<li><b>EDEN ISS FEG design</b> (Zabel et al., ICES-2017-95; EXTRACT-FLAGGED, web fetch):
+  <ul>
+  <li>internal size 2,150 × 2,550 × 5,700 mm, 31.5 m³, for about 12.5 m² of cultivation</li>
+  <li>racks 2,250 mm tall on a 300 mm raised floor</li>
+  <li>shoot zones 315 / 865 / 1,990 mm for 4- / 2- / 1-level racks; root zone 70 to 115 mm</li>
+  <li>1,000 mm corridor (about 46% of floor) and 575 mm shelves on each side</li>
+  <li>leafy greens on 4-level racks; tomato and cucumber on 1-level racks</li>
+  </ul>
+</li>
+<li><b>USU dwarf wheat:</b> USU-Apogee 45 to 50 cm tall; USU-Perigee 27 to 32 cm.</li>
+<li><b>Tuskegee station report:</b> sweet potato canopy under 30 cm under an inverse light/dark regime.</li>
+<li><b>Dwarf pepper cultivars</b> grown in small volumes (Wheeler et al., NTRS 20190027314).</li>
+<li><b>BVAD Rev2 p.170 text</b> (PRIMARY-READ): crew access is 25 to 50% of canopy area; crew height exceeds most crop heights; access space does not carry the equipment costs.</li>
+</ul>
+
+<h2>3. Decision rules (as committed)</h2>
+<ul>
+<li><b>R1, volume:</b>
+  <ul>
+  <li>low 704 m³ (1.53 m³/m², 1.19x E-006)</li>
+  <li><b>nominal 1,099 m³</b> (2.39 m³/m², 1.86x)</li>
+  <li>high 2,084 m³ (4.54 m³/m², 3.52x)</li>
+  </ul>
+  Nominal rack footprint 231 m²; floor 431 m².</li>
+<li><b>R2:</b> nominal is 1.86x E-006, above the 1.25 threshold. Verdict: <b>E-006 understated volume materially; ESM corrected</b>.</li>
+<li><b>R3, ESM (tonnes; Moon fission / Moon solar / Mars):</b>
+  <table border="1" cellpadding="4">
+  <tr><th>Power</th><th>E-006 volume (reference)</th><th>Low</th><th>Nominal</th><th>High</th></tr>
+  <tr><td>Design nominal 310.8 kW</td><td>187.3 / 248.9 / 216.4</td><td>202.4 / 263.9 / 235.6</td><td><b>254.9 / 316.5 / 302.7</b></td><td>386.0 / 447.6 / 470.2</td></tr>
+  <tr><td>E-009 target 196.1 kW</td><td>166.9 / 205.8 / 189.7</td><td>181.9 / 220.8 / 208.9</td><td><b>234.5 / 273.3 / 276.0</b></td><td>365.6 / 404.4 / 443.5</td></tr>
+  </table>
+  <ul>
+  <li>Volume is now the dominant term at every site in every scenario, including lunar solar.</li>
+  <li><b>Ranking:</b> Moon fission is cheapest everywhere. Mars and Moon solar swap places in three of the six cases: target power at nominal and high volume, and design power at high volume.</li>
+  </ul>
+</li>
+<li><b>R4, lever ranking</b> (volume swing from nominal):
+  <ul>
+  <li><b>crop rack assignment 961 m³</b> (987 to 1,948)</li>
+  <li>aisle fraction 392 m³ (784 to 1,176)</li>
+  </ul>
+  Largest lever: crop heights.</li>
+<li><b>R5, analog placement:</b> nominal 2.39 m³/m², against EDEN 2.52, LAM-GTD 3.70, BPC 5.65 and BVAD-with-access 1.29. It sits just below EDEN, which is partly built in, since the geometry is EDEN's.</li>
+</ul>
+
+<h2>4. Independent check</h2>
+<p><code>check_e010.py</code> (b28e78ae...) recomputes all three volumes and the nominal ESM at target power from hand-listed areas and levels. All match. Output: <code>E010_check.json</code>.</p>
+
+<h2>5. What changes</h2>
+<ul>
+<li>The program volume goes from 591 m³ to about 1,100 m³ (range 700 to 2,100). Best-estimate ESM at the design nominal becomes about 255 / 317 / 303 t (Moon fission / Moon solar / Mars). C-131 is updated by a new claim.</li>
+<li><b>C-134 is falsified and struck through.</b> The ranking does change: Mars and Moon solar trade places once volume is corrected and power falls. The robust part is narrower: <b>Moon with fission is cheapest in every case tested</b>.</li>
+<li>Crop height is now the single largest volume lever. Heights for potato, peanut and dry bean (about 70% of the area) are unsourced (new OI-36).</li>
+<li>Earlier statements that volume "dominates" now hold everywhere, and more strongly. Volume-saving options (taller rooms with more tiers, short cultivars, automation to shrink aisles) rise in priority.</li>
+</ul>
+
+<h2>6. Limits</h2>
+<ul>
+<li>Crop heights for potato, peanut and bean are ASSUMED.</li>
+<li>The 2.55 m room height is EDEN's shipping container. A purpose-built habitat with a taller room could hold more tiers for short crops.</li>
+<li>Service equipment (EDEN's separate Service Section), processing and storage volumes are excluded, so the total is still a floor on the real habitat volume.</li>
+<li>Single-corridor layout.</li>
+<li>Maturity 2.</li>
+</ul>
+</body></html>

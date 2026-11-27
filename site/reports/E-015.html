@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-015 Report: Food processing, galley and storage</title></head>
+<body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-015 Report: food processing, galley and storage for P5</h1>
+<p>Project: Mars to Table (Navigator's Log R&amp;D). Date: 2026-11-22. [CL] marks Claude-originated choices. Shielded (S) and unshielded-storage (U) cases are both shown, per Christopher.</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li><b>Space is small.</b> The kitchen, processing machines, fridges and food stores need about 45 m3 (7 to 74). That is under 3% of the greenhouse's 1,650 m3. Most of it is shelf-stable Earth food (about 32 m3) if all of it arrives at the start. On the Moon with four deliveries the total drops to about 21 m3.</li>
+<li><b>Mass is mostly the Earth half of the diet.</b> About 11.3 t in all, of which 9.2 t is the packaged Earth food. The machines themselves are about 1 t.</li>
+<li><b>Launch-equivalent cost is moderate.</b> It adds about 24 to 28 t to the shielded design (6 to 8%) and 18 to 23 t to the unshielded design (12 to 18%). Because the unshielded greenhouse is so much cheaper, the kitchen and stores become a bigger share of it. That crosses the preregistered 10% line, so the rule's verdict is "material".</li>
+<li><b>Power is tiny.</b> About 3 kW against the 311 kW greenhouse design value (1%).</li>
+<li><b>Crew time is the real problem.</b> Cooking and processing for 15 people takes about 58 hours a week (51 to 127). Added to plant care (115 h/week at the BVAD rate), the food system needs about 174 hours a week: 1.9 times the generous 90-hour budget and 3.9 times the conservative 45. Automation, or counting crew hours outside the two specialists, is required.</li>
+<li><b>No ranking change.</b> The Moon on fission stays the cheapest site.</li>
+</ul>
+
+<h2>1. Frozen instrument</h2>
+<ul>
+<li>inputs_frozen.json SHA-256 3672a8f9dd8d0d90a278f6750d907a76c38eabd3d7d72213622a41573c06f91d</li>
+<li>E015_preregistration.md 143c5f66190011673578c887eea7e114910d36310c46771d1c57761edd31af35 (uploaded to Drive before the run)</li>
+<li>e015_run.py 42599b7270b29d0dd5da938c9749ca14d3855d3c655658324a32e391d0b5adb9; E015_results.json bd2ceea9c8df62a5ef2a27ab556d37d88d07d204cd7d12e68badc1a4b503a258</li>
+<li>check_e015.py a4f583e3160fa1a7cc0009da7b99c6797f163938b9ef7b1f97d46f178cefd0aa (closed form, does not import the run script); E015_check.json 929ee2e8582ea3c99cec65786bd06bd6aca8e6616c1aa24474e4267d0b92de83: ALL MATCH</li>
+<li>Deviation (disclosed): the first execution stopped on a code error before printing any result. A "src" note key was summed with numbers, the same pattern as E-006 and E-013. The fix filters to numeric values. It changed no number, input or rule.</li>
+</ul>
+
+<h2>2. Inputs and their status</h2>
+<table border="1" cellpadding="4">
+<tr><th>Input</th><th>Value</th><th>Tag / source</th></tr>
+<tr><td>Mechanical processors (crew of 6)</td><td>Grind mill 69 kg, 0.22 m3, 0.46 kW, 5.9 kg/h; dehydrator 4.54 kg, 0.034 m3, 0.55 kW; oil press 5.9 kg, 0.069 m3, 0.4 kW, 4 kg/h; fridge/freezer 86 kg, 0.37 m3, 1.725 kW, duty 0.030</td><td>BVAD Table 4-53, page image (PRIMARY-READ)</td></tr>
+<tr><td>Food preparation equipment (crew of 6)</td><td>243.16 kg, 1.43 m3, 12.9 kW connected</td><td>BVAD Table 4-54 total (text extract)</td></tr>
+<tr><td>Earth food, full diet, ISS packaged</td><td>2.39 kg/CM-d, 0.006304 m3/CM-d</td><td>BVAD Table 4-47</td></tr>
+<tr><td>Bulk dry commodity volume</td><td>1.33e-3 m3/kg; packaging +18%</td><td>BVAD Tables 4-52, 4-51</td></tr>
+<tr><td>Crew time</td><td>French and Perchonok 1,530 min active per 10 days (crew 6); processing 22 CM-h per 10 days (grind mill 2.0, oil press 1.1 used for P5); Hunter 0.50 CM-h/CM-d half-grown; LMLSTP 4.6 CM-h/d (crew 4)</td><td>BVAD Tables 4-55, 4-56, Section 4.5.3</td></tr>
+<tr><td>Kitchen sets, fridges, access, stowage factor, reserve, buffer, tuber density, dehydrator hours, unlisted equipment</td><td>see inputs</td><td>ASSUMED [CL]</td></tr>
+<tr><td>Context</td><td>Eating space 2.69 m3 per crew; deep-space habitat logistics 20.02 m3 for 4 crew, 380 days</td><td>HIDH via Rucker and Thompson 2012</td></tr>
+</table>
+
+<h2>3. Results</h2>
+<h3>Component values</h3>
+<table border="1" cellpadding="4">
+<tr><th>Case</th><th>Galley m3</th><th>Earth food m3</th><th>Reserve m3</th><th>Harvest buffer m3</th><th>Total m3</th><th>Mass t</th><th>Power kW</th><th>Crew h/day</th></tr>
+<tr><td>Low</td><td>2.9</td><td>4.3 (bulk)</td><td>0</td><td>0.2</td><td>7.4</td><td>4.4</td><td>1.1</td><td>7.2</td></tr>
+<tr><td>Nominal</td><td>8.8</td><td>31.6</td><td>3.7</td><td>0.6</td><td><b>44.7</b></td><td>11.3</td><td>3.3</td><td>8.4</td></tr>
+<tr><td>High</td><td>19.7</td><td>42.0</td><td>9.8</td><td>2.6</td><td>74.2</td><td>12.9</td><td>8.7</td><td>18.1</td></tr>
+<tr><td>Nominal, Moon with 4 deliveries</td><td>8.8</td><td>7.9</td><td>3.7</td><td>0.6</td><td>21.0</td><td>11.3</td><td>3.3</td><td>8.4</td></tr>
+</table>
+<p>One grind mill (0.36 h/day) and one oil press (0.33 h/day) cover P5 throughput. The BVAD crew-of-6 machines are far from their limits at 15 crew.</p>
+
+<h3>R1: volume</h3>
+<p>Nominal 44.7 m3 = 2.7% of the 1,648 m3 growth volume. Verdict: <b>minor</b>. Food-system pressurized volume is about 1,693 m3 nominal.</p>
+
+<h3>R2: ESM addition and food-system total (t)</h3>
+<table border="1" cellpadding="4">
+<tr><th>Case</th><th>Site</th><th>Addition (mass / volume / power / crew)</th><th>Share of growth ESM</th><th>Food-system total</th></tr>
+<tr><td>S</td><td>Moon fission</td><td>26.9 (11.3 / 6.0 / 0.6 / 9.0)</td><td>8.2%</td><td>354.9</td></tr>
+<tr><td>S</td><td>Moon solar + RFC</td><td>27.5 (11.3 / 6.0 / 1.2 / 9.0)</td><td>7.1%</td><td>417.1</td></tr>
+<tr><td>S</td><td>Mars</td><td>23.7 (11.3 / 7.6 / 0.8 / 4.0)</td><td>6.0%</td><td>419.9</td></tr>
+<tr><td>U</td><td>Moon fission</td><td>22.4 (11.3 / 1.5 / 0.6 / 9.0)</td><td><b>18.1%</b></td><td>146.2</td></tr>
+<tr><td>U</td><td>Moon solar + RFC</td><td>23.1 (11.3 / 1.5 / 1.2 / 9.0)</td><td>12.4%</td><td>208.4</td></tr>
+<tr><td>U</td><td>Mars</td><td>17.9 (11.3 / 1.8 / 0.8 / 4.0)</td><td>13.7%</td><td>149.0</td></tr>
+</table>
+<p>Ranges (low to high addition): S 13 to 44 t (Moon fission), 9 to 36 t (Mars); U 13 to 37 t, 9 to 28 t. Verdict: <b>material</b>, triggered by the U cases only (S stays 6 to 8%). Dominant term: mass at every site and case, mostly the Earth half of the diet. Crew time is second on the Moon (9.0 t).</p>
+
+<h3>R3: crew time</h3>
+<table border="1" cellpadding="4">
+<tr><th>Case</th><th>Food h/week</th><th>Total with BVAD plant care (115.3)</th><th>x 90 h</th><th>x 45 h</th><th>Total with EDEN plant care (156.9)</th></tr>
+<tr><td>Low</td><td>50.6</td><td>165.9</td><td>1.84</td><td>3.69</td><td>207.5</td></tr>
+<tr><td>Nominal</td><td>58.5</td><td><b>173.8</b></td><td><b>1.93</b></td><td><b>3.86</b></td><td>215.3</td></tr>
+<tr><td>High</td><td>126.7</td><td>242.0</td><td>2.69</td><td>5.38</td><td>283.6</td></tr>
+</table>
+<p>Verdict: <b>crew time over budget even at the generous reading: automation or more crew hours required</b>. Even the low case of food work alone (51 h/week) exceeds the conservative 45-hour budget.</p>
+
+<h3>R4: power</h3>
+<p>Nominal 3.3 kW (1.1 to 8.7), 1.1% of 310.8 kW. Verdict: <b>second-order</b>. The design power value is unchanged.</p>
+
+<h3>R5: site ranking</h3>
+<p>Unchanged. S: Moon fission, Moon solar + RFC, Mars. U: Moon fission, Mars, Moon solar + RFC.</p>
+
+<h3>R6: determination table (both options shown)</h3>
+<table border="1" cellpadding="4">
+<tr><th>Option</th><th>Storage location</th><th>ESM addition Moon fission / Moon solar / Mars</th><th>Changes any verdict?</th><th>Determination</th></tr>
+<tr><td>S (all shielded)</td><td>Shielded</td><td>26.9 / 27.5 / 23.7 t</td><td>No</td><td>Below 10% of growth ESM; kitchen and stores are minor next to the greenhouse.</td></tr>
+<tr><td>U (stores unshielded, galley shielded)</td><td>Unshielded pressurized</td><td>22.4 / 23.1 / 17.9 t</td><td>No ranking change; share crosses 10%</td><td>Saves 4.4 t (Moon) and 5.8 t (Mars) vs S. The food system's fixed costs (Earth food, cooking time) become a larger share once the greenhouse is cheap.</td></tr>
+</table>
+<p>Shelf-stable food needs no radiation protection for the crew, so unshielded stores have no dose cost beyond brief access. Long-term radiation effects on food quality are not assessed here.</p>
+
+<h3>R7: cross-check (descriptive)</h3>
+<p>Our packaged full-diet volume with stowage overhead is 0.0082 m3/CM-d. A NASA deep-space habitat study allotted 0.0132 m3/CM-d for all logistics (food, water, clothes, medicine, spares). Food at about 62% of all logistics is plausible, so the storage estimate is the right order. Eating and wardroom space (HIDH 2.69 m3 per crew, about 40 m3 for 15) is excluded as habitat. Including it would roughly double this experiment's volume and still stay under 6% of growth volume.</p>
+
+<h2>4. What this changes</h2>
+<ul>
+<li>OI-38 is closed. The food system's pressurized volume is complete at about 1,693 m3 nominal, so the volume picture in C-140 holds.</li>
+<li>New: complete food-system ESM is about 355 / 417 / 420 t shielded and 146 / 208 / 149 t with an unshielded greenhouse and stores (Moon fission / Moon solar + RFC / Mars) (C-154).</li>
+<li>New and bigger: crew time is the binding constraint. With cooking and processing included, the food system needs about 1.9x the 90 h budget (C-155). The automation lever (OI-35, crew-time items) is now the highest-value target. OI-43 opens to set a crew-time plan.</li>
+<li>Power design value unchanged; processing loads are second-order (closes the power part of OI-30).</li>
+</ul>
+
+<h2>5. Limits</h2>
+<ul>
+<li>BVAD equipment is commercial and sized for 6 crew; BVAD notes it may be oversized.</li>
+<li>Dishwasher, sheller, thresher and washer are covered only by an assumed allowance.</li>
+<li>The fridge duty cycle is used as printed.</li>
+<li>Crew-time models come from 1996 to 2006 menus and analog tests, not P5. Linear scaling to 15 likely overstates time, because setup time is shared.</li>
+<li>The BVAD footnote says crop processing could double LMLSTP time; that was not used.</li>
+<li>Earth food is assumed fully on site at the start, except in the Moon resupply sensitivity.</li>
+<li>Shelf life beyond about 2 years is not addressed (C-105).</li>
+<li>Maturity 2.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul>
+<li>SRC-03 BVAD Rev2 (NASA/TP-2015-218570 Rev2): Tables 4-47, 4-50 to 4-56, Section 4.5.3, 4.5.8.</li>
+<li>SRC-85 Rucker and Thompson 2012, Developing a Habitat for Long Duration, Deep Space Missions (NTRS 20140012748): https://ntrs.nasa.gov/api/citations/20140012748/downloads/20140012748.pdf</li>
+<li>Upstream: E-005 (P5 crop masses), E-006 R5 (plant care hours), E-013 R5 (growth ESM by option).</li>
+</ul>
+</body></html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-019 Report: Oxygen and CO2 balance</title></head>
+<body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-019 Report: oxygen and CO2 balance, and the fire-safety check</h1>
+<p>Project: Mars to Table (Navigator's Log R&amp;D). Date: 2026-11-22. [CL] marks Claude-originated choices.</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li><b>The crops probably won't flood the habitat with oxygen.</b> E-005 said the crops make 90 to 133% of the crew's oxygen. That counts the whole plant. What actually happens depends on what we do with the stalks, leaves and shells (the inedible part). If we burn or compost them to recover CO2 and nutrients, that uses the oxygen back up, and the crops cover only 33 to 48% of the crew's oxygen.</li>
+<li><b>A real surplus only appears in one case:</b> BVAD's per-crop rates are right and all inedible biomass is stored, not recycled. Then the crops make about 4.4 kg/day more oxygen than the crew uses. Left completely uncontrolled, the habitat would drift from 34% to 35% oxygen in 4 to 7 days and reach the 37% materials-test level in 13 to 20 days. Normal oxygen control handles that, so it is not a fire-safety problem for the food system.</li>
+<li><b>The best way to run it (found after the main run, so labeled exploratory):</b> recycle just enough inedible biomass to keep carbon in balance. Then the crops supply about 88% of the crew's oxygen, and life support makes up about 1.6 kg/day. Both data sources land on the same 88%, even though they disagree on gross production by a third. The answer depends only on the chemistry of plant growth versus human breathing.</li>
+<li><b>CO2 matters for the Moon.</b> If the crops grow at BVAD rates and nothing is recycled, they need up to 8.2 kg/day more CO2 than the crew breathes out (about 4.2 t over the mission). The Moon has no local CO2. Mars has an atmosphere that is 95% CO2. Recycling inedible biomass removes the shortfall at both sites.</li>
+</ul>
+
+<h2>1. Frozen instrument</h2>
+<ul>
+<li>inputs_frozen.json SHA-256 eeb683ee7a369da3f142ae62bb6c226eea6aa0c0000074f87aec5e8e78dbd379</li>
+<li>E019_preregistration.md 2e0618932b0711db7097634d84fd1914a164fc60bdda1693865eff6efa5a5074 (uploaded to Drive before the run)</li>
+<li>e019_run.py 15ac6ff1e69a8abad89cd041ce4d2a6a6aca8576bb265532ad0d92a21a073f35; E019_results.json 70dd3d3fdacde19c027469ace0dfde26e9c2d9fe414172105233ab2c597b2c76</li>
+<li>check_e019.py 59710da30277404e4ffd25339e6fb4cedc0b0a86e1e58732c28d8585ad8476d6 (does not import the run script); E019_check.json edfebb3c86b030677f8d0a841731b3eb592d7417c2fce79672af3364caa07b4d: ALL MATCH. Ran first time without error.</li>
+<li>EXPLORATORY (after results): explore_e019.py 225ec154e2e5bfb315d7d9df5c7fe211b061b5d4fae3b482e590568a52294ad1; E019_exploratory.json 836389be649edb6eb8285ede024ca3b431a57294a1795ec7225a07e6c86d69c9</li>
+</ul>
+
+<h2>2. Inputs</h2>
+<table border="1" cellpadding="4">
+<tr><th>Input</th><th>Value</th><th>Source</th></tr>
+<tr><td>Crew O2 and CO2</td><td>0.895 and 1.085 kg per crew-day (13.4 and 16.3 kg/d for 15)</td><td>BVAD Table 3-31 (PRIMARY-READ)</td></tr>
+<tr><td>Crop O2 and CO2 per m2</td><td>wheat 56.0 / 77.0; white potato 32.2 / 45.2; sweet potato 41.1 / 56.5; peanut 35.8 / 49.3; dry bean 30.7 / 42.2; lettuce 7.8 / 10.7; pepper 24.7 / 34.0 g/m2/d</td><td>BVAD Table 4-91</td></tr>
+<tr><td>Harvest index (dry)</td><td>wheat 0.40, white potato 0.70, sweet potato 0.60, peanut 0.25, dry bean 0.40, lettuce 0.90, pepper 0.45</td><td>BVAD Table 4-90</td></tr>
+<tr><td>KSC measured chamber average</td><td>12.03 kg O2/d for P5 (0.676 of BVAD)</td><td>E-005, SRC-37</td></tr>
+<tr><td>Habitat</td><td>8.2 psi (56.5 kPa), 34% O2; volume 1,648 m3 (greenhouse) or 2,648 m3 (with about 1,000 m3 crew habitat [CL])</td><td>REQ-011, E-011</td></tr>
+<tr><td>Materials test level</td><td>NASA evaluates materials at 37% O2 and 8.2 psia</td><td>SRC-94 (NASA NESC TB 26-04)</td></tr>
+</table>
+
+<h2>3. Results</h2>
+<h3>R1: gross crop O2</h3>
+<p>BVAD per-crop 17.80 kg/d; KSC average 12.03 kg/d (0.68 of BVAD); crew need 13.43 kg/d. Both carried as the range.</p>
+
+<h3>R2: net balance (kg/d; negative O2 = shortfall, negative CO2 = crops need more CO2 than the crew breathes out)</h3>
+<table border="1" cellpadding="4">
+<tr><th>Source</th><th>Inedible biomass</th><th>Net O2</th><th>Share of crew O2</th><th>Net CO2</th></tr>
+<tr><td>BVAD</td><td>A stored</td><td><b>+4.38</b></td><td>+33% surplus</td><td>-8.22</td></tr>
+<tr><td>BVAD</td><td>B oxidized</td><td>-6.96</td><td>-52%</td><td>+7.37</td></tr>
+<tr><td>KSC</td><td>A stored</td><td>-1.39</td><td>-10%</td><td>-0.28</td></tr>
+<tr><td>KSC</td><td>B oxidized</td><td>-9.06</td><td>-67%</td><td>+10.26</td></tr>
+</table>
+<p>Only 36% of the crops' O2 comes from the edible part (the P5 crop mix is peanut- and wheat-heavy, and both have low harvest indices).</p>
+
+<h3>R3: verdict</h3>
+<p><b>O2 surplus management required in case BVAD / stored; ECLSS O2 supply required in the other three cases.</b></p>
+
+<h3>R4: fire-safety drift (largest surplus, 4.38 kg/d, no control at all)</h3>
+<table border="1" cellpadding="4">
+<tr><th>Atmosphere volume</th><th>O2 rise per day</th><th>Days to 35%</th><th>Days to 37%</th></tr>
+<tr><td>Greenhouse only, 1,648 m3</td><td>0.24 points</td><td>4.2</td><td>12.6</td></tr>
+<tr><td>With crew habitat, 2,648 m3</td><td>0.15 points</td><td>6.7</td><td>20.2</td></tr>
+</table>
+<p>Verdict: <b>periodic control adequate</b>. Even the worst surplus drifts slowly. Oxygen is a fuel-side hazard, and the habitat already runs O2 control. Leaks and EVA airlock losses also consume O2 and are not counted, so the real drift is slower.</p>
+
+<h3>R5: CO2 supply</h3>
+<p>Crops need more CO2 than the crew provides in the stored cases: 8.22 kg/d (BVAD, 4.2 t over the mission) and 0.28 kg/d (KSC). Verdict: <b>CO2 supply required if inedible biomass is stored</b>. The Moon has no local CO2 source; Mars can draw on its atmosphere.</p>
+
+<h3>R6: share of crew O2 the crops cover</h3>
+<p>Stored: 100% (BVAD), 90% (KSC). Oxidized: 48% (BVAD), 33% (KSC).</p>
+
+<h3>EXPLORATORY (not preregistered): carbon-balanced operation</h3>
+<p>Oxidize just enough inedible biomass that crop CO2 uptake equals crew CO2 output. That is about 53% of inedible biomass at BVAD rates, about 3% at KSC rates. Crops then supply <b>88.1%</b> of crew O2 in both cases (11.8 kg/d), and life support makes up 1.6 kg/d. The figure follows from the two quotients alone: crops make 0.727 kg O2 per kg CO2 fixed, and the crew uses 0.825 kg O2 per kg CO2 exhaled, so 0.727 / 0.825 = 0.88. Because two independent sources converge, this is the most robust O2 number we have. It is still exploratory until preregistered.</p>
+
+<h2>4. What this changes</h2>
+<ul>
+<li>C-120 (gross O2 95 to 136% of crew need) stands as gross production. Its line "crops produce surplus O2 that must be removed" is refined by C-161: a surplus appears only if inedible biomass is stored and BVAD rates hold.</li>
+<li>New C-161 (net balance), C-162 (exploratory carbon-balanced point: about 88% of crew O2, about 1.6 kg/d from life support), C-163 (CO2 shortfall on the Moon if inedible biomass is stored).</li>
+<li>Design implication [CL]: plan to recycle part of the inedible biomass (about half at BVAD rates) to close carbon. That links to waste-loop sizing (OI-22). Size life-support O2 backup for the oxidized case (up to 9 kg/d) for crop-failure resilience.</li>
+<li>OI-23 closed. Fire-safety concern from the food system: none beyond normal O2 control.</li>
+</ul>
+
+<h2>5. Limits</h2>
+<ul>
+<li>Steady-state daily averages: batch harvests, night respiration and crop age are ignored.</li>
+<li>Carbon is split by dry-mass harvest index; peanut oil is carbon-rich, so the edible share may be understated for peanut.</li>
+<li>Crew and food-waste oxidation are not added.</li>
+<li>The crew habitat volume is ASSUMED.</li>
+<li>Leakage and EVA losses are ignored.</li>
+<li>The KSC case scales all crops uniformly.</li>
+<li>Maturity 2.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul>
+<li>SRC-03 BVAD Rev2: Table 3-31, Tables 4-90, 4-91, p.175.</li>
+<li>SRC-94 NASA NESC Technical Bulletin 26-04, Webbings for Use in Elevated Oxygen Environments: https://nasa.gov/centers-and-facilities/nesc/tb-26-04-webbings-for-use-in-elevated-oxygen-environments</li>
+<li>SRC-95 Norcross et al., Evidence Report: Risk of Hypobaric Hypoxia from the Exploration Atmosphere (NTRS 20150021491): https://ntrs.nasa.gov/citations/20150021491</li>
+<li>Upstream: E-005, E-011.</li>
+</ul>
+</body></html>

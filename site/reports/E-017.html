@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-017 Report: Equipment loads at scale and the cost of automation</title></head>
+<body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-017 Report: equipment loads at scale and the cost of automation</h1>
+<p>Project: Mars to Table (Navigator's Log R&amp;D). Date: 2026-11-22. [CL] marks Claude-originated choices. Shielded (S) and unshielded (U) cases both shown, per Christopher.</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li><b>We had been overcounting the growing equipment.</b> Sized for what P5 needs, the controls, UV lamps, nutrient pumps, fans and robots draw about 23 kW, not 71 kW. The earlier number came from copying one small test module's equipment twenty times. With that fixed, the best design draws about 148 kW in total (137 to 202), down from 196 kW. The official design value stays 311 kW until the Earth demonstrator measures it.</li>
+<li><b>Robots pay for themselves.</b> A plausible robot fleet for P5 (about five mobile robots with arms, plus docks and stations, about 2.9 t) costs 4 to 5 t in launch-equivalent mass. The crew time it saves is worth 7 to 20 t. Net gain: about 11 to 17 t on the Moon and 2 to 5 t on Mars.</li>
+<li><b>The catch is space.</b> If the robots need wider aisles (warehouse robots need 2.7 to 3.5 m to pass each other; our aisles are 1 m), the extra shielded room costs more than the crew time saved. The robots must be designed to fit the existing aisles, for example rail-mounted or narrow units.</li>
+<li><b>Break-even.</b> Robots stay worth it up to about 28 kg per m2 of growing area on the Moon and about 10 kg/m2 on Mars; our estimate is about 6 kg/m2.</li>
+</ul>
+
+<h2>1. Frozen instrument</h2>
+<ul>
+<li>inputs_frozen.json SHA-256 ead5dc3fd828ba88ab5b995a8b7249b63f60f91a6b2a08317881d98bafef5f71</li>
+<li>E017_preregistration.md 9d5e63a08fa9dd1d56ba9857e01fa39519e60ab739a52ded62ae3df7a69cfeaf (uploaded to Drive before the run)</li>
+<li>e017_run.py ecf96af797a5c206ca81982ebc8cb11d9e0acd4a7b39615a098be80d8fe4f1a8; E017_results.json 7b9f3e5bbe7bd41a9170b81af3846696c41ff002ac183faed1f4765d440ac642</li>
+<li>check_e017.py a9d30dcb380c956b339216553d2a8e3d2843072b139c6991cf865268cfbc3954 (does not import the run script); E017_check.json 05a3f00e049dea9b294dd42cde470c8479f9002953dd975f772b4890ae5f41b7: ALL MATCH. Ran first time without error.</li>
+</ul>
+
+<h2>2. Inputs</h2>
+<table border="1" cellpadding="4">
+<tr><th>Input</th><th>Value</th><th>Tag / source</th></tr>
+<tr><td>UV-C</td><td>Sized to need 4.76 W/m2 (LAM-GTD computed need); installed 29.8 W/m2</td><td>SRC-61 (EXTRACT-FLAGGED)</td></tr>
+<tr><td>Nutrient delivery</td><td>DLR GHM 7.4 kW for 658 m2; EDEN measured 13.6 W/m2; LAM-GTD 24.3 W/m2</td><td>SRC-72, SRC-56, SRC-61</td></tr>
+<tr><td>Controls and plant health monitoring</td><td>Fixed 900 W [CL]; DLR GHM 5.5 kW for 658 m2; LAM-GTD 38.3 W/m2</td><td>SRC-72, SRC-61</td></tr>
+<tr><td>Mobile robot</td><td>MiR1350: 244 kg, 1,350 kg payload; passing corridor 2.7 to 3.5 m</td><td>VENDOR (SRC-90)</td></tr>
+<tr><td>Robot arm</td><td>UR10e: 33.5 kg, 350 W typical, controller 12 kg</td><td>VENDOR (SRC-91)</td></tr>
+<tr><td>Coverage, duty, infrastructure, docks, spares, aisle widening, AMR power</td><td>see inputs</td><td>ASSUMED [CL]</td></tr>
+<tr><td>Earth plant factory electricity not used for lighting or HVAC</td><td>4%, 10%, 13% in three studies</td><td>SECONDARY (SRC-92 review)</td></tr>
+<tr><td>Crew-time ESM saved by automation</td><td>S2 16.2 t Moon / 7.3 t Mars; S3 20.3 / 9.1</td><td>E-016 R4</td></tr>
+</table>
+
+<h2>3. Results</h2>
+<h3>R1: equipment loads (kW)</h3>
+<table border="1" cellpadding="4">
+<tr><th>Case</th><th>Canopy fans</th><th>UV-C</th><th>Nutrient delivery</th><th>Controls</th><th>TCS internal</th><th>Robots</th><th>Equipment total</th><th>Best-design total</th></tr>
+<tr><td>E-009 (LAM-GTD x20)</td><td>5.9</td><td>13.7</td><td>11.1</td><td>17.6</td><td>3.9</td><td>19.1</td><td>71.3</td><td>196.1</td></tr>
+<tr><td>Low</td><td>0</td><td>2.2</td><td>5.2</td><td>0.9</td><td>3.9</td><td>0.5</td><td>12.7</td><td>137.5</td></tr>
+<tr><td>Nominal</td><td>5.9</td><td>2.2</td><td>6.2</td><td>3.8</td><td>3.9</td><td>1.4</td><td><b>23.4</b></td><td><b>148.2</b></td></tr>
+<tr><td>High</td><td>11.7</td><td>13.7</td><td>11.1</td><td>17.6</td><td>3.9</td><td>19.1</td><td>77.1</td><td>201.9</td></tr>
+</table>
+<p>Verdict: <b>LAM-GTD x20 scaling overstated equipment loads</b> (nominal 23.4 kW = 33% of 71.3). Non-lighting at the revised design is about 39 kW, 0.36 kW per kW of light. That sits between the DLR at-scale greenhouse design (0.25) and E-009 (0.80).</p>
+
+<h3>R2: cross-check against Earth plant factories</h3>
+<p>Equipment other than canopy fans is 12% of total power, inside the 4 to 13% that Earth plant factories spend on things other than lighting and HVAC. Verdict: <b>consistent with Earth plant factories</b> (near the top of the range).</p>
+
+<h3>R3: does automation pay for itself? (nominal, net ESM in t; positive = saves mass)</h3>
+<table border="1" cellpadding="4">
+<tr><th>Crew-time plan</th><th>Option</th><th>Moon fission</th><th>Moon solar + RFC</th><th>Mars</th></tr>
+<tr><td>S2 semi-automated</td><td>S</td><td>+11.4</td><td>+11.1</td><td>+1.9</td></tr>
+<tr><td>S2 semi-automated</td><td>U</td><td>+12.6</td><td>+12.3</td><td>+3.6</td></tr>
+<tr><td>S3 fully automated</td><td>S</td><td>+15.4</td><td>+15.1</td><td>+3.8</td></tr>
+<tr><td>S3 fully automated</td><td>U</td><td>+16.7</td><td>+16.4</td><td>+5.4</td></tr>
+</table>
+<p>Automation cost (nominal: 5 work cells, 2.9 t, 1.4 kW, 10 m3 of docks): S 4.9 / 5.2 / 5.3 t; U 3.6 / 3.9 / 3.7 t. Verdict: <b>automation pays for itself in ESM</b>. The Mars margin is thin (+1.9 t, shielded, S2) because crew time is cheaper there in BVAD's accounting.</p>
+
+<h3>R4: break-even automation mass (kg per m2 of growing area, S2)</h3>
+<table border="1" cellpadding="4">
+<tr><th>Option</th><th>Moon fission</th><th>Moon solar + RFC</th><th>Mars</th></tr>
+<tr><td>S</td><td>28.0</td><td>27.5</td><td>10.0</td></tr>
+<tr><td>U</td><td>30.4</td><td>29.8</td><td>13.1</td></tr>
+</table>
+<p>Nominal automation is 6.3 kg/m2; the high case is 18.9 kg/m2 (above the Mars break-even).</p>
+
+<h3>R5: high case (wider aisles, dense robots, LAM-GTD robot power)</h3>
+<table border="1" cellpadding="4">
+<tr><th>Plan</th><th>Option</th><th>Moon fission</th><th>Moon solar + RFC</th><th>Mars</th></tr>
+<tr><td>S2</td><td>S</td><td>-32.9</td><td>-36.6</td><td>-52.5</td></tr>
+<tr><td>S2</td><td>U</td><td>-0.7</td><td>-4.4</td><td>-10.7</td></tr>
+<tr><td>S3</td><td>S</td><td>-28.8</td><td>-32.6</td><td>-50.7</td></tr>
+<tr><td>S3</td><td>U</td><td>+3.4</td><td>-0.4</td><td>-8.9</td></tr>
+</table>
+<p>Verdict: <b>automation net ESM depends on fitting robots in the existing aisles</b>. Most of the high-case penalty is the 220 m3 of extra growth room for wider aisles. In shielded volume that alone costs 29 t (Moon) to 37 t (Mars). In the low case automation saves 5 to 19 t everywhere. Automation is still required by the crew-time rule whatever its mass cost.</p>
+
+<h3>R6: design values</h3>
+<p>Design nominal stays 310.8 kW (maturity gate). The design target moves from 196.1 to <b>148.2 kW</b> (137.5 to 201.9). Target ESM: S 299 / 328 / 358 t; U 95 / 124 / 93 t (Moon fission / Moon solar + RFC / Mars). Growth system only; add E-015's kitchen and stores for the food-system total. The demonstrator threshold (DV-109, at most 1.00 kW non-lighting per kW of light) is unchanged; the model's prediction falls from 0.80 to 0.36.</p>
+
+<h2>4. What this changes</h2>
+<ul>
+<li>C-135 (196 kW best design) is superseded by C-158 (about 148 kW). Design nominal unchanged at 311 kW.</li>
+<li>New C-159: automation pays for itself in ESM at nominal (net +2 to +17 t), but only if robots fit in the existing 1 m aisles. Design rule [CL]: robots must fit the existing aisles (rail-mounted or narrow units); no aisle widening.</li>
+<li>OI-35 and OI-44 closed. Robot designs for staple harvest (tuber lifting, threshing) remain untested (OI-19, OI-45).</li>
+</ul>
+
+<h2>5. Limits</h2>
+<ul>
+<li>Commercial Earth robots, not space-rated, not designed for staple crops.</li>
+<li>Robot coverage, duty, infrastructure, spares and active power are ASSUMED.</li>
+<li>DLR GHM is a 2017 design, and the LAM-GTD values are EXTRACT-FLAGGED.</li>
+<li>Canopy fans were not re-sourced.</li>
+<li>Robot maintenance time is carried in E-016's x1.25 factor.</li>
+<li>Earth plant factory shares mix climates.</li>
+<li>Maturity 2.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul>
+<li>SRC-90 MiR1350 specifications: https://mobile-industrial-robots.com/ja/products/robots/mir1350/specifications ; https://cdn.elmark.com.pl/34518</li>
+<li>SRC-91 UR10e specifications: https://www.universal-robots.com/manuals/latest/en/datasheets/ur10e/ ; https://cw.fel.cvut.cz/b212/_media/courses/hro/tutorials/hw/ur10e.pdf</li>
+<li>SRC-92 Energy Consumption of Plant Factory with Artificial Light: Challenges and Opportunities (arXiv 2405.09643): https://arxiv.org/pdf/2405.09643</li>
+<li>Upstream: SRC-56 (EDEN), SRC-61 (LAM-GTD), SRC-72 (DLR GHM); E-009, E-013, E-016.</li>
+</ul>
+</body></html>

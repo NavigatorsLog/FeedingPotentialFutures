@@ -1,0 +1,41 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-044 Report</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-044: Research-informed grown half and diet (OI-72, OI-73)</h1>
+<p>Mars to Table, Navigator's Log R&amp;D. Run 2026-11-22. [CL] marks Claude-originated choices. Framing: DR-05 (standalone industry package).</p>
+<h2>Plain-language summary</h2>
+<ul>
+<li>NASA's exploration nutrition standard (JSC-67378) cannot be met as written by a diet that is half grown:
+  <ul>
+  <li>Iron: the lowest any design reaches is about 17 mg, against NASA's cap of 8 mg (and the research report's suggested 12 mg).</li>
+  <li>Calcium and phosphorus: the 1,200 mg calcium ceiling, combined with the rule that phosphorus stay under 1.5 times calcium, clashes with whole grains and potatoes.</li>
+  </ul></li>
+<li>The research changes (part-milled wheat, less sweet potato, oyster mushrooms grown on straw, a fiber cap) still help. At 50% grown food the redesign is slightly cheaper than P8 (87.1 t vs 88.7 t). Fiber falls from 65 to 50 g, sweet potato from 706 to about 400 g a day, and manganese drops below its limit.</li>
+<li>Meeting NASA's calcium band and vitamin C target, while stating the iron and phosphorus conflicts openly, costs only about 1% more ("standard Jy").</li>
+<li>Growing more than half costs about 7% more greenhouse mass for each 2.5 points of grown share.</li>
+<li>The cheapest designs drop grown peanut, beans and kale, and use white potato at its acceptability limit. A real baseline needs minimum amounts of each crop for variety. That is the next step, once you choose the standard and the margin.</li>
+<li>My first run had an error: I left out the food-group minimums that E-032 used, so it returned an unrealistic diet (no vegetables beyond potatoes, sugar at its limit). That run is reported, and the fix is a disclosed amendment.</li>
+</ul>
+<h2>Instrument</h2>
+<p>Frozen before the run and uploaded to Drive first: inputs_frozen.json (hashes in FROZEN_HASHES.txt). Cost: an unmodified copy of the E-032 model. Control C1: P8 cost reproduced at 88.74 t, matching E-032. Composition: SR28. Kale productivity is transferred from BVAD cabbage (flagged). Mushroom is limited to 36% biological efficiency on straw and bran, and its hardware is not costed.</p>
+<h2>Run 1 (preregistered)</h2>
+<ul>
+<li>Standard J (JSC values with the iron cap at 12 mg): INFEASIBLE at 50, 52.5 and 55%. The only blocking constraint is the iron cap; the lowest iron reachable is about 17.0 mg (elastic diagnostic).</li>
+<li>Standard D (the rules' DRI standard): feasible but degenerate. It drops pepper, lettuce, beans and peanut, and uses sugar at the 10% added-sugar limit, because the run omitted the USDA food-group floors E-032 enforced. This is an instrument error, disclosed.</li>
+</ul>
+<h2>Amendment A1 (written after run 1, disclosed): food-group floors added</h2>
+<table border="1" cellpadding="4"><tr><th>Design</th><th>Growth ESM (t)</th><th>Area (m2)</th><th>Lighting (kW)</th><th>Iron (mg)</th><th>Calcium (mg)</th><th>Vitamin C (mg)</th><th>Manganese (mg)</th></tr>
+<tr><td>P8 (E-034 / E-043)</td><td>88.7</td><td>322</td><td>101</td><td>22.1</td><td>1,999</td><td>100</td><td>11.0</td></tr>
+<tr><td>D at 50.0%</td><td>87.1</td><td>298</td><td>122</td><td>18.4</td><td>1283</td><td>92</td><td>9.7</td></tr><tr><td>D at 52.5%</td><td>93.4</td><td>317</td><td>134</td><td>18.4</td><td>1269</td><td>92</td><td>9.6</td></tr><tr><td>D at 55.0%</td><td>99.7</td><td>336</td><td>147</td><td>18.5</td><td>1256</td><td>91</td><td>9.5</td></tr>
+<tr><td>Jy at 50% (exploratory)</td><td>88.3</td><td>300</td><td>124</td><td>19.1</td><td>1200</td><td>125</td><td>9.7</td></tr><tr><td>Jy at 52.5% (exploratory)</td><td>94.5</td><td>319</td><td>136</td><td>19.0</td><td>1200</td><td>125</td><td>9.6</td></tr><tr><td>Jy at 55% (exploratory)</td><td>100.8</td><td>338</td><td>149</td><td>19.0</td><td>1200</td><td>125</td><td>9.4</td></tr>
+</table>
+<p>With the floors in, J stays infeasible, and so does Jx (J without the iron cap). Jx is blocked by the calcium ceiling plus the phosphorus-to-calcium rule (dropping either restores feasibility); phosphorus runs about 2,150 mg, set by the whole-grain and starchy-vegetable floors. Exploratory: the lowest iron any design reaches under the floors is 16.9 to 17.0 mg.</p>
+<p>Indicative Jy design at 52.5% (g per person per day): wheat whole 142, wheat milled 150, white potato 496, sweet potato 358, lettuce 26, pepper 30, mushroom 30, milk powder 60, egg dried 16, salmon 7, beef 28, rice 29, lentils 28, soybean oil 21, olive oil 39, sunflower 12, sugar 50, salt 1. Grown peanut, dry bean and kale drop out (Earth lentils cover legumes), and white potato sits at its habitual-intake cap. Not a baseline as is.</p>
+<h2>Predictions</h2>
+<ul><li>P1 (J feasible at 50%): WRONG. Iron, then calcium with phosphorus, block it.</li><li>P2 (cost rises with grown share): CONFIRMED. +7.2% per 2.5 points under D, and the same under Jy.</li><li>P3 (candidate within 10% of P8): not testable for J; Jy at 52.5% is +6.5%.</li></ul>
+<h2>Controls</h2>
+<p>C1 PASS. N1 (J with iron at most 8 must be infeasible): infeasible. N2 (the E-043 diet must fail J): fails on calcium, vitamin C and iron. P1: check_e044.py recomputes energy, grown share, iron, calcium, phosphorus, vitamin C, fiber and manganese for all six reported designs from the SQLite SR28 build, and checks the floors and caps: PASS.</p>
+<h2>Recommendation [CL] for your decisions</h2>
+<ul><li>OI-73, standard: adopt Jy. That means the rules' DRI plus NASA's calcium band and vitamin C target, with iron (about 19 mg) and the phosphorus ratio (about 1.8) stated openly, with rationale: the 8 mg cap was written for missions under 365 days, and this is plant non-heme iron.</li>
+<li>OI-72, margin: 52.5% grown food (about +6% greenhouse mass vs P8; 319 m2, 136 kW lighting), as a buffer against harvest loss and for grown EVA food.</li>
+<li>Then E-045: finalize P9 with a minimum for every crop, mill and mushroom hardware, re-baseline, and build menu v2 with the research's meal-structure changes.</li></ul>
+<h2>Limits</h2><ul><li>Amendment A1 and the Jy runs came after seeing run 1, so they are exploratory (maturity 1), not confirmatory.</li><li>Mill and mushroom hardware and labor are not costed. Kale productivity is a transfer. Mushroom vitamin D2 is not counted.</li><li>Water boils at about 84 C at 56.5 kPa, so legumes and grains need pressure cooking (ConOps).</li></ul>
+</body></html>

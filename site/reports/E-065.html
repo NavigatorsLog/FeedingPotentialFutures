@@ -1,0 +1,76 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-065 Second essential bus, second fan and Rev P</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-065: second essential bus (DR-16), second air fan (OI-123) and Rev N2 gaps (OI-124)</h1>
+<p>Mars to Table, Navigator's Log R&amp;D. Christopher Blake Head. 2026-11-24. Request: "second essential bus for the rest then proceed" (08:41 PT). [CL] marks Claude-originated choices.</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li>The survival power now comes from two separate essential buses, each with its own transfer switch (new sheet D-210). Each module's paired loads are split one per bus: fan A and coolant pump A on one, fan B and pump B on the other. The controller, heater and nutrient pumps take power from both.</li>
+<li>Each module now has two air fans, so one fan failing no longer cuts air to every cooling coil (OI-123 closed).</li>
+<li>Checked against 43 single failures: none stops any module's cooling, air, control, heat or nutrient flow. The single-bus design it replaces failed 14 of the same checks. An independent recompute agrees.</li>
+<li>Added mass is about 0.17 to 0.49 t (0.1 to 0.4% of the 117.1 t baseline). These are allowances, not sourced figures.</li>
+<li>Blinded hazard review: overheating (H12), loss of main power (H04) and freezing (H25) all MEET.</li>
+<li>Drawings came closest yet. Round 2: 13 and 14 of 14 sheets clean, all 14 comfortable for both reviewers. One reviewer found one gap: the emergency radiator bypass valve has no failure position marked. Still a strict FAIL. Three of four predictions held.</li>
+</ul>
+
+<h2>What was measured, and how it was kept honest</h2>
+<p>Hashed before any result (FROZEN_HASHES_E065.txt):</p>
+<ul>
+<li>the preregistration;</li>
+<li>the single-failure table e065_power.py, with its inputs;</li>
+<li>the decision rule: after any single failure, every module keeps cooling at least equal to its survival heat, plus a fan, its controller, its heater and its nutrient pump.</li>
+</ul>
+<p>Controls:</p>
+<ul>
+<li>The previous single-bus design had to fail; it fails 14 cases.</li>
+<li>A seeded version with both fans on one bus had to fail; it fails 10.</li>
+<li>An independent agent rebuilt the table from the text alone and got the same pass or fail for all three designs, the same failing cases and the same mass range.</li>
+</ul>
+<p>Plain limits:</p>
+<ul>
+<li>Each emergency pump is assumed sized for full flow.</li>
+<li>Mass items are [CL] allowances.</li>
+<li>The backup source BKP-HAB is by others and its capacity is held.</li>
+</ul>
+
+<h2>Hazard review (blinded, OI-107 rule)</h2>
+<table border="1" cellpadding="4">
+<tr><th>Hazard</th><th>Severity</th><th>Status</th><th>Reviewer's most important gap</th></tr>
+<tr><td>H12 overheating</td><td>Catastrophic</td><td>MEETS (6 controls, 4 on the cause)</td><td>Every heat path is enough only once the lights are off, so a second, different way to cut lighting power is wanted (OI-126)</td></tr>
+<tr><td>H04 loss of main power</td><td>Critical</td><td>MEETS (3 controls)</td><td>Backup source capacity and a ride-through supply for the transfer are not defined (OI-128)</td></tr>
+<tr><td>H25 freezing</td><td>Critical</td><td>MEETS (3 controls)</td><td>Line and tank freeze protection independent of the room heater (OI-127)</td></tr>
+</table>
+<p>All three decoys and the seeded undrawn battery claim were rejected. One of my own claims was also rejected, correctly: I said the lights are shed so the survival loads fit the backup supply, but the lights are never on the backup side.</p>
+
+<h2>Drawings</h2>
+<p><b>Round 1 (Rev P):</b> 9 and 9 of 14 clean; 14 and 11 comfortable; decoy 3 of 3 by both.</p>
+<p>Findings, fixed in Rev P2:</p>
+<ul>
+<li>commons loads without a hold number;</li>
+<li>an ambiguous bus rating basis;</li>
+<li>the single emergency radiator (explained as part of the second heat path; banks held);</li>
+<li>the vessel envelope allowance;</li>
+<li>a spine P&amp;ID overclaim;</li>
+<li>contradictory safety-layer wording;</li>
+<li>bioreactor off-gas drawn as an air duct. It now has its own service code OG, a disclosed checker amendment.</li>
+</ul>
+<p><b>Round 2 (Rev P2, two new reviewers):</b> 13 and 14 of 14 clean; 14 and 14 comfortable; decoy 3 of 3 by both. Strict FAIL on one item: TCV-EM-506 has no failure position (OI-125).</p>
+
+<h2>Predictions (logged before running)</h2>
+<ul>
+<li>P1 split passes every single failure, both controls fail: confirmed.</li>
+<li>P2 added mass under 0.5 t: confirmed.</li>
+<li>P3 H12, H04, H25 MEET: confirmed.</li>
+<li>P4 round 1 at least 11 of 14 clean for both: failed (9 and 9). Strict FAIL after the fix round: held.</li>
+</ul>
+
+<h2>Claims</h2>
+<ul>
+<li>C-321: split essential supply survives every single failure.</li>
+<li>C-322: hazards MEET.</li>
+<li>C-323: drawing result.</li>
+<li>C-324: the lights claim rejected.</li>
+</ul>
+
+<h2>Next</h2>
+<p>E-066 life cycle, maintenance and degradation (Christopher, 09:04 PT); then OI-125 to OI-128.</p>
+</body></html>

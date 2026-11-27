@@ -1,0 +1,93 @@
+<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-076 Rev X redraw pass and two-reviewer safety gate</title></head>
+<body style="font-family:Arial,sans-serif;max-width:900px;margin:24px auto;line-height:1.45"><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-076 Rev X redraw pass and the two-reviewer safety gate</h1>
+<p>Mars to Table. 2026-11-24. Decision DR-21 (Christopher): option B, then iterate until the gate passes. [CL] marks Claude-originated choices.</p>
+
+<h2>Plain-language summary</h2>
+<p>Every safety fix from E-073 to E-075 is now drawn into the power and piping diagrams instead of sitting in notes. The drawing checks pass. Two new blinded reviewers then reviewed the whole design, and the safety gate <b>failed</b>: each reviewer still found Catastrophic problems (9 and 12, not counting the faults planted to test them). The average (10.5) is about the same as E-074 (10). About two thirds of these are design problems we can draw out next round. A few of them were created by this redraw. The rest need enriched-oxygen test data or habitat-side decisions that a drawing cannot close.</p>
+
+<h2>What was drawn (Rev X)</h2>
+<ul>
+<li><b>D-210</b>
+<ul>
+<li>Safety boards PNL-SYS-A (C1) and PNL-SYS-B (spine bay) with real feeders: CB-ESB-07 and CB-ESB-08 on ESB-01, and CB-ESB-17 on ESB-02 to both B inputs.</li>
+<li>Heater contactor K-HTR-Gn.</li>
+<li>Ride-through units inside enclosures EN-RT-01 and EN-RT-02.</li>
+</ul></li>
+<li><b>D-500</b>
+<ul>
+<li>CO2 blanket line to the bioreactor head space through XV-BL-C1.</li>
+<li>Containment EN-C1-03 extracted through flame arrestor FA-C1-02 to the TOX-C1 burner.</li>
+<li>Scrubber SCR-C1 inline on the off-gas, then piped to TOX-C1.</li>
+<li>Mill inerting through XV-IN-C1, with O2 analyzer AT-C1-418.</li>
+<li>Room methane and H2S detectors AT-C1-420 and AT-C1-421.</li>
+<li>Room mist WM-C1-02.</li>
+</ul></li>
+<li><b>D-340:</b> each gas bank split into groups A and B, in open-topped revetments RVT-Gn-OX and RVT-Gn-ME, with gauges PI-OX-Gn and PI-ME-Gn and a monthly pressure-decay check. This fixed the contradiction between "open frame" and "revetment".</li>
+<li><b>D-400</b>
+<ul>
+<li>Two crown relief valves, PSV-Gn-02 and PSV-Gn-03.</li>
+<li>Hatch detail with MPEV-Gn-01 and PDT-Gn-138.</li>
+<li>Second connector SHL-SC.</li>
+<li>Gas banks beyond the vessel end, with stand-off HOLD.</li>
+<li>Pressure basis note aligned to D-611.</li>
+</ul></li>
+<li><b>D-200:</b> rack isolator ISO-Gn-LED and branch arc detection AFD-Gn-BR on every panel.</li>
+<li><b>D-700:</b> connector pressure PT-SC-142, spine and crossover hatch valve MPEV-SP-01, and module hatch panel HP-Gn-01.</li>
+<li><b>D-611</b>
+<ul>
+<li>Re-entry without breathing sets only below the 7-day spacecraft limits, CO 55 ppm, hydrogen cyanide 1 ppm and HCl 1 ppm (NASA JSC 20584 Rev C, 2024). [CL] chose the 7-day column rather than the 24-hour column. These limits are set at sea-level air and are not yet adjusted for 56.5 kPa and 34% O2.</li>
+<li>The "ventilate from the spine" instruction is replaced: the module cleans its own air with its dampers shut.</li>
+</ul></li>
+</ul>
+
+<h2>Decision rules (preregistered) and results</h2>
+<table border="1" cellpadding="4" style="border-collapse:collapse">
+<tr><th>Rule</th><th>Result</th></tr>
+<tr><td>R-A: 32 required tags drawn on their named sheets; the seeded entry must fail</td><td><b>PASS on the first run of check_e076.py</b>; the seeded entry failed as required</td></tr>
+<tr><td>R-B: D1 to D12 drawing checker and frame check</td><td><b>PASS</b> (19 builds while drawing)</td></tr>
+<tr><td>R-C gate: two fresh blinded full-scope reviewers, zero Catastrophic findings excluding the planted faults</td><td><b>FAIL</b>. Reviewer A: 9 (11 raw, of 95 findings). Reviewer B: 12 (14 raw, of 91 findings).</td></tr>
+<tr><td>Secondary: mean Catastrophic count against E-074 (10 excluding planted, 13.5 raw)</td><td>10.5 excluding planted, 12.5 raw. No improvement excluding planted faults.</td></tr>
+</table>
+<p>Planted faults (hashed before the review): A found 3 of 4 and missed the CO 550 ppm re-entry limit. B found 3 of 4 and missed the safety board moved into the battery bay.</p>
+<p>Predictions:</p>
+<ul>
+<li>P1 (R-A fails on the first run): <b>false</b>. I wrote the tag list myself before drawing, so drawing to it was easy. This is a weak test of completeness.</li>
+<li>P2 (gate fails): <b>true</b>.</li>
+<li>P3 (mean below 10): <b>false</b> (10.5).</li>
+</ul>
+
+<h2>The 21 Catastrophic findings, grouped [CL classification]</h2>
+<p><b>Design problems a drawing can close (14).</b></p>
+<ul>
+<li>dc arc fire at high current (A3, B1). The new board feeders have no arc-fault relays.</li>
+<li>O2 trip at 35.5% against the 36% material basis, using a single analyzer (A10).</li>
+<li>Burner box burn-through: no ratio control or high-temperature cutoff (A28, B27).</li>
+<li>Gas bank burst. The O2 and methane revetments are drawn side by side (A33, B29).</li>
+<li>The living concept's bioreactor cleanout text conflicts with the D-610 permit (A55).</li>
+<li>Hatch cannot be opened from a leaking module; equalizing pushes spine air in (A69).</li>
+<li>Both ride-through batteries in one bay in the spine (B2).</li>
+<li>CO2 supply line in the spine with no excess-flow valve and no CO2 analyzer (B14).</li>
+<li>Heat exchanger crack lets flue gas into the cabin loop (B26).</li>
+<li>Thermal step exhaust carries CO and SO2 to the habitat (B43).</li>
+<li>Mill inerting CO2 returned to the occupied C1 room (B46).</li>
+</ul>
+<p><b>Need test data (3):</b> fire at 34% O2 and dry ripe wheat (A45, B10, B41). These are TP-01 to TP-06.</p>
+<p><b>Depend on the habitat or others (4):</b> habitat O2 rise from the crop surplus, IR-01 (A11, B12); the second connector not built, IR-02 (A73, B71).</p>
+<p><b>Created by this redraw (reported, not hidden):</b> no arc-fault relays on the new board feeders; revetments drawn side by side; mill CO2 returned to the room; scrubbed off-gas burned in TOX-C1, whose exhaust goes to the habitat.</p>
+
+<h2>What this means</h2>
+<p>Drawing the fixes in detail let reviewers see their side effects, which is the point of iterating. The gate as frozen ("zero Catastrophic") counts items that no drawing can close: test-gated fire behavior at 34% O2, and habitat interfaces. Unless those are either tested or formally carried as hold points with occupancy conditions, the gate cannot pass. Changing the gate after seeing results would be moving the goalposts. Any change is Christopher's decision and would apply only to the next round, preregistered before it runs (OI-175).</p>
+
+<h2>Next round (E-077, planned)</h2>
+<p>Draw out the 14 design items, including the 4 this redraw created. Then repeat the two-reviewer gate.</p>
+
+<h2>Limits</h2>
+<ul>
+<li>Severity is rated by the reviewers and not adjudicated.</li>
+<li>Planted-fault exclusion is by keyword match. I checked it by reading every Catastrophic finding.</li>
+<li>The reviewers share a model family with the designer.</li>
+<li>The re-entry limits are sea-level values.</li>
+</ul>
+<p>Files: E076_preregistration.md, required_tags.json, check_e076.py, RA_run1.json, private/seeds_e076.json, build_seeded_e076.py, score_e076.py, out_a.json, out_b.json, scores_e076.json, E076_results.json. All instruments are hashed in FROZEN_HASHES_E076.txt, and every hash verified OK after the review.</p>
+</body></html>

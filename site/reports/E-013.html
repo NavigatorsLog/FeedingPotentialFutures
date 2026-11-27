@@ -1,0 +1,130 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-013 Report</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-013 Report: Radiation Dose Trade for Shielded, Unshielded and Hybrid Greenhouse Volume</h1>
+<p>Mars to Table, Navigator's Log R&amp;D. Run 2026-11-22. Claude-originated decisions are marked [CL]. As Christopher instructed, both the shielded and unshielded cases are carried and the determination is shown for each.</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li><b>Shielding barely stops cosmic rays.</b> The steady background radiation in space is high-energy cosmic rays. Even thick walls only cut that dose by about 10 to 25%. Shielding does matter a great deal for solar storms, which are rare but intense.</li>
+<li><b>So an unshielded greenhouse costs crew very little extra dose.</b> A plant-care specialist working a full 45 hours a week in an unshielded greenhouse for the whole 500-sol mission picks up about:
+  <ul>
+  <li>28 mSv on the Moon (about 5% of NASA's 600 mSv career limit);</li>
+  <li>14 mSv on Mars (about 2%).</li>
+  </ul>
+  Automation cuts that further.</li>
+<li><b>The condition is solar storms.</b> If the greenhouse isn't shielded, crew need a storm warning and a shielded shelter they can reach in time. That's a design rule, not a show-stopper.</li>
+<li><b>The plants are fine.</b> They get about 0.03 to 0.07 Gy per crop cycle, 15 to 30 times below the level where effects start showing up in tests. Long-term, many-generation effects are still unknown.</li>
+<li><b>Both options, with the determination for each</b> (equivalent launch mass at the 311 kW design power):
+  <table border="1" cellpadding="4">
+  <tr><th>Option</th><th>Moon (nuclear)</th><th>Mars</th><th>Extra crew dose</th><th>Determination</th></tr>
+  <tr><td>Shielded</td><td>328 t</td><td>396 t</td><td>none</td><td>Passes. Most expensive.</td></tr>
+  <tr><td>Unshielded</td><td>124 t</td><td>131 t</td><td>28 mSv Moon, 14 mSv Mars</td><td>Passes the dose rule, with a solar-storm condition. Lowest cost.</td></tr>
+  <tr><td>Hybrid (shielded work aisle)</td><td>187 t</td><td>213 t</td><td>about none (assumed)</td><td>Passes, with a solar-storm condition. Middle cost.</td></tr>
+  </table>
+</li>
+<li><b>A bigger problem surfaced on the Moon.</b> Just living on the lunar surface for 500 sols uses up about the whole 600 mSv career limit at solar-minimum radiation levels, even with everyone always indoors behind shielding. So on the Moon, any extra dose, including the greenhouse's, matters. Crew would need to rotate home partway through. On Mars the surface stay alone uses about half the limit, but the trip there and back adds a lot more.</li>
+</ul>
+
+<h2>1. Frozen before the calculation</h2>
+<ul>
+<li>Preregistration <code>E013_preregistration.md</code>, SHA-256 <code>9ef6cd1b3dad0a6ecc96230012d3beac44d2a8bc69c5cd38356a4e080fb35566</code> (in Drive before the run).</li>
+<li>Inputs <code>inputs_frozen.json</code>, SHA-256 <code>b184ea20b10fdd374a9445bd2c1848116cc3be5308030ec242d05178824efb4b</code>.</li>
+<li>Script <code>e013_run.py</code>, SHA-256 <code>7b3b3590ef545c8621b4629a7b2c8d0ba59d88aae31b832b6721fb6c33a6a899</code>. Results <code>E013_results.json</code> (28b06d35...).</li>
+</ul>
+<p><b>Disclosure:</b> the first execution stopped with a code error before producing any result. The loop treated a "src" label in the input tables as a number. The fix (skip non-numeric keys) changes no number and no rule.</p>
+
+<h2>2. New sources</h2>
+<ul>
+<li><b>Lunar surface:</b> dose equivalent 1,369 µSv/day; absorbed 13.2 µGy/h in silicon. Chang'E 4 LND, far side, solar minimum (Zhang et al. 2020, Sci. Adv.).</li>
+<li><b>Mars surface:</b> GCR dose equivalent 0.67 mSv/day (MSL RAD, Hassler et al. 2014, Science). Cruise to Mars: about 1.84 mSv/day.</li>
+<li><b>NASA-STD-3001</b> (OCHMO-TB-020): career effective dose below 600 mSv; solar storms limited to 250 mSv per event.</li>
+<li><b>GCR shielding:</b>
+  <ul>
+  <li>optimized vehicle shielding reduces exposure by 10 to 15% at 10 to 30 g/cm² (NASA, NTRS 20250006713);</li>
+  <li>about 180 g/cm² of regolith gives about 200 mSv/year, only about 25% below unshielded; more than 4 g/cm² keeps solar-storm doses below the 30-day limits, and 10 g/cm² gives a safety factor of 2 (Matthiä and Berger 2024, Space Weather).</li>
+  </ul>
+</li>
+<li><b>Plants:</b> X-ray hormesis at 1 Gy with decline at higher doses (Planta 2025). Chronic low-dose data are sparse (Caplin 2019; Mousseau and Møller 2020).</li>
+</ul>
+
+<h2>3. Decision rules (as committed)</h2>
+<ul>
+<li><b>R1, baseline surface stay</b> (all time in shielded habitat, 513.75 days):
+  <ul>
+  <li>Moon: 633 / 598 / 528 mSv (s = 0.10 / 0.15 / 0.25), which is 106% / 100% / 88% of the 600 mSv limit.</li>
+  <li>Mars: 310 / 293 / 258 mSv, or 52% / 49% / 43%, before transit.</li>
+  </ul>
+</li>
+<li><b>R2, added specialist dose from an unshielded greenhouse</b> (mSv; 45 / 22.5 / 4.5 h per week):
+  <ul>
+  <li>Moon at s = 0.15: <b>28.3</b> / 14.1 / 2.8. Range across s: 18.8 to 47.1 at 45 h.</li>
+  <li>Mars at s = 0.15: <b>13.8</b> / 6.9 / 1.4. Range: 9.2 to 23.0 at 45 h.</li>
+  </ul>
+  The 60 mSv cap (10% of the limit) is reached only above 95 h/week on the Moon and 195 h/week on Mars. Verdict at both sites: <b>U acceptable for chronic GCR dose</b>.</li>
+<li><b>R3, solar storms</b> (fixed wording): <b>"U and H are allowed only with solar-storm warning, an evacuation procedure, and a shelter of at least 10 g/cm² reachable within the warning time; under S the greenhouse itself can serve as shelter if built to that standard."</b></li>
+<li><b>R4, crops:</b>
+  <ul>
+  <li>Moon: 0.317 mGy/day; Mars: up to 0.67 mGy/day (upper bound).</li>
+  <li>Per 100-day cycle: 0.032 Gy (Moon), 0.067 Gy (Mars).</li>
+  <li>Per mission: 0.16 Gy and 0.34 Gy.</li>
+  </ul>
+  All are below 0.1 Gy per cycle. Verdict: <b>acute crop radiation effects not expected under any option; chronic and multi-generation effects unknown</b>.</li>
+<li><b>R5, ESM</b> (tonnes; Moon fission / Moon solar / Mars):
+  <table border="1" cellpadding="4">
+  <tr><th>Power</th><th>S (shielded)</th><th>U (unshielded)</th><th>H (hybrid)</th></tr>
+  <tr><td>310.8 kW</td><td>328.1 / 389.6 / 396.2</td><td>123.7 / 185.3 / 131.0</td><td>187.1 / 248.7 / 213.2</td></tr>
+  <tr><td>196.1 kW</td><td>307.6 / 346.5 / 369.4</td><td>103.3 / 142.2 / 104.3</td><td>166.7 / 205.5 / 186.5</td></tr>
+  </table>
+  Specialist added dose (nominal): S 0, U 28.3 / 13.8 mSv (Moon / Mars), H 0 (assumed). Ranking: Moon fission is always cheapest. Under U and H, Mars beats Moon solar; under S, Moon solar beats Mars.</li>
+<li><b>R6, determination table</b> (both shielded and unshielded shown):
+  <table border="1" cellpadding="4">
+  <tr><th>Option</th><th>Chronic GCR (R2)</th><th>Solar storms (R3)</th><th>Crops (R4)</th><th>ESM at 310.8 kW (Moon / Mars)</th></tr>
+  <tr><td>S, shielded</td><td>pass</td><td>pass (if built to shelter standard)</td><td>pass</td><td>328 / 396 t</td></tr>
+  <tr><td>U, unshielded</td><td>pass</td><td>condition: warning, evacuation, 10 g/cm² shelter</td><td>pass</td><td><b>124 / 131 t</b></td></tr>
+  <tr><td>H, hybrid</td><td>pass</td><td>condition: warning, evacuation, 10 g/cm² shelter</td><td>pass</td><td>187 / 213 t</td></tr>
+  </table>
+  Lowest-ESM option that passes: <b>U at both sites</b>, recommended to Christopher with the solar-storm condition. Not adopted [CL].</li>
+</ul>
+
+<h2>4. Caveat on the committed rule (reported, not changed)</h2>
+<p>The R2 rule (added dose ≤ 10% of the career limit) does not look at the baseline. R1 shows that on the Moon, at solar-minimum rates, the 500-sol surface stay alone reaches about 100% of the 600 mSv limit. Any additional dose, including 28 mSv from an unshielded greenhouse, would then push a full-duration specialist past the limit.</p>
+<p>So the Moon determination is: <b>U passes the committed rule, but conflicts with the career limit for a full 500-sol stay at solar minimum</b>. The ways out:</p>
+<ul>
+<li>crew rotation, which is needed anyway: no one can stay 500 sols at those rates;</li>
+<li>high automation (90% cuts the added dose to about 3 mSv);</li>
+<li>hybrid.</li>
+</ul>
+<p>On Mars the surface baseline is about 49% of the limit, but transit at about 1.84 mSv/day for a typical round trip uses most of the rest. The same caution applies to every added mSv.</p>
+
+<h2>5. Independent check</h2>
+<p><code>check_e013.py</code> (c7f3d00d...) recomputes the baseline doses, the added specialist doses, the lunar plant dose per cycle, and the hybrid ESM on the Moon. All match. Output: <code>E013_check.json</code>.</p>
+
+<h2>6. What changes</h2>
+<ul>
+<li><b>Both options are now carried in every result:</b> S (shielded) and U (unshielded), plus H (hybrid). Best estimates at the design power, Moon fission / Moon solar / Mars:
+  <ul>
+  <li>S 328 / 390 / 396 t</li>
+  <li>U 124 / 185 / 131 t</li>
+  <li>H 187 / 249 / 213 t</li>
+  </ul>
+</li>
+<li><b>Recommendation for Christopher:</b> U (unshielded greenhouse), with three conditions:
+  <ul>
+  <li>a solar-storm warning and evacuation procedure with a shielded shelter;</li>
+  <li>automation to cut crew greenhouse hours;</li>
+  <li>crew rotation on the Moon.</li>
+  </ul>
+  H is the fallback if a reachable shelter cannot be guaranteed.</li>
+<li><b>New mission-level finding:</b> a 500-sol lunar surface stay at solar minimum uses up the whole career limit by itself. That is outside the greenhouse scope, but it bears on any Moon variant (new open item OI-40).</li>
+</ul>
+
+<h2>7. Limits</h2>
+<ul>
+<li>One measurement per site, at opposite phases of the solar cycle.</li>
+<li>Dose equivalent is used as a proxy for effective dose.</li>
+<li>Shielding factors are model ranges.</li>
+<li>The hybrid dose assumption is unverified.</li>
+<li>Chronic crop effects are unknown.</li>
+<li>The 10% threshold is [CL].</li>
+<li>Maturity 2.</li>
+</ul>
+</body></html>

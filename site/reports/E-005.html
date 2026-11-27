@@ -1,0 +1,123 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-005 Report</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-005 Report: Adding Red Bell Pepper (High Vitamin C) and Strawberry to the E-004 Design</h1>
+<p>Mars to Table, Navigator's Log R&amp;D. Run 2026-11-22. Claude-originated decisions are marked [CL].</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li><b>Pepper fixes the vitamin C problem.</b> About 43 g of raw red pepper per person per day, grown on about 5 m2, closes the gap that sank E-004. The design now fits at normal vegetable portions.</li>
+<li><b>The design gets slightly cheaper:</b> about <b>109 kW and 459 m2</b>, compared with 112 kW for the E-004 workaround that piled on extra vegetables. Fresh food drops to about 790 g per person per day.</li>
+<li><b>The result is sturdy.</b> It holds if pepper yields only half the expected amount, if half the pepper is cooked, and if we use NASA Kennedy's measured crop yields instead of BVAD's.</li>
+<li><b>Strawberries work too.</b> About 97 g per person per day does the same job for slightly less power (108 kW) and adds fruit to the menu.</li>
+<li><b>New block found: protein at the top of NASA's range.</b> At 1.8 g/kg, the crops alone can't be protein-rich enough within normal bean portions. The most they reach is about 1.77 g/kg. There are two easy ways out:
+  <ul>
+  <li>Let bean and vegetable portions go to 2.2 times the pattern.</li>
+  <li>Have the Earth-shipped half of the diet supply the extra protein: about 85 g per person per day, roughly 22% of that half's calories.</li>
+  </ul>
+  At 1.2 g/kg there is no problem at all.</li>
+<li><b>Labor and oxygen still need attention.</b>
+  <ul>
+  <li>Plant care is about 157 hours a week, which is 1.7 times the 90-hour budget or 3.5 times the 45-hour budget.</li>
+  <li>The crops make between 90% and 133% of the crew's oxygen, so a surplus is possible.</li>
+  </ul>
+</li>
+</ul>
+
+<h2>1. Frozen before the run</h2>
+<ul>
+<li>Preregistration <code>E005_preregistration.md</code>, SHA-256 <code>8260d2a3e42f1717a2ba37d9c191aed54da11c01e776f2f98afdecd06b12d0ba</code> (in Drive before the run).</li>
+<li>Inputs <code>inputs_frozen.json</code>, SHA-256 <code>f82d8202870b948d71c6dec66505e03a6e19a584e3b73b63c8a0ad73c5968d0c</code>. The E-004 inputs are carried unchanged.</li>
+<li>Script <code>e005_run.py</code>, SHA-256 <code>ae1aad80d3bfd2d6b026b72a8578fe3430c91981e8a26f89d5c02d29ef74e8e5</code>. It refuses to run if either hash changes.</li>
+<li>Results: <code>E005_results.json</code> (44731856...).</li>
+</ul>
+<p><b>New inputs:</b></p>
+<ul>
+<li><b>Red bell pepper:</b> USDA SR 11821 (MIRROR): 31 kcal, 92.21% water, 127.7 mg vitamin C, 2.1 g fiber per 100 g; 149 g per cup.</li>
+<li><b>Strawberry:</b> USDA SR 09316 (MIRROR): 32 kcal, 90.95% water, 58.8 mg vitamin C.</li>
+<li><b>BVAD yields:</b> pepper 10.43 g dw/m2/d at 27 mol/m2/d (flagged: identical to tomato and cited to a personal communication). Strawberry 7.79 g dw/m2/d at 22 mol/m2/d.</li>
+<li><b>Library B pepper:</b> 0.305 g/mol, from an indoor-farm dwarf chili reaching up to 30 kg fresh per m2 per year at a daily light integral of 21 (ISHS Acta Horticulturae 1369_4, abstract). This is TRANSFER and EXTRACT-FLAGGED.</li>
+<li><b>Eating raw:</b> 100% retention [CL].</li>
+</ul>
+
+<h2>2. Preregistered results (as they landed)</h2>
+<table border="1" cellpadding="4">
+<tr><th>Arm</th><th>Result</th><th>kW</th><th>m2</th><th>Fresh g/person/d</th><th>Crop mix (share of grown kcal)</th></tr>
+<tr><td>P5: E-004 primary + pepper (protein 1.2, ceiling 2.0x)</td><td>Feasible</td><td>108.8</td><td>459</td><td>790</td><td>peanut 33.3%, wheat 30.5%, sweet potato 14.0%, dry bean 12.7%, potato 8.1%, pepper 0.9%, lettuce 0.5%</td></tr>
+<tr><td>P5 at protein 1.8</td><td><b>Infeasible</b></td><td colspan="3">Drop test restores feasibility by removing any one of: energy, protein floor, dark green, red/orange or beans/peas group</td><td></td></tr>
+<tr><td>P5 Library B</td><td>Feasible</td><td>117.3</td><td>510</td><td>790</td><td>same mix</td></tr>
+<tr><td>P5 Library B at protein 1.8</td><td>Infeasible</td><td colspan="3">same drop-test result</td><td></td></tr>
+<tr><td>S: strawberry, no pepper</td><td>Feasible</td><td>107.6</td><td>453</td><td>848</td><td>peanut 30.2%, wheat 30.5%, sweet potato 16.2%, dry bean 12.7%, potato 8.1%, strawberry 2.0%</td></tr>
+<tr><td>PS: pepper + strawberry</td><td>Feasible</td><td>107.6</td><td>453</td><td>848</td><td>same as S (the solver drops pepper)</td></tr>
+<tr><td>Pepper yield x0.5</td><td>Feasible</td><td>109.5</td><td>464</td><td>790</td><td></td></tr>
+<tr><td>Pepper vitamin C x0.5 (cooked bound)</td><td>Feasible</td><td>110.0</td><td>468</td><td>798</td><td>pepper 1.8%</td></tr>
+<tr><td>Both x0.5</td><td>Feasible</td><td>111.4</td><td>478</td><td>798</td><td></td></tr>
+<tr><td>TGA P95 (potato limit 70 g)</td><td>Feasible</td><td>111.5</td><td>478</td><td>714</td><td></td></tr>
+<tr><td>G2: all grains grown</td><td>Feasible</td><td>145.8</td><td>410</td><td>742</td><td>wheat 61.1%</td></tr>
+<tr><td>LED 2.5 / 3.4 / 4.1 umol/J</td><td>Feasible</td><td>117.5 / 86.4 / 71.6</td><td>459</td><td>790</td><td></td></tr>
+<tr><td>Vegetable ceiling 1.5x / 3.0x</td><td>Feasible</td><td>112.5 / 103.5</td><td>476 / 422</td><td>713 / 890</td><td></td></tr>
+</table>
+
+<h3>Decision rules</h3>
+<ul>
+<li><b>R1, feasibility:</b> P5 is feasible; P5 at protein 1.8 is not. Under the rule's wording the verdict is <b>"not resolved"</b>. The vitamin C block is resolved, and a separate protein-density block appears at the top of the band (see R10 and X1 to X3).</li>
+<li><b>R2, cost:</b> 108.8 kW is below 112.1 kW. <b>Adding pepper beats raising vegetable portions.</b></li>
+<li><b>R3, protein cost across the band:</b> not computable as preregistered, because 1.8 is infeasible.</li>
+<li><b>R4, library:</b> kW(B)/kW(A) = 1.079, with the same top two crops (peanut, wheat). <b>Robust.</b></li>
+<li><b>R5, pepper yield:</b> +0.6% at half yield. <b>Robust to pepper yield.</b> The borrowed BVAD pepper number does not matter for this design.</li>
+<li><b>R6, cooking:</b> the cooked bounding case is feasible, and so is the case combined with half yield.</li>
+<li><b>R7, crew time:</b> 157 h/week of plant care.
+  <ul>
+  <li>Automation factor 1.74 at 90 h/week: <b>needs automation</b>.</li>
+  <li>Automation factor 3.49 at 45 h/week: <b>co-equal driver</b>.</li>
+  </ul>
+</li>
+<li><b>R8, O2:</b> crops make 12.0 to 17.8 kg/d against a crew need of 13.4, a ratio of 0.90 to 1.33. <b>Possible O2 surplus</b> (OI-23).</li>
+<li><b>R9, fruit:</b> strawberry alone is feasible. PS minus P5 is -1.2 kW.</li>
+<li><b>R10, protein 1.8:</b> the drop test points to the legume ceiling. Protein-dense crops (dry bean, soybean) are capped by the beans/peas group at 2.0x the pattern.</li>
+</ul>
+
+<h2>3. Exploratory (designed after seeing the result)</h2>
+<p>Script <code>explore_e005.py</code> (f03e0ff3...), output <code>E005_exploratory.json</code> (3d07d8f8...).</p>
+<ul>
+<li><b>X1:</b> the highest protein the crops can carry pro rata at 2.0x is <b>1.77 g/kg</b>, in both libraries.</li>
+<li><b>X2:</b> protein 1.8 becomes feasible at a vegetable ceiling of <b>2.21x</b>.</li>
+<li><b>X3:</b> if the crops stay at the P5 design, they supply 62.8 g protein per person per day. Reaching 1.8 g/kg (147.6 g) then needs the Earth half to supply 84.8 g. That is 22.4% of the Earth half's 1,518 kcal, within the 35% ceiling. [CL] This is the simpler route: high-protein stored foods are ordinary.</li>
+<li><b>X4, quantities in P5 (g per person per day):</b> potato 160 (at the glycoalkaloid limit), sweet potato 246, wheat 142, peanut 89, dry bean 58, lettuce 51, pepper 43. Vitamin C lands at exactly 90 mg (binding).</li>
+<li><b>X4, area by crop:</b> peanut uses about 222 of the 459 m2. Peanut is the largest area cost and the next design lever.</li>
+<li><b>Strawberry option:</b> 97 g per person per day, 0.64 cup-eq of fruit.</li>
+</ul>
+
+<h2>4. Bridges (P5)</h2>
+<table border="1" cellpadding="4">
+<tr><th>Flow</th><th>KSC chamber average</th><th>BVAD per crop</th><th>Crew</th></tr>
+<tr><td>O2 (kg/d)</td><td>12.0</td><td>17.8</td><td>13.4 needed</td></tr>
+<tr><td>Transpired water (t/d)</td><td>1.82</td><td>2.12</td><td>n/a</td></tr>
+</table>
+
+<h2>5. Independent check</h2>
+<p><code>check_e005.py</code> (93554fd9...) does not import the solver. It recomputes every constraint, the lighting power and the area from <code>inputs_frozen.json</code>. All constraints pass, and power matches the solver:</p>
+<ul>
+<li>P5: 108.76 kW</li>
+<li>P5 Library B: 117.32 kW</li>
+<li>S: 107.60 kW</li>
+</ul>
+<p>Output: <code>E005_check.json</code>.</p>
+
+<h2>6. What changes</h2>
+<ul>
+<li>C-114 (the crop set cannot meet vitamin C) is <b>resolved by adding pepper or strawberry</b>. It stays true for the original 8-crop list.</li>
+<li>The new baseline candidate for the grown half is P5: 108.8 kW, 459 m2, 8 crops with pepper. The maturity is 3 for the preregistered result, independently re-scored.</li>
+<li>Protein: REQ-018 is met at 1.2 g/kg by the crops alone. At 1.8 g/kg, the design must either let the Earth half supply about 85 g/person/day or raise vegetable portions to 2.2x.</li>
+<li>Peanut, at about 48% of the area, is the largest lever for cutting area and labor.</li>
+</ul>
+
+<h2>7. Limits</h2>
+<ul>
+<li>Lighting only.</li>
+<li>The pepper yield is borrowed (BVAD) or transferred from chili, though the result is insensitive to it.</li>
+<li>Composition values are MIRROR.</li>
+<li>TGA is SECONDARY.</li>
+<li>The labor rate is TRANSFER from salad crops.</li>
+<li>The 40% cap and vegetable ceiling are ASSUMED.</li>
+<li>No fruit-group floor is imposed, and strawberry is not bounded by any group ceiling.</li>
+</ul>
+</body></html>

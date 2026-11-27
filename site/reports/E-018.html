@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-018 Report: Staple-crop labor factor</title></head>
+<body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-018 Report: staple-crop labor factor and the crew-time verdicts</h1>
+<p>Project: Mars to Table (Navigator's Log R&amp;D). Date: 2026-11-22. [CL] marks Claude-originated choices.</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li><b>My guess held up.</b> In E-016 I assumed staple crops (wheat, potatoes, peanuts, beans) take twice the labor per kg of lettuce. Real analog data says about 2.3 times (range 2.3 to 2.9). That comes from comparing the Russian BIOS-3 wheat greenhouse with the EDEN ISS and Mars Desert Research Station vegetable greenhouses, then correcting for how much food each square meter yields.</li>
+<li><b>The 90-hour budget still works.</b> With the sourced number, semi-automated plant care plus a school-style kitchen comes to about 72 h/week (82 at the worst ratio). Staple labor would have to be 3.5 times lettuce before the plan breaks.</li>
+<li><b>The 45-hour budget is on a knife edge.</b> Full automation fits at the nominal ratio (43 h) but not at the worst one (47 h). The tipping point is 2.6 times.</li>
+<li><b>Robots for staple jobs are the real gap.</b> A rail-mounted harvesting robot (DLR's EVE) already works as fast as the quickest human crews in a lab test, but only on tomatoes and with a 58% success rate. Nobody has measured a robot threshing wheat, lifting potatoes or harvesting peanuts.</li>
+</ul>
+
+<h2>1. Frozen instrument</h2>
+<ul>
+<li>inputs_frozen.json SHA-256 998066cce225ac3981244ae35a8335ac31d9bb575726ecbfc97d642389f10562</li>
+<li>E018_preregistration.md 204441205a6802c9f1e489c0a0c8ff15ca74eeedd0525fdf69283d52af19a554 (uploaded to Drive before the run)</li>
+<li>e018_run.py e7886e63cfea5c3b2aa332e8f27dc5a4ffee3800d0c2315468e23d5bc1ded356; E018_results.json 64e0fce537929aa60bdada743654ba8571a119c40ec18c5faf06f2724d02e463</li>
+<li>check_e018.py 5c2fc35bb2aefa3fb5bb56c6d83c352bcae7a3c82bf06c84875f86fe3d7d7e80 (does not import the run script); E018_check.json 0b90ba6a3a5e8deff287243baf85f24e405485957d29c4be0b14c27d84a57353: ALL MATCH. Ran first time without error.</li>
+</ul>
+
+<h2>2. Inputs</h2>
+<table border="1" cellpadding="4">
+<tr><th>Analog</th><th>Crew time (min per m2 per day)</th><th>Area (m2)</th><th>Crops</th><th>Used</th></tr>
+<tr><td>BIOS-3</td><td>16 (about 600 min/day)</td><td>37.5</td><td>staple, wheat-dominated</td><td>staple reference</td></tr>
+<tr><td>EDEN ISS</td><td>11.5 (143 min/day)</td><td>12.5</td><td>vegetables, salad</td><td>vegetable reference (nominal)</td></tr>
+<tr><td>MDRS</td><td>9 (45 min/day)</td><td>5</td><td>vegetables</td><td>vegetable reference (high)</td></tr>
+<tr><td>HI-SEAS II, ILMAH, ISS Veggie</td><td>31.2, 24, 21.5</td><td>0.5, 0.5, 0.13</td><td>vegetables, salad</td><td>excluded (under 5 m2) [CL]</td></tr>
+<tr><td>EVE robot (harvest only)</td><td>11.6; success 58.3%</td><td>0.78</td><td>artificial tomatoes</td><td>automation evidence</td></tr>
+</table>
+<p>All crew-time values as compiled by Prince et al. 2024 (DLR, IAC; SRC-93). Productivity: EDEN 2019 110 kg on 12.5 m2 over 209 days = 42.1 g/m2/day (SRC-88); P5 25.8 g/m2/day (E-005).</p>
+
+<h2>3. Results</h2>
+<h3>R1: sourced staple factor</h3>
+<p>Per-area labor ratio BIOS-3 / EDEN = 1.39; productivity ratio EDEN / P5 = 1.63; staple factor per kg = <b>2.27</b>. Verdict: <b>x2 staple factor supported</b> (inside 1.5 to 2.5).</p>
+
+<h3>R2: range across vegetable analogs</h3>
+<p>EDEN-based 2.27; MDRS-based 2.90. Range 2.27 to 2.90.</p>
+
+<h3>R3: crew-time scenarios recomputed (h/week)</h3>
+<table border="1" cellpadding="4">
+<tr><th>Staple factor</th><th>S2 semi-automated + 8 MPLH kitchen</th><th>Status</th><th>S3 fully automated + 10 MPLH</th><th>Status</th></tr>
+<tr><td>2.00 (E-016 assumed)</td><td>68.4</td><td>fits 90</td><td>42.1</td><td>fits 45</td></tr>
+<tr><td>2.27 (sourced, EDEN)</td><td><b>72.4</b></td><td>fits 90</td><td><b>43.4</b></td><td>fits 45</td></tr>
+<tr><td>2.90 (sourced, MDRS)</td><td>81.8</td><td>fits 90</td><td>46.5</td><td>fits 90 only</td></tr>
+</table>
+<p>Verdict: <b>90 h verdict robust to the staple factor</b>. The 45 h result holds at the nominal factor but not the high one.</p>
+
+<h3>R4: break-even staple factors</h3>
+<p>S2 reaches 90 h at a factor of 3.46. S3 reaches 45 h at 2.59. The sourced range (2.27 to 2.90) sits well inside the first and straddles the second.</p>
+
+<h3>R5: automation evidence for staple tasks</h3>
+<p>DLR's rail-mounted EVE robot harvested at 11.6 min per m2 per day in a lab test with artificial tomatoes, matching the fastest crews (9 to 11.5), with 58.3% success. It runs on rails along the racks, so it fits the narrow-aisle design rule (C-159). No measured robot rate exists for threshing, tuber lifting, washing or peanut harvest.</p>
+
+<h2>4. What this changes</h2>
+<ul>
+<li>The x2 staple factor moves from ASSUMED to sourced (2.27, range 2.27 to 2.90). New C-160.</li>
+<li>C-156 stands, with numbers refined: about 72 h/week for the 90 h path (was 68), and the 45 h path rated fragile (fits at 2.27, fails at 2.90).</li>
+<li>OI-19 partly closed (one staple analog found; per-crop data for potato, peanut and bean still missing). OI-45 stays open: staple-task robots are unmeasured.</li>
+</ul>
+
+<h2>5. Limits</h2>
+<ul>
+<li>One staple analog. The BIOS-3 figure is a single compiled number that may include tasks beyond plant care, and BIOS-3's crops differ from P5's.</li>
+<li>EDEN's productivity is salad-heavy, and MDRS productivity is unknown (EDEN's was used).</li>
+<li>The per-area ratio assumes fixed overhead cancels between analogs of 5 to 40 m2.</li>
+<li>The lettuce-factory labor base is unchanged from E-016 (VENDOR).</li>
+<li>Maturity 2.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul>
+<li>SRC-93 Prince, Friedl, Kluepfel et al. 2024, Preliminary Study on how an Autonomous Robotic System can impact the Crew Time during Plant Cultivation on the Lunar Surface (IAC-24, DLR): https://elib.dlr.de/210298/1/IAC24_manuscript_Autonomous_Robotic_System_Plant_Cultivation_Luna_Surface_author_version.pdf</li>
+<li>SRC-88 Zeidler et al. 2021 (EDEN ISS productivity and crew time).</li>
+<li>Upstream: E-005, E-016.</li>
+</ul>
+</body></html>

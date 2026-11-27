@@ -1,0 +1,167 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-066 Life cycle, maintenance and degradation</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-066: life cycle, spares, replacement impact and degradation (Rev P)</h1>
+<p>Mars to Table, Navigator's Log R&amp;D. Christopher Blake Head. 2026-11-24.</p>
+<p>Request (09:04 PT): project the life cycles of structures and components; work out what each replacement does to everything else, how it is done, and how it affects the established crop cycle; define which parts are consumable and which are repairable; map how degradation spreads; and prepare preventive and corrective steps.</p>
+<p>[CL] marks Claude-originated choices. The working plan is in the companion Lifecycle and Maintenance Plan v1. The full register is in the Component Register Sheet.</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li><b>What the system contains:</b> 58 kinds of part, about 1,150 units, in four classes:
+  <ul>
+  <li>11 consumable kinds: filters, lamps, electrodes, seals, root media;</li>
+  <li>19 repairable units, swapped and then fixed on the bench;</li>
+  <li>21 swap-and-discard items: sensors, sealed electronics, breakers;</li>
+  <li>7 structures that last the mission and are repaired in place.</li>
+  </ul></li>
+<li><b>Spares:</b> covering the survival functions with 95% confidence over 500 sols takes about 1.3 t of spares. Bench repair saves about 0.23 t compared with swap and discard. If the pumps and fans fail 8 times more often, as one ISS pump assembly did, the spares come to 1.56 t.</li>
+<li><b>Repairs:</b> expect about 52 repairs in the mission. Two thirds of them are LED drivers, which are quick 45-minute swaps that darken one light.</li>
+<li><b>Three single-point gaps, each needing a design change:</b>
+  <ul>
+  <li>the module controller: Rev P does not show that fans and pumps keep running if it stops;</li>
+  <li>the cooling coil body: replacing it removes all module cooling;</li>
+  <li>the single nutrient pump: a 4-hour swap exceeds the roots' tolerance of about 2 hours.</li>
+  </ul></li>
+<li><b>Crew time:</b> maintenance comes to about 11 crew hours per week. That fits the 90-hour plan (17 h spare) but not the 45-hour plan (1.6 h spare). If inspections are made frequent enough to catch wear in time, the total rises to about 19 h per week, more than the 90-hour plan's spare. Wear watching therefore has to be mostly automatic sensors, not crew rounds.</li>
+<li><b>Crop cycle:</b> equipment outages cost almost nothing: about 0.01 points of grown share expected, 0.04 points at the 99th percentile. The real threat is a root disease that forces one module to be sanitized and replanted. That costs 0.8 to 3.0 points, more than the 0.7-point margin, so an Earth food reserve of about 0.05 to 0.17 t per replant is worth carrying. Losing the biggest module halfway through the mission would need about 0.6 t.</li>
+<li><b>Degradation:</b> the worst mechanisms are gas analyzer drift (O2 and CO2), dust on the emergency radiator, coil fouling, and biofilm in the lines.</li>
+<li><b>Review:</b> the blinded reviewer caught all 3 planted errors and found 17 real issues, all accepted. The most useful finding: my inspection intervals were longer than the warning time for most wear mechanisms. My preregistered rule did not test this, so the reviewer showed the rule was too weak. The independent recompute matched every number. All 6 predictions held.</li>
+</ul>
+
+<h2>What was measured, and how it was kept honest</h2>
+<ul>
+<li><b>The instrument:</b> a component register built from the Rev P drawings, plus a constant-failure-rate life model. ISS experience supports the constant rate.</li>
+<li><b>Frozen before the run:</b> the register, the sources, the degradation map, the model and the preregistration were hashed (FROZEN_HASHES_E066.txt).</li>
+<li><b>Failure-rate sources:</b> US nuclear industry average data (INL component data sheets), LED fixture data sheets (Philips, Current), ISS ECLSS experience (Owens and de Weck, ICES-2018-198; the ISS PPA paper), sensor data sheets, and Mars dust records (Lorenz et al. 2021). Every other figure is marked [CL].</li>
+<li><b>Decision rules R1 to R6</b> were fixed in advance, as were the controls:
+  <ul>
+  <li>K1: two seeded register errors. Both were flagged.</li>
+  <li>K2: the old single-bus design. It fails.</li>
+  <li>K3: zero spares. The POS is 0.00075, so it fails.</li>
+  </ul></li>
+<li><b>Independent recompute:</b> an agent worked from the text alone and agreed on every figure.</li>
+<li><b>Blinded review:</b> a reviewer judged the register with 3 planted decoys and caught all 3.</li>
+</ul>
+<p><b>Disclosed gaps:</b></p>
+<ul>
+<li>The method constants (bench turnaround 168 h, unrepairable share 20%, kit fractions, preventive task list) were set in the frozen code but not written in the preregistration text.</li>
+<li>The preregistration text divides dark days by 500, while the code divides by 513.7 days. The effect on R5 is about 3%.</li>
+</ul>
+
+<h2>Results against the rules</h2>
+<table border="1" cellpadding="4">
+<tr><th>Rule</th><th>Result</th><th>Verdict</th></tr>
+<tr><td>R1 completeness</td><td>58 lines, 0 missing fields, 0 sanity flags; K1 caught both seeded lines</td><td>PASS</td></tr>
+<tr><td>R2 spares</td><td>The POS for survival lines reaches at least 0.95 only at 99.9% per line: POS 0.992, 1,296 kg. At 99% per line the POS is 0.896 (1,064 kg); at 95%, 0.585 (792 kg). Swap and discard only: 1,529 kg. Rotating parts at 8 times the rate: 1,562 kg.</td><td>PASS at 99.9%</td></tr>
+<tr><td>R3 single replacement</td><td>3 items fail: CTL-Gn controller, HX-Gn coil body, P-NS-Gn nutrient pump. K2: the single-bus design also fails.</td><td>FAIL (3)</td></tr>
+<tr><td>R4 crew time</td><td>11.05 h per week: corrective 0.95, bench 0.49, consumables 1.33, preventive 8.28</td><td>PASS nominal (17.4 h slack); FAIL conservative (1.6 h)</td></tr>
+<tr><td>R5 crop cycle</td><td>Expected 0.012 points, p99 0.042, p99.9 0.13; shell breaches are the largest share</td><td>PASS</td></tr>
+<tr><td>R6 degradation</td><td>Frozen rule: 19 of 20 pass; D18 (radiation upsets) has no warning. Amended rule, which also requires the inspection interval to be shorter than the warning lead: 11 of 20 fail.</td><td>FAIL (amended)</td></tr>
+</table>
+
+<h2>Where the failures come from</h2>
+<ul>
+<li><b>Expected repairs over the mission (about 52):</b>
+  <ul>
+  <li>LED drivers 34.0;</li>
+  <li>robots 3.7;</li>
+  <li>LED boards 3.4;</li>
+  <li>solenoid valves 1.8;</li>
+  <li>dosing pumps 1.5;</li>
+  <li>fans 1.2;</li>
+  <li>converters 0.9.</li>
+  </ul></li>
+<li><b>Spares mass leaders:</b>
+  <ul>
+  <li>root media 191 kg, which falls to 43 kg if the media are washed and reused (decision, OI-136);</li>
+  <li>LED drivers 170 kg;</li>
+  <li>robot parts 155 kg;</li>
+  <li>one spare coil 78 kg;</li>
+  <li>converters 68 kg;</li>
+  <li>charcoal beds 60 kg.</li>
+  </ul></li>
+<li><b>After the review amendments</b> (spares per part number, emergency pump starts, hatch latch wear, media reuse), the spares come to about 1.24 t. Without media reuse they are about 1.37 t.</li>
+</ul>
+
+<h2>Replacement impact and the crop cycle</h2>
+<ul>
+<li><b>Single-unit swaps of redundant parts</b> stop no survival function, thanks to DR-16's split buses and the paired fans, pumps and analyzers. Lights may be reduced to what one half loop can carry.</li>
+<li><b>The three gaps:</b>
+  <ul>
+  <li>Controller: give CTL-Gn hardwired fail-on outputs, so that fans and coolant pumps run at a fixed speed when it stops (OI-129).</li>
+  <li>Coil: put section E in its own body, or state an outage limit with lights off (OI-130).</li>
+  <li>Nutrient pump: add a second pump in parallel, about 8 kg, or keep a pre-primed spare that can be swapped in under 1 hour (OI-131).</li>
+  </ul></li>
+<li><b>Structures:</b> each one has a contingency procedure, and each takes a module or a route out of service:
+  <ul>
+  <li>shell breach: crew out, patch, repressurize; if it cannot be patched, the module is lost;</li>
+  <li>spine segment: isolate it and route through O4;</li>
+  <li>hatch: repair it only with the module empty or the second route clear;</li>
+  <li>tanks: move the solution to a bladder;</li>
+  <li>radiator panel: isolate it while TCS-HAB carries the heat;</li>
+  <li>racks: replace tray by tray at harvest.</li>
+  </ul></li>
+<li><b>An established cycle</b> (weekly staggered planting) absorbs short outages. Darkness of up to 10 days costs only those production days (C-260). A module replant costs about 75 days of that module's production [CL]: G1 0.79, G2 0.80, G3 2.83, G4 2.99 points.</li>
+</ul>
+
+<h2>Degradation map (top of the list)</h2>
+<ul>
+<li>D10, gas analyzer drift: L × C = 25. Paired analyzers do not catch common drift. Check against reference gas every 14 days, or add a diverse reference.</li>
+<li>D14, radiator dust: 20. Monthly test run and cleaning.</li>
+<li>D6, coil fouling: 16. Prefilter, quarterly cleaning, trend the approach temperature.</li>
+<li>D7, line biofilm: 16. UV, filters, flush between cycles.</li>
+<li>D1, LED dimming: 15. About 3.7% over the mission on the L90B50 25,000 h basis, so design in 5% of drive headroom.</li>
+<li>D15, hatch seals: 15. Monthly inspection; replace only with the module empty.</li>
+<li>D17, connector arcing: 15. Continuous connector temperature monitoring.</li>
+<li>D8, root disease: 12. Separate loops per module; check roots every 2 days.</li>
+<li>D18, radiation upsets: 12. There is no warning sign, so it needs radiation-tolerant controllers or a hot standby (OI-137).</li>
+</ul>
+<p>The cascade graph is dense: nearly every mechanism can reach 16 or 17 of the 17 function nodes. Reach therefore does not separate the mechanisms. The ranking rests on L × C, and the reach measure needs path weights in a later study.</p>
+
+<h2>Blinded review</h2>
+<p>The reviewer caught all 3 decoys: the prefilter classed as structure, the hatch seal job with crew inside, and too few clips. It found 17 real issues, all accepted. They are carried as open items OI-129 to OI-137:</p>
+<ul>
+<li>the controller's fail state;</li>
+<li>the emergency pump's spares did not follow from its own start rate (now 2 spares);</li>
+<li>spares were pooled across different part numbers;</li>
+<li>hatch latch wear;</li>
+<li>the dual-fed loads need both feeds isolated before work;</li>
+<li>live work on the diode-OR jumper;</li>
+<li>the shell repair entry rule;</li>
+<li>which modules lose their second route when a spine segment is isolated;</li>
+<li>the TK-EM-01 repair needs TCS-HAB healthy;</li>
+<li>the watch during a CW-SW bypass belongs on the bypassed loop;</li>
+<li>proof-test intervals for latent failures (smoke detectors, K-LED, AFD, WDT, SIS);</li>
+<li>detecting a micro-leak while the module is open to the habitat;</li>
+<li>media reuse or discard;</li>
+<li>the inspection intervals.</li>
+</ul>
+
+<h2>Predictions</h2>
+<ul>
+<li>P1, spares 1 to 3 t: confirmed (1.30 t).</li>
+<li>P2, LED drivers above 40% of repairs: confirmed (65%).</li>
+<li>P3, crew time fits nominal, not conservative: confirmed.</li>
+<li>P4, at least 2 single-hardware gaps: confirmed (3).</li>
+<li>P5, crop loss passes: confirmed.</li>
+<li>P6, controls behave: confirmed.</li>
+</ul>
+<p>The miss that matters came from the reviewer, not the predictions: the frozen R6 rule was too weak.</p>
+
+<h2>Claims</h2>
+<ul>
+<li>C-325: spares mass.</li>
+<li>C-326: repair count and driver share.</li>
+<li>C-327: single-hardware gaps.</li>
+<li>C-328: crew time and monitoring.</li>
+<li>C-329: crop cycle and the Earth reserve.</li>
+<li>C-330: degradation ranking and the amended rule.</li>
+</ul>
+
+<h2>Limits</h2>
+<ul>
+<li>The rates come from Earth industry, not space hardware.</li>
+<li>Masses and crew hours are mostly [CL].</li>
+<li>The study covers the food system only.</li>
+<li>Desk study, maturity 1. A hardware life test (DV-109 module) is the next step up.</li>
+</ul>
+</body></html>

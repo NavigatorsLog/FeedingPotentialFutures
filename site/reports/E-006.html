@@ -1,0 +1,127 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-006 Report</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-006 Report: Whole Growth System Sizing and Site Equivalent System Mass (Earth, Moon, Mars)</h1>
+<p>Mars to Table, Navigator's Log R&amp;D. Run 2026-11-22. Claude-originated decisions are marked [CL].</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li><b>The lights are only about a third of the power.</b> Fans and pumps add about twice as much again. The whole growing system for the E-005 design draws about <b>311 kW</b>: 109 kW for lights and 202 kW for air movement and root-zone systems. That is about three lunar reactors' worth (100 kW each).</li>
+<li><b>This matches a real greenhouse.</b> Per square meter, it comes to 0.68 kW, close to the 0.8 kW measured at the Antarctic test greenhouse. So the bigger number is believable.</li>
+<li><b>The system's size, for the rules:</b>
+  <ul>
+  <li>about 47 tonnes of equipment and plants</li>
+  <li>about 590 m3 of pressurized space</li>
+  <li>about 2,700 MWh of electricity a year</li>
+  </ul>
+</li>
+<li><b>Launch cost in "equivalent mass"</b> (NASA's way of pricing power, cooling, space and crew time as mass):
+  <ul>
+  <li>Moon on nuclear power: about 200 tonnes</li>
+  <li>Mars: about 230 tonnes</li>
+  <li>Moon on solar with fuel-cell storage for the lunar night: about 260 tonnes (31% more)</li>
+  </ul>
+  On the Moon and Mars, the biggest single cost is <b>pressurized volume</b>, not power.</li>
+<li><b>Labor gets a second opinion.</b> NASA's own planning figure gives about 115 hours a week of plant care: 1.3 times the 90-hour budget, or 2.6 times the 45-hour budget. The greenhouse-measured rate gives 157 hours. So automation is needed under every reading.</li>
+<li><b>The most uncertain number is the fan and pump power.</b> It comes from a 1999 NASA chamber design built around hot sodium lamps. With LED lighting it is probably lower. Halving it drops total power to about 210 kW.</li>
+</ul>
+
+<h2>1. Frozen before the calculation</h2>
+<ul>
+<li>Preregistration <code>E006_preregistration.md</code>, SHA-256 <code>5ca7573a157a92892a273fd6df3b402a0783d2a3e5f573e84b4908fed4d8810a</code> (in Drive before the run).</li>
+<li>Inputs <code>inputs_frozen.json</code>, SHA-256 <code>d5518c949af008251dadd3f13cf1cdcf53fdf90ea6fc96aaebfc12707b55fc4a</code>.</li>
+<li>Script <code>e006_run.py</code>, SHA-256 <code>8a9722bff675c36d8a2fbf265f4c7e9c6fd05550a584dc7a4e60690fe2d23e97</code>.</li>
+<li>Results: <code>E006_results.json</code> (d3e9bd40...).</li>
+</ul>
+<p><b>Disclosure:</b> the first execution stopped with a code error before producing any result. The loop treated the "src" label in the factor table as a site. The fix (skip that key) changes no number and no rule.</p>
+<p><b>Sources</b> (all PRIMARY-READ from page images of the BVAD PDF):</p>
+<ul>
+<li>Per-m2 chamber values: BVAD Rev2 Table 4-88, p.170 (Drysdale 1999b).</li>
+<li>Site factors: Tables 3-3, 3-4 and 3-6.</li>
+</ul>
+<p>BVAD notes that its lamp and ballast rows predate LED lighting. Lighting power therefore comes from the E-005 LED design. HPS lamp and ballast mass is kept only as a conservative stand-in for LED fixture mass [CL].</p>
+
+<h2>2. Primary results (E-005 P5, LED 2.7 umol/J, nominal values)</h2>
+<table border="1" cellpadding="4">
+<tr><th>Quantity</th><th>Value</th></tr>
+<tr><td>Growing area</td><td>459 m2</td></tr>
+<tr><td>Power: lighting / non-lighting / total</td><td>108.8 / 202.1 / 310.8 kW</td></tr>
+<tr><td>Heat to reject</td><td>310.8 kWth</td></tr>
+<tr><td>Electricity per year (Earth demonstrator)</td><td>2,725 MWh</td></tr>
+<tr><td>Mass (nominal / low)</td><td>46.6 / 32.2 t</td></tr>
+<tr><td>Pressurized volume (25% / 50% access space)</td><td>591 / 709 m3</td></tr>
+<tr><td>Logistics over the mission (HPS-based upper bound)</td><td>2.5 t</td></tr>
+<tr><td>Plant-care labor (BVAD rate / EDEN ISS rate)</td><td>115 / 157 h/week</td></tr>
+<tr><td>Fresh food per kWh of total electricity</td><td>1.59 g/kWh</td></tr>
+</table>
+
+<h3>Equivalent system mass (nominal factors, tonnes)</h3>
+<table border="1" cellpadding="4">
+<tr><th>Site</th><th>Total</th><th>Mass</th><th>Volume</th><th>Power</th><th>Thermal</th><th>Crew time</th><th>Logistics</th><th>Range from factor bounds</th></tr>
+<tr><td>Moon, fission</td><td><b>200.9</b></td><td>46.6</td><td>78.7</td><td>23.6</td><td>31.7</td><td>17.8</td><td>2.5</td><td>161 to 457</td></tr>
+<tr><td>Moon, solar + regenerative fuel cells</td><td><b>262.4</b></td><td>46.6</td><td>78.7</td><td>85.2</td><td>31.7</td><td>17.8</td><td>2.5</td><td>237 to 310</td></tr>
+<tr><td>Mars, fission</td><td><b>230.0</b></td><td>46.6</td><td>100.5</td><td>27.0</td><td>45.4</td><td>8.0</td><td>2.5</td><td>216 to 315</td></tr>
+</table>
+<p><b>Widest plausible span</b> (all optimistic settings vs all conservative ones):</p>
+<ul>
+<li>Moon fission: 127 to 489 t</li>
+<li>Moon solar: 169 to 337 t</li>
+<li>Mars: 172 to 343 t</li>
+<li>Total power: 173 to 320 kW</li>
+</ul>
+
+<h2>3. Decision rules (as committed)</h2>
+<ul>
+<li><b>R1, non-lighting share:</b> 65% of total power. Verdict: <b>fans and pumps are first-order; lighting-only estimates understate power by at least 2x</b>. Every earlier lighting-only figure (E-001 to E-005) is a lower bound on power, as each report said.</li>
+<li><b>R2, analog cross-check:</b> 0.68 kW/m2 total, within the band of 0.4 to 1.2 around EDEN ISS's measured 0.8 kW/m2. Verdict: <b>consistent with measured analog</b>.</li>
+<li><b>R3, site comparison:</b> Moon fission 201 t, Mars 230 t, Moon solar with fuel cells 262 t. Solar with fuel cells costs <b>1.31x</b> fission on the Moon.</li>
+<li><b>R4, dominant term:</b> <b>volume</b> on the Moon (fission) and on Mars; <b>power</b> on the Moon with solar.</li>
+<li><b>R5, crew time:</b>
+  <ul>
+  <li>BVAD rate: 115 h/week, which is 1.28x the 90 h budget and 2.56x the 45 h budget.</li>
+  <li>EDEN rate: 157 h/week, which is 1.74x and 3.49x.</li>
+  </ul>
+  The answer is automation in all four cases.</li>
+<li><b>R6, power plants:</b> 3.1 Fission Surface Power-class units (100 kWe each).</li>
+<li><b>R7, energy productivity:</b> 1.59 g fresh food per kWh. This sits at the bottom of BVAD's reference range (1.6 g/kWh for JSC's VPGC up to 10 g/kWh for the South Pole chamber). The design is energy-hungry compared with the best published chamber.</li>
+</ul>
+
+<h2>4. Sensitivities</h2>
+<table border="1" cellpadding="4">
+<tr><th>Case</th><th>Total kW</th><th>Moon fission t</th><th>Moon solar t</th><th>Mars t</th></tr>
+<tr><td>Primary</td><td>310.8</td><td>200.9</td><td>262.4</td><td>230.0</td></tr>
+<tr><td>LED 2.5 / 3.4 / 4.1 umol/J</td><td>319.5 / 288.4 / 273.7</td><td>202.4 / 196.9 / 194.3</td><td>265.7 / 254.0 / 248.5</td><td>232.0 / 224.7 / 221.3</td></tr>
+<tr><td>Library B (KSC-measured yields)</td><td>341.7</td><td>222.5</td><td>290.1</td><td>254.6</td></tr>
+<tr><td>Non-lighting power x0.5</td><td>209.8</td><td>182.9</td><td>224.5</td><td>206.4</td></tr>
+<tr><td>Mass low (no lighting mass)</td><td>310.8</td><td>186.5</td><td>248.1</td><td>215.6</td></tr>
+<tr><td>Access space 50%</td><td>310.8</td><td>216.6</td><td>278.2</td><td>250.1</td></tr>
+<tr><td>Logistics low</td><td>310.8</td><td>198.4</td><td>260.0</td><td>227.5</td></tr>
+<tr><td>EDEN crew-time rate</td><td>310.8</td><td>207.3</td><td>268.9</td><td>232.8</td></tr>
+</table>
+<p>Better LEDs barely move ESM (about 3%), because volume, mass and fan power dominate. The largest single lever is fan and pump power, followed by volume.</p>
+
+<h2>5. Independent check</h2>
+<p><code>check_e006.py</code> (527656d1...) recomputes every primary value with separate, hand-written arithmetic. All match: total kW, mass, volume, all three ESM totals, and g/kWh. Output: <code>E006_check.json</code>.</p>
+
+<h2>6. What changes</h2>
+<ul>
+<li>The program's power figure moves from about 109 kW (lights) to about <b>311 kW (whole growing system)</b>, with a plausible range of 173 to 320 kW. C-119 ("lighting is about one FSP unit") is superseded: the growing system needs about three units.</li>
+<li>For the first time the rules' mass, volume and power requirements (REQ-009, REQ-020, REQ-021) have sourced numbers.</li>
+<li>Design priorities shift. After crew time, the biggest levers are now:
+  <ul>
+  <li>air-handling and pump power</li>
+  <li>pressurized volume (stacking tiers, less access space)</li>
+  </ul>
+  LED efficacy matters less than the earlier lighting-only experiments suggested.</li>
+<li>The Moon base should plan on fission for the food system. Solar with fuel cells adds about 60 t of equivalent mass.</li>
+</ul>
+
+<h2>7. Limits</h2>
+<ul>
+<li>Fan and pump power, mass and volume per m2 come from a 1999 chamber concept (TRANSFER).</li>
+<li>LED fixture mass is unsourced (bounded).</li>
+<li>Single-tier volume is assumed. Multi-tier racks would cut volume but not area.</li>
+<li>Processing, galley and storage are excluded.</li>
+<li>ESM factors span wide published ranges.</li>
+<li>The EDEN crew-time rate is SECONDARY.</li>
+<li>Maturity 3: recomputed independently, single source family.</li>
+</ul>
+</body></html>

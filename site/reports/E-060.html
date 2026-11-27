@@ -1,0 +1,43 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-060 Peak-basis power, heat and survival checks</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-060: E-057 power, heat and survival checks re-run on the peak basis (OI-109)</h1>
+<p>Mars to Table, Navigator's Log R&amp;D. Christopher Blake Head. 2026-11-23. Request: "Continue" (18:16 PT). [CL] marks Claude-originated choices.</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li>E-057 sized the power, radiators, wiring and shell on the daily average load (272.7 kW). The real peak, with every light on at once, is 316.7 kW. This experiment re-ran the same checks at the peak.</li>
+<li>Nothing that passed before fails now. Survival loads (43 kW) are always carried even with one power unit lost.</li>
+<li>New finding: with one unit lost, no power class can carry the full peak. The lights would have to be cut back until the unit is repaired.</li>
+<li>Design lever: staggering light schedules inside each module brings the load back toward the average and saves one unit in every class (15 t with 100 kWe units).</li>
+<li>All four predictions held. An independent recompute agrees.</li>
+</ul>
+
+<h2>What was measured, and how it was kept honest</h2>
+<p>The instrument was e060_checks.py: the E-057 formulas and limits unchanged, fed with the E-058 peak loads and the E-059 vessel geometry. It was hashed (FROZEN_HASHES_E060.txt) before running. Decision rules were written in advance: a verdict changes only if a check crosses its E-057 line; staggering counts as a design lever only if it removes at least one unit in a class. Control: a copy with the load set to 99 kW must give exactly 1 unit of 100 kWe, and it did. Independent check: a fresh agent recomputed every number from the rule text and raw inputs; all agree within 0.5%.</p>
+
+<h2>Results</h2>
+<table border="1" cellpadding="4">
+<tr><th>Check</th><th>Average basis (E-057)</th><th>Peak basis (E-060)</th><th>Verdict</th></tr>
+<tr><td>Load</td><td>272.7 kW</td><td>316.7 kW</td><td>input</td></tr>
+<tr><td>100 kWe units (peak / staggered)</td><td>3</td><td>4 / 3 (60 / 45 t)</td><td>holds; staggering saves 15 t</td></tr>
+<tr><td>40 kWe units</td><td>7</td><td>8 / 7 (48 / 42 t)</td><td>holds; staggering saves 6 t</td></tr>
+<tr><td>20 kWe units</td><td>14</td><td>16 / 14</td><td>holds</td></tr>
+<tr><td>N-1 carries full load</td><td>not checked</td><td>no, in every class</td><td>new: lights must shed on a unit loss</td></tr>
+<tr><td>N-1 carries survival (43 kW)</td><td>yes</td><td>yes, every class</td><td>holds</td></tr>
+<tr><td>Radiator area</td><td>704 to 1,274 m2</td><td>817 to 1,480 m2</td><td>holds (large, as before)</td></tr>
+<tr><td>Mars forced-convection frontal area</td><td></td><td>12.5 m2</td><td>holds</td></tr>
+<tr><td>Current at 120 V (total / largest module)</td><td></td><td>2,640 A / 795 A</td><td>holds; 400 V gives 792 / 238 A</td></tr>
+<tr><td>Shell hoop thickness, 8.40 m vessel</td><td></td><td>1.2 mm (case A), 1.4 mm (case B)</td><td>holds; membrane only</td></tr>
+</table>
+<p>Predictions [CL]: P1 every verdict holds: confirmed. P2 4 units of 100 kWe at peak and N-1 cannot carry the full peak: confirmed. P3 staggering returns to 3 units: confirmed. P4 shell under 5 mm: confirmed.</p>
+
+<h2>Limits</h2>
+<ul>
+<li>The staggered figure assumes perfectly spread light schedules inside each module. It is a lower bound; real crop photoperiods sit somewhere between, and are not yet checked against crop needs.</li>
+<li>Radiator and shell inputs are E-057 [CL] assumptions. The shell number is a membrane check only: it ignores impact, buckling, handling and joints.</li>
+<li>Unit masses come from NASA program targets, not flown hardware.</li>
+</ul>
+
+<h2>Records</h2>
+<p>Catalog: Experiments E-060; Claims C-303 (staggering saves a unit), C-304 (N-1 sheds lights, survival always carried). OI-109 closed. Files: E060_preregistration.md, e060_checks.py, e060_out.json, ctl_S99.json, recompute/, recompute_compare.json, FROZEN_HASHES_E060.txt.</p>
+<p>Maturity 2: one computation plus one independent recompute of the same formulas. Not yet a separate method or a hardware check.</p>
+</body></html>

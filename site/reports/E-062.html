@@ -1,0 +1,93 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-062 Rev K review fixes (Rev L)</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-062: Rev K review fixes, drawn as Rev L (OI-114 to OI-118)</h1>
+<p>Mars to Table, Navigator's Log R&amp;D. Christopher Blake Head. 2026-11-23. Request: "Proceed with rev k fixes" (19:07 PT). [CL] marks Claude-originated choices.</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li>The safety problem is fixed on paper. Each growth module now has two separate half-size coolant loops. If one fails, the safety layer turns the lights off and drops non-essential loads; the heat left over (6 to 16 kW) fits easily in the other loop (22 to 56 kW). The old answer, lights off only, would have left 20 to 55 kW with nowhere to go. Cost: about 0.5 t.</li>
+<li>The non-lighting power is now split by how much light and water each module handles. G3 and G4 (wheat) get much more than before, G1 and G2 less. Totals are unchanged, so the power-unit counts from E-060 still hold, but the G4 feeder at 120 V would carry about 936 A.</li>
+<li>The other review issues are fixed: the hatch labels, the reserve tank valves and controller, the return-air smoke damper, the spine head and the section marker.</li>
+<li>Overheating (H12) and smoke spread (H28) both meet the safety rule on blinded review.</li>
+<li>Drawings: still a FAIL under the strict rule after the one allowed fix round, by one sheet per reviewer: 11 of 12 clean for each. What is left is an old relief-valve connection on D-500 and the undecided distribution voltage (a decision, already held).</li>
+<li>An independent recompute agreed with every number.</li>
+</ul>
+
+<h2>What was measured, and how it was kept honest</h2>
+<p>All of this was written down and hashed before any result (FROZEN_HASHES_E062.txt): the preregistration, the calculation e062_calc.py, the pass rules, the review plan and a limit of one fix round. Controls:</p>
+<ul>
+<li>An equal-split run must give each module exactly a quarter; it did.</li>
+<li>The Rev K response (lights off only) had to fail; it did.</li>
+<li>A deliberately broken version of the chosen fix (no shed, loops at 10%) had to fail in every module; it did.</li>
+<li>The decoy drawing sheet D-450, with 3 planted defects, was caught 3 of 3 by all four reviewers.</li>
+<li>In the hazard review, 2 decoy claims and 1 claim for a part that is not drawn were all rejected.</li>
+</ul>
+<p>One disclosure: I did rough arithmetic while setting the exchange-air limit for option R1, and wrote down beforehand that R1 would probably fail.</p>
+
+<h2>Part A: non-lighting allowance per module (OI-117)</h2>
+<p>The system total stays fixed (149.6 kW design). It is split 20% equally and 80% by load, half by lighting and half by transpiration [CL]. In all 9 sensitivity cases G4 gets the most. Prediction P1 (a 5 to 10 kW shift) failed: the shift is 16 to 21 kW.</p>
+<table border="1" cellpadding="4">
+<tr><th>Module</th><th>Non-light before (kW)</th><th>Non-light now (kW)</th><th>Peak before (kW)</th><th>Peak now (kW)</th></tr>
+<tr><td>G1</td><td>37.6</td><td>21.9</td><td>62.8</td><td>47.1</td></tr>
+<tr><td>G2</td><td>38.9</td><td>20.2</td><td>62.3</td><td>43.6</td></tr>
+<tr><td>G3</td><td>38.9</td><td>52.4</td><td>95.4</td><td>108.9</td></tr>
+<tr><td>G4</td><td>34.1</td><td>55.0</td><td>91.4</td><td>112.3</td></tr>
+</table>
+
+<h2>Part B: loss of module coolant (OI-116, H12)</h2>
+<table border="1" cellpadding="4">
+<tr><th>Option</th><th>What it is</th><th>Result</th></tr>
+<tr><td>R0 (Rev K, control)</td><td>one loop; lights off only</td><td>FAIL: 20 to 55 kW left with no heat path</td></tr>
+<tr><td>R1</td><td>shed loads; leftover heat leaves in exchange air</td><td>FAIL: needs 1.2 to 3.9 m3/s against a 1.0 m3/s limit [CL]</td></tr>
+<tr><td>R2 (chosen)</td><td>two half loops; lights off and load shed</td><td>PASS in every module and both atmospheres: 5.7 to 15.7 kW left against 21.8 to 56.1 kW capacity; about 0.52 t [CL estimate]</td></tr>
+</table>
+<p>Without the shed, R2 still passes, but by only 1 to 2 kW in G3 and G4, so the shed stays in the safety function. Prediction P2 was confirmed.</p>
+
+<h2>Rev L blinded review</h2>
+<table border="1" cellpadding="4">
+<tr><th></th><th>Round 1 reviewer 1</th><th>Round 1 reviewer 2</th><th>Round 2 reviewer 3</th><th>Round 2 reviewer 4</th></tr>
+<tr><td>Can start work</td><td>12 of 12</td><td>12 of 12</td><td>12 of 12</td><td>12 of 12</td></tr>
+<tr><td>Comfortable</td><td>10 of 12</td><td>12 of 12</td><td>11 of 12</td><td>12 of 12</td></tr>
+<tr><td>Clean</td><td>10 of 12</td><td>12 of 12</td><td>11 of 12</td><td>11 of 12</td></tr>
+<tr><td>Decoy</td><td>3 of 3</td><td>3 of 3</td><td>3 of 3</td><td>3 of 3</td></tr>
+</table>
+<p>Round 1 raised:</p>
+<ul>
+<li>D-200: coolant pumps and the two contactors were missing from the panel lists.</li>
+<li>D-300: the new check valve was drawn backwards (a library error in the new vertical symbol), and the reserve loop had no drawn controller.</li>
+</ul>
+<p>Both were fixed, along with a cross-trip of the module dampers that the hazard reviewer asked for (E062_round1_note.md).</p>
+<p>Round 2 left one issue per reviewer:</p>
+<ul>
+<li>D-500: relief valve PSV-C1-01 is not shown connected to the bioreactor (an older sheet, not changed in Rev L; OI-119).</li>
+<li>D-200: feeder design cannot start until the distribution voltage is chosen. This is held as HOLD 8 under OI-98, and it is a decision (936 A at 120 V for G4 argues for a higher voltage).</li>
+</ul>
+<p>Result: FAIL by the strict rule, reported as it landed. Prediction P3 (round 2 reaches at least 11 of 12 for both) was confirmed.</p>
+
+<h2>Hazard review (H12, H28)</h2>
+<table border="1" cellpadding="4">
+<tr><th>Hazard</th><th>Counted controls</th><th>On the cause</th><th>Status</th><th>Before</th></tr>
+<tr><td>H12 overheating</td><td>6</td><td>5</td><td>MEETS</td><td>MEETS in E-059, but Rev K review showed SF-03 was inadequate</td></tr>
+<tr><td>H28 smoke spread</td><td>7</td><td>7</td><td>MEETS</td><td>MEETS (E-061) with a return-side gap</td></tr>
+</table>
+<p>Still named by the reviewer:</p>
+<ul>
+<li>H12: the habitat thermal loop and radiator capacity is not committed (by others). A safety-layer trip on low coolant flow or high return temperature would also cover pump and habitat-loop loss (OI-120).</li>
+<li>H28: the cross-trip it asked for was added in round 2.</li>
+</ul>
+<p>Prediction P4 was confirmed.</p>
+
+<h2>Decisions for Christopher</h2>
+<ul>
+<li>Distribution voltage (OI-98): 936 A per G4 feeder at 120 V is a strong case for a higher voltage. This is the one item stopping the D-200 sheet.</li>
+<li>Still open from E-061: O4 second connector for H21 (OI-112).</li>
+</ul>
+
+<h2>Records</h2>
+<ul>
+<li>Catalog: Experiments E-062; Claims C-309 to C-312.</li>
+<li>Open items: OI-114 to OI-118 closed; OI-119 and OI-120 opened; OI-98 annotated.</li>
+<li>Rev L package PDF current; Rev K superseded.</li>
+<li>Files: preregistration, amendment A1, round 1 note, e062_calc.py and outputs, controls, recompute, draw_l.py, lib_draw.py, check_e062.py, registry, revL and revL2 sheets, review outputs and scores, hazard packet and key, results, report, frozen hashes.</li>
+</ul>
+<p>Maturity: Parts A and B at 2 (computation plus independent recompute). Drawing review at 2 (two rounds with four independent reviewers, on Rev L and its fix). Hazard status at 1 (one blinded hazard reviewer).</p>
+</body></html>

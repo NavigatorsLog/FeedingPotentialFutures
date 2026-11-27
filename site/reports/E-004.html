@@ -1,0 +1,137 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-004 Report</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-004 Report: Diet Pattern with NASA Protein, Fiber, Cooking Losses, Glycoalkaloid Limit and Crew Time</h1>
+<p>Mars to Table, Navigator's Log R&amp;D. Run 2026-11-22. Claude-originated decisions are marked [CL].</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li><b>The planned design did not fit.</b> Vitamin C was the reason.
+  <ul>
+  <li>Cooking destroys some vitamin C.</li>
+  <li>Potatoes, the best vitamin C source in our crop list, have to be limited because of natural toxins (glycoalkaloids).</li>
+  <li>With those two facts, the crops can supply at most about 81 mg of the 90 mg each person needs per day, unless vegetable portions run well above the federal pattern.</li>
+  </ul>
+</li>
+<li><b>One fix tested:</b> letting vegetable amounts go up to 3 times the pattern (a step we planned in advance). With that, the system needs about <b>112 kW of lighting and 488 m2 of crops</b>.</li>
+<li><b>Protein is cheap.</b> Going from NASA's low end (1.2 g/kg) to its high end (1.8 g/kg) adds only about 9% more power. Your lean toward higher protein costs little.</li>
+<li><b>The crop data question matters less than feared.</b> Swapping BVAD's yields for NASA Kennedy's measured yields changes power by about 8%.</li>
+<li><b>Crew time is now as big a problem as power.</b> At the labor rate measured in the Antarctic greenhouse, the crops need about 3.7 times the 45 hours a week in the rules. Automation is required.</li>
+<li><b>A useful surprise for the life support loop.</b> About 490 m2 of crops makes roughly as much oxygen as the 15 crew breathe, and takes up about as much CO2 as they exhale. The same area moves about 1.9 tonnes of water a day through the plants, so the water recovery system has to be sized for the plants, not the people.</li>
+<li><b>Next lead:</b> add a high vitamin C crop to the list. Candidates are peppers, kale and strawberries. Peppers have already been grown on the ISS.</li>
+</ul>
+
+<h2>1. What was frozen before the run</h2>
+<ul>
+<li>Preregistration <code>E004_preregistration.md</code>, SHA-256 <code>08e4952d27dbc97214b37a631bb4c15422da9b6f7319b47f87bef160e17c01b1</code>. Uploaded to Drive before the run.</li>
+<li>Inputs <code>inputs_frozen.json</code>, SHA-256 <code>418deccbc04f1ceef7da4f6ff7361785fd2a892f7e1c6c71e5a15295137abc4c</code>.</li>
+<li>Script <code>e004_run.py</code>, SHA-256 <code>fb4806d447e0b25cc04da658bef5976eeffd76e6a3873e8fe334397c8c814e32</code>. The script refuses to run if either hash changes.</li>
+<li>Solver: SciPy linprog (HiGHS).</li>
+<li>Results: <code>E004_results.json</code> (6f3c46b1...).</li>
+</ul>
+<p><b>Disclosed before the run:</b> the federal pattern's starchy-vegetable floor is 171.4 g of potato per person per day. The glycoalkaloid ceiling at mean tuber content is 160.2 g. The preregistered resolution was to lower the starchy floor to the ceiling and report the shortfall. Without that resolution the problem is also infeasible (confirmed).</p>
+
+<h2>2. Preregistered results (reported as they landed)</h2>
+<table border="1" cellpadding="4">
+<tr><th>Arm</th><th>Result</th></tr>
+<tr><td>Primary P: Library A, Earth refined grains, protein 1.2 g/kg, mean TGA, LED 2.7, vegetable ceiling 2.0x</td><td><b>Infeasible</b></td></tr>
+<tr><td>Protein 0.8 (control), 1.5, 1.8</td><td>Infeasible</td></tr>
+<tr><td>Library B (KSC measured RUE)</td><td>Infeasible</td></tr>
+<tr><td>G2 (all grains grown)</td><td>Infeasible</td></tr>
+<tr><td>LED 2.5 / 2.7 / 3.4 / 4.1; TGA P95; body mass 70 kg; SCP reference</td><td>Infeasible</td></tr>
+<tr><td>Vegetable ceiling 1.5x / 2.0x</td><td>Infeasible</td></tr>
+<tr><td>Vegetable ceiling 3.0x</td><td><b>Feasible: 112.1 kW, 488 m2</b></td></tr>
+</table>
+
+<p><b>R7 drop test on P</b> (remove one constraint group at a time). Feasibility returns if any one of these is dropped:</p>
+<ul>
+<li>vitamin C</li>
+<li>the dark green vegetable group</li>
+<li>the red/orange vegetable group</li>
+<li>the beans/peas group</li>
+<li>the glycoalkaloid ceiling</li>
+</ul>
+<p>At protein 1.8, only the three vegetable groups appear, because the legume ceiling also limits protein density.</p>
+<p>R1 to R6 were defined on P. Because P is infeasible, they are <b>not computable as preregistered</b>. This is recorded as the outcome.</p>
+
+<h2>3. Exploratory analysis (designed after seeing the result; labeled EXPLORATORY)</h2>
+<p>Script <code>explore_e004.py</code> (b0e950d6...), output <code>E004_exploratory.json</code> (12416882...).</p>
+<ul>
+<li><b>X1. Highest cooked vitamin C the crops can supply</b>, at preregistered settings with the vegetable ceiling at 2.0x:
+  <ul>
+  <li>81.0 mg/person/day at protein 0.8 to 1.5</li>
+  <li>67.5 mg/person/day at P95 tuber glycoalkaloids</li>
+  <li>infeasible at protein 1.8 whatever the vitamin C target</li>
+  </ul>
+</li>
+<li><b>X2. Smallest vegetable ceiling that restores feasibility:</b> 2.31x the pattern, in every protein arm and both crop libraries.</li>
+<li><b>X3. The preregistered rule set, applied at the 3.0x grid point.</b> See the table below.</li>
+<li><b>X4. Earth food supplies half the vitamin C</b> (ceiling 2.0x, protein 1.2): 109.7 kW, 466 m2, 810 g fresh food per person per day. Feasible, but it relies on stored-food vitamin C, which degrades (SRC-17).</li>
+</ul>
+
+<table border="1" cellpadding="4">
+<tr><th>X3 case (vegetable ceiling 3.0x)</th><th>Lighting kW</th><th>Area m2</th><th>Fresh g/person/d</th><th>Crop mix (share of grown kcal)</th></tr>
+<tr><td>Protein 0.8, 1.2 and 1.5 (identical)</td><td>112.1</td><td>488</td><td>1,082</td><td>wheat 30.5%, peanut 29.8%, dry bean 19.0%, potato 8.1%, sweet potato 6.7%, tomato 5.0%, lettuce 0.8%</td></tr>
+<tr><td>Protein 1.8</td><td>122.0</td><td>550</td><td>1,131</td><td>peanut 32.7%, wheat 30.5%, dry bean 12.9%, potato 8.1%, soybean 8.1%, tomato 6.9%, lettuce 0.8%</td></tr>
+<tr><td>Library B, protein 1.2</td><td>121.2</td><td>543</td><td>1,082</td><td>same mix as Library A</td></tr>
+<tr><td>Library B, protein 1.8</td><td>129.8</td><td>596</td><td>989</td><td>peanut 34.4%, wheat 30.5%</td></tr>
+<tr><td>G2 (all grains grown; wheat exempt from the 40% cap)</td><td>149.6</td><td>436</td><td>1,042</td><td>wheat 58.9%, peanut 21.4%</td></tr>
+<tr><td>G2 with wheat at high light (SRC-38, EXTRACT-FLAGGED)</td><td>85.2</td><td>313</td><td>1,042</td><td>same mix</td></tr>
+<tr><td>TGA at P95 (potato limited to 70 g)</td><td>117.3</td><td>525</td><td>1,043</td><td>peanut 37.8%, wheat 30.5%</td></tr>
+<tr><td>Body mass 70 kg</td><td>113.4</td><td>498</td><td>1,072</td><td>potato limit falls to 137 g</td></tr>
+<tr><td>LED 2.5 / 3.4 / 4.1 umol/J</td><td>121.0 / 89.0 / 73.8</td><td>488</td><td>1,082</td><td>unchanged</td></tr>
+<tr><td>SCP reference (1.2 g/person/day cap)</td><td>111.8</td><td>486</td><td>1,083</td><td>SCP 0.3%: negligible at a safety-supported intake</td></tr>
+</table>
+
+<h3>Rules read at the 3.0x point (exploratory)</h3>
+<ul>
+<li><b>R1, protein cost.</b> Moving from 1.2 to 1.8 g/kg adds 8.8% power: <b>cheap</b>. The 0.8 control, 1.2 and 1.5 are identical, because the grown food already supplies 68.8 g protein per person per day without any protein constraint.</li>
+<li><b>R2, crop library.</b> kW(B)/kW(A) = 1.08, and the top two crops are the same (wheat, peanut): <b>robust to crop library</b>. The pattern diet uses few tubers, so the doubtful BVAD tuber yields carry little weight here.</li>
+<li><b>R3, glycoalkaloids.</b> The potato ceiling binds at 160 g/person/day. The starchy pattern is 93% met at mean TGA and 41% at P95. P95 adds 4.6% power.</li>
+<li><b>R4, crew time.</b> The automation factor is 3.71 (488 m2 against the 132 m2 that 45 h/week covers at 2.93 min/m2/d): <b>crew time is a co-equal design driver</b>.</li>
+<li><b>R5, grain sourcing.</b> Growing all grains takes 1.33x the power on 0.89x the area.</li>
+<li><b>R6, fiber.</b> The fiber floor does not bind. Grown food alone supplies 58.6 g fiber per person per day, above the whole-diet target of 38 g.</li>
+</ul>
+
+<h2>4. Bridges to life support (exploratory; lighting-only sizing)</h2>
+<table border="1" cellpadding="4">
+<tr><th>Flow, X3 protein 1.2 (488 m2)</th><th>Crops</th><th>15 crew</th><th>Basis</th></tr>
+<tr><td>O2</td><td>12.8 kg/d produced</td><td>13.4 kg/d consumed</td><td>SRC-37 26.2 g/m2/d (1:1 molar assumption); SRC-03 0.895 kg/CM-d (EXTRACT-FLAGGED)</td></tr>
+<tr><td>CO2</td><td>17.6 kg/d fixed</td><td>16.3 kg/d produced</td><td>SRC-37 36.0 g/m2/d; SRC-03 1.085 kg/CM-d</td></tr>
+<tr><td>Water transpired (condensate to recover)</td><td>1,935 kg/d</td><td>n/a</td><td>SRC-37 3.965 kg/m2/d</td></tr>
+</table>
+<p>Equivalent system mass for the lighting power and its heat rejection only [CL: all lighting electricity rejected as heat]:</p>
+<ul>
+<li>Moon, fission: about 19.9 t</li>
+<li>Moon, south-pole solar with regenerative fuel cells: about 42.1 t</li>
+<li>Mars, fission: about 26.1 t</li>
+</ul>
+<p>Source: BVAD Tables 3-3, 3-4 and 3-6. The same food system costs about twice as much mass on the Moon if it runs on solar plus storage instead of fission.</p>
+
+<h2>5. Independent check</h2>
+<p><code>check_e004.py</code> (b95770f6...) does not import the solver. It recomputes every constraint and the lighting power from <code>inputs_frozen.json</code> for four solutions. All constraints pass, and power matches the solver to 0.01 kW:</p>
+<ul>
+<li>X3 protein 1.2: 112.07 kW</li>
+<li>X3 protein 1.8: 121.97 kW</li>
+<li>X3 Library B: 121.19 kW</li>
+<li>X4: 109.68 kW</li>
+</ul>
+<p>Output: <code>E004_check.json</code>.</p>
+
+<h2>6. What this changes</h2>
+<ul>
+<li>C-113 ("about 105 kW with refined grains from Earth") is <b>not confirmed</b>. Under E-004's added realism (cooking losses, glycoalkaloid ceiling, NASA protein band, grown kcal at least half), the preregistered design is infeasible. The nearest feasible point is 112 kW.</li>
+<li>Vitamin C replaces fat as the binding nutrient once cooking losses are modeled. This corrects C-108, which noted that "vitamin C and thiamin come free with tubers" but used raw-food values.</li>
+<li>The crop list has no fruit and no high vitamin C vegetable. That is a gap in the crop list, not just in tuning. [CL] Recommended for E-005: add a pepper or kale row (with USDA composition and a sourced CEA yield), and test whether the 2.0x ceiling becomes feasible.</li>
+</ul>
+
+<h2>7. Limits</h2>
+<ul>
+<li>Lighting only.</li>
+<li>Crew time rate is TRANSFER from salad crops.</li>
+<li>Fiber values are MIRROR.</li>
+<li>Tuber glycoalkaloid content is SECONDARY.</li>
+<li>Retention category mapping is ASSUMED [CL].</li>
+<li>The vegetable ceiling and the 40% single-crop cap are ASSUMED (OI-14).</li>
+<li>BVAD crop cells are EXTRACT-FLAGGED (OI-13).</li>
+<li>Maturity: preregistered infeasibility is level 3 (recomputed and checked). Exploratory numbers are level 2 until preregistered in E-005.</li>
+</ul>
+</body></html>

@@ -1,0 +1,111 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-064 Emergency heat sink, O4 egress and Rev N</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-064: emergency heat sink independent of the habitat loop (OI-121), O4 egress drawn (DR-15) and Rev M detail gaps (OI-122)</h1>
+<p>Mars to Table, Navigator's Log R&amp;D. Christopher Blake Head. 2026-11-24. Request: "Proceed and for O4 trapped crew always have a route out" (07:53 PT). [CL] marks Claude-originated choices.</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li>The greenhouse now has its own emergency cooling loop and radiator (TCS-EM, new sheet D-330). If the habitat's cooling fails, this loop carries the 47.5 kW of survival heat. It shares no pump, pipe, exchanger or radiator with the habitat loop. Radiator 134 to 294 m2; the whole loop adds 2.3 to 4.5 t (about 2 to 4% of the 117.1 t baseline).</li>
+<li>The alternatives lose badly. Stored ice would need about 149 t. A water boiler would use about 24 t of water and does not work in Mars air.</li>
+<li>Your O4 decision is recorded as DR-15 and drawn: a second connector from the far end of the spine, plus crossover tunnels between neighbouring modules. With any one spine segment on fire, every module has a clear way out; in 8 of 15 cases there is only one.</li>
+<li>Both target hazards now pass the blinded hazard review. Overheating (H12) and trapped crew (H21) each MEET the two-independent-controls rule. Three of my four predictions held.</li>
+<li>The drawings still fail the strict review after the one allowed fix round. Round 2: 10 and 11 of 13 sheets clean. One reviewer rated all 13 sheets comfortable, the other 11.</li>
+<li><b>Correction to E-063:</b> a round 2 reviewer found that the "G4 feeder about 702 A" figure behind DR-14 was the whole G4 panel. The panel is split. Its normal feeder carries only the lights, about 358 A at 160 V. The other 55 kW comes through the essential bus, which carries about 935 A at 160 V at design rates. The DR-14 choice is unaffected: total current and the copper ratio were computed correctly. The single-feeder figure was wrong and is now struck through.</li>
+</ul>
+
+<h2>What was measured, and how it was kept honest</h2>
+<p>The preregistration, the sizing script e064_sink.py and its inputs were hashed before any result (FROZEN_HASHES_E064.txt). The decision rule had five requirements:</p>
+<ul>
+<li>carry the survival load for 14 sols;</li>
+<li>share nothing with the habitat loop;</li>
+<li>keep rooms at or below 30 C;</li>
+<li>survive one pump failure;</li>
+<li>work on the Moon and on Mars.</li>
+</ul>
+<p>The lightest passing option is chosen. Controls:</p>
+<ul>
+<li>"No sink" (Rev M as drawn) had to fail; it did.</li>
+<li>A seeded option with its exchanger on the habitat header had to be rejected for sharing parts; it was.</li>
+<li>An independent agent recomputed Part A from the preregistration and inputs alone. It agrees on the choice, every pass or fail, and every number within 1%, except the ice mass: 177 t against my 149 t. My preregistration did not say whether the melt water also warms, and the agent's reading is fair. The verdict is unchanged.</li>
+</ul>
+<p>Plain limits: the radiator sky temperature range is an assumption (E-057). The pump, coil and piping masses are my guesses [CL]. The lunar midday case at low latitudes is held.</p>
+
+<h2>Emergency heat sink options (Part A)</h2>
+<table border="1" cellpadding="4">
+<tr><th>Option</th><th>Added mass (t)</th><th>Result</th></tr>
+<tr><td>S0 none (Rev M)</td><td>0</td><td>Fails: no path independent of the habitat loop</td></tr>
+<tr><td>S1 one shared emergency loop and radiator</td><td>2.3 to 4.5</td><td>Passes; chosen</td></tr>
+<tr><td>S2 one loop and radiator per module</td><td>2.7 to 4.9</td><td>Passes; heavier, no added safety for this hazard</td></tr>
+<tr><td>S3 stored ice</td><td>149 (177 recompute)</td><td>Passes, but far too heavy</td></tr>
+<tr><td>S4 water evaporator or sublimator</td><td>24 (water)</td><td>Fails: does not work in Mars air near water's triple point</td></tr>
+<tr><td>S1x seeded (exchanger on habitat header)</td><td>2.2 to 4.4</td><td>Rejected for sharing habitat-loop parts</td></tr>
+</table>
+<p>Design as drawn on D-330:</p>
+<ul>
+<li>Two parallel pumps, run continuously at standby flow through a header bypass so the loop cannot freeze or stick.</li>
+<li>A radiator bypass to hold the supply temperature.</li>
+<li>Flow and tank-level safety switches that alarm if the loop is not ready (SF-27).</li>
+<li>A third coil section E in every module air cooler, opened by the safety layer when the habitat loop is lost (SF-26).</li>
+<li>Separate pump power: one pump from the G1 essential section, the other straight from the backup source.</li>
+<li>The tray water in the modules buys only about 2.5 h, so the loop starts on the trip, not by hand.</li>
+</ul>
+
+<h2>Hazard review (blinded, OI-107 rule)</h2>
+<table border="1" cellpadding="4">
+<tr><th>Hazard</th><th>Counted controls</th><th>On the cause</th><th>Independent</th><th>Status</th><th>Reviewer's most important gap</th></tr>
+<tr><td>H12 overheating</td><td>6</td><td>4</td><td>yes</td><td>MEETS (was PARTIAL)</td><td>The air handler fan FN-Gn is common to coil sections A, B and E, so a fan failure defeats all three. New OI-123.</td></tr>
+<tr><td>H21 crew trapped</td><td>6</td><td>2</td><td>yes</td><td>MEETS (was PARTIAL)</td><td>Fire suppression is still held; in 8 of 15 cases the one clear route depends on keeping a fire out of it.</td></tr>
+</table>
+<p>Both decoy claims and the seeded undrawn claim (a sublimator) were rejected.</p>
+
+<h2>Drawings (Rev N, then Rev N2 after the one fix round)</h2>
+<p><b>Round 1 (Rev N):</b> 7 and 8 of 13 clean; 11 of 13 comfortable each; decoy caught 3 of 3 by both.</p>
+<p>Findings, all fixed in Rev N2:</p>
+<ul>
+<li>The hold register ran off the sheet. My frozen checker missed it, so a frame check was added as disclosed amendment A1. It found the same fault on D-200.</li>
+<li>No outside environment was stated. A Moon and Mars site table now goes on D-001.</li>
+<li>The emergency loop's standby flow path was unclear.</li>
+<li>The cooling coil sections were indistinguishable.</li>
+<li>There were no habitat-side isolation valves.</li>
+<li>The essential bus was a single path for both emergency pumps.</li>
+<li>Spine devices appeared on no P&amp;ID.</li>
+</ul>
+<p><b>Round 2 (Rev N2, two new reviewers):</b> 10 and 11 of 13 clean; 13 and 11 of 13 comfortable; decoy 3 of 3 by both. Strict FAIL. Remaining gaps (new OI-124):</p>
+<ul>
+<li>One emergency pump depends on module G1's panel.</li>
+<li>HTR-Gn is described both as reheat and as freeze protection.</li>
+<li>The radiator area does not say whether it is planform or radiating surface.</li>
+<li>The G4 feeder current note contradicts the split-bus topology. This is the E-063 correction above.</li>
+<li>The coil connection lines on D-310 still cross.</li>
+</ul>
+
+<h2>Rev M gaps (OI-122)</h2>
+<p>Closed:</p>
+<ul>
+<li>HTR-Gn and P-DOS-Gn are in the panel lists.</li>
+<li>E-C1-02 is in the D-100 interface table.</li>
+<li>Enclosure EN-C1-01 has a pressure proof (PDT-C1-408, new SF-28).</li>
+</ul>
+<p>Bioreactor off-gas treatment stays a hold under OI-99.</p>
+
+<h2>Predictions (logged before running)</h2>
+<ul>
+<li>P1 S1 chosen, 130 to 300 m2, under 5 t: confirmed.</li>
+<li>P2 S4 fails on Mars and ice over 100 t: confirmed.</li>
+<li>P3 H12 and H21 both MEET: confirmed.</li>
+<li>P4 round 1 at least 10 of 13 clean for both: failed (7 and 8). Its second half, strict FAIL after the fix round, held.</li>
+</ul>
+
+<h2>Claims</h2>
+<ul>
+<li>C-317: emergency loop sizing and choice.</li>
+<li>C-318: H12 and H21 MEET.</li>
+<li>C-319: Rev N/N2 strict FAIL and the checker gap.</li>
+<li>C-320: correction to the E-063 feeder current.</li>
+</ul>
+
+<h2>Next</h2>
+<p>OI-124 (Rev N2 gaps) and OI-123 (shared fan), then the visual identity and NASA pack. Open decision for you: redundancy of the essential bus ESB-01 for the other survival loads (OI-103).</p>
+
+<h2>Files</h2>
+<p>E064_preregistration.md, e064_sink.py, e064_out.json, recompute/, recompute_compare.json, draw_n.py, check_e064.py, frame_check.py, registry_e064.json, revN/, revN2/, review_n1 to review_n4 outputs, hazrev/, score_e064.py, hazard_scores_n.json, draw_scores_n1.json, draw_scores_n2.json, E064_round1_note.md, E064_results.json, Mars_to_Table_Drawing_Package_Inc2_RevN.pdf, FROZEN_HASHES_E064.txt, FROZEN_HASHES_E064_round2.txt.</p>
+</body></html>

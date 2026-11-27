@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-020 Report: Inedible-biomass loop</title></head>
+<body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-020 Report: inedible-biomass loop and the carbon-balanced operating point</h1>
+<p>Project: Mars to Table (Navigator's Log R&amp;D). Date: 2026-11-22. [CL] marks Claude-originated choices.</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li><b>The 88% oxygen figure holds under a committed rule.</b> When carbon is balanced, the crops cover a share of the crew's oxygen equal to the crew's breathing ratio. That is about 88% on an average day, between 77% and 106% across activity levels and plant chemistry. Life support needs to supply oxygen except in one corner case (crew exercising all day and plants at the high end).</li>
+<li><b>The stalks and shells are a big daily stream.</b> P5 produces about 8.5 kg dry (85 kg fresh) of inedible material every day, mostly peanut and wheat. A KSC-style biological reactor to treat all of it needs about 3.4 to 5.1 m3 of working volume.</li>
+<li><b>Bioreactors alone can't hit the carbon target.</b> Measured reactors turn only 25 to 39% of residue carbon into CO2. At BVAD crop rates the carbon balance needs 53%, so a small heat-based oxidizer (or bottled CO2) has to finish the job. At KSC rates only 3% is needed, so most residue should skip the reactor and be stored. Because the two data sources point different ways, the loop must be adjustable: a reactor with a bypass and a thermal step.</li>
+<li><b>Planting must be staggered.</b> If every crop is planted at once, oxygen output swings from zero to 134% of normal and needs a 21-day reserve. Planting a new batch of each crop every week smooths it to within 3%, with a reserve of a few hours.</li>
+</ul>
+
+<h2>1. Frozen instrument</h2>
+<ul>
+<li>inputs_frozen.json SHA-256 91ed1442a426304e3e4cf87da128ead8a625eaa1916e8126377104fd2b49f2c5</li>
+<li>E020_preregistration.md a2864875784c6bdccba33979bc960f8b0d52357499bfa9badd26dd3815a9f3ef (uploaded to Drive before the run)</li>
+<li>e020_run.py 083bf14e481598b5e875d5f2b46436f5a5d8f2307a6cb717d46b4f5c2a279996; E020_results.json 0168a56b41f36c27af1bc5ac8ff5911b287a8ee34f21a066c1d5ba26dd50c02c</li>
+<li>check_e020.py 15b13679e9bccb4c8405a1bcbf1f6391c777dee50ddcf79df77fd9662d2b7639 (does not import the run script); E020_check.json a3ac4d75d97b2b4e071b32bd25b22b81a80c429f084556e8c86843d9bbb05504: ALL MATCH.</li>
+<li>Disclosed: after the first run, an unused placeholder line was deleted from the run script and it was run again. No value or rule changed. The hashes above are for the final script.</li>
+</ul>
+
+<h2>2. Inputs</h2>
+<table border="1" cellpadding="4">
+<tr><th>Input</th><th>Value</th><th>Source</th></tr>
+<tr><td>Inedible dry productivity</td><td>wheat 30.0, white potato 9.03, sweet potato 16.5, peanut 16.88, dry bean 15.0, lettuce 0.73, pepper 12.74 g/m2/d</td><td>BVAD Table 4-90</td></tr>
+<tr><td>Crop cycles</td><td>wheat 82 (75 to 90), white potato 132, sweet potato 85, peanut 104, dry bean 85, lettuce 28, pepper 85 days</td><td>BVAD Table 4-89</td></tr>
+<tr><td>Bioreactor carbon mineralization</td><td>wheat residue 24 to 37%; potato 35 to 61%</td><td>Strayer and Cook 1995 (SRC-96)</td></tr>
+<tr><td>Bioreactor loading</td><td>20 g dw/L at 8 days; 35 g dw/L at 21 days</td><td>KSC CSTR (SRC-97)</td></tr>
+<tr><td>Nutrient recovery</td><td>over 80% of available K, Ca and other minerals; biomass reduced 48%</td><td>Finger and Strayer 1994 (SRC-98)</td></tr>
+<tr><td>Mealworm route</td><td>wheat straw lost about 48% of dry weight (fermentation plus larvae)</td><td>Li et al., BUAA (SRC-99)</td></tr>
+<tr><td>Crew RQ</td><td>0.882 from BVAD daily rates; 0.86 to 0.96 by activity</td><td>BVAD Section 3.3, Table 3-31</td></tr>
+<tr><td>Crop PQ range, growth profile, wheat range applied to peanut/bean/pepper</td><td>see inputs</td><td>ASSUMED [CL]</td></tr>
+</table>
+
+<h2>3. Results</h2>
+<h3>R1: carbon-balanced O2 coverage</h3>
+<p>Crop O2/CO2 molar quotient 0.999 (BVAD rates); crew RQ 0.882. Coverage = 0.999 x 0.882 = <b>0.881</b>. Range across RQ 0.86 to 0.96 and PQ x0.9 to x1.1: <b>0.77 to 1.06</b>. Verdict as preregistered: <b>surplus possible at carbon balance under RQ 0.96 with PQ x1.1</b>. Context: RQ 0.96 is the exercise value. A whole-day average sits near 0.88, so a daily surplus at carbon balance is a corner case. Everywhere else the crops cover 77 to 98% and life support supplies the rest.</p>
+
+<h3>R2: loop size</h3>
+<p>Inedible biomass: <b>8.51 kg dry per day</b> (85 kg fresh). By crop: peanut 3.75, wheat 2.77, dry bean 1.15, sweet potato 0.56, white potato 0.21, pepper 0.06, lettuce 0.004 kg dry/d. Bioreactor working volume for the whole stream: <b>3.4 m3</b> (8-day retention) to <b>5.1 m3</b> (21-day).</p>
+
+<h3>R3: can a bioreactor close carbon?</h3>
+<p>Weighted carbon mineralization of P5 residue: 25 to 39%. Targets: 52.7% (BVAD rates), 2.7% (KSC rates). Verdict: <b>a thermal oxidation step (or CO2 supply) is needed for the remainder under BVAD rates (14 to 28% of inedible carbon); most residue must bypass the reactor under KSC rates (feed only 7 to 11%)</b>. Because the two sources disagree, the loop must be adjustable.</p>
+
+<h3>R4: harvest batching</h3>
+<table border="1" cellpadding="4">
+<tr><th>Planting</th><th>Daily O2 min to max (kg/d)</th><th>Largest daily deviation</th><th>O2 buffer needed</th></tr>
+<tr><td>Synchronized (all crops planted at once)</td><td>0 to 23.7</td><td>100%</td><td>284 kg (21.1 crew-days)</td></tr>
+<tr><td>Four staggered batches per crop</td><td>15.6 to 18.5</td><td>12%</td><td>12.8 kg (0.96 crew-days)</td></tr>
+<tr><td>Weekly staggering</td><td>17.3 to 18.1</td><td>2.6%</td><td><b>1.6 kg (0.12 crew-days)</b></td></tr>
+</table>
+<p>Verdict: <b>staggered planting makes batching negligible</b>. Design rule [CL]: weekly staggered planting of every crop.</p>
+
+<h3>R5: routes</h3>
+<p>The bioreactor returns over 80% of potassium, calcium and other minerals to the nutrient solution (phosphorus poorly at short retention). The mealworm route removes about as much residue (48%) and adds animal protein, which helps the variety requirement (REQ-019; REQ-018 allows up to 60:40 animal to plant protein).</p>
+
+<h2>4. What this changes</h2>
+<ul>
+<li>C-162 (exploratory 88%) is superseded by C-164: coverage 0.88 nominal, 0.77 to 1.06 across RQ and PQ, under a committed rule. Same data, so maturity stays 2.</li>
+<li>New C-165: the inedible loop is about 8.5 kg dry/day. A 3.4 to 5.1 m3 bioreactor recovers most nutrients but oxidizes only 25 to 39% of residue carbon, so the loop needs a bypass and a thermal step to hit whichever carbon target the demonstrator measures.</li>
+<li>New C-166: weekly staggered planting cuts the O2 buffer from 21 crew-days to about 3 hours.</li>
+<li>OI-22 and OI-46 closed. New OI-47: size the thermal oxidizer and the bioreactor mass and power, and add them to the food-system ESM.</li>
+</ul>
+
+<h2>5. Limits</h2>
+<ul>
+<li>Wheat mineralization is applied to peanut, bean and pepper residues.</li>
+<li>The growth profile and PQ range are ASSUMED.</li>
+<li>Reactor performance at 8.2 psi / 34% O2 is untested.</li>
+<li>The thermal oxidizer is not sized.</li>
+<li>Cohort areas are equal within a crop.</li>
+<li>Maturity 2.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul>
+<li>SRC-96 Strayer and Cook 1995, Recycling Plant Nutrients at NASA's KSC-CELSS Breadboard Project (SAE 951708): https://saemobilus.sae.org/content/951708</li>
+<li>SRC-97 Bioprocessing Wheat Residues to Recycle Plant Nutrients to the JSC VPGC during the L/MLSTP Phase III Test (SAE 981706): https://saemobilus.sae.org/content/981706</li>
+<li>SRC-98 Finger and Strayer 1994, Development of an Intermediate-Scale Aerobic Bioreactor to Regenerate Nutrients from Inedible Crop Residues (SAE 941501; NASA-CR-202467): https://ntrs.nasa.gov/api/citations/19970001749/downloads/19970001749.pdf</li>
+<li>SRC-99 Li et al., Feasibility of feeding yellow mealworm in bioregenerative life support systems (BUAA): https://research.buaa.edu.cn/en/publications/feasibility-of-feeding-yellow-mealworm-tenebrio-molitor-l-in-bior/</li>
+<li>SRC-03 BVAD Rev2 Tables 3-31, 4-89, 4-90, 4-91. Upstream: E-019.</li>
+</ul>
+</body></html>

@@ -1,0 +1,94 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-067 Rev Q</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-067: Rev Q, the E-066 fixes drawn, and re-checks</h1>
+<p>Mars to Table, Navigator's Log R&amp;D. Christopher Blake Head. 2026-11-24. Request (09:45 PT): "Proceed with rev q" (DR-17, which also set a 0.6 t provisional Earth food reserve and root media reuse). [CL] marks Claude-originated choices.</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li><b>What Rev Q adds:</b>
+  <ul>
+  <li>Controllers now fail safe: fans and pumps keep running if the controller stops.</li>
+  <li>The emergency cooling coil is its own body.</li>
+  <li>Each module has a second nutrient pump on the other bus.</li>
+  <li>There is a second, independent way to cut the lights on overheating.</li>
+  <li>Water and nutrient lines have their own trace heating.</li>
+  <li>Battery ride-through units sit on both essential buses.</li>
+  <li>Wear-watching sensors, module-side coolant valves, and a fail-closed radiator bypass valve.</li>
+  </ul></li>
+<li><b>Survival:</b> 67 single failures were checked, power and hardware together, and none stops cooling, air, control, heat or nutrient flow in any module. Rev P failed 16 of the hardware cases.</li>
+<li><b>Replacement:</b> no single replacement now stops a survival function; E-066 had found 3 that did.</li>
+<li><b>Added mass:</b> about 0.24 to 0.61 t.</li>
+<li><b>Spares:</b> about 1.33 t, with the E-066 review amendments and media reuse.</li>
+<li><b>Hazards:</b> a blinded review rates overheating, power loss and freezing all MEET. Of the three gaps an earlier review named, the diverse light cut is fully closed. Ride-through and trace heating are drawn, but their sizes are still holds, so the reviewer judged those gaps only partly closed. That misses my rule of at least 2 of 3 closed.</li>
+<li><b>Drawings:</b>
+  <ul>
+  <li>Round 1: 13 and 12 of 14 sheets clean, the second-best first round so far.</li>
+  <li>After one fix round, two fresh reviewers found other things: 10 and 11 of 14 clean. Strict FAIL.</li>
+  <li>The new findings are mostly long-standing gaps that earlier reviewers did not raise: decompression sensing in the commons and spine, fire-case egress times, and the condensate figures resting on a held value. Two came from my own fixes: a table I made unclear, and a note that claimed more pump isolation than is drawn.</li>
+  </ul></li>
+</ul>
+
+<h2>How it was kept honest</h2>
+<ul>
+<li><b>Frozen before any result</b> (FROZEN_HASHES_E067.txt): the preregistration, the single-failure model e067_power.py, the Rev Q register, and the life model.</li>
+<li><b>Controls:</b>
+  <ul>
+  <li>Rev P had to fail the new hardware cases. It fails 16: controller, coil body, nutrient pump and heater in each module.</li>
+  <li>A seeded Rev Q, with both nutrient pumps on one bus and no fail-on outputs, had to fail. It fails 14.</li>
+  </ul></li>
+<li><b>Hazard review:</b> 3 decoys, all rejected. A seeded undrawn fuel cell was rejected. The reviewer also rejected one of my real claims: the radiator bypass valve does not protect the nutrient lines from freezing.</li>
+<li><b>Drawing review:</b> the decoy sheet D-450 was rejected by all four reviewers.</li>
+<li><b>Fix round:</b> one round only, with new reviewers (round 1 note).</li>
+</ul>
+
+<h2>Results</h2>
+<table border="1" cellpadding="4">
+<tr><th>Rule</th><th>Result</th><th>Verdict</th></tr>
+<tr><td>R-A single failures</td><td>Rev Q 0 of 67. Rev P control: 16 hardware failures. Seeded design: 14 failures.</td><td>PASS</td></tr>
+<tr><td>R-B single replacement and life</td><td>0 replacement failures; spares 1.45 t frozen (1.33 t amended); 53 expected repairs; 11.1 crew h per week; crop loss 0.013 expected</td><td>PASS</td></tr>
+<tr><td>R-C drawings</td><td>Checker PASS. Round 1: 13 and 12 of 14 clean. Round 2: 10 and 11 of 14.</td><td>FAIL (strict)</td></tr>
+<tr><td>R-D hazards</td><td>H12, H04 and H25 all MEET. Gaps: H12 closed; H04 and H25 partly closed.</td><td>FAIL (gap rule)</td></tr>
+</table>
+
+<h2>What is left</h2>
+<ul>
+<li><b>Drawing residuals (OI-139):</b>
+  <ul>
+  <li>D-210 single-failure table wording.</li>
+  <li>Isolation on the coolant pump suction side, or correct the D-320 note.</li>
+  <li>Fan backdraft dampers drawn and tagged.</li>
+  <li>D-600 cause credit for arc fault (the AFD relays, not IMD).</li>
+  <li>SF-26 cross-module logic.</li>
+  <li>Decompression sensing for C1 and the spine.</li>
+  <li>Fire-case egress times on D-700.</li>
+  <li>Condensate figures marked as resting on the held recovery fraction.</li>
+  </ul></li>
+<li><b>H25 (OI-138):</b> freeze protection that works with no power at all, such as insulation and thermal mass with a proven hold time, or drain-down.</li>
+<li><b>H04:</b> the backup source capacity and the ride-through size stay held (OI-128). The backup source is by others.</li>
+<li><b>H12:</b> radiator banks (OI-121).</li>
+</ul>
+
+<h2>Predictions</h2>
+<ul>
+<li>P1, single failures: confirmed.</li>
+<li>P2, 0 replacement failures and spares within 0.2 t: confirmed.</li>
+<li>P3, added mass 0.2 to 0.5 t: partly wrong. The upper end, 0.61 t, comes from the ride-through batteries.</li>
+<li>P4, at least 12 of 14 clean for both in round 1: held. A strict pass after the fix round did not happen.</li>
+<li>P5, gaps closed: failed.</li>
+</ul>
+
+<h2>Claims</h2>
+<ul>
+<li>C-331: Rev Q single failures.</li>
+<li>C-332: single replacement and spares.</li>
+<li>C-333: hazards and gaps.</li>
+<li>C-334: drawing result.</li>
+</ul>
+
+<h2>Limits</h2>
+<ul>
+<li>Mass items are allowances.</li>
+<li>Fail-on outputs are a concept.</li>
+<li>Ride-through and trace heating sizes are held.</li>
+<li>Desk study.</li>
+</ul>
+</body></html>

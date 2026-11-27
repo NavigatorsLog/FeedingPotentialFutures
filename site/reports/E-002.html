@@ -1,0 +1,56 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-002 Report: Nutrient-constrained crop mix for the non-Earth calorie half</h1>
+<p>Run 2026-11-22 UTC (2026-11-21 Pacific). The preregistration (E002_preregistration.md) was uploaded to this folder before the run. Catalog references: SRC-22 to SRC-24, DV-037 onward, E-002, C-106 onward. [CL] marks Claude-originated choices.</p>
+
+<h2>Plain-language summary</h2>
+<p>Letting the computer pick the crops halves the lighting power compared with the hand-picked mix from E-001, from about 109 kW to 54 kW for the same calories. It does that by dropping wheat and growing white potato, sweet potato and peanut. The hand-picked mix also turned out to be too low in fat to stand on its own. The only nutrient rule that costs real power is the fat floor, because peanuts are the cheapest fat but still need light. The catch: the cheapest mix is about 1.4 kg of potatoes and sweet potatoes per person per day, for half of their calories. That is a monotony and acceptability problem the next experiment has to price in.</p>
+
+<h2>Results</h2>
+<table border="1">
+<tr><th>Arm</th><th>Lighting (avg kW)</th><th>Area (m2)</th><th>Mix (share of non-Earth calories)</th><th>Constraints</th></tr>
+<tr><td>H: E-001 hand mix (control)</td><td>109.0</td><td>451</td><td>wheat 30, white potato 25, sweet potato 15, soybean 15, peanut 10, dry bean 5</td><td>Fails the fat floor: 15.6% of energy against 20%</td></tr>
+<tr><td>O1: optimized, crops only</td><td>54.0</td><td>366</td><td>sweet potato 40, white potato 35, peanut 25</td><td>All met; fat floor binding at 20.0%</td></tr>
+<tr><td>O2: optimized, with SCP at cap</td><td>42.9</td><td>287</td><td>sweet potato 36, SCP 26, peanut 21, white potato 16, lettuce 1</td><td>All met; vitamin C, thiamin and fat floor binding</td></tr>
+</table>
+<p>Nutrients in O1 (whole crew, per day): vitamin C 2,300 mg against 1,350 required; thiamin 23 mg against 18; protein 637 g against 492, at 11% of energy. LED sensitivity for O1: 77 kW at 1.9 umol/J, 39 kW at 3.69 umol/J.</p>
+
+<h2>Verdicts against the preregistered rules</h2>
+<ul>
+<li><b>R1:</b> Improvement. O1 uses 50.5% less energy than the hand mix (threshold 15%). The hand mix breaks the fat floor, so it was not a valid diet under these constraints to begin with.</li>
+<li><b>R2:</b> One cost driver. Dropping the fat range lowers energy by 11.8%, with the mix moving to white potato 40, sweet potato 40, dry bean 20. Dropping vitamin C, thiamin or the protein ceiling changes nothing (0.0%), and dropping the 40% single-crop cap saves only 2.3%.</li>
+<li><b>R3:</b> Robust. Wheat is not in the optimum, so scaling its light integral by 0.5 or 1.5 does not move any share. The flagged wheat value (OI-03) no longer affects the baseline.</li>
+<li><b>R4:</b> SCP at the cap lowers energy a further 20.5% (266 kWh/day). Under the E-001 R3 rule it stays a reference only, because its safety at this intake is not established.</li>
+</ul>
+
+<h2>Exploratory runs (not preregistered, done after seeing results)</h2>
+<p>These do not change any verdict above. They show how much variety costs, which the meal plan will need. [CL]</p>
+<table border="1">
+<tr><th>Variant</th><th>Lighting (avg kW)</th><th>Mix</th></tr>
+<tr><td>No crop above 25%</td><td>63.6</td><td>white potato, sweet potato, peanut, dry bean at 25% each</td></tr>
+<tr><td>No crop above 20%</td><td>73.3</td><td>four crops at 20%, soybean 5%, tomato 15%</td></tr>
+<tr><td>Wheat at least 10%</td><td>68.0</td><td>wheat 10, white potato 25.5, sweet potato 40, peanut 24.5</td></tr>
+<tr><td>Wheat at least 10%, no crop above 25%</td><td>74.3</td><td>wheat 10, white potato 25, sweet potato 25, peanut 24, dry bean 16</td></tr>
+</table>
+<p>The 20% variant asks for 15% of calories from tomato, which works out to roughly 18 kg of tomatoes a day for the crew. That exposes a gap in the model: it has no limit on how much food mass a person can actually eat. Even O1 means about 690 g of white potato and 710 g of sweet potato per person per day.</p>
+
+<h2>Verification</h2>
+<ul>
+<li>The O1 cost was recomputed by a separate script (check_e002.py): 1,295.41 kWh/day, matching.</li>
+<li>A search of 300,000 random crop mixes found 8,633 that met every constraint. None beat the solver; the cheapest was 1,316 kWh/day against the optimum's 1,295.</li>
+<li>Maturity level 3 (recomputed). Not yet independently re-derived from primary sources by a blind verifier.</li>
+</ul>
+
+<h2>Limits</h2>
+<ul>
+<li>Lighting-only crop electricity, raw nutrient values, male RDAs for everyone, constant productivity per square meter.</li>
+<li>Amino acid balance, fiber, fresh food mass, preparation time and taste are not constrained yet.</li>
+<li>Rice was excluded because the only USDA record retrieved is enriched white rice.</li>
+<li>The vitamin C and thiamin targets ask the grown half to cover the whole crew. Without that, both constraints are even further from binding.</li>
+</ul>
+
+<h2>What this changes</h2>
+<p>Baseline v0 for the non-Earth half is now O1: about 54 kW of lighting and 366 m2 at nominal LED efficacy, built on tubers plus peanut. It replaces the E-001 hand mix, which is struck through in the catalog. The next model needs a limit on eaten food mass and a variety rule that comes from the meal plan rather than from a guess. [CL]</p>
+
+<h2>Replication</h2>
+<p>Run <i>python3 e002_run.py</i> with inputs_frozen.json and E002_preregistration.md in the same folder (Python 3 with SciPy; this run used SciPy 1.18.1 and the HiGHS solver). The script stops if the inputs hash differs from c96ca72cd5c284079a93c31fec1807a6f25331ab1e73452accf5b250b7971318. SHA-256: e002_run.py fd77a7e6ea57ae8355588adce980eb89fb1a8b9af4faf462b7786bacacc50632; E002_results.json 3d406b4408cac0f6b72bc6f9beb33d8480946778d8de66e21321d2dc324f9e38; check_e002.py 6e98be56ed7e868a7a037930aa70a47732519a1bfb183d76f1fffb3bad8c8d1a; explore_e002.py 965d11f5dccb111ba736bbcce53decaa5271ceab96833b4c0b1415e0ff058f93.</p>
+</body></html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-014 Report: Mission crew dose budget</title></head>
+<body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-014 Report: mission-level crew dose budget (Moon rotation, Mars transit plus surface)</h1>
+<p>Project: Mars to Table (Navigator's Log R&amp;D). Date: 2026-11-22. [CL] marks Claude-originated choices. Both greenhouse options are shown: S (shielded) and U (unshielded), per Christopher.</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li><b>Moon.</b> At the rates measured on the Moon (solar minimum), one person can stay about 500 days before reaching NASA's 600 mSv career limit. The mission is 514 days, so it needs 16 people for 15 seats: one rotation. If the person already has 100 mSv from earlier flights, the stay drops to about 414 days and the crew count rises to 19. In the other half of the solar cycle the stay roughly doubles and no rotation is needed.</li>
+<li><b>Mars.</b> The trip alone (360 days at the dose measured by Curiosity's cruise stage) is about 662 mSv, already over the limit before landing. With 514 days on the surface the total is about 955 mSv, 1.6 times the limit. Every case tested is over (921 to 2,092 mSv).</li>
+<li><b>Greenhouse.</b> Leaving the greenhouse unshielded adds about 1.5% to a Mars specialist's total and about 4.7% on the Moon (nominal shielding). It does not change either verdict. It is a small factor against the mission-level dose, with one exception: if habitat shielding is at the strong end (25% reduction), the Moon share rises to about 8.9%, above the 5% line.</li>
+<li><b>What it means for the food system.</b> The Mars dose problem belongs to the transport and mission design, not to the greenhouse. The greenhouse shielding choice can be made on cost and storm safety (E-013), not on chronic dose.</li>
+</ul>
+
+<h2>1. Frozen instrument</h2>
+<ul>
+<li>inputs_frozen.json SHA-256 8c103e9221f5d2cbca64cffda7c47059b45fd44ddb6b0673411a893030ec29ba</li>
+<li>E014_preregistration.md SHA-256 c3dfd4cf0f69ffcb11ec5e25ae24538de0c7621f610c962e2b6d72a2420d7969 (uploaded to Drive before the run)</li>
+<li>e014_run.py SHA-256 7b07fb2eb8ff56292a7d2922a3bde72230f6a6041c540b29461b843d899dea05; E014_results.json ca55e48185ecde4e938ccdac3f2bc081913d0745080381da8a709b1253c94ea8</li>
+<li>check_e014.py e764693bd68bf78871f8bebf4116ccfedb183c41dd92cb628a00bf5183e73554 (does not import the run script); E014_check.json b9af328ef0e767edace39d4aa47cbaa2193e4e2cdde29efc2bc3d6803fef304f: ALL MATCH</li>
+</ul>
+
+<h2>2. Inputs and their status</h2>
+<table border="1" cellpadding="4">
+<tr><th>Input</th><th>Value</th><th>Tag / source</th></tr>
+<tr><td>Surface dose equivalent, unshielded</td><td>Moon 1.369; Mars 0.67 mSv/day</td><td>MEAS (DV-124), SECONDARY</td></tr>
+<tr><td>Transit dose equivalent</td><td>1.84 mSv/day (MSL cruise, behind spacecraft shielding)</td><td>MEAS, SECONDARY (SRC-83)</td></tr>
+<tr><td>Mars transit days</td><td>360 (two 180-day legs) nominal; 400 high</td><td>SRC-83 benchmark; SRC-84 (Cucinotta 2013)</td></tr>
+<tr><td>Moon transit</td><td>10 days round trip</td><td>ASSUMED [CL]</td></tr>
+<tr><td>Solar-cycle factor</td><td>Moon other phase 0.5; Mars other phase up to 2.0</td><td>SRC-82: GCR dose varies up to a factor of two over the cycle; factors ASSUMED [CL], Mars 2.0 an upper bound</td></tr>
+<tr><td>Habitat shielding s</td><td>0.10 / 0.15 / 0.25</td><td>DV-126</td></tr>
+<tr><td>Prior career dose</td><td>0 or 100 mSv</td><td>ASSUMED [CL]</td></tr>
+<tr><td>Career limit</td><td>600 mSv</td><td>DV-125</td></tr>
+</table>
+
+<h2>3. Results by rule</h2>
+<h3>R1: Moon maximum stay per person (days)</h3>
+<table border="1" cellpadding="4">
+<tr><th>Solar phase</th><th>s</th><th>Prior dose</th><th>Non-specialist (and S specialist)</th><th>U specialist 45 h/wk</th><th>U specialist 4.5 h/wk</th></tr>
+<tr><td>As measured (min)</td><td>0.10</td><td>0</td><td>472</td><td>458</td><td>471</td></tr>
+<tr><td>As measured</td><td>0.15</td><td>0</td><td><b>500</b></td><td>477</td><td>497</td></tr>
+<tr><td>As measured</td><td>0.25</td><td>0</td><td>566</td><td>520</td><td>561</td></tr>
+<tr><td>As measured</td><td>0.10 / 0.15 / 0.25</td><td>100</td><td>391 / 414 / 469</td><td>380 / 395 / 431</td><td>390 / 412 / 465</td></tr>
+<tr><td>Other phase (x0.5)</td><td>0.10 / 0.15 / 0.25</td><td>0</td><td>959 / 1,015 / 1,151</td><td>931 / 970 / 1,056</td><td>956 / 1,011 / 1,141</td></tr>
+<tr><td>Other phase (x0.5)</td><td>0.10 / 0.15 / 0.25</td><td>100</td><td>797 / 844 / 956</td><td>774 / 805 / 878</td><td>794 / 840 / 948</td></tr>
+</table>
+<p>Note on the table: under S the specialist has the same rate as everyone else, so the S column equals the non-specialist column.</p>
+
+<h3>R2: Moon rotation (nominal)</h3>
+<p>Maximum stay 499.8 days &lt; 513.75. Verdict: <b>crew rotation required on the Moon</b>. People needed 16 for 15 seats (1.07 per seat). From the R1 table (descriptive, not a separate rule): with 100 mSv prior dose, 19 people; in the other solar phase, no rotation needed in any case tested.</p>
+
+<h3>R3: Mars total dose (mSv)</h3>
+<table border="1" cellpadding="4">
+<tr><th>Solar phase</th><th>s</th><th>Transit days</th><th>Transit</th><th>Surface</th><th>Total S</th><th>Total U 45 h/wk</th><th>Total U 4.5 h/wk</th></tr>
+<tr><td>As measured</td><td>0.15</td><td>360</td><td>662</td><td>293</td><td><b>955 (1.6x)</b></td><td>969</td><td>956</td></tr>
+<tr><td>As measured</td><td>0.15</td><td>400</td><td>736</td><td>293</td><td>1,029</td><td>1,042</td><td>1,030</td></tr>
+<tr><td>As measured</td><td>0.10 / 0.25</td><td>360</td><td>662</td><td>310 / 258</td><td>972 / 921</td><td>981 / 944</td><td>973 / 923</td></tr>
+<tr><td>As measured</td><td>0.10 / 0.25</td><td>400</td><td>736</td><td>310 / 258</td><td>1,046 / 994</td><td>1,055 / 1,017</td><td>1,047 / 997</td></tr>
+<tr><td>Other phase (x2.0)</td><td>0.15</td><td>360 / 400</td><td>1,325 / 1,472</td><td>585</td><td>1,910 / 2,057</td><td>1,938 / 2,085</td><td>1,913 / 2,060</td></tr>
+<tr><td>Other phase (x2.0)</td><td>0.10 / 0.25</td><td>360</td><td>1,325</td><td>620 / 516</td><td>1,944 / 1,841</td><td>1,963 / 1,887</td><td>1,946 / 1,846</td></tr>
+<tr><td>Other phase (x2.0)</td><td>0.10 / 0.25</td><td>400</td><td>1,472</td><td>620 / 516</td><td>2,092 / 1,988</td><td>2,110 / 2,034</td><td>2,093 / 1,993</td></tr>
+</table>
+<p>Verdict: <b>Mars mission exceeds the career limit regardless of greenhouse option</b>. Transit alone (662 mSv nominal) is over the limit.</p>
+
+<h3>R4: Greenhouse share of mission dose (45 h/week specialist, U, nominal)</h3>
+<p>Mars 1.45%; Moon 4.73%. Both below 5%. Verdict: <b>greenhouse shielding choice is second-order against mission-level dose</b>. Sensitivity read from the R1 numbers: Moon share is about 3.0% at s = 0.10 and about 8.9% at s = 0.25 (above the line). The Moon verdict is close to the threshold and depends on the shielding factor.</p>
+
+<h3>R5: Determination table (both options shown)</h3>
+<table border="1" cellpadding="4">
+<tr><th>Option</th><th>Moon specialist stay (nominal)</th><th>Mars specialist total (nominal)</th><th>Changes R2 or R3 verdict?</th><th>Determination</th></tr>
+<tr><td>S shielded greenhouse</td><td>500 days</td><td>955 mSv</td><td>No (baseline)</td><td>Rotation needed on the Moon; Mars over limit. ESM 328 t (Moon fission) / 396 t (Mars), from E-013.</td></tr>
+<tr><td>U unshielded, 45 h/wk</td><td>477 days (-23)</td><td>969 mSv (+14)</td><td>No</td><td>Same verdicts. Specialists rotate about 5% sooner on the Moon. ESM 124 / 131 t. Storm condition from E-013 still applies.</td></tr>
+<tr><td>U unshielded, 90% automated (4.5 h/wk)</td><td>497 days (-2)</td><td>956 mSv (+1)</td><td>No</td><td>Same verdicts; dose effect negligible.</td></tr>
+<tr><td>H hybrid (shielded aisle)</td><td>between S and U</td><td>between S and U</td><td>No</td><td>Bounded by S and U; same verdicts. ESM 187 / 213 t.</td></tr>
+</table>
+
+<h2>4. What this changes</h2>
+<ul>
+<li>C-148 is superseded by C-150. C-148 said any Moon variant needs rotation. E-014 shows rotation is needed at solar-minimum rates (16 people for 15 seats, or 19 with 100 mSv prior dose) but not in the other half of the cycle. The need depends on when the mission flies.</li>
+<li>New: the Mars career-dose problem sits in transit, not on the surface or in the greenhouse (C-151). It is logged as OI-42 for the mission architecture, outside the food system's scope.</li>
+<li>The greenhouse shielding decision (OI-41) stays open. E-014 adds evidence that the chronic-dose cost of the unshielded option is small against mission dose, so cost and storm safety decide it. The recommendation from E-013 is unchanged and not adopted.</li>
+</ul>
+
+<h2>5. Limits</h2>
+<ul>
+<li>Detector dose equivalent is used as a proxy for NASA effective dose. The source for the transit rate warns these are different quantities, so totals are indicative, not compliance numbers.</li>
+<li>Solar-storm doses are excluded. MSL saw storms add about 5% of its cruise dose; more near solar maximum.</li>
+<li>The transit vehicle is assumed to shield like MSL. A crewed vehicle with a storm shelter or water walls may differ.</li>
+<li>Solar factors are coarse. CRaTER saw a 21% drop 15 months after minimum, so the Moon factor of 0.5 is the far end. Even at 0.79 the nominal stay is about 633 days, so no rotation. The Mars factor of 2.0 is an upper bound.</li>
+<li>The rotation count assumes every seat accrues dose at the non-specialist rate. Specialists under U are shown separately.</li>
+<li>Prior career dose and the lunar transit time are ASSUMED [CL].</li>
+<li>Maturity 2: one measurement per environment.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul>
+<li>SRC-82: CRaTER/LRO observations of GCR dose over the solar cycle (Zeitlin et al.; Golightly et al. 2011 AGU; Schwadron et al. 2014): https://ui.adsabs.harvard.edu/abs/2011AGUFMSH21B1921G</li>
+<li>SRC-83: MSL RAD cruise dose equivalent 1.84 mSv/day; transit benchmark of two 180-day legs: https://arxiv.org/pdf/2610.00167 ; https://arxiv.org/pdf/1503.06631</li>
+<li>SRC-84: Cucinotta et al. 2013, How Safe Is Safe Enough? (PLoS One 8:e74988): https://pmc.ncbi.nlm.nih.gov/articles/PMC3797711</li>
+<li>Upstream: E-013 (DV-124 to DV-128), SRC-76 to SRC-80.</li>
+</ul>
+</body></html>

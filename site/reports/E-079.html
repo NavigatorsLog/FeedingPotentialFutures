@@ -1,0 +1,106 @@
+<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-079 Register sweep and three-reviewer gate</title></head>
+<body style="font-family:Arial,sans-serif;max-width:900px;margin:24px auto;line-height:1.45"><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-079 Register sweep (DR-23) and the three-reviewer gate</h1>
+<p>Mars to Table. 2026-11-24. <b>All safety reviews in this work are by AI reviewers only. Independent human review of the designs and of this review process is required before any use (DR-23).</b> [CL] marks Claude-originated choices.</p>
+
+<h2>Plain-language summary</h2>
+<p>I pooled every serious finding from seven full reviews (629 findings) into one hazard register of 178 groups, 56 of them Catastrophic.</p>
+<p>A blinded check found that 37 of the 56 were already handled on Rev Z. Another 5 are occupancy holds, and 14 were still open. I designed out those 14 in one revision (Rev AA).</p>
+<p>Three fresh reviewers then examined Rev AA:</p>
+<ul>
+<li><b>Good news:</b> almost everything they found was already in the register. Only 1 of 22 Catastrophic findings was new, so the stop rule's first round is met. We now seem to know the hazard list.</li>
+<li><b>Bad news:</b> the gate still <b>failed</b>. The verifiers judged 3, 5 and 12 findings as still fixable by design. Reviewers keep rating known hazards Catastrophic, including some the status check had called closed, or that the register held as Critical.</li>
+</ul>
+<p>The work has changed from finding new hazards to agreeing what counts as closed. That second job is where human reviewers matter most.</p>
+
+<h2>Stage 1: the register</h2>
+<ul>
+<li><b>Pool:</b> 629 Catastrophic and Critical findings from E-072 (three reviews), E-074, E-076, E-077 and E-078 (two each).</li>
+<li><b>Grouping:</b> a blinded agent produced 178 groups, 56 Catastrophic and 122 Critical. 24 of the Catastrophic groups were raised in only one round.</li>
+<li><b>Status on Rev Z</b> (blinded check): 37 CLOSED, 14 DESIGN, 5 HOLD (OH-01 twice, OH-02, OH-03, OH-04).</li>
+<li>The register is published as a Google Sheet, with status and the Rev AA change for each group.</li>
+</ul>
+
+<h2>Stage 2: Rev AA, the sweep of 14 groups</h2>
+<ul>
+<li><b>Mill (D-500)</b>
+<ul>
+<li>The extraction now fails closed, with restriction orifice RO-C1-02 and check valve CV-C1-03.</li>
+<li>Mill CO2 analyzer AT-C1-426 and door lock DL-C1-02: the door opens only after purge to air is proven.</li>
+</ul></li>
+<li><b>Bioreactor and exhaust (D-500)</b>
+<ul>
+<li>Nitrogen purge cylinder CYL-N2-C1 and a lockable second block valve HV-BL-C1 for cleanout.</li>
+<li>Catalytic polisher CAT-C1 on the thermal step exhaust. The note contradiction is fixed, and SF-07 now includes the divert.</li>
+</ul></li>
+<li><b>Electrical (D-200, D-002, D-600)</b>
+<ul>
+<li>Wet-zone ground-fault trips GFP-Gn on every panel; SF-10 now trips on the first fault.</li>
+<li>Arc-fault and insulation relays self-test, with a loss-of-health alarm.</li>
+<li>Every Catastrophic row on D-600 now names a second acting control.</li>
+</ul></li>
+<li><b>Heater (D-340):</b> pilot oxygen valve XV-PL-OX-Gn. Fixed ratio assemblies FA-OX-Gn and FA-ME-Gn (orifice, check valve and flame arrestor) in each burner inlet. Ignition is tried only after the box has vented for 1 min.</li>
+<li><b>Gas banks:</b> at least 10 m from any shell, 1.5 m regolith walls, cylinders pointed end-on away from the shells (planning values [CL]). This replaces HOLD 59.</li>
+<li><b>D-611:</b> crop food safety (potato greening, bean boiling, allergens). Spine segment decompression times added: 5.5 min for a 25 mm hole, 0.35 min for a 100 mm hole, scaled from E-074.</li>
+<li><b>SF-35:</b> closes the segment and HT-SP-01; crew-clear delay at most 0.25 min; override limited to 2 min [CL].</li>
+<li><b>D-001:</b> new general note that reviews are AI-only and human review is required.</li>
+</ul>
+
+<h2>Stage 3: rules (preregistered) and results</h2>
+<table border="1" cellpadding="4" style="border-collapse:collapse">
+<tr><th>Rule</th><th>Result</th></tr>
+<tr><td>R-A: required tags for the sweep drawn; the seeded entry must fail</td><td><b>PASS</b> on the first run</td></tr>
+<tr><td>R-B: drawing checker and frame check</td><td><b>PASS</b></td></tr>
+<tr><td>R-C gate: zero DESIGN Catastrophic findings for all three reviewers</td><td><b>FAIL</b>. DESIGN 3, 5 and 12 (mean 6.7). Raw Catastrophic 3, 7 and 14 (mean 8.0). Planted faults found: 4/4, 4/4, 2/4.</td></tr>
+<tr><td>R-D stop rule: new Catastrophic themes per reviewer, as judged by a blinded matcher against the register</td><td>0, 0 and 1 (mean 0.33, below 1): <b>round 1 met</b>. Round 2 is still needed.</td></tr>
+</table>
+<p>Predictions:</p>
+<ul>
+<li>P1 (more than 60 Catastrophic groups): <b>false</b> (56).</li>
+<li>P2 (at least half CLOSED on Rev Z): <b>true</b> (37).</li>
+<li>P3 (gate fails): <b>true</b>.</li>
+<li>P4 (at least one new theme per reviewer): <b>false</b> (0.33).</li>
+</ul>
+<p>Disclosure: two of reviewer C's findings overlap planted faults, but the frozen keyword check missed them:</p>
+<ul>
+<li>c51 describes the planted fail-open mill isolation.</li>
+<li>c33 overlaps the planted removal of the pre-purge.</li>
+</ul>
+<p>Both count against the gate under the frozen scorer. Without them, reviewer C has 10.</p>
+
+<h2>What the gate result means</h2>
+<ul>
+<li>The register now appears to cover the hazard space: 21 of 22 findings matched a known group.</li>
+<li>Agents disagree about closure. The verifiers called the 34% O2 fire and the dc arc fire DESIGN, where the status check had called them holds. The mill dust explosion and the cooking fire were called CLOSED by the status check but DESIGN by the reviewers.</li>
+<li>Several findings rated Catastrophic now belong to groups the register grouped as Critical.</li>
+<li>Closing these needs either more design margin on each item or human judgment on what "adequately controlled" means. DR-23 already requires human review before any use.</li>
+</ul>
+
+<h2>Groups to design next (E-080, OI-179)</h2>
+<ul>
+<li>G001 habitat O2 surplus signal</li>
+<li>G003 O2 trip for case B</li>
+<li>G008 CO2 enrichment overdose</li>
+<li>G016 CO2 blanket fails open with no orifice</li>
+<li>G021 fire in 34% O2 (design side)</li>
+<li>G025 habitat coolant through a failed plate exchanger (new)</li>
+<li>G042 mill dust explosion</li>
+<li>G053 voted C1 room gas detection</li>
+<li>G067 dc arc fire</li>
+<li>G109 LED rack fire above a dry crop</li>
+<li>G125 leak search rule (10 min) against 4.5 min to the floor</li>
+<li>G129 shell puncture by micrometeoroids or ejecta</li>
+<li>G132 foodborne illness (hazard analysis plan)</li>
+<li>G138 cooking fire</li>
+<li>G154 both reliefs share one isolation valve</li>
+<li>G165 and G167 spine leak</li>
+</ul>
+
+<h2>Limits</h2>
+<ul>
+<li>One grouper, one status checker, and one verifier and one matcher per review, all from the same model family.</li>
+<li>Severity is rated by the reviewers.</li>
+<li>Planning values are mine [CL].</li>
+<li>AI reviews only; human review is required (DR-23).</li>
+</ul>
+</body></html>

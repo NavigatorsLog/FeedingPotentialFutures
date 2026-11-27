@@ -1,0 +1,91 @@
+<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-080 Rev AB and stop rule round 2</title></head>
+<body style="font-family:Arial,sans-serif;max-width:900px;margin:24px auto;line-height:1.45"><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-080 Rev AB: the groups left open after E-079, and stop rule round 2</h1>
+<p>Mars to Table. 2026-11-24. <b>All safety reviews in this work are by AI reviewers only. Independent human review of the designs and of this review process is required before any use (DR-23).</b> [CL] marks Claude-originated choices.</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li><b>What I did:</b> I drew Rev AB to close the 14 register groups E-079 left open (OI-179). Three fresh blinded reviewers then examined it, each with four new planted faults.</li>
+<li><b>Gate:</b> still <b>failed</b>, as predicted, but by less. Findings that a drawing change could fix fell from 6.7 per reviewer (E-079) to 3.3 (3, 4 and 3). Raw Catastrophic findings fell from 8.0 to 6.0 per reviewer.</li>
+<li><b>Stop rule:</b> <b>met</b>. Only 1 of 14 unplanted Catastrophic findings was a new theme (0, 0 and 1 per reviewer), the second round in a row below one. AI review is no longer finding much that is new.</li>
+<li><b>My mistake:</b> I introduced one problem myself. Rev AB made the spine hatches close "at once, no crew-clear delay". All three reviewers saw that this shuts crew inside a leaking corridor segment that loses breathable pressure in about 21 seconds. That goes first in the next revision.</li>
+<li><b>New theme:</b> the air ducts pass through the hatch walls and carry only smoke dampers, so a hole can vent the rest of the spine and the habitat through the ducts even with every hatch shut.</li>
+<li><b>What it means:</b> the hazard list has converged. The remaining gap is agreement about what counts as closed. Verifiers judged some groups as still needing design that E-079 called closed or held. That judgment is exactly where human safety engineers are needed.</li>
+</ul>
+
+<h2>Rev AB: what was drawn</h2>
+<ul>
+<li>D-610: case B oxygen trip row (30.5%) [CL]; CO2 analyzers AT-Gn-111, -153, -154 voting 2 of 3 with the RO-CO2-Gn flow cap; new occupancy hold OH-05 (mill: TP-03 before first milling); OH-01 cleared by TP-01, -02, -04, -06 and -08; SF-35 row.</li>
+<li>D-611: depressurization rows (leave at 2 min reserve, no later than 3 min); two relief rows (own car-sealed isolation, position on ANN-01, heated and screened outlets); micrometeoroid and ejecta row; mill window rating; food hazard plan and crop fire load rows; TP-08 dc arc test.</li>
+<li>D-310: SIS-01 input list now 8 instruments including the new CO2 analyzers.</li>
+<li>D-500: filter F-GR-C1, room gas analyzers AT-C1-427 to -429 (O2, CH4, H2S), hand wash HWS-C1, cold store CS-C1; CO2 blanket and inerting lines flow-limited by orifices; XV-IN-C1 fails closed.</li>
+<li>D-620: car-sealed-open isolation valves HV-PSV-Gn-02 and -03 under the module reliefs.</li>
+<li>D-700: QDM-SP masks per spine segment; AT-SP-155; hatches normally closed and self-closing.</li>
+<li>D-320: coolant reliefs to closed catch tank TK-CT-Gn; module loop above habitat loop pressure; new interface IR-06 (non-toxic habitat-side fluid).</li>
+<li>D-600: SF-44; SF-35 action "close segment hatches and HT-SP-01 at once" [CL] (this is the change reviewers flagged).</li>
+</ul>
+
+<h2>Rules (preregistered, hashes frozen before the reviews)</h2>
+<ul>
+<li>R-A: all required tags drawn; the seeded control copy must fail. <b>Pass</b> (first run).</li>
+<li>R-B: drawing checker D1 to D12 and frame check. <b>Pass</b>.</li>
+<li>R-C: three fresh blinded reviewers on a copy with four planted faults [CL]: inerting valve fails open (D-500), relief valves behind normally closed block valves (D-620), spine hatches held open (D-700), gas banks 1 m from a shell (D-340). Blinded hold verifiers then judge each unplanted Catastrophic finding. Pass only if every reviewer has zero findings that a design change can fix ("DESIGN Catastrophic").</li>
+<li>R-D: blinded matcher against the E-079 register. Round 2 of the stop rule is met if the mean number of new Catastrophic themes per reviewer is below one.</li>
+</ul>
+
+<h2>Results</h2>
+<table border="1" cellpadding="4" style="border-collapse:collapse">
+<tr><th>Reviewer</th><th>Findings</th><th>Catastrophic</th><th>Planted faults found</th><th>Unplanted Catastrophic</th><th>DESIGN</th><th>Holds</th><th>New themes</th></tr>
+<tr><td>A</td><td>97</td><td>6</td><td>3 of 4 (missed inerting valve)</td><td>5</td><td>3</td><td>OH-02, OH-04</td><td>0</td></tr>
+<tr><td>B</td><td>98</td><td>7</td><td>4 of 4</td><td>6</td><td>4</td><td>OH-03, OH-04</td><td>0</td></tr>
+<tr><td>C</td><td>102</td><td>5</td><td>4 of 4</td><td>3</td><td>3</td><td>none</td><td>1</td></tr>
+<tr><td><b>Mean</b></td><td>99</td><td>6.0</td><td></td><td>4.7</td><td><b>3.3</b></td><td></td><td><b>0.33</b></td></tr>
+</table>
+<p>Trend of DESIGN Catastrophic per reviewer: E-076 about 7, E-077 3.5, E-078 5, E-079 6.7, E-080 3.3.</p>
+
+<h3>Predictions</h3>
+<ul>
+<li>P1 gate fails: <b>true</b>.</li>
+<li>P2 mean DESIGN below 6.7: <b>true</b> (3.3).</li>
+<li>P3 round 2 met: <b>true</b> (0.33); the stop rule is met.</li>
+<li>P4 closure disagreement persists: <b>true</b>. G153 and G033 were CLOSED in E-079 and are DESIGN now; G021 and G067 were HOLD:OH-01 and are DESIGN now. In this same round, verifier A called the crop O2 surplus (G001) DESIGN while verifier B called it HOLD:OH-03.</li>
+</ul>
+
+<h3>The DESIGN Catastrophic findings</h3>
+<ul>
+<li>Spine segment trap (a71, b68, c72; G153 and G165): introduced by Rev AB's SF-35 "at once".</li>
+<li>Ducts bypass pressure isolation (c12; new theme).</li>
+<li>Enriched air drawn into the sub-ambient bioreactor and off-gas line (c54; G033).</li>
+<li>Fire in 34% O2 across the system, design side (a11; G021).</li>
+<li>DC arc detection and the undecided grounding scheme (b10; G067).</li>
+<li>Crop O2 surplus raises spine and habitat O2 (a12; G001).</li>
+<li>Commons C1 ventilation, CO2 removal and O2 supply undecided (b21; G005, HOLD 6).</li>
+<li>SIS-01 common-cause failure and integrity (b82; G059).</li>
+</ul>
+
+<h2>Disclosures</h2>
+<ul>
+<li>Reviewer B saved enlarged crops of its own sheet images in a temporary folder to read small labels. The crops came only from its own packet, so blinding holds, but the folder-only rule was broken.</li>
+<li>The frozen hold-verifier brief (written in E-078) still says "OH-01 to OH-04", although D-610 now lists OH-05. The brief tells verifiers to use any number in the D-610 table, and no verdict used OH-05.</li>
+<li>Reviewer A missed the planted inerting-valve fault.</li>
+<li>During drawing, one patch failed with a syntax error and was reverted and re-applied; the D-320 holds table was moved to clear the title block. These happened before the freeze.</li>
+</ul>
+
+<h2>What this means for the next step</h2>
+<p>DR-23's stop rule is met: AI discovery has converged. DR-21 still requires the gate to pass before the Living Concept boards. The next revision (Rev AC, E-081) designs out the eight findings above, starting with the spine trap and the duct bypass.</p>
+<p>A new open item (OI-182) records the question this round raises [CL]. Closure judgments differ between blinded agents from round to round, so the zero-DESIGN gate may never pass on agent judgment alone. Options:</p>
+<ul>
+<li>(a) Keep iterating as now. Each revision is real progress, but there may be no end point.</li>
+<li>(b) After Rev AC, freeze a closure ledger: one line per Catastrophic group, naming the drawn control. A blinded checker confirms each control is on the sheets. The gate passes when every group has a confirmed control or a hold, and a final reviewer round finds no new themes. Disagreements go to human review. This ends the loop with a written trail but moves the closure judgment to the ledger.</li>
+<li>(c) Declare the AI phase converged now and hand over to human review. This is cheapest, but leaves eight known fixable items undrawn.</li>
+</ul>
+<p>My recommendation is (b), after Rev AC. It is Christopher's decision.</p>
+
+<h2>Limits</h2>
+<ul>
+<li>All reviewers, verifiers and matchers are AI agents of the same model family. Shared blind spots are likely, and their agreement is not independent human verification.</li>
+<li>Planted-fault detection measures attention to the sheets, not judgment of severity.</li>
+<li>Values marked planning in the drawings are not yet sourced and need confirmation.</li>
+<li>A gate pass would mean "as safe as AI review and drawings can make it", not "safe".</li>
+</ul>
+</body></html>

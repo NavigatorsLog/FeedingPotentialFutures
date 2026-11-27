@@ -1,0 +1,41 @@
+<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-026 Soybean limit and P6 refinement</title></head><body style="font-family:Arial"><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-026: Soybean limit and P6 refinement</h1>
+<p><i>Mars to Table, Navigator's Log R&amp;D. Run 2026-11-22. Preregistered before calculation. Addresses OI-51; prepares Christopher's baseline decision (OI-52). [CL] marks Claude-originated choices. Maturity 2.</i></p>
+<h2>Plain-language summary</h2><ul>
+<li>The acceptability-checked design from E-025 (P6) used 75 g of soybeans a day. High-soy Japanese eat about a third of that (soy protein 11.3 g a day, about 31 g of beans). So P6 overshoots soybean by 2.4 times.</li>
+<li>Capping soybean too makes the design impossible, but only because of one inherited rule: the grown half had to supply at least 20% of its own calories as fat. With peanut and soy both capped, nothing grown can supply that fat.</li>
+<li>Letting the stored Earth food carry the fat (oils, nut butters, dairy powders) fixes it, and the whole diet still meets NASA's fat, protein and carbohydrate ranges.</li>
+<li>The result (P7) is 15% cheaper than today's design: about 18 t less on the Moon and 20 t less on Mars. It uses 25% less growing area and gives 46% more fresh food.</li>
+<li>The catch: it leans hard on sweet potato, about 700 g a day (83% of what Okinawans ate in 1949, and 40% of grown calories, the maximum any one crop is allowed). Peanut drops to 12 g and soybean leaves the menu.</li>
+<li>If sweet potato is held lower, the optimizer starts using huge amounts of bell pepper as filler. So pepper and other crops need sourced limits before tightening further.</li>
+<li>Recommendation [CL]: P7 is the strongest candidate so far, and the decision on which design becomes the baseline is yours (OI-52).</li></ul>
+<h2>1. Question</h2><p>Is P6's soybean within what high-soy populations eat? With soybean capped, what design results, and does letting the Earth half supply fat lower the cost?</p>
+<h2>2. Instrument</h2><p>Soybean reference: 11.3 g soy protein/day (Takayama Study men), = 31.0 g dry soybean. E-005 optimizer unchanged (reproduces P5 and P6 exactly) with E-025 caps and group-ceiling removal. S1 adds the soybean cap. S2 also removes the grown-half fat floor and ceiling, and passes only if Earth-half fat can put the whole diet in range at both 1.2 and 1.8 g/kg protein. S3 doubles the peanut and soybean caps. Growing ESM scaled by lighting kW [CL].</p>
+<h2>3. Results</h2><ul>
+<li>R1: P6 soybean 75 g vs reference 31 g (2.43x): P6 exceeds the soybean reference.</li>
+<li>R2 (S1): infeasible. Removing the caps, the energy target or the grown-half fat floor restores feasibility.</li>
+<li>R3 (S2): feasible and passes the whole-diet check: Earth-half fat 64.9 to 108.6 g/pp/d at 1.2 g/kg protein, 58.1 to 108.6 g at 1.8 g/kg. Grown fat is 9.4 g/pp/d (6% of grown calories).</li>
+<li>R4: P7 = S2; growing-system change -14.9%: affordable. No uncapped crop above 150 g/pp/d.</li>
+<li>R5 (S3): identical to S2 (oil-crop caps do not bind once the fat floor is gone): verdict unchanged.</li></ul>
+<table border="1" cellpadding="4"><tr><th>Crop g/pp/d</th><th>P5</th><th>P6 (E-025)</th><th>P7 (S2)</th></tr><tr><td>wheat</td><td>142</td><td>142</td><td>142</td></tr><tr><td>white potato</td><td>160</td><td>160</td><td>160</td></tr><tr><td>sweet potato</td><td>246</td><td>458</td><td>706</td></tr><tr><td>peanut</td><td>89</td><td>33</td><td>12</td></tr><tr><td>soybean</td><td>0</td><td>75</td><td>0</td></tr><tr><td>dry bean</td><td>58</td><td>0</td><td>72</td></tr><tr><td>lettuce</td><td>51</td><td>26</td><td>26</td></tr><tr><td>pepper</td><td>43</td><td>41</td><td>38</td></tr></table>
+<table border="1" cellpadding="4"><tr><th></th><th>P5</th><th>P6</th><th>P7</th></tr>
+<tr><td>Lighting kW</td><td>108.8</td><td>116.7</td><td>92.6</td></tr>
+<tr><td>Area m2</td><td>459</td><td>495</td><td>346</td></tr>
+<tr><td>Fresh food g/pp/d</td><td>790</td><td>935</td><td>1156</td></tr>
+<tr><td>Grown protein g/pp/d</td><td>62.8</td><td>64.9</td><td>53.0</td></tr>
+<tr><td>Earth protein for 1.8 g/kg</td><td>84.8</td><td>82.7</td><td>94.6 (25% of Earth energy)</td></tr>
+<tr><td>Vitamin C mg/pp/d</td><td>90</td><td>90</td><td>90</td></tr>
+<tr><td>Growing ESM change t (Moon fission / Moon solar / Mars)</td><td>0</td><td>+9.1 / +13.6 / +9.6</td><td>-18.4 / -27.6 / -19.5</td></tr>
+<tr><td>Labor (scales with area)</td><td>1.00</td><td>1.08</td><td>0.75</td></tr></table>
+<h3>Exploratory (after seeing results, not preregistered): tighter sweet-potato caps on S2</h3>
+<table border="1" cellpadding="4"><tr><th>Sweet potato cap g/pp/d</th><th>Growing ESM vs P5</th><th>Pepper g/pp/d</th><th>Fresh food g/pp/d</th></tr><tr><td>849</td><td>-14.9%</td><td>38</td><td>1156</td></tr><tr><td>700</td><td>-14.8%</td><td>38</td><td>1151</td></tr><tr><td>600</td><td>-12.6%</td><td>240</td><td>1261</td></tr><tr><td>500</td><td>-10.3%</td><td>518</td><td>1438</td></tr><tr><td>425</td><td>-8.7%</td><td>726</td><td>1571</td></tr><tr><td>350</td><td>-7.0%</td><td>934</td><td>1704</td></tr></table>
+<p>Every case stays cheaper than P5, but below about 700 g the optimizer fills calories with bell pepper (up to 934 g/pp/d), which is not acceptable. Pepper, wheat and other uncapped crops need sourced limits before sweet potato is tightened (OI-53).</p>
+<h2>4. What this means</h2><ul>
+<li>The fat floor on the grown half (inherited from E-004/E-005) was the hidden reason oil crops dominated. Fat is the most mass-efficient thing to ship from Earth (9 kcal/g), so moving it to the Earth half is natural; it also lowers Earth-food mass slightly (not credited here).</li>
+<li>P7 is cheaper than P5 and P6, has more fresh food, but asks the crew to eat sweet potato as a true staple. That is an acceptability judgment for Christopher and, later, for demonstrator taste panels (V2 7002).</li>
+<li>E-024 still holds: the 1.8 g/kg case is an Earth-menu specification (about 95 g protein in the Earth half with P7).</li></ul>
+<h2>5. Limits</h2><p>Soy protein to dry-bean conversion ignores processing; Japanese cohort means are not crew acceptance; Earth-half menu not itemized; growth ESM proportional to lighting kW; pepper, wheat and lettuce uncapped; essential fatty acids in a low-fat grown half not checked (Earth half would supply them).</p>
+<h2>6. Integrity record</h2><ul><li>Inputs 842564eb2523f10a333c41b0e3f87e8dd510de6159bcd21bc17b98d6b9c0a35e; prereg 0b29519855aba62f1ad619a7d512219892ff16ea1cb93034481f4a8f4c463428; run script ce3a2468650ce0c19e8be71f919b6fcd8ed6ca899aaf48932c5727b7007d493c; results f6ff2c1b37143fab79a997d5e08ec4fc1f83cb89b041c59db43c18ea5114477c; exploratory script 1dbca0adb507deb6f40badb03cd27e3e438b0970c7f397f9bda36f6593e81c36, output c27c53feb26dc866617af0b85436aea8b9be38e3abd3c966c3a9e546f43d8e43.</li>
+<li>The run worked first time. Independent check (check_e026.py: original E-005 source, dual simplex, caps as bounds, fat rows neutralized by a separate patch, closed-form whole-diet interval): PASS.</li></ul>
+<h2>Sources</h2><ul><li>SRC-117 Messina M., soy intake in Asia (Takayama Study men 11.3 +/- 7.8 g soy protein/day; older Japanese 8 to 10 g; upper about 3 servings), via SNI Global and The Vegan RD summaries</li>
+<li>SRC-118 Japan per-capita soybean consumption 6.7 kg (FY2022), Statista</li><li>Upstream: E-005, E-022, E-024, E-025; JSC-67378 (SRC-28)</li></ul></body></html>

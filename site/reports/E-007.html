@@ -1,0 +1,142 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-007 Report</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-007 Report: Sourced Non-Lighting Power and LED Fixture Mass</h1>
+<p>Mars to Table, Navigator's Log R&amp;D. Run 2026-11-22. Claude-originated decisions are marked [CL].</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li><b>Fans, cooling and pumps ("non-lighting"):</b> two independent space-greenhouse sources agree on how much power these need.
+  <ul>
+  <li>NASA's 1999 chamber design says 0.44 kW per m2.</li>
+  <li>The real EDEN ISS greenhouse in Antarctica measured 0.42 kW per m2 in 2018.</li>
+  </ul>
+  That puts the E-006 figure of about 310 kW on firmer ground.</li>
+<li><b>Earth vertical farms do it on far less.</b> Japanese plant factories spend only about 0.3 to 0.9 kW on fans and cooling for every kW of lighting, against about 1.9 in the space analogs. On those ratios the whole system would draw 144 to 205 kW instead of 310. That gap is now the biggest open question. It may come down to:
+  <ul>
+  <li><b>size:</b> EDEN is tiny, 12.5 m2;</li>
+  <li><b>cold climate:</b> EDEN heats at night;</li>
+  <li><b>heat dumping:</b> Earth farms can dump heat to outside air; a Moon or Mars base cannot.</li>
+  </ul>
+  It needs explaining before we lower the design number.</li>
+<li><b>LED lights are much lighter than the old lamp figure.</b> Vendor LED fixtures weigh about 20 kg per kW. For this design that is about 3.3 t, against the 14.4 t of old sodium lamps E-006 used as a stand-in. That saves about 11 t of hardware and 13.5 t of equivalent mass at every site.</li>
+<li><b>The site ranking does not change.</b> Under every combination the Moon with nuclear power is cheapest, then Mars, then the Moon on solar. Pressurized volume stays the biggest cost on the Moon with nuclear power and on Mars.</li>
+<li><b>Updated best estimate</b> (space-analog power, LED mass): about 187 t on the Moon with nuclear power, 216 t on Mars and 249 t on the Moon on solar.</li>
+</ul>
+
+<h2>1. Frozen before the calculation</h2>
+<ul>
+<li>Preregistration <code>E007_preregistration.md</code>, SHA-256 <code>203c44eedad41b64055f31cb2df3882d452d265dce34f748c4e8ce4d1471be27</code> (in Drive before the run).</li>
+<li>Inputs <code>inputs_frozen.json</code>, SHA-256 <code>5aac3a05a00eed14b70d80c4d534651eeb00880509eb508c5cb4ac1e216acd74</code>.</li>
+<li>Script <code>e007_run.py</code>, SHA-256 <code>df8791c7ba3a94976ceecc1c2d9f98cad8b7813f934f67f30033ffa9d0e5b6c0</code>.</li>
+<li>Results <code>E007_results.json</code> (e9738cdc...). The script first checks that per-crop lighting reproduces the E-005 total (108.76 kW). It did.</li>
+</ul>
+
+<h2>2. New sources</h2>
+<ul>
+<li><b>EDEN ISS energy paper</b> (Zabel, Vrakking, Zeidler, Schubert, ICES-2022-87).
+  <ul>
+  <li>Table 2, Feb to Nov 2018, total 68,516 kWh:
+    <ul>
+    <li>air management 23,040 kWh (33%)</li>
+    <li>lighting 19,033 kWh (28%)</li>
+    <li>common equipment 13,461 kWh (20%)</li>
+    <li>thermal control 7,551 kWh (11%)</li>
+    <li>control and data 4,268 kWh (6%)</li>
+    <li>nutrient delivery 1,163 kWh (2%)</li>
+    </ul>
+  </li>
+  <li>Cultivation hardware without common equipment: 55,055 kWh over 286 days on 12.5 m2. Lighting is 0.222 kW/m2 (P5 design: 0.237); non-lighting is 0.420 kW/m2.</li>
+  <li>Status: EXTRACT-FLAGGED. The PDF was read twice through a web fetch with consistent results; the shell download was blocked.</li>
+  </ul>
+</li>
+<li><b>Ohyama, Yoshinaga, Kozai</b>, closed-type transplant production system, abstract.
+  <ul>
+  <li>Over 15 days: lighting 375.5 MJ/m2, cooling 80.8, other 41.1.</li>
+  <li>Cooling coefficient of performance about 4.7.</li>
+  </ul>
+</li>
+<li><b>Review arXiv 2405.09643</b> (SECONDARY) gives other plant-factory splits:
+  <ul>
+  <li>Kozai group: LED 53%, HVAC 34%, other 13%.</li>
+  <li>Shaari et al.: 36% / 54% / 10% in a hot climate.</li>
+  </ul>
+</li>
+<li><b>Fluence spec sheets</b> (VENDOR):
+  <ul>
+  <li>SPYDR 2p47: fixture 7.6 kg plus power supply 5.0 kg for 632 W.</li>
+  <li>SPYDR 3x47: 7.9 kg for 390 W.</li>
+  <li>Both work out to 19.9 to 20.3 kg per kW.</li>
+  </ul>
+</li>
+<li><b>BVAD Table 4-89 photoperiods</b> (PRIMARY-READ page image):
+  <ul>
+  <li>12 h: potato, sweet potato, peanut</li>
+  <li>16 h: lettuce</li>
+  <li>18 h: dry bean</li>
+  <li>wheat: listed 20 to 24 h; 20 h used [CL]</li>
+  <li>pepper: blank in the table; 12 h ASSUMED [CL]</li>
+  </ul>
+  Installed LED capacity comes to 165 kW, for an average of 109 kW.</li>
+</ul>
+
+<h2>3. Decision rules (as committed)</h2>
+<ul>
+<li><b>R1, site ranking:</b> unchanged in all 12 combinations: Moon fission &lt; Mars &lt; Moon solar.</li>
+<li><b>R2, dominant term:</b> volume dominates at Moon fission and Mars in every combination. On lunar solar, power dominates under the space-analog and hot-climate models, but volume dominates under the two leaner plant-factory models.</li>
+<li><b>R3, power range:</b> 144 to 315 kW, or 1.4 to 3.1 Fission Surface Power units. Highest over lowest is 2.18x.</li>
+<li><b>R4, maturity gate:</b> EDEN and BVAD differ by 4.6%, inside the 20% threshold. Verdict: <b>two independent space-analog sources agree on per-m2 non-lighting power</b>.</li>
+<li><b>R5, Earth-factory gap:</b> total power is 46% of the space-analog figure under the Ohyama ratio and 66% under the Kozai-group ratio, both below 75%. Verdict: <b>space-analog non-lighting power is not a physical floor; Earth plant factories run far leaner. The gap must be explained before the design value is lowered.</b></li>
+<li><b>R6, LED mass:</b>
+  <ul>
+  <li>Fixtures 3.3 t, against 14.4 t for the HPS lamp and ballast stand-in.</li>
+  <li>Hardware mass falls by 11.1 t.</li>
+  <li>ESM falls by 13.5 t at every site (mass plus the dropped lamp-replacement logistics).</li>
+  </ul>
+</li>
+<li><b>R7, energy productivity:</b> 1.57 to 1.64 g fresh food per kWh under the space-analog models, and 2.4 to 3.4 g/kWh under the lean plant-factory models. BVAD's range is 1.6 to 10.</li>
+</ul>
+
+<h2>4. All combinations (total kW; ESM in tonnes)</h2>
+<table border="1" cellpadding="4">
+<tr><th>Non-lighting model</th><th>Mass model</th><th>Total kW</th><th>Moon fission</th><th>Moon solar + RFC</th><th>Mars</th></tr>
+<tr><td>N1 BVAD 0.44 kW/m2</td><td>HPS stand-in</td><td>310.8</td><td>200.9</td><td>262.4</td><td>230.0</td></tr>
+<tr><td>N1 BVAD 0.44 kW/m2</td><td>LED</td><td>310.8</td><td><b>187.3</b></td><td><b>248.9</b></td><td><b>216.4</b></td></tr>
+<tr><td>N2 EDEN 0.42 kW/m2</td><td>HPS stand-in</td><td>301.6</td><td>199.2</td><td>259.0</td><td>227.8</td></tr>
+<tr><td>N2 EDEN 0.42 kW/m2</td><td>LED</td><td>301.6</td><td>185.7</td><td>245.4</td><td>214.3</td></tr>
+<tr><td>N3 EDEN 1.89x lighting</td><td>HPS stand-in</td><td>314.6</td><td>201.6</td><td>263.9</td><td>230.8</td></tr>
+<tr><td>N3 EDEN 1.89x lighting</td><td>LED</td><td>314.6</td><td>188.0</td><td>250.3</td><td>217.3</td></tr>
+<tr><td>N4 Ohyama 0.32x lighting</td><td>HPS stand-in</td><td>144.1</td><td>171.2</td><td>199.7</td><td>191.1</td></tr>
+<tr><td>N4 Ohyama 0.32x lighting</td><td>LED</td><td>144.1</td><td>157.7</td><td>186.2</td><td>177.6</td></tr>
+<tr><td>N5 Kozai group 0.89x lighting</td><td>HPS stand-in</td><td>205.2</td><td>182.1</td><td>222.7</td><td>205.4</td></tr>
+<tr><td>N5 Kozai group 0.89x lighting</td><td>LED</td><td>205.2</td><td>168.5</td><td>209.2</td><td>191.8</td></tr>
+<tr><td>N6 hot-climate PFAL 1.78x lighting</td><td>HPS stand-in</td><td>302.1</td><td>199.3</td><td>259.2</td><td>227.9</td></tr>
+<tr><td>N6 hot-climate PFAL 1.78x lighting</td><td>LED</td><td>302.1</td><td>185.8</td><td>245.6</td><td>214.4</td></tr>
+</table>
+
+<h2>5. Independent check</h2>
+<p><code>check_e007.py</code> (147d54c0...) recomputes the installed LED kW and the N2 and N4 LED cases at all three sites with separate, hand-written arithmetic. All match. Output: <code>E007_check.json</code>.</p>
+
+<h2>6. What changes</h2>
+<ul>
+<li>C-125 (about 311 kW) now rests on two independent space-analog sources (1999 design and 2018 measurement). Its scope is narrowed to "space-analog chambers like EDEN".</li>
+<li>LED fixture mass replaces the HPS stand-in as the design value. The best-estimate ESM becomes about 187 t (Moon fission), 216 t (Mars) and 249 t (Moon solar). C-126 is updated.</li>
+<li>New open question: why do Earth plant factories need 2 to 6 times less non-lighting power per kW of light? Candidate reasons:
+  <ul>
+  <li>scale (fixed loads spread over 12.5 m2)</li>
+  <li>EDEN's Antarctic heating</li>
+  <li>free cooling to outside air</li>
+  <li>heat-pump COP</li>
+  </ul>
+  A Moon or Mars habitat has no outside air, so the honest design range is 144 to 315 kW until this is resolved.</li>
+</ul>
+
+<h2>7. Limits</h2>
+<ul>
+<li>The EDEN figures are EXTRACT-FLAGGED.</li>
+<li>The Kozai-group and Shaari splits are SECONDARY.</li>
+<li>The plant-factory ratios come from Earth facilities with outside-air heat rejection.</li>
+<li>Vendor LED fixtures are not space-qualified, and EDEN used fluid-cooled custom fixtures of unknown mass.</li>
+<li>The pepper photoperiod is ASSUMED.</li>
+<li>Growth chamber only.</li>
+<li>Maturity 3.</li>
+</ul>
+</body></html>

@@ -1,0 +1,122 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-068 Rev R</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-068: Rev R, freeze protection with no power, and the E-067 drawing residuals</h1>
+<p>Mars to Table, Navigator's Log R&amp;D. Christopher Blake Head. 2026-11-24. Request (10:33 PT): "Proceed" (next step named in E-067: Rev R with OI-139 and OI-138). [CL] marks Claude-originated choices.</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li><b>Freezing with no power (OI-138):</b> I tested whether insulation plus the module's own water could keep a growth module above 5 degC for 100 h with no power at all. It cannot, at least not on Mars.
+  <ul>
+  <li>The shell (about 562 m2) may lose at most about 1.3 W per m2.</li>
+  <li><b>Mars:</b> that needs about 0.6 to 0.9 m of aerogel. A practical 50 to 100 mm holds only about 6 to 17 h.</li>
+  <li><b>Moon:</b> good multilayer insulation holds about 87 to 261 h, so 100 h is borderline.</li>
+  <li>My prediction (2 to 10 W per m2 allowed) was wrong. R-A FAIL.</li>
+  </ul></li>
+<li><b>What Rev R does about it [CL]:</b>
+  <ul>
+  <li>Self-acting freeze protection valves (no power; they open near 1.7 degC, as sold for solar and safety-shower lines) drain the lines that cannot drain back through their check valves into their tanks.</li>
+  <li>A vacuum breaker lets air in.</li>
+  <li>Tanks and coolant must tolerate freezing (holds).</li>
+  <li>The spine headers drain at the habitat end.</li>
+  <li>This protects the hardware. On Mars it does not save the crops in a long total outage.</li>
+  </ul></li>
+<li><b>Drawings:</b>
+  <ul>
+  <li>Round 1 was the best first round so far: 13 and 13 of 14 sheets clean.</li>
+  <li>After one fix round, two new reviewers found 12 and 13 of 14 clean. Strict FAIL.</li>
+  <li>Both found an old gap: the D-100 interface table never got the second essential bus feeders.</li>
+  </ul></li>
+<li><b>Hazards (pass):</b>
+  <ul>
+  <li>Decompression, trapped crew and freezing all MEET.</li>
+  <li>The decompression-sensing and fire-egress gaps are closed. The freezing gap is partly closed.</li>
+  </ul></li>
+<li><b>Fire-case egress:</b> every module has a clear route within the limits with any one spine segment on fire. The longest shortest route takes 24.0 min conservative, so breathing apparatus must last at least 25 min.</li>
+</ul>
+
+<h2>What changed in Rev R [CL]</h2>
+<ul>
+<li><b>D-210:</b> the single-failure table now names its design and failure list on every row. The single-bus design is marked as checked on a different list. A new PNL-C1 system board, fed from both buses, supplies the safety layer, annunciator, emergency and spine controllers, reserve pump, spine detectors, dampers and hatch releases (fix round).</li>
+<li><b>D-320:</b> pump suction valves V-CW-Gn-A5 and B5, so a pump can be swapped without draining. The note is corrected.</li>
+<li><b>D-310:</b> fan backdraft dampers BDD-Gn-A and BDD-Gn-B are drawn, with a new symbol on D-002.</li>
+<li><b>D-600:</b>
+  <ul>
+  <li>Arc fault is now credited to the AFD relays; the insulation monitor is alarm only.</li>
+  <li>SF-26 acts per module on its own sensors, with no cross-module logic.</li>
+  <li>New SF-31: freezing with no power.</li>
+  </ul></li>
+<li><b>D-700:</b>
+  <ul>
+  <li>Pressure transmitters PT-C1-409 and PT-SP-106 to PT-SP-108.</li>
+  <li>Fire-case table with route counts, shortest paths and times (clarified in the fix round).</li>
+  <li>Breathing apparatus at least 25 min.</li>
+  </ul></li>
+<li><b>D-003, D-300 and D-001:</b> the condensate recovery hold now names its planning value, and figures that rest on it are marked.</li>
+<li><b>D-400:</b> a note gives the shell insulation limit and the hold times.</li>
+</ul>
+
+<h2>How it was kept honest</h2>
+<ul>
+<li>Frozen before any result (FROZEN_HASHES_E068.txt): the preregistration, sources, freeze model and egress script.</li>
+<li><b>Controls:</b>
+  <ul>
+  <li>An independent recompute from a method note agreed within 0.6%.</li>
+  <li>A seeded uninsulated shell failed, falling to 5 degC in under half an hour.</li>
+  <li>The model reproduced E-064's 2.49 h tray-water figure.</li>
+  </ul></li>
+<li><b>Hazard review:</b> 3 decoys, all rejected. A seeded undrawn hatch was rejected.</li>
+<li><b>Drawing review:</b> the decoy sheet was rejected by all four reviewers.</li>
+<li><b>Deviations, disclosed:</b>
+  <ul>
+  <li>The spine header freeze valve FPV-W-SP was preregistered but dropped while drawing. Both spine headers are drained at the habitat end instead.</li>
+  <li>The scoring script's decoy hold number was updated (no classification changed).</li>
+  <li>One exploratory run after the frozen run: Mars hold hours at practical aerogel thicknesses.</li>
+  </ul></li>
+</ul>
+
+<h2>Results</h2>
+<table border="1" cellpadding="4">
+<tr><th>Rule</th><th>Result</th><th>Verdict</th></tr>
+<tr><td>R-A freeze hold, no power</td><td>q_max 1.34 W/m2 (Mars), 1.30 W/m2 (Moon). Mars needs 592 to 897 mm aerogel. Moon at 3 times the measured MLI blanket rate: 87 h.</td><td>FAIL</td></tr>
+<tr><td>R-B drawings</td><td>Checker PASS. Round 1: 13 and 13 of 14 clean. Round 2: 12 and 13 of 14.</td><td>FAIL (strict)</td></tr>
+<tr><td>R-C hazards</td><td>H25, H13 and H21 all MEET. Gaps: H13 YES, H21 YES, H25 PARTLY.</td><td>PASS</td></tr>
+<tr><td>R-D fire-case egress</td><td>All 15 cases have clear routes within 16 and 30 min. Longest shortest route: 24.0 min conservative.</td><td>PASS</td></tr>
+</table>
+
+<h2>What is left</h2>
+<ul>
+<li><b>Drawing residuals (OI-140):</b>
+  <ul>
+  <li>The D-100 interface table needs E-Gn-03, E-C1-03, CW-Gn-13 and CW-Gn-14, plus spine lines W-SP-02 and W-SP-03.</li>
+  <li>The D-300 labels around TK-W-RES collide.</li>
+  </ul></li>
+<li><b>Freezing (OI-138, still partly open):</b> pump casings that stay flooded below the tanks; tank liner and fill; freeze valve port size; freeze-tolerant coolant; shell insulation choice.</li>
+<li><b>Decision for Christopher (OI-141):</b> on Mars, a total power loss longer than roughly 6 to 17 h loses the crops even though the hardware survives. Accept that, or require a source of heat that does not depend on power.</li>
+<li><b>Hazard residuals (OI-142):</b> automatic isolation of a leaking spine segment, and a depressurization-case egress check.</li>
+</ul>
+
+<h2>Predictions</h2>
+<ul>
+<li>P1, R-A passes: failed.</li>
+<li>P2, controls behave: confirmed.</li>
+<li>P3, round 1 at least 11 of 14 for both reviewers: confirmed. The strict pass after the fix round did not happen; I had given it 35%.</li>
+<li>P4, hazards: confirmed.</li>
+<li>P5, egress within limits and breathing apparatus 25 or 30 min: confirmed.</li>
+</ul>
+
+<h2>Claims</h2>
+<ul>
+<li>C-335: no-power hold limits.</li>
+<li>C-336: freeze drain-down design and its review.</li>
+<li>C-337: fire-case egress and breathing apparatus.</li>
+<li>C-338: Rev R drawing result.</li>
+</ul>
+
+<h2>Limits</h2>
+<ul>
+<li>Lumped thermal model.</li>
+<li>Tray water 50 L/m2 is the BioSim figure; the heat capacity is a lower bound.</li>
+<li>The 100 h outage is borrowed from a lunar habitat eclipse case.</li>
+<li>Insulation values are for materials, not installed systems.</li>
+<li>Desk study.</li>
+</ul>
+</body></html>

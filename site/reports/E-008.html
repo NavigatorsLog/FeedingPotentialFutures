@@ -1,0 +1,146 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-008 Report</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-008 Report: Bottom-Up Heat Balance and Non-Lighting Power for a Sealed Growth Chamber</h1>
+<p>Mars to Table, Navigator's Log R&amp;D. Run 2026-11-22. Claude-originated decisions are marked [CL].</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li><b>Where the "Earth farms use less" gap comes from.</b> Three things explain most of it:
+  <ol>
+  <li><b>Heat dumping.</b> On the Moon and Mars, the electricity for dumping heat is already priced into the cooling-system mass. Counting it again as chamber power double-counts it.</li>
+  <li><b>Small test units.</b> Little modules carry fixed loads (controls, sensors) that don't grow with size.</li>
+  <li><b>How the air system is designed.</b> How much air you move, and how you re-warm it after drying it, dominates fan and heater power.</li>
+  </ol>
+</li>
+<li><b>The test as committed ran too high.</b> I committed to re-warming the whole airflow after drying it, as one small DLR module does. At our size that alone costs 140 kW. The committed answer is therefore "above modern designs", and the design keeps the earlier 0.44 kW/m² figure for now.</li>
+<li><b>A sensible air design lands in the middle.</b> Re-warming only the slice of air that gets dried (how that DLR design actually works) gives about 225 kW total. Re-warming with waste heat from the lights gives about 203 kW. Both fall between modern space-greenhouse designs and Earth vertical farms. This was checked after seeing the results, so it is labelled exploratory.</li>
+<li><b>A correction to my last report.</b> I said EDEN and NASA's 1999 figure "agree within 5%". That compared different things: EDEN's number includes its own heat dumping. Like for like, they are 25% apart. The claim is downgraded and struck through, not deleted.</li>
+<li><b>The site order still doesn't change</b> in any case: Moon on nuclear power is cheapest, then Mars, then Moon on solar.</li>
+<li><b>One code bug, disclosed.</b> My first run looped out of control because the re-warming heat was counted as needing extra airflow. It doesn't: the cooling coil absorbs it. I fixed that one line and the report shows both versions.</li>
+</ul>
+
+<h2>1. Frozen before the calculation</h2>
+<ul>
+<li>Preregistration <code>E008_preregistration.md</code>, SHA-256 <code>b412f85144d01195e473ef73dc2a03172b1677b00619a3541c761caf18735cc1</code> (in Drive before the run).</li>
+<li>Inputs <code>inputs_frozen.json</code>, SHA-256 <code>d66f2e079d2d2725e7a87379bdc8a58b46cc147b80f9ba7b00353acbaefc8e26</code>.</li>
+<li>Script <code>e008_run.py</code> v2, SHA-256 <code>c5ff89db02c45e4c762efc9738875d3910ba174c9c0250f10d1b81581d08de9f</code>. Results <code>E008_results.json</code> (30bdae3c...).</li>
+</ul>
+<p><b>Deviation, disclosed.</b> The v1 script (<code>e008_run_v1_divergent.py</code>, 10158347...) added electric reheat to the heat load that sets airflow. The fixed point diverged to about 10^54 kW in the nominal and high cases, which is not a physical answer.</p>
+<p>v2 removes reheat from the airflow-setting load. The cooling coil overcools the air by exactly the amount the reheater adds back, so reheat raises coil load, not airflow. Fan heat still counts. A convergence check was added. Every other input and rule is unchanged. The low case was identical in v1 and v2.</p>
+
+<h2>2. New sources</h2>
+<ul>
+<li><b>BVAD Rev2 Table 3-19 and text, p.41</b> (PRIMARY-READ).
+  <ul>
+  <li>Lunar thermal control is about 25 kg/kW (internal) plus 77 kg/kW (radiators plus a solar vapor-compression heat pump on its own dedicated solar array).</li>
+  <li>Mars is 25 plus about 121 (radiators only).</li>
+  <li>So heat-rejection electricity sits in the thermal factor, not in chamber power.</li>
+  </ul>
+</li>
+<li><b>Guastavino 2025, DLR master's thesis</b> on the LAM-GTD air system (EDEN's successor design; 23.5 m², 87 m³). EXTRACT-FLAGGED, read via web fetch. Heat-load table (W):
+  <ul>
+  <li>LEDs 9,700 (30% to coolant)</li>
+  <li>air system 1,940</li>
+  <li>nutrient delivery 570</li>
+  <li>data handling 200</li>
+  <li>thermal control 200</li>
+  <li>power conversion 1,000</li>
+  <li>plant monitoring 500</li>
+  <li>robotics 976</li>
+  <li>miscellaneous 150</li>
+  <li>structure 50</li>
+  </ul>
+  Air-system design figures:
+  <ul>
+  <li>about 1,000 m³/h airflow</li>
+  <li>pressure drop 166.5 Pa (off-the-shelf) or 548.7 Pa (gyroid heat exchanger); blower efficiency about 60%</li>
+  <li>reheat 1,988 W for 0.231 kg/s of air</li>
+  <li>UV-C 700 W installed against 112 W needed</li>
+  <li>air-system total 4,406 W</li>
+  <li>heat rejection through an internal water loop to an external ammonia loop and radiators</li>
+  </ul>
+</li>
+<li><b>KSC Biomass Production Chamber</b>, NTRS 19930004808 and 19900016140. 96 × 400 W HPS lamps; about 0.5 m/s air at the canopy; one air cycle every 17 s in 113 m³; 400 to 500 L/day of condensate on 20 m².</li>
+<li><b>REQ-011</b> (Rules V3): 8.2 psi, 34% O2, 18 to 27 °C. Air density 0.674 kg/m³.</li>
+</ul>
+
+<h2>3. Results as preregistered</h2>
+<table border="1" cellpadding="4">
+<tr><th>Scenario</th><th>Airflow (kg/s; air changes per hour)</th><th>Fans</th><th>Reheat</th><th>Other components</th><th>Power conversion</th><th>Non-lighting kW (kW/m2; per kW light)</th><th>Total kW</th></tr>
+<tr><td>Low</td><td>6.4; 57</td><td>2.6</td><td>0</td><td>32.3</td><td>0</td><td>34.9 (0.076; 0.32)</td><td>143.7</td></tr>
+<tr><td>Nominal</td><td>16.3; 147</td><td>10.1</td><td>140.1</td><td>71.3</td><td>23.1</td><td>244.5 (0.532; 2.25)</td><td>353.3</td></tr>
+<tr><td>High</td><td>66.4; 599</td><td>90.0</td><td>571.3</td><td>77.1</td><td>59.3</td><td>797.7 (1.737; 7.33)</td><td>906.5</td></tr>
+</table>
+<p>Sensible heat, not moisture removal, sets the airflow in every scenario.</p>
+<ul>
+<li><b>R1:</b> as in the table above.</li>
+<li><b>R2, reconciliation:</b> the nominal 0.532 kW/m2 is above the band of 0.238 (LAM-GTD) to 0.332 (EDEN excluding thermal control). Verdict: <b>above modern designs</b>.</li>
+<li><b>R3, double count:</b> EDEN's thermal-control share is 0.088 kW/m2, or 40.4 kW for P5.
+  <ul>
+  <li>Moon fission: 7.2 t (3.8% of the E-007 best estimate)</li>
+  <li>Mars: 9.4 t (4.4%)</li>
+  <li>Moon solar: 15.2 t (6.1%)</li>
+  </ul>
+  Verdict: <b>double count material</b>, because Moon solar is above 5%. This affects E-007's N2 and N3 cases and the C-129 comparison. It does not affect E-007's best estimate, which used N1.</li>
+<li><b>R4, design value:</b> because R2 was not "consistent", <b>the design keeps E-007 N1 (0.44 kW/m2, about 311 kW)</b>. The bottom-up model is reported as an alternative.
+  <ul>
+  <li>Total power: low 144 kW, nominal 353, high 906 (1.4 / 3.5 / 9.1 Fission Surface Power units).</li>
+  <li>ESM (Moon fission / Moon solar / Mars):
+    <ul>
+    <li>low: 158 / 186 / 177 t</li>
+    <li>nominal: 195 / 265 / 226 t</li>
+    <li>high: 293 / 473 / 355 t</li>
+    </ul>
+  </li>
+  <li>Site ranking unchanged in every scenario.</li>
+  </ul>
+</li>
+<li><b>R5, Earth demonstrator</b> (nominal chamber at 1 atm plus heat pump):
+  <ul>
+  <li>COP 4.7: 412 kW, 3,612 MWh/yr</li>
+  <li>COP 3.0: 453 kW</li>
+  </ul>
+  The non-lighting ratio is 2.79, outside the plant-factory range of 0.33 to 0.89. Verdict: <b>bottom-up does not reproduce Earth plant factories</b>, because the committed full-airflow reheat dominates.</li>
+<li><b>R6, airflow sanity check:</b> 57 to 599 air changes per hour, against 11.5 for LAM-GTD and 212 for BPC. Nominal (147) sits between them.</li>
+</ul>
+
+<h2>4. Exploratory (after seeing results; not preregistered)</h2>
+<ul>
+<li><b>X1, reheat only the dehumidified stream</b> (the LAM-GTD architecture):
+  <ul>
+  <li>low: 144 kW total</li>
+  <li>nominal: <b>225 kW</b> (0.254 kW/m2, ratio 1.07)</li>
+  <li>high: 327 kW</li>
+  </ul>
+  Nominal falls inside the R2 band. ESM nominal: Moon fission 172 t, Moon solar 217 t, Mars 197 t.</li>
+<li><b>X2, reheat from LED coolant waste heat:</b> nominal 203 kW (0.206 kW/m2, ratio 0.87, the top of the plant-factory range); high 295 kW.</li>
+<li><b>X3, like-for-like check of C-129:</b> EDEN excluding thermal control (0.332) against BVAD (0.44) differs by 24.6%, which fails the 20% gate. The two space-analog sources agree only if EDEN's heat-rejection electricity is counted. BVAD's 0.14 kW/m2 root-zone figure may include nutrient chilling, which is itself a form of heat rejection; that is not resolvable from the table.</li>
+<li><b>X4, LAM-GTD consistency:</b> 1,000 m³/h removing an 11 kW air-side load implies a 33 K air temperature rise, which is not workable. Either the thesis airflow covers only a dehumidification branch, or the design is undersized. Treat LAM-GTD airflow as a branch flow.</li>
+</ul>
+
+<h2>5. Independent check</h2>
+<p><code>check_e008.py</code> (d3a366cd...) recomputes the low and nominal scenarios with a closed-form solution of the airflow loop, written separately, instead of iteration. All match: airflow, fan, reheat and total kW. Output: <code>E008_check.json</code>.</p>
+
+<h2>6. What changes</h2>
+<ul>
+<li><b>C-129 is downgraded</b> (struck through, kept): the space-analog sources agree within 5% only when EDEN's heat rejection is counted. Like for like, they are 25% apart (0.33 vs 0.44 kW/m2).</li>
+<li><b>New claim:</b> the gap between space analogs and Earth plant factories comes mostly from accounting and air-handling design, not physics. The governing design choices are:
+  <ul>
+  <li>supply-to-return temperature difference (it sets airflow)</li>
+  <li>reheat architecture</li>
+  <li>pressure drop</li>
+  </ul>
+</li>
+<li><b>Design range carried forward:</b> 144 to 353 kW (preregistered low to nominal); the design nominal stays about 311 kW (N1). A sensible air design (X1, X2) points to about 200 to 225 kW, but that needs a measured LED chamber or an air-system design study before it can become the design value.</li>
+<li>The site ranking is robust across E-006, E-007 and E-008.</li>
+</ul>
+
+<h2>7. Limits</h2>
+<ul>
+<li>LAM-GTD is a design thesis (EXTRACT-FLAGGED), with internal inconsistencies (X4; an air-system total of 1,940 vs 4,406 W).</li>
+<li>RH, coil temperature and ΔT are ASSUMED.</li>
+<li>Average loads are used.</li>
+<li>Fan power at 8.2 psi is computed on volume flow, which is first order.</li>
+<li>The nominal case uses the higher (BVAD per-crop) transpiration [CL]. That lowers airflow when sensible heat binds, which it did, so nominal is slightly optimistic on airflow.</li>
+<li>Maturity 2 for model-based claims.</li>
+</ul>
+</body></html>

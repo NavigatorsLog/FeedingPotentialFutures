@@ -1,0 +1,74 @@
+<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-078 Rev Z and the DR-22 safety gate</title></head>
+<body style="font-family:Arial,sans-serif;max-width:900px;margin:24px auto;line-height:1.45"><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-078 Rev Z: the four E-077 items, and the DR-22 gate</h1>
+<p>Mars to Table. 2026-11-24. [CL] marks Claude-originated choices.</p>
+
+<h2>Plain-language summary</h2>
+<p>All four E-077 problems were fixed, and none of them came back as a design finding:</p>
+<ul>
+<li>The vent valve now fails closed.</li>
+<li>The hatch seals against the spine.</li>
+<li>The burner can start with no power.</li>
+<li>The relief outlets are separated.</li>
+</ul>
+<p>The gate still <b>failed</b>. The two fresh reviewers found 5 design-fixable Catastrophic problems each, up from 3.5 per reviewer in E-077. Most of these are hazards no earlier round raised: cooking fire, electric shock in the wet growth rooms, a spine leak reaching the habitat, opening the inerted mill, and safety functions that rest on one control. Each pair of fresh reviewers samples a different part of a large hazard space. E-072 estimated about 143 hazard groups. Fixing two reviewers' worth at a time is not converging quickly.</p>
+
+<h2>What Rev Z changed</h2>
+<ul>
+<li><b>D-500:</b> XV-C1-424 fails closed. Restriction orifice RO-C1-01 and check valve CV-C1-02 sit in series, and the valve shuts on low C1 pressure.</li>
+<li><b>D-400, D-611:</b> the module hatch is a plug door on the spine side, seated by spine pressure. MPEV-Gn-01 has a 0.20 m bore (planning value [CL]), so it holds the hatch within 1.0 kPa against the 100 mm design hole.</li>
+<li><b>D-340</b>
+<ul>
+<li>Power-free pilot start: a metered charge in TK-PL-Gn, released by the self-acting valve XV-PL-Gn. If no flame is proved, gas locks out until a manual reset.</li>
+<li>Explosion vent EV-Gn-01 faces away from the shell.</li>
+<li>Relief outlets VO-OX-Gn and VO-ME-Gn are separated by at least 3 m (planning value [CL]).</li>
+<li>The holds table moved to the lower left of the sheet to make room.</li>
+</ul></li>
+</ul>
+
+<h2>Rules (preregistered) and results</h2>
+<table border="1" cellpadding="4" style="border-collapse:collapse">
+<tr><th>Rule</th><th>Result</th></tr>
+<tr><td>R-A: 7 required tags drawn; the seeded entry must fail</td><td><b>PASS</b> on the first run</td></tr>
+<tr><td>R-B: drawing checker and frame check</td><td><b>PASS</b></td></tr>
+<tr><td>R-C gate: zero Catastrophic findings judged DESIGN by the hold verifier, for both reviewers</td><td><b>FAIL</b>. A: 5 DESIGN and 1 hold (OH-02). B: 5 DESIGN and 0 holds.</td></tr>
+<tr><td>Secondary</td><td>Raw Catastrophic 10 and 8 (mean 9.0, against 7.5 in E-077). Excluding planted faults 5.5 (against 5.0). Planted faults found 4 of 4 by both.</td></tr>
+</table>
+<p>Predictions:</p>
+<ul>
+<li>P1 (R-A passes on the first run): <b>true</b>.</li>
+<li>P2 (gate fails): <b>true</b>.</li>
+<li>P3 (mean DESIGN below 3.5): <b>false</b> (5.0).</li>
+<li>P4 (a Catastrophic finding comes from an E-078 change): <b>false</b>.</li>
+</ul>
+<p>Disclosure: both reviewers' "crew trapped in a leaking module" findings were excluded because they cited the planted 0.02 m equalization bore. Whether they would have flagged the real 0.20 m design is not known. The frozen scorer, copied from E-077, wrote its output as scores_e077.json; I renamed it to scores_e078.json afterwards.</p>
+
+<h2>Design-fixable Catastrophic items remaining (OI-177)</h2>
+<ul>
+<li>The habitat O2-high signal (IR-01) and the crop O2 surplus control are not drawn.</li>
+<li>dc arc fault and electric shock in wet rooms: insulation monitoring only alarms, and there is one acting control.</li>
+<li>Gas bank stand-off and fragment shield are still a hold (HOLD 59).</li>
+<li>Cooking fire at 34% O2: no interlock on cooking power while a fire channel is bypassed.</li>
+<li>Spine leak propagation: the SF-35 crew-clear delay and its override.</li>
+<li>The mill extraction goes to the outside vent with no orifice or fail-closed isolation. I created this in E-077.</li>
+<li>CO2 asphyxiation when the inerted mill is opened or leaks.</li>
+<li>Catastrophic hazards that rest on one acting control (D-600).</li>
+</ul>
+
+<h2>Convergence across rounds [CL theme grouping, made after reading the findings]</h2>
+<table border="1" cellpadding="4" style="border-collapse:collapse">
+<tr><th>Round</th><th>Catastrophic themes raised</th><th>New themes</th></tr>
+<tr><td>E-076</td><td>15</td><td>15</td></tr>
+<tr><td>E-077</td><td>6</td><td>3 (all from my own fixes)</td></tr>
+<tr><td>E-078</td><td>10</td><td>6 (none from my fixes)</td></tr>
+</table>
+<p>The new themes in E-078 are not side effects of my changes. They are hazards in parts of the design that earlier reviewers did not happen to reach. This is the same pattern E-072 measured: about 143 hazard groups, with each reviewer seeing a fraction. A process decision follows (OI-178).</p>
+
+<h2>Limits</h2>
+<ul>
+<li>Severity is rated by the reviewers.</li>
+<li>One verifier per review, from the same model family.</li>
+<li>The theme grouping is mine and was made after reading the findings.</li>
+<li>The planning values are estimates [CL].</li>
+</ul>
+</body></html>

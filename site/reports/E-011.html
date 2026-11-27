@@ -1,0 +1,86 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-011 Report</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-011 Report: Crop Heights, Room Height, Service Volume, and an EDEN Airflow Check</h1>
+<p>Mars to Table, Navigator's Log R&amp;D. Run 2026-11-22. Claude-originated decisions are marked [CL].</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li><b>A model passed its first real-world check.</b> The air-system model from E-008 predicted about 16.3 kg/s of air movement for our greenhouse. The real EDEN ISS greenhouse, scaled up to our size, moves about 14.9 kg/s, within 9%. The "how much air" part of the model now has measured backing. The "how much power" part still needs the demonstrator test.</li>
+<li><b>A taller room barely helps.</b> Most of our crops (wheat, beans, peanut, potato) are about 50 to 75 cm tall, so they fit two shelves in a normal room. Going to a 4.8 m ceiling only squeezes in about 6% more growing per cubic meter. Not worth it unless we switch to shorter varieties.</li>
+<li><b>Equipment space pushes volume up again.</b> At EDEN, the equipment room is as big as the growing room. If ours needs half that, the total is about <b>1,650 m³</b> (range 880 to 3,780). Launch-equivalent mass at the 311 kW design power becomes about:
+  <ul>
+  <li>328 t on the Moon with nuclear power</li>
+  <li>390 t on the Moon with solar</li>
+  <li>396 t on Mars</li>
+  </ul>
+  At this size the solar Moon base is now cheaper than Mars in the nominal case. Nuclear on the Moon is still cheapest in every case.</li>
+<li><b>Dry beans are settled</b> at about 55 to 75 cm, which fits two shelves. Peanut height is still unknown, and peanut is about half our growing area, so it's the next thing to pin down.</li>
+<li><b>Mass is a warning sign.</b> The whole EDEN facility weighs about 1,400 kg per m² of crop, 14 times NASA's planning figure. Most of that is two shipping containers and spares at a tiny scale. It is a reminder that 101.5 kg/m² has never been checked against real hardware at our size.</li>
+</ul>
+
+<h2>1. Frozen before the calculation</h2>
+<ul>
+<li>Preregistration <code>E011_preregistration.md</code>, SHA-256 <code>08a31393ce0d1bc5cb564c93b50ffbc0805ec8d4fd86ffabcd572bad2290b26f</code> (in Drive before the run).</li>
+<li>Inputs <code>inputs_frozen.json</code>, SHA-256 <code>61c944d3c3b1f22dfa975dc0cf0de5c8be3308b0a9ba18989ae7916911e481de</code>.</li>
+<li>Script <code>e011_run.py</code>, SHA-256 <code>319f9063470c40aeedaa2abc3b3ccb1b730ac452e4931ac42d9901d85f789003</code>. Results <code>E011_results.json</code> (c3661713...).</li>
+<li>The run completed first time.</li>
+</ul>
+
+<h2>2. New sources</h2>
+<ul>
+<li><b>Dry bean architecture</b> (J. Amer. Soc. Hort. Sci. 108:106): small bush about 55 cm; architype grows to about 75 cm.</li>
+<li><b>Potato 'Norland':</b>
+  <ul>
+  <li>more than 50 cm high and 100 cm wide at 8 weeks under continuous light (Tibbitts, NTRS 19860010464);</li>
+  <li>stems over 90 cm at 28 °C with 24 h light (Wheeler et al. 1986, Am. Potato J. 63:639).</li>
+  </ul>
+</li>
+<li><b>Peanut:</b> only growth-habit classes were found (erect, bunch, spreading, prostrate); no controlled-environment heights.</li>
+<li><b>EDEN ISS Service Section</b> (Vrakking et al., ICES-2017-220; EXTRACT-FLAGGED):
+  <ul>
+  <li>the Service Section is 50% of the facility volume;</li>
+  <li>the FEG air system runs 1,400 m³/h in the photoperiod and 800 m³/h in the dark;</li>
+  <li>facility mass is 17,732 kg, including 13,500 kg of containers and structure;</li>
+  <li>day-nominal power is 14.3 kW.</li>
+  </ul>
+</li>
+<li><b>BVAD 4.5.8</b> (PRIMARY-READ): food processing equipment about 655 kg for a crew of 4 (placeholder). No volume is given, so processing and storage volume stays unsourced.</li>
+</ul>
+
+<h2>3. Decision rules (as committed)</h2>
+<ul>
+<li><b>R1, growth volume at 2.55 m:</b> low 704 m³, nominal 1,099 m³ (unchanged from E-010), high 1,889 m³ (was 2,084; dry bean now fits 2-level racks).</li>
+<li><b>R2, room height:</b> nominal growth volume is 1,099 m³ at 2.55 m, 1,067 at 3.675 m (−2.9%) and 1,034 at 4.80 m (−5.9%). Below 10%, so the verdict is <b>taller room not worth it at these crop heights</b>. In the high case 3.675 m is worse (2,512 m³), because single-level crops gain nothing from the extra height.</li>
+<li><b>R3, total volume</b> (growth at 2.55 m plus service): low 880 m³, <b>nominal 1,648 m³</b>, high 3,778 m³. ESM (Moon fission / Moon solar / Mars, tonnes):
+  <table border="1" cellpadding="4">
+  <tr><th>Power</th><th>Low</th><th>Nominal</th><th>High</th></tr>
+  <tr><td>310.8 kW</td><td>225.8 / 287.4 / 265.5</td><td><b>328.1 / 389.6 / 396.2</b></td><td>611.4 / 673.0 / 758.1</td></tr>
+  <tr><td>196.1 kW</td><td>205.4 / 244.2 / 238.8</td><td>307.6 / 346.5 / 369.4</td><td>591.0 / 629.8 / 731.4</td></tr>
+  </table>
+  Volume dominates everywhere. Moon fission is cheapest in all cases. Mars is costlier than Moon solar in the nominal and high cases.</li>
+<li><b>R4, airflow test of E-008:</b> EDEN averages 98 m³/h per m² of crop. Scaled to 459 m² at 1.19 kg/m³ that is 14.88 kg/s, against E-008's nominal 16.28 kg/s, a ratio of 0.91. Verdict: <b>E-008 nominal airflow consistent with a measured space analog</b>.</li>
+<li><b>R5, mass:</b> EDEN's facility comes to 1,419 kg per m² of crop, 14x BVAD's 101.5 kg/m². Most of it is container structure at small scale (descriptive).</li>
+</ul>
+
+<h2>4. Independent check</h2>
+<p><code>check_e011.py</code> (4a360ce6...) recomputes the nominal volume at 2.55 m and 4.8 m, the high case at 2.55 m, the nominal total, and the EDEN-scaled airflow, all separately written. All match. Output: <code>E011_check.json</code>.</p>
+
+<h2>5. What changes</h2>
+<ul>
+<li><b>Airflow (maturity gate):</b> E-008's nominal airflow now agrees with a measured space analog. The air-handling <i>airflow</i> moves to maturity 3. Fan and reheat <i>power</i> stay at maturity 2 until the demonstrator test (DV-109).</li>
+<li><b>Volume:</b> the program volume becomes about 1,650 m³ including service space (range 880 to 3,780). Best-estimate ESM at the design power is about 328 / 390 / 396 t. C-137 is superseded by a new claim.</li>
+<li><b>Room height:</b> a taller room is not a useful lever at current crop heights. Shorter cultivars would be (C-139 stands).</li>
+<li><b>Mass:</b> BVAD's 101.5 kg/m² chamber mass is unvalidated at scale. The only measured analog is 14x higher, mostly structure. New open item (OI-37).</li>
+<li><b>Peanut</b> (about 48% of area) height is the largest remaining volume unknown.</li>
+</ul>
+
+<h2>6. Limits</h2>
+<ul>
+<li>Peanut height is ASSUMED.</li>
+<li>The service fractions below EDEN's 1.0 are ASSUMED.</li>
+<li>Processing and storage volume are still excluded.</li>
+<li>Tier pitch is held constant in taller rooms.</li>
+<li>EDEN airflow was measured at 1 atm in Antarctica (heating in its air system) and supports E-008 only within the preregistered ±30% band.</li>
+<li>EDEN's mass includes containers and spares.</li>
+<li>Maturity 2 overall.</li>
+</ul>
+</body></html>

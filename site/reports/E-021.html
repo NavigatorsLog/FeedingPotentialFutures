@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-021 Report: Biomass-loop hardware and life-support O2</title></head>
+<body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-021 Report: biomass-loop hardware, life-support oxygen and ESM</h1>
+<p>Project: Mars to Table (Navigator's Log R&amp;D). Date: 2026-11-22. [CL] marks Claude-originated choices. Shielded (S) and unshielded (U) cases both shown, per Christopher.</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li><b>The recycling loop is cheap.</b> Whichever way we handle the stalks and shells, the hardware, storage, extra oxygen-making and any CO2 imports cost 0.3 to 10 t of launch-equivalent mass. That is at most 1% of the whole food system (146 to 420 t). It does not change any design conclusion.</li>
+<li><b>No single strategy wins everywhere</b>, but the differences are a few tonnes. Burning everything (with a bioreactor first) is cheapest when storage space is shielded and expensive. Storing or partly recycling wins when storage can sit in cheap unshielded space. The one clearly bad option: on the Moon at BVAD crop rates, storing everything means shipping about 6 t of CO2 from Earth.</li>
+<li><b>Recommended setup [CL]:</b> a 3.4 m3 bioreactor plus a thermal oxidizer big enough to burn everything the reactor leaves, with a bypass to storage. That one kit can run any of the three strategies once the demonstrator shows which crop rates are right. It costs about 2.4 to 3.5 t. Recycling also returns over 80% of the potassium and calcium, which saves fertilizer (not yet credited).</li>
+<li><b>Backup oxygen.</b> If the crops fail, two ISS-type oxygen generators (about 0.9 t, 1.0 to 1.1 t ESM) can carry the whole crew, drawing about 6.2 kW. They also supply the routine 1.6 to 9 kg/day top-up.</li>
+</ul>
+
+<h2>1. Frozen instrument</h2>
+<ul>
+<li>inputs_frozen.json SHA-256 da6d27c845cd715e4384438b6d2ba5950395fa703cf500243434c35684c70d26</li>
+<li>E021_preregistration.md e6eccddbc6e6afedff35c7325d61cfeea2fbe8ba04570c4e253f7ac9c09288fe (uploaded to Drive before the run)</li>
+<li>e021_run.py 9498d35bab1ca9af68ef165294e0ff6915f4bfb47624b319640ae64090238689; E021_results.json 664c297e175841eacaabb93a5597304a4a29ca27bfb4d4fbfe32faea9277c693</li>
+<li>check_e021.py 96769345aa3a8c15353751e518717dbe42f51ce5ac4be5a0238071b7620efa60 (does not import the run script); E021_check.json b9249e298fff1553bb3fb17d20a433a5016a093af90bd7e606a563d8faa02aa8: ALL MATCH. Ran first time without error.</li>
+</ul>
+
+<h2>2. Inputs</h2>
+<table border="1" cellpadding="4">
+<tr><th>Input</th><th>Value</th><th>Source</th></tr>
+<tr><td>ISS Oxygen Generation Assembly</td><td>454 kg, 0.49 m3, 4.3 kW peak, 5.44 nominal / 9.25 max kg O2/d</td><td>ICES-2023-047 Table 5 (SRC-100)</td></tr>
+<tr><td>Incineration/gasification system</td><td>258 kg, 1.93 m3, 1.79 kWe, 1.79 kWth, sized for 7.46 kg/d of waste</td><td>ICES-2023-047 Table 8 (SRC-100)</td></tr>
+<tr><td>Inedible biomass; reactor mineralization; loading</td><td>8.51 kg dw/d; 25 to 39% (midpoint 32%); 2.5 g/L/d</td><td>E-020</td></tr>
+<tr><td>Net O2 and CO2 by strategy</td><td>from E-019 and E-020</td><td>E-019, E-020</td></tr>
+<tr><td>Bioreactor kg and kW per m3; residue density; Moon CO2 tank factor; linear scaling</td><td>see inputs</td><td>ASSUMED [CL]</td></tr>
+</table>
+
+<h2>3. Results</h2>
+<h3>Flows (nominal)</h3>
+<table border="1" cellpadding="4">
+<tr><th>Rates</th><th>Strategy</th><th>Reactor feed / thermal feed / stored (kg dw/d)</th><th>Reactor m3</th><th>O2 top-up kg/d</th><th>Stored volume m3</th><th>Moon CO2 import t</th></tr>
+<tr><td>BVAD</td><td>A store all</td><td>0 / 0 / 8.51</td><td>0</td><td>0 (surplus 4.4)</td><td>29.1</td><td>6.34</td></tr>
+<tr><td>BVAD</td><td>B oxidize all</td><td>8.51 / 4.42 / 0</td><td>3.40</td><td>6.96</td><td>0</td><td>0</td></tr>
+<tr><td>BVAD</td><td>C carbon-balanced</td><td>8.51 / 1.76 / 2.67</td><td>3.40</td><td>1.60</td><td>9.1</td><td>0</td></tr>
+<tr><td>KSC</td><td>A store all</td><td>0 / 0 / 8.51</td><td>0</td><td>1.39</td><td>29.1</td><td>0.22</td></tr>
+<tr><td>KSC</td><td>B oxidize all</td><td>8.51 / 4.42 / 0</td><td>3.40</td><td>9.06</td><td>0</td><td>0</td></tr>
+<tr><td>KSC</td><td>C carbon-balanced</td><td>0.71 / 0 / 8.16</td><td>0.28</td><td>1.60</td><td>28.0</td><td>0</td></tr>
+</table>
+
+<h3>R1: loop ESM (t, nominal; Moon fission / Moon solar + RFC / Mars)</h3>
+<table border="1" cellpadding="4">
+<tr><th>Rates</th><th>Strategy</th><th>S (storage shielded)</th><th>U (storage unshielded)</th></tr>
+<tr><td>BVAD</td><td>A</td><td>10.21 / 10.21 / 4.95</td><td>6.60 / 6.60 / 0.27</td></tr>
+<tr><td>BVAD</td><td>B</td><td>2.39 / 3.44 / 2.85</td><td>2.39 / 3.44 / 2.85</td></tr>
+<tr><td>BVAD</td><td>C</td><td>2.86 / 3.29 / 3.46</td><td>1.73 / 2.16 / 1.99</td></tr>
+<tr><td>KSC</td><td>A</td><td>4.21 / 4.34 / 5.10</td><td>0.60 / 0.73 / 0.42</td></tr>
+<tr><td>KSC</td><td>B</td><td>2.56 / 3.80 / 3.07</td><td>2.56 / 3.80 / 3.07</td></tr>
+<tr><td>KSC</td><td>C</td><td>3.96 / 4.13 / 5.05</td><td>0.50 / 0.66 / 0.55</td></tr>
+</table>
+<p>Low and high ranges are in E021_results.json (bioreactor mass and power, residue density, tank factor).</p>
+
+<h3>R2: cheapest strategy</h3>
+<p>Verdict: <b>winners differ</b>. S: B at Moon fission and Mars under both rates, and at Moon solar under KSC; C at Moon solar under BVAD. U: C on the Moon, A on Mars, under both rates. The spread between best and second-best is under 2 t in every case except BVAD-A on the Moon (CO2 import).</p>
+
+<h3>R3: size next to the food system</h3>
+<p>Cheapest loop ESM is 0.2 to 1.0% of the E-015 food-system ESM in every case. Verdict: <b>minor</b>.</p>
+
+<h3>R4: crop-failure oxygen backup</h3>
+<p>Two OGA units (908 kg, 0.98 m3): ESM 1.04 t (Moon) / 1.07 t (Mars), common to all strategies. Peak draw if crops fail: 6.2 kW. The same units supply the routine top-up.</p>
+
+<h2>4. What this changes</h2>
+<ul>
+<li>New C-167: the inedible-biomass loop and its O2 and CO2 consequences cost at most about 1% of food-system ESM. The strategy can be chosen on robustness, nutrients and site, not mass.</li>
+<li>Design choice [CL], not a preregistered rule: one adjustable kit (3.4 m3 bioreactor, thermal oxidizer sized for the oxidize-all case, bypass to dry storage) plus two OGA units. On the Moon, avoid storing all residue at BVAD rates (CO2 import).</li>
+<li>OI-47 closed. Spares for the OGA and oxidizer (significant in ICES-2023-047) and the fertilizer credit for recycling are noted for the next full ESM roll-up (OI-48).</li>
+</ul>
+
+<h2>5. Limits</h2>
+<ul>
+<li>Bioreactor mass and power and residue density are ASSUMED.</li>
+<li>Linear scaling of the oxidizer and OGA.</li>
+<li>Thermal feed is treated by mass where the target is in carbon.</li>
+<li>No spares.</li>
+<li>Fertilizer savings are not credited.</li>
+<li>The O2 surplus in BVAD-A is not costed, and Mars CO2 ISRU is not costed.</li>
+<li>Maturity 2.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul>
+<li>SRC-100 ICES-2023-047, waste-reduction trade (Trash-to-Gas, incineration/gasification, trash-lock) for an 850-day Mars mission: https://ntrs.nasa.gov/api/citations/20230000658/downloads/ICES-2023-047.pdf</li>
+<li>Context: ISS OGA up to 9.25 kg O2/day (Takada et al., ICES-2024-101): https://ntrs.nasa.gov/api/citations/20240006776/downloads/ICES%202024%20101%20AOGA%20final.pdf</li>
+<li>Upstream: E-015, E-019, E-020; SRC-98.</li>
+</ul>
+</body></html>

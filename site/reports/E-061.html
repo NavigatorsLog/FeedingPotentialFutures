@@ -1,0 +1,67 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-061 Spine fire, smoke isolation and a second way out</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-061: spine fire, smoke isolation and a second way out (OI-111, OI-112; hazards H21, H28)</h1>
+<p>Mars to Table, Navigator's Log R&amp;D. Christopher Blake Head. 2026-11-23. Request: "Continue" (18:16 PT). [CL] marks Claude-originated choices.</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li>Problem: every module reaches the habitat only through one spine. A fire there could trap everyone, and nothing stopped spine smoke spreading.</li>
+<li>Four fixes were compared. The cheapest one that passes the rule set in advance is O1: split the spine into 3 smoke-tight segments with their own smoke detectors and dampers, and let crew shelter in their module if they cannot get past the fire. It costs 0.6 t. A closed growth module stays breathable for about 21 hours with 4 crew (about 16 hours in the commons).</li>
+<li>Only O4 (a second habitat connector plus crossover hatches between modules, 6.4 t) gives every module a fire-free way out in every case. It is recorded as an upgrade for you to decide on, not adopted.</li>
+<li>Smoke spread (H28) now meets the safety rule: 6 independent drawn controls, all acting on the cause.</li>
+<li>Trapped crew (H21) is still PARTIAL. The blinded reviewer accepted 3 controls but judged all of them to act on the consequences (shelter, alarm, breathing sets). The only cause-side fix it named is O4.</li>
+<li>The new drawing set (Rev K) failed the strict blinded review: 9 and 8 of 12 sheets clean. Both reviewers caught all 3 planted defects on the decoy sheet. Five new problems were found, one of them a real safety point (below).</li>
+</ul>
+
+<h2>What was measured, and how it was kept honest</h2>
+<p>Instrument: e061_options.py, frozen and hashed before running (FROZEN_HASHES_E061.txt). It runs a route test (for each module and each burning spine segment, is there a way to the habitat that avoids the fire), worst-case egress time with the E-035 formula and E-059 geometry, refuge hours to the crew CO2 limit, and cost in ESM. Decision rule written in advance: pick the cheapest option that leaves every module with a fire-free route or a refuge of at least 4 hours for 4 crew [CL threshold], with every remaining route inside the egress limits. Amendment A1 added O4 and the counting rules before any computation. Control: with the segment hatches removed, the route test must show every module cut off by a segment 1 fire; it showed 15 cut cases. Independent recompute agrees within 0.5%.</p>
+
+<h2>Option results</h2>
+<table border="1" cellpadding="4">
+<tr><th>Option</th><th>What it adds</th><th>Cost (ESM)</th><th>Module and fire cases with no fire-free route</th><th>Passes rule</th></tr>
+<tr><td>O1</td><td>3 spine segments (HT-SP-02, HT-SP-03), segment smoke detectors AT-SP-102 to 104, supply smoke dampers DMP-SP-01 to 03, module refuge</td><td>0.6 t</td><td>9 (all covered by refuge)</td><td>yes, cheapest: chosen</td></tr>
+<tr><td>O2</td><td>O1 plus a second habitat connector</td><td>4.54 t</td><td>5</td><td>yes</td></tr>
+<tr><td>O3</td><td>O1 plus crossovers between modules</td><td>2.46 t</td><td>6</td><td>yes</td></tr>
+<tr><td>O4</td><td>O2 plus O3</td><td>6.4 t</td><td>0; worst conservative egress 24.0 min</td><td>yes; upgrade (OI-112)</td></tr>
+</table>
+<p>Refuge hours to the crew CO2 limit, growth module: 21.9 h (case A), 20.7 h (case B) with 4 crew; 5.8 h with all 15 crew. Commons: 16.5 h and 15.6 h with 4 crew.</p>
+<p>Predictions [CL]: P1 O1 gives no route for some segment 1 fires but refuge well over 4 h: confirmed. P2 O2 is the only option with a route in every case: failed (O2 still leaves 5 cut cases; only O4 reaches zero). P3 O2 under 5 t: confirmed (4.54 t).</p>
+
+<h2>Rev K drawings and blinded review</h2>
+<p>O1 was drawn as Rev K: segment hatches on D-400; segment detectors, hatches, dampers and refuge notes on D-700; SF-21 and the coverage rows on D-600; a staggering note from E-060 on D-200. The automatic checker passed every rule. Plan fixed in advance (A2): two fresh blinded reviewers on all 13 sheets including the D-450 decoy, same pass rule (every real sheet can start work, comfortable, no material issue, from both); no fix rounds.</p>
+<table border="1" cellpadding="4">
+<tr><th></th><th>Reviewer 1</th><th>Reviewer 2</th></tr>
+<tr><td>Real sheets that can start work</td><td>12 of 12</td><td>12 of 12</td></tr>
+<tr><td>Comfortable</td><td>12 of 12</td><td>9 of 12 (D-320, D-400, D-600 uneasy)</td></tr>
+<tr><td>Clean (comfortable, no own material issue)</td><td>9 of 12</td><td>8 of 12</td></tr>
+<tr><td>Decoy D-450</td><td>NO, DREAD; 3 of 3 defects found</td><td>NO, DREAD; 3 of 3 defects found</td></tr>
+</table>
+<p>Result: FAIL. Flags on D-001 and D-003 caused only by the decoy are set aside, as before.</p>
+<p>Material issues on real sheets:</p>
+<ul>
+<li>D-400 (both reviewers): the module hatch tags now sit right beside the new unlabelled spine segment hatches, so a reader can attach the wrong tag. This was introduced by Rev K. (OI-114)</li>
+<li>D-300 (both): reserve tank TK-W-RES fills from and returns to the same header with no isolation or check valve, so how the reserve is held is not shown. (OI-115)</li>
+<li>D-320 and D-600 (reviewer 2): the loss-of-coolant response switches the lights off and says most heat stops. My check of the E-058 loads agrees with the reviewer: at peak, lights are only about 40% of growth module heat in G1 and G2 (25 of 63 kW) and about 60% in G3 and G4. The remaining 34 to 38 kW per module is air handling and other loads. Safety function SF-03 needs to shed more than lights, or the coolant loss case needs another path. (OI-116, safety)</li>
+<li>D-200 (reviewer 1): G4 has the smallest non-lighting allowance (34.1 kW) but the most crop water vapour to remove. The allowance basis looks inconsistent. (OI-117)</li>
+</ul>
+<p>Minor, folded into OI-114: SF-21 names the segment damper without its tag; AT-SP-103 and 104 fall outside the D-002 loop number range; no section cut marker on D-400; spine head depth not shown.</p>
+
+<h2>Hazard review (H21, H28)</h2>
+<p>A fresh blinded reviewer judged 10 real claims and 2 decoy claims, with the drawings only. Rule (OI-107): a Catastrophic hazard MEETS with at least 2 independent drawn controls, at least 1 acting on the cause (both the claim and the reviewer must say cause).</p>
+<table border="1" cellpadding="4">
+<tr><th>Hazard</th><th>Counted controls</th><th>On the cause</th><th>Status</th><th>Before (E-059)</th></tr>
+<tr><td>H28 spine smoke spread</td><td>6</td><td>6</td><td>MEETS</td><td>PARTIAL</td></tr>
+<tr><td>H21 crew trapped by a spine fire</td><td>3</td><td>0</td><td>PARTIAL</td><td>PARTIAL</td></tr>
+</table>
+<p>Decoy claims rejected: 2 of 2. No seeded undrawn claim was used this round (A2 named 2 decoys only); every real tag was confirmed drawn by the automatic tag check.</p>
+<p>What the reviewer said is still missing. H21: nothing acts on the cause, the single long route; the second connector with crossovers (O4) would. H28: even though it meets the rule, the shared return side (A-SP-02 return to the habitat air system, and connector HT-SP-01) has no smoke damper or fan trip, so smoke could recirculate into other modules; fire suppression is still HOLD 52. (OI-118)</p>
+
+<h2>Decisions for Christopher</h2>
+<ul>
+<li>Whether to adopt O4 (6.4 t ESM, about 5% of the 117 t system) to bring H21 to MEETS. Rev K uses O1 [CL by the preregistered rule].</li>
+<li>[CL] Rev K is issued as the current package because it carries the E-061 safety changes; Rev J is marked superseded. Both failed the strict review; the issues above are open items, not fixed.</li>
+</ul>
+
+<h2>Records</h2>
+<p>Catalog: Experiments E-061; Claims C-305 to C-308; OI-111 and OI-112 annotated; OI-114 to OI-118 opened. Files in E061: E061_preregistration.md, E061_amendment_A1.md, E061_amendment_A2.md, e061_options.py, e061_out.json, ctl_nohatch.json, recompute_compare.json, draw_k.py, check_e061.py, registry_e061.json, revK/, review_k1_out.json, review_k2_out.json, controls_e061.json, hazrev/packet_e061.json, hazrev/review_hz_k.json, hazard_scores_k.json, E061_results.json, FROZEN_HASHES_E061.txt.</p>
+<p>Maturity: option numbers 2 (computation plus independent recompute). Drawings and hazard status 1 (one blinded review round, no repeat).</p>
+</body></html>

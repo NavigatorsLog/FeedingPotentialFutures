@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-022 Report: Full food-system ESM roll-up</title></head>
+<body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-022 Report: full food-system ESM roll-up</h1>
+<p>Project: Mars to Table (Navigator's Log R&amp;D). Date: 2026-11-22. [CL] marks Claude-originated choices. Shielded (S) and unshielded (U) greenhouse both shown, per Christopher.</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li><b>The whole food system, with everything found so far, in launch-equivalent mass:</b>
+<ul>
+<li>At the official 311 kW design value: shielded 349 (Moon on fission) / 412 (Moon on solar) / 424 t (Mars); unshielded 138 / 201 / 150 t.</li>
+<li>At the 148 kW model target: shielded 320 / 351 / 386 t; unshielded 109 / 140 / 112 t.</li>
+</ul></li>
+<li><b>The big conclusions hold.</b> The Moon on fission power is the cheapest site in every case. An unshielded greenhouse still cuts the total by 51 to 71%, the largest single lever.</li>
+<li><b>The greenhouse itself is about 94% of the total.</b> The newer pieces roughly cancel out. Robots, the recycling loop, backup oxygen generators, spares and fertilizer add about 10 t. The crew-time plan saves 7 to 16 t. Net change from the E-015 totals: -8 to +4 t.</li>
+<li><b>One new item, not counted before: fertilizer.</b> About 1.2 t of nutrient salts over the mission, halved by recycling plant waste. Small, but it was missing.</li>
+</ul>
+
+<h2>1. Frozen instrument</h2>
+<ul>
+<li>inputs_frozen.json SHA-256 0062d08e3f2aead281c4655d4aa5550bb18d961358b453fc0458af1d4305f4d6. Values were pulled by script from the E-013, E-015, E-016, E-017, E-018 and E-021 results files, whose hashes are recorded inside.</li>
+<li>E022_preregistration.md 45850caa3092a38aba428a3999953492b2e76e26f0b1586f3dd1b965cafbc844 (uploaded to Drive before the run)</li>
+<li>e022_run.py 63433526d7acace32688adc7f31d28a9a6a9dbec99855bd8b914690d47c2e14a; E022_results.json e2ffacdb653f1170dd34ae7f929f9b4ac7cb71a2d822aecd6620629b994db7f7</li>
+<li>check_e022.py 2ca5eacbb4dbde0c07103324f77662b4a9fb570468e988a1f829d467f9022deb (does not import the run script); E022_check.json 564d119bc6005734400bf9b3de825282833c30bea6609108f4adc5959f2f6465: ALL MATCH. Ran first time without error.</li>
+</ul>
+
+<h2>2. Components</h2>
+<table border="1" cellpadding="4">
+<tr><th>Component</th><th>Source</th></tr>
+<tr><td>Growth system (lighting, air handling, equipment, mass, volume, plant-care crew time at the BVAD rate)</td><td>E-013 (311 kW design); E-017 (148 kW target)</td></tr>
+<tr><td>Kitchen, processing, food stores, Earth half of the diet, cooking crew time</td><td>E-015</td></tr>
+<tr><td>Crew-time plan saving (semi-automated plant care + institutional kitchen; 173.8 to 72.4 h/week with the sourced staple factor)</td><td>E-016, E-018</td></tr>
+<tr><td>Automation hardware (5 work cells, docks, spares)</td><td>E-017</td></tr>
+<tr><td>Inedible-biomass loop, carbon-balanced strategy (BVAD rates; KSC shown)</td><td>E-021</td></tr>
+<tr><td>O2 backup (2 OGA units)</td><td>E-021</td></tr>
+<tr><td>Spares for OGA and oxidizer (50% of hardware mass; 25 to 100%)</td><td>ASSUMED [CL]</td></tr>
+<tr><td>Fertilizer: 90 to 100 kg per person per year for a full 2,500 kcal diet, scaled to grown calories; more than 50% recyclable from inedible biomass</td><td>BVAD Rev2 Sec. 4.14 (Lunn et al. 2017)</td></tr>
+</table>
+
+<h2>3. Results</h2>
+<h3>R1: totals (t; Moon fission / Moon solar + RFC / Mars)</h3>
+<table border="1" cellpadding="4">
+<tr><th>Power case</th><th>S (shielded greenhouse)</th><th>U (unshielded greenhouse)</th></tr>
+<tr><td>Design 311 kW</td><td><b>349.2 / 412.1 / 423.8</b></td><td><b>138.0 / 201.0 / 149.8</b></td></tr>
+<tr><td>Target 148 kW</td><td>320.2 / 350.9 / 385.9</td><td>109.1 / 139.8 / 112.0</td></tr>
+<tr><td>Design, KSC-rate loop</td><td>350.8 / 413.5 / 425.9</td><td>137.3 / 200.0 / 148.9</td></tr>
+</table>
+<p>The spares range (25 to 100%) moves totals by under 0.8 t. Fertilizer: 1,217 kg before recycling.</p>
+
+<h3>R2: site ranking</h3>
+<p>S: Moon fission, Moon solar, Mars. U: Moon fission, Mars, Moon solar. Same at both power levels. Verdict: <b>Moon fission cheapest in every case (C-138 holds)</b>.</p>
+
+<h3>R3: shielding lever</h3>
+<p>U reduces the total by 60.5% / 51.2% / 64.6% at design power and 65.9% / 60.2% / 71.0% at target power. Verdict: <b>unshielded greenhouse remains the largest single lever</b>.</p>
+
+<h3>R4: shares at design power (Moon fission)</h3>
+<table border="1" cellpadding="4">
+<tr><th>Component</th><th>S (t, share)</th><th>U Mars example (t)</th></tr>
+<tr><td>Growth system</td><td>328.1 (94%)</td><td>131.0</td></tr>
+<tr><td>Kitchen and stores</td><td>26.9 (7.7%)</td><td>17.9</td></tr>
+<tr><td>Crew-time plan saving</td><td>-15.6 (-4.5%)</td><td>-7.0</td></tr>
+<tr><td>Automation</td><td>4.9 (1.4%)</td><td>3.7</td></tr>
+<tr><td>Biomass loop</td><td>2.9 (0.8%)</td><td>2.0</td></tr>
+<tr><td>O2 backup</td><td>1.0 (0.3%)</td><td>1.1</td></tr>
+<tr><td>Spares</td><td>0.5</td><td>0.5</td></tr>
+<tr><td>Fertilizer</td><td>0.6</td><td>0.6</td></tr>
+</table>
+
+<h3>R5: change since E-015 (design power)</h3>
+<p>S: -5.7 / -5.0 / +4.0 t. U: -8.1 / -7.4 / +0.9 t. The crew-time saving roughly offsets the new hardware. It saves more on the Moon, where BVAD prices crew time at 2.1 kg/h, than on Mars at 0.94 kg/h.</p>
+
+<h2>4. What this changes</h2>
+<ul>
+<li>C-154 (food-system totals 355 / 417 / 420 S; 146 / 208 / 149 U) is superseded by C-168 (this roll-up).</li>
+<li>C-138 (Moon fission cheapest) and C-145 (unshielded is the largest lever) both re-confirmed with every element included.</li>
+<li>The shielding decision (OI-41) now has a complete comparison. Shielded vs unshielded: 349 vs 138 t on the Moon with fission, 424 vs 150 t on Mars, at the design power.</li>
+<li>OI-48 closed for the roll-up. The Program Atlas figure refresh is the next task.</li>
+</ul>
+
+<h2>5. Limits</h2>
+<ul>
+<li>Inherits every upstream limit; maturity 2 throughout.</li>
+<li>The crew-time saving assumes the semi-automated plan works for staple crops (OI-45).</li>
+<li>The design value stays 311 kW until the demonstrator measures it.</li>
+<li>No mass margins.</li>
+<li>Fertilizer is scaled by calories.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul>
+<li>SRC-03 BVAD Rev2 Section 4.14 (fertilizer, after Lunn et al. 2017).</li>
+<li>Upstream: E-013, E-015, E-016, E-017, E-018, E-021 (all sources cited there).</li>
+</ul>
+</body></html>

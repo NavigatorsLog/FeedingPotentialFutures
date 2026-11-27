@@ -1,0 +1,37 @@
+<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-048 Report: Concept of Operations v1</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-048 Report: Concept of Operations v1 with both startup paths</h1>
+<p><i>2026-11-23. Navigator's Log R&amp;D, Mars to Table. [CL] marks Claude-originated choices.</i></p>
+<h2>Plain-language summary</h2>
+<p>The Concept of Operations (ConOps) is written. It explains how the food system starts up, runs day to day, handles trouble, is maintained and shuts down, and it gives the power and water numbers. Two ways to start are laid out side by side: A1, the crew plants on arrival and eats extra Earth food for the first months, and A2, a robot precursor plants ahead of time so food is ready when the crew lands. Every number in the document was checked against its source by a script. The first check caught 5 numbers I had converted by hand into the wrong unit; I fixed the text and the second check found none.</p>
+<h2>What was frozen first</h2>
+<p>Before any ConOps text existed: the audit rules (E-041 rules with a stricter zero-failure pass), the required-content checklist, a catalog snapshot, the feasibility inputs and one prediction. Hashes in freeze.json; files uploaded to Drive. Disclosure: the feasibility script was debugged and run before freezing (two unit errors fixed, kg reported as t). Its values are computations from frozen upstream files, not the test.</p>
+<h2>Results</h2>
+<table border="1" cellpadding="4">
+<tr><th>Test</th><th>Result</th></tr>
+<tr><td>Audit run 1</td><td>FAIL: 5 of 140 numbers untraced (transpiration values hand-converted from t/d to kg/d). Prediction P1 (at least one A2 failure) confirmed.</td></tr>
+<tr><td>Fix</td><td>Table column changed to t per day, the unit stored in E048_results.json. No script or instrument change.</td></tr>
+<tr><td>Audit run 2</td><td>PASS: A1 0, A2 0 of 140, A4 0, A5 0, A6 0; every checklist item present (6 sections, paths A1 and A2, 6 contingencies, 6 REQ-024 elements, power and water appendix).</td></tr>
+<tr><td>N1 negative control</td><td>PASS as required: changing 60 kg/d to 66 kg/d made the audit fail on A2.</td></tr>
+<tr><td>Independent check</td><td>PASS: separate code recomputed lit area, design and target power at 6 ramp days, edible biomass water from the SR28 SQLite file, galley water, net make-up and lights-off load; all agree within 0.5%. It reuses E-047's lighting profile, which E-047 checked separately.</td></tr>
+<tr><td>Exploratory specificity look</td><td>67 of 141 numbers match only in experiment result files, which hold many numbers and so make a weaker trace. All 67 are E-048 or E-046 values covered by their independent checks.</td></tr>
+</table>
+<h2>Key values in the ConOps (feasibility appendix)</h2>
+<ul>
+<li>Power ramp from first sowing: total design power 19.7 kW on day 0, 98.1 kW on day 28, 175.3 kW on day 56, 252.5 kW on day 84 and 267.8 kW at steady state. Target power runs 11.0 to 147.4 kW.</li>
+<li>Lights-off survival load estimated at 32 to 43 kW, an upper bound. The P9 non-lighting target is 29.2 kW.</li>
+<li>Water for 15 crew: 2,337 kg per day transpired (BVAD rates), about 2,290 recovered at an assumed 98%; net make-up about 60 kg per day (47 kg condensate loss plus 13 kg in harvested food); galley cooking and rehydration water about 15 kg per day.</li>
+<li>Startup: A1 grown share 40.8% with a 0.50 t Earth food bridge; A2 50% at 107 days lead, 50.6% at 132 days.</li>
+</ul>
+<h2>Recommendation [CL]</h2>
+<p>Baseline A1, because it needs no new capability and its cost is a known mass of shelf-stable food. Carry A2 as the upgrade path once tray-harvest automation and long unattended runs are shown. Christopher decides (OI-82).</p>
+<h2>Limits and new open items</h2>
+<ul>
+<li>The ConOps is a plan; its new statements are maturity 1.</li>
+<li>OI-82: choose the baseline startup path.</li>
+<li>OI-83: crop tolerance to multi-day darkness during a power loss has no source yet.</li>
+<li>OI-84: the condensate recovery fraction (98% assumed) must be set during ECLSS integration (REQ-022).</li>
+<li>Monitoring, sanitizing, leftovers, maintenance and shutdown schedules are first drafts [CL].</li>
+</ul>
+<h2>Files</h2>
+<p>E048_preregistration.md, inputs_frozen.json, freeze.json, catalog snapshots, audit_e048.py, e048_feasibility.py, E048_results.json, conops_content.py, build_e048.py, ConOps_v1.html, conops_sentences.json, audit_run1.json, audit_run2.json, audit_N1.json, check_e048.py, check_e048_out.json, explore_a2_specificity.json.</p>
+</body></html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-016 Report: Crew-time plan</title></head>
+<body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-016 Report: crew-time plan for the P5 food system</h1>
+<p>Project: Mars to Table (Navigator's Log R&amp;D). Date: 2026-11-22. [CL] marks Claude-originated choices. Budget per REQ-007: two specialists only; 90 h/week generous, 45 h/week conservative (both carried per Christopher).</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li><b>The gap can be closed on paper, mostly by automating plant care.</b> Running the greenhouse like a semi-automated commercial plant factory brings the whole food system to about 68 h/week, inside the 90-hour budget. A fully automated plant factory plus an efficient institutional kitchen brings it to about 42 h/week, inside even the 45-hour budget.</li>
+<li><b>Plant care is the big lever.</b> Automation saves 86 to 105 h/week; running the kitchen like a school cafeteria saves about 20 h/week. Kitchen changes alone cannot close the gap (154 h/week).</li>
+<li><b>Scale matters as much as robots.</b> The small EDEN ISS greenhouse in Antarctica needed about 5 crew hours per kg of food. At that rate P5 would need about 470 h/week. Commercial plant factories run at 0.05 to 0.14 hours per kg. Our design sits in between until measured.</li>
+<li><b>Honest caveat.</b> The automation numbers come from lettuce factories (vendor figures); staples like wheat, potatoes and peanuts need threshing, digging and washing. I doubled the rate for staples and added 25% for robot upkeep, but those factors are my assumptions. Automation hardware mass and power are not yet costed.</li>
+<li><b>What to do with it.</b> The Earth demonstrator now has a crew-time pass mark: at most about 0.62 crew hours per kg of food eaten for the 90-hour budget, or about 0.29 h/kg (with a very efficient kitchen) for the 45-hour budget.</li>
+</ul>
+
+<h2>1. Frozen instrument</h2>
+<ul>
+<li>inputs_frozen.json SHA-256 27a16cbb6cf0501fbab51d365bd997eed8a0e7a5fd946f81453a161f52d26e86</li>
+<li>E016_preregistration.md 51635bf976d9a0d05a685d0c2b9248b684a7d7e3e5d112515fba2bb14d349329 (uploaded to Drive before the run)</li>
+<li>e016_run.py 63cc092c204e011463f3fc522bb576c8f8e6065dcac998ee4adc83c86bb09786; E016_results.json c0d0362b842fe7b16caccec4700d7853723cca4ca1c8fd520abcc360a56076af</li>
+<li>check_e016.py f3b2bd98e1d9b54c99000455e0e3ce1478eb551883e072f81ba451cafb6e522a (does not import the run script); E016_check.json 84c68b3ef0b9b95a5d5b3de897dd0fc3091c2af0b5540f49409dcd736e8787a6: ALL MATCH. Ran first time without error.</li>
+</ul>
+
+<h2>2. Inputs</h2>
+<table border="1" cellpadding="4">
+<tr><th>Input</th><th>Value</th><th>Tag / source</th></tr>
+<tr><td>P5 eaten fresh food</td><td>82.9 kg/week (15 crew)</td><td>E-005</td></tr>
+<tr><td>BVAD-derived plant care</td><td>115.3 h/week (1.39 h/kg)</td><td>E-006 R5</td></tr>
+<tr><td>EDEN ISS 2019 on-site operator</td><td>548.5 CM-h, 110 kg, 12.5 m2: 5.0 h/kg; 12.6 CM-min per m2 per day</td><td>MEAS (Zeidler et al. 2021, SRC-88)</td></tr>
+<tr><td>Semi-automated plant factory (Spread Kameoka)</td><td>about 2 t/day, 50 workers: 0.143 h/kg raw</td><td>VENDOR/press (SRC-86)</td></tr>
+<tr><td>Fully automated plant factory (Spread Keihanna)</td><td>about 3 t/day, 25 workers (labor -50%): 0.048 h/kg raw</td><td>VENDOR/press (SRC-86)</td></tr>
+<tr><td>Worker hours; staple factor; automation upkeep</td><td>40 h/week; x1 / x2 / x3; x1.0 / x1.25 / x1.5</td><td>ASSUMED [CL]</td></tr>
+<tr><td>Kitchen productivity</td><td>Conventional school kitchens up to 100 meal equivalents: 8 to 10 meals per labor hour; standard 16 to 20</td><td>SECONDARY (TDA 2024-25; SNA 2009, SRC-87)</td></tr>
+<tr><td>Meal equivalents</td><td>37.5 per day (lunch and dinner 1 each, breakfast 0.5)</td><td>School practice (SRC-87)</td></tr>
+<tr><td>Hunter cooking model; processing</td><td>0.50 CM-h/CM-d; 0.85 h/day</td><td>E-015</td></tr>
+</table>
+
+<h2>3. Results</h2>
+<h3>R1: scenarios (h/week)</h3>
+<table border="1" cellpadding="4">
+<tr><th>Scenario</th><th>Plant rate h/kg</th><th>Plant care</th><th>Cooking</th><th>Processing</th><th>Total</th><th>x 90</th><th>x 45</th><th>Status</th></tr>
+<tr><td>S0 baseline (E-015)</td><td>1.39</td><td>115.3</td><td>52.5</td><td>6.0</td><td>173.8</td><td>1.93</td><td>3.86</td><td>over</td></tr>
+<tr><td>S1 institutional kitchen only</td><td>1.39</td><td>115.3</td><td>32.8</td><td>6.0</td><td>154.1</td><td>1.71</td><td>3.42</td><td>over</td></tr>
+<tr><td>S2 semi-automated plant care + kitchen 8 MPLH</td><td>0.357</td><td>29.6</td><td>32.8</td><td>6.0</td><td><b>68.4</b></td><td>0.76</td><td>1.52</td><td><b>fits 90</b></td></tr>
+<tr><td>S3 fully automated + kitchen 10 MPLH</td><td>0.119</td><td>9.9</td><td>26.3</td><td>6.0</td><td><b>42.1</b></td><td>0.47</td><td>0.94</td><td><b>fits 45</b></td></tr>
+<tr><td>S4 best case (lettuce rate, no staple or upkeep factor, 18 MPLH)</td><td>0.048</td><td>4.0</td><td>14.6</td><td>6.0</td><td>24.5</td><td>0.27</td><td>0.54</td><td>fits 45</td></tr>
+<tr><td>S5 small-scale pessimistic (EDEN 2019 rate)</td><td>5.0</td><td>414.7</td><td>52.5</td><td>6.0</td><td>473.2</td><td>5.26</td><td>10.5</td><td>over</td></tr>
+</table>
+
+<h3>R2: lever ranking (swing from S0, h/week)</h3>
+<p>Plant care to fully automated: 105.4. Plant care to semi-automated: 85.7. Cooking Hunter to school kitchen (8 MPLH): 19.7. Largest lever: <b>plant-care automation</b>.</p>
+
+<h3>R3: plant labor rate needed to fit</h3>
+<table border="1" cellpadding="4">
+<tr><th>Kitchen</th><th>Budget</th><th>Max plant rate (h/kg)</th><th>Classification (semi 0.357, full 0.119 h/kg)</th></tr>
+<tr><td>8 MPLH</td><td>90</td><td>0.618</td><td>achievable with demonstrated semi-automation</td></tr>
+<tr><td>8 MPLH</td><td>45</td><td>0.075</td><td>beyond demonstrated automation</td></tr>
+<tr><td>18 MPLH</td><td>90</td><td>0.837</td><td>achievable with demonstrated semi-automation</td></tr>
+<tr><td>18 MPLH</td><td>45</td><td>0.295</td><td>needs full automation (demonstrated for lettuce, not staples)</td></tr>
+</table>
+<p>Reading: the 90-hour budget needs plant care at less than half the BVAD-derived rate (0.62 vs 1.39 h/kg). The 45-hour budget needs both a very efficient kitchen and plant care at about a fifth of the BVAD rate.</p>
+
+<h3>R4: crew-time ESM (food system, t)</h3>
+<table border="1" cellpadding="4">
+<tr><th>Scenario</th><th>Moon (2.10 kg/CM-h)</th><th>Mars (0.940)</th><th>Saving vs S0 Moon / Mars</th></tr>
+<tr><td>S0</td><td>26.8</td><td>12.0</td><td>0 / 0</td></tr>
+<tr><td>S2</td><td>10.5</td><td>4.7</td><td>16.2 / 7.3</td></tr>
+<tr><td>S3</td><td>6.5</td><td>2.9</td><td>20.3 / 9.1</td></tr>
+<tr><td>S5</td><td>72.9</td><td>32.6</td><td>-46.1 / -20.7</td></tr>
+</table>
+<p>Automation hardware mass and power are not costed, so these savings are gross. If robots cost more than about 16 to 20 t ESM on the Moon (7 to 9 t on Mars), automation would cost more mass than it saves in crew time; it would still be required by the crew-time rule.</p>
+
+<h3>R5: interaction with the greenhouse shielding choice</h3>
+<table border="1" cellpadding="4">
+<tr><th>Scenario</th><th>Plant care h/week</th><th>Unshielded greenhouse added dose, one specialist (Moon / Mars, mSv)</th></tr>
+<tr><td>S0, S1</td><td>115</td><td>28.3 / 13.8 (capped at one 45-hour specialist)</td></tr>
+<tr><td>S2</td><td>30</td><td>18.6 / 9.1</td></tr>
+<tr><td>S3</td><td>10</td><td>6.2 / 3.0</td></tr>
+<tr><td>S4</td><td>4</td><td>2.5 / 1.2</td></tr>
+</table>
+<p>Crew time is the same under S and U. Automation and the unshielded option reinforce each other: the automation needed for crew time also cuts the dose cost of an unshielded greenhouse by 34 to 91%.</p>
+
+<h2>4. What this changes</h2>
+<ul>
+<li>New C-156: a credible path to the 90-hour budget exists (semi-automated plant care plus an institutional kitchen, about 68 h/week); the 45-hour budget needs full automation of staple crops, which is not yet demonstrated.</li>
+<li>New C-157: crew labor per kg falls steeply with scale; the small EDEN ISS greenhouse (5 h/kg) is not a valid basis for P5 labor.</li>
+<li>New DV-142: demonstrator crew-time acceptance threshold (preregistered here): plant care at most 0.62 h per kg eaten fresh food (90 h budget with an 8 MPLH kitchen); 0.29 h/kg is the stretch target for the 45 h budget.</li>
+<li>New OI-44: cost the automation hardware (mass, power, volume, maintenance) and check the crew-time ESM saving survives. OI-19 (staple labor data) is now the most important missing measurement.</li>
+</ul>
+
+<h2>5. Limits</h2>
+<ul>
+<li>Spread figures are press and vendor statements; worker counts likely include packing and shipping (which would make our rate lower) but lettuce is far easier than staples (which would make it higher).</li>
+<li>Staple and upkeep factors are ASSUMED; worker hours ASSUMED at 40 h/week.</li>
+<li>School kitchen productivity comes from much larger operations using partly prepared ingredients; 45 meals a day is at the small end.</li>
+<li>Remote support from Earth (EDEN used about 27% extra off-site time) is not counted; it is limited on Mars by signal delay.</li>
+<li>Maturity 2.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul>
+<li>SRC-86 Spread Co. automated lettuce factories (press): https://www.fruitnet.com/asiafruit/largest-automated-farm-to-open-in-japan/172268.article ; https://fwi.co.uk/news/japanese-to-open-giant-lettuce-farm-run-by-robots</li>
+<li>SRC-87 School foodservice labor productivity: https://squaremeals.org/Portals/8/files/FSMC/2024/TDA%20Staffing%20Guidelines%202024-25.pdf ; https://schoolnutrition.org/journal/spring-2009-labor-productivity-standards-in-texas-school-foodservice-operations/</li>
+<li>SRC-88 Zeidler et al. 2021, Crew time and workload in the EDEN ISS greenhouse in Antarctica, Life Sci. Space Res.: https://hci.uni-bremen.de/wp-content/uploads/2021/08/2021_Paper_Crew-time-and-workload-in-the-EDEN-ISS-greenhouse-in-Antarctica_Zeidler.pdf</li>
+<li>SRC-89 Poulet et al. 2021, Crew Time Requirements in Future Space Greenhouses (ASGSR): https://ntrs.nasa.gov/citations/20210023241</li>
+<li>Upstream: E-005, E-006 R5, E-013, E-015.</li>
+</ul>
+</body></html>

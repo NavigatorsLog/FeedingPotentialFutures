@@ -1,0 +1,55 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-003 Report: Making the grown half a recognizable diet</h1>
+<p>Run 2026-11-22. Preregistration (E003_preregistration.md) uploaded to this folder before the run. Catalog: SRC-25 to SRC-27, DV-049 onward, E-003, C-110 onward. [CL] marks Claude-originated choices.</p>
+
+<h2>Plain-language summary</h2>
+<p>When the grown food has to look like the plant part of a normal diet, with grains, beans, greens and a range of vegetables in federal pattern amounts, the plan as written cannot work. There is only one grain crop, and the pattern's grain amount would make wheat 61% of grown calories, which breaks the 40% single-crop rule. The pattern's plant groups also fill the grown half almost exactly, leaving no room. Two exploratory fixes show what a workable version looks like. If the Earth half supplies refined grains such as pasta and white rice, which store well, and the grown half supplies whole grains and vegetables, lighting rises from 54 kW to about 105 kW. The diet becomes seven crops instead of three, and fresh food drops from about 1.5 kg to under 1 kg per person per day. Growing all the grains instead costs about 148 kW, and then the uncertain wheat light value matters a great deal again.</p>
+
+<h2>Verdicts against the preregistered rules</h2>
+<ul>
+<li><b>R1 (does the E-002 baseline meet the pattern?):</b> No. It has no grains, no beans and no dark greens. Its starchy vegetables are at 404% of the pattern and its red and orange vegetables at 495%, above the 200% ceiling.</li>
+<li><b>R2 (power cost of a recognizable diet):</b> Not computable as preregistered, because P1 is infeasible. See R5.</li>
+<li><b>R3 (fresh food mass):</b> Baseline 1,465 g per person per day. P1 none (infeasible). The exploratory X2 mix is 963 g.</li>
+<li><b>R4 (sensitivity):</b> All 27 grid points are infeasible: three ceilings (150%, 200%, 300%) times three wheat light values times three LED efficacies.</li>
+<li><b>R5 (infeasibility diagnosis):</b> Two separate conflicts.
+<ol>
+<li>The grain floor (10 oz-eq per person per day) needs 13,906 kcal of wheat a day, 61% of grown calories, but no crop may exceed 40%. Wheat is the only grain because rice was excluded (OI-08).</li>
+<li>Even with that cap removed, meeting every floor (food groups, vitamin C, thiamin, protein and fat) takes at least 22,805 kcal a day. That is 43 kcal (0.2%) more than the grown half's 22,762.5 kcal. The pattern's plant food groups at 3,000 kcal by themselves almost exactly fill half of a 3,035 kcal diet.</li>
+</ol>
+Dropping any single constraint group other than grains still leaves the problem infeasible, because both conflicts have to be removed.</li>
+</ul>
+
+<h2>A flaw in the preregistration</h2>
+<p>I set grown calories to exactly half of the diet. The rule (REQ-003) only says Earth food may be at most half, so the grown share is allowed to be larger. The equality carried over from E-002, where it made no difference because the cheapest answer sat at the minimum anyway. Here it matters a little, and E-004 will use "at least half". [CL]</p>
+
+<h2>Exploratory runs (not preregistered, done after the infeasible result)</h2>
+<p>These do not change any verdict above. They map what a workable version would look like, so E-004 can be preregistered properly.</p>
+<table border="1">
+<tr><th>Variant</th><th>Lighting (avg kW)</th><th>Area (m2)</th><th>Fresh food (g/person/day)</th><th>Mix (share of grown calories)</th></tr>
+<tr><td>X1: grown at least half; all 10 oz-eq grains grown; wheat exempt from the 40% cap</td><td>147.9</td><td>424</td><td>950</td><td>wheat 60, peanut 21, potato 9, dry bean 6, tomato 4</td></tr>
+<tr><td>X1 with wheat light x0.5 / x1.5</td><td>90.9 / 204.8</td><td>424</td><td>950</td><td>same mix</td></tr>
+<tr><td>X2: Earth supplies refined grains; grown supplies 5 oz-eq whole grains; 40% cap kept</td><td>104.5</td><td>429</td><td>963</td><td>wheat 30.5, peanut 25, potato 17, sweet potato 13, dry bean 13, tomato 1, lettuce 0.5</td></tr>
+</table>
+<p>In X2, all four vegetable subgroups sit at their 200% ceiling, so the solver loads up on vegetables because they cost less light per calorie than wheat. That ceiling is a judgment call [CL] and it now drives the answer, so E-004 needs a sourced reason for it.</p>
+
+<h2>What this changes</h2>
+<ul>
+<li>The E-002 baseline (54 kW) is a nutrient-adequate but unrecognizable diet. A food-pattern diet roughly doubles lighting power (about 105 kW in X2), which puts the crops-only plan back above the 100 kW mark used in E-001.</li>
+<li>The wheat light value (DV-008, DV-042) is decision-relevant again: in X1 it swings lighting between 91 and 205 kW. OI-03 is reopened as high priority.</li>
+<li>Re-admitting rice, from a correct unenriched brown rice record (OI-08), would give a second grain and may ease the cap conflict.</li>
+<li>Splitting grains by storage (refined from Earth, whole grown) is a design idea worth testing on purpose in E-004. [CL]</li>
+</ul>
+
+<h2>Verification</h2>
+<p>A separate script (check_e003.py) re-scored the X2 mix against every constraint with independently written formulas. All passed, and it reproduced the lighting power (104.46 kW). A first pass showed small apparent failures that came from rounding the mix shares to three decimals; full precision is now stored. The infeasibility of the preregistered problem was confirmed two ways, with a single-constraint drop test and a minimum-calorie calculation.</p>
+
+<h2>Replication</h2>
+<p>Run <i>python3 e003_run.py</i>, then <i>diagnose_e003.py</i>, <i>explore_e003.py</i> and <i>check_e003.py</i> in a folder with inputs_frozen.json and E003_preregistration.md (Python 3 with SciPy 1.18.1). Input SHA-256 d04cc18b0198aee2d6fda1e47d81a9f36f16144cf0037586ccf0b5a9a8c0a47f. Script SHA-256: e003_run.py 09ad226c909b662a3d7096929a4a092268101f1d8085a7318bc89583b8136978; diagnose_e003.py 1f1ee02782e68f4acf68e4102668f3577d0653459c7ff83fb230776ded02f0c3; explore_e003.py aeebc2cfcc470dedaa3962256c943b35d4599c965e3f9d6b479af877076196f6; check_e003.py a9bb8429d22277936ee367b3e624068c71650a6ca91ea8f8731ef352886933af.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>USDA Healthy US-Style Food Patterns, Table E3.1.A1, 3,000-calorie column: https://odphp.health.gov/sites/default/files/2020-01/Appendix-E3-1-Table-A1.pdf</li>
+<li>USDA FoodData Central household measures (FDC 170026, 168482, 170457, 169249, 175194; NDB 16109): https://api.nal.usda.gov/fdc/v1/foods?fdcIds=170026,168482,170457,169249,175194,174271</li>
+<li>Dietary Guidelines for Americans 2025-2030 (no serving sizes or calorie-level tables): https://sandovalextension.nmsu.edu/documents/Dietary-Guidelines-for-Americans-2025-2030.pdf</li>
+</ul>
+</body></html>

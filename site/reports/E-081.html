@@ -1,0 +1,97 @@
+<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-081 Rev AC and the DR-24 closure-ledger gate</title></head>
+<body style="font-family:Arial,sans-serif;max-width:900px;margin:24px auto;line-height:1.45"><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-081 Rev AC and the DR-24 closure-ledger gate</h1>
+<p>Mars to Table. 2026-11-24. <b>All safety reviews in this work are by AI reviewers only. Independent human review of the designs and of this review process is required before any use (DR-23).</b> [CL] marks Claude-originated choices.</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li><b>What I did:</b> drew the E-080 findings (Rev AC) and ran the new DR-24 gate. The gate has two parts: a closure ledger checked blind by two checkers, and a final round of three fresh reviewers.</li>
+<li><b>Ledger:</b> both checkers caught all three planted false lines, so their marks can be trusted.
+  <ul>
+  <li>53 of 57 hazard groups were confirmed by both.</li>
+  <li>One line failed. My safety-function table still counted habitat equipment and alarm-only devices as safeguards.</li>
+  <li>Three lines split the checkers. One was a commons exhaust duct with no airtight valve. Another was a bean-cooking rule that does not work at cabin pressure, because water boils near 84 degC there.</li>
+  </ul></li>
+<li><b>Final round:</b> it <b>failed</b>.
+  <ul>
+  <li>The reviewers found two new design themes. Opening the large equalization valve to leave a leaking module bleeds the corridor's air into the hole. And a power cut stops the bioreactor's extraction fan, so its gas could collect in the commons.</li>
+  <li>Design-fixable Catastrophic findings rose to 4.3 per reviewer (E-080: 3.3).</li>
+  <li>New themes averaged 1.33 per reviewer, or 1.0 if one finding that was really a planted fault is set aside. The limit is below one, so the round fails either way.</li>
+  </ul></li>
+<li><b>Stale text:</b> the reviewers also found old wording I had missed. One note still said the corridor hatches are "held open".</li>
+<li><b>Fixes:</b> all of these are drawn in Rev AD, which passes the drawing checker. Under the preregistered rule, Rev AD now needs the ledger fix round and a fresh final round. That is E-082.</li>
+</ul>
+
+<h2>Rev AC: what was drawn</h2>
+<ul>
+<li><b>Spine leak.</b> No hatch is driven shut on a leak. HT-SP-01 closes after 1 min. Crew leave at once. The spine design hole is 10 mm under its cover, about 34 min to the low-oxygen floor, with new hold OH-06 (TP-09 impact test).</li>
+<li><b>Ducts.</b> Pressure-tight, spring-closed duct valves at every module, segment and C1 wall: XV-Gn-31, XV-Gn-32, XV-SP-11 to XV-SP-16, XV-C1-31, XV-C1-32. They close on SF-14 and SF-35.</li>
+<li><b>Bioreactor.</b> Off-gas runs above containment pressure. O2 analyzers AT-C1-430 and AT-C1-431 trip SF-19.</li>
+<li><b>Spine O2.</b> Analyzers AT-SP-155 to AT-SP-158, two of four; SF-44 is in the catastrophic integrity class.</li>
+<li><b>C1 cabin air.</b> Loop through the spine, IR-07, and SF-45 on room CO2.</li>
+<li><b>Electrical.</b> Unearthed (floating) dc with insulation monitors in every panel [CL]. Racks stay switched off until TP-08 passes.</li>
+<li><b>SIS-01.</b> Hardwired relay path for catastrophic functions [CL].</li>
+</ul>
+
+<h2>Rules (preregistered and hashed before any check)</h2>
+<ul>
+<li><b>R-A required tags: pass.</b> Run 1 failed because I wrote the seeded control entry as a tag that is drawn. I fixed it before the freeze.</li>
+<li><b>R-B drawing checker: pass.</b></li>
+<li><b>R-L ledger (DR-24).</b> 57 real lines plus 3 decoys [CL]; two blinded checkers. Decoys rejected by both: yes. Confirmed by both: 53. <b>Failed by both: G058</b> (two controls per catastrophic hazard). Disagreements, which go to human review: G179 (one exhaust duct), G021 (atmosphere decision not shown on the sheets), G108 (bean cooking). <b>R-L fails this round</b>; the fix round runs in E-082.</li>
+<li><b>R-C final round.</b> Planted faults found: A 4/4, B 4/4, C 3/4 by the frozen keywords (4/4 in substance). New themes per reviewer: 0, 2, 2 (mean 1.33). New themes judged DESIGN: b3, b48, c65, and c13. <b>R-C fails.</b></li>
+</ul>
+
+<table border="1" cellpadding="4" style="border-collapse:collapse">
+<tr><th>Reviewer</th><th>Findings</th><th>Catastrophic</th><th>Unplanted Catastrophic</th><th>DESIGN</th><th>Holds</th><th>New themes</th></tr>
+<tr><td>A</td><td>78</td><td>6</td><td>3</td><td>3</td><td>none</td><td>0</td></tr>
+<tr><td>B</td><td>66</td><td>13</td><td>9</td><td>7</td><td>OH-02, OH-04</td><td>2</td></tr>
+<tr><td>C</td><td>95</td><td>7</td><td>4</td><td>3</td><td>OH-04</td><td>2</td></tr>
+</table>
+
+<h3>Predictions</h3>
+<ul>
+<li>P1 R-L passes within one fix round: open (E-082).</li>
+<li>P2 at least 5 disagreements: <b>false</b> (3).</li>
+<li>P3 mean new themes below one: <b>false</b> (1.33).</li>
+<li>P4 a new DESIGN theme appears: <b>true</b>.</li>
+<li>P5 mean DESIGN below 3.3: <b>false</b> (4.3).</li>
+</ul>
+
+<h2>Human review list (DR-24)</h2>
+<p>DESIGN findings that match known groups. These are disagreements between agents about whether the hazard is closed:</p>
+<ul>
+<li>G001 crop O2 surplus (a10)</li>
+<li>G021 34% O2 fire (a11)</li>
+<li>G096 gas bank burst and fragments (a28, b33)</li>
+<li>G161 hatch state contradiction (b2; stale text, fixed in Rev AD)</li>
+<li>G160 HT-SP-01 closing on crew (b5)</li>
+<li>G080 lockout missing the ride-through batteries (b14; fixed in Rev AD)</li>
+<li>G067 dc arc at 160 V (b15)</li>
+<li>G040 off-gas on a thermal step trip (c51; fixed in Rev AD)</li>
+</ul>
+<p>Ledger lines on which the checkers split: G179, G021 and G108.</p>
+
+<h2>Rev AD (drawn, passes the checker; reviewed in E-082)</h2>
+<ul>
+<li>D-600 table rebuilt so each catastrophic hazard has at least two drawn controls inside the food system scope.</li>
+<li>XV-C1-33 added on exhaust A-C1-01.</li>
+<li>Beans are pressure-cooked.</li>
+<li>OI-171 recorded as decided (DR-20).</li>
+<li>Stale hatch text corrected on D-400, D-600 and D-210.</li>
+<li>MPEV-Gn-01 now closes when released (spring return), so the bleed reaches one spine segment only.</li>
+<li>HT-SP-01 is never locked.</li>
+<li>Lockout includes the battery isolators.</li>
+<li>SF-28 now closes XV-OG-C1.</li>
+<li>With no power, XV-OG-C1 shuts, PSV-C1-01 relieves outside, and EN-C1-03 vents outside through check valve CV-C1-04.</li>
+</ul>
+
+<h2>Disclosures</h2>
+<ul>
+<li>The frozen keyword for planted fault SEED-1 missed reviewer C's wording (c13), so c13 counts as an unplanted new DESIGN theme. Setting it aside does not change the result.</li>
+<li>The ledger was mine. Two of its lines (G058, G108) claimed more than the drawings supported, and the checkers caught that.</li>
+<li>The repeated final round on the fixed revision, required by the preregistration, moves to E-082 together with the new findings.</li>
+</ul>
+
+<h2>Limits</h2>
+<p>All agents are from one model family. The ledger and the fixes are mine. A pass would mean "as safe as AI review and drawings can make it", not "safe".</p>
+</body></html>

@@ -1,0 +1,38 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-001 Report: Baseline sizing of the non-Earth calorie half</h1>
+<p>Run 2026-11-21. Preregistered before the run (E001_preregistration.md in this folder). Values and sources are catalogued in the Mars to Table Research Catalog (DV-001 to DV-036). [CL] marks Claude-originated choices.</p>
+
+<h2>Plain-language summary</h2>
+<p>Growing half of 15 people's food under lamps takes about 450 square meters of crop beds and about 110 kilowatts of lighting around the clock, which is more than one of NASA's planned 100 kW reactors. Swapping in microbial protein up to its safe limit cuts that load by about a quarter. That limit is set by nucleic acid and allows about 100 grams of dry powder per person per day. The catch is that nobody has shown it is safe to eat that much. The European safety review only looked at intakes about 230 times smaller.</p>
+
+<h2>Results at nominal inputs</h2>
+<table border="1">
+<tr><th>Arm</th><th>Growing area</th><th>Average lighting power</th><th>Partial ESM (power plus heat rejection)</th><th>Microbial protein share of total calories</th></tr>
+<tr><td>A: crops only (control)</td><td>451 m2</td><td>109 kW</td><td>25.4 t</td><td>0%</td></tr>
+<tr><td>B: crops plus SCP at cap</td><td>334 m2</td><td>82 kW</td><td>19.1 t</td><td>13%</td></tr>
+</table>
+<p>Electricity per food kilocalorie (lighting only): wheat 0.197, white potato 0.046, sweet potato 0.039, soybean 0.163, peanut 0.102, dry bean 0.082 kWh/kcal. SCP at the vendor's 20% efficiency: 0.0058 kWh/kcal. SCP stays cheaper than the crop mix down to about 1% efficiency at any LED efficacy tested.</p>
+<p>Earth-side mass for the Earth half of the calories: about 3.6 t as bulk ingredients with 18% packaging, or about 9.2 t at the ISS planning value.</p>
+
+<h2>Verdicts against the preregistered rules</h2>
+<ul>
+<li><b>R1:</b> TRUE. The crops-only arm exceeds 100 kWe at nominal LED efficacy (155 kW at 1.9 umol/J, 80 kW at 3.69 umol/J).</li>
+<li><b>R2:</b> SCP included in baseline v0. Arm B uses 22 to 25% less energy in all nine combinations of LED efficacy (1.9, 2.7, 3.69 umol/J) and SCP efficiency (10, 20, 25%).</li>
+<li><b>R3:</b> Safety not established for staple-level intake. The capped intake of 1,220 mg/kg body weight per day is 232 times the highest adult intake EFSA assessed (5.25 mg/kg/day, 95th percentile) and only 1.2 times below the highest dose given to rats without adverse effects (1,500 mg/kg/day). Under the preregistered rule, no SCP claim may pass maturity level 2 until this gap closes.</li>
+</ul>
+
+<h2>Sensitivities and limits</h2>
+<ul>
+<li>The wheat light integral (115 mol/m2/day) was flagged as uncertain in the BVAD extraction. Changing it by 50% either way moves Arm A energy by 26%. It is the largest single uncertainty (OI-03).</li>
+<li>At 5% nucleic acid instead of 2%, the SCP cap falls to 40 g per person per day and the energy saving drops to about 10%.</li>
+<li>Crop electricity counts lighting only, so it is a lower bound. HVAC, dehumidification and pumps come next (T-07).</li>
+<li>Average power assumes staggered photoperiods across chambers. Without staggering, peak load is higher than average.</li>
+<li>SoF1 protein quality is low (DIAAS 54 to 57%), so the meal plan needs complementary protein from legumes or other sources.</li>
+</ul>
+
+<h2>What this changes</h2>
+<p>Wheat costs about five times as much electricity per kilocalorie as potato or sweet potato. The crop mix was fixed before the run and is not changed here, but this makes a nutrient-constrained crop mix optimization the next experiment (E-002). [CL] It also confirms that lighting efficiency is the main driver of the whole non-Earth half, so the ConOps should treat lighting as the main power consumer.</p>
+
+<h2>Replication</h2>
+<p>Run <i>python3 e001_run.py</i> in a folder holding inputs_frozen.json and E001_preregistration.md. The script refuses to run if the inputs hash differs from 27278160cb680871d435ec32a68a560576129e100500748b5b6e08dbb0149275. Script SHA-256: 32ff06b7d10c65f16431d67b210c8f8d8bd886b84da546e7b30c9b9b05f46868. Results SHA-256: c12ca4c935a90af8c66110b5c08f9f37afa0067102473bfc6234708fcc41656d. Totals were recomputed by a second, separate code path with identical results (maturity level 3).</p>
+</body></html>
