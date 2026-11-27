@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head><meta name="robots" content="noindex,nofollow">
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Christopher Blake Head, Navigator’s Log R&amp;D (run by Claude [CL]); decision DR-54 by Christopher" />
+  <meta name="dcterms.date" content="2026-11-27" />
+  <title>E146_report</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<header id="title-block-header">
+<h1 class="title">E-146 report. Galley power feed and the load-shed
+tiers (OI-247); DR-54</h1>
+<p class="author">Christopher Blake Head, Navigator’s Log R&amp;D (run
+by Claude [CL]); decision DR-54 by Christopher</p>
+<p class="date">2026-11-27</p>
+</header>
+<h1 id="e-146-report">E-146 report</h1>
+<h2 id="plain-language-summary">Plain-language summary</h2>
+<ul>
+<li><strong>Today’s galley allowance could not cook the menu.</strong>
+D-200 gave the galley 3.27 kW, but the oven alone draws 5.7 kW.</li>
+<li><strong>What meals really need:</strong> I simulated every meal of
+the 14-sol menu minute by minute. Cooking comes in short bursts of up to
+about 13 kW, but only about 1.3 kWh a day sits above the old 3.27 kW
+share.</li>
+<li><strong>Your decision (DR-54): the crop lights give way.</strong>
+The galley is fed up to 13.5 kW. During a burst the crop lights dim by
+the same amount for those minutes. That costs about 0.03% of a day’s
+light (0.13% with only one reactor left). Meals stay on time, and no
+battery is added to the oxygen-rich cabin.</li>
+<li><strong>A correction to E-144:</strong> the galley uses about 10.8
+kWh a day, not 12.0. E-144 charged every hob step at both hob
+zones.</li>
+<li><strong>Checks:</strong> this study’s own checks did not all pass as
+written, and I say so below. The decision does not depend on the part
+that failed.</li>
+</ul>
+<h2 id="frozen-before-running">Frozen before running</h2>
+<p>FROZEN_HASHES_E146.txt: the preregistration, inputs, script, the
+E-145 food model and the E-136 power tiers. Frozen 18:38Z.</p>
+<h2 id="runs-all-kept">Runs (all kept)</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Run</th>
+<th>What happened</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Crashed before any result: the scheduler did not know the “waste”
+step type. Fixed to the E-144 rule (no machine time).</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Ran. Controls C1 and C2 <strong>failed</strong>. C3 passed.</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Repaired the two causes found in run 2 (below). C2 and C3 pass; C1
+still <strong>fails as written</strong>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="controls">Controls</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Control</th>
+<th>Rule</th>
+<th>Run 2</th>
+<th>Run 3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C1 work conserved</td>
+<td>scheduled machine-minutes equal E-144 totals within 1%</td>
+<td>fail (VP-C1 1.33, HW-C1 1.19)</td>
+<td><strong>fail</strong> (VP-C1 1.08, HW-C1 1.19, BL-C1 0.95)</td>
+</tr>
+<tr class="even">
+<td>C2 energy conserved</td>
+<td>within 5% of E-144</td>
+<td>fail (10.85 against 12.0 kWh)</td>
+<td>pass against the hob-corrected figure (10.81 against 10.78 kWh)</td>
+</tr>
+<tr class="odd">
+<td>C3 decoy cap</td>
+<td>3.27 kW must be reported infeasible</td>
+<td>pass</td>
+<td>pass</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why C1 failed:</strong> - Run 2 rounded every job up to a
+whole minute, which inflated short jobs. Run 3 uses quarter minutes. -
+The C1 reference itself is E-144’s totals rounded to 0.01 h. For
+machines used only a minute or two a day (HW-C1, BL-C1), that rounding
+alone is 5% to 20%. - A post-hoc comparison against unrounded E-144
+rules (not preregistered, posthoc_C1_unrounded.json) gives 1.000 for
+every machine except VP-C1 (1.06) and ML-C1 (1.01). Both are the
+quarter-minute rounding of very short jobs, which errs toward longer
+meals.</p>
+<p><strong>Why C2 failed in run 2:</strong> E-144 charged every hob step
+at the full 7 kW (both zones); one pot uses one 3.5 kW zone. This is an
+E-144 error. Corrected galley energy: 10.8 kWh a sol (average 0.44
+kW).</p>
+<p><strong>What this means for the decision:</strong> - C1’s failure
+comes from small machines and rounding. It does not touch the oven, hob
+or pressure cookers that make the bursts. - The results below are
+therefore usable, but the instrument is not certified as written.</p>
+<h2 id="results-run-3">Results (run 3)</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Galley cap</th>
+<th>Feasible</th>
+<th>Longest meal (min)</th>
+<th>Worst delay against no cap (min)</th>
+<th>Highest burst (kW)</th>
+<th>Energy above 3.27 kW (kWh per sol)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>none</td>
+<td>yes</td>
+<td>137</td>
+<td>0</td>
+<td>14.5</td>
+<td>1.32</td>
+</tr>
+<tr class="even">
+<td>13.52 (E-144 power manager)</td>
+<td>yes</td>
+<td>137</td>
+<td>7</td>
+<td>13.1</td>
+<td>1.30</td>
+</tr>
+<tr class="odd">
+<td>10</td>
+<td>yes</td>
+<td>147</td>
+<td>35</td>
+<td>9.8</td>
+<td>0.42</td>
+</tr>
+<tr class="even">
+<td>8.03 (oven plus always-on)</td>
+<td>yes</td>
+<td>147</td>
+<td>35</td>
+<td>8.0</td>
+<td>0.06</td>
+</tr>
+<tr class="odd">
+<td>3.27 (today’s D-200 share)</td>
+<td><strong>no</strong> (oven cannot start)</td>
+<td>none</td>
+<td>none</td>
+<td>none</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Rule</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R1 (meals within 30 min of no cap)</td>
+<td>13.52 passes (7 min); 10 and 8.03 fail (35 min)</td>
+</tr>
+<tr class="even">
+<td>R2 (light lost under 0.5% at one-out)</td>
+<td>0.025% at one-out: passes. Bursts fit the 5% bus margin with four or
+three reactors, not with two or one</td>
+</tr>
+<tr class="odd">
+<td>R3 (battery size)</td>
+<td>1.6 kWh, about 16 kg at a 100 Wh/kg planning value [CL,
+unsourced]</td>
+</tr>
+<tr class="even">
+<td>R4 (recommendation)</td>
+<td>lights give way during bursts</td>
+</tr>
+</tbody>
+</table>
+<h2 id="decision">Decision</h2>
+<p>Christopher chose option A, “lights give way”, on 2026-11-27 (DR-54).
+The other options were a 1.6 kWh galley battery, or a fixed 8 kW cap
+with meals up to 35 min later.</p>
+<h2 id="what-changed-rev-bo">What changed (Rev BO)</h2>
+<ul>
+<li><strong>D-200:</strong> HOLD 121 resolved (DR-54). A note says
+galley bursts up to 13.1 kW are met by dimming crop lights for
+minutes.</li>
+<li><strong>D-512:</strong> the power table adds the highest burst, the
+energy above the share and the corrected average. A note says PM-GAL-C1
+asks CTL-PCS-01 to dim crop lights by the excess.</li>
+<li><strong>D-511:</strong> galley energy corrected to 10.8 kWh a sol,
+with the first figure named.</li>
+<li><strong>D-003:</strong> HOLD 121 shown resolved.</li>
+<li><strong>Load-shed plan v3:</strong> adds the galley rule for the
+Moon. Mars uses the same tiers.</li>
+</ul>
+<p>All checks on Rev BO pass: - drawing rules D1 to D20, the frame check
+and hold-number uniqueness; - galley checks G1 to G8; - harvest checks
+F1 to F8.</p>
+<p>The galley decoys still fail.</p>
+<h2 id="maturity">Maturity</h2>
+<ul>
+<li>One look, from a model.</li>
+<li>Cooking minutes are E-144 [CL] estimates. The timed cooking trial
+(OI-249) is the independent check.</li>
+<li>The galley to station-controller dimming link is a design rule, not
+a tested controller.</li>
+</ul>
+<p>AI safety gate not passed; human review required (DR-25).</p>
+</body>
+</html>
