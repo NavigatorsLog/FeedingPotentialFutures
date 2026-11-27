@@ -1,15 +1,15 @@
-# Feeding Potential Futures: Mars to Table Living Base
+# Feeding Potential Futures
 
 A crop and food system concept for 15 crew and 500 sols, planned for the Moon, Mars and an Earth ground twin. Navigator's Log R&D, Fresno, California. Lead: Christopher Blake Head.
 
 **AI safety gate not passed; human review required.** Every review of these designs so far was done by artificial intelligence. People must review the designs and the process before any use. This is a concept, not for construction.
 
 ## What is here
-- `site/`: the static Living Base website (11 pages, drawings Rev AZ, both 14-sol menus, research library, experiment reports).
+- `site/`: the static website: home, why grow food, the Moon, Mars and Earth (story, design, drawings, open problems), three restaurant-style menus, every drawing explained, safety and status, questions, library and reports.
 - `netlify.toml`: Netlify publishes `site/` on every push to `main`. There is no build step.
 
 ## Pages
-A sol, Moon, Mars, Earth, Food, Menus, Good and bad days, Safety, Drawings, Answers, Library.
+Home, Why grow food, The Moon, Mars, Earth, Menus (Earthlight, Ochre, The Proving Kitchen), Drawings, Safety and status, Questions, Library.
 
 ## How to read it
 - [CL] marks a choice that came from Claude, the AI working with Christopher, not from him.

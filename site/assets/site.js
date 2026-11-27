@@ -107,4 +107,30 @@ if(mz){Promise.all([getJSON("assets/data/menus.json"),getJSON("assets/data/food_
   var q=new URL(location.href).searchParams.get("m"),start=0;D.menus.forEach(function(m,i){if(m.key==q)start=i});load(start);
 }).catch(function(e){mz.insertAdjacentHTML("afterbegin",'<p class="mute">Menu data could not load ('+esc(e.message)+'). The workbooks are linked below.</p>')})}
 
+/* ---------- E-130 restaurant menus ---------- */
+var rm=$("#rmenu");
+if(rm){Promise.all([getJSON("assets/data/menus.json"),getJSON("assets/data/food_images.json").catch(function(){return {}})]).then(function(r){
+  var M=r[0].menus.filter(function(m){return m.key=="v2"})[0],IMG=r[1],notes={};try{notes=JSON.parse(rm.getAttribute("data-notes"))}catch(e){}
+  var grown={};M.ingredients.forEach(function(i){grown[i.name]=/^Grown/.test(i.source)});
+  function pretty(nom){return String(nom||"").split("; ").map(function(p){var m=p.match(/^(.*?) [\d.]+ g$/);return m?m[1]:p}).filter(function(n){return ["salt","canola oil","soybean oil","olive oil","baking powder","yeast"].indexOf(n)<0}).slice(0,6).map(function(n){var nice=n.replace("wheat whole","whole wheat").replace("wheat milled","flour").replace("egg dried","egg").replace("milk powder","milk").replace("dry bean","beans").replace("white potato","potato");return grown[n]?'<span class="g">'+esc(nice)+'</span>':esc(nice)}).join(", ")}
+  var stats={};M.plan.forEach(function(p){var s=stats[p.id]||(stats[p.id]={n:0,kcal:0,prot:0,earth:0,meal:p.meal});s.n++;s.kcal+=p.kcal;s.prot+=p.protein;s.earth+=p.earth_pct||0});
+  function pic(slug,cls){var im=IMG[slug];return im?'<img loading="lazy" src="'+esc(im.sm||im.src)+'" alt="'+esc(im.alt||"")+'">':'<span class="noimg" aria-hidden="true"></span>'}
+  var order=[["breakfast","Breakfast"],["lunch","Lunch"],["dinner","Supper"],["supplemental","Small plates and sweets"],["eva","For work outside"]];
+  var h="";order.forEach(function(o){
+    var ids=Object.keys(M.recipes).filter(function(id){var rc=M.recipes[id];var meal=(rc.meal||"");if(o[0]=="eva")return /^E/.test(id);if(o[0]=="supplemental")return /^S/.test(id);return meal==o[0]});
+    if(!ids.length)return;
+    var note=notes[o[0]]||notes[o[0]+" 1"]||"";
+    h+='<section class="rsec"><h2>'+o[1]+'</h2><p class="rnote">'+esc(note)+'</p>';
+    ids.forEach(function(id){var rc=M.recipes[id],st=stats[id]||{n:0};var kc=st.n?Math.round(st.kcal/st.n):"",pr=st.n?Math.round(st.prot/st.n):"",gr=st.n?Math.round(100-st.earth/st.n):"";
+      h+='<div class="ritem">'+pic(rc.slug)+'<div><div class="line"><span class="n">'+esc(rc.dish)+'</span><span class="dots"></span><span class="kc">'+kc+' kcal</span></div><div class="d">'+pretty(rc.nominal)+'</div><div class="t">'+esc(id)+(pr!==""?' · '+pr+' g protein':'')+(gr!==""?' · '+gr+'% grown here':'')+(st.n?' · on '+st.n+' of 14 sols':' · EVA sols')+'</div></div></div>'});
+    h+='</section>'});
+  $(".rcarte",rm).innerHTML=h;
+  var sp=$(".sols",rm),sols=[];M.plan.forEach(function(p){if(sols.indexOf(p.sol)<0)sols.push(p.sol)});
+  sols.forEach(function(s){var b=document.createElement("button");b.textContent=s;b.setAttribute("aria-label","Sol "+s);b.onclick=function(){day(s)};sp.appendChild(b)});
+  function day(s){$$(".sols button",rm).forEach(function(b){b.setAttribute("aria-pressed",b.textContent==s?"true":"false")});
+    var st=M.sols.filter(function(x){return x.Sol==s})[0]||{};
+    $(".rday",rm).innerHTML=M.plan.filter(function(p){return p.sol==s}).map(function(p){return '<div class="card">'+pic(p.slug)+'<span class="m">'+esc(p.meal.replace(/ \d$/,""))+'</span><div class="n">'+esc(p.dish)+'</div><span class="k">'+Math.round(p.kcal)+' kcal · '+Math.round(100-(p.earth_pct||0))+'% grown</span></div>'}).join("")+'<p class="rmeta" style="grid-column:1/-1;text-align:center">Sol '+s+': '+(st["Base energy (kcal)"]||"")+' kcal'+(st["EVA item (kcal)"]?' plus '+st["EVA item (kcal)"]+' kcal EVA bar':'')+'</p>'}
+  day(1);
+}).catch(function(e){rm.insertAdjacentHTML("beforeend",'<p class="mute">The menu could not load ('+esc(e.message)+').</p>')})}
+
 })();
