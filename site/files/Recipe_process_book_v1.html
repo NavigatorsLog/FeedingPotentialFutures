@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Christopher Blake Head, Navigator’s Log R&amp;D (built by Claude from food_process_model.json; Claude choices marked [CL])" />
+  <meta name="dcterms.date" content="2026-11-27" />
+  <title>Recipe process book v1</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Recipe process book v1</h1>
+<p class="author">Christopher Blake Head, Navigator’s Log R&amp;D (built
+by Claude from food_process_model.json; Claude choices marked [CL])</p>
+<p class="date">2026-11-27</p>
+</header>
+<h1 id="recipe-process-book-v1">Recipe process book v1</h1>
+<h2 id="plain-language-summary">Plain-language summary</h2>
+<ul>
+<li>Each dish below is written so a cook could repeat it: where every
+ingredient comes from, what is done to it, on which machine, at what
+setting, for how long, and how it is washed up.</li>
+<li>Batches are for 15 crew. Machine names (tags such as CO-C1) match
+the galley drawings and the equipment list at the end.</li>
+<li>Cabin pressure changes cooking. Water boils at 84.5 degC at 56.5 kPa
+(88.5 degC in cabin case B). So beans, rice, lentils and stews go in a
+pressure cooker set to absolute pressure, and steaming and boiling take
+longer than on Earth.</li>
+<li>No food is fried in open oil (cabin oxygen up to 34%). Hash browns,
+fried rice and chips are roasted in the combination oven. Pancakes and
+flatbreads go on a temperature-limited griddle (200 degC).</li>
+<li>Crew minutes, cooking times at low pressure and several machine
+settings are first estimates [CL]. They need a timed trial in the Earth
+twin’s test kitchen.</li>
+</ul>
+<h2 id="rules-that-apply-to-every-dish">Rules that apply to every
+dish</h2>
+<ol type="1">
+<li>Wash hands at HWS-C1 before food work.</li>
+<li>Grown produce eaten raw (lettuce, kale, peppers) is sanitized at
+SAN-C1 and spun dry.</li>
+<li>Potatoes keep their skins (scrubbed in PL-C1, 1 min). Green potatoes
+are discarded (glycoalkaloids, D-611).</li>
+<li>Dry beans are soaked 12 h in CS-C1, then pressure-cooked. They are
+never only simmered, because water at 84.5 degC is too cool to destroy
+bean lectins.</li>
+<li>Oil only in the oven or on the griddle; pan limit 200 degC; lids
+on.</li>
+<li>Wash-up in DW-C1 with chemical sanitizing. A hot-water sanitizing
+rinse (82 degC) is not possible because water boils at 84.5 degC.</li>
+<li>Peels, trimmings and plate waste go to BIN-R-C1, then to the residue
+loop BR-C1 (D-500).</li>
+</ol>
+<h2 id="b1.-sweet-potato-and-cracked-wheat-porridge-with-milk">B1. Sweet
+potato and cracked-wheat porridge with milk</h2>
+<p>Meal: breakfast. Serves 15. Crew time about 33 min; galley energy
+about 0.5 kWh; water about 32 L.</p>
+<p>Ingredients (per serving, and for 15): - sweet potato: 266.6 g (4.00
+kg); grown - wheat whole: 73.8 g (1.11 kg); grown - milk powder: 52.3 g
+(0.78 kg); Earth package - raisins: 26.1 g (0.39 kg); Earth package -
+cinnamon: 0.8 g (0.01 kg); Earth package</p>
+<p>Steps: 1. Prep sweet potato (4.00 kg): scrub on PL-C1 (Abrasive
+potato scrubber and peeler). Source: grown: cured sweet potato store. 2.
+Prep sweet potato (4.00 kg): cut on VP-C1 (Vegetable preparation
+machine). Source: grown: cured sweet potato store. 3. Prep wheat whole
+(1.11 kg): crack (coarse mill) on ML-C1 (Grain mill with sifter and
+flaking rolls (existing, in EN-C1-02)). Source: grown: grain bin. 4.
+Pressure cook porridge (cracked wheat, sweet potato, milk) on PC-C1-1
+(Electric pressure cooker 15 L (1 of 2)), 12 min; crew 4 min. Note:
+cracked wheat from ML-C1 coarse; milk from powder with HW-C1 water. 5.
+Plate on WT-C1 (Work tables (2) with scale SC-C1 and hand tools); crew 8
+min. 6. Wash-up: about 6 racks in DW-C1 (2 min each, 2.8 L each). 7.
+Waste: peels, trimmings and plate waste to BIN-R-C1, then BR-C1
+(D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: milk powder, raisins,
+cinnamon.</p>
+<h2 id="b2.-potato-and-oyster-mushroom-hash-with-egg">B2. Potato and
+oyster mushroom hash with egg</h2>
+<p>Meal: breakfast. Serves 15. Crew time about 50 min; galley energy
+about 2.1 kWh; water about 35 L.</p>
+<p>Ingredients (per serving, and for 15): - white potato: 319.8 g (4.80
+kg); grown - mushroom: 103.4 g (1.55 kg); grown - egg dried: 39.2 g
+(0.59 kg); Earth package - pepper: 21.4 g (0.32 kg); grown - canola oil:
+20.9 g (0.31 kg); Earth package - salt: 0.5 g (0.01 kg); Earth
+package</p>
+<p>Steps: 1. Prep white potato (4.80 kg): scrub on PL-C1 (Abrasive
+potato scrubber and peeler). Source: grown: potato store (dark, cool).
+2. Prep white potato (4.80 kg): cut on VP-C1 (Vegetable preparation
+machine). Source: grown: potato store (dark, cool). 3. Prep mushroom
+(1.55 kg): trim and slice on VP-C1 (Vegetable preparation machine).
+Source: grown: mushroom room MUSH-C1. 4. Prep pepper (0.32 kg): sanitize
+on SAN-C1 (Produce sanitizing sink and spinner). Source: grown: produce
+bin. 5. Prep pepper (0.32 kg): cut on VP-C1 (Vegetable preparation
+machine). Source: grown: produce bin. 6. Roast potato, mushroom, pepper
+with oil, 220 degC on CO-C1 (Combination oven (replaces box OV-C1)), 25
+min; crew 6 min. Note: oil tossed in a GN pan; replaces pan-frying. 7.
+Bake egg (reconstituted) in combi mode on CO-C1 (Combination oven
+(replaces box OV-C1)), 15 min; crew 4 min. 8. Plate on WT-C1 (Work
+tables (2) with scale SC-C1 and hand tools); crew 8 min. 9. Wash-up:
+about 6 racks in DW-C1 (2 min each, 2.8 L each). 10. Waste: peels,
+trimmings and plate waste to BIN-R-C1, then BR-C1 (D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: egg dried, canola oil,
+salt.</p>
+<h2 id="b3.-sweet-potato-pancakes-with-peanut-butter">B3. Sweet potato
+pancakes with peanut butter</h2>
+<p>Meal: breakfast. Serves 15. Crew time about 68 min; galley energy
+about 4.3 kWh; water about 35 L.</p>
+<p>Ingredients (per serving, and for 15): - flour: 38.9 g (0.58 kg);
+grown - sweet potato: 177.7 g (2.67 kg); grown - egg dried: 26.1 g (0.39
+kg); Earth package - milk powder: 26.1 g (0.39 kg); Earth package -
+peanut: 6.1 g (0.09 kg); grown - canola oil: 15.7 g (0.24 kg); Earth
+package - baking powder: 3.9 g (0.06 kg); Earth package</p>
+<p>Steps: 1. Prep flour (0.58 kg): mill and sift on ML-C1 (Grain mill
+with sifter and flaking rolls (existing, in EN-C1-02)). Source: grown:
+grain bin, milled and sifted. 2. Prep sweet potato (2.67 kg): scrub on
+PL-C1 (Abrasive potato scrubber and peeler). Source: grown: cured sweet
+potato store. 3. Prep sweet potato (2.67 kg): cut on VP-C1 (Vegetable
+preparation machine). Source: grown: cured sweet potato store. 4. Prep
+peanut (0.09 kg): shell on PS-C1 (Peanut sheller (hand crank)). Source:
+grown: peanut pods from the harvest drum. 5. Prep peanut (0.09 kg):
+roast on CO-C1 (Combination oven (replaces box OV-C1)). Source: grown:
+peanut pods from the harvest drum. 6. Steam sweet potato at 84.5 degC on
+CO-C1 (Combination oven (replaces box OV-C1)), 25 min; crew 3 min. 7.
+Mash and mix batter on MX-C1 (Planetary mixer 20 quart), 6 min; crew 5
+min. 8. Griddle pancakes at 190 degC on HOB-C1 (Induction hob, 2 zones,
+with griddle plate), 25 min; crew 25 min. Note: griddle plate,
+temperature-limited. 9. Grind peanut butter on BL-C1 (Cutter-mixer (bowl
+chopper)), 3 min; crew 3 min. 10. Plate on WT-C1 (Work tables (2) with
+scale SC-C1 and hand tools); crew 8 min. 11. Wash-up: about 6 racks in
+DW-C1 (2 min each, 2.8 L each). 12. Waste: peels, trimmings and plate
+waste to BIN-R-C1, then BR-C1 (D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: egg dried, milk powder,
+canola oil, baking powder.</p>
+<h2 id="b4.-whole-wheat-toast-with-beans-and-tomato">B4. Whole-wheat
+toast with beans and tomato</h2>
+<p>Meal: breakfast. Serves 15. Crew time about 45 min; galley energy
+about 6.3 kWh; water about 24 L.</p>
+<p>Ingredients (per serving, and for 15): - wheat whole: 110.8 g (1.66
+kg); grown - dry bean: 15.4 g (0.23 kg); grown - tomato paste: 20.9 g
+(0.31 kg); Earth package - yeast: 1.3 g (0.02 kg); Earth package -
+soybean oil: 13.1 g (0.20 kg); Earth package - salt: 0.4 g (0.01 kg);
+Earth package</p>
+<p>Steps: 1. Prep wheat whole (1.66 kg): mill on ML-C1 (Grain mill with
+sifter and flaking rolls (existing, in EN-C1-02)). Source: grown: grain
+bin. 2. Prep dry bean (0.23 kg): soak 12 h on CS-C1 (Cold store
+(existing)). Source: grown: dry bean bin. 3. Prep dry bean (0.23 kg):
+pressure cook on PC-C1-1 (Electric pressure cooker 15 L (1 of 2)).
+Source: grown: dry bean bin. 4. Knead dough on MX-C1 (Planetary mixer 20
+quart), 10 min; crew 5 min. Note: whole-wheat bread. 5. Proof at 35 degC
+on CO-C1 (Combination oven (replaces box OV-C1)), 60 min; crew 2 min. 6.
+Bake bread 180 degC on CO-C1 (Combination oven (replaces box OV-C1)), 35
+min; crew 3 min. 7. Toast 230 degC on CO-C1 (Combination oven (replaces
+box OV-C1)), 5 min; crew 3 min. 8. Bean and tomato sauce on HOB-C1
+(Induction hob, 2 zones, with griddle plate), 10 min; crew 5 min. 9.
+Plate on WT-C1 (Work tables (2) with scale SC-C1 and hand tools); crew 8
+min. 10. Wash-up: about 6 racks in DW-C1 (2 min each, 2.8 L each). 11.
+Waste: peels, trimmings and plate waste to BIN-R-C1, then BR-C1
+(D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: tomato paste, yeast,
+soybean oil, salt.</p>
+<h2
+id="b5.-potato-and-kale-skillet-with-cheese-and-whole-wheat-toast">B5.
+Potato and kale skillet with cheese and whole-wheat toast</h2>
+<p>Meal: breakfast. Serves 15. Crew time about 44 min; galley energy
+about 2.0 kWh; water about 35 L.</p>
+<p>Ingredients (per serving, and for 15): - white potato: 319.8 g (4.80
+kg); grown - kale: 30.5 g (0.46 kg); grown - cheddar: 15.7 g (0.24 kg);
+Earth package - canola oil: 15.7 g (0.24 kg); Earth package - onion
+flakes: 5.2 g (0.08 kg); Earth package - salt: 0.4 g (0.01 kg); Earth
+package - wheat whole: 73.8 g (1.11 kg); grown</p>
+<p>Steps: 1. Prep white potato (4.80 kg): scrub on PL-C1 (Abrasive
+potato scrubber and peeler). Source: grown: potato store (dark, cool).
+2. Prep white potato (4.80 kg): cut on VP-C1 (Vegetable preparation
+machine). Source: grown: potato store (dark, cool). 3. Prep kale (0.46
+kg): sanitize on SAN-C1 (Produce sanitizing sink and spinner). Source:
+grown: produce bin. 4. Prep kale (0.46 kg): cut on VP-C1 (Vegetable
+preparation machine). Source: grown: produce bin. 5. Prep wheat whole
+(1.11 kg): mill on ML-C1 (Grain mill with sifter and flaking rolls
+(existing, in EN-C1-02)). Source: grown: grain bin. 6. Roast potato with
+oil 220 degC, then kale and cheese on CO-C1 (Combination oven (replaces
+box OV-C1)), 30 min; crew 6 min. 7. Toast bread 230 degC on CO-C1
+(Combination oven (replaces box OV-C1)), 5 min; crew 3 min. Note: bread
+from the B4 bake. 8. Plate on WT-C1 (Work tables (2) with scale SC-C1
+and hand tools); crew 8 min. 9. Wash-up: about 6 racks in DW-C1 (2 min
+each, 2.8 L each). 10. Waste: peels, trimmings and plate waste to
+BIN-R-C1, then BR-C1 (D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: cheddar, canola oil,
+onion flakes, salt.</p>
+<h2 id="b6.-wheat-flake-muesli-with-almonds-apricots-and-milk">B6.
+Wheat-flake muesli with almonds, apricots and milk</h2>
+<p>Meal: breakfast. Serves 15. Crew time about 30 min; galley energy
+about 1.0 kWh; water about 18 L.</p>
+<p>Ingredients (per serving, and for 15): - wheat whole: 92.3 g (1.38
+kg); grown - almonds: 26.1 g (0.39 kg); Earth package - apricots: 26.1 g
+(0.39 kg); Earth package - milk powder: 65.4 g (0.98 kg); Earth
+package</p>
+<p>Steps: 1. Prep wheat whole (1.39 kg): flake (rolls) on ML-C1 (Grain
+mill with sifter and flaking rolls (existing, in EN-C1-02)). Source:
+grown: grain bin. 2. Toast wheat flakes 160 degC on CO-C1 (Combination
+oven (replaces box OV-C1)), 15 min; crew 3 min. Note: flakes from ML-C1
+flaking rolls. 3. Mix muesli, reconstitute milk on WT-C1 (Work tables
+(2) with scale SC-C1 and hand tools); crew 8 min. 4. Plate on WT-C1
+(Work tables (2) with scale SC-C1 and hand tools); crew 6 min. 5.
+Wash-up: about 6 racks in DW-C1 (2 min each, 2.8 L each). 6. Waste:
+peels, trimmings and plate waste to BIN-R-C1, then BR-C1 (D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: almonds, apricots, milk
+powder.</p>
+<h2 id="b7.-breakfast-burrito-with-egg-potato-and-fresh-pepper">B7.
+Breakfast burrito with egg, potato and fresh pepper</h2>
+<p>Meal: breakfast. Serves 15. Crew time about 81 min; galley energy
+about 4.1 kWh; water about 35 L.</p>
+<p>Ingredients (per serving, and for 15): - flour: 38.9 g (0.58 kg);
+grown - egg dried: 39.2 g (0.59 kg); Earth package - white potato: 191.9
+g (2.88 kg); grown - pepper: 21.4 g (0.32 kg); grown - canola oil: 13.1
+g (0.20 kg); Earth package - salt: 0.4 g (0.01 kg); Earth package</p>
+<p>Steps: 1. Prep flour (0.58 kg): mill and sift on ML-C1 (Grain mill
+with sifter and flaking rolls (existing, in EN-C1-02)). Source: grown:
+grain bin, milled and sifted. 2. Prep white potato (2.88 kg): scrub on
+PL-C1 (Abrasive potato scrubber and peeler). Source: grown: potato store
+(dark, cool). 3. Prep white potato (2.88 kg): cut on VP-C1 (Vegetable
+preparation machine). Source: grown: potato store (dark, cool). 4. Prep
+pepper (0.32 kg): sanitize on SAN-C1 (Produce sanitizing sink and
+spinner). Source: grown: produce bin. 5. Prep pepper (0.32 kg): cut on
+VP-C1 (Vegetable preparation machine). Source: grown: produce bin. 6.
+Mix tortilla dough on MX-C1 (Planetary mixer 20 quart), 8 min; crew 4
+min. 7. Press and griddle tortillas on HOB-C1 (Induction hob, 2 zones,
+with griddle plate), 25 min; crew 30 min. Note: tortilla press, griddle
+plate. 8. Roast potato 220 degC on CO-C1 (Combination oven (replaces box
+OV-C1)), 25 min; crew 4 min. 9. Bake egg on CO-C1 (Combination oven
+(replaces box OV-C1)), 15 min; crew 3 min. 10. Fill and roll on WT-C1
+(Work tables (2) with scale SC-C1 and hand tools); crew 15 min. 11.
+Wash-up: about 6 racks in DW-C1 (2 min each, 2.8 L each). 12. Waste:
+peels, trimmings and plate waste to BIN-R-C1, then BR-C1 (D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: egg dried, canola oil,
+salt.</p>
+<h2 id="l1.-bean-and-sweet-potato-burrito-with-salad">L1. Bean and sweet
+potato burrito with salad</h2>
+<p>Meal: lunch. Serves 15. Crew time about 89 min; galley energy about
+3.8 kWh; water about 36 L.</p>
+<p>Ingredients (per serving, and for 15): - flour: 43.7 g (0.66 kg);
+grown - dry bean: 15.4 g (0.23 kg); grown - sweet potato: 266.6 g (4.00
+kg); grown - lettuce: 27 g (0.41 kg); grown - pepper: 21.4 g (0.32 kg);
+grown - cheddar: 15.7 g (0.24 kg); Earth package - cumin: 1 g (0.01 kg);
+Earth package - soybean oil: 13.1 g (0.20 kg); Earth package</p>
+<p>Steps: 1. Prep flour (0.66 kg): mill and sift on ML-C1 (Grain mill
+with sifter and flaking rolls (existing, in EN-C1-02)). Source: grown:
+grain bin, milled and sifted. 2. Prep dry bean (0.23 kg): soak 12 h on
+CS-C1 (Cold store (existing)). Source: grown: dry bean bin. 3. Prep dry
+bean (0.23 kg): pressure cook on PC-C1-1 (Electric pressure cooker 15 L
+(1 of 2)). Source: grown: dry bean bin. 4. Prep sweet potato (4.00 kg):
+scrub on PL-C1 (Abrasive potato scrubber and peeler). Source: grown:
+cured sweet potato store. 5. Prep sweet potato (4.00 kg): cut on VP-C1
+(Vegetable preparation machine). Source: grown: cured sweet potato
+store. 6. Prep lettuce (0.41 kg): sanitize and spin on SAN-C1 (Produce
+sanitizing sink and spinner). Source: grown: produce bin. 7. Prep pepper
+(0.32 kg): sanitize on SAN-C1 (Produce sanitizing sink and spinner).
+Source: grown: produce bin. 8. Prep pepper (0.32 kg): cut on VP-C1
+(Vegetable preparation machine). Source: grown: produce bin. 9. Mix
+tortilla dough on MX-C1 (Planetary mixer 20 quart), 8 min; crew 4 min.
+10. Press and griddle tortillas on HOB-C1 (Induction hob, 2 zones, with
+griddle plate), 25 min; crew 30 min. 11. Roast sweet potato 220 degC on
+CO-C1 (Combination oven (replaces box OV-C1)), 25 min; crew 4 min. 12.
+Fill and roll; salad on WT-C1 (Work tables (2) with scale SC-C1 and hand
+tools); crew 18 min. 13. Wash-up: about 6 racks in DW-C1 (2 min each,
+2.8 L each). 14. Waste: peels, trimmings and plate waste to BIN-R-C1,
+then BR-C1 (D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: cheddar, cumin, soybean
+oil.</p>
+<h2 id="l2.-salmon-and-potato-salad-with-greens">L2. Salmon and potato
+salad with greens</h2>
+<p>Meal: lunch. Serves 15. Crew time about 52 min; galley energy about
+0.4 kWh; water about 35 L.</p>
+<p>Ingredients (per serving, and for 15): - white potato: 319.8 g (4.80
+kg); grown - salmon: 104.6 g (1.57 kg); Earth package - lettuce: 36 g
+(0.54 kg); grown - kale: 19.1 g (0.29 kg); grown - pepper: 21.4 g (0.32
+kg); grown - olive oil: 26.1 g (0.39 kg); Earth package - vinegar: 10.5
+g (0.16 kg); Earth package - mustard: 10.5 g (0.16 kg); Earth
+package</p>
+<p>Steps: 1. Prep white potato (4.80 kg): scrub on PL-C1 (Abrasive
+potato scrubber and peeler). Source: grown: potato store (dark, cool).
+2. Prep white potato (4.80 kg): cut on VP-C1 (Vegetable preparation
+machine). Source: grown: potato store (dark, cool). 3. Prep lettuce
+(0.54 kg): sanitize and spin on SAN-C1 (Produce sanitizing sink and
+spinner). Source: grown: produce bin. 4. Prep kale (0.29 kg): sanitize
+on SAN-C1 (Produce sanitizing sink and spinner). Source: grown: produce
+bin. 5. Prep kale (0.29 kg): cut on VP-C1 (Vegetable preparation
+machine). Source: grown: produce bin. 6. Prep pepper (0.32 kg): sanitize
+on SAN-C1 (Produce sanitizing sink and spinner). Source: grown: produce
+bin. 7. Prep pepper (0.32 kg): cut on VP-C1 (Vegetable preparation
+machine). Source: grown: produce bin. 8. Pressure-steam potatoes on
+PC-C1-1 (Electric pressure cooker 15 L (1 of 2)), 10 min; crew 3 min. 9.
+Chill on CS-C1 (Cold store (existing)); crew 2 min. 10. Dress and
+assemble with salmon and greens on WT-C1 (Work tables (2) with scale
+SC-C1 and hand tools); crew 15 min. 11. Wash-up: about 6 racks in DW-C1
+(2 min each, 2.8 L each). 12. Waste: peels, trimmings and plate waste to
+BIN-R-C1, then BR-C1 (D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: salmon, olive oil,
+vinegar, mustard.</p>
+<h2
+id="l3.-peanut-noodle-bowl-with-mushrooms-potato-and-sweet-potato">L3.
+Peanut noodle bowl with mushrooms, potato and sweet potato</h2>
+<p>Meal: lunch. Serves 15. Crew time about 89 min; galley energy about
+3.4 kWh; water about 50 L.</p>
+<p>Ingredients (per serving, and for 15): - flour: 58.3 g (0.87 kg);
+grown - peanut: 8.2 g (0.12 kg); grown - mushroom: 103.4 g (1.55 kg);
+grown - sweet potato: 177.7 g (2.67 kg); grown - pepper: 17.1 g (0.26
+kg); grown - soy sauce: 15.7 g (0.24 kg); Earth package - soybean oil:
+15.7 g (0.24 kg); Earth package - white potato: 127.9 g (1.92 kg);
+grown</p>
+<p>Steps: 1. Prep flour (0.88 kg): mill and sift on ML-C1 (Grain mill
+with sifter and flaking rolls (existing, in EN-C1-02)). Source: grown:
+grain bin, milled and sifted. 2. Prep peanut (0.12 kg): shell on PS-C1
+(Peanut sheller (hand crank)). Source: grown: peanut pods from the
+harvest drum. 3. Prep peanut (0.12 kg): roast on CO-C1 (Combination oven
+(replaces box OV-C1)). Source: grown: peanut pods from the harvest drum.
+4. Prep mushroom (1.55 kg): trim and slice on VP-C1 (Vegetable
+preparation machine). Source: grown: mushroom room MUSH-C1. 5. Prep
+sweet potato (2.67 kg): scrub on PL-C1 (Abrasive potato scrubber and
+peeler). Source: grown: cured sweet potato store. 6. Prep sweet potato
+(2.67 kg): cut on VP-C1 (Vegetable preparation machine). Source: grown:
+cured sweet potato store. 7. Prep pepper (0.26 kg): sanitize on SAN-C1
+(Produce sanitizing sink and spinner). Source: grown: produce bin. 8.
+Prep pepper (0.26 kg): cut on VP-C1 (Vegetable preparation machine).
+Source: grown: produce bin. 9. Prep white potato (1.92 kg): scrub on
+PL-C1 (Abrasive potato scrubber and peeler). Source: grown: potato store
+(dark, cool). 10. Prep white potato (1.92 kg): cut on VP-C1 (Vegetable
+preparation machine). Source: grown: potato store (dark, cool). 11. Mix
+noodle dough on MX-C1 (Planetary mixer 20 quart), 8 min; crew 4 min. 12.
+Roll and cut noodles on WT-C1 (Work tables (2) with scale SC-C1 and hand
+tools); crew 20 min. Note: pasta roller. 13. Cook noodles at 84.5 degC
+on HOB-C1 (Induction hob, 2 zones, with griddle plate), 10 min; crew 5
+min. Note: longer than on Earth. 14. Peanut sauce on BL-C1 (Cutter-mixer
+(bowl chopper)), 3 min; crew 3 min. 15. Roast potato, sweet potato,
+mushroom 220 degC on CO-C1 (Combination oven (replaces box OV-C1)), 25
+min; crew 4 min. 16. Assemble bowls on WT-C1 (Work tables (2) with scale
+SC-C1 and hand tools); crew 10 min. 17. Wash-up: about 6 racks in DW-C1
+(2 min each, 2.8 L each). 18. Waste: peels, trimmings and plate waste to
+BIN-R-C1, then BR-C1 (D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: soy sauce, soybean
+oil.</p>
+<h2
+id="l4.-lentil-rice-and-sweet-potato-soup-with-whole-wheat-bread">L4.
+Lentil, rice and sweet potato soup with whole-wheat bread</h2>
+<p>Meal: lunch. Serves 15. Crew time about 38 min; galley energy about
+0.6 kWh; water about 32 L.</p>
+<p>Ingredients (per serving, and for 15): - lentils: 41.8 g (0.63 kg);
+Earth package - sweet potato: 266.6 g (4.00 kg); grown - wheat whole:
+92.3 g (1.38 kg); grown - tomato paste: 20.9 g (0.31 kg); Earth package
+- onion flakes: 5.2 g (0.08 kg); Earth package - olive oil: 15.7 g (0.24
+kg); Earth package - cumin: 1 g (0.01 kg); Earth package - salt: 0.5 g
+(0.01 kg); Earth package - rice: 39.2 g (0.59 kg); Earth package</p>
+<p>Steps: 1. Prep sweet potato (4.00 kg): scrub on PL-C1 (Abrasive
+potato scrubber and peeler). Source: grown: cured sweet potato store. 2.
+Prep sweet potato (4.00 kg): cut on VP-C1 (Vegetable preparation
+machine). Source: grown: cured sweet potato store. 3. Prep wheat whole
+(1.39 kg): mill on ML-C1 (Grain mill with sifter and flaking rolls
+(existing, in EN-C1-02)). Source: grown: grain bin. 4. Pressure cook
+soup (lentil, rice, sweet potato) on PC-C1-1 (Electric pressure cooker
+15 L (1 of 2)), 15 min; crew 6 min. 5. Bread from bake on WT-C1 (Work
+tables (2) with scale SC-C1 and hand tools); crew 3 min. 6. Serve on
+WT-C1 (Work tables (2) with scale SC-C1 and hand tools); crew 6 min. 7.
+Wash-up: about 6 racks in DW-C1 (2 min each, 2.8 L each). 8. Waste:
+peels, trimmings and plate waste to BIN-R-C1, then BR-C1 (D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: lentils, tomato paste,
+onion flakes, olive oil, cumin, salt, rice.</p>
+<h2 id="l5.-chicken-and-potato-wrap-with-salad">L5. Chicken and potato
+wrap with salad</h2>
+<p>Meal: lunch. Serves 15. Crew time about 82 min; galley energy about
+3.4 kWh; water about 36 L.</p>
+<p>Ingredients (per serving, and for 15): - flour: 43.7 g (0.66 kg);
+grown - chicken: 104.6 g (1.57 kg); Earth package - white potato: 191.9
+g (2.88 kg); grown - lettuce: 36 g (0.54 kg); grown - pepper: 21.4 g
+(0.32 kg); grown - soybean oil: 13.1 g (0.20 kg); Earth package -
+mustard: 10.5 g (0.16 kg); Earth package</p>
+<p>Steps: 1. Prep flour (0.66 kg): mill and sift on ML-C1 (Grain mill
+with sifter and flaking rolls (existing, in EN-C1-02)). Source: grown:
+grain bin, milled and sifted. 2. Prep white potato (2.88 kg): scrub on
+PL-C1 (Abrasive potato scrubber and peeler). Source: grown: potato store
+(dark, cool). 3. Prep white potato (2.88 kg): cut on VP-C1 (Vegetable
+preparation machine). Source: grown: potato store (dark, cool). 4. Prep
+lettuce (0.54 kg): sanitize and spin on SAN-C1 (Produce sanitizing sink
+and spinner). Source: grown: produce bin. 5. Prep pepper (0.32 kg):
+sanitize on SAN-C1 (Produce sanitizing sink and spinner). Source: grown:
+produce bin. 6. Prep pepper (0.32 kg): cut on VP-C1 (Vegetable
+preparation machine). Source: grown: produce bin. 7. Mix tortilla dough
+on MX-C1 (Planetary mixer 20 quart), 8 min; crew 4 min. 8. Press and
+griddle wraps on HOB-C1 (Induction hob, 2 zones, with griddle plate), 25
+min; crew 30 min. 9. Roast potato 220 degC; heat chicken on CO-C1
+(Combination oven (replaces box OV-C1)), 25 min; crew 4 min. 10. Fill
+wraps; salad on WT-C1 (Work tables (2) with scale SC-C1 and hand tools);
+crew 15 min. 11. Wash-up: about 6 racks in DW-C1 (2 min each, 2.8 L
+each). 12. Waste: peels, trimmings and plate waste to BIN-R-C1, then
+BR-C1 (D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: chicken, soybean oil,
+mustard.</p>
+<h2
+id="l6.-loaded-baked-potato-with-beans-cheese-and-kale-with-whole-wheat-bread">L6.
+Loaded baked potato with beans, cheese and kale, with whole-wheat
+bread</h2>
+<p>Meal: lunch. Serves 15. Crew time about 44 min; galley energy about
+3.5 kWh; water about 37 L.</p>
+<p>Ingredients (per serving, and for 15): - white potato: 479.7 g (7.20
+kg); grown - dry bean: 20.6 g (0.31 kg); grown - cheddar: 20.9 g (0.31
+kg); Earth package - kale: 19.1 g (0.29 kg); grown - olive oil: 20.9 g
+(0.31 kg); Earth package - chili: 1 g (0.01 kg); Earth package - salt:
+0.4 g (0.01 kg); Earth package - wheat whole: 92.3 g (1.38 kg);
+grown</p>
+<p>Steps: 1. Prep white potato (7.20 kg): scrub on PL-C1 (Abrasive
+potato scrubber and peeler). Source: grown: potato store (dark, cool).
+2. Prep dry bean (0.31 kg): soak 12 h on CS-C1 (Cold store (existing)).
+Source: grown: dry bean bin. 3. Prep dry bean (0.31 kg): pressure cook
+on PC-C1-1 (Electric pressure cooker 15 L (1 of 2)). Source: grown: dry
+bean bin. 4. Prep kale (0.29 kg): sanitize on SAN-C1 (Produce sanitizing
+sink and spinner). Source: grown: produce bin. 5. Prep kale (0.29 kg):
+cut on VP-C1 (Vegetable preparation machine). Source: grown: produce
+bin. 6. Prep wheat whole (1.39 kg): mill on ML-C1 (Grain mill with
+sifter and flaking rolls (existing, in EN-C1-02)). Source: grown: grain
+bin. 7. Bake potatoes 200 degC on CO-C1 (Combination oven (replaces box
+OV-C1)), 50 min; crew 4 min. 8. Wilt kale, top with beans and cheese on
+CO-C1 (Combination oven (replaces box OV-C1)), 8 min; crew 6 min. 9.
+Serve with bread on WT-C1 (Work tables (2) with scale SC-C1 and hand
+tools); crew 8 min. 10. Wash-up: about 6 racks in DW-C1 (2 min each, 2.8
+L each). 11. Waste: peels, trimmings and plate waste to BIN-R-C1, then
+BR-C1 (D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: cheddar, olive oil,
+chili, salt.</p>
+<h2 id="l7.-tuna-and-bean-salad-with-flatbread">L7. Tuna and bean salad
+with flatbread</h2>
+<p>Meal: lunch. Serves 15. Crew time about 62 min; galley energy about
+2.2 kWh; water about 20 L.</p>
+<p>Ingredients (per serving, and for 15): - tuna: 104.6 g (1.57 kg);
+Earth package - dry bean: 15.4 g (0.23 kg); grown - wheat whole: 92.3 g
+(1.38 kg); grown - lettuce: 36 g (0.54 kg); grown - pepper: 21.4 g (0.32
+kg); grown - olive oil: 20.9 g (0.31 kg); Earth package - vinegar: 10.5
+g (0.16 kg); Earth package</p>
+<p>Steps: 1. Prep dry bean (0.23 kg): soak 12 h on CS-C1 (Cold store
+(existing)). Source: grown: dry bean bin. 2. Prep dry bean (0.23 kg):
+pressure cook on PC-C1-1 (Electric pressure cooker 15 L (1 of 2)).
+Source: grown: dry bean bin. 3. Prep wheat whole (1.39 kg): mill on
+ML-C1 (Grain mill with sifter and flaking rolls (existing, in
+EN-C1-02)). Source: grown: grain bin. 4. Prep lettuce (0.54 kg):
+sanitize and spin on SAN-C1 (Produce sanitizing sink and spinner).
+Source: grown: produce bin. 5. Prep pepper (0.32 kg): sanitize on SAN-C1
+(Produce sanitizing sink and spinner). Source: grown: produce bin. 6.
+Prep pepper (0.32 kg): cut on VP-C1 (Vegetable preparation machine).
+Source: grown: produce bin. 7. Mix flatbread dough on MX-C1 (Planetary
+mixer 20 quart), 8 min; crew 4 min. 8. Griddle flatbread on HOB-C1
+(Induction hob, 2 zones, with griddle plate), 20 min; crew 20 min. 9.
+Bean and tuna salad on WT-C1 (Work tables (2) with scale SC-C1 and hand
+tools); crew 12 min. 10. Wash-up: about 6 racks in DW-C1 (2 min each,
+2.8 L each). 11. Waste: peels, trimmings and plate waste to BIN-R-C1,
+then BR-C1 (D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: tuna, olive oil,
+vinegar.</p>
+<h2 id="d1.-shepherds-pie-with-mushrooms-and-two-potato-topping">D1.
+Shepherd’s pie with mushrooms and two-potato topping</h2>
+<p>Meal: dinner. Serves 15. Crew time about 60 min; galley energy about
+2.7 kWh; water about 48 L.</p>
+<p>Ingredients (per serving, and for 15): - beef: 91.5 g (1.37 kg);
+Earth package - white potato: 319.8 g (4.80 kg); grown - sweet potato:
+177.7 g (2.67 kg); grown - mushroom: 68.9 g (1.03 kg); grown - tomato
+paste: 20.9 g (0.31 kg); Earth package - onion flakes: 5.2 g (0.08 kg);
+Earth package - canola oil: 15.7 g (0.24 kg); Earth package - milk
+powder: 15.7 g (0.24 kg); Earth package</p>
+<p>Steps: 1. Prep white potato (4.80 kg): scrub on PL-C1 (Abrasive
+potato scrubber and peeler). Source: grown: potato store (dark, cool).
+2. Prep white potato (4.80 kg): cut on VP-C1 (Vegetable preparation
+machine). Source: grown: potato store (dark, cool). 3. Prep sweet potato
+(2.67 kg): scrub on PL-C1 (Abrasive potato scrubber and peeler). Source:
+grown: cured sweet potato store. 4. Prep sweet potato (2.67 kg): cut on
+VP-C1 (Vegetable preparation machine). Source: grown: cured sweet potato
+store. 5. Prep mushroom (1.03 kg): trim and slice on VP-C1 (Vegetable
+preparation machine). Source: grown: mushroom room MUSH-C1. 6. Mushroom
+and bean filling on HOB-C1 (Induction hob, 2 zones, with griddle plate),
+15 min; crew 6 min. 7. Pressure-steam potatoes on PC-C1-2 (Electric
+pressure cooker 15 L (2 of 2)), 10 min; crew 3 min. 8. Mash on MX-C1
+(Planetary mixer 20 quart), 3 min; crew 3 min. 9. Assemble and bake 190
+degC on CO-C1 (Combination oven (replaces box OV-C1)), 25 min; crew 8
+min. 10. Serve on WT-C1 (Work tables (2) with scale SC-C1 and hand
+tools); crew 6 min. 11. Wash-up: about 6 racks in DW-C1 (2 min each, 2.8
+L each). 12. Waste: peels, trimmings and plate waste to BIN-R-C1, then
+BR-C1 (D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: beef, tomato paste, onion
+flakes, canola oil, milk powder.</p>
+<h2
+id="d2.-sweet-potato-potato-and-bean-curry-with-rice-and-fresh-pepper-salsa">D2.
+Sweet potato, potato and bean curry with rice and fresh pepper
+salsa</h2>
+<p>Meal: dinner. Serves 15. Crew time about 64 min; galley energy about
+1.1 kWh; water about 49 L.</p>
+<p>Ingredients (per serving, and for 15): - sweet potato: 355.5 g (5.33
+kg); grown - dry bean: 15.4 g (0.23 kg); grown - rice: 156.8 g (2.35
+kg); Earth package - pepper: 32.1 g (0.48 kg); grown - curry: 3.9 g
+(0.06 kg); Earth package - canola oil: 20.9 g (0.31 kg); Earth package -
+tomato paste: 20.9 g (0.31 kg); Earth package - white potato: 127.9 g
+(1.92 kg); grown</p>
+<p>Steps: 1. Prep sweet potato (5.33 kg): scrub on PL-C1 (Abrasive
+potato scrubber and peeler). Source: grown: cured sweet potato store. 2.
+Prep sweet potato (5.33 kg): cut on VP-C1 (Vegetable preparation
+machine). Source: grown: cured sweet potato store. 3. Prep dry bean
+(0.23 kg): soak 12 h on CS-C1 (Cold store (existing)). Source: grown:
+dry bean bin. 4. Prep dry bean (0.23 kg): pressure cook on PC-C1-1
+(Electric pressure cooker 15 L (1 of 2)). Source: grown: dry bean bin.
+5. Prep pepper (0.48 kg): sanitize on SAN-C1 (Produce sanitizing sink
+and spinner). Source: grown: produce bin. 6. Prep pepper (0.48 kg): cut
+on VP-C1 (Vegetable preparation machine). Source: grown: produce bin. 7.
+Prep white potato (1.92 kg): scrub on PL-C1 (Abrasive potato scrubber
+and peeler). Source: grown: potato store (dark, cool). 8. Prep white
+potato (1.92 kg): cut on VP-C1 (Vegetable preparation machine). Source:
+grown: potato store (dark, cool). 9. Pressure cook curry on PC-C1-1
+(Electric pressure cooker 15 L (1 of 2)), 15 min; crew 8 min. 10.
+Pressure cook rice on PC-C1-2 (Electric pressure cooker 15 L (2 of 2)),
+12 min; crew 3 min. 11. Salsa on WT-C1 (Work tables (2) with scale SC-C1
+and hand tools); crew 10 min. 12. Serve on WT-C1 (Work tables (2) with
+scale SC-C1 and hand tools); crew 6 min. 13. Wash-up: about 6 racks in
+DW-C1 (2 min each, 2.8 L each). 14. Waste: peels, trimmings and plate
+waste to BIN-R-C1, then BR-C1 (D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: rice, curry, canola oil,
+tomato paste.</p>
+<h2 id="d3.-mushroom-pasta-with-parmesan-and-kale-salad">D3. Mushroom
+pasta with parmesan and kale salad</h2>
+<p>Meal: dinner. Serves 15. Crew time about 79 min; galley energy about
+1.9 kWh; water about 18 L.</p>
+<p>Ingredients (per serving, and for 15): - flour: 77.7 g (1.17 kg);
+grown - mushroom: 137.8 g (2.07 kg); grown - parmesan: 15.7 g (0.24 kg);
+Earth package - kale: 30.5 g (0.46 kg); grown - olive oil: 26.1 g (0.39
+kg); Earth package - garlic: 1.3 g (0.02 kg); Earth package</p>
+<p>Steps: 1. Prep flour (1.17 kg): mill and sift on ML-C1 (Grain mill
+with sifter and flaking rolls (existing, in EN-C1-02)). Source: grown:
+grain bin, milled and sifted. 2. Prep mushroom (2.07 kg): trim and slice
+on VP-C1 (Vegetable preparation machine). Source: grown: mushroom room
+MUSH-C1. 3. Prep kale (0.46 kg): sanitize on SAN-C1 (Produce sanitizing
+sink and spinner). Source: grown: produce bin. 4. Prep kale (0.46 kg):
+cut on VP-C1 (Vegetable preparation machine). Source: grown: produce
+bin. 5. Mix pasta dough on MX-C1 (Planetary mixer 20 quart), 8 min; crew
+4 min. 6. Roll and cut pasta on WT-C1 (Work tables (2) with scale SC-C1
+and hand tools); crew 20 min. 7. Cook pasta at 84.5 degC; mushroom sauce
+on HOB-C1 (Induction hob, 2 zones, with griddle plate), 20 min; crew 10
+min. 8. Kale salad on WT-C1 (Work tables (2) with scale SC-C1 and hand
+tools); crew 10 min. 9. Serve on WT-C1 (Work tables (2) with scale SC-C1
+and hand tools); crew 6 min. 10. Wash-up: about 6 racks in DW-C1 (2 min
+each, 2.8 L each). 11. Waste: peels, trimmings and plate waste to
+BIN-R-C1, then BR-C1 (D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: parmesan, olive oil,
+garlic.</p>
+<h2 id="d4.-chicken-and-potato-stew-with-dumplings">D4. Chicken and
+potato stew with dumplings</h2>
+<p>Meal: dinner. Serves 15. Crew time about 50 min; galley energy about
+1.6 kWh; water about 48 L.</p>
+<p>Ingredients (per serving, and for 15): - chicken: 104.6 g (1.57 kg);
+Earth package - white potato: 319.8 g (4.80 kg); grown - flour: 24.3 g
+(0.36 kg); grown - sweet potato: 142.2 g (2.13 kg); grown - onion
+flakes: 5.2 g (0.08 kg); Earth package - canola oil: 15.7 g (0.24 kg);
+Earth package</p>
+<p>Steps: 1. Prep white potato (4.80 kg): scrub on PL-C1 (Abrasive
+potato scrubber and peeler). Source: grown: potato store (dark, cool).
+2. Prep white potato (4.80 kg): cut on VP-C1 (Vegetable preparation
+machine). Source: grown: potato store (dark, cool). 3. Prep flour (0.36
+kg): mill and sift on ML-C1 (Grain mill with sifter and flaking rolls
+(existing, in EN-C1-02)). Source: grown: grain bin, milled and sifted.
+4. Prep sweet potato (2.13 kg): scrub on PL-C1 (Abrasive potato scrubber
+and peeler). Source: grown: cured sweet potato store. 5. Prep sweet
+potato (2.13 kg): cut on VP-C1 (Vegetable preparation machine). Source:
+grown: cured sweet potato store. 6. Pressure cook stew on PC-C1-1
+(Electric pressure cooker 15 L (1 of 2)), 15 min; crew 8 min. 7. Mix
+dumpling dough on MX-C1 (Planetary mixer 20 quart), 5 min; crew 3 min.
+8. Steam dumplings 84.5 degC on CO-C1 (Combination oven (replaces box
+OV-C1)), 20 min; crew 5 min. 9. Serve on WT-C1 (Work tables (2) with
+scale SC-C1 and hand tools); crew 6 min. 10. Wash-up: about 6 racks in
+DW-C1 (2 min each, 2.8 L each). 11. Waste: peels, trimmings and plate
+waste to BIN-R-C1, then BR-C1 (D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: chicken, onion flakes,
+canola oil.</p>
+<h2 id="d5.-bean-chili-with-skillet-bread-and-fresh-salsa">D5. Bean
+chili with skillet bread and fresh salsa</h2>
+<p>Meal: dinner. Serves 15. Crew time about 63 min; galley energy about
+2.4 kWh; water about 36 L.</p>
+<p>Ingredients (per serving, and for 15): - dry bean: 20.6 g (0.31 kg);
+grown - sweet potato: 213.3 g (3.20 kg); grown - tomato paste: 31.4 g
+(0.47 kg); Earth package - wheat whole: 92.3 g (1.38 kg); grown -
+pepper: 32.1 g (0.48 kg); grown - chili: 2.6 g (0.04 kg); Earth package
+- cumin: 1 g (0.01 kg); Earth package - soybean oil: 15.7 g (0.24 kg);
+Earth package</p>
+<p>Steps: 1. Prep dry bean (0.31 kg): soak 12 h on CS-C1 (Cold store
+(existing)). Source: grown: dry bean bin. 2. Prep dry bean (0.31 kg):
+pressure cook on PC-C1-1 (Electric pressure cooker 15 L (1 of 2)).
+Source: grown: dry bean bin. 3. Prep sweet potato (3.20 kg): scrub on
+PL-C1 (Abrasive potato scrubber and peeler). Source: grown: cured sweet
+potato store. 4. Prep sweet potato (3.20 kg): cut on VP-C1 (Vegetable
+preparation machine). Source: grown: cured sweet potato store. 5. Prep
+wheat whole (1.39 kg): mill on ML-C1 (Grain mill with sifter and flaking
+rolls (existing, in EN-C1-02)). Source: grown: grain bin. 6. Prep pepper
+(0.48 kg): sanitize on SAN-C1 (Produce sanitizing sink and spinner).
+Source: grown: produce bin. 7. Prep pepper (0.48 kg): cut on VP-C1
+(Vegetable preparation machine). Source: grown: produce bin. 8. Pressure
+cook chili on PC-C1-1 (Electric pressure cooker 15 L (1 of 2)), 20 min;
+crew 8 min. 9. Mix and bake skillet bread 200 degC on MX-C1 (Planetary
+mixer 20 quart), 6 min; crew 4 min. 10. Bake skillet bread on CO-C1
+(Combination oven (replaces box OV-C1)), 25 min; crew 3 min. 11. Salsa
+on WT-C1 (Work tables (2) with scale SC-C1 and hand tools); crew 10 min.
+12. Serve on WT-C1 (Work tables (2) with scale SC-C1 and hand tools);
+crew 6 min. 13. Wash-up: about 6 racks in DW-C1 (2 min each, 2.8 L
+each). 14. Waste: peels, trimmings and plate waste to BIN-R-C1, then
+BR-C1 (D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: tomato paste, chili,
+cumin, soybean oil.</p>
+<h2 id="d6.-salmon-with-two-potato-mash-and-green-salad">D6. Salmon with
+two-potato mash and green salad</h2>
+<p>Meal: dinner. Serves 15. Crew time about 61 min; galley energy about
+1.0 kWh; water about 50 L.</p>
+<p>Ingredients (per serving, and for 15): - salmon: 130.7 g (1.96 kg);
+Earth package - sweet potato: 355.5 g (5.33 kg); grown - lettuce: 36 g
+(0.54 kg); grown - kale: 19.1 g (0.29 kg); grown - olive oil: 20.9 g
+(0.31 kg); Earth package - milk powder: 20.9 g (0.31 kg); Earth package
+- white potato: 191.9 g (2.88 kg); grown</p>
+<p>Steps: 1. Prep sweet potato (5.33 kg): scrub on PL-C1 (Abrasive
+potato scrubber and peeler). Source: grown: cured sweet potato store. 2.
+Prep sweet potato (5.33 kg): cut on VP-C1 (Vegetable preparation
+machine). Source: grown: cured sweet potato store. 3. Prep lettuce (0.54
+kg): sanitize and spin on SAN-C1 (Produce sanitizing sink and spinner).
+Source: grown: produce bin. 4. Prep kale (0.29 kg): sanitize on SAN-C1
+(Produce sanitizing sink and spinner). Source: grown: produce bin. 5.
+Prep kale (0.29 kg): cut on VP-C1 (Vegetable preparation machine).
+Source: grown: produce bin. 6. Prep white potato (2.88 kg): scrub on
+PL-C1 (Abrasive potato scrubber and peeler). Source: grown: potato store
+(dark, cool). 7. Prep white potato (2.88 kg): cut on VP-C1 (Vegetable
+preparation machine). Source: grown: potato store (dark, cool). 8. Steam
+salmon in combi mode on CO-C1 (Combination oven (replaces box OV-C1)),
+12 min; crew 4 min. 9. Pressure-steam two potatoes on PC-C1-2 (Electric
+pressure cooker 15 L (2 of 2)), 10 min; crew 3 min. 10. Mash on MX-C1
+(Planetary mixer 20 quart), 3 min; crew 3 min. 11. Salad on WT-C1 (Work
+tables (2) with scale SC-C1 and hand tools); crew 10 min. 12. Serve on
+WT-C1 (Work tables (2) with scale SC-C1 and hand tools); crew 6 min. 13.
+Wash-up: about 6 racks in DW-C1 (2 min each, 2.8 L each). 14. Waste:
+peels, trimmings and plate waste to BIN-R-C1, then BR-C1 (D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: salmon, olive oil, milk
+powder.</p>
+<h2 id="d7.-whole-wheat-pizza-with-mushrooms-peppers-and-cheese">D7.
+Whole-wheat pizza with mushrooms, peppers and cheese</h2>
+<p>Meal: dinner. Serves 15. Crew time about 63 min; galley energy about
+3.8 kWh; water about 22 L.</p>
+<p>Ingredients (per serving, and for 15): - wheat whole: 129.2 g (1.94
+kg); grown - flour: 19.4 g (0.29 kg); grown - mushroom: 103.4 g (1.55
+kg); grown - pepper: 25.7 g (0.39 kg); grown - cheddar: 31.4 g (0.47
+kg); Earth package - tomato paste: 39.2 g (0.59 kg); Earth package -
+olive oil: 20.9 g (0.31 kg); Earth package - yeast: 3.9 g (0.06 kg);
+Earth package</p>
+<p>Steps: 1. Prep wheat whole (1.94 kg): mill on ML-C1 (Grain mill with
+sifter and flaking rolls (existing, in EN-C1-02)). Source: grown: grain
+bin. 2. Prep flour (0.29 kg): mill and sift on ML-C1 (Grain mill with
+sifter and flaking rolls (existing, in EN-C1-02)). Source: grown: grain
+bin, milled and sifted. 3. Prep mushroom (1.55 kg): trim and slice on
+VP-C1 (Vegetable preparation machine). Source: grown: mushroom room
+MUSH-C1. 4. Prep pepper (0.39 kg): sanitize on SAN-C1 (Produce
+sanitizing sink and spinner). Source: grown: produce bin. 5. Prep pepper
+(0.39 kg): cut on VP-C1 (Vegetable preparation machine). Source: grown:
+produce bin. 6. Knead pizza dough on MX-C1 (Planetary mixer 20 quart),
+10 min; crew 5 min. 7. Proof 35 degC on CO-C1 (Combination oven
+(replaces box OV-C1)), 45 min; crew 2 min. 8. Top pizzas on WT-C1 (Work
+tables (2) with scale SC-C1 and hand tools); crew 15 min. 9. Bake 250
+degC, two loads on CO-C1 (Combination oven (replaces box OV-C1)), 24
+min; crew 6 min. 10. Serve on WT-C1 (Work tables (2) with scale SC-C1
+and hand tools); crew 6 min. 11. Wash-up: about 6 racks in DW-C1 (2 min
+each, 2.8 L each). 12. Waste: peels, trimmings and plate waste to
+BIN-R-C1, then BR-C1 (D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: cheddar, tomato paste,
+olive oil, yeast.</p>
+<h2
+id="d8.-mushroom-and-bean-stroganoff-over-noodles-and-potatoes-with-salad">D8.
+Mushroom and bean stroganoff over noodles and potatoes with salad</h2>
+<p>Meal: dinner. Serves 15. Crew time about 93 min; galley energy about
+2.8 kWh; water about 34 L.</p>
+<p>Ingredients (per serving, and for 15): - mushroom: 172.3 g (2.58 kg);
+grown - dry bean: 15.4 g (0.23 kg); grown - flour: 68 g (1.02 kg); grown
+- milk powder: 31.4 g (0.47 kg); Earth package - lettuce: 27 g (0.41
+kg); grown - canola oil: 20.9 g (0.31 kg); Earth package - paprika: 1 g
+(0.01 kg); Earth package - white potato: 159.9 g (2.40 kg); grown</p>
+<p>Steps: 1. Prep mushroom (2.58 kg): trim and slice on VP-C1 (Vegetable
+preparation machine). Source: grown: mushroom room MUSH-C1. 2. Prep dry
+bean (0.23 kg): soak 12 h on CS-C1 (Cold store (existing)). Source:
+grown: dry bean bin. 3. Prep dry bean (0.23 kg): pressure cook on
+PC-C1-1 (Electric pressure cooker 15 L (1 of 2)). Source: grown: dry
+bean bin. 4. Prep flour (1.02 kg): mill and sift on ML-C1 (Grain mill
+with sifter and flaking rolls (existing, in EN-C1-02)). Source: grown:
+grain bin, milled and sifted. 5. Prep lettuce (0.41 kg): sanitize and
+spin on SAN-C1 (Produce sanitizing sink and spinner). Source: grown:
+produce bin. 6. Prep white potato (2.40 kg): scrub on PL-C1 (Abrasive
+potato scrubber and peeler). Source: grown: potato store (dark, cool).
+7. Prep white potato (2.40 kg): cut on VP-C1 (Vegetable preparation
+machine). Source: grown: potato store (dark, cool). 8. Mix noodle dough
+on MX-C1 (Planetary mixer 20 quart), 8 min; crew 4 min. 9. Roll and cut
+noodles on WT-C1 (Work tables (2) with scale SC-C1 and hand tools); crew
+20 min. 10. Stroganoff sauce; cook noodles on HOB-C1 (Induction hob, 2
+zones, with griddle plate), 25 min; crew 10 min. 11. Pressure-steam
+potatoes on PC-C1-2 (Electric pressure cooker 15 L (2 of 2)), 10 min;
+crew 3 min. 12. Salad on WT-C1 (Work tables (2) with scale SC-C1 and
+hand tools); crew 10 min. 13. Serve on WT-C1 (Work tables (2) with scale
+SC-C1 and hand tools); crew 6 min. 14. Wash-up: about 6 racks in DW-C1
+(2 min each, 2.8 L each). 15. Waste: peels, trimmings and plate waste to
+BIN-R-C1, then BR-C1 (D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: milk powder, canola oil,
+paprika.</p>
+<h2 id="d9.-egg-fried-rice-with-peanuts-mushrooms-and-sweet-potato">D9.
+Egg fried rice with peanuts, mushrooms and sweet potato</h2>
+<p>Meal: dinner. Serves 15. Crew time about 51 min; galley energy about
+2.6 kWh; water about 36 L.</p>
+<p>Ingredients (per serving, and for 15): - rice: 156.8 g (2.35 kg);
+Earth package - egg dried: 31.4 g (0.47 kg); Earth package - peanut: 6.1
+g (0.09 kg); grown - pepper: 21.4 g (0.32 kg); grown - sweet potato:
+177.7 g (2.67 kg); grown - mushroom: 68.9 g (1.03 kg); grown - soy
+sauce: 20.9 g (0.31 kg); Earth package - soybean oil: 20.9 g (0.31 kg);
+Earth package</p>
+<p>Steps: 1. Prep peanut (0.09 kg): shell on PS-C1 (Peanut sheller (hand
+crank)). Source: grown: peanut pods from the harvest drum. 2. Prep
+peanut (0.09 kg): roast on CO-C1 (Combination oven (replaces box
+OV-C1)). Source: grown: peanut pods from the harvest drum. 3. Prep
+pepper (0.32 kg): sanitize on SAN-C1 (Produce sanitizing sink and
+spinner). Source: grown: produce bin. 4. Prep pepper (0.32 kg): cut on
+VP-C1 (Vegetable preparation machine). Source: grown: produce bin. 5.
+Prep sweet potato (2.67 kg): scrub on PL-C1 (Abrasive potato scrubber
+and peeler). Source: grown: cured sweet potato store. 6. Prep sweet
+potato (2.67 kg): cut on VP-C1 (Vegetable preparation machine). Source:
+grown: cured sweet potato store. 7. Prep mushroom (1.03 kg): trim and
+slice on VP-C1 (Vegetable preparation machine). Source: grown: mushroom
+room MUSH-C1. 8. Pressure cook rice (ahead) on PC-C1-2 (Electric
+pressure cooker 15 L (2 of 2)), 12 min; crew 3 min. 9. Roast rice,
+mushroom, sweet potato, peanuts with oil 220 degC on CO-C1 (Combination
+oven (replaces box OV-C1)), 15 min; crew 5 min. Note: replaces wok
+frying. 10. Bake egg and fold in on CO-C1 (Combination oven (replaces
+box OV-C1)), 10 min; crew 4 min. 11. Serve on WT-C1 (Work tables (2)
+with scale SC-C1 and hand tools); crew 6 min. 12. Wash-up: about 6 racks
+in DW-C1 (2 min each, 2.8 L each). 13. Waste: peels, trimmings and plate
+waste to BIN-R-C1, then BR-C1 (D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: rice, egg dried, soy
+sauce, soybean oil.</p>
+<h2 id="d10.-beef-and-potato-hash-with-peppers-and-kale">D10. Beef and
+potato hash with peppers and kale</h2>
+<p>Meal: dinner. Serves 15. Crew time about 42 min; galley energy about
+1.4 kWh; water about 35 L.</p>
+<p>Ingredients (per serving, and for 15): - beef: 91.5 g (1.37 kg);
+Earth package - white potato: 399.7 g (6.00 kg); grown - pepper: 21.4 g
+(0.32 kg); grown - kale: 22.9 g (0.34 kg); grown - canola oil: 15.7 g
+(0.24 kg); Earth package - paprika: 1 g (0.01 kg); Earth package</p>
+<p>Steps: 1. Prep white potato (6.00 kg): scrub on PL-C1 (Abrasive
+potato scrubber and peeler). Source: grown: potato store (dark, cool).
+2. Prep white potato (6.00 kg): cut on VP-C1 (Vegetable preparation
+machine). Source: grown: potato store (dark, cool). 3. Prep pepper (0.32
+kg): sanitize on SAN-C1 (Produce sanitizing sink and spinner). Source:
+grown: produce bin. 4. Prep pepper (0.32 kg): cut on VP-C1 (Vegetable
+preparation machine). Source: grown: produce bin. 5. Prep kale (0.34
+kg): sanitize on SAN-C1 (Produce sanitizing sink and spinner). Source:
+grown: produce bin. 6. Prep kale (0.34 kg): cut on VP-C1 (Vegetable
+preparation machine). Source: grown: produce bin. 7. Roast beef, potato,
+pepper, kale with oil 220 degC on CO-C1 (Combination oven (replaces box
+OV-C1)), 25 min; crew 6 min. 8. Serve on WT-C1 (Work tables (2) with
+scale SC-C1 and hand tools); crew 6 min. 9. Wash-up: about 6 racks in
+DW-C1 (2 min each, 2.8 L each). 10. Waste: peels, trimmings and plate
+waste to BIN-R-C1, then BR-C1 (D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: beef, canola oil,
+paprika.</p>
+<h2 id="d11.-potato-gnocchi-with-tomato-mushrooms-and-parmesan">D11.
+Potato gnocchi with tomato, mushrooms and parmesan</h2>
+<p>Meal: dinner. Serves 15. Crew time about 82 min; galley energy about
+2.2 kWh; water about 33 L.</p>
+<p>Ingredients (per serving, and for 15): - white potato: 351.8 g (5.28
+kg); grown - flour: 38.9 g (0.58 kg); grown - egg dried: 10.5 g (0.16
+kg); Earth package - tomato paste: 31.4 g (0.47 kg); Earth package -
+mushroom: 86.2 g (1.29 kg); grown - parmesan: 15.7 g (0.24 kg); Earth
+package - olive oil: 20.9 g (0.31 kg); Earth package</p>
+<p>Steps: 1. Prep white potato (5.28 kg): scrub on PL-C1 (Abrasive
+potato scrubber and peeler). Source: grown: potato store (dark, cool).
+2. Prep white potato (5.28 kg): cut on VP-C1 (Vegetable preparation
+machine). Source: grown: potato store (dark, cool). 3. Prep flour (0.58
+kg): mill and sift on ML-C1 (Grain mill with sifter and flaking rolls
+(existing, in EN-C1-02)). Source: grown: grain bin, milled and sifted.
+4. Prep mushroom (1.29 kg): trim and slice on VP-C1 (Vegetable
+preparation machine). Source: grown: mushroom room MUSH-C1. 5.
+Pressure-steam potatoes on PC-C1-1 (Electric pressure cooker 15 L (1 of
+2)), 10 min; crew 3 min. 6. Mash and mix gnocchi dough on MX-C1
+(Planetary mixer 20 quart), 5 min; crew 4 min. 7. Shape gnocchi on WT-C1
+(Work tables (2) with scale SC-C1 and hand tools); crew 30 min. 8. Steam
+gnocchi 84.5 degC on CO-C1 (Combination oven (replaces box OV-C1)), 12
+min; crew 4 min. 9. Tomato mushroom sauce on HOB-C1 (Induction hob, 2
+zones, with griddle plate), 15 min; crew 6 min. 10. Serve on WT-C1 (Work
+tables (2) with scale SC-C1 and hand tools); crew 6 min. 11. Wash-up:
+about 6 racks in DW-C1 (2 min each, 2.8 L each). 12. Waste: peels,
+trimmings and plate waste to BIN-R-C1, then BR-C1 (D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: egg dried, tomato paste,
+parmesan, olive oil.</p>
+<h2 id="d12.-sweet-potato-and-lentil-dal-with-rice-and-flatbread">D12.
+Sweet potato and lentil dal with rice and flatbread</h2>
+<p>Meal: dinner. Serves 15. Crew time about 61 min; galley energy about
+2.3 kWh; water about 32 L.</p>
+<p>Ingredients (per serving, and for 15): - lentils: 41.8 g (0.63 kg);
+Earth package - sweet potato: 319.9 g (4.80 kg); grown - wheat whole:
+73.8 g (1.11 kg); grown - curry: 3.9 g (0.06 kg); Earth package - canola
+oil: 20.9 g (0.31 kg); Earth package - onion flakes: 5.2 g (0.08 kg);
+Earth package - rice: 39.2 g (0.59 kg); Earth package</p>
+<p>Steps: 1. Prep sweet potato (4.80 kg): scrub on PL-C1 (Abrasive
+potato scrubber and peeler). Source: grown: cured sweet potato store. 2.
+Prep sweet potato (4.80 kg): cut on VP-C1 (Vegetable preparation
+machine). Source: grown: cured sweet potato store. 3. Prep wheat whole
+(1.11 kg): mill on ML-C1 (Grain mill with sifter and flaking rolls
+(existing, in EN-C1-02)). Source: grown: grain bin. 4. Pressure cook dal
+on PC-C1-1 (Electric pressure cooker 15 L (1 of 2)), 15 min; crew 6 min.
+5. Pressure cook rice on PC-C1-2 (Electric pressure cooker 15 L (2 of
+2)), 12 min; crew 3 min. 6. Mix flatbread dough on MX-C1 (Planetary
+mixer 20 quart), 8 min; crew 4 min. 7. Griddle flatbread on HOB-C1
+(Induction hob, 2 zones, with griddle plate), 20 min; crew 20 min. 8.
+Serve on WT-C1 (Work tables (2) with scale SC-C1 and hand tools); crew 6
+min. 9. Wash-up: about 6 racks in DW-C1 (2 min each, 2.8 L each). 10.
+Waste: peels, trimmings and plate waste to BIN-R-C1, then BR-C1
+(D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: lentils, curry, canola
+oil, onion flakes, rice.</p>
+<h2
+id="d13.-tuna-noodle-bake-with-mushrooms-potato-topping-and-salad">D13.
+Tuna noodle bake with mushrooms, potato topping and salad</h2>
+<p>Meal: dinner. Serves 15. Crew time about 82 min; galley energy about
+3.2 kWh; water about 35 L.</p>
+<p>Ingredients (per serving, and for 15): - tuna: 104.6 g (1.57 kg);
+Earth package - flour: 68 g (1.02 kg); grown - milk powder: 39.2 g (0.59
+kg); Earth package - mushroom: 68.9 g (1.03 kg); grown - cheddar: 10.5 g
+(0.16 kg); Earth package - lettuce: 27 g (0.41 kg); grown - canola oil:
+15.7 g (0.24 kg); Earth package - white potato: 159.9 g (2.40 kg);
+grown</p>
+<p>Steps: 1. Prep flour (1.02 kg): mill and sift on ML-C1 (Grain mill
+with sifter and flaking rolls (existing, in EN-C1-02)). Source: grown:
+grain bin, milled and sifted. 2. Prep mushroom (1.03 kg): trim and slice
+on VP-C1 (Vegetable preparation machine). Source: grown: mushroom room
+MUSH-C1. 3. Prep lettuce (0.41 kg): sanitize and spin on SAN-C1 (Produce
+sanitizing sink and spinner). Source: grown: produce bin. 4. Prep white
+potato (2.40 kg): scrub on PL-C1 (Abrasive potato scrubber and peeler).
+Source: grown: potato store (dark, cool). 5. Prep white potato (2.40
+kg): cut on VP-C1 (Vegetable preparation machine). Source: grown: potato
+store (dark, cool). 6. Mix noodle dough on MX-C1 (Planetary mixer 20
+quart), 8 min; crew 4 min. 7. Roll and cut noodles on WT-C1 (Work tables
+(2) with scale SC-C1 and hand tools); crew 20 min. 8. Cook noodles;
+mushroom sauce on HOB-C1 (Induction hob, 2 zones, with griddle plate),
+20 min; crew 8 min. 9. Pressure-steam potatoes on PC-C1-2 (Electric
+pressure cooker 15 L (2 of 2)), 10 min; crew 3 min. 10. Assemble and
+bake 190 degC on CO-C1 (Combination oven (replaces box OV-C1)), 25 min;
+crew 8 min. 11. Salad on WT-C1 (Work tables (2) with scale SC-C1 and
+hand tools); crew 10 min. 12. Wash-up: about 6 racks in DW-C1 (2 min
+each, 2.8 L each). 13. Waste: peels, trimmings and plate waste to
+BIN-R-C1, then BR-C1 (D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: tuna, milk powder,
+cheddar, canola oil.</p>
+<h2 id="d14.-bean-and-sweet-potato-enchiladas-with-fresh-salsa">D14.
+Bean and sweet potato enchiladas with fresh salsa</h2>
+<p>Meal: dinner. Serves 15. Crew time about 100 min; galley energy about
+5.4 kWh; water about 37 L.</p>
+<p>Ingredients (per serving, and for 15): - flour: 48.6 g (0.73 kg);
+grown - dry bean: 20.6 g (0.31 kg); grown - sweet potato: 284.4 g (4.27
+kg); grown - tomato paste: 31.4 g (0.47 kg); Earth package - cheddar:
+20.9 g (0.31 kg); Earth package - pepper: 25.7 g (0.39 kg); grown -
+chili: 2.6 g (0.04 kg); Earth package - soybean oil: 13.1 g (0.20 kg);
+Earth package</p>
+<p>Steps: 1. Prep flour (0.73 kg): mill and sift on ML-C1 (Grain mill
+with sifter and flaking rolls (existing, in EN-C1-02)). Source: grown:
+grain bin, milled and sifted. 2. Prep dry bean (0.31 kg): soak 12 h on
+CS-C1 (Cold store (existing)). Source: grown: dry bean bin. 3. Prep dry
+bean (0.31 kg): pressure cook on PC-C1-1 (Electric pressure cooker 15 L
+(1 of 2)). Source: grown: dry bean bin. 4. Prep sweet potato (4.27 kg):
+scrub on PL-C1 (Abrasive potato scrubber and peeler). Source: grown:
+cured sweet potato store. 5. Prep sweet potato (4.27 kg): cut on VP-C1
+(Vegetable preparation machine). Source: grown: cured sweet potato
+store. 6. Prep pepper (0.39 kg): sanitize on SAN-C1 (Produce sanitizing
+sink and spinner). Source: grown: produce bin. 7. Prep pepper (0.39 kg):
+cut on VP-C1 (Vegetable preparation machine). Source: grown: produce
+bin. 8. Mix tortilla dough on MX-C1 (Planetary mixer 20 quart), 8 min;
+crew 4 min. 9. Press and griddle tortillas on HOB-C1 (Induction hob, 2
+zones, with griddle plate), 25 min; crew 30 min. 10. Enchilada sauce on
+HOB-C1 (Induction hob, 2 zones, with griddle plate), 10 min; crew 5 min.
+11. Roast sweet potato on CO-C1 (Combination oven (replaces box OV-C1)),
+25 min; crew 4 min. 12. Roll, sauce and bake 190 degC on CO-C1
+(Combination oven (replaces box OV-C1)), 20 min; crew 15 min. 13. Salsa
+on WT-C1 (Work tables (2) with scale SC-C1 and hand tools); crew 10 min.
+14. Wash-up: about 6 racks in DW-C1 (2 min each, 2.8 L each). 15. Waste:
+peels, trimmings and plate waste to BIN-R-C1, then BR-C1 (D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: tomato paste, cheddar,
+chili, soybean oil.</p>
+<h2 id="s1.-roasted-peanuts">S1. Roasted peanuts</h2>
+<p>Meal: supplemental. Serves 15. Crew time about 19 min; galley energy
+about 1.1 kWh; water about 18 L.</p>
+<p>Ingredients (per serving, and for 15): - peanut: 10.2 g (0.15 kg);
+grown - salt: 0.2 g (0.00 kg); Earth package</p>
+<p>Steps: 1. Prep peanut (0.15 kg): shell on PS-C1 (Peanut sheller (hand
+crank)). Source: grown: peanut pods from the harvest drum. 2. Prep
+peanut (0.15 kg): roast on CO-C1 (Combination oven (replaces box
+OV-C1)). Source: grown: peanut pods from the harvest drum. 3. Portion
+roasted peanuts on WT-C1 (Work tables (2) with scale SC-C1 and hand
+tools); crew 5 min. Note: peanuts shelled and roasted in prep. 4.
+Wash-up: about 6 racks in DW-C1 (2 min each, 2.8 L each). 5. Waste:
+peels, trimmings and plate waste to BIN-R-C1, then BR-C1 (D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: salt.</p>
+<h2 id="s2.-oven-potato-chips">S2. Oven potato chips</h2>
+<p>Meal: supplemental. Serves 15. Crew time about 33 min; galley energy
+about 2.6 kWh; water about 35 L.</p>
+<p>Ingredients (per serving, and for 15): - white potato: 159.9 g (2.40
+kg); grown - canola oil: 13.1 g (0.20 kg); Earth package - salt: 0.3 g
+(0.00 kg); Earth package</p>
+<p>Steps: 1. Prep white potato (2.40 kg): scrub on PL-C1 (Abrasive
+potato scrubber and peeler). Source: grown: potato store (dark, cool).
+2. Prep white potato (2.40 kg): cut on VP-C1 (Vegetable preparation
+machine). Source: grown: potato store (dark, cool). 3. Toss slices with
+oil on WT-C1 (Work tables (2) with scale SC-C1 and hand tools); crew 4
+min. Note: 2 mm slices from VP-C1. 4. Bake dry heat 200 degC, two loads
+on CO-C1 (Combination oven (replaces box OV-C1)), 50 min; crew 6 min.
+Note: oven, not frying. 5. Salt and portion on WT-C1 (Work tables (2)
+with scale SC-C1 and hand tools); crew 5 min. 6. Wash-up: about 6 racks
+in DW-C1 (2 min each, 2.8 L each). 7. Waste: peels, trimmings and plate
+waste to BIN-R-C1, then BR-C1 (D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: canola oil, salt.</p>
+<h2 id="s3.-trail-mix">S3. Trail mix</h2>
+<p>Meal: supplemental. Serves 15. Crew time about 20 min; galley energy
+about 0.2 kWh; water about 17 L.</p>
+<p>Ingredients (per serving, and for 15): - almonds: 31.4 g (0.47 kg);
+Earth package - raisins: 31.4 g (0.47 kg); Earth package - sunflower:
+20.9 g (0.31 kg); Earth package</p>
+<p>Steps: 1. Mix and portion trail mix on WT-C1 (Work tables (2) with
+scale SC-C1 and hand tools); crew 8 min. 2. Wash-up: about 6 racks in
+DW-C1 (2 min each, 2.8 L each). 3. Waste: peels, trimmings and plate
+waste to BIN-R-C1, then BR-C1 (D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: almonds, raisins,
+sunflower.</p>
+<h2 id="s4.-dried-apricots-and-milk">S4. Dried apricots and milk</h2>
+<p>Meal: supplemental. Serves 15. Crew time about 17 min; galley energy
+about 0.2 kWh; water about 17 L.</p>
+<p>Ingredients (per serving, and for 15): - apricots: 39.2 g (0.59 kg);
+Earth package - milk powder: 52.3 g (0.78 kg); Earth package</p>
+<p>Steps: 1. Reconstitute milk; portion apricots on WT-C1 (Work tables
+(2) with scale SC-C1 and hand tools); crew 6 min. 2. Wash-up: about 6
+racks in DW-C1 (2 min each, 2.8 L each). 3. Waste: peels, trimmings and
+plate waste to BIN-R-C1, then BR-C1 (D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: apricots, milk
+powder.</p>
+<h2 id="s5.-bean-dip-with-pepper-strips-and-flatbread">S5. Bean dip with
+pepper strips and flatbread</h2>
+<p>Meal: supplemental. Serves 15. Crew time about 56 min; galley energy
+about 2.2 kWh; water about 19 L.</p>
+<p>Ingredients (per serving, and for 15): - dry bean: 15.4 g (0.23 kg);
+grown - pepper: 32.1 g (0.48 kg); grown - olive oil: 13.1 g (0.20 kg);
+Earth package - wheat whole: 46.2 g (0.69 kg); grown</p>
+<p>Steps: 1. Prep dry bean (0.23 kg): soak 12 h on CS-C1 (Cold store
+(existing)). Source: grown: dry bean bin. 2. Prep dry bean (0.23 kg):
+pressure cook on PC-C1-1 (Electric pressure cooker 15 L (1 of 2)).
+Source: grown: dry bean bin. 3. Prep pepper (0.48 kg): sanitize on
+SAN-C1 (Produce sanitizing sink and spinner). Source: grown: produce
+bin. 4. Prep pepper (0.48 kg): cut on VP-C1 (Vegetable preparation
+machine). Source: grown: produce bin. 5. Prep wheat whole (0.69 kg):
+mill on ML-C1 (Grain mill with sifter and flaking rolls (existing, in
+EN-C1-02)). Source: grown: grain bin. 6. Puree bean dip on BL-C1
+(Cutter-mixer (bowl chopper)), 2 min; crew 3 min. 7. Mix flatbread dough
+on MX-C1 (Planetary mixer 20 quart), 8 min; crew 4 min. 8. Griddle
+flatbread on HOB-C1 (Induction hob, 2 zones, with griddle plate), 20
+min; crew 20 min. 9. Pepper strips on WT-C1 (Work tables (2) with scale
+SC-C1 and hand tools); crew 6 min. 10. Wash-up: about 6 racks in DW-C1
+(2 min each, 2.8 L each). 11. Waste: peels, trimmings and plate waste to
+BIN-R-C1, then BR-C1 (D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: olive oil.</p>
+<h2 id="s6.-hot-cocoa">S6. Hot cocoa</h2>
+<p>Meal: supplemental. Serves 15. Crew time about 18 min; galley energy
+about 0.3 kWh; water about 17 L.</p>
+<p>Ingredients (per serving, and for 15): - cocoa: 20.9 g (0.31 kg);
+Earth package - milk powder: 52.3 g (0.78 kg); Earth package - sugar:
+20.9 g (0.31 kg); Earth package</p>
+<p>Steps: 1. Cocoa with 80 degC water on HW-C1 (Hot water dispenser), 5
+min; crew 6 min. 2. Wash-up: about 6 racks in DW-C1 (2 min each, 2.8 L
+each). 3. Waste: peels, trimmings and plate waste to BIN-R-C1, then
+BR-C1 (D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: cocoa, milk powder,
+sugar.</p>
+<h2 id="s7.-sweet-potato-muffin">S7. Sweet potato muffin</h2>
+<p>Meal: supplemental. Serves 15. Crew time about 33 min; galley energy
+about 2.7 kWh; water about 35 L.</p>
+<p>Ingredients (per serving, and for 15): - flour: 24.3 g (0.36 kg);
+grown - sweet potato: 106.6 g (1.60 kg); grown - egg dried: 7.8 g (0.12
+kg); Earth package - canola oil: 13.1 g (0.20 kg); Earth package -
+sugar: 15.7 g (0.24 kg); Earth package</p>
+<p>Steps: 1. Prep flour (0.36 kg): mill and sift on ML-C1 (Grain mill
+with sifter and flaking rolls (existing, in EN-C1-02)). Source: grown:
+grain bin, milled and sifted. 2. Prep sweet potato (1.60 kg): scrub on
+PL-C1 (Abrasive potato scrubber and peeler). Source: grown: cured sweet
+potato store. 3. Prep sweet potato (1.60 kg): cut on VP-C1 (Vegetable
+preparation machine). Source: grown: cured sweet potato store. 4. Steam
+sweet potato 84.5 degC on CO-C1 (Combination oven (replaces box OV-C1)),
+25 min; crew 3 min. 5. Mix batter on MX-C1 (Planetary mixer 20 quart), 6
+min; crew 5 min. 6. Bake muffins 180 degC on CO-C1 (Combination oven
+(replaces box OV-C1)), 25 min; crew 5 min. 7. Wash-up: about 6 racks in
+DW-C1 (2 min each, 2.8 L each). 8. Waste: peels, trimmings and plate
+waste to BIN-R-C1, then BR-C1 (D-500).</p>
+<p>Earth packages opened and weighed at WT-C1: egg dried, canola oil,
+sugar.</p>
+<h2
+id="e1.-grown-eva-bar-peanut-whole-wheat-dried-sweet-potato-and-sweet-potato-chips">E1.
+Grown EVA bar (peanut, whole wheat, dried sweet potato) and sweet potato
+chips</h2>
+<p>Meal: eva. Serves 15. Crew time about 71 min; galley energy about 4.8
+kWh; water about 34 L.</p>
+<p>Ingredients (per serving, and for 15): - peanut: 46.1 g (0.69 kg);
+grown - wheat whole: 147.7 g (2.22 kg); grown - sweet potato: 586.5 g
+(8.80 kg); grown</p>
+<p>Steps: 1. Prep peanut (0.69 kg): shell on PS-C1 (Peanut sheller (hand
+crank)). Source: grown: peanut pods from the harvest drum. 2. Prep
+peanut (0.69 kg): roast on CO-C1 (Combination oven (replaces box
+OV-C1)). Source: grown: peanut pods from the harvest drum. 3. Prep wheat
+whole (2.22 kg): mill on ML-C1 (Grain mill with sifter and flaking rolls
+(existing, in EN-C1-02)). Source: grown: grain bin. 4. Prep sweet potato
+(8.80 kg): scrub on PL-C1 (Abrasive potato scrubber and peeler). Source:
+grown: cured sweet potato store. 5. Prep sweet potato (8.80 kg): cut on
+VP-C1 (Vegetable preparation machine). Source: grown: cured sweet potato
+store. 6. Dry sweet potato 57 degC, 8 h on DH-C1 (Food dehydrator 10
+tray), 480 min; crew 6 min. Note: also sweet potato chips. 7. Grind
+peanuts on BL-C1 (Cutter-mixer (bowl chopper)), 3 min; crew 3 min. 8.
+Mix bar dough on MX-C1 (Planetary mixer 20 quart), 6 min; crew 4 min. 9.
+Press bars on WT-C1 (Work tables (2) with scale SC-C1 and hand tools);
+crew 15 min. 10. Bake 150 degC on CO-C1 (Combination oven (replaces box
+OV-C1)), 20 min; crew 3 min. 11. Wrap on WT-C1 (Work tables (2) with
+scale SC-C1 and hand tools); crew 10 min. 12. Wash-up: about 6 racks in
+DW-C1 (2 min each, 2.8 L each). 13. Waste: peels, trimmings and plate
+waste to BIN-R-C1, then BR-C1 (D-500).</p>
+<h2 id="galley-equipment-reference-units">Galley equipment (reference
+units)</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tag</th>
+<th>Machine</th>
+<th>Based on</th>
+<th>Power (kW)</th>
+<th>Mass (kg)</th>
+<th>Setting notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CO-C1</td>
+<td>Combination oven (replaces box OV-C1)</td>
+<td>Rational iCombi Pro XS 6-2/3 E (Rational data sheets via dealers
+(E-144 notes))</td>
+<td>5.7</td>
+<td>62</td>
+<td>hot air 30 to 300 degC; steam only up to the cabin boiling point
+(84.5 degC at 56.5 kPa)</td>
+</tr>
+<tr class="even">
+<td>HOB-C1</td>
+<td>Induction hob, 2 zones, with griddle plate</td>
+<td>commercial 2-zone countertop induction hob, 2 x 3.5 kW (no specific
+model sourced yet [CL])</td>
+<td>7</td>
+<td>25</td>
+<td>pan temperature limit 200 degC (below cooking-oil smoke points);
+lids on; no free oil above 200 degC</td>
+</tr>
+<tr class="odd">
+<td>PC-C1-1</td>
+<td>Electric pressure cooker 15 L (1 of 2)</td>
+<td>KRD EPC15A 15 L, 2.0 kW (dealer listing (E-144 notes))</td>
+<td>2</td>
+<td>12</td>
+<td>regulate to 170 kPa absolute (113 kPa above the 56.5 kPa cabin) so
+food reaches about 115 degC, as on Earth [CL]; Earth units regulate
+gauge pressure and would reach only about 106 degC here</td>
+</tr>
+<tr class="even">
+<td>PC-C1-2</td>
+<td>Electric pressure cooker 15 L (2 of 2)</td>
+<td>KRD EPC15A 15 L, 2.0 kW (dealer listing (E-144 notes))</td>
+<td>2</td>
+<td>12</td>
+<td>regulate to 170 kPa absolute, as PC-C1-1 (about 115 degC)</td>
+</tr>
+<tr class="odd">
+<td>PL-C1</td>
+<td>Abrasive potato scrubber and peeler</td>
+<td>Sammic PI-10 (Sammic sheet (E-144 notes))</td>
+<td>0.55</td>
+<td>36</td>
+<td>1 min cycle keeps the skin (eaten with skin); rinse water 15 L per
+cycle to the grey-water loop [CL]</td>
+</tr>
+<tr class="even">
+<td>VP-C1</td>
+<td>Vegetable preparation machine</td>
+<td>Robot Coupe CL50 (Robot Coupe and dealer sheets (E-144 notes))</td>
+<td>0.55</td>
+<td>18</td>
+<td>2 mm disc for chips, 10 mm dice for roasting, 2 mm grater for
+gnocchi</td>
+</tr>
+<tr class="odd">
+<td>MX-C1</td>
+<td>Planetary mixer 20 quart</td>
+<td>Hobart HL200 (Hobart sheet and dealers (E-144 notes))</td>
+<td>0.96</td>
+<td>86</td>
+<td>dough hook for bread, flatbread, pasta and pizza; beater for mash
+and batters</td>
+</tr>
+<tr class="even">
+<td>BL-C1</td>
+<td>Cutter-mixer (bowl chopper)</td>
+<td>commercial 3 to 5 L cutter-mixer (no specific model sourced yet
+[CL])</td>
+<td>0.65</td>
+<td>12</td>
+<td>nut butter 3 min; dip 2 min</td>
+</tr>
+<tr class="odd">
+<td>DH-C1</td>
+<td>Food dehydrator 10 tray</td>
+<td>Excalibur EXC10EL (Excalibur sheet (E-144 notes))</td>
+<td>0.6</td>
+<td>16</td>
+<td>57 degC for 8 h [CL]</td>
+</tr>
+<tr class="even">
+<td>ML-C1</td>
+<td>Grain mill with sifter and flaking rolls (existing, in
+EN-C1-02)</td>
+<td>BVAD grind mill basis, 5.9 kg/h (BVAD Rev2 Table 4-53 via
+E-015)</td>
+<td>0.46</td>
+<td>69</td>
+<td>inerted, unoccupied while running (D-500, D-611)</td>
+</tr>
+<tr class="odd">
+<td>PS-C1</td>
+<td>Peanut sheller (hand crank)</td>
+<td>hand-crank roller sheller (no specific model sourced yet [CL])</td>
+<td>0</td>
+<td>8</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>HW-C1</td>
+<td>Hot water dispenser</td>
+<td>commercial 10 L hot water boiler (no specific model sourced yet
+[CL])</td>
+<td>3</td>
+<td>10</td>
+<td>holds 80 degC (water boils at 84.5 degC at cabin pressure)</td>
+</tr>
+<tr class="odd">
+<td>DW-C1</td>
+<td>Undercounter dishwasher, chemical sanitizing</td>
+<td>Hobart LXeC-3 (Hobart sheet (E-144 notes))</td>
+<td>1.8</td>
+<td>60</td>
+<td>chemical sanitizing (a hot-water 82 degC final rinse is not
+possible: water boils at 84.5 degC here); sanitizer must suit the
+water-recovery loop (open item)</td>
+</tr>
+<tr class="even">
+<td>SAN-C1</td>
+<td>Produce sanitizing sink and spinner</td>
+<td>two-bowl stainless sink and manual salad spinner (standard kitchen
+fit-out)</td>
+<td>0</td>
+<td>40</td>
+<td>3 L water per kg produce [CL]</td>
+</tr>
+<tr class="odd">
+<td>CS-C1</td>
+<td>Cold store (existing)</td>
+<td>E-015 refrigeration basis (E-015)</td>
+<td>1.725</td>
+<td>120</td>
+<td>1 to 4 degC; potatoes kept dark and cool separately</td>
+</tr>
+<tr class="even">
+<td>WT-C1</td>
+<td>Work tables (2) with scale SC-C1 and hand tools</td>
+<td>stainless work tables 1.2 x 0.7 m; bench scale; stainless knives;
+tortilla press; pasta roller (standard kitchen fit-out)</td>
+<td>0.01</td>
+<td>60</td>
+<td>cutting boards stainless or Test 1 passed (common polyethylene
+boards burn readily) [CL]</td>
+</tr>
+<tr class="odd">
+<td>BIN-R-C1</td>
+<td>Food waste bin to the residue loop</td>
+<td>closed stainless bin (standard fit-out)</td>
+<td>0</td>
+<td>8</td>
+<td>emptied daily to BR-C1 (D-500)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="totals-e-144-average-over-the-14-sol-menu">Totals (E-144,
+average over the 14-sol menu)</h2>
+<ul>
+<li>Energy 12.0 kWh per sol (average 0.49 kW); water 148.5 L per sol;
+crew 4.05 h per sol (most 5.12 h).</li>
+<li>Peak if every machine ran at once: 27.0 kW. Proposed galley power
+manager limit: 13.52 kW [CL]. D-200 currently allows 3.27 kW for the
+galley.</li>
+</ul>
+</body>
+</html>
