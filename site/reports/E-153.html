@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head><meta name="robots" content="noindex,nofollow">
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Christopher Blake Head, Navigator’s Log R&amp;D (run by Claude [CL]); protection approach decided by Christopher (DR-59)" />
+  <meta name="dcterms.date" content="2026-11-27" />
+  <title>E-153 report. Short-circuit currents and breaker coordination at 160 V dc (OI-98, part); DR-59</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<header id="title-block-header">
+<h1 class="title">E-153 report. Short-circuit currents and breaker
+coordination at 160 V dc (OI-98, part); DR-59</h1>
+<p class="author">Christopher Blake Head, Navigator’s Log R&amp;D (run
+by Claude [CL]); protection approach decided by Christopher (DR-59)</p>
+<p class="date">2026-11-27</p>
+</header>
+<h1 id="e-153-report">E-153 report</h1>
+<h2 id="plain-language-summary">Plain-language summary</h2>
+<ul>
+<li><strong>The breakers can break the worst short circuit.</strong> The
+worst short circuit is about 30,000 A, mostly from the two ride-through
+batteries. The breakers are rated 36,000 A and above; the main and bus
+breakers should be the stronger H version (85,000 A).</li>
+<li><strong>But the big breakers chosen in E-152 have no overload
+protection and no time delay.</strong> They only trip instantly on very
+large currents. So:
+<ul>
+<li>the main, bus and backup cables had no protection against a slow
+overload;</li>
+<li>a fault on one small feeder could also trip the bus feeder and the
+main, taking out far more than the faulty feeder.</li>
+</ul></li>
+<li><strong>You chose protection relays (DR-59).</strong> Current
+sensors and relays trip the big breakers through their shunt trips,
+adding overload protection and a time ladder:
+<ul>
+<li>the small feeder breaker trips at once;</li>
+<li>the bus feeders wait 0.1 s;</li>
+<li>the main waits 0.2 s;</li>
+<li>the converter station waits 0.4 s.</li>
+<li>So the nearest breaker clears the fault and the rest stay on.</li>
+</ul></li>
+<li><strong>One catch:</strong> with one reactor out, a fault on the
+main bus can be only a little above the main’s normal peak load. The
+main relay therefore also checks that the bus voltage has collapsed
+before it trips.</li>
+<li><strong>Small feeders:</strong> the four 500 A and 600 A feeder
+breakers must be ordered with their lowest magnetic trip setting. At the
+highest setting they might not trip fast on the weakest fault.</li>
+<li><strong>New sheet D-207</strong> shows all of this. <strong>New
+sheet D-005</strong> continues the hold register, which had filled
+D-003.</li>
+</ul>
+<h2 id="frozen-before-running">Frozen before running</h2>
+<p>FROZEN_HASHES_E153.txt holds the preregistration, inputs, the
+as-drawn cable runs and the script, hashed before the run. The same file
+holds the results and the post-hoc settings, labelled.</p>
+<h2 id="disclosure">Disclosure</h2>
+<ul>
+<li>The input values came from web searches before freezing: converter
+current limits, LFP cell resistance, and breaker ratings and trip
+settings.</li>
+<li>While searching I read the maker’s statement that MasterPact NW DC
+trip units are instantaneous only, with no time delay and no overload
+protection. That shaped rules R3 and R4, but no fault current was
+computed before freezing.</li>
+</ul>
+<h2 id="controls">Controls</h2>
+<ul>
+<li><strong>C1 hand check:</strong> 50 cells at 0.5 mOhm into a dead
+short at 160 V gives 6,400 A. The code gave 6,400.0 A. Pass.</li>
+<li><strong>C2 decoy:</strong> a 10 kA breaker on an essential bus fails
+R1 (the bus fault is 30.4 kA). Pass, as required.</li>
+</ul>
+<h2 id="results-as-preregistered">Results (as preregistered)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Location</th>
+<th>Maximum fault (A)</th>
+<th>Minimum fault (A)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MDP-01 bus</td>
+<td>30,330</td>
+<td>3,387</td>
+</tr>
+<tr class="even">
+<td>ESB-01 or ESB-02 bus</td>
+<td>30,381</td>
+<td>3,387</td>
+</tr>
+<tr class="odd">
+<td>Far end of any module feeder</td>
+<td>20,470 to 28,705</td>
+<td>3,387</td>
+</tr>
+<tr class="even">
+<td>Converter station alone</td>
+<td>4,582</td>
+<td>2,577</td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Rule</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R1 breaking capacity</td>
+<td>Pass everywhere. NW DC N: 30.3 of 35 kA, a thin margin. NSX DC: 30.4
+of 36 kA. NW DC H: 85 kA.</td>
+</tr>
+<tr class="even">
+<td>R2 fast trip</td>
+<td>NSX feeders up to 320 A pass. The six 500 A and 600 A feeders pass
+at the lowest magnetic setting and fail at the highest: they need 4,320
+A, but only 3,387 A is available. NW DC settings: bus feeders must trip
+at or below 2,071 A and the main at or below 1,790 A. The main’s own
+peak load is 2,217 A, so no instantaneous setting works for it.</td>
+</tr>
+<tr class="odd">
+<td>R3 selectivity</td>
+<td><strong>Fails.</strong> No setting window exists: a bus feeder must
+stay below 2,071 A to trip on its own bus, yet sit above about 19,500 A
+to ride through a feeder fault. The main needs below 1,790 A and above
+33,600 A.</td>
+</tr>
+<tr class="even">
+<td>R4 overload</td>
+<td><strong>Fails</strong> for the main, both bus feeders and both
+backup feeders. The NW DC trip unit has no overload function. The NSX
+feeders pass.</td>
+</tr>
+</tbody>
+</table>
+<p>By the decision rule, the failures went to Christopher. He chose
+protection relays (DR-59).</p>
+<h2 id="relay-settings-post-hoc-dr-59-not-preregistered">Relay settings
+(post hoc, DR-59; not preregistered)</h2>
+<p>These come from settings_e153.py, using these rules [CL]: - relay
+tolerance 10%; - pick-up at least 1.1 times peak load; - the minimum
+fault at least 1.2 times pick-up; - 0.1 s steps between levels.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Relay</th>
+<th>Breaker</th>
+<th>Overload pick-up (A)</th>
+<th>Short-time pick-up (A)</th>
+<th>Delay (s)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R-MDP-02, R-MDP-08</td>
+<td>bus feeders</td>
+<td>1,600</td>
+<td>1,725 (window 1,191 to 2,259)</td>
+<td>0.10</td>
+</tr>
+<tr class="even">
+<td>R-BKP-01, R-BKP-02</td>
+<td>backup feeders</td>
+<td>1,600</td>
+<td>1,571 (window 1,191 to 1,952)</td>
+<td>0.10</td>
+</tr>
+<tr class="odd">
+<td>R-MDP-01</td>
+<td>main</td>
+<td>4,000</td>
+<td>no current-only window: needs bus undervoltage</td>
+<td>0.20</td>
+</tr>
+<tr class="even">
+<td>Converter station</td>
+<td>all</td>
+<td>current limit</td>
+<td>trips after its limit</td>
+<td>0.40</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The backup-feeder window uses the station’s minimum as a stand-in,
+because the backup source is still held.</li>
+<li>Each NW breaker’s own instantaneous trip is set at its highest
+setting as a backup. To stay out of the time ladder it must sit above
+about 20 kA (bus feeders) and 34 kA (main). The setting range isn’t
+published, so that is a maker check (HOLD 130).</li>
+</ul>
+<h2 id="assumptions-and-limits">Assumptions and limits</h2>
+<ul>
+<li><strong>Battery:</strong> each ride-through unit is one string of 50
+LFP cells straight on its bus (worst case) [CL]. The battery size is
+still held (OI-128). Parallel strings would raise the faults.</li>
+<li><strong>Converters:</strong> limit at 1.5 to 2 times their rating,
+from published practice, not from the actual station design.</li>
+<li><strong>Fault types:</strong> bolted faults only. Arcing faults are
+smaller and are covered by the arc-fault detectors, whose settings are
+held.</li>
+<li><strong>Unearthed system:</strong> a single fault to structure draws
+almost no current. The insulation monitors catch it.</li>
+<li><strong>Not covered:</strong> the Mars habitat supply and the Earth
+twin feed (by others), and the backup source fault level.</li>
+</ul>
+<h2 id="drawings-rev-bv-45-sheets">Drawings (Rev BV, 45 sheets)</h2>
+<ul>
+<li><strong>D-207 (new):</strong>
+<ul>
+<li>fault currents, breaker duties and the fast-trip check;</li>
+<li>the relay settings and the time ladder;</li>
+<li>HOLD 129: relay product, current sensors and shunt-trip wiring;</li>
+<li>HOLD 130: breaker short-time withstand and top instantaneous
+setting, from the maker;</li>
+<li>HOLD 131: converter station trip delay.</li>
+</ul></li>
+<li><strong>D-005 (new):</strong>
+<ul>
+<li>continues the D-003 hold register with the same numbering, and lists
+the open items;</li>
+<li>D-003’s two columns hold up to 132 holds, so later holds flow onto
+D-005.</li>
+</ul></li>
+<li><strong>D-200:</strong> points to D-207.</li>
+<li><strong>The hold checker now reads D-003 and D-005
+together.</strong> Same rule; it gives the same verdict on Rev BU.</li>
+</ul>
+<p><strong>Every check passes:</strong> - drawing checks D1 to D20, the
+frame check and hold uniqueness (131 holds); - galley checks; - harvest
+checks F1 to F8.</p>
+<p>Package sha256
+7e6b79f4ca78b06c1837aec04ece62ca1a1f8708ee0638f5bf26564d2aee116a.</p>
+<h2 id="still-open-on-oi-98">Still open on OI-98</h2>
+<ul>
+<li>The relay product and wiring (HOLD 129), and the maker’s breaker
+checks (HOLD 130).</li>
+<li>The station trip delay (HOLD 131).</li>
+<li>The ride-through battery size (OI-128), which sets the top fault
+level.</li>
+<li>Grounding and the arc-fault settings.</li>
+<li>The thin-air tests, aluminium joints, bus duct option and spine
+services check.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Schneider Electric, MasterPact NW DC catalogue, MicroLogic DC1.0
+trip unit:
+https://www.productinfo.schneider-electric.com/0613ct0501mp/0613ct0501-masterpact-nw-dc-catalog/0613CT0501%20MasterPact%20NW%20DC%20Catalog/English/0613CT0501%20(bookmap)_0000337376.xml/$/MicrologicDC1.0TripUnit-65F4EBA6</li>
+<li>Schneider Electric, ComPacT NSX DC user guide, TM-DC 3P/4P 250 to
+600 A:
+https://www.productinfo.schneider-electric.com/compactnsxdcuserguide/doca0186-compact-nsx-dc-user-guide/English/BM_DOCA0186%20ComPacT%20NSX%20DC%20User%20Guide_0000555023.xml/$/TPC_VTINTL_DC_TM_DC3Pand4PCBs_250_600A_354b1ab7_T000207844</li>
+<li>MasterPact NT/NW catalogue extract (NW DC N 35 kA, H 85 kA at 500 V
+dc):
+https://www.ple.vn/images/virtuemart/datasheet/16200-schneider-acbnt-nw.pdf</li>
+<li>Converter current limit about 1.5 to 2 times: US patent 12009741,
+https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12009741
+; drive limit about 1.8 times:
+https://www.se.com/ph/en/faqs/FA234114</li>
+<li>LFP cell resistance: Power-Sonic PSL-FP 100 Ah,
+https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8510/PSL_FP_IFP36130200EC_Data_Sheet-1952450.pdf
+; 100 to 314 Ah class 0.25 mOhm,
+https://www.enfsolar.com/pv/storage-system-datasheet/14337 ; 66 Ah class
+1 mOhm,
+https://cdn.shopify.com/s/files/1/0255/2748/4487/files/BT-CATL30135220-F66_Specs_Sheet.pdf</li>
+</ul>
+<h2 id="maturity">Maturity</h2>
+<p>One look, desk study, bolted faults only.</p>
+<p>AI safety gate not passed; human review required (DR-25).</p>
+</body>
+</html>
