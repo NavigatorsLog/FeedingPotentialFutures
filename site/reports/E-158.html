@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head><meta name="robots" content="noindex,nofollow">
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Christopher Blake Head, Navigator’s Log R&amp;D (run by Claude [CL])" />
+  <meta name="dcterms.date" content="2026-11-27" />
+  <title>E-158 report. A flight-style build for the switchboards (HOLD 135, part)</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<header id="title-block-header">
+<h1 class="title">E-158 report. A flight-style build for the
+switchboards (HOLD 135, part)</h1>
+<p class="author">Christopher Blake Head, Navigator’s Log R&amp;D (run
+by Claude [CL])</p>
+<p class="date">2026-11-27</p>
+</header>
+<h1 id="e-158-report">E-158 report</h1>
+<h2 id="plain-language-summary">Plain-language summary</h2>
+<ul>
+<li><strong>The switchboards drop from 6.4 t to about 3.1 t.</strong> I
+built them up from parts instead of using Earth cabinet weights:
+<ul>
+<li>the real circuit breakers, at catalog weights;</li>
+<li>aluminium busbars;</li>
+<li>a thin aluminium box with an inner frame.</li>
+</ul>
+The parts come to 2.4 t, and I added 30% for growth, as early designs
+always gain weight.</li>
+<li><strong>The mass totals fall by 3.3 t:</strong> Moon about 197.7 t,
+Mars about 205.3 t.</li>
+<li><strong>Most of the weight is the big breakers.</strong> Each of the
+eleven breakers rated 1,600 A or more weighs about 116 kg. Together they
+make up about 53% of the parts. A lighter breaker or solid-state switch
+for those positions is where the next saving would come from.</li>
+<li><strong>The method was checked against a real cabinet.</strong>
+Built the same way in steel and copper, the main board comes to 1,299
+kg, against 1,532 kg for a real industrial board of that length. That is
+close (0.85), so the method resembles real hardware.</li>
+<li><strong>The other estimate is heavier.</strong> Scaling the ISS’s
+main switching boxes by power gives about 5.1 t. Those are outdoor space
+units with heavy armoured cases, sized for growth. So 3.1 t is well
+inside my “too good to be true” line (a quarter of 5.1 t is 1.3 t).</li>
+<li><strong>HOLD 135 is narrowed.</strong> It now covers lighter
+converters and battery packs, and a maker check of this switchboard
+build.</li>
+</ul>
+<h2 id="frozen-before-running">Frozen before running</h2>
+<p>FROZEN_HASHES_E158.txt holds the preregistration, the inputs and the
+script.</p>
+<h2 id="disclosure">Disclosure</h2>
+<ul>
+<li>I estimated the result roughly (about 2.4 t before the allowance)
+before freezing.</li>
+<li>My choices [CL]:
+<ul>
+<li>the 30% allowance;</li>
+<li>the busbar current density (1.0 A per mm2);</li>
+<li>the 2 mm skin;</li>
+<li>a frame equal to the skin;</li>
+<li>branch breaker counts;</li>
+<li>the quarter line in R3;</li>
+<li>modelling each transfer switch as two 1,600 A breakers;</li>
+<li>using the 1,600 A breaker weight for every breaker between 630 and
+1,600 A.</li>
+</ul></li>
+</ul>
+<h2 id="results">Results</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Board</th>
+<th>Breakers (kg)</th>
+<th>Bus (kg)</th>
+<th>Skin + frame (kg)</th>
+<th>Total (kg)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MDP-01</td>
+<td>371.4</td>
+<td>49.9</td>
+<td>209.8</td>
+<td>631.0</td>
+</tr>
+<tr class="even">
+<td>ESB-01</td>
+<td>365.2</td>
+<td>14.0</td>
+<td>143.2</td>
+<td>522.4</td>
+</tr>
+<tr class="odd">
+<td>ESB-02</td>
+<td>365.2</td>
+<td>14.0</td>
+<td>143.2</td>
+<td>522.4</td>
+</tr>
+<tr class="even">
+<td>PNL-G1</td>
+<td>27.2</td>
+<td>1.9</td>
+<td>74.2</td>
+<td>103.3</td>
+</tr>
+<tr class="odd">
+<td>PNL-G2</td>
+<td>23.4</td>
+<td>1.8</td>
+<td>74.2</td>
+<td>99.3</td>
+</tr>
+<tr class="even">
+<td>PNL-G3</td>
+<td>144.6</td>
+<td>4.3</td>
+<td>74.2</td>
+<td>223.0</td>
+</tr>
+<tr class="odd">
+<td>PNL-G4</td>
+<td>144.6</td>
+<td>4.4</td>
+<td>74.2</td>
+<td>223.2</td>
+</tr>
+<tr class="even">
+<td>PNL-C1</td>
+<td>9.8</td>
+<td>0.6</td>
+<td>74.2</td>
+<td>84.5</td>
+</tr>
+<tr class="odd">
+<td><strong>Total (Look A)</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>2,409.1</strong></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Rule</th>
+<th>Result</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R1 Carried value</td>
+<td>2,409 x 1.3 = 3,132 kg</td>
+<td>Carried</td>
+</tr>
+<tr class="even">
+<td>R2 Below the 6,389 kg stand-in</td>
+<td>yes</td>
+<td>Pass</td>
+</tr>
+<tr class="odd">
+<td>R3 ISS cross-check</td>
+<td>5.25 kg/kW, so 5,111 kg; the quarter line is 1,278 kg</td>
+<td>No flag</td>
+</tr>
+<tr class="even">
+<td>R4 Enclosure and frame share</td>
+<td>36%</td>
+<td>No flag (limit 60%)</td>
+</tr>
+<tr class="odd">
+<td>R5 Totals</td>
+<td>-3.26 t: Moon 197.7 t, Mars 205.3 t</td>
+<td>Reported</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Control C1 pass:</strong> the industrial-materials build of
+MDP-01 is 1,299 kg. The GE figure is 1,532 kg, so the ratio is 0.85,
+inside the 0.5 to 2 band.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>One look plus a crude cross-check, desk study.</li>
+<li><strong>Catalog weights are for ac molded-case breakers.</strong>
+The dc versions of the same frames are similar but not confirmed.</li>
+<li><strong>Arc-flash barriers, cable entries, meters and relays are not
+counted.</strong> The relays are from DR-59; the 30% allowance is meant
+to cover these.</li>
+<li><strong>The ISS figure is not a fair like-for-like:</strong>
+<ul>
+<li>ISS boxes are outdoor space units with armoured cases;</li>
+<li>the 76 kW station load understates their design rating.</li>
+</ul>
+It is used only as an outer bound.</li>
+</ul>
+<h2 id="drawings-rev-cb-45-sheets">Drawings (Rev CB, 45 sheets)</h2>
+<p>D-205 changes: - the switchboard row now reads 3,132 kg (E-158); -
+the cost table now runs from 158.8 t to 197.7 t (Moon) and 205.3 t
+(Mars), one line per step; - note 8 is updated; - HOLD 135 is
+narrowed.</p>
+<p><strong>Every check passes:</strong> - drawing checks D1 to D20; -
+the frame check; - hold uniqueness (135 holds); - the galley check; -
+harvest checks F1 to F8.</p>
+<p>Package sha256
+88d1dac213a0a380a3e69d1268966ffe3578e4a277c1008b44b48b6533816ff3.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>ComPacT NSX250F 3P, net 2.4 kg:
+https://clipsal.com/products/circuit-protection/compact/circuit-breaker-compact-nsx250f-36ka-415vac-tmd-trip-unit-250a-3-poles-3d-lv431630</li>
+<li>ComPacT NSX630 3P, net 6.2 kg:
+https://assets.cef.co.uk/downloads/pdg/schneider_c63f32d630_datasheet/schneider_c63f32d630_datasheet.pdf</li>
+<li>ISS ORU weights (MBSU 220 lb x 4):
+https://reference.org/facts/Orbit-replaceable_unit/Bm9IYuRx</li>
+<li>NASA/TM-2000-210209, ISS Electric Power System (76 kW continuous):
+https://corpora.tika.apache.org/base/docs/govdocs1/175/175374.pdf</li>
+<li>NASA, ORU enclosures 40 to 60% of ORU mass:
+https://ntrs.nasa.gov/api/citations/20170001302/downloads/20170001302.pdf</li>
+<li>AIAA S-120 growth allowances compared (ICEAA 2016):
+https://www.iceaaonline.com/wp-content/uploads/2016/10/SS01-ppt-MacKenzie-Sattelite-Mass-Growth.pdf</li>
+</ul>
+<h2 id="maturity">Maturity</h2>
+<p>One look, desk study.</p>
+<p>AI safety gate not passed; human review required (DR-25).</p>
+</body>
+</html>
