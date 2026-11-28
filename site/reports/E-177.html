@@ -1,0 +1,75 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-177 Commons loads and feeders</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-177. Commons module loads and feeders (HOLDs 18, 19, 24), decided as DR-67</h1>
+<p>Mars to Table (Feeding Potential Futures). Christopher Blake Head, Navigator's Log R&amp;D. 2026-11-28.</p>
+<p><b>AI safety gate not passed; human review required (DR-25).</b> Items marked [CL] are Claude's choices.</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li>The commons module's power figure (4.92 kW) covered only the galley share, the residue loop and the mushroom room. Its room fan, controller, lighting, grain mill and the mill's dust fan had never been rated.</li>
+<li>They add about 2.3 kW:
+<ul>
+<li>1.0 kW that must keep running in an emergency (fan and controller);</li>
+<li>1.3 kW that does not (mill, dust fan, lights).</li>
+</ul></li>
+<li><b>Emergency feeders:</b> the commons emergency feeders, drawn but never sized, need only 15 A each with small 4 AWG aluminium cable. The main commons feeder grows from 150 to 175 A.</li>
+<li><b>Load-shed tiers:</b> the commons is never shed, so the extra load lowers crop light when a reactor is out. Christopher chose to let the mill and its dust fan pause with the lights (DR-67). With one reactor out, light is about 90.0% on the Moon. The load-shed plan is now v7.</li>
+<li>The emergency load stays well inside the commons margin already in the emergency radiator sizing (1.0 of 4.92 kW).</li>
+</ul>
+
+<h2>Frame</h2>
+<ul>
+<li><b>Instruments:</b>
+<ul>
+<li>load estimates from stated bases [CL];</li>
+<li>the frozen E-151 aluminium sizing function with as-drawn lengths;</li>
+<li>the frozen E-162/E-173 tier method.</li>
+</ul></li>
+<li><b>Control C1:</b> E-151 sizing reproduces E-C1-01 at 15.2 kW, 150 A, 1 x 4/0. Pass.</li>
+<li><b>Flag rule:</b> 0.5 points of one-out light (E-162).</li>
+</ul>
+
+<h2>Results</h2>
+<p><b>R1 (loads):</b></p>
+<ul>
+<li>Lighting 0.61 kW. Room fan FN-C1-02 0.92 kW. Dust fan FN-C1-03 0.25 kW. Mill ML-C1 0.46 kW. Controller 0.10 kW.</li>
+<li>Normal 1.32 kW, essential 1.02 kW, total 2.34 kW.</li>
+</ul>
+<table border="1" cellpadding="4">
+<tr><th>Feeder</th><th>Load (kW)</th><th>Current (A)</th><th>Breaker (A)</th><th>Aluminium conductor</th><th>Route (m)</th><th>Voltage drop (%)</th><th>Mass (kg)</th></tr>
+<tr><td>E-C1-01 (MDP-01)</td><td>17.51</td><td>115</td><td>175</td><td>1 x 300 kcmil</td><td>8.6</td><td>0.28</td><td>8.8</td></tr>
+<tr><td>E-C1-02 (ESB-01)</td><td>1.02</td><td>7</td><td>15</td><td>1 x 4 AWG</td><td>8.6</td><td>0.12</td><td>1.2</td></tr>
+<tr><td>E-C1-03 (ESB-02)</td><td>1.02</td><td>7</td><td>15</td><td>1 x 4 AWG</td><td>29.5</td><td>0.40</td><td>4.2</td></tr>
+</table>
+<p><b>R3 (tiers, on top of E-173):</b> flagged in both cases.</p>
+<ul>
+<li>All commons never shed: one-out light 89.6% Moon (drop 1.04 points), 89.5% Mars.</li>
+<li>Mill and dust fan shed: 90.0% Moon (drop 0.73 points), 89.8% Mars.</li>
+<li>One unit left: about 166 days either way.</li>
+</ul>
+<p><b>Decision (DR-67):</b> shed the mill and dust fan. Full tiers, Moon: 100 / 90.0 / 52.6 / 15.2 / 0%. Reserve: none needed / 1,406 / 298 / 166 / 141 days.</p>
+<p><b>R4:</b> essential 1.02 kW, inside the 4.92 kW commons margin. Pass.</p>
+
+<h2>What changed on the drawings (Rev CT)</h2>
+<ul>
+<li><b>D-200:</b>
+<ul>
+<li>HOLDs 18 and 19 resolved.</li>
+<li>The PNL-C1 essential line shows 1.02 kW.</li>
+<li>The note now gives the commons additions and DR-67.</li>
+</ul></li>
+<li><b>D-210:</b> HOLD 24 resolved, pointing to D-205.</li>
+<li><b>D-205:</b> E-C1-01 row updated; new rows for E-C1-02 and E-C1-03.</li>
+<li>All checks pass: D1 to D20, frame, hold register (143), galley and harvest.</li>
+<li>Package Rev CT (46 sheets), sha256 1821998855a53f03ef26e7c05e172015c27f11a969a1a19405d84b690e11b289.</li>
+</ul>
+
+<h2>Disclosures</h2>
+<ul>
+<li><b>Load bases are assumptions [CL].</b> The commons heat-removal coil is not sized.</li>
+<li><b>Cold store CS-C1</b> is assumed to sit inside the galley share.</li>
+<li><b>The full tier table for the plan was tabulated after the decision</b>, using the same frozen method (e177_tiers_for_plan.py, hashed and labelled).</li>
+<li><b>Load-shed plan v7 keeps the v6 table body.</b> A new table at the top supersedes its light and reserve columns.</li>
+<li><b>Maturity:</b> one look, desk study.</li>
+</ul>
+<p>AI safety gate not passed; human review required (DR-25).</p>
+</body></html>
