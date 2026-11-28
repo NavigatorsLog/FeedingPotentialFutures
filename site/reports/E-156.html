@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head><meta name="robots" content="noindex,nofollow">
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Christopher Blake Head, Navigator’s Log R&amp;D (run by Claude [CL])" />
+  <meta name="dcterms.date" content="2026-11-27" />
+  <title>E-156 report. Electrical hardware and losses in the mass budget (ESM)</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<header id="title-block-header">
+<h1 class="title">E-156 report. Electrical hardware and losses in the
+mass budget (ESM)</h1>
+<p class="author">Christopher Blake Head, Navigator’s Log R&amp;D (run
+by Claude [CL])</p>
+<p class="date">2026-11-27</p>
+</header>
+<h1 id="e-156-report">E-156 report</h1>
+<h2 id="plain-language-summary">Plain-language summary</h2>
+<ul>
+<li><strong>The wiring, switchboards and batteries we designed today
+weigh about 16 t, and the cost model had never counted them.</strong>
+The model charges power at a flat rate per kilowatt, which covers the
+reactors. Nothing in it paid for:
+<ul>
+<li>the 3 km cables;</li>
+<li>the converter station;</li>
+<li>the switchboards;</li>
+<li>the converters;</li>
+<li>the backup batteries.</li>
+</ul></li>
+<li><strong>Losses cost too.</strong> Power lost on the way to the loads
+has to be generated and its heat removed. That adds about 5.6 t of
+equivalent mass.</li>
+<li><strong>The total rises from 158.8 t to 180.4 t on the Moon (+21.6
+t, 13.6%).</strong> Mars: +23.2 t. Counting only the parts inside the
+base: +12.5 t.</li>
+<li><strong>The biggest piece is a stand-in.</strong> The switchboards
+are 6.4 t using Earth-built steel cabinet weights. Flight-weight parts
+should be much lighter, but none are sized yet (new HOLD 135). At half
+that weight, the total added falls to about 18.4 t.</li>
+<li><strong>One reactor out now dims the crop lights to about 91%, not
+95%.</strong> E-136 counted every loss up to the base, but not the
+converters inside it. It stays above my 90% flag line, but only just.
+With less efficient converters (95%), it would be 88%.</li>
+<li><strong>A bigger gap, flagged for your decision:</strong> the four
+100 kW reactors probably weigh about 44 t, using the figure NASA’s own
+baseline document quotes. The cost model charges about 20.7 t for power.
+That is a gap of about 23 t, not added to the total yet (OI-253).</li>
+</ul>
+<h2 id="frozen-before-running">Frozen before running</h2>
+<p>FROZEN_HASHES_E156.txt holds: - the preregistration; - the inputs; -
+the script; - the E-151 cable runs; - the E-136 inputs and results.</p>
+<p>The script crashed on its first run with a variable-unpacking error,
+before producing any result. I fixed that one line; no rule, input or
+threshold changed. The crashed copy and the fixed script’s new hash are
+kept beside the originals.</p>
+<h2 id="disclosure">Disclosure</h2>
+<ul>
+<li><strong>What I saw before freezing:</strong>
+<ul>
+<li>the item masses, all published in E-091 to E-155;</li>
+<li>the BVAD wording on power distribution;</li>
+<li>NASA’s 40 kWe fission mass table.</li>
+</ul></li>
+<li><strong>Rough estimate before freezing:</strong> I estimated
+mentally that the added total would be about 20 t and the reactor fleet
+about twice the power charge. The 5% carry threshold and the 1.10 fleet
+threshold were set after that look. Both are marked [CL].</li>
+</ul>
+<h2 id="method">Method</h2>
+<ul>
+<li><strong>Cost model:</strong> the BVAD surface factors used since
+E-005:
+<ul>
+<li>Moon: 76 kg per kW of power and 102 kg per kW of heat;</li>
+<li>Mars: 87 and 146.</li>
+</ul></li>
+<li><strong>Boundary [CL]:</strong> the power factor covers the reactors
+up to their output terminals; everything after that is added. NASA’s 40
+kWe reference mass table lists:
+<ul>
+<li>reactor 1,440 kg;</li>
+<li>power conversion 411 kg;</li>
+<li>heat rejection 767 kg;</li>
+<li>power management and distribution module 1,071 kg;</li>
+<li>shield 2,080 kg;</li>
+<li>structure 51 kg;</li>
+<li>total 5,820 kg.</li>
+</ul>
+It lists no transmission cable and no distribution on the user side.
+BVAD says these masses are often accounted for in the power factor, but
+gives no figure. A lenient variant counts only what is inside the
+base.</li>
+<li><strong>Unit masses:</strong>
+<ul>
+<li>converters at 1.82 kg per kW: a TDK-Lambda 11 kW, 150 to 300 V
+bidirectional unit is 20 kg;</li>
+<li>switchboards at 664 kg per metre of lineup: a GE single 30 in
+section is about 1,115 lb, industrial steel.</li>
+</ul></li>
+<li><strong>Losses:</strong>
+<ul>
+<li>panel converters at 97.5%, the same figure E-136 used;</li>
+<li>base cable losses from the E-151 as-drawn runs (0.8%);</li>
+<li>the reactor-to-base chain at 91.6% (E-136).</li>
+</ul></li>
+</ul>
+<h2 id="results-moon">Results (Moon)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Mass (kg)</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ride-through battery packs (2)</td>
+<td>2,106</td>
+<td>E-154</td>
+</tr>
+<tr class="even">
+<td>Ride-through converters (2 x 150 kW)</td>
+<td>544</td>
+<td>E-156</td>
+</tr>
+<tr class="odd">
+<td>Panel converters (337 kW)</td>
+<td>613</td>
+<td>E-156</td>
+</tr>
+<tr class="even">
+<td>Feeder cable, aluminium</td>
+<td>1,177</td>
+<td>E-151</td>
+</tr>
+<tr class="odd">
+<td>Switchboards, 9.6 m of lineup (industrial stand-in)</td>
+<td>6,389</td>
+<td>E-156</td>
+</tr>
+<tr class="even">
+<td>Bonding straps, 7 hatches</td>
+<td>14</td>
+<td>E-155</td>
+</tr>
+<tr class="odd">
+<td>Transmission cable, four units</td>
+<td>4,438</td>
+<td>E-136</td>
+</tr>
+<tr class="even">
+<td>Base converter station (stand-in, HOLD 108)</td>
+<td>697</td>
+<td>E-156</td>
+</tr>
+<tr class="odd">
+<td><strong>Total hardware</strong></td>
+<td><strong>15,978</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Rule</th>
+<th>Result</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R1 Hardware</td>
+<td>16.0 t (B2); 10.8 t inside the base only (B1)</td>
+<td>Reported</td>
+</tr>
+<tr class="even">
+<td>R2 Losses</td>
+<td>281.9 kW at the 160 V bus and 307.8 kW at the reactor terminals, for
+272.7 kW of load. Extra generation 2.7 t; extra heat rejection 2.9
+t</td>
+<td>Reported</td>
+</tr>
+<tr class="odd">
+<td>R3 Carry</td>
+<td>Added 21.6 t, above the 7.9 t line (5%)</td>
+<td><strong>Carried: total 180.4 t. Flight-weight hold 135 opened; to
+Christopher</strong></td>
+</tr>
+<tr class="even">
+<td>R4 One unit out</td>
+<td>Crop light 94.9% becomes 91.1%. Two out: 53.7%. One left: 16.3%</td>
+<td>Pass (above 90%), thin</td>
+</tr>
+<tr class="odd">
+<td>R5 Fleet</td>
+<td>4 x 11,000 kg = 44.0 t against a 20.7 t power charge (ratio
+2.12)</td>
+<td><strong>FLAG: decision OI-253</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Both bodies and both boundaries (t ESM added):</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>B2 (headline)</th>
+<th>B1 (base interior only)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Moon</td>
+<td>21.6 (total 180.4)</td>
+<td>12.5 (total 171.3)</td>
+</tr>
+<tr class="even">
+<td>Mars</td>
+<td>23.2 (total 182.0)</td>
+<td>13.0 (total 171.8)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sensitivity (Moon, B2, t added):</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Case</th>
+<th>t added</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Switchboards at half weight</td>
+<td>18.4</td>
+</tr>
+<tr class="even">
+<td>Converters at 1.06 kg/kW</td>
+<td>20.8</td>
+</tr>
+<tr class="odd">
+<td>Panel converters at 95%</td>
+<td>23.0</td>
+</tr>
+<tr class="even">
+<td>Both lighter cases together</td>
+<td>17.6</td>
+</tr>
+</tbody>
+</table>
+<h2 id="controls">Controls</h2>
+<ul>
+<li><strong>C1 pass:</strong> with every item and loss set to zero, the
+model returns exactly 158.8 t.</li>
+<li><strong>C2 decoy pass:</strong> swapping in E-150’s copper feeders
+raises the hardware by exactly 1,338.1 kg, reproducing the E-150
+aluminium saving.</li>
+<li><strong>C3 pass:</strong> the ride-through pack is 12.5 kg per kWh,
+heavier than BVAD’s 5.9 kg per kWh lithium-ion figure. That is as
+expected for a pack sized for power, not energy.</li>
+</ul>
+<h2 id="what-this-means">What this means</h2>
+<ul>
+<li><strong>Real hardware is heavier than the model assumed.</strong>
+This is the same pattern as E-121, where the sized shells came out
+heavier than the volume factor. The design has grown real hardware the
+flat factors did not see.</li>
+<li><strong>Where the weight is:</strong>
+<ul>
+<li>the transmission cable, 4.4 t, is solid: it was sized in E-136;</li>
+<li>the switchboards, 6.4 t, are the softest number: steel cabinets
+built for Earth.</li>
+</ul></li>
+<li><strong>The reactor fleet question is bigger than all of
+this.</strong> If the four units are charged at BVAD’s own Cataldo
+scaling, the total would gain another 23.3 t on the Moon.</li>
+<li><strong>Two fair readings of the fleet charge:</strong>
+<ul>
+<li>the per-kW factor charges the food system for its share of a shared
+power plant;</li>
+<li>the fourth unit (DR-31) was added for the food system’s own
+redundancy.</li>
+</ul>
+That is a judgment for Christopher (OI-253).</li>
+</ul>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>One look, desk study.</li>
+<li><strong>Stand-ins and assumptions:</strong>
+<ul>
+<li>switchboard and converter masses are Earth-built stand-ins;</li>
+<li>the base station uses a converter factor, not a transformer and
+rectifier design;</li>
+<li>module panels use a full distribution section each [CL].</li>
+</ul></li>
+<li><strong>Not counted:</strong>
+<ul>
+<li>insulation monitors;</li>
+<li>relays;</li>
+<li>control wiring;</li>
+<li>cable trays;</li>
+<li>spares;</li>
+<li>crew time.</li>
+</ul></li>
+<li><strong>Not charged:</strong>
+<ul>
+<li>no extra pressurized volume: boards sit in vessel volume that is
+already charged;</li>
+<li>the battery bays outside the shell (HOLD 133).</li>
+</ul></li>
+<li><strong>Out of date:</strong> Moon load-shed plan v2 quotes 95% with
+one unit out. It needs the 91% figure at its next revision.</li>
+</ul>
+<h2 id="drawings-rev-by-45-sheets">Drawings (Rev BY, 45 sheets)</h2>
+<ul>
+<li><strong>D-205:</strong> new tables “Electrical mass” and “Electrical
+cost”, note 8, and HOLD 135.</li>
+<li><strong>D-201, D-203, D-204:</strong> one unit out now reads about
+91% (E-156).</li>
+</ul>
+<p><strong>Every check passes:</strong> - drawing checks D1 to D20, the
+frame check and hold uniqueness (135 holds); - galley checks; - harvest
+checks F1 to F8.</p>
+<p>Package sha256
+cc0a33599374f39d111f03c7d6cd11a0589d7c7adfa5e3d27b0148cca704f760.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>BVAD Rev2, NASA/TP-2015-218570: Tables 3-3, 3-4, 3-10, 3-16; Cataldo
+(2006) fission scaling in section 3.3 (project copy E030/src/bvad.pdf,
+February 2022 edition)</li>
+<li>NASA TM-2010-216772, Fission Surface Power System Initial Concept
+Definition, Table 3-2:
+https://ntrs.nasa.gov/api/citations/20100033102/downloads/20100033102.pdf</li>
+<li>TDK-Lambda EZA11K-320240 datasheet:
+https://www.farnell.com/datasheets/3785516.pdf</li>
+<li>ASTRI 50 kW battery converter:
+https://lvdct.astri.org/_files/ugd/bde40b_489c37412847406382efbfe5c275d0f6.pdf</li>
+<li>GE BuyLog section 10, switchboards:
+https://acomee.com.mx/catalogos/catalogosg/GENERAL-ELECTRIC%20BUYLOG%20SECTION%2010-%20Switchboards.pdf</li>
+</ul>
+<h2 id="maturity">Maturity</h2>
+<p>One look, desk study.</p>
+<p>AI safety gate not passed; human review required (DR-25).</p>
+</body>
+</html>
