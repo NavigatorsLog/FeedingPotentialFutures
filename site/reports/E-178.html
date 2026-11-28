@@ -1,0 +1,156 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-178 Non-lighting peaks, motor starting and heater cycling</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div><h1>E-178 report</h1>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>The question (HOLD 17):</strong> the power cables and breakers were sized on a generous allowance for each growth room's fans, pumps and heaters. Nobody had checked the short peaks: motors starting up, or every heater switching on at once.</li>
+<li><strong>The answer: everything fits, with room to spare.</strong></li>
+<li><strong>Running:</strong> the fans, pumps, heaters and controls, listed one by one, come to 14 to 23 kW per room. That is 42% to 71% of the allowance the cables were sized for.</li>
+<li><strong>One motor starting</strong> adds at most 175 A on a feeder. The breaker would only trip fast above 1,200 A.</li>
+<li><strong>A whole bus restarting at once</strong> after a power loss draws about 640 A. The relay that would trip it is set at 1,600 A.</li>
+<li><strong>All heaters switching on together</strong> is a 25.6 kW step, 9.3% of what the base makes with one reactor out. My limit was 10%.</li>
+<li><strong>One requirement goes on the drawings:</strong> every motor runs on a drive that holds its starting current to 180% of rated.</li>
+<li><strong>Two things did not go to plan, both reported:</strong></li>
+<li>My first run had a units mistake: every current came out near zero. The fix changed nothing else.</li>
+<li>The "should fail" decoy did not fail. Even old-style motors that draw six times their current at start would just fit on the bus: 1,412 A against 1,440 A. So the margin comes from the generous cable sizing, not from the soft-start rule. The rule takes the restart from 98% of the relay limit down to 45%.</li>
+<li><strong>HOLD 17 is resolved.</strong> Drawings are Rev CU. I also fixed a label on D-205: the small commons cable is 4 AWG, not "4 kcmil".</li>
+</ul>
+<h2>Frozen before running</h2>
+<p>FROZEN_HASHES_E178.txt holds the preregistration, the inputs and the script, hashed before the first run. It also holds:
+- run 1 and its results;
+- the one-line fix and run 2;
+- the post-hoc file;
+- the checker amendment.</p>
+<h2>Equipment basis (estimated, [CL] list)</h2>
+<table>
+<thead>
+<tr>
+<th>Room</th>
+<th>Running (kW)</th>
+<th>Allowance (kW)</th>
+<th>Share</th>
+<th>Largest motor (kW)</th>
+<th>Reheat heater (kW)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>15.1</td>
+<td>21.9</td>
+<td>69%</td>
+<td>2.1</td>
+<td>3.1</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>14.4</td>
+<td>20.2</td>
+<td>71%</td>
+<td>2.2</td>
+<td>2.4</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>23.4</td>
+<td>52.4</td>
+<td>45%</td>
+<td>4.1</td>
+<td>8.4</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>22.8</td>
+<td>55.0</td>
+<td>42%</td>
+<td>4.3</td>
+<td>8.9</td>
+</tr>
+</tbody>
+</table>
+<p>How the list was built:
+- Fans and reheat are scaled by transpiration from the E-009 adopted design: 5 K, 250 Pa, reheat of the dehumidified stream.
+- Pumps, canopy fans, UV-C and controls are scaled by lit area from E-008.
+- Each fan and each pump of a pair is rated for full flow.</p>
+<h2>Results (run 2, as preregistered)</h2>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Result</th>
+<th>Limit</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1 fan formula</td>
+<td>10.06 kW</td>
+<td>E-009 10.06 kW</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>K1 running vs allowance</td>
+<td>42% to 71%</td>
+<td>100%</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>K2 one motor starts, feeder</td>
+<td>106 to 175 A</td>
+<td>0.8 x magnetic trip, 1,200 to 1,440 A</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>K2 panel converter</td>
+<td>16 to 27 kW</td>
+<td>1.5 x rating, 69 to 172 kW</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>K3 whole bus restart, drives at 1.8x</td>
+<td>97.9 kW, 644 A</td>
+<td>1,440 A overload, 1,918 A short-time, 224 kW ride-through</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>C2 decoy, direct-on-line at 6x</td>
+<td>214.6 kW, 1,412 A</td>
+<td>same</td>
+<td><strong>passed; it should have failed</strong></td>
+</tr>
+<tr>
+<td>K4 all heaters together</td>
+<td>25.6 kW, 9.3%</td>
+<td>10% of 274.8 kW</td>
+<td>pass</td>
+</tr>
+</tbody>
+</table>
+<p><strong>By the decision rule (all K cases pass):</strong>
+- HOLD 17 is resolved.
+- D-200 gets the figures and the drive requirement.</p>
+<h2>What did not go to plan</h2>
+<ul>
+<li><strong>Run 1, units bug:</strong> currents were kW divided by volts, missing the factor of 1,000, so every current came out near 0 A. The decoy exposed it. Run 2 changes only those two lines; inputs, rules and limits are unchanged. Run 1 is kept.</li>
+<li><strong>C2 decoy did not fail:</strong> I predicted a 6x start would break the bus relay limit. It came in at 98% of it.</li>
+<li><strong>What this means:</strong> the check works, since it would fail above 6.16x (post hoc), but the bus has so much margin that the soft-start requirement is not what makes it pass.</li>
+<li>The essential buses were sized for the whole non-lighting allowance, about 2.4 times the bottom-up running load.</li>
+</ul>
+<h2>Post hoc (labelled, not preregistered)</h2>
+<p><strong>Heater step as a share of plant output, by units running:</strong>
+- four units: 7.0%;
+- three units: 9.3%;
+- two units: 14.0%;
+- one unit: 27.9%.</p>
+<p>With two or fewer units, a cheap control fix would keep the step small: offsetting the heater switching windows in CTL-Gn. I have not drawn it, because the preregistered rule tested one unit out only. It is a suggestion for review.</p>
+<h2>Disclosures</h2>
+<ul>
+<li><strong>The equipment list is my estimate [CL].</strong> It is scaled from a component model of an earlier, larger layout, not taken from supplier data.</li>
+<li><strong>UV-C and canopy fans</strong> are counted in the running load but are not yet drawn on the panels.</li>
+<li><strong>No compressors in the food system:</strong> heat goes to the habitat loop, which is by others. So compressor cycling is not in scope.</li>
+<li><strong>While scoping</strong> I estimated rough sizes in my head before freezing.</li>
+<li><strong>Checker amendment (D12):</strong> a two-letter revision code such as "CU" is exempt only where it appears as the revision itself. Earlier codes had passed only because they also happened to be abbreviations. With the amendment, Rev CT still passes. The amendment is hashed in CHECKER_AMENDMENT_E178.txt.</li>
+<li><strong>D-205 label fix:</strong> the E-177 conductor rows printed "1 x 4 kcmil". The size is 4 AWG; kcmil sizes start at 250.</li>
+</ul>
+<h2>Maturity</h2>
+<p>One look, desk study, estimated equipment list.</p>
+<p>AI safety gate not passed; human review required (DR-25).</p></body></html>
