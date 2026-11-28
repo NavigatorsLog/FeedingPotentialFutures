@@ -1,0 +1,64 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-172 TCS-EM loop sizing</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-172. Emergency loop sizing and the outside-loop mass (HOLD 139)</h1>
+<p>Mars to Table (Feeding Potential Futures). Christopher Blake Head, Navigator's Log R&amp;D. 2026-11-28.</p>
+<p><b>AI safety gate not passed; human review required (DR-25).</b> Items marked [CL] are Claude's choices.</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li>I sized both halves of the emergency cooling loop chosen in DR-65 for the full survival heat, 48.4 kW: the rooms plus the hallway coolers.</li>
+<li><b>Inside half (glycol/water):</b> 1.38 kg/s in 32 mm pipe, cooled from 25 to 15 degC. The pump needs about 0.5 kW at full duty.</li>
+<li><b>Outside half (HFE-type):</b> 3.97 kg/s in 40 mm pipe, warmed from 12 to 22 degC. That averages 17 degC in the radiator, which is the temperature the radiator was sized for. The pump needs about 1.2 kW.</li>
+<li>The heat exchanger between them works on a 3 degC difference at both ends.</li>
+<li><b>The outside half adds about 0.4 t:</b> roughly 0.3 t of fluid and 0.1 t of hardware. Totals are now 200.0 t on the Moon and 207.8 t on Mars.</li>
+<li>The inside hallway pipes come out one size larger than assumed in E-169 (32 mm, not 25 mm). The hallway still fits, at about 0.29 of 0.79 m2.</li>
+<li>HOLD 139 is closed. Choosing the actual exchanger is now a maker item, HOLD 141.</li>
+</ul>
+
+<h2>Frame</h2>
+<ul>
+<li><b>Instrument:</b> energy balance, pipe sizing at a 2 m/s limit, and Darcy pressure drop with Blasius friction. Pressure drop allowances for fittings, exchanger, coils and valves are [CL]. Inputs frozen and hashed first.</li>
+<li><b>Control C1:</b> the outside-loop mean radiator temperature must match the E-064 panel basis (290 K). Result 290.15 K, pass.</li>
+</ul>
+
+<h2>Results</h2>
+<table border="1" cellpadding="4">
+<tr><th></th><th>Inside (glycol/water)</th><th>Outside (HFE-type)</th></tr>
+<tr><td>Temperatures (degC)</td><td>25 in, 15 out</td><td>12 in, 22 out</td></tr>
+<tr><td>Flow</td><td>1.38 kg/s (4.8 m3/h)</td><td>3.97 kg/s (10.0 m3/h)</td></tr>
+<tr><td>Pipe, velocity</td><td>DN32, 1.22 m/s</td><td>DN40, 1.90 m/s</td></tr>
+<tr><td>Friction</td><td>702 Pa/m (Re 7,900)</td><td>1,025 Pa/m (Re 117,000)</td></tr>
+<tr><td>Pump head</td><td>191 kPa</td><td>212 kPa</td></tr>
+<tr><td>Pump power at full duty (efficiency 0.5)</td><td>0.51 kW</td><td>1.18 kW</td></tr>
+</table>
+
+<p><b>R3 (exchanger HX-EM-01):</b> counterflow with a 3 K mean difference, so the conductance needed is 16.1 kW/K at 48.4 kW.</p>
+
+<p><b>R4 (outside-loop mass):</b></p>
+<ul>
+<li>Fluid: 165 to 210 L, which is 236 to 300 kg, depending on radiator area.</li>
+<li>Hardware: 107 kg. That is the larger stand-in exchanger (52 kg), two pumps and a tank, times 1.3.</li>
+<li>Larger case 0.407 t. Moon 199.6 to 200.0 t; Mars 207.4 to 207.8 t.</li>
+</ul>
+
+<p><b>R5 (spine space):</b> the inside headers at DN32 add 0.068 m2 instead of 0.056 m2. SP1 needs 0.293 of 0.787 m2. Pass.</p>
+
+<h2>What changed on the drawings (Rev CO)</h2>
+<ul>
+<li><b>D-331:</b> "Loop sizing (E-172)" table. HOLD 139 resolved. New HOLD 141: "Interface exchanger HX-EM-01 maker selection (duty and conductance on D-331)".</li>
+<li><b>D-205:</b> row "Emergency loop outside half (E-172) 0.4 t". Totals 200.0 and 207.8 t.</li>
+<li><b>D-206:</b> space note now says 0.29 m2 with the TCS-EM headers.</li>
+<li>All checks pass: D1 to D20, frame, hold register (141, no duplicates), galley and harvest.</li>
+<li>Package Rev CO (46 sheets), sha256 b6f2761ebc50011d131c9fa6929192ae8a34b65f7dffe7a72544fb8dac267060.</li>
+</ul>
+
+<h2>Disclosures</h2>
+<ul>
+<li><b>Exchanger mass is a stand-in [CL].</b> It is taken from a commercial 50-plate brazed unit (52 kg). A smaller 50-plate unit is 13 kg. Neither has been checked against the 16.1 kW/K duty. HOLD 141 is the maker selection.</li>
+<li><b>Fluid properties are partly assumed.</b> Glycol/water properties are typical handbook values [CL]. HFE-7200 viscosity is assumed at about 1 mPa s over 12 to 22 degC. Its specific heat and density come from maker data.</li>
+<li><b>Several layout and component values are assumed [CL]:</b> pipe lengths outside, radiator tube volume (0.28 L/m2), pressure drop allowances and pump efficiency.</li>
+<li><b>Survival power rises.</b> The pumps add about 1.7 kW at full duty during an emergency. That is not yet added to the survival power figure; the essential buses have ample rating (D-205).</li>
+<li><b>The inside loop's hardware was already counted</b> in E-064's loop mass. Only the outside half is added here.</li>
+<li><b>Maturity:</b> one look, desk study.</li>
+</ul>
+<p>AI safety gate not passed; human review required (DR-25).</p>
+</body></html>
