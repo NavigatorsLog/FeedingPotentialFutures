@@ -1,0 +1,73 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-173 New loads against the power and heat bases</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-173. New spine and emergency-loop loads against the power and heat bases</h1>
+<p>Mars to Table (Feeding Potential Futures). Christopher Blake Head, Navigator's Log R&amp;D. 2026-11-28.</p>
+<p><b>AI safety gate not passed; human review required (DR-25).</b> Items marked [CL] are Claude's choices.</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li>The last five experiments added fans and pumps that the power and heat budgets had never counted. This check adds them in.</li>
+<li><b>Everyday power:</b> the hallway cooler fans and the emergency loop's idle running come to about 0.8 kW on the Moon and 0.6 kW on Mars.
+<ul>
+<li>With one reactor out, crop light drops from 91.1% to 90.7% on the Moon. That is below my 0.5-point line for bringing it back to you, so the load-shed tiers stand.</li>
+<li>With one reactor left, the food reserve lasts 168 days instead of 169. The extra food flight (DR-52) already covers that case.</li>
+<li>Plan v6 records the new loads.</li>
+</ul></li>
+<li><b>In an emergency (habitat cooling lost):</b> the survival load grows to about 50.4 kW. That is well inside what even one reactor can supply (84.2 kW). Pass.</li>
+<li><b>Emergency radiator:</b> all that pump and fan power ends up as heat, so the emergency loop must reject about 6% more than it was sized for.
+<ul>
+<li>The radiator grows to 142 to 312 m2.</li>
+<li>The added mass is about 0.2 t, and both loops' flows go up about 4%.</li>
+<li>Totals are now 200.2 t on the Moon and 208.0 t on Mars.</li>
+</ul></li>
+</ul>
+
+<h2>Frame</h2>
+<ul>
+<li><b>Instruments:</b> the frozen E-162 tier method (E-136 inputs, E-156 efficiency). The frozen E-172 sizing script, rerun unchanged with only the heat load changed. Inputs frozen and hashed first.</li>
+<li><b>Control C1:</b> with no added load, the Moon one-out light reproduces plan v5's 91.1%. Result 91.05%, pass.</li>
+</ul>
+
+<h2>Results</h2>
+<p><b>R1 (tiers):</b></p>
+<table border="1" cellpadding="4">
+<tr><th>Site</th><th>Added always-on load (kW)</th><th>Crop light by reactors running, 4 / 3 / 2 / 1 / 0 (%)</th><th>One-out drop (points)</th><th>One left: reserve days</th></tr>
+<tr><td>Moon</td><td>0.82</td><td>100 / 90.7 / 53.3 / 15.9 / 0</td><td>0.36</td><td>168 (was 169)</td></tr>
+<tr><td>Mars</td><td>0.58</td><td>100 / 90.6 / 53.2 / 15.8 / 0</td><td>0.26</td><td>168 (was 168)</td></tr>
+</table>
+<p>No flag. Plan v6 keeps the v5 tier table and adds a note and the new never-shed loads.</p>
+
+<p><b>R2 (survival):</b> 47.48 + 0.94 (spine) + 1.69 (pumps at full duty) + 0.24 (TCS-EM spine fans) = 50.35 kW, against 84.2 kW with one unit left. Pass.</p>
+
+<p><b>R3 (TCS-EM heat):</b> 50.35 kW is 6.0% over the E-064 basis, so the radiator is resized.</p>
+<ul>
+<li>Area 142 to 312 m2; radiator mass 2.0 to 4.4 t; whole loop 2.4 to 4.8 t.</li>
+<li>The part not already charged in E-169 adds 0.184 t. Totals 200.2 and 208.0 t.</li>
+</ul>
+
+<p><b>R4 (E-172 rerun at 50.35 kW):</b></p>
+<ul>
+<li>Inside: 1.44 kg/s, still DN32, 195 kPa, 0.54 kW.</li>
+<li>Outside: 4.13 kg/s, still DN40 (1.98 m/s, just under the 2 m/s limit), 219 kPa, 1.26 kW.</li>
+<li>Exchanger: 16.8 kW/K.</li>
+<li>Spine space unchanged.</li>
+</ul>
+
+<h2>What changed on the drawings (Rev CP)</h2>
+<ul>
+<li><b>D-330:</b> heat table row "Spine coils, pumps and fans (E-169, E-173)" 2.9 kW. Sizing load 50.4 kW. Sizing table grown: 142 to 312 m2, radiator 2.0 to 4.4 t, whole loop 2.4 to 4.8 t.</li>
+<li><b>D-331:</b> loop sizing table from the rerun (50.4 kW).</li>
+<li><b>D-205:</b> row "Emergency loop outside half, radiator growth (E-172, E-173)" 0.6 t. Totals 200.2 and 208.0 t.</li>
+<li>All checks pass: D1 to D20, frame, hold register (141), galley and harvest.</li>
+<li>Package Rev CP (46 sheets), sha256 1930b417c617fcaf7969f9ec963568ea69f151ffaec049da15f30bc47d8faf8e.</li>
+</ul>
+
+<h2>Disclosures</h2>
+<ul>
+<li><b>Pump power is not iterated.</b> At 50.35 kW the pumps need 1.80 kW, not the 1.69 kW used to reach that total. That is 0.11 kW (0.2%) more heat, too small to change any result.</li>
+<li><b>Standby pump power is an assumption [CL]:</b> 2% of full duty.</li>
+<li><b>Moon standby heat is counted as always on</b> for the TCS-EM spine coils. That is conservative for the tiers.</li>
+<li><b>The tier table in plan v6 is left as v5 stated it.</b> The rule said so below 0.5 points. The new values are in this report and in the plan's note.</li>
+<li><b>Maturity:</b> one look, desk study.</li>
+</ul>
+<p>AI safety gate not passed; human review required (DR-25).</p>
+</body></html>
