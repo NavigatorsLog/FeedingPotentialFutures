@@ -1,0 +1,90 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-166 Exchange air flow and spine heat</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-166. Exchange air between the growing rooms and the spine, and the spine's own heat</h1>
+<p>Mars to Table (Feeding Potential Futures). Christopher Blake Head, Navigator's Log R&amp;D. 2026-11-27.</p>
+<p><b>AI safety gate not passed; human review required (DR-25).</b> Items marked [CL] are Claude's choices.</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li>Each growing room makes more oxygen than the crew breathes. A slow stream of air carries that extra oxygen out to the spine (the long hallway), and the habitat's air system removes it.</li>
+<li><b>That stream turns out to be small.</b> Each room sends about 14 to 26 cubic metres an hour, roughly what a bathroom fan moves. All four rooms together need a pipe about 8 cm across. Even if the rooms are held twice as close to the hallway's oxygen level, it is 11 cm. The overhead space allows 29 cm. <b>It fits easily.</b></li>
+<li><b>The surprise is heat.</b> The power cables, switchboards and converters in the spine give off about 2.7 kW, like two or three space heaters. The small oxygen stream can carry away only about 0.16 kW of that. Carrying it all would take a duct bigger than the space allows.</li>
+<li>So the spine needs its own coolers: one fan coil on the coolant loop per hallway segment, about 0.9 kW each. That is a new open item (HOLD 136).</li>
+<li>The stream also brings some habitat CO2 into the rooms, about a fifth to a third of what the plants use. The plant CO2 supply still has to provide the rest.</li>
+<li>Drawings are now at Rev CI: the "exchange air flow rate" hold on D-310 is resolved, and D-206 has the new fan coil hold.</li>
+</ul>
+
+<h2>Question and frame</h2>
+<p>Open item OI-100 held "Exchange air flow rate" on D-310 (HOLD 42). E-165 kept the spine's overhead zone for air ducts up to 0.29 m across. This experiment asks three things. How much air must each room send to the spine to carry its crop oxygen away? Does that fit? Can the same air also carry the spine's own heat?</p>
+<p>In this project's terms:</p>
+<ul>
+<li><b>Instrument:</b> a mass balance on oxygen (and on CO2 and heat). The inputs were frozen and hashed before the run.</li>
+<li><b>Decision rule:</b> pass if the trunk duct at 5 m/s is at most 0.29 m.</li>
+<li><b>Control:</b> the room oxygen outputs must add up to the 14.76 kg/d total on D-310.</li>
+<li><b>Independent unit:</b> the growing room (G1 to G4).</li>
+</ul>
+
+<h2>Preregistered rules (frozen before the run)</h2>
+<ul>
+<li><b>R1:</b> for each room and for the trunk, the flow needed to carry the design oxygen output, with the room running 1 point of O2 above the air it receives [CL]. A 0.5-point case is the sensitivity. Atmosphere is case A: 56.5 kPa, 34% O2, 22 degC [CL]. Duct diameter is at 5 m/s. Pass if the trunk is at most 0.29 m.</li>
+<li><b>R2:</b> spine heat at peak load. This is the share of normal-path feeder cable losses (E-151) that lies inside the spine (route model: 5 m in the module, 2 m risers, 20% slack), plus allowances [CL]: switchboards 0.5 kW, two idle ride-through converters at 0.1 kW each, and two crew at 0.1 kW each. Compare with what the R1 trunk flow carries at a 10 K rise [CL]. If that is less, size spine fan coils per segment.</li>
+<li><b>R3:</b> CO2 that the R1 flow brings from the habitat into each room, as a share of crop uptake. Habitat CO2 is 3,000 ppm [CL]; the room is at 1,450 ppm (middle of C-267). Reported only.</li>
+</ul>
+<p>Frozen files: E166_preregistration.md, inputs_frozen.json, e166_run.py and the E-151 route file. The hashes are in FROZEN_HASHES_E166.txt.</p>
+
+<h2>Results</h2>
+<p><b>C1 (control):</b> room outputs sum to 14.75 kg/d against 14.76 kg/d. This is a rounding difference in the frozen inputs. Pass.</p>
+<p><b>R1 (exchange flow):</b> PASS in both cases.</p>
+<table border="1" cellpadding="4">
+<tr><th>Room</th><th>O2 output (kg/d)</th><th>Flow at 1 point (m3/h)</th><th>Flow at 0.5 point (m3/h)</th></tr>
+<tr><td>G1</td><td>2.53</td><td>14.3</td><td>28.6</td></tr>
+<tr><td>G2</td><td>3.34</td><td>18.9</td><td>37.7</td></tr>
+<tr><td>G3</td><td>4.55</td><td>25.7</td><td>51.5</td></tr>
+<tr><td>G4</td><td>4.34</td><td>24.5</td><td>49.1</td></tr>
+<tr><td>Trunk</td><td>14.75</td><td>83.4</td><td>166.9</td></tr>
+<tr><td>Duct at 5 m/s, largest room</td><td></td><td>0.043 m</td><td>0.060 m</td></tr>
+<tr><td>Duct at 5 m/s, trunk</td><td></td><td>0.077 m</td><td>0.109 m</td></tr>
+</table>
+<p>Air density at case A is 0.676 kg/m3. The trunk needs well under half the 0.29 m allowance, and a fraction of one 0.295 m duct's 1,233 m3/h.</p>
+
+<p><b>R2 (spine heat):</b> fan coils are needed.</p>
+<ul>
+<li>Normal-path feeder losses total 2.68 kW, of which 1.79 kW lie inside the spine. With the allowances, spine heat is 2.69 kW.</li>
+<li>The exchange air carries 0.16 kW at a 10 K rise, about 6% of the load.</li>
+<li>Carrying it all by air would need about 1,428 m3/h. At 5 m/s that is a duct of about 0.32 m, beyond the 0.29 m overhead limit.</li>
+<li>So the spine gets fan-coil units on the coolant loop, one per segment, about 0.9 kW each. Their rating and loop connection are a new hold, HOLD 136 (OI-100), on D-206.</li>
+</ul>
+
+<p><b>R3 (CO2 carried in):</b> reported.</p>
+<table border="1" cellpadding="4">
+<tr><th>Room</th><th>CO2 delivered (kg/d)</th><th>Crop uptake (kg/d)</th><th>Share</th></tr>
+<tr><td>G1</td><td>0.54</td><td>3.08</td><td>18%</td></tr>
+<tr><td>G2</td><td>0.71</td><td>3.18</td><td>22%</td></tr>
+<tr><td>G3</td><td>0.97</td><td>3.18</td><td>31%</td></tr>
+<tr><td>G4</td><td>0.92</td><td>2.79</td><td>33%</td></tr>
+</table>
+<p>The exchange air is a useful CO2 source, but the rooms still need the bottled supply on D-310 for the rest.</p>
+
+<h2>What changed on the drawings (Rev CI)</h2>
+<ul>
+<li><b>D-310:</b> HOLD 42 "Exchange air flow rate" is resolved and shown resolved on D-003. A label "14 to 26 m3/h (E-166)" sits by the exchange ducts.</li>
+<li><b>D-206:</b> the space note now says exchange air needs 0.11 m at most and spine heat goes to fan coils. New HOLD 136: "Spine fan-coil units on the coolant loop, one per segment (rating, E-166)".</li>
+<li>All checks pass: auto check D1 to D20, frame check, hold register (136 holds, no duplicates), galley check and harvest check.</li>
+<li>Package Rev CI (45 sheets), sha256 2a1f0b08bd091f922e35f26201bffa11394144ba4a785e2bf1011a4a67ffcc20.</li>
+</ul>
+
+<h2>Disclosures (reported either way)</h2>
+<ul>
+<li>A first Rev CI package was built with the room-flow label reading "15 to 26". G1 is 14.3 m3/h, so the label was wrong. That package (sha256 db184544...) was never released. It is moved to E071/superseded_ci_first and marked superseded in FROZEN_HASHES.txt; Rev CI was rebuilt with "14 to 26".</li>
+<li>The 1-point O2 rise, 10 K air rise, 3,000 ppm habitat CO2 and the spine heat allowances are all assumptions [CL]. A smaller allowed O2 rise raises the flow in proportion. The 0.5-point case still fits with a 0.109 m trunk.</li>
+<li>Case B (66.2 kPa, 28.5% O2) was not run. Denser air at a lower O2 fraction gives a similar volume flow for the same oxygen mass. Not checked.</li>
+<li>Spine heat uses the normal path at peak load. Losses on the backup paths and in the reactor transmission line are outside the spine and are not counted here.</li>
+<li>Maturity: one look, one model. This is a sizing estimate, not a measured result.</li>
+</ul>
+
+<h2>Still open</h2>
+<ul>
+<li>HOLD 136: spine fan-coil rating and connection to the coolant loop.</li>
+<li>HOLD 40 (fan flow, duct sizes, filtration) and HOLD 41 (CO2 set point and supply rate) on D-310 remain open; R3 feeds HOLD 41.</li>
+</ul>
+<p>AI safety gate not passed; human review required (DR-25).</p>
+</body></html>
