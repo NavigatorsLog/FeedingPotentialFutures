@@ -1,0 +1,82 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-169 Spine cooling when TCS-HAB is lost</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-169. Spine cooling when the habitat loop TCS-HAB is lost</h1>
+<p>Mars to Table (Feeding Potential Futures). Christopher Blake Head, Navigator's Log R&amp;D. 2026-11-28.</p>
+<p><b>AI safety gate not passed; human review required (DR-25).</b> Items marked [CL] are Claude's choices.</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li>The hallway coolers chosen in E-168 run on the habitat's cooling loop. If that loop fails, the growing rooms drop to survival loads and switch to their own emergency cooling loop (TCS-EM) for up to 14 sols. Until now, nothing cooled the hallway in that case.</li>
+<li><b>With little power flowing, the hallway heat drops from about 2.7 kW to about 0.9 kW.</b> Almost all that is left is the switchboards, idle converters and people. The cables barely warm at 2% of their normal loss.</li>
+<li><b>Even 0.9 kW is too much to leave alone.</b> If only the hallway air soaked it up, the air would pass 40 degC in about half an hour. The real time is longer because the walls and equipment absorb heat too, but nowhere near 14 sols.</li>
+<li><b>Fix:</b> five more coolers on the emergency loop (2, 1 and 2 in the three segments). They have their own coils, because the two loops use different fluids, and their fans run on the essential power buses.</li>
+<li>That adds 2% to the emergency loop's load, well inside its radiator sizing range. Cost is about 0.2 t. Totals: 199.6 t Moon, 207.4 t Mars.</li>
+<li>If the emergency pipes also run along the hallway (their route is not yet set, now HOLD 138), they need about 0.06 m2 more. Everything still fits.</li>
+</ul>
+
+<h2>Frame</h2>
+<ul>
+<li><b>Instrument:</b> the E-167 heat map rerun at survival load, using the same E-151 routes and E-062/E-064 survival figures. Inputs frozen and hashed first.</li>
+<li><b>Decision rules:</b>
+<ul>
+<li>Units on TCS-EM = ceil(1.25 x survival heat / unit capacity), with no extra spare because TCS-EM is itself the second path [CL].</li>
+<li>If the added heat is at most 5% of the E-064 sizing load, it is carried inside the radiator range [CL].</li>
+<li>D-205 totals change if the Moon cost moves by 0.05 t or more.</li>
+</ul></li>
+<li><b>Control C1:</b> survival load must reproduce the E-064 sizing load, 47.5 kW.</li>
+<li><b>Independent unit:</b> spine segment.</li>
+</ul>
+
+<h2>Results</h2>
+<p><b>C1:</b> 47.48 kW against 47.48 kW. Pass.</p>
+
+<p><b>R1 (survival spine heat):</b></p>
+<ul>
+<li>Load factor (47.5 / 337)^2 = 0.020, so cable losses fall to 0.036 kW.</li>
+<li>Segments: SP1 0.59 kW, SP2 0.08 kW, SP3 0.27 kW. Total 0.94 kW.</li>
+</ul>
+
+<p><b>R2 (no spine cooling, reported):</b> 145 kg of spine air warms from 27 to 40 degC in about 34 minutes. This is a lower bound, because the structure is ignored. Even several times longer is far short of 14 sols.</p>
+
+<p><b>R3 (units on TCS-EM):</b></p>
+<table border="1" cellpadding="4">
+<tr><th>Segment</th><th>Model (E-168)</th><th>Rating 1.25 x heat (kW)</th><th>Unit (kW)</th><th>Units on TCS-EM</th></tr>
+<tr><td>SP1</td><td>D24</td><td>0.74</td><td>0.54</td><td>2</td></tr>
+<tr><td>SP2</td><td>D15</td><td>0.10</td><td>0.37</td><td>1</td></tr>
+<tr><td>SP3</td><td>D11</td><td>0.34</td><td>0.31</td><td>2</td></tr>
+</table>
+
+<p><b>R4 (TCS-EM load):</b> 0.94 kW is 2.0% of 47.5 kW, inside the 5% gate, so the radiator is not resized. The share charged is 0.09 t, taken from the E-064 whole-loop upper mass.</p>
+
+<p><b>R5 (TCS-EM headers in the spine, conditional):</b> PASS.</p>
+<ul>
+<li>47.5 kW at 10 K is 1.13 kg/s, which needs a 27 mm bore, so DN25.</li>
+<li>Insulated and at the E-165 clearance, the two pipes add 0.056 m2.</li>
+<li>Need becomes 0.28, 0.27 and 0.26 m2 against 0.79, 1.34 and 0.79 m2.</li>
+</ul>
+
+<p><b>R6 (mass):</b></p>
+<ul>
+<li>5 units, 90 kg with the 1.3 factor; fans 0.24 kW.</li>
+<li>Moon +0.22 t, total 199.6 t. Mars +0.24 t, total 207.4 t.</li>
+</ul>
+
+<h2>What changed on the drawings (Rev CL)</h2>
+<ul>
+<li><b>D-206:</b> note gives 5, 3, 3 units on TCS-HAB (one spare each) and 2, 1, 2 on TCS-EM, and the space with TCS-EM headers (0.28 m2). New HOLD 138: "Emergency loop header route to the modules (spine or outside) and its space" (OI-121).</li>
+<li><b>D-330:</b> new note: spine fan coils on TCS-EM carry about 0.9 kW in survival, inside the radiator range.</li>
+<li><b>D-205:</b> row "Spine fan coils, 16 units (E-168, E-169)" 0.5 t; totals 199.6 t and 207.4 t.</li>
+<li><b>D-001:</b> the revision list fold moved up to CC so the list fits.</li>
+<li>All checks pass: D1 to D20, frame, hold register (138, no duplicates), galley and harvest.</li>
+<li>Package Rev CL (45 sheets), sha256 7d94723b6f63ba228e1ce8872e54f6827e5273d5484ad7affca6539169a9e80f.</li>
+</ul>
+
+<h2>Disclosures</h2>
+<ul>
+<li><b>Fixed allowances may overstate survival heat [CL, conservative].</b> Board, converter-idle and people allowances stay at full value. Board losses really fall with current, so survival heat is probably lower than shown.</li>
+<li><b>The habitat side is not assessed.</b> With TCS-HAB lost, the habitat also warms, and the spine is open to it through the hatches. That is a habitat ECLSS matter, outside the food system's scope.</li>
+<li><b>Coolant temperature and fluid are assumed.</b> The TCS-EM supply temperature is taken as the same 17 degC as TCS-HAB. The panel runs at about 17 degC per E-064, but the loop fluid and temperatures are still held (OI-121).</li>
+<li><b>Survival power rises slightly.</b> The TCS-EM fans add 0.24 kW to survival load. That is not fed back into the 47.5 kW sizing figure; it would be 0.5%.</li>
+<li><b>Maturity:</b> one look, desk study.</li>
+</ul>
+<p>AI safety gate not passed; human review required (DR-25).</p>
+</body></html>
