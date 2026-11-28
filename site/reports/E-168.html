@@ -1,0 +1,71 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-168 Spine fan coil unit choice</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-168. Spine fan coil unit choice, with one spare per segment (HOLD 136)</h1>
+<p>Mars to Table (Feeding Potential Futures). Christopher Blake Head, Navigator's Log R&amp;D. 2026-11-28.</p>
+<p><b>AI safety gate not passed; human review required (DR-25).</b> Items marked [CL] are Claude's choices.</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li>I looked at eight sizes of one maker's ducted fan coils. For each hallway segment I picked the set that still keeps up if one unit breaks. A dead fan should not leave the cables and switchboards to overheat.</li>
+<li>The choice:
+<ul>
+<li>Segment 1 (the hot one by the main switchboard): five mid-size units.</li>
+<li>Segments 2 and 3: three small units each.</li>
+<li>That is 11 units in all, about 0.2 t with mounting.</li>
+</ul></li>
+<li><b>The cost barely moves.</b> The spare unit is paid for by choosing sizes better. The total stays 199.4 t on the Moon and 207.2 t on Mars, and only the label on the cost row changes.</li>
+<li>Bigger units looked attractive, but their fans use more power, and power is expensive here. Mid-size and small units came out cheapest.</li>
+<li><b>Open item HOLD 136 (which unit) is closed.</b> What is left is a test: do these units really deliver this much cooling in thin cabin air, with the habitat's actual coolant temperature? That is new HOLD 137.</li>
+<li>If the coolant turns out colder (10 degC), each segment needs only two bigger units.</li>
+</ul>
+
+<h2>Frame</h2>
+<ul>
+<li><b>Instrument:</b> the maker's compact ducted range, 8 sizes, all 220 mm high. Each size's sensible capacity, mass and length are derated by the frozen E-167 factor (0.282 at 17 degC water, 56.5 kPa).</li>
+<li><b>Decision rule:</b> one spare per segment (N+1) [CL]. Units take at most half the segment length [CL]. Among options within 10% of the least equivalent system mass (ESM), take the fewest units [CL].</li>
+<li><b>Control:</b> with no spare and the smallest unit only, the count must reproduce E-167 (7, 3, 2).</li>
+<li><b>Independent unit:</b> the spine segment.</li>
+</ul>
+
+<h2>Results</h2>
+<p><b>C1:</b> 7, 3, 2. Pass.</p>
+<table border="1" cellpadding="4">
+<tr><th>Segment</th><th>Rating (kW)</th><th>Choice</th><th>Units</th><th>Mass (kg)</th><th>Fans (kW)</th><th>Length (m)</th><th>ESM, Moon (kg)</th></tr>
+<tr><td>SP1</td><td>2.11</td><td>PAW-FC-D24 (1.9 kW class)</td><td>5</td><td>75</td><td>0.31</td><td>3.77</td><td>153</td></tr>
+<tr><td>SP2</td><td>0.73</td><td>PAW-FC-D15 (1.3 kW class)</td><td>3</td><td>39</td><td>0.13</td><td>1.71</td><td>73</td></tr>
+<tr><td>SP3</td><td>0.54</td><td>PAW-FC-D11 (1.1 kW class)</td><td>3</td><td>39</td><td>0.11</td><td>1.71</td><td>70</td></tr>
+</table>
+<p>Fan power counts heavily in ESM (178 kg per kW on the Moon). That is why mid-size units win over the large ones, which would need fewer units but more fan power.</p>
+
+<p><b>R2 (sensitivity, reported):</b></p>
+<ul>
+<li>At 10 degC water: SP1 two D55, SP2 two D24, SP3 two D15.</li>
+<li>At the upper-bound heat (all feeders loaded): SP1 three D65, SP2 four D24, SP3 two D55.</li>
+</ul>
+
+<p><b>R3 (cost):</b></p>
+<ul>
+<li>Total: 11 units, 199 kg with the 1.3 factor, fans 0.55 kW.</li>
+<li>The row is 0.296 t on the Moon against 0.28 t in E-167, a change of 0.016 t. On Mars it is 0.326 t against 0.303 t.</li>
+<li>Both changes are below the 0.05 t gate, so the D-205 totals stay 199.4 t and 207.2 t. The row label now reads "Spine fan coils, 11 units, one spare per segment (E-168)".</li>
+</ul>
+
+<p><b>HOLD 136:</b> resolved on D-206 with "(E-168): five, three and three units, one spare each". New HOLD 137 (OI-100): "Fan-coil duty at cabin pressure and the coolant supply temperature in the spine (maker test)".</p>
+
+<h2>What changed on the drawings (Rev CK)</h2>
+<ul>
+<li><b>D-206:</b> note gives 5, 3 and 3 units with one spare each; HOLD 136 resolved; HOLD 137 added.</li>
+<li><b>D-205:</b> cost row relabelled; value and totals unchanged.</li>
+<li>All checks pass: D1 to D20, frame, hold register (137, no duplicates), galley and harvest.</li>
+<li>Package Rev CK (45 sheets), sha256 3b601bd1647ce2efdd977421f494b771df088fd6214e7f1f6bee8d3d37dbe96c.</li>
+</ul>
+
+<h2>Disclosures</h2>
+<ul>
+<li><b>The first run crashed.</b> The control case (7 units) was outside the 6-unit search limit. I raised the search limit for the control only and left the rules unchanged. The crashed script is kept as e168_run_v1_crashed.py, and its hash and the new one are both in FROZEN_HASHES_E168.txt.</li>
+<li><b>Fan power is scaled, not measured [CL].</b> Fan power for sizes other than the smallest comes from the smallest unit's 36 W per 1.1 kW. The maker lists low-speed fan power for some sizes but not top-speed power for all of them. Fan power at 56.5 kPa would also be lower than at sea level. Neither is checked.</li>
+<li><b>One maker, one range.</b> Space-rated units would differ in mass and fans. The choice shows the shape of the answer, not a part number to buy.</li>
+<li><b>The units sit on TCS-HAB, as in E-167.</b> Spine cooling if TCS-HAB is lost is still not assessed.</li>
+<li><b>Maturity:</b> one look, desk study.</li>
+</ul>
+<p>AI safety gate not passed; human review required (DR-25).</p>
+</body></html>
