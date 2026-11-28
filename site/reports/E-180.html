@@ -1,0 +1,115 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-180 Room heater HTR-Gn rating</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div><h1>E-180 report</h1>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>The heater:</strong> each growth room's heater has two jobs, warming air after the dehumidifier and keeping the room from freezing. Holding a cold Mars room at 10 °C is the bigger job, at up to 12.4 kW, so the heater is rated 12.5 kW in every room. That is one design for the Moon and Mars.</li>
+<li><strong>Stages:</strong> it comes in three equal stages switched one after another. All four heaters switching on together, unstaged, would be a 54 kW jump, 19.6% of the base's output with one reactor out. Staged, the first jump is 19 kW, or 7%.</li>
+<li><strong>Two knock-on problems:</strong></li>
+<li><strong>Diode OR:</strong> the parts that let the heater run from either emergency bus must go up in G1 and G2, to 205 and 207 A.</li>
+<li><strong>G1 and G2 emergency sections:</strong> a warm-up with the heater at full would draw about 24.5 kW, more than their 21.9 and 20.2 kW converters and cables. That was over the 10% line I had set, so it went to you. You chose to raise them (DR-69), for about 55 kg.</li>
+<li><strong>Still within limits:</strong> a whole bus restarting at once, now about 820 A against the 1,440 A limit.</li>
+<li><strong>HOLD 47 is resolved.</strong> Drawings are Rev CW.</li>
+</ul>
+<h2>Frozen before running</h2>
+<p>FROZEN_HASHES_E180.txt holds the preregistration, the inputs and the script, hashed before the run. It also holds the results, the post-hoc option costing and the DR-69 implementation, labelled.</p>
+<h2>Controls</h2>
+<ul>
+<li><strong>C1:</strong> reheat total 22.73 kW, matching E-178; the E-069 freeze duty is 12.36 kW. Pass.</li>
+<li><strong>C2 decoy:</strong> all four heaters at full, unstaged, step 53.8 kW, 19.6% of one-out capacity. It fails, as required.</li>
+</ul>
+<h2>Results (as preregistered)</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>G1</th>
+<th>G2</th>
+<th>G3</th>
+<th>G4</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reheat duty (kW)</td>
+<td>3.1</td>
+<td>2.4</td>
+<td>8.4</td>
+<td>8.9</td>
+<td>freeze duty governs everywhere</td>
+</tr>
+<tr>
+<td>Rating (kW)</td>
+<td>12.5</td>
+<td>12.5</td>
+<td>12.5</td>
+<td>12.5</td>
+<td>three stages of 4.17 kW</td>
+</tr>
+<tr>
+<td>K1a conservative vs allowance (kW)</td>
+<td>24.5 of 21.9</td>
+<td>24.5 of 20.2</td>
+<td>27.5 of 52.4</td>
+<td>26.5 of 55.0</td>
+<td>G1, G2 over</td>
+</tr>
+<tr>
+<td>K1b energy balance (kW)</td>
+<td>12.4</td>
+<td>12.4</td>
+<td>12.4</td>
+<td>12.4</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>K2 diode OR device (A)</td>
+<td>205 (was 129)</td>
+<td>207 (was 114)</td>
+<td>207 (350 stands)</td>
+<td>201 (377 stands)</td>
+<td>G1, G2 raised</td>
+</tr>
+<tr>
+<td>K3 section vs converter (kW)</td>
+<td>24.5 of 21.9 (+12%)</td>
+<td>24.5 of 20.2 (+21%)</td>
+<td>27.5 of 52.4</td>
+<td>26.5 of 55.0</td>
+<td>G1, G2 fail by more than 10%</td>
+</tr>
+<tr>
+<td>K4 staged step</td>
+<td>19.3 kW, 7.0%</td>
+<td></td>
+<td></td>
+<td></td>
+<td>pass</td>
+</tr>
+<tr>
+<td>K5 whole bus restart</td>
+<td>125 kW, 823 A</td>
+<td></td>
+<td></td>
+<td></td>
+<td>pass</td>
+</tr>
+</tbody>
+</table>
+<p><strong>By the decision rule:</strong>
+- <strong>K3:</strong> more than 10% short, so it went to Christopher, with the options costed after the run.
+- <strong>K2:</strong> the diode OR ratings rise by rule.
+- <strong>Decision (DR-69):</strong> raise the G1 and G2 emergency feeders and section converters to 24.5 kW.</p>
+<h2>Post hoc (labelled): option costing</h2>
+<p>Frozen E-151 aluminium sizing:
+- E-G1-02, E-G1-03, E-G2-02 and E-G2-03 go to 161 A, a 250 A breaker and 1 x 500 kcmil, up from 400 or 350 kcmil.
+- Cable +29.9 kg; converters +25 kg.</p>
+<h2>Disclosures</h2>
+<ul>
+<li><strong>The freeze duty is E-069's</strong>, for the longer rooms before DR-46, so it is high.</li>
+<li><strong>The heater is one design for both sites [CL].</strong> The Moon's own need is only 0.8 kW freeze or 8.9 kW reheat.</li>
+<li><strong>The three stages are my choice [CL],</strong> and they become a CTL-Gn requirement, including for freeze protection (SF-12).</li>
+<li><strong>D-205 aluminium total:</strong> now the sum of the table rows, 1,214.6 kg. The old figure, 1,176.7 kg, had not picked up the E-177 commons feeders. That mismatch is fixed here.</li>
+</ul>
+<h2>Maturity</h2>
+<p>One look, desk study.</p>
+<p>AI safety gate not passed; human review required (DR-25).</p></body></html>
