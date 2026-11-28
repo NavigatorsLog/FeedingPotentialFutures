@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head><meta name="robots" content="noindex,nofollow">
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Christopher Blake Head, Navigator’s Log R&amp;D (run by Claude [CL])" />
+  <meta name="dcterms.date" content="2026-11-27" />
+  <title>E-161 report. Ride-through current margin and the bay heater load</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<header id="title-block-header">
+<h1 class="title">E-161 report. Ride-through current margin and the bay
+heater load</h1>
+<p class="author">Christopher Blake Head, Navigator’s Log R&amp;D (run
+by Claude [CL])</p>
+<p class="date">2026-11-27</p>
+</header>
+<h1 id="e-161-report">E-161 report</h1>
+<h2 id="plain-language-summary">Plain-language summary</h2>
+<ul>
+<li><strong>With 8 strings, the cells ran at their limit.</strong> At
+full load before shedding, each string carried 131 A against the 132 A
+continuous rating. If the cells are cold, it would be 136 A, over the
+limit.</li>
+<li><strong>You chose 9 strings (DR-63).</strong> Each string now
+carries about 117 A, 88% of the limit, or 121 A if the bay heater has
+also failed (91%).</li>
+<li><strong>What the ninth string costs:</strong> each unit grows to
+about 95.1 kWh and 1,558 kg. Each bay grows to 1.3 x 1.19 x 1.6 m
+inside, with 18 modules and 2 spare slots, and needs 281 W of heater on
+Mars.</li>
+<li><strong>The bay heater fits within the stored energy:</strong>
+<ul>
+<li>an hour of survival load plus the Mars bay heater needs 43.3
+kWh;</li>
+<li>even the old 8-string unit had 51.4 kWh usable at end of life.</li>
+</ul></li>
+<li><strong>Totals now:</strong> about 199.1 t (Moon) and 206.9 t
+(Mars).</li>
+</ul>
+<h2 id="frozen-before-running">Frozen before running</h2>
+<p>FROZEN_HASHES_E161.txt holds the preregistration, the inputs and the
+script. The DR-63 bay rerun (E160/rerun_dr63, hashed in
+HASHES_rerun.txt) uses the E-160 script unchanged. It changes only two
+things: the string count and the rack, which goes to 5 x 4 slots.</p>
+<h2 id="disclosure">Disclosure</h2>
+<ul>
+<li>E-160 had already shown 131.1 A.</li>
+<li>The 90% target and the 2.9 V cold-cell case are my choices
+[CL].</li>
+</ul>
+<h2 id="results">Results</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Case</th>
+<th>Per string (A)</th>
+<th>Share of 132 A</th>
+<th>90% target</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>8 strings, 3.0 V</td>
+<td>131.1</td>
+<td>99.3%</td>
+<td>fail</td>
+</tr>
+<tr class="even">
+<td>8 strings, 2.9 V (cold)</td>
+<td>135.7</td>
+<td>102.8%</td>
+<td>fail</td>
+</tr>
+<tr class="odd">
+<td>9 strings, 3.0 V</td>
+<td>116.6</td>
+<td>88.3%</td>
+<td>pass</td>
+</tr>
+<tr class="even">
+<td>9 strings, 2.9 V (cold)</td>
+<td>120.6</td>
+<td>91.4%</td>
+<td>fail, only on a double failure</td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Rule</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R2 Ninth string</td>
+<td>+173 kg per unit, +0.35 t for both; bay 2.26 m3 by scaling, 2.49 m3
+as laid out (5 x 4 rack)</td>
+</tr>
+<tr class="even">
+<td>R3 1 h energy with Mars heater</td>
+<td>need 43.25 kWh, usable 51.4 kWh (8 strings): pass</td>
+</tr>
+</tbody>
+</table>
+<p><strong>DR-63 bay rerun:</strong> - inside 1.3 x 1.19 x 1.6 m; -
+heater 281 W (Mars), 18 W (Moon); - worst event +2.9 K; - shell and
+insulation 276 kg (Mars), 192 kg (Moon) each; - Mars no heat to 0 degC
+7.9 h.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Desk study.</li>
+<li>The cold case assumes the bay heater has failed; the heater normally
+holds 10 degC.</li>
+<li><strong>A ninth string raises the converter’s battery-side capacity,
+but not its rating.</strong> The converter rating (984 A on the bus
+side) is unchanged, and the fault current stays converter-limited
+(D-207).</li>
+</ul>
+<h2 id="drawings-rev-ce-45-sheets">Drawings (Rev CE, 45 sheets)</h2>
+<ul>
+<li><strong>D-210:</strong> note 3 now reads 9 strings, 95.1 kWh, about
+1,558 kg (DR-63); the bay table uses the rerun values.</li>
+<li><strong>D-205:</strong>
+<ul>
+<li>battery row 3,116 kg;</li>
+<li>bays 384 kg (Moon);</li>
+<li>total hardware 14,114 kg;</li>
+<li>totals 199.1 t (Moon) and 206.9 t (Mars).</li>
+</ul></li>
+</ul>
+<p><strong>Every check passes:</strong> - drawing checks D1 to D20,
+after shortening two table titles that first overlapped; - the frame
+check and hold uniqueness (135 holds); - the galley check and harvest
+checks F1 to F8.</p>
+<p>Package sha256
+51a87f2947059ce28a1d1ab25c884d988f8651bc3b5a5e86fa0f4fc118e63273.</p>
+<h2 id="maturity">Maturity</h2>
+<p>One look, desk study.</p>
+<p>AI safety gate not passed; human review required (DR-25).</p>
+</body>
+</html>
