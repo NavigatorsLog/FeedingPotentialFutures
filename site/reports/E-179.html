@@ -1,0 +1,130 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-179 Diode OR rating and panel converters</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div><h1>E-179 report</h1>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>The question:</strong> how big the diode OR must be. It is the part that lets each room's controller, heater, trace heating and small pumps run from either emergency bus.</li>
+<li><strong>What turned up:</strong> with one converter per panel, as drawn, a single converter fault would shut down every survival load in that room. That is exactly what the second emergency bus was meant to prevent. The diode OR would also have needed 300 V class parts.</li>
+<li><strong>The arrangement that passes every rule:</strong> one converter per panel section. You chose it (DR-68).</li>
+<li>The diode OR then sits at 120 V, where ordinary 200 V parts have enough margin.</li>
+<li>Its device ratings are 129 / 114 / 350 / 377 A for G1 / G2 / G3 / G4, and 13 A for the commons.</li>
+<li><strong>Cost:</strong></li>
+<li>15 converters instead of 5, about 0.28 t more. Totals are now 200.5 t on the Moon and 208.4 t on Mars.</li>
+<li>The commons normal converter was still at its old 15.2 kW. It is now 17.5 kW, the commons feeder load from E-177.</li>
+<li><strong>HOLD 23 is resolved.</strong> Drawings are Rev CV.</li>
+</ul>
+<h2>Frozen before running</h2>
+<p>FROZEN_HASHES_E179.txt holds the preregistration, the inputs and the script, hashed before the run. It also holds the results and the DR-68 implementation file, labelled.</p>
+<h2>Controls</h2>
+<ul>
+<li><strong>C1:</strong> the D-205 panel converter ratings come back as each panel's normal feeder plus one essential feeder, within 0.1 kW. Pass.</li>
+<li><strong>C2 decoy:</strong> a 170 V Schottky module fails the part rule even at 120 V, since it needs 189 V. Pass, as required.</li>
+</ul>
+<h2>Results (as preregistered)</h2>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>A: one converter per panel, diode OR at 160 V</th>
+<th>B: converter per section, diode OR at 120 V</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1 single failure</td>
+<td>fails: one converter stops every survival load in the room</td>
+<td>passes: the other section keeps running</td>
+</tr>
+<tr>
+<td>S2 200 V parts (need 1.5 x highest working voltage)</td>
+<td>fail: need 252 V</td>
+<td>pass: need 189 V</td>
+</tr>
+<tr>
+<td>S4 converter capacity</td>
+<td>337.1 kW, 5 units</td>
+<td>488.5 kW, 15 units (+273 kg as run)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>S3 diode OR ratings, arrangement B:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Panel</th>
+<th>Rating load (kW)</th>
+<th>Continuous (A)</th>
+<th>Device (A)</th>
+<th>Surge up to (A)</th>
+<th>Schottky loss (W)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>10.4</td>
+<td>91</td>
+<td>129</td>
+<td>384</td>
+<td>83</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>9.2</td>
+<td>81</td>
+<td>114</td>
+<td>354</td>
+<td>74</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>28.3</td>
+<td>248</td>
+<td>350</td>
+<td>919</td>
+<td>226</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>30.5</td>
+<td>267</td>
+<td>377</td>
+<td>965</td>
+<td>243</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>1.0</td>
+<td>9</td>
+<td>13</td>
+<td>18</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<p><strong>By the decision rule:</strong> only B passes, and it adds hardware, so it went to Christopher. He chose it (DR-68).</p>
+<h2>Implementation (DR-68, after the decision)</h2>
+<ul>
+<li><strong>D-205:</strong></li>
+<li>the panel converter table now lists the normal, A and B converters and the diode OR rating for every panel;</li>
+<li>the hardware row becomes 890 kg (was 613);</li>
+<li>the totals change. Moon is 200.5 t; Mars is 208.4 t.</li>
+<li>The implementation uses the E-177 commons feeder (17.5 kW). So the added mass is 277 kg, against 273 kg in the preregistered run, which used the older 15.2 kW figure.</li>
+<li><strong>D-210:</strong></li>
+<li>HOLD 23 is resolved;</li>
+<li>note 2 now says where the diode OR sits and why.</li>
+</ul>
+<h2>Disclosures</h2>
+<ul>
+<li><strong>The S1 verdict is a logic judgement,</strong> not a simulation. The E-067 single-failure list did not include the panel converter, so its "0 failures" did not cover this case. That is a gap in the earlier list, reported here.</li>
+<li><strong>The part margin of 1.5 times is my rule [CL].</strong></li>
+<li><strong>Part data comes from datasheets found while scoping:</strong></li>
+<li>IXYS DSA300I200NA, 200 V, 300 A, 0.91 V;</li>
+<li>Vishay VS-QA300FA17, 170 V;</li>
+<li>Diodes ZXGD3111, 200 V OR-ing controller;</li>
+<li>Vishay VS-402CNQ200, 200 V, 400 A, as an option for G3 and G4.</li>
+<li><strong>The diode OR rating basis is my choice [CL]:</strong> the E-178 bottom-up single loads scaled up to their share of the allowance.</li>
+<li><strong>Converter losses are not re-costed:</strong> the power passing through does not change.</li>
+<li><strong>HOLD 10 stays open:</strong> where the converters sit inside the panels is not drawn.</li>
+</ul>
+<h2>Maturity</h2>
+<p>One look, desk study.</p>
+<p>AI safety gate not passed; human review required (DR-25).</p></body></html>
