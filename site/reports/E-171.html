@@ -1,0 +1,69 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-171 Emergency loop fluid and radiator freezing</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div>
+<h1>E-171. Emergency loop fluid and freezing at the radiator, decided as DR-65</h1>
+<p>Mars to Table (Feeding Potential Futures). Christopher Blake Head, Navigator's Log R&amp;D. 2026-11-28.</p>
+<p><b>AI safety gate not passed; human review required (DR-25).</b> Items marked [CL] are Claude's choices.</p>
+
+<h2>Plain-language summary</h2>
+<ul>
+<li>The emergency cooling loop's outdoor radiator is sized to carry the full survival load. At night, if it carries only a little heat (say one room has tripped), it gets very cold: about -100 to -133 degC on the Moon and -80 to -100 degC on Mars.</li>
+<li><b>Ordinary glycol/water antifreeze freezes at about -35 degC.</b> It would freeze in those cases on both worlds, and keeping the radiator above freezing would take 22 to 57 kW, as much as the whole emergency load.</li>
+<li>The fluid NASA uses outside on Orion and Gateway (HFE-7200) freezes at -138 degC. It needs no help on Mars. On the Moon it needs about 3 to 7 kW for the whole radiator, or the radiator split into banks that can be shut off.</li>
+<li>That fluid is not safe inside a 34%-oxygen cabin, because it has a flammable range in air.</li>
+<li><b>Christopher chose two loops (DR-65):</b> glycol/water inside, HFE-type outside, joined by a heat exchanger. The radiator gets three banks, two of which can be shut off on cold nights. A new drawing, D-331, shows the outside loop. Drawings are at Rev CN, now 46 sheets.</li>
+</ul>
+
+<h2>Frame</h2>
+<ul>
+<li><b>Instrument:</b> a radiation balance for the radiator panels (emissivity 0.9, E-064 area range 134 to 294 m2) at assumed night sinks: Moon 50 K, Mars 150 K [CL]. Inputs frozen and hashed first.</li>
+<li><b>Control C1:</b> reproduce E-064's 141.7 m2. Result 141.69 m2, pass.</li>
+<li><b>The study did not choose.</b> The options went to Christopher.</li>
+</ul>
+
+<h2>Results</h2>
+<p><b>R1: heat needed to keep the whole radiator 10 K above freezing at night.</b></p>
+<table border="1" cellpadding="4">
+<tr><th>Fluid</th><th>Moon (kW, small to large radiator)</th><th>Mars (kW)</th></tr>
+<tr><td>Glycol/water 50/50 (freezes about -35 degC)</td><td>25.9 to 56.8</td><td>22.5 to 49.3</td></tr>
+<tr><td>HFE-7200 (freezes -138 degC)</td><td>3.0 to 6.6</td><td>none</td></tr>
+</table>
+
+<p><b>R2: panel temperature with only part of the load and all flow through the radiator.</b> Smallest radiator first, then largest.</p>
+<table border="1" cellpadding="4">
+<tr><th>Load</th><th>Moon night (degC)</th><th>Mars night (degC)</th></tr>
+<tr><td>G2 only (5.7 kW)</td><td>-103 / -133</td><td>-82 / -101</td></tr>
+<tr><td>G1 only (6.2 kW)</td><td>-99 / -130</td><td>-79 / -99</td></tr>
+<tr><td>All four plus commons (47.5 kW)</td><td>+16 / -36</td><td>+21 / -27</td></tr>
+</table>
+<ul>
+<li>Glycol/water fails in every case except full load on the small radiator.</li>
+<li>HFE passes everywhere on Mars. On the Moon it fails only with one room's load on the large radiator, which the bank valves prevent.</li>
+</ul>
+<p><b>R3 (reported):</b> the TCS-EM spine coils, if run all the time, could give the loop about 2.7 kW of steady load (the E-167 spine heat).</p>
+
+<h2>Decision (DR-65)</h2>
+<ul>
+<li><b>D-330:</b> RAD-EM-01 becomes interface exchanger HX-EM-01. The radiator bypass TCV-EM-506 now bypasses HX-EM-01 and still fails closed. HOLD 52 (fluid) is resolved.</li>
+<li><b>New D-331 (outside loop):</b>
+<ul>
+<li>pumps P-EM-02A/B with check valves;</li>
+<li>tank TK-EM-02 with PSV-EM-515;</li>
+<li>flow switch FS-EM-510 and temperature transmitter TT-EM-509;</li>
+<li>three radiator banks RAD-EM-01A to C behind fail-open on-off valves XV-EM-511 to 513, closed by CTL-EM when the radiator runs cold.</li>
+</ul></li>
+<li><b>New holds:</b> HOLD 139 (exchanger size, flows, temperatures, pump heads) and HOLD 140 (HFE-7200 stock or a qualified replacement).</li>
+<li><b>D-210:</b> the skid feeders now name P-EM-01A/02A and P-EM-01B/02B.</li>
+<li><b>Checker:</b> the drawing checker's line-number rule now also accepts the HFE service code. That amendment is hashed in CHECKER_AMENDMENT_E171.txt.</li>
+<li>All checks pass: D1 to D20, frame, hold register (140, no duplicates), galley and harvest.</li>
+<li>Package Rev CN (46 sheets), sha256 31deffb63d9606620b63be96ad8498fc1969e0923b70d5075c76dba908e1ad7e.</li>
+</ul>
+
+<h2>Disclosures</h2>
+<ul>
+<li><b>Night sinks are assumptions [CL]</b> (Moon 50 K, Mars 150 K). Colder sinks make freezing worse.</li>
+<li><b>The two-loop hardware mass is not yet charged</b> to the cost table (HOLD 139).</li>
+<li><b>Fluid supply:</b> HFE-7200 is no longer made. A qualified replacement fluid must be found (HOLD 140).</li>
+<li><b>The checker's service list was extended for the new fluid.</b> I disclose this because changing the instrument mid-stream is exactly what the discipline warns about. The change only adds a code; it relaxes no other rule.</li>
+<li><b>Maturity:</b> one look, desk study.</li>
+</ul>
+<p>AI safety gate not passed; human review required (DR-25).</p>
+</body></html>
