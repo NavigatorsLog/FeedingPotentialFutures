@@ -1,0 +1,95 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-188 Growth room air and LED cold plates</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div><h1>E-188 report</h1>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>The problem:</strong> each growth room's air carries the lights' heat to the cooling coil. The fan figures used so far came from an early study whose airflow was too low.</li>
+<li><strong>Air only (option A) fails:</strong></li>
+<li>G3 and G4 would need about 15 m³/s of air.</li>
+<li>That blows 0.77 m/s across the plants, above the 0.3 to 0.7 m/s best range; growth was seen to drop at about 1 m/s.</li>
+<li>The main ducts would take 28% of the room's cross-section.</li>
+<li><strong>Your choice (DR-73): cold plates on the LED fixtures.</strong> They take 30% of the LED power straight into the room's coolant.</li>
+<li><strong>Air needed:</strong> 4.2 to 10.6 m³/s per room.</li>
+<li><strong>Air at the plants:</strong> 0.20 to 0.55 m/s.</li>
+<li><strong>Ducts:</strong> at most 20% of the room section.</li>
+<li><strong>Fans:</strong> 2.5 to 6.2 kW each.</li>
+<li><strong>Cold-plate coolant:</strong> kept at 19 °C or warmer, above the room's 17.2 °C dew point, so the plates stay dry.</li>
+<li><strong>Electrical knock-on, checked:</strong></li>
+<li><strong>Fans:</strong> bigger than planned (1.2 to 4.3 kW before), but every room still fits its essential allowance, at 45% to 80% of it.</li>
+<li><strong>Starts:</strong> at most 197 A per feeder.</li>
+<li><strong>Restart:</strong> a whole-bus restart is 719 A against a 1,440 A limit.</li>
+<li><strong>Set points:</strong></li>
+<li><strong>Day:</strong> 23 °C and 70% humidity.</li>
+<li><strong>Night:</strong> 20 °C and 75% humidity, with fans slowed.</li>
+<li><strong>CO2:</strong> 1,200 ppm in the light, none in the dark.</li>
+<li><strong>Filter:</strong> a fine filter (minimum efficiency reporting value 13) ahead of the coil.</li>
+<li><strong>Reheat:</strong> night reheat is under 1 kW, well inside the 12.5 kW heater, which freeze protection sized.</li>
+<li><strong>CO2 supply:</strong> each room's cap is twice its light-hours need. Even with the cap fully open and no plants using CO2, the room takes 2.4 to 4.3 hours to reach the crew limit.</li>
+<li><strong>What didn't go to plan:</strong></li>
+<li><strong>Run 1 had a consistency slip.</strong> It used 24-hour average humidity load with light-hours water removal, overstating heat to the air. I spotted it before running, but my patch failed to apply, so run 1 ran on the flawed script. Run 1 is kept; run 2 fixes it and is the result. The fix moved the recommendation from 40% to 30% cold plates.</li>
+<li><strong>The decoy did not behave as designed.</strong> I expected the old fan figures to be wrong because they were scaled by water use. They were wrong because the early study's base flow was low. So that decoy check was not sensitive and is reported as such.</li>
+<li><strong>G1 and G2 sit at 0.20 to 0.22 m/s at peak,</strong> the floor of the in-canopy range. If those crops need 0.3 m/s, their fans rise to about 3.7 and 3.9 kW, still inside the allowance at 79% and 85%.</li>
+<li><strong>HOLDs 40, 41 and 45 are resolved.</strong> New sheet D-311; drawings Rev DE, 49 sheets.</li>
+</ul>
+<h2>Frozen before running</h2>
+<p>FROZEN_HASHES_E188.txt holds the preregistration, the inputs and the script, then the run 1 script and results, the run 2 script and results, and the electrical knock-on script and results.</p>
+<h2>Controls and decoys</h2>
+<ul>
+<li><strong>C1:</strong> sea-level air at 23 °C and 70% RH gives 0.01236 kg/kg against the textbook 0.0123. Pass.</li>
+<li><strong>C2:</strong> coil duty equals room heat within 1% (run 2). Pass.</li>
+<li><strong>D1:</strong> expected to fail by more than 50%; it failed by only 7%, so it was not sensitive. See the summary.</li>
+</ul>
+<h2>Results (run 2)</h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>G4 canopy (m/s)</th>
+<th>Ducts, max % of room</th>
+<th>Largest fan (kW)</th>
+<th>Night reheat (kW)</th>
+<th>Feasible</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A air only</td>
+<td>0.77</td>
+<td>28</td>
+<td>8.7</td>
+<td>0.7</td>
+<td>no (K1, K3)</td>
+</tr>
+<tr>
+<td><strong>B cold plates 30% (chosen)</strong></td>
+<td>0.55</td>
+<td>20</td>
+<td>6.2</td>
+<td>0.7</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>C cold plates 40%</td>
+<td>0.47</td>
+<td>17</td>
+<td>5.3</td>
+<td>0.7</td>
+<td>yes (G1, G2 below 0.2 m/s)</td>
+</tr>
+</tbody>
+</table>
+<h2>Disclosures</h2>
+<ul>
+<li><strong>Planning values [CL]:</strong></li>
+<li>set points;</li>
+<li>the 16 h photoperiod and 10% night transpiration;</li>
+<li>shelf depth 1.2 m and canopy gap 0.3 m;</li>
+<li>the 10 K supply limit;</li>
+<li>duct velocity;</li>
+<li>the filter;</li>
+<li>the CO2 cap factor.</li>
+<li><strong>Heat to air is the module electrical input,</strong> an upper bound.</li>
+<li><strong>The cross-shelf air path</strong> is a layout assumption. An airflow simulation is needed.</li>
+<li><strong>Each half loop feeds half the cold plates.</strong> Losing a half loop already trips the lights off through SIS-01.</li>
+</ul>
+<h2>Maturity</h2>
+<p>One look, desk psychrometrics.</p>
+<p>AI safety gate not passed; human review required (DR-25).</p></body></html>
