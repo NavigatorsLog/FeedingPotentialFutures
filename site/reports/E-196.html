@@ -1,0 +1,88 @@
+<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow"><meta charset='utf-8'><title>E-196 report</title><style>body{font-family:sans-serif;max-width:900px;margin:2em auto;line-height:1.5}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div><h1>E-196 report: draining the coolant loops with no power</h1>
+<p>AI safety gate not passed; human review required (DR-25).</p>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>Gravity alone is too slow on Mars.</strong> When a room loses all power, its cooling water has to leave the pipes before it freezes. In Mars gravity, draining by itself could take up to about 2.5 hours, while an insulated room cools from 2 °C to freezing in about 50 minutes.</li>
+<li><strong>The fix:</strong></li>
+<li>each loop gets a 2.6 L nitrogen bottle;</li>
+<li>a valve that needs no electricity opens on falling water temperature;</li>
+<li>the bottle pushes the water into a drain tank in about 12 minutes or less.</li>
+<li><strong>On the Moon gravity alone would be enough,</strong> because rooms cool slowly there. I kept one design for both sites, as the rule said.</li>
+<li><strong>Still to prove by test:</strong> that the coils and plate exchangers really empty (new HOLD 147). The habitat must also protect its own water inside each exchanger (new interface IR-11).</li>
+</ul>
+<h2>What was frozen</h2>
+<p>Frozen before running: <code>inputs_frozen.json</code>, <code>E196_preregistration.md</code> and <code>e196_run.py</code> (hashes in <code>FROZEN_HASHES_E196.txt</code>).</p>
+<p><strong>Instrument:</strong>
+- Room cooling curves from E-068, as a linear loss to the night sink.
+- Loop inventory, flow and pressure drop from E-195.
+- Drain flow under gravity or gas push, through the loop resistance plus a 25 mm drain valve. I computed it with both square-law and linear resistance and kept the slower.</p>
+<h2>Results</h2>
+<p><strong>Limit (R2):</strong> draining must finish in half the time the room takes to fall from 2 °C to 0 °C.
+- Mars, 50 mm aerogel: the room takes 49.6 min, so the limit is 24.8 min.
+- Moon: the room takes 742 min, so the limit is 371 min.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Mars, slowest loop</th>
+<th>Moon, slowest loop</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1 gravity drain</td>
+<td>158 min (G2), fail</td>
+<td>359 min, pass</td>
+<td><strong>fail</strong> (Mars)</td>
+</tr>
+<tr>
+<td>F2 survival-bus heaters (decoy)</td>
+<td>needs power</td>
+<td>needs power</td>
+<td>fail R1, as predicted</td>
+</tr>
+<tr>
+<td>F3 insulation only</td>
+<td>room reaches 0 °C</td>
+<td>room reaches 0 °C</td>
+<td>fail R3</td>
+</tr>
+<tr>
+<td>F4 gravity plus nitrogen push at 50 kPa</td>
+<td>11.8 min</td>
+<td>12.2 min</td>
+<td><strong>pass (chosen)</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Gas and tank sizing:</strong>
+- <strong>Gas, per half loop:</strong> 11.5 mol of nitrogen (0.32 kg), in a 2.6 L bottle at 10 MPa.
+- <strong>Drain tank, per half loop:</strong> 159 L (G1, G2) or 246 L (G3, G4), filled at most two thirds so freezing water has room.</p>
+<h2>Checks</h2>
+<ul>
+<li><strong>D1:</strong> heaters fail R1, as required.</li>
+<li><strong>S1 sensitivity, bare shell on Mars (insulation lost):</strong> the room goes from 2 °C to 0 °C in 3.8 min, which sets a 1.9 min limit.</li>
+<li>Even the push takes 11 min, so nothing passes.</li>
+<li>A module that has lost its insulation and its power freezes its loops.</li>
+<li>This is reported, not scored.</li>
+</ul>
+<h2>Disclosures</h2>
+<ul>
+<li><strong>The verdict rests on the linear resistance model.</strong> Under the square-law model, gravity drain on Mars takes 16.5 to 25.4 min: three loops pass and G2 fails by 0.6 min. I preregistered "take the slower model" because flow at a tenth of the design rate is closer to laminar. That choice decides the gravity result.</li>
+<li><strong>Drain head, valve bore, the falling-head factor of 2 and the 50 kPa push are my planning values [CL].</strong></li>
+<li><strong>The chosen design brings new parts and a new hazard:</strong></li>
+<li>eight small charged bottles, and eight drain tanks with liners (ties to HOLD 37);</li>
+<li>each bottle is 10 MPa of stored gas inside a growth room, which needs a hazard-register entry;</li>
+<li>the nitrogen released into the room is small.</li>
+<li><strong>After a drain event, refilling, venting and recharging the bottle are a repair task.</strong></li>
+<li><strong>Not modelled:</strong> check valves and the closed pump in the drain path. The drain points have to sit on both sides of CV-CW-Gn. This goes to detail design.</li>
+<li><strong>Maturity:</strong> one desk look on planning values. Call these numbers "desk-sized," not verified.</li>
+</ul>
+<h2>What changed</h2>
+<ul>
+<li><strong>HOLD 51:</strong> resolved as "drained with no power, nitrogen push" (D-321 Detail A, Rev DN).</li>
+<li><strong>New HOLD 147:</strong> drain-down completeness in the coil and plate exchangers, proven by test (OI-138).</li>
+<li><strong>New interface IR-11 on D-610:</strong> the habitat protects its own water in each HX-CW-Gn.</li>
+</ul>
+<p>AI safety gate not passed; human review required (DR-25).</p></body></html>
