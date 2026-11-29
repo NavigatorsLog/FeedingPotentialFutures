@@ -1,0 +1,151 @@
+<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow"><meta charset='utf-8'><title>E-195 report</title><style>body{font-family:sans-serif;max-width:900px;margin:2em auto;line-height:1.5}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div><h1>E-195 report: module coolant loops</h1>
+<p>AI safety gate not passed; human review required (DR-25).</p>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>The cooling loops are sized.</strong> Each growth room has two cooling loops, and under the rules set in advance the liquid in them is plain water. Water is also what the ISS uses inside its modules.</li>
+<li><strong>Temperatures:</strong> the habitat supplies 4 °C; each room loop runs at 8 °C out and 14 °C back.</li>
+<li><strong>Pumps:</strong> they draw 0.3 to 0.7 kW each, about 4 kW for all eight at peak.</li>
+<li><strong>Exchangers:</strong> each plate exchanger is 1.5 to 3.7 m².</li>
+<li><strong>No liquid survives a dead, frozen module.</strong> The fourth hold, a liquid that would survive the cold soak, did not close. None of the liquids tested can sit in a module that has lost all power and gone down to Mars or Moon night temperatures without bursting its pipes. So that protection has to come from draining the loops or keeping them warm, which is a design job still open (HOLD 51).</li>
+</ul>
+<h2>What was frozen</h2>
+<p>Frozen before running: <code>inputs_frozen.json</code>, <code>E195_preregistration.md</code> and <code>e195_run.py</code> (hashes in <code>FROZEN_HASHES_E195.txt</code>).</p>
+<p><strong>Instrument:</strong>
+- Heat: half of each room's peak heat (E-188 basis).
+- Habitat supply: 4 °C, matching the ISS low-temperature loop.
+- Freeze and burst data: Dow's propylene glycol tables.
+- Viscosity, pressure drops and the exchanger coefficient: my planning values [CL].</p>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th>Liquid</th>
+<th>Normal use (K48)</th>
+<th>Pump at most 2% of duty (K49), G1</th>
+<th>Burst-safe to</th>
+<th>Cold soak (K51)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Water</td>
+<td>pass</td>
+<td>1.32%, pass</td>
+<td>0 °C</td>
+<td>fail</td>
+</tr>
+<tr>
+<td>Propylene glycol 35%</td>
+<td>pass</td>
+<td>2.02%, <strong>fail (narrow)</strong></td>
+<td>−51 °C</td>
+<td>fail</td>
+</tr>
+<tr>
+<td>Propylene glycol 50%</td>
+<td>pass</td>
+<td>2.98%, fail</td>
+<td>−51 °C</td>
+<td>fail</td>
+</tr>
+<tr>
+<td>Ethylene glycol 40% (decoy)</td>
+<td>fail, toxic</td>
+<td>2.60%, fail</td>
+<td>−45 °C</td>
+<td>fail</td>
+</tr>
+<tr>
+<td>HFE-7200</td>
+<td>fail, out of production</td>
+<td>19.4%, fail</td>
+<td>−138 °C</td>
+<td>fail (passes Mars, fails Moon; ruled out anyway)</td>
+</tr>
+</tbody>
+</table>
+<p>Chosen by the preregistered rule: <strong>water</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Half-loop duty</th>
+<th>Flow</th>
+<th>Pipe bore</th>
+<th>Pump rise</th>
+<th>Pump input</th>
+<th>Exchanger duty</th>
+<th>Exchanger area</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>23.6 kW</td>
+<td>56 L/min</td>
+<td>35.1 mm</td>
+<td>166 kPa</td>
+<td>0.31 kW</td>
+<td>28.3 kW</td>
+<td>1.6 m²</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>21.8 kW</td>
+<td>52 L/min</td>
+<td>35.1 mm</td>
+<td>162 kPa</td>
+<td>0.28 kW</td>
+<td>26.2 kW</td>
+<td>1.5 m²</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>54.5 kW</td>
+<td>130 L/min</td>
+<td>52.5 mm</td>
+<td>157 kPa</td>
+<td>0.68 kW</td>
+<td>65.3 kW</td>
+<td>3.6 m²</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>56.1 kW</td>
+<td>134 L/min</td>
+<td>52.5 mm</td>
+<td>158 kPa</td>
+<td>0.70 kW</td>
+<td>67.4 kW</td>
+<td>3.7 m²</td>
+</tr>
+</tbody>
+</table>
+<p><strong>K50.</strong> The 8 °C module supply leaves 5 K to the 13 °C supply air, and each exchanger carries 1.2 times the half peak at a 4 K approach: pass. The habitat loop must carry about 312 kW at peak, about 12.4 kg/s at a 6 K rise.</p>
+<h2>Checks</h2>
+<ul>
+<li><strong>C1:</strong> the exchanger balance closes. It is near-tautological, since both sides are set from the same duty.</li>
+<li><strong>D1:</strong> water fails K51, as required.</li>
+<li><strong>D2:</strong> ethylene glycol fails K48, as required.</li>
+</ul>
+<h2>Disclosures</h2>
+<ul>
+<li><strong>The glycol result is a near miss.</strong> Propylene glycol 35% missed the pump rule by 0.02 points on G1 and passed on G3 and G4. That depends on my viscosity (4.0 mPa·s) and on the component allowance. With slightly different planning values it would pass, and it would then be chosen for its better burst protection (−51 °C against 0 °C).</li>
+<li><strong>Water is defensible but not certain.</strong> Because no liquid reaches the dead-module sinks, burst protection does not decide the cold-soak case, which supports water. The glycol would still give margin in a partial cold soak (for example, a module that falls to −20 °C before power returns). I report water because the rule chose it; the choice between water and glycol can be reopened if the freeze-protection design (HOLD 51) leans on partial protection.</li>
+<li><strong>Water's freeze margin is thin.</strong> It freezes 4 K below the habitat supply, only 1 K more than the rule asks.</li>
+<li><strong>Knock-on:</strong> the eight pumps add about 4 kW at peak. I have not checked them against the essential power allowance (E-180).</li>
+<li><strong>HOLD 51 stays open.</strong> It is no longer a fluid choice: it is draining or warm-keeping, by design.</li>
+<li><strong>Maturity:</strong> one desk look on planning values. Call these numbers "desk-sized," not verified.</li>
+</ul>
+<h2>What changed</h2>
+<ul>
+<li><strong>D-320:</strong> HOLDs 48, 49 and 50 are resolved, pointing to D-321. The HOLD 51 note now says no liquid tested survives the cold soak.</li>
+<li><strong>New sheet D-321,</strong> "Module coolant loop sizing" (Rev DL, 52 sheets).</li>
+<li><strong>D-004:</strong> the revision history rows are slightly tighter so the list fits.</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li>ISS US Lab low-temperature loop at 4 °C: NASA ATCS overview.</li>
+<li>Propylene glycol freeze and burst protection, burst protection listed to −51 °C from 35% by volume: Dow DOWFROST data sheet.</li>
+</ul>
+<p>AI safety gate not passed; human review required (DR-25).</p></body></html>
