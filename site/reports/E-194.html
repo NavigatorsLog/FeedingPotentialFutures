@@ -1,0 +1,119 @@
+<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow"><meta charset='utf-8'><title>E-194 report</title><style>body{font-family:sans-serif;max-width:900px;margin:2em auto;line-height:1.5}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div><h1>E-194 report: anaerobic residue loop sizing</h1>
+<p>AI safety gate not passed; human review required (DR-25).</p>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>Three of the four holds closed at the desk.</strong></li>
+<li><strong>Exhaust:</strong> the digester gas is cleaned of hydrogen sulfide and burned together with the dried, pressed digestate at 850 °C. The exhaust is cleaned before it joins habitat air.</li>
+<li><strong>Digester:</strong> it has a relief valve set at half its design pressure.</li>
+<li><strong>Nutrient return:</strong> the fourth hold, how nutrients get back to the crops, closed only partly.</li>
+<li>The path is now drawn: press, then nitrifier, dissolve the ash, filter, test, return.</li>
+<li>On our planning numbers the cleaned liquid still carries more organic carbon than the 100 mg/L target (about 150).</li>
+<li>So the return stays held until a test shows it is clean (new HOLD 146).</li>
+<li><strong>The decoy behaved as it should:</strong> sending the liquid straight back fails, because its ammonium would be about 19% of crop nitrogen. Lettuce and pepper tolerate about 10%.</li>
+</ul>
+<h2>What was frozen</h2>
+<p>Frozen before running: <code>inputs_frozen.json</code>, <code>E194_preregistration.md</code> and <code>e194_run.py</code> (hashes in <code>FROZEN_HASHES_E194.txt</code>).</p>
+<p><strong>Instrument:</strong> mass and heat balances on E-193's design and high cases for route A (anaerobic digestion in BR-C1 under the CO2 blanket).</p>
+<h2>Results against the preregistered rules</h2>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Option</th>
+<th>Result</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K67 thermal step</td>
+<td>T1 dry and oxidize, 850 °C, 2 s, CAT-C1 then sorbent</td>
+<td>carbon to CO2 99%, K recovered 90%, heat 1.21 kW against drying 0.35 kW</td>
+<td><strong>pass (chosen)</strong></td>
+</tr>
+<tr>
+<td>K67</td>
+<td>T2 supercritical water oxidation</td>
+<td>needs about 22 MPa, above module design</td>
+<td>fail</td>
+</tr>
+<tr>
+<td>K67</td>
+<td>T3 no thermal step</td>
+<td>no carbon or K returned</td>
+<td>fail</td>
+</tr>
+<tr>
+<td>K70 scrubber</td>
+<td>SCR-C1 iron oxide, 180 d at 3,000 ppm</td>
+<td>about 26 kg (33 L) media; about 6 kg at 1,000 ppm</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>K70 fan</td>
+<td>FN-C1-02</td>
+<td>60 m³/h, at least 1.5 x E-193 peak extraction, inside the 300 m³/h allowance</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>K68 relief</td>
+<td>PSV-C1-01</td>
+<td>set 5 kPa gauge against 10 kPa vessel design; capacity at least 1.8 m³/h (peak biogas plus failed-open blanket)</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>K66 nutrient</td>
+<td>N1 direct liquor (decoy)</td>
+<td>ammonium 19% of crop N, organic carbon 1,500 mg/L</td>
+<td>fail, as predicted</td>
+</tr>
+<tr>
+<td>K66</td>
+<td>N2 nitrify (NIT-C1), dissolve ash, filter, test</td>
+<td>ammonium under 1%, N returned 60%, organic carbon about 150 mg/L</td>
+<td><strong>fail on organic carbon</strong></td>
+</tr>
+<tr>
+<td>K66</td>
+<td>N3 send liquor to the thermal step</td>
+<td>N returned 0%</td>
+<td>fail</td>
+</tr>
+</tbody>
+</table>
+<h2>Checks</h2>
+<ul>
+<li><strong>C1 water balance.</strong> Slurry in 66.22 kg/d, out 66.22 kg/d (liquor 49.0, evaporated 12.4, dried cake 4.8). Pass. The check is close to tautological because the outputs are defined from the inputs; it catches arithmetic errors only.</li>
+<li><strong>D1 decoy.</strong> N1 fails K66, as required.</li>
+</ul>
+<h2>Sizing carried to the drawings</h2>
+<p>New sheet <strong>D-501, "Residue loop flows and sizing"</strong>, carries:
+- the flow table;
+- a block flow showing PR-C1 (screw press, 25% solids), NIT-C1 (moving-bed nitrifier, tank 0.47 m³, 0.27 kg/d O2 from cabin air) and F-RN-C1 (filter and test). These three are not yet on D-500.</p>
+<p>On D-500:
+- HOLDs 67, 68 and 70 are shown resolved, pointing to D-501;
+- HOLD 66 is shown resolved for the path;
+- new HOLD 146 now holds return quality (organic carbon and ammonium proven by test, OI-99).</p>
+<h2>Disclosures</h2>
+<ul>
+<li><strong>The options' scores are judgment inputs, not calculations.</strong> T1 and T2 were given carbon-to-CO2 of 99% and K recovery of 90% [CL], and T2's pressure failure comes from its known operating pressure.</li>
+<li><strong>Relief sizing is a requirement, not a nozzle calculation.</strong> The 1.8 m³/h is what PSV-C1-01 must pass; the valve size waits for maker data.</li>
+<li><strong>The block flow on D-501 was added after the run.</strong> It is a drawing choice and changes no number.</li>
+<li><strong>The 150 mg/L result depends on two unmeasured planning values:</strong> the liquor organic carbon (1,500 mg/L) and 90% polishing [CL]. With 94% polishing or more, N2 would pass. That is exactly why it is a test hold and not a design change.</li>
+<li><strong>Maturity:</strong> one desk look on planning values. Call these numbers "desk-sized"; they are not verified.</li>
+</ul>
+<h2>What changed in the plan</h2>
+<ul>
+<li><strong>HOLD 67:</strong> thermal step type T1, 850 °C for 2 s, CAT-C1 then a NOx and SO2 sorbent.</li>
+<li><strong>HOLD 70:</strong> SCR-C1 media at 33 L; FN-C1-02 at 60 m³/h.</li>
+<li><strong>HOLD 68:</strong> PSV-C1-01 set at 5 kPa gauge with at least 1.8 m³/h capacity; BR-C1 design pressure 10 kPa gauge.</li>
+<li><strong>HOLD 66:</strong> path drawn. Quality is held as HOLD 146 until a liquor test (organic carbon at most 100 mg/L, ammonium at most 10% of crop N).</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li>Hydrogen sulfide in raw biogas, 200 to over 3,000 ppm: BioCycle.</li>
+<li>Ammonium tolerance: 5 to 10% of total N for sensitive crops: Science in Hydroponics.</li>
+<li>Digestate nitrification for hydroponics: Pelayo Lind et al. 2021.</li>
+<li>Aerobic polishing to below 100 mg/L organic carbon: University of Pretoria.</li>
+</ul>
+<p>AI safety gate not passed; human review required (DR-25).</p></body></html>
