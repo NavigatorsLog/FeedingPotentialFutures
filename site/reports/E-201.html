@@ -1,0 +1,110 @@
+<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow"><meta charset='utf-8'><title>E-201 report</title><style>body{font-family:sans-serif;max-width:1000px;margin:2em auto;line-height:1.5}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px;vertical-align:top}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div><h1>E-201 report: two things breaking at once, and water</h1>
+<p>AI safety gate not passed; human review required (DR-25).</p>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>Food holds even with two failures at once.</strong> The worst case, losing G1 and G2 together, draws about 1.1 t of the 2.0 t reserve.</li>
+<li><strong>Oxygen does not.</strong> Most double failures need 11 to 15 kg of habitat oxygen a day, above the new 10 kg/d. <strong>Decision (DR-79):</strong> the design stays sized for single failures, and the doubles are recorded as a known residual risk for the habitat team.</li>
+<li><strong>Water had a real single-failure gap.</strong> If one room's condensate pump stops, that room keeps asking the shared supply for 240 to 900 kg of water a day. If the habitat can't supply it, the shared growth-room reserve empties in 14 to 45 hours, for every room. A designed alarm (high condensate EC) also stops that pump, so this is not rare.</li>
+<li><strong>Decision (DR-79):</strong> add a standby condensate pump in each room, plus a shutoff that closes that room's make-up valve if flow is not restored (D-301, D-600, Rev DS).</li>
+</ul>
+<h2>What was frozen</h2>
+<p>Frozen before running: <code>inputs_frozen.json</code>, <code>E201_preregistration.md</code> and <code>e201_run.py</code> (hashes in <code>FROZEN_HASHES_E201.txt</code>).</p>
+<p><strong>Instrument:</strong> the E-199 instrument, unchanged, with DR-78 applied:
+- the O2 limit is 10 kg/d;
+- with one reactor out, the robots stay on at 86.5% light (E-200).</p>
+<p><strong>Water data:</strong> E-185 and E-187.</p>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Food kept</th>
+<th>Reserve drawn</th>
+<th>Habitat O2</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single rooms (control, matches E-199)</td>
+<td>73 to 77%</td>
+<td>345 to 548 kg</td>
+<td>7.7 to 9.7 kg/d</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>Two rooms lost (6 pairs)</td>
+<td>47 to 53%</td>
+<td>785 to 1,099 kg</td>
+<td>11.1 to 14.1 kg/d</td>
+<td>fail O2</td>
+</tr>
+<tr>
+<td>Room plus one reactor out</td>
+<td>64 to 66%</td>
+<td>818 to 886 kg</td>
+<td>9.4 to 11.1 kg/d</td>
+<td>G1 passes; G2 to G4 fail O2</td>
+</tr>
+<tr>
+<td>Room plus no CO2 return (30 d)</td>
+<td>35 to 36%</td>
+<td>272 to 278 kg</td>
+<td>14.2 to 15.1 kg/d</td>
+<td>fail O2 (the store lasts 18.5 to 19.3 d)</td>
+</tr>
+<tr>
+<td>Reactor plus no CO2 return</td>
+<td>41%</td>
+<td>252 kg</td>
+<td>13.9 kg/d</td>
+<td>fail O2 (the store lasts 16.3 d)</td>
+</tr>
+<tr>
+<td>Decoy: all four rooms</td>
+<td>0%</td>
+<td>2,428 kg</td>
+<td>20.0 kg/d</td>
+<td>fails, as required</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Water:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Result</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1 habitat water supply lost</td>
+<td>the reserve lasts 9.4 d at plan make-up; 2.3 d at the bound</td>
+<td>pass at plan</td>
+</tr>
+<tr>
+<td>W2 one room's condensate return lost</td>
+<td>the shared reserve lasts 36, 45, 15 and 14 h (G1 to G4)</td>
+<td><strong>fail</strong> in every room</td>
+</tr>
+</tbody>
+</table>
+<h2>Decisions (DR-79)</h2>
+<ul>
+<li><strong>Water guard:</strong></li>
+<li>P-CD-Gn becomes a duty and standby pair; the standby starts on low flow at FT-Gn-206;</li>
+<li>if flow stays low, CTL-Gn shuts LCV-Gn-205, so the failed room stops drawing make-up;</li>
+<li>SF-13 is updated on D-600 and a note added on D-301 (Rev DS).</li>
+<li>A room isolated this way loses its crop. That case is F1, which the food reserve covers.</li>
+<li><strong>Double failures:</strong> recorded as beyond the single-failure design basis. The habitat team should know they need up to about 15 kg/d of O2.</li>
+</ul>
+<h2>Disclosures</h2>
+<ul>
+<li><strong>W2 as modelled draws the shared reserve,</strong> which happens if the habitat cannot meet the extra demand. If the habitat can, the cost is instead 240 to 900 kg/d of extra habitat water until repair.</li>
+<li><strong>W1 at the bound case (2.3 d) is short of the 7-day mark.</strong> The bound assumes 90% recovery against the plan's 98%.</li>
+<li><strong>Room-loss O2 ignores the lower residue,</strong> as in E-199, so the figures are slightly high.</li>
+<li><strong>Maturity:</strong> 1.</li>
+</ul>
+<p>AI safety gate not passed; human review required (DR-25).</p></body></html>
