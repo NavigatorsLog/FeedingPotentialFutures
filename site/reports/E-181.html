@@ -1,0 +1,123 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-181 Growth-room panel location and section separation</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div><h1>E-181 report</h1>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>Where the panel goes:</strong> each growth room's three-part electrical panel fits in the curved end of the room beside the hatch. There is room for the cabinets, 1 m of working space in front of them, and the racks behind.</li>
+<li><strong>Two ways to keep emergency sections A and B apart both fit:</strong></li>
+<li>one cabinet with steel walls inside, about +46 kg;</li>
+<li>separate cabinets on opposite sides of the hatch, 1.2 m apart, about +0.64 t.</li>
+<li>You chose the separate cabinets (DR-70).</li>
+<li><strong>A weak spot found and fixed by rule:</strong></li>
+<li><strong>The weak spot:</strong> if one diode in the diode OR shorts and a fault then hits one section, the other section's converter would be dragged down as well.</li>
+<li><strong>Why a fuse can't fix it:</strong> the converters only push 1.6 to 2 times the fuse rating, far too little to blow a fuse fast.</li>
+<li><strong>The fix:</strong> each leg gets two diodes in series.</li>
+<li><strong>Big rooms need cold plates:</strong> the G3 and G4 cabinets shed up to about 1.8 kW and need cold plates on the coolant loop.</li>
+<li><strong>Totals:</strong> 201.2 t on the Moon and 209.1 t on Mars.</li>
+<li><strong>HOLDs 10 and 16 are resolved for the growth rooms.</strong> The commons panel is a new, narrower hold, HOLD 144.</li>
+<li><strong>Drawings:</strong> Rev CX.</li>
+</ul>
+<h2>Frozen before running</h2>
+<ul>
+<li>FROZEN_HASHES_E181.txt holds the preregistration, the inputs and the script, hashed before the run. It also holds the results and the DR-70 implementation, labelled.</li>
+<li>One change before the run: the C1 control was made stronger. It now compares with the E-158 per-panel enclosure mass rather than repeating my own rule. The change is in the hashed version.</li>
+</ul>
+<h2>Controls</h2>
+<ul>
+<li><strong>C1:</strong> enclosure skin plus frame 74.1 kg, against E-158's 74.2 kg. Pass.</li>
+<li><strong>C2 decoy:</strong> a 1.2 m deep cabinet fails the fit check, as required. It would need to start 0.4 m in but must end by 0.39 m.</li>
+</ul>
+<h2>Results (as preregistered)</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>One cabinet (C)</th>
+<th>Opposite sides (S)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1 fit: allowed cabinet front, depth into the head (m)</td>
+<td>0.40 to 1.08</td>
+<td>0.40 to 0.83</td>
+</tr>
+<tr>
+<td>R2 A to B</td>
+<td>barrier only</td>
+<td>1.2 m apart</td>
+</tr>
+<tr>
+<td>R3 converter volume at 1 kW/L</td>
+<td>8% to 18% of the cabinet</td>
+<td>3% to 6%</td>
+</tr>
+<tr>
+<td>R4 losses per cabinet at peak</td>
+<td>2.2 to 5.1 kW, cold plates in every room</td>
+<td>up to 1.8 kW, cold plates in G3 and G4</td>
+</tr>
+<tr>
+<td>R5 added enclosure, four rooms</td>
+<td>+46 kg</td>
+<td>+641 kg</td>
+</tr>
+</tbody>
+</table>
+<p><strong>R6 diode OR common cause:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Room</th>
+<th>Converter limit (A)</th>
+<th>Diode OR rating (A)</th>
+<th>Limit / rating</th>
+<th>Fuse clears fast (needs 5x)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>323</td>
+<td>205</td>
+<td>1.57</td>
+<td>no</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>323</td>
+<td>207</td>
+<td>1.56</td>
+<td>no</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>689</td>
+<td>350</td>
+<td>1.97</td>
+<td>no</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>724</td>
+<td>377</td>
+<td>1.92</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<p>So, by rule, each leg gets two diodes in series.</p>
+<p><strong>R7 ties:</strong> no path from normal into A or B; the only A-to-B path is the diode OR. Pass.</p>
+<p><strong>By the decision rule:</strong> both layouts pass, so the layout went to Christopher. He chose opposite sides of the hatch (DR-70).</p>
+<h2>Disclosures</h2>
+<ul>
+<li><strong>The 0.9 m separation figure is mine [CL],</strong> after IEEE 384 practice, not read from the standard.</li>
+<li><strong>The 1.2 m clear hatch passage, the 1.5 kW cold-plate threshold and the 5 times fuse rule are my assumptions [CL].</strong></li>
+<li><strong>The working-space rule is NEC 110.26:</strong> at 151 to 600 V to ground, Condition 2 needs 3.5 ft. The floating 160 V system is taken as up to 160 V to ground.</li>
+<li><strong>Converter density:</strong> 1 kW/L is conservative [CL]. Industrial silicon converters reach about 18 kW/L (Fraunhofer IISB).</li>
+<li><strong>Not yet charged:</strong></li>
+<li>the extra series-diode losses, at most about 0.6 kW at rated load across four rooms;</li>
+<li>the cold-plate hardware.</li>
+<li><strong>Not checked against items on other sheets:</strong> the hatch-end layout has not been compared in detail with everything near the hatch (equalization valve, pressure display). Those are on the hatch itself and the panels sit to either side.</li>
+</ul>
+<h2>Maturity</h2>
+<p>One look, desk layout.</p>
+<p>AI safety gate not passed; human review required (DR-25).</p></body></html>
