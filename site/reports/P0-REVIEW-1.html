@@ -1,0 +1,116 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>P0 human safety review packet v1</title><style>body{font-family:sans-serif;max-width:1000px;margin:2em auto;line-height:1.5}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px;vertical-align:top}</style></head><body><h1>P0 human safety review packet v1</h1>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>What this is.</strong> The 57 most urgent rows of the master validation register, put in one table for a qualified human safety engineer to review. No person has reviewed any of them yet, and nothing has been physically tested.</li>
+<li><strong>What the reviewer is asked, row by row:</strong></li>
+<li>Is the severity right?</li>
+<li>Are there two independent controls, and are they enough? (Catastrophic hazards need two.)</li>
+<li>What evidence is needed before crew move in?</li>
+<li><strong>Correction first.</strong> Earlier versions of the register said the text of hazards G186 to G209 had never been gathered. It had been: the rows are in the live hazard register Sheet. I built from an old local export and did not check the live copy. Register v2.1 now carries all 24. [CL]</li>
+<li><strong>Why P0 grew from 33 to 57.</strong> Those 24 rows sit in the register tab whose heading says it holds every Catastrophic hazard group, but none of them was ever given its own severity. I counted them as Catastrophic, so the reviewer sees them, rather than risk hiding one. The reviewer can move rows down.</li>
+<li><strong>Where to start.</strong> Themes 1 to 3 (system-wide rules, oxygen-rich fire, pressure loss). Together with theme 13 they hold the 9 rows tied to occupancy holds OH-01 to OH-06, which block crew occupancy.</li>
+</ul>
+<h2>The packet (P0_review_packet_v1.csv; Google Sheet with blank reviewer columns)</h2>
+<table>
+<thead>
+<tr>
+<th>Theme</th>
+<th>Rows</th>
+<th>IDs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 System-wide rules</td>
+<td>2</td>
+<td>G058, G214</td>
+</tr>
+<tr>
+<td>2 Oxygen-rich fire</td>
+<td>7</td>
+<td>G001, G021, G067, G109, G182, G183, G199</td>
+</tr>
+<tr>
+<td>3 Pressure loss and leaks</td>
+<td>8</td>
+<td>G014, G165, G167, G179, G180, G185, G188, G197</td>
+</tr>
+<tr>
+<td>4 Lookout window</td>
+<td>6</td>
+<td>G186, G196, G206, G207, G208, G209</td>
+</tr>
+<tr>
+<td>5 Heaters and combustion</td>
+<td>6</td>
+<td>G039, G087, G091, G093, G096, G184</td>
+</tr>
+<tr>
+<td>6 Gases: CO2, H2S, bioreactor, residue</td>
+<td>5</td>
+<td>G013, G034, G181, G194, G212</td>
+</tr>
+<tr>
+<td>7 Electrical</td>
+<td>2</td>
+<td>G066, G079</td>
+</tr>
+<tr>
+<td>8 Water, drain-down and stored energy</td>
+<td>2</td>
+<td>G210, G213</td>
+</tr>
+<tr>
+<td>9 Escape and crew</td>
+<td>2</td>
+<td>G123, G193</td>
+</tr>
+<tr>
+<td>10 Food safety</td>
+<td>1</td>
+<td>G108</td>
+</tr>
+<tr>
+<td>11 Moon environment</td>
+<td>6</td>
+<td>G187, G189, G190, G191, G192, G195</td>
+</tr>
+<tr>
+<td>12 Earth twin and community unit</td>
+<td>7</td>
+<td>G198, G200, G201, G202, G203, G204, G205</td>
+</tr>
+<tr>
+<td>13 Open items tied to occupancy holds</td>
+<td>3</td>
+<td>OI-185, OI-187, OI-237</td>
+</tr>
+</tbody>
+</table>
+<p>Each row gives the hazard, the severity as recorded, the controls claimed (as drawn or proposed, from the register's latest line), any occupancy hold, and the evidence today. Five columns are left blank for the reviewer: severity, controls, evidence needed, name and date.</p>
+<h2>What the evidence is today</h2>
+<ul>
+<li><strong>G001 to G185:</strong> controls drawn on the Rev DS set. Checked by blinded AI checkers (E-080 to E-083); 15 groups were flagged for human review (OI-185).</li>
+<li><strong>G186 to G209:</strong> controls drafted in reports, mostly proposals; "not checked" by any checker. Severity not scored.</li>
+<li><strong>G210 to G214</strong> (addendum A1): drafted today with [CL] severities; not checked.</li>
+<li><strong>No row</strong> has a human review, a test, or maker data behind its controls.</li>
+</ul>
+<h2>How the reviewer's answers are used</h2>
+<ul>
+<li>A row closes only when a named reviewer agrees on severity and controls and the evidence named is in hand.</li>
+<li>A changed severity or a missing control becomes a new hold or open item, and goes on the drawings through the usual preregistered experiment.</li>
+<li>Disagreement with an AI finding is recorded as it stands; the AI line is struck through, not deleted.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>I assigned the themes by hand [CL]. A build check confirms every P0 row appears exactly once. The check caught one error: G211, which is Marginal, had been listed.</li>
+<li>Severity for 24 rows is the safe default, not a judgment. Expect the reviewer to lower some, for example G203 (pump drift toward higher pressure) or G192 (communications loss).</li>
+<li>The packet is a snapshot of Rev DS and register v2.1.</li>
+</ul>
+<h2>Register v2.1 (what changed from v2)</h2>
+<ul>
+<li>G186 to G209: title, source and status note from the live register; "Catastrophic tab, not severity-scored"; P0. Rule frozen first (MVR21_rule.md).</li>
+<li>Exactly 24 rows changed; P0 33 to 57, P1 315 to 291. Checks passed: no row added or lost.</li>
+<li>The open item that said rows G179 to G209 "exist only as drafts" (OI-103) is corrected.</li>
+</ul>
+<p>AI safety gate not passed; human review required (DR-25).</p></body></html>
