@@ -45,7 +45,7 @@ if(lib){
     var c=r[0];
     function rows(name,fn){return (c[name]?c[name].rows:[]).map(fn)}
     var have=HAVE;r[2].forEach(function(d){have[d.id]=1});
-    data.Experiments=rows("Experiments",function(x){return {id:x[0],t:x[1],m:[x[5],/^maturity/i.test(x[7])?x[7]:(x[7]?"Maturity "+x[7]:""),(x[8]||"").replace(/ 00:00:00$/,"")].filter(Boolean).join(" · "),b:[x[4],x[6]].join(" "),link:have[x[0]]?"reports/"+x[0]+".html":""}});
+    data.Experiments=rows("Experiments",function(x){var mt=parseFloat((String(x[7]).match(/\d+(\.\d+)?/)||[])[0]);var ev=(isNaN(mt)||mt<4)?"analytically addressed, physically unverified":"physically unverified";return {id:x[0],t:x[1],m:[x[5],/^maturity/i.test(x[7])?x[7]:(x[7]?"Maturity "+x[7]:""),ev,(x[8]||"").replace(/ 00:00:00$/,"")].filter(Boolean).join(" · "),b:[x[4],x[6]].join(" "),link:have[x[0]]?"reports/"+x[0]+".html":""}});
     data.Claims=rows("Claims",function(x){return {id:x[0],t:x[1],m:[x[2],"maturity "+String(x[4]).replace(/\.0$/,"")].join(" · "),b:[x[3],x[5]].join(" ")}});
     data.OpenItems=rows("OpenItems",function(x){return {id:x[0],t:x[1],m:[x[2],x[3]].filter(Boolean).join(" · "),b:""}});
     data.Requirements=rows("Requirements",function(x){return {id:x[0],t:x[1],m:x.slice(2).filter(Boolean).join(" · "),b:""}});
