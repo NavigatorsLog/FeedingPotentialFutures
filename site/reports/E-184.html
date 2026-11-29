@@ -1,0 +1,87 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-184 Bus voltage bands and transfer settings</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div><h1>E-184 report</h1>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>Voltage bands (HOLD 9):</strong> the 160 V main bus is held within 3% by the base converter station. After the longest cable run, every panel still sees at least 152.3 V. The cables and parts were sized for exactly that: 152 V at the low end and 168 V at the high end.</li>
+<li><strong>Panel converters:</strong> accept 136 to 176 V, and deliver 120 V within 2%.</li>
+<li><strong>Switch-over (HOLD 20):</strong> the switch from main to backup power is "break before make". The two sources are never connected together.</li>
+<li><strong>Timing:</strong> it waits 0.5 s after the bus drops below 85%. That is longer than the slowest protection step (0.4 s), so it never switches because of a downstream fault the breakers would have cleared anyway.</li>
+<li><strong>Sequence:</strong> after the main side opens, there is a 0.1 s gap before the backup closes. The ride-through batteries carry the bus through it, using under 0.03% of one battery unit.</li>
+<li><strong>Fault lockout:</strong> it never switches onto a bus that has just tripped on a fault.</li>
+<li><strong>Return:</strong> it switches back to main power after 5 minutes of steady supply.</li>
+<li><strong>Two margins are thin:</strong></li>
+<li>the lowest panel voltage clears the sizing floor by only 0.3 V;</li>
+<li>the transfer delay meets its minimum exactly.</li>
+<li>Both are design settings, and both are on D-207 for review.</li>
+<li><strong>HOLDs 9 and 20 are resolved.</strong> With HOLD 100 (E-183), every electrical design hold is now closed. The electrical items still open are supplier checks, tests, or the habitat team's: HOLDs 1, 126, 127, 129, 130, 131, 134 and 135.</li>
+<li><strong>Drawings:</strong> Rev DA.</li>
+</ul>
+<h2>Frozen before running</h2>
+<p>FROZEN_HASHES_E184.txt holds the preregistration, the inputs and the script, hashed before the run, and the results.</p>
+<h2>Controls</h2>
+<ul>
+<li><strong>C1:</strong> 160 V less 5% gives 152.0 V, matching E-150. Pass.</li>
+<li><strong>C2 decoy:</strong> a 0.2 s transfer delay fails K3, as required.</li>
+</ul>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+<th>Limit</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K1 main bus band</td>
+<td>155.2 to 164.8 V; worst panel 152.3 V</td>
+<td>at least 152 V; at most 168 V</td>
+<td>pass, 0.3 V margin</td>
+</tr>
+<tr>
+<td>K2 panel converters</td>
+<td>out 117.6 to 122.4 V; in 136 to 176 V</td>
+<td>load band 114 to 126 V</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>K3 transfer delay</td>
+<td>0.5 s</td>
+<td>at least 0.40 s + 0.1 s</td>
+<td>pass, exactly</td>
+</tr>
+<tr>
+<td>K4 transfer energy</td>
+<td>0.025 kWh, 0.03% of a unit</td>
+<td>at most 1%</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>K5 undervoltage permissive</td>
+<td>112 V</td>
+<td>above 40 V arc, below 136 V</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>K6 bus restart (E-178)</td>
+<td>97.9 kW</td>
+<td>224.2 kW ride-through limit</td>
+<td>pass</td>
+</tr>
+</tbody>
+</table>
+<h2>Disclosures</h2>
+<ul>
+<li><strong>These are proposed settings [CL],</strong> not measured behaviour:</li>
+<li>the 3% main-bus band;</li>
+<li>the converter ranges;</li>
+<li>the transfer delays;</li>
+<li>the 70% undervoltage permissive;</li>
+<li>the 40 V arc voltage.</li>
+<li><strong>Voltage dips during switching events</strong> (load steps, the battery converter's own control response) are not modelled. Converter and battery makers need to confirm them, under the existing holds.</li>
+<li><strong>The 0.3 V margin:</strong> if the main-bus band can't be held to 3%, the panel converters must accept down to the lower panel voltage. Their 136 V floor already covers that.</li>
+</ul>
+<h2>Maturity</h2>
+<p>One look, desk settings.</p>
+<p>AI safety gate not passed; human review required (DR-25).</p></body></html>
