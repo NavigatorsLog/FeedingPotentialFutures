@@ -1,0 +1,131 @@
+<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow"><meta charset='utf-8'><title>E-202 report</title><style>body{font-family:sans-serif;max-width:1000px;margin:2em auto;line-height:1.5}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px;vertical-align:top}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div><h1>E-202 report</h1>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>The question.</strong> E-195 sized eight coolant pumps (0.28 to 0.70 kW each, about 4 kW in all). Do they fit the power checks run before they existed?</li>
+<li><strong>As preregistered, the run said:</strong> room loads pass; whole-bus restart passes; the G1 and G2 emergency converters come up 0.6 kW short (raise to 25.5 kW, 7.2 kg); and counted as always-on load, the pumps cut crop light at one unit out by 1.8 points. That broke the 1.0-point line, so it went to Christopher. He chose: pumps count inside each room's allowance, with their speed following the room's heat load (DR-80).</li>
+<li><strong>Then I found my error.</strong> E-178 already lists both coolant pumps in every room, at 0.66 to 0.75 kW each (the old thermal-control allowance). My preregistered checks added the pumps a second time, on top. I saw that allowance while scoping and still assumed the pumps were missing. [CL]</li>
+<li><strong>Corrected (post hoc, labelled):</strong> putting the E-195 pump power in place of those placeholders lowers the load in G1, G2 and G3 and raises G4 by 0.09 kW. Every check passes with no change. <strong>No converter is raised.</strong> The G1 section falls to 24.1 of 24.5 kW, which also clears a 0.03 kW overage left by DR-69's rounding.</li>
+<li><strong>Crop light:</strong> unchanged. The plant budget is built on each room's allowance, not on running loads.</li>
+<li><strong>What stays:</strong> DR-80's rule that pump speed follows the room heat load. It keeps the pumps inside the allowance as lights dim, and is to be written on D-321 in the next drawing revision.</li>
+</ul>
+<h2>Frozen before running</h2>
+<p>FROZEN_HASHES_E202.txt holds the preregistration, inputs and script, hashed before the run, then the results, the post hoc script and its results, labelled.</p>
+<h2>Controls</h2>
+<ul>
+<li><strong>C1:</strong> E-200 control crop light reproduced, Moon 90.0%, Mars 89.8%. Pass. The E-178 and E-180 values were copied into the inputs from their results files (a weaker control than a rerun).</li>
+<li><strong>C2 decoy:</strong> a planted 5 kW pump in each G1 half loop fails K1 (25.1 of 21.9 kW) and sends K2 over the 10% line (+43%). Pass: the check can fail.</li>
+</ul>
+<h2>Results as preregistered (double counting the pumps)</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>G1</th>
+<th>G2</th>
+<th>G3</th>
+<th>G4</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K1 room running vs allowance (kW)</td>
+<td>15.7 of 21.9</td>
+<td>15.0 of 20.2</td>
+<td>24.7 of 52.4</td>
+<td>24.2 of 55.0</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>K2 section vs converter (kW)</td>
+<td>25.15 of 24.5</td>
+<td>25.08 of 24.5</td>
+<td>28.8 of 52.4</td>
+<td>27.9 of 55.0</td>
+<td>raise G1, G2 to 25.5 kW (+4.1%, under the 10% line)</td>
+</tr>
+<tr>
+<td>K3 whole-bus restart</td>
+<td>132.3 kW, 870 A of 1,440 A</td>
+<td></td>
+<td></td>
+<td></td>
+<td>pass</td>
+</tr>
+<tr>
+<td>K4 crop light at one unit out, pumps always-on</td>
+<td>Moon 90.0 to 88.2%; with robots 86.5 to 84.8%; Mars 89.8 to 88.1%; with robots 86.4 to 84.7%</td>
+<td></td>
+<td></td>
+<td></td>
+<td>drop 1.8 points, over the 1.0 line: to Christopher (DR-80)</td>
+</tr>
+</tbody>
+</table>
+<h2>Post hoc correction (not preregistered)</h2>
+<table>
+<thead>
+<tr>
+<th>Room</th>
+<th>E-178 pump placeholder</th>
+<th>E-195 pump</th>
+<th>Change per pump</th>
+<th>K1 running (kW)</th>
+<th>K2 section (kW)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>0.73 kW</td>
+<td>0.31 kW</td>
+<td>-0.42 kW</td>
+<td>14.2 of 21.9</td>
+<td>24.1 of 24.5</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>0.75 kW</td>
+<td>0.28 kW</td>
+<td>-0.47 kW</td>
+<td>13.5 of 20.2</td>
+<td>24.1 of 24.5</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>0.75 kW</td>
+<td>0.68 kW</td>
+<td>-0.07 kW</td>
+<td>23.2 of 52.4</td>
+<td>27.4 of 52.4</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>0.66 kW</td>
+<td>0.70 kW</td>
+<td>+0.04 kW</td>
+<td>22.9 of 55.0</td>
+<td>26.5 of 55.0</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Plant: 1.8 kW less than E-178 assumed; whole-bus restart 121.9 kW.</li>
+<li>The preregistered converter raise is <strong>not</strong> carried out. It rested on the double count, and carrying it out would add mass for a load that is not there.</li>
+</ul>
+<h2>Decision DR-80 (Christopher, 2026-11-29)</h2>
+<ul>
+<li>The coolant pumps count inside each growth room's non-lighting allowance.</li>
+<li>P-CW-Gn-A and P-CW-Gn-B run on variable speed, and CTL-Gn sets their speed to follow the room's heat load, so they slow as lights dim. On loss of CTL-Gn, DFR-Gn still runs them at fixed speed (SF-24, unchanged).</li>
+<li>Asked while the double count was still in the numbers. The corrected result supports the same choice.</li>
+<li>To be drawn: a note on D-321 in the next revision.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>Pump power is E-195's planning value (one desk look); the drives' own losses are not counted.</li>
+<li>The E-178 placeholder came from the E-008 thermal-control allowance per lit area.</li>
+<li>Maturity 1: one desk look.</li>
+</ul>
+<h2>Lesson</h2>
+<p>Before adding a new load to a budget, search the budget's own equipment list for it by tag (P-CW-Gn). The tag was there.</p>
+<p>AI safety gate not passed; human review required (DR-25).</p></body></html>
