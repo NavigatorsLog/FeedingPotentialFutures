@@ -1,0 +1,113 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-193 Residue loop route and O2 balance</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div><h1>E-193 report</h1>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>The question.</strong> Which way should the commons turn crop residue (6.88 kg/d dry) back into CO2 and plant nutrients?</li>
+<li><strong>Why it was open.</strong> The bioreactor had been sized as an aerobic tank but drawn as a sealed, CO2-blanketed anaerobic one. Four holds (66, 67, 68, 70) wait on this.</li>
+<li><strong>The route as drawn (anaerobic) is the only one that passes all four rules.</strong></li>
+<li><strong>Methane:</strong> about 1.2 m³/d at standard conditions (0.7 to 1.9).</li>
+<li><strong>Containment:</strong> 14 to 36 m³/h of extraction keeps a leak below a quarter of methane's lower flammable limit.</li>
+<li><strong>Vessel:</strong> the 2.75 m³ tank suits anaerobic loading too (2.25 g VS/L/d, in line with straw digesters).</li>
+<li><strong>The other two routes fail one rule each.</strong></li>
+<li><strong>Aerobic tank:</strong> cleaner, with no methane, but it needs air in, so the CO2 blanket added for safety in E-076 would have to go.</li>
+<li><strong>Burning everything:</strong> loses all the residue nitrogen (about 100 g/d).</li>
+<li><strong>A bigger finding: the base is short of O2 over a day, not in surplus.</strong></li>
+<li>D-100 said the crops make 1.36 kg/d more O2 than the crew breathes. But oxidizing the residue (biogas and solids) uses about 6.6 kg/d of O2.</li>
+<li>Over a day the food system is short about 5.2 kg/d; the habitat must make it up, for example by splitting water.</li>
+<li>It still has to remove surplus O2 while the lights are on, because that is when the crops make it.</li>
+<li>E-020 had already found a shortfall (O2 coverage 0.88 nominal). Two independent looks agree on the direction, but not on the size (0.74 here, 0.77 to 1.06 there).</li>
+<li><strong>What changed on the drawings.</strong> D-100 is corrected, and interface requirement IR-10 is added on D-610 (Rev DJ). Holds 66, 67, 68 and 70 are sized next, on the anaerobic route.</li>
+</ul>
+<h2>Frozen before running</h2>
+<p>FROZEN_HASHES_E193.txt holds the inputs, preregistration and script.</p>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Fuel gas</th>
+<th>Containment extraction (m³/h)</th>
+<th>Carbon to the thermal step (kg/d)</th>
+<th>K returned</th>
+<th>N returned</th>
+<th>Passes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A anaerobic, as drawn</strong></td>
+<td>1.24 m³/d CH4 (0.74 to 1.86)</td>
+<td>24 (14 to 36)</td>
+<td>1.68 (1.08 to 2.17)</td>
+<td>85%</td>
+<td>60%</td>
+<td><strong>yes</strong></td>
+</tr>
+<tr>
+<td>B aerobic (KSC)</td>
+<td>none</td>
+<td>none</td>
+<td>1.82 (1.50 to 2.11)</td>
+<td>80%</td>
+<td>50%</td>
+<td>no (R4: blanket)</td>
+</tr>
+<tr>
+<td>C thermal only</td>
+<td>none</td>
+<td>none</td>
+<td>2.89</td>
+<td>90%</td>
+<td>0%</td>
+<td>no (R3)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Route A extra numbers.</strong> Biogas runs about 0.18 m³/h at cabin pressure. The methane's heat is about 0.5 kW, released in the thermal step. The digester needs about 160 W to hold 35 °C.</li>
+<li><strong>Route B extra numbers.</strong> It needs 2.3 to 4.1 m³/h of aeration air, 2.1 to 3.7 kg/d of O2, and about 0.5 kW.</li>
+<li><strong>Route C extra numbers.</strong> About 10 kg/d of water to evaporate after a press (0.29 kW); the residue would give 1.35 kW if burned.</li>
+</ul>
+<h2>The O2 balance (C2)</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>kg/d</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crop O2</td>
+<td>14.76</td>
+</tr>
+<tr>
+<td>Crew use</td>
+<td>13.40</td>
+</tr>
+<tr>
+<td>Residue oxidation (85% of residue carbon)</td>
+<td>6.55</td>
+</tr>
+<tr>
+<td><strong>Balance</strong></td>
+<td><strong>-5.19</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Why the base is short.</strong> The deficit is about the O2 needed to burn the Earth-supplied food. That food brings carbon the crops never fixed.</li>
+<li><strong>It mirrors E-190.</strong> E-190 found a CO2 surplus of about 5.7 kg/d, the same imbalance seen from the CO2 side.</li>
+</ul>
+<h2>Disclosures</h2>
+<ul>
+<li><strong>C1 tested nothing.</strong> The carbon closure check was true by construction (the thermal-step carbon was defined as the remainder). It is reported here, not counted as a check.</li>
+<li><strong>R4 was my own rule.</strong> It ruled out the aerobic route because it conflicts with the existing blanket design. If the blanket were reconsidered, the aerobic route has the stronger NASA test record and no methane.</li>
+<li><strong>Planning values [CL].</strong> Residue composition (VS 90%, C 42%, N 1.5%, ash 10%, K 2.5%) and the nutrient recovery fractions. Also the methane design yield, peak factor and digester heat loss.</li>
+<li><strong>The E-049 O2 numbers on D-100 are a design-case average.</strong> The light-period surplus that IR-01 covers still stands.</li>
+</ul>
+<h2>Maturity</h2>
+<ul>
+<li><strong>Route choice:</strong> one look, a desk balance.</li>
+<li><strong>Daily O2 shortfall:</strong> two independent looks (E-020, E-193) agree it exists, but not on its size. The claim is "a shortfall exists", not a number.</li>
+</ul>
+<p>AI safety gate not passed; human review required (DR-25).</p></body></html>
