@@ -1,0 +1,84 @@
+<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow"><meta charset='utf-8'><title>E-208 to E-210 report. Grown food against the menu: two bookkeeping errors found, the cause confirmed twice, the 50% rule not at risk (OI-259, DR-85)</title><style>body{font-family:sans-serif;max-width:1000px;margin:2em auto;line-height:1.5}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px;vertical-align:top}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-208 to E-210: the rooms grow what the menu eats</h1>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>The worry.</strong> E-207's control found the four rooms growing 6.3% fewer calories than the menu eats. If that were real, Earth food would be just over half the diet, breaking REQ-003.</li>
+<li><strong>It was not real. Two bookkeeping errors in my E-199 inputs caused it:</strong></li>
+<li>I used each room's floor area (320.4 m2) as the growing area. The crops grow on racks with 339.9 m2 of lit area, which is what the rooms were sized on (E-046).</li>
+<li>My energy-per-gram values were my own, not USDA's, and I left out the oyster mushrooms that grow on wheat straw.</li>
+<li><strong>The cause was confirmed twice.</strong> The first preregistered check (E-209) failed its own tests, because it forgot that milled wheat loses its bran, which isn't eaten. You chose a fresh check (DR-85). E-210 included milling, and an independent helper agent, given only the input file and a method note, recomputed it without seeing my code. Both got the same numbers. At lit area the rooms grow 1,588 kcal per person per day against the menu's 1,585 (0.2% over). The floor-area decoy came out 5.6% short, as it should.</li>
+<li><strong>What changed in earlier results:</strong></li>
+<li>E-199 and E-201 food figures move by at most 2 points of food kept and 33 kg of reserve drawn. Every verdict is unchanged, and the oxygen figures are unchanged.</li>
+<li>Phase 1 (E-207) grows a little more: two rooms give about 68% of 6 crew's calories (was 65%).</li>
+<li>One thing to tell you openly: with the corrected inputs, E-207's control now passes, and its preregistered rule would have picked one room (G2, 5 flights) rather than two. Your DR-84 choice of two rooms, for the backup it gives, is a decision above that rule. It stands unless you want to revisit it.</li>
+<li><strong>REQ-003 is not at risk from this gap.</strong> The grown share stays as the menu designed it, 50.7% as eaten.</li>
+</ul>
+<h2>The chain</h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What it tested</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E-207 K1</td>
+<td>Full design within 5% of E-047's 1,585</td>
+<td>failed: 1,486 (6.3% low)</td>
+</tr>
+<tr>
+<td>E-208 (preregistered)</td>
+<td>Split of the gap: energy values, mushrooms, mass</td>
+<td>R3, both kinds: energy 27%, mushrooms 26%, mass 47%. The mass part was the same 0.935 for five main crops, so I suspected bookkeeping, not biology</td>
+</tr>
+<tr>
+<td>DR-85 (Christopher)</td>
+<td>Find the cause before resizing</td>
+<td>chosen</td>
+</tr>
+<tr>
+<td>E-209 (preregistered; the floor-area cause was seen while scoping, disclosed)</td>
+<td>Supply at lit area within 1% of demand; floor-area decoy at least 5% low</td>
+<td><strong>failed both</strong>: lit came out 3.0% over, floor only 3.0% low</td>
+</tr>
+<tr>
+<td>E-209 post hoc</td>
+<td>What the instrument missed</td>
+<td>the milling loss, 44.5 kcal per person per day of bran not eaten. With it: lit +0.2%, floor −5.6%</td>
+</tr>
+<tr>
+<td>DR-85 second step (Christopher)</td>
+<td>A fresh check with an independent recompute</td>
+<td>chosen</td>
+</tr>
+<tr>
+<td>E-210 (preregistered)</td>
+<td>A: lit within 1%; D: floor at least 5% low; K: helper agrees within 0.5%</td>
+<td><strong>all pass</strong>: lit 1,588.3 (+0.18%), floor 1,497.2 (−5.57%); the helper got 1,588.3 and 1,497.2</td>
+</tr>
+</tbody>
+</table>
+<h2>What was frozen</h2>
+<ul>
+<li>E-208: <code>E208_preregistration.md</code>, <code>e208_run.py</code>, upstream hashes.</li>
+<li>E-209: <code>E209_preregistration.md</code>, <code>e209_run.py</code>.</li>
+<li>E-210: <code>E210_preregistration.md</code>, <code>input_bundle.json</code>, <code>method_note.md</code>, <code>e210_run.py</code>.</li>
+</ul>
+<p>All were hashed in their FROZEN_HASHES files before each run. The helper's script is <code>helper/helper_calc.py</code>.</p>
+<h2>Corrections made (under strike-through in each report)</h2>
+<ul>
+<li><strong>E-199, one room lost.</strong> Food kept <s>73.5 to 76.6%</s> 73.6 to 75.8%; reserve drawn <s>345 to 548 kg</s> 357 to 521 kg. Verdicts unchanged. Rerun by E-199's own script on corrected inputs.</li>
+<li><strong>E-201, two rooms lost.</strong> Food kept <s>47 to 53%</s> 48.5 to 51.5%; reserve drawn <s>785 to 1,099 kg</s> 811 to 1,066 kg. A room with no CO2 return keeps <s>35 to 36%</s> 34.7 to 35.7%. Verdicts unchanged.</li>
+<li><strong>E-207.</strong></li>
+<li>One room: <s>28.6 to 32.6%</s> 32.0 to 34.9% of 6 crew's calories, <s>42.9 to 48.9%</s> 48.0 to 52.3% for 4.</li>
+<li>Two rooms (G1 and G2): <s>65.0%</s> 68.1% for 6 crew, <s>97.4%</s> about 100% for 4.</li>
+<li>The room figures use each module's lit-to-floor ratio [CL], which is approximate for the salad crops.</li>
+<li><strong>Value registry.</strong> E-199's energy per dry gram is replaced by USDA SR28's: wheat 3.76, white potato 3.71, sweet potato 3.79, peanut 6.06, dry bean 3.77, lettuce 2.99, pepper 3.98 and kale 3.07 kcal/g.</li>
+</ul>
+<h2>Lessons</h2>
+<ul>
+<li><strong>Two of my own errors in a row.</strong> E-199's inputs used floor area as growing area, and E-209's instrument missed the bran. Each was caught by a control or a decoy that I had fixed in advance. That is why the controls are there.</li>
+<li><strong>Same lesson as before.</strong> I should have checked where E-199's areas came from before using them.</li>
+</ul>
+<p>AI safety gate not passed; human review required (DR-25).</p></body></html>
