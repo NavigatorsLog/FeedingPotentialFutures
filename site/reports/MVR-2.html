@@ -1,0 +1,193 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>Register spot-check and v2</title><style>body{font-family:sans-serif;max-width:1000px;margin:2em auto;line-height:1.5}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px;vertical-align:top}</style></head><body><h1>Spot-check of the who-can-close sort, and register v2</h1>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>The question.</strong> Register v1 sorted every hold and open item to "who can close it" (desk work, a test or maker, Christopher, a human reviewer, or an outside party) by key words. How often was it wrong?</li>
+<li><strong>First check: v1 failed.</strong> 12 of 40 random rows were wrong (30%; 95% interval 18% to 45%). The rules were right 70% of the time, against 60% for calling everything desk work. Under the rule written in advance, that meant: revise and test again.</li>
+<li><strong>Why it failed.</strong> Four loose words. "Habitat" and "NASA" sent rows to outside parties when they were only design words or sources. "Test" caught phrases like "proof test interval". "Review" caught the project's own reviews. Decisions were sorted behind those words.</li>
+<li><strong>Version 2.</strong> Reads the owner column first, puts decisions first, and drops those loose words. Frozen before a fresh sample.</li>
+<li><strong>Second check: v2 passed.</strong> 4 of 40 new rows wrong (10%; interval 4% to 23%), against 17.5% for calling everything desk work.</li>
+<li><strong>One miss of mine.</strong> 3 of the 4 v2 misses are hardware rows. They missed because v2 dropped "product" and "qualif" from the test-or-maker list, although neither word caused a v1 error. I have not changed the rules after seeing this; the rows were corrected by hand.</li>
+<li><strong>Register v2.</strong> 110 rows changed owner. The 80 checked rows carry their hand grade and are marked "hand-checked". Priorities did not change (P0 33, P1 315, P2 218, P3 263).</li>
+<li><strong>What this does not show.</strong> The grader is the same Claude that wrote the rules. A person regrading some rows is the independent look still needed.</li>
+</ul>
+<h2>Method (preregistered: MVR1_spotcheck_prereg.md, MVR1_rules_v2.md; hashes in FROZEN_HASHES_SC.txt)</h2>
+<ul>
+<li><strong>Instrument:</strong> the who column of mvr1.json, frozen and hashed before sampling.</li>
+<li><strong>Unit:</strong> one row. Population: the 335 holds and open items. Hazards and claims are excluded because their who is set by type.</li>
+<li><strong>Sample 1:</strong> 10 holds and 30 open items, seed 20261129. <strong>Sample 2:</strong> the same mix from the other 295 rows, seed 20261130.</li>
+<li><strong>Blinding:</strong> the rule labels were written to a sealed file, hashed, and opened only after the hand grades were saved and hashed.</li>
+<li><strong>Grading:</strong> who must act first to close the item, by the written definitions.</li>
+<li><strong>Baseline:</strong> label every row with the most common hand grade (Desk).</li>
+<li><strong>Pass rule:</strong> the upper 95% bound is at or below 25%, and the rules beat the baseline.</li>
+</ul>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Rules</th>
+<th>Wrong of 40</th>
+<th>Rate (95% interval)</th>
+<th>Rule right</th>
+<th>Baseline right</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>v1</td>
+<td>12</td>
+<td>30% (18% to 45%)</td>
+<td>70%</td>
+<td>60%</td>
+<td>Revise</td>
+</tr>
+<tr>
+<td>2</td>
+<td>v2</td>
+<td>4</td>
+<td>10% (4% to 23%)</td>
+<td>90%</td>
+<td>82.5%</td>
+<td>Usable as a first sort</td>
+</tr>
+</tbody>
+</table>
+<h3>v1 errors (rule label, then hand grade)</h3>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>v1</th>
+<th>Hand</th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HOLD 106</td>
+<td>Desk</td>
+<td>Others</td>
+<td>pad needs the lander's plume data</td>
+</tr>
+<tr>
+<td>HOLD 22</td>
+<td>Test or maker</td>
+<td>Desk</td>
+<td>"proof test interval"</td>
+</tr>
+<tr>
+<td>HOLD 96</td>
+<td>Desk</td>
+<td>Others</td>
+<td>partner loop</td>
+</tr>
+<tr>
+<td>OI-104</td>
+<td>Others</td>
+<td>Christopher</td>
+<td>"NASA tested" as a source; a decision</td>
+</tr>
+<tr>
+<td>OI-179</td>
+<td>Others</td>
+<td>Desk</td>
+<td>"habitat O2" as a design word</td>
+</tr>
+<tr>
+<td>OI-203</td>
+<td>Human reviewer</td>
+<td>Desk</td>
+<td>owner text</td>
+</tr>
+<tr>
+<td>OI-210</td>
+<td>Human reviewer</td>
+<td>Desk</td>
+<td>"review by eye" is the project's own</td>
+</tr>
+<tr>
+<td>OI-232</td>
+<td>Desk</td>
+<td>Test or maker</td>
+<td>real masses need maker data</td>
+</tr>
+<tr>
+<td>OI-240</td>
+<td>Test or maker</td>
+<td>Christopher</td>
+<td>"qualification" before "decision for Christopher"</td>
+</tr>
+<tr>
+<td>OI-27</td>
+<td>Test or maker</td>
+<td>Christopher</td>
+<td>"test both" in a decision item</td>
+</tr>
+<tr>
+<td>OI-85</td>
+<td>Test or maker</td>
+<td>Desk</td>
+<td>first step is finding sources</td>
+</tr>
+<tr>
+<td>OI-86</td>
+<td>Others</td>
+<td>Desk</td>
+<td>"shared habitat" as a design word</td>
+</tr>
+</tbody>
+</table>
+<h3>v2 errors</h3>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>v2</th>
+<th>Hand</th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HOLD 124</td>
+<td>Desk</td>
+<td>Test or maker</td>
+<td>"Products" no longer a key word</td>
+</tr>
+<tr>
+<td>HOLD 129</td>
+<td>Desk</td>
+<td>Test or maker</td>
+<td>"product" no longer a key word</td>
+</tr>
+<tr>
+<td>HOLD 46</td>
+<td>Desk</td>
+<td>Test or maker</td>
+<td>hardware qualification</td>
+</tr>
+<tr>
+<td>OI-244</td>
+<td>Others</td>
+<td>Desk</td>
+<td>"partner" names a condition, not the actor</td>
+</tr>
+</tbody>
+</table>
+<h2>Register v2 (Master_validation_register_v2.csv)</h2>
+<ul>
+<li>The who column comes from rules v2, except for the 80 checked rows, which carry the hand grade. A new last column, "Sort check", says which.</li>
+<li>110 rows changed owner from v1.</li>
+<li>P0 and P1 rows by who: Human reviewer 161 (mostly hazards), Desk 154, Test or maker 19, Christopher 7, Others 7.</li>
+<li>Every other column is unchanged from v1.</li>
+<li>v1 is kept and marked superseded for the who column.</li>
+</ul>
+<h2>Maturity</h2>
+<ul>
+<li>The v2 sort has passed one fresh look, by the same grader.</li>
+<li>To earn a stronger word, a person regrades about 20 rows (half from each sample, without seeing either label) and the agreement is reported.</li>
+<li>A v3 with "product" and "qualif" put back would need its own fresh sample. The 255 rows not yet sampled are enough for it.</li>
+</ul>
+<p>AI safety gate not passed; human review required (DR-25).</p></body></html>
