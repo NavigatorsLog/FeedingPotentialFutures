@@ -1,0 +1,219 @@
+<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow"><meta charset='utf-8'><title>E-199 report</title><style>body{font-family:sans-serif;max-width:1000px;margin:2em auto;line-height:1.5}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px;vertical-align:top}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div><h1>E-199 report: what the food system keeps when one thing breaks</h1>
+<p>AI safety gate not passed; human review required (DR-25).</p>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>Food holds up.</strong> For every single failure tested, the 2.0 t Earth food reserve covers the gap with room to spare. The worst case is losing growth room G1, which draws about 0.55 t over 146 days.</li>
+<li><strong>Oxygen is the weak point.</strong> Losing one growth room pushes the oxygen the habitat must add from 5.2 to as much as 9.7 kg a day. A month without CO2 return pushes it to about 13. <strong>Christopher's decision (DR-78):</strong> the habitat's oxygen supply is now sized for 10 kg a day (interface IR-10).</li>
+<li><strong>Crew time was the other weak point.</strong> With one reactor out, the harvest robots used to pause and the crew harvested by hand: about 8.4 extra hours a day (about 33 minutes per person). <strong>Christopher's decision (DR-78):</strong> the robots stay on and the crop lights dim a little more, to about 84 to 88% instead of 90%. Food still holds.</li>
+<li><strong>The pass marks were set before the run.</strong> The same cases, with the same pass marks, make up the Earth-twin test plan below.</li>
+</ul>
+<h2>What was frozen</h2>
+<p>Frozen before running: <code>inputs_frozen.json</code>, <code>E199_preregistration.md</code> and <code>e199_run.py</code> (hashes in <code>FROZEN_HASHES_E199.txt</code>).</p>
+<p><strong>Instrument:</strong>
+- Room crops, oxygen and heat: E-049.
+- Yields: E-132.
+- Reserve and power tiers: load-shed plan v7.
+- O2 and CO2: E-193 and E-190.
+- Energy per gram of each crop: my values [CL].</p>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Food kept</th>
+<th>Lasts</th>
+<th>Reserve drawn</th>
+<th>Habitat O2 makeup</th>
+<th>Crop CO2 lasts</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No failure (control)</td>
+<td>100%</td>
+<td></td>
+<td>0</td>
+<td>5.19 kg/d</td>
+<td></td>
+<td>pass</td>
+</tr>
+<tr>
+<td>F1 lose G1 (salad, pepper, potato)</td>
+<td>73.5%</td>
+<td>146 d</td>
+<td>548 kg</td>
+<td>7.72 kg/d</td>
+<td></td>
+<td>pass</td>
+</tr>
+<tr>
+<td>F1 lose G2 (sweet potato, bean, peanut)</td>
+<td>73.4%</td>
+<td>118 d</td>
+<td>445 kg</td>
+<td>8.53 kg/d</td>
+<td></td>
+<td><strong>fail R2 (O2)</strong></td>
+</tr>
+<tr>
+<td>F1 lose G3 (wheat, peanut)</td>
+<td>76.5%</td>
+<td>118 d</td>
+<td>394 kg</td>
+<td>9.74 kg/d</td>
+<td></td>
+<td><strong>fail R2</strong></td>
+</tr>
+<tr>
+<td>F1 lose G4 (wheat)</td>
+<td>76.6%</td>
+<td>104 d</td>
+<td>345 kg</td>
+<td>9.53 kg/d</td>
+<td></td>
+<td><strong>fail R2</strong></td>
+</tr>
+<tr>
+<td>F2 one reactor out (Moon)</td>
+<td>90% light</td>
+<td>171 d</td>
+<td>217 kg</td>
+<td>6.67 kg/d</td>
+<td></td>
+<td><strong>fail R4 (crew)</strong></td>
+</tr>
+<tr>
+<td>F3 residue digester down 30 d</td>
+<td>100%</td>
+<td>30 d</td>
+<td>0</td>
+<td>−1.36 kg/d (habitat must remove O2)</td>
+<td>86 d</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>F4 no CO2 return 30 d</td>
+<td>47.1%</td>
+<td>30 d</td>
+<td>225 kg</td>
+<td>12.99 kg/d</td>
+<td>14.1 d</td>
+<td><strong>fail R2</strong></td>
+</tr>
+<tr>
+<td>F5 half loop lost, G1 or G2</td>
+<td>100%</td>
+<td>14 d</td>
+<td>0</td>
+<td>5.19 kg/d</td>
+<td></td>
+<td>pass</td>
+</tr>
+<tr>
+<td>F5 half loop lost, G3</td>
+<td>94.4% (room light 76%)</td>
+<td>14 d</td>
+<td>11 kg</td>
+<td>6.27 kg/d</td>
+<td></td>
+<td>pass</td>
+</tr>
+<tr>
+<td>F5 half loop lost, G4</td>
+<td>93.4% (room light 72%)</td>
+<td>14 d</td>
+<td>13 kg</td>
+<td>6.41 kg/d</td>
+<td></td>
+<td>pass</td>
+</tr>
+<tr>
+<td>Decoy: all four rooms lost</td>
+<td>0%</td>
+<td>171 d</td>
+<td>2,428 kg</td>
+<td>19.95 kg/d</td>
+<td></td>
+<td>fails R1, as required</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Limits:</strong> R1 lets at most 1,575 kg be drawn from the reserve, which leaves 30 days of full grown-food replacement. R2 caps the habitat O2 makeup at 7.8 kg/d.</p>
+<p><strong>Checks:</strong>
+- <strong>C0:</strong> the no-failure control passes.
+- <strong>D1:</strong> the decoy fails R1, as required.
+- <strong>C1:</strong> grown energy computed from the room crop areas comes to 94% of the menu's grown share. That is close enough to trust the room shares.</p>
+<h2>Decisions (DR-78)</h2>
+<ul>
+<li><strong>O2:</strong> the habitat must supply up to 10 kg/d of O2 makeup (IR-10 revised on D-610). The CO2-return case (about 13 kg/d) is covered by the 14-day CO2 store plus a repair within those 14 days. It is not covered by more O2.</li>
+<li><strong>Crew:</strong> at one reactor out the harvest cells stay powered (D-201). Crop light falls to about 84 to 88%. The reserve drawn over a full 171-day crew gap rises to 265 to 359 kg, still well inside R1.</li>
+</ul>
+<h2>Disclosures</h2>
+<ul>
+<li><strong>R4 was coded wrong.</strong> The run counted all hand-harvest hours (11.4 h/d) instead of the added hours. The rule's wording asks for added hours. Corrected after the run: 11.4 minus the 3.05 h the robots already need = 8.4 h/d. The verdict is unchanged (fail), and the correction is in <code>posthoc_e199.py</code>.</li>
+<li><strong>The robots-on light figures are post hoc arithmetic,</strong> scaled from plan v7, with converter losses ignored [CL]. Load-shed plan v8 should recompute them properly.</li>
+<li><strong>The room-loss O2 numbers are slightly too high.</strong> They ignore that a lost room also makes less residue to oxidize. Counting that would lower them by roughly 1.6 kg/d, which still leaves G3 and G4 above 7.8.</li>
+<li><strong>F3 surprise:</strong> with the digester down, the food system makes more oxygen than it uses. The habitat must remove about 1.4 kg/d instead of supplying it. The 30 days of wet residue (about 2.1 t) need storage, which is not drawn.</li>
+<li><strong>F4 assumes crop growth stops once the CO2 store is empty</strong> (a worst case).</li>
+<li><strong>Not tested:</strong> water loss, contamination spread, and double failures. Those come next.</li>
+<li><strong>Maturity:</strong> 1.</li>
+</ul>
+<h2>Earth-twin failure test plan v1 (pass marks set now, before any test)</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>How to inject on the Earth twin</th>
+<th>Early signs (sensors already drawn)</th>
+<th>Automatic response</th>
+<th>Pass marks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1 room loss</td>
+<td>Isolate one growth room: lights off, crop removed</td>
+<td>Room CO2 rises, O2 falls (AT-Gn), harvest count drops</td>
+<td>Habitat O2 makeup raises; menu shifts to reserve</td>
+<td>Measured O2 makeup at most 10 kg/d (scaled to the twin); reserve draw within 10% of E-199</td>
+</tr>
+<tr>
+<td>T2 power unit out</td>
+<td>Open one feeder at the main bus</td>
+<td>Bus voltage, tier signal from CTL-PCS-01</td>
+<td>Lights to the tier level in 1 s; harvest cells stay on</td>
+<td>Light tier within 2 points of plan; harvest continues; no survival load lost</td>
+</tr>
+<tr>
+<td>T3 digester down</td>
+<td>Stop the BR-C1 feed and blanket</td>
+<td>Biogas flow to zero, residue bins filling</td>
+<td>Residue stored; O2 makeup turns to removal</td>
+<td>No flammable gas reaches the habitat air; storage holds 30 d</td>
+</tr>
+<tr>
+<td>T4 no CO2 return</td>
+<td>Close the CO2 return valve</td>
+<td>CO2 store level falling</td>
+<td>Alarm at 7 days left; crop CO2 set point held</td>
+<td>Store lasts at least 14 d at the measured uptake</td>
+</tr>
+<tr>
+<td>T5 half loop lost</td>
+<td>Trip one half-loop pump with its standby locked out</td>
+<td>Coolant flow, room temperature</td>
+<td>Room lights trimmed to the remaining cooling</td>
+<td>Room stays at or below 27.5 °C; lights at least 70% in G3 and G4</td>
+</tr>
+<tr>
+<td>T6 drain-down with no power (E-196)</td>
+<td>Cut all power to one room at 2 °C coolant</td>
+<td>Water temperature, valve position</td>
+<td>FPV valves open; nitrogen pushes the water out</td>
+<td>Drained in at most 12 min; coil and plate empty (HOLD 147)</td>
+</tr>
+</tbody>
+</table>
+<p>Every Earth test runs against an ordinary-pressure control room, as R-03 asked, before the low-pressure chamber.</p>
+<p>AI safety gate not passed; human review required (DR-25).</p></body></html>
