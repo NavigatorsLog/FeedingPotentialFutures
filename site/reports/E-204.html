@@ -1,0 +1,71 @@
+<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow"><meta charset='utf-8'><title>E-204 report</title><style>body{font-family:sans-serif;max-width:1000px;margin:2em auto;line-height:1.5}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px;vertical-align:top}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-204 report</h1>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>The question (from an outside review, R-03 C5).</strong> The design gave oxygen only as daily totals. But crops make oxygen only while their lights are on, and the crew uses less asleep. Hour by hour, how much must the habitat take out or put in, and does the rooms' light schedule matter? No light schedule had been set.</li>
+<li><strong>It matters.</strong> With every room lit at the same time, the food system makes about 0.36 kg/h more oxygen than it uses in the first hour of light, and needs up to about 0.92 kg/h from the habitat at night. A daily average hides both. It shows only a steady 0.22 kg/h shortfall.</li>
+<li><strong>I got it wrong first.</strong> Run 1 gave every room a 16 h photoperiod. The drawings use each crop's own (wheat 20 h, dry bean 18 h, lettuce 16 h, the rest 12 h; D-100 note 2). On run 1 the rule chose a rolling schedule, which Christopher accepted. Run 2, with the right photoperiods, changed the answer, so I asked again.</li>
+<li><strong>Chosen (DR-82, Christopher): two pairs, 12 h apart.</strong> G1 and G3 lights start at 06:00, G2 and G4 at 18:00, each crop for its own photoperiod. The food system then almost never makes surplus oxygen (peak about 0.006 kg/h). The habitat's supply peaks at about 0.49 kg/h instead of 0.92. Cabin oxygen swings about a tenth of a point a day per 1,000 m3 of connected air, instead of about 0.4.</li>
+<li><strong>What changes:</strong></li>
+<li>IR-01 gets a number: habitat removal of at least 0.1 kg/h. That covers the sensitivity cases; the rule's own value is 0.01 kg/h.</li>
+<li>IR-10 gets an hourly figure: supply peak about 0.49 kg/h in normal running.</li>
+<li>Each pair is dark for part of the crew's day, so the crew-visit light mode (OI-146) is now needed.</li>
+<li>New OI-255: the plant's peak power and heat (316.7 kW) assume every room at peak at once, and can be re-derived for the pairs.</li>
+<li><strong>Drawings:</strong> Rev DV (D-100 schedule note, D-610 IR-01 and IR-10).</li>
+</ul>
+<h2>Frozen before running</h2>
+<p>FROZEN_HASHES_E204.txt: preregistration, inputs and script; run 1 results; the run 2 correction note, inputs and script, frozen before run 2; run 2 results; the post hoc swing scripts and results, labelled.</p>
+<h2>Controls</h2>
+<ul>
+<li><strong>C1:</strong> in both runs, every schedule's 24 hourly values sum to -5.19 kg/d, the E-193 daily shortfall. Pass.</li>
+<li><strong>C2 decoy:</strong> the daily-average model shows no hour needing removal. That is why D-100 never showed the surplus. Pass.</li>
+</ul>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th>Schedule</th>
+<th>Run 1 (16 h): peak removal / peak supply (kg/h)</th>
+<th>Run 2 (crop photoperiods): peak removal / peak supply (kg/h)</th>
+<th>Run 2 hours with removal</th>
+<th>Run 2 daily swing per 1,000 m3 (post hoc)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SA all together, 06:00</td>
+<td>0.32 / 1.10</td>
+<td>0.36 / 0.92</td>
+<td>12</td>
+<td>0.43 points</td>
+</tr>
+<tr>
+<td>SB pairs, 06:00 and 18:00</td>
+<td>0.32 / 0.51</td>
+<td><strong>0.006 / 0.49</strong></td>
+<td>4</td>
+<td>0.10 points</td>
+</tr>
+<tr>
+<td>SC rolling, 00, 06, 12, 18</td>
+<td>0.04 / 0.61</td>
+<td>0.32 / 0.50</td>
+<td>2</td>
+<td>0.20 points</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Rule choice: run 1 SC; run 2 SB. Both went to Christopher because neither is SA.</li>
+<li>Sensitivity (dark respiration 10 to 30% of the light rate; sleep at 60 to 80% of awake use), run 2 peak removal: SB -0.05 to 0.06 kg/h; SA 0.24 to 0.51; SC 0.21 to 0.45. SB stays lowest in every case.</li>
+<li>Time to trip: at SA's peak, 1,000 m3 of connected air would take about 31 hours to rise from 34.0% to the 35.0% trip with no removal. The hourly surplus is a slow load, not a fast hazard.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>One mixed volume. Each growth room's own oxygen rises faster than the whole, while its lights are on and its exchange with habitat air is limited. E-192 set the room alarms for that; this run does not model it.</li>
+<li>Dark respiration share, sleep factor, the even residue load, and splitting each room's oxygen by area times edible productivity are planning values [CL].</li>
+<li>Failure cases (digester down, one room lost) are daily figures in E-199 and E-201, and not re-run hourly.</li>
+<li>Maturity 1: one desk look.</li>
+</ul>
+<h2>Decision DR-82 (Christopher, 2026-11-29)</h2>
+<p>Growth-room light schedule: G1 and G3 lights start 06:00, G2 and G4 start 18:00, each crop for its own photoperiod. It supersedes his first choice, the rolling schedule, which was made on run 1. IR-01: at least 0.1 kg/h. IR-10: hourly supply peak about 0.49 kg/h in normal running.</p>
+<p>AI safety gate not passed; human review required (DR-25).</p></body></html>
