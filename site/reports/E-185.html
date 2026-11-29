@@ -1,0 +1,237 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-185 Condensate routing and water-side sizing</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div><h1>E-185 report</h1>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>The routing problem:</strong></li>
+<li>As drawn, every growth room sent all its condensate to the habitat and took all its water back.</li>
+<li>That would have made the habitat's water processor handle 2,290 kg/d for the plants, about 40 times the 15 crew's own daily water use (about 57 kg/d).</li>
+<li>The reserve tank would also have had to cover the whole loop. A week of cover would need a 20.7 m3 tank.</li>
+<li><strong>Christopher chose the local loop (DR-71):</strong></li>
+<li>Each room's condensate goes back to its own nutrient tank after UV.</li>
+<li>The spine pipe carries only make-up, about 75 kg/d including the galley.</li>
+<li>The condensate header CD-SP-01 is removed from the spine.</li>
+<li>A 0.70 m3 reserve tank gives 7.5 days of cover.</li>
+<li><strong>Sized and set (new sheet D-301):</strong></li>
+<li><strong>Pipes:</strong> all pressure lines are 1/2 in stainless tube. The condensate drain from the coils and the overflows are 1-1/2 in.</li>
+<li><strong>Orifices:</strong> a 3 mm restriction orifice in each make-up branch caps the flow if a valve sticks open.</li>
+<li><strong>Backflow:</strong> a 50 mm air gap at every make-up outlet.</li>
+<li><strong>Reserve:</strong> the tank's levels, the pressure that starts the reserve pump, and a weekly reserve test.</li>
+<li><strong>Tank fittings:</strong> vents, a drip pan under the tanks with a leak switch, and a leak cable along the spine pipe.</li>
+<li><strong>Gravity matters for drains:</strong></li>
+<li>A 1 in overflow or drain is enough on Earth but backs up on the Moon, where water drains about 2.9 times slower here.</li>
+<li>Both are sized at Moon gravity and used at all three sites.</li>
+<li><strong>One sensitivity to watch:</strong> if condensate recovery turns out to be 90% instead of the planned 98% (HOLD 36), the same reserve lasts about 2 days, not 7.5.</li>
+<li><strong>What didn't go to plan, reported as it landed:</strong></li>
+<li><strong>C3 control failed:</strong> my expected drain scaling was wrong, not the instrument.</li>
+<li><strong>K7 failed first time:</strong> the script only tried the smallest drain size. A post-hoc size selection with the same rule fixed it.</li>
+<li><strong>K2 not verified for the chosen option:</strong> its decoy passed, so that check can't tell good from bad at such small flows.</li>
+<li><strong>HOLDs 26, 27, 28, 29 and 33 are resolved.</strong> Drawings: Rev DB, 47 sheets.</li>
+</ul>
+<h2>Frozen before running</h2>
+<p>FROZEN_HASHES_E185.txt holds the following, all hashed before the run:
+- the preregistration;
+- inputs_frozen.json;
+- e185_run.py.</p>
+<p>It also holds the results and the disclosed post-hoc script.</p>
+<h2>Options (measures fixed in advance)</h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Habitat load (kg/d)</th>
+<th>7 d reserve (m3)</th>
+<th>0.70 m3 lasts (h)</th>
+<th>Hatch water lines</th>
+<th>Feasible</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A local loop</td>
+<td>0</td>
+<td>0.66</td>
+<td>179</td>
+<td>1</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>B as drawn</td>
+<td>2,290</td>
+<td>20.74</td>
+<td>6</td>
+<td>2</td>
+<td>no (K2, K5)</td>
+</tr>
+<tr>
+<td>C local loop plus export</td>
+<td>0</td>
+<td>0.66</td>
+<td>179</td>
+<td>2</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Frozen rule:</strong> lowest habitat load, then fewest hatch lines, then fewest valves. That ranks A first.</li>
+<li><strong>Christopher's choice:</strong> A (DR-71).</li>
+</ul>
+<h2>Controls and decoys</h2>
+<ul>
+<li><strong>C1:</strong> reproduces C-253 (2,337, 2,290 and 60 kg/d) within 1%. Pass.</li>
+<li><strong>C2:</strong> Swamee-Jain is within 0.4% of Colebrook. Pass.</li>
+<li><strong>C3 fail:</strong></li>
+<li><strong>Expected:</strong> the Moon to Earth drain capacity ratio would be sqrt(g), 0.406.</li>
+<li><strong>Got:</strong> 0.345.</li>
+<li><strong>Why:</strong> the flow is hydraulically smooth (Re 2,757 to 7,984), where friction falls as flow rises (Blasius), so capacity scales as g to the power 4/7. That predicts 0.357.</li>
+<li><strong>Conclusion:</strong> the expectation was wrong, not the instrument. The square-root rule holds only for fully rough flow.</li>
+<li><strong>D1 decoy:</strong> an overflow sized at Earth gravity (1 in) fails at Moon gravity, as required.</li>
+<li><strong>D2 decoy:</strong> a 1 mm orifice should fail delivery.</li>
+<li><strong>Option B:</strong> it failed, as required.</li>
+<li><strong>Options A and C:</strong> it passed, because make-up flows are tiny.</li>
+<li><strong>So:</strong> K2 is reported as unverified for the chosen option. Delivery margin is not a binding question there.</li>
+</ul>
+<h2>Results (chosen option A)</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+<th>Limit</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K1 velocity</td>
+<td>header 0.13 m/s, branches at most 0.05 m/s</td>
+<td>at most 1.2 m/s</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>K2 delivery at the 80 kPa start point</td>
+<td>0.048 L/s per branch against 0.004 L/s needed</td>
+<td>at least design flow</td>
+<td>pass, unverified (D2)</td>
+</tr>
+<tr>
+<td>K3 overflow at Moon gravity</td>
+<td>1-1/2 in, 22 mm head at 0.156 L/s</td>
+<td>at most 25 mm</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>K4 air gap</td>
+<td>50 mm; drop-bridging number 14 on the Moon</td>
+<td>at least 25 mm; at least 10</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>K5 reserve</td>
+<td>0.66 m3 for 7 d (0.70 m3 tank)</td>
+<td>at most 2.0 m3</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>K6 pump suction</td>
+<td>51 kPa available, 29 kPa needed (1.75)</td>
+<td>at least 1.3</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>K7 condensate drain CD-Gn-01</td>
+<td>1 in: 0.024 L/s on the Moon, below 0.042 L/s needed</td>
+<td>at least 0.042 L/s</td>
+<td><strong>fail as frozen</strong></td>
+</tr>
+<tr>
+<td>K7 post hoc, smallest passing</td>
+<td>1-1/2 in: 0.085 L/s on the Moon</td>
+<td>at least 0.042 L/s</td>
+<td>pass (post hoc)</td>
+</tr>
+<tr>
+<td>K8 valve surge</td>
+<td>close in at least 1.45 s (set 2 s)</td>
+<td>at most 2 s for 50 kPa</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>K9 vents</td>
+<td>0.7 kPa at 0.94 L/s of air in the 100 mm hole case</td>
+<td>at most 5 kPa</td>
+<td>pass</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Under the frozen rule,</strong> the K7 failure meant no recommendation. I ran posthoc_e185.py, disclosed and hashed, which picks the smallest tube passing the same K7 rule. With 1-1/2 in, every check passes and the rule ranks A first.</p>
+<h2>Make-up by room (kg/d)</h2>
+<table>
+<thead>
+<tr>
+<th>Room</th>
+<th>98% recovery</th>
+<th>90% recovery</th>
+<th>In food</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>13.1</td>
+<td>38.3</td>
+<td>6.8</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>10.6</td>
+<td>30.2</td>
+<td>5.7</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>17.5</td>
+<td>86.6</td>
+<td>0.3</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>18.6</td>
+<td>91.6</td>
+<td>0.3</td>
+</tr>
+<tr>
+<td>C1 galley</td>
+<td>15</td>
+<td>15</td>
+<td></td>
+</tr>
+<tr>
+<td>Total</td>
+<td>74.7</td>
+<td>261.7</td>
+<td>13</td>
+</tr>
+</tbody>
+</table>
+<h2>Disclosures</h2>
+<ul>
+<li><strong>Planning values [CL]:</strong></li>
+<li>the 7 d autonomy target;</li>
+<li>the 100 to 300 kPa habitat supply band, an interface requirement on the habitat team;</li>
+<li>the pump start and return pressures;</li>
+<li>the 3 mm orifice;</li>
+<li>the 50 mm air gap;</li>
+<li>tube walls, pump suction need, tank planning mass;</li>
+<li>peaking and control factors;</li>
+<li>crop moisture, used only to split the 13 kg/d of food water.</li>
+<li><strong>The air-gap rule</strong> (twice the outlet bore, at least 25 mm) is the International Plumbing Code rule. The 50 mm and the drop-bridging test are mine, for low gravity.</li>
+<li><strong>Not charged to ESM yet:</strong> reserve water (about 0.6 t) and tank (131 kg planning).</li>
+<li><strong>Not modelled:</strong></li>
+<li><strong>Water left in harvested residue:</strong> the 90% recovery case brackets it.</li>
+<li><strong>Nutrient and condensate tank sizes:</strong> they are not holds and stay undecided.</li>
+<li><strong>Contaminant build-up from returning condensate to the root zone:</strong> HOLD 31 covers the treatment.</li>
+<li><strong>The habitat can still ask for condensate later.</strong> Option C's export line can be added if it does.</li>
+</ul>
+<h2>Maturity</h2>
+<p>One look, desk sizing. Product selection, a pressure test and a low-gravity drain test are needed before any of this is relied on.</p>
+<p>AI safety gate not passed; human review required (DR-25).</p></body></html>
