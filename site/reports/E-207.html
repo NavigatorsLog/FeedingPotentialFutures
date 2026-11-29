@@ -1,0 +1,194 @@
+<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow"><meta charset='utf-8'><title>E-207 report. Phase-1 desk study: the smallest useful first delivery (OI-257)</title><style>body{font-family:sans-serif;max-width:1000px;margin:2em auto;line-height:1.5}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px;vertical-align:top}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-207 report: one growth room already feeds a small crew a third of its calories, but the control failed, so the rules chose nothing</h1>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>The question.</strong> What is the smallest first delivery that still does useful work for 4 to 6 crew, using only vessels already drawn?</li>
+<li><strong>The answer the numbers point to.</strong> Any one growth room, with the commons and one spine segment, grows 29 to 33% of 6 crew's calories, or 43 to 49% for 4 crew. That is 5 Starship vessel flights. Two rooms (G1 and G2) grow about 65% for 6 crew, or 97% for 4, in 7 flights.</li>
+<li><strong>But the rules chose nothing.</strong> My control (K1) failed. The full design came out at 1,486 kcal per person per day against 1,585 in the earlier start-up study (C-251), 6.3% low against a 5% limit. By the rule I fixed first, a failed control means no choice is made.</li>
+<li><strong>Why it failed (post hoc).</strong> The energy per dry gram of each crop in the E-199 inputs (my values [CL]) are about 6.7% lower on average than E-047's. If everything is scaled up to match C-251, every single-room and two-room option still passes the food rule, and their order does not change. So the failed control does not change the picture, but it does mean the E-199 and E-201 food figures are about 6% low in absolute calories. Their percentages are not affected.</li>
+<li><strong>The decoy behaved.</strong> The 4.3 m2 salad seed version grows under 1% of 6 crew's calories and fails, as required.</li>
+<li><strong>A choice for you.</strong> The one-room options tie within the model's noise (G1 32.4%, G2 32.6% at 6 crew). Choosing between one and two rooms, and which room, turns on diet, power and what the first delivery should prove, not on calories.</li>
+</ul>
+<h2>What was frozen</h2>
+<p><code>E207_preregistration.md</code>, <code>inputs_frozen.json</code> and <code>e207_run.py</code>, hashed in <code>FROZEN_HASHES_E207.txt</code> before the run. Every input is copied from earlier frozen work, with its source named in the inputs file.</p>
+<h2>Results (preregistered run)</h2>
+<table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>Crops</th>
+<th>Share of calories, 4 crew</th>
+<th>Share of calories, 6 crew</th>
+<th>Power (kW)</th>
+<th>Vessel flights</th>
+<th>Habitat O2 to add, 6 crew</th>
+<th>Earth food if the room is lost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S0 seed (decoy)</td>
+<td>lettuce, kale, pepper on 4.3 m2</td>
+<td>1.1%</td>
+<td>0.7%</td>
+<td>2.5</td>
+<td>1 lander kit, in a partner's module</td>
+<td>5.4 kg/d</td>
+<td>not applicable</td>
+</tr>
+<tr>
+<td>P-G1</td>
+<td>potato, sweet potato, pepper, kale, lettuce</td>
+<td>48.6%</td>
+<td>32.4%</td>
+<td>69 to 99</td>
+<td>5</td>
+<td>4.0 kg/d</td>
+<td>182 kg (146 d)</td>
+</tr>
+<tr>
+<td>P-G2</td>
+<td>sweet potato, dry bean, peanut</td>
+<td>48.9%</td>
+<td>32.6%</td>
+<td>70 to 101</td>
+<td>5</td>
+<td>3.5 kg/d</td>
+<td>148 kg (118 d)</td>
+</tr>
+<tr>
+<td>P-G3</td>
+<td>wheat, peanut</td>
+<td>43.2%</td>
+<td>28.8%</td>
+<td>103 to 133</td>
+<td>5</td>
+<td>2.8 kg/d</td>
+<td>131 kg (118 d)</td>
+</tr>
+<tr>
+<td>P-G4</td>
+<td>wheat</td>
+<td>42.9%</td>
+<td>28.6%</td>
+<td>100 to 131</td>
+<td>5</td>
+<td>3.0 kg/d</td>
+<td>115 kg (104 d)</td>
+</tr>
+<tr>
+<td>P-G1G2</td>
+<td>G1 and G2 crops</td>
+<td>97.4%</td>
+<td>65.0%</td>
+<td>120 to 151</td>
+<td>7</td>
+<td>2.1 kg/d</td>
+<td>366 kg if both are lost; G1 alone 182 kg</td>
+</tr>
+<tr>
+<td>Full (control, 15 crew)</td>
+<td>all</td>
+<td></td>
+<td>49.0% (15 crew)</td>
+<td>317 peak</td>
+<td>12</td>
+<td>5.2 kg/d</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Power</strong> is a crude range [CL]. The low end is the room's design power plus the commons and galley (18.4 kW). The high end adds all of today's non-room load (49.0 kW).</li>
+<li><strong>Flights:</strong> each growth vessel and the commons fly as two bolted halves; the spine segment as one (E-198, DR-77).</li>
+<li><strong>Earth food if the room is lost:</strong> the food the room would have grown, over its longest crop cycle plus 14 days, as Earth food at 4,723 kcal/kg.</li>
+</ul>
+<h2>Rules</h2>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Food at 6 crew, at least 20%</td>
+<td>P-G1, P-G2, P-G3, P-G4 and P-G1G2 pass; S0 fails</td>
+</tr>
+<tr>
+<td>2 Whole drawn vessels only</td>
+<td>every room option passes; S0 needs new hardware (the seed kit)</td>
+</tr>
+<tr>
+<td>3 Choice: fewest flights, then food share</td>
+<td><strong>not applied</strong>, because K1 failed</td>
+</tr>
+<tr>
+<td>K1 control: Full within 5% of C-251</td>
+<td><strong>fail</strong>: 1,486 against 1,585 kcal per person per day (6.3%)</td>
+</tr>
+<tr>
+<td>K2 decoy: S0 fails rule 1</td>
+<td>pass (0.7%)</td>
+</tr>
+</tbody>
+</table>
+<h2>Post hoc (not preregistered): what the failed control means</h2>
+<p><code>posthoc_e207_k1.py</code>, written after K1 failed.
+- <strong>Scaling.</strong> Scaling every candidate by 1,585/1,486 (6.7%) leaves every rule 1 result unchanged. The one-room options become 30.5 to 34.8% at 6 crew, and two rooms 69.3%.
+- <strong>Where the calories come from.</strong> Wheat gives 44% of the design's grown calories, white potato 23% and sweet potato 23%. The energy-per-gram values for those three crops carry the gap.
+- <strong>The fix is not made here.</strong> The E-199 energy values should be reconciled with E-047 by a preregistered check before anyone quotes absolute calories from E-199, E-201 or E-207. That check is the new open item OI-259.</p>
+<h2>What each shape can and cannot prove</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>One room</th>
+<th>Two rooms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Real crops feeding real crew, the galley, the residue loop, the habitat interfaces (IR-01 to IR-14)</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>A room lost while another keeps growing (E-199 F1), and the shared make-up reserve (W2)</td>
+<td>no: losing the room means no grown food</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>The spine between rooms, room-to-room hatches, the Mars shared harvest cell (D-415)</td>
+<td>partly: one segment, no carrying between rooms</td>
+<td>yes for G1 and G2</td>
+</tr>
+<tr>
+<td>Wheat, milling and the flour-dust risk (OH-05)</td>
+<td>only with G3 or G4</td>
+<td>no, unless a wheat room is chosen</td>
+</tr>
+<tr>
+<td>Diet</td>
+<td>one room is a narrow diet: G1 is mostly potato; G2 is sweet potato, bean and peanut; G3 and G4 are wheat</td>
+<td>G1 and G2 together cover potatoes, sweet potato, legumes, peanut, salads and pepper, but no grain</td>
+</tr>
+</tbody>
+</table>
+<h2>Limits</h2>
+<ul>
+<li>Calories only.</li>
+<li>One look, one model.</li>
+<li>The phase-1 site, power supply and host habitat are not known.</li>
+<li>A phase-1 crew of 4 to 6 would also change the habitat interface figures (IR-01, IR-10, IR-13). Those are not reworked here.</li>
+</ul>
+<h2>Decision (DR-84, Christopher, 2026-11-29)</h2>
+<p><strong>Phase 1 is two rooms, G1 and G2,</strong> with the commons and one spine segment, for 4 to 6 crew: about 65% of 6 crew's calories, 7 vessel flights, 120 to 151 kW. It was the recommended option.
+- The full design does not change; phase 1 is the first part of it.
+- No grain is grown in phase 1. Wheat and the mill arrive with G3 and G4.</p>
+<h2>Open items</h2>
+<ul>
+<li><s>OI-257 is answered as a screen, not a choice: the rules did not choose, and the shape is for Christopher.</s> OI-257 closed by DR-84 (two rooms, G1 and G2).</li>
+<li>New OI-259: reconcile the E-199 crop energy values with E-047 before absolute calories are quoted.</li>
+</ul>
+<p>AI safety gate not passed; human review required (DR-25).</p></body></html>
