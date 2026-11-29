@@ -1,0 +1,111 @@
+<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow"><meta charset='utf-8'><title>E-206 report</title><style>body{font-family:sans-serif;max-width:1000px;margin:2em auto;line-height:1.5}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px;vertical-align:top}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-206 report</h1>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>The question (outside review, R-03 G4).</strong> What water does the food system take from the habitat and give back, is that water safe for the crops, and how much nutrient must be flown in?</li>
+<li><strong>Water.</strong> The food system takes about 169 kg/d from the habitat in normal running (growth-room make-up about 60, galley about 109), up to about 356 kg/d at the design bound. It sends back about 99 L/d of galley wastewater. During a digester outage the exhaust also carries about 61 kg/d of vapour (IR-12).</li>
+<li><strong>A real gap: the habitat's drinking-water biocide would stunt the crops.</strong></li>
+<li>NASA is baselining ionic silver, about 400 ug/L, as the biocide for future habitat drinking water.</li>
+<li>A NASA study saw hydroponic lettuce growth reduced at 31 ug/L, and severely stunted at 125 ug/L.</li>
+<li>Because plants breathe the water out and leave the silver behind, it builds up in the root zone. Fed as delivered, root-zone silver would reach about 480 to 960 ug/L in 30 days.</li>
+<li>The design had no water-quality requirement and no silver or iodine handling.</li>
+<li><strong>Fix (chosen by the rule fixed first):</strong> a removal cartridge, F-W-Gn, on each growth room's own make-up line takes silver and iodine down to about 1 ug/L. Root-zone silver then stays under 2.5 ug/L. It does not depend on the habitat changing its water system. The galley keeps drinking water.</li>
+<li><strong>New interface requirements:</strong></li>
+<li>IR-13: the water quantities, and the habitat declares its biocide and the most it delivers, so the cartridge can be sized.</li>
+<li>IR-14, to the cargo provider: about 361 to 723 kg of nutrient salts and nitric acid per crew rotation (171 days), about 1.1 to 2.1 t over 500 days. That figure takes no credit for nutrients returned from the residue loop, which waits on a test (HOLD 146).</li>
+<li><strong>New HOLD 150:</strong> cartridge media sized and proven by the maker or a test. About 17 g of silver per crew rotation at the upper make-up bound.</li>
+<li><strong>New hazard G215:</strong> biocide in the make-up water stunting every room at once (a common cause). Critical [CL], controlled in design, not reviewed.</li>
+<li><strong>Drawings:</strong> Rev DX (D-300 cartridge and note; D-610 IR-13 and IR-14).</li>
+</ul>
+<h2>Frozen before running</h2>
+<p>FROZEN_HASHES_E206.txt: preregistration, inputs, script, then results.</p>
+<h2>Controls</h2>
+<ul>
+<li><strong>C1:</strong> growth make-up reproduces E-201's plan sum (59.7 kg/d). Pass.</li>
+<li><strong>C2 decoy:</strong> drinking water as delivered fails R1 (up to 958 ug/L against a 10 ug/L limit). Pass.</li>
+</ul>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Root-zone silver after 30 d (ug/L), 3 L/m2</th>
+<th>Same, 6 L/m2</th>
+<th>R1 (at most 10)</th>
+<th>Depends on the habitat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q0 drinking water as delivered (decoy)</td>
+<td>478 to 958</td>
+<td>up to 479</td>
+<td>fail</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Q1 habitat delivers biocide-free water</td>
+<td>0</td>
+<td>0</td>
+<td>pass</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><strong>Q2 removal cartridge on our side (chosen)</strong></td>
+<td>1.2 to 2.4</td>
+<td>up to 1.2</td>
+<td>pass</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Nutrient resupply</th>
+<th>Low</th>
+<th>High</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Salts (kg/d)</td>
+<td>1.51</td>
+<td>3.02</td>
+</tr>
+<tr>
+<td>Nitric acid, 68% (kg/d)</td>
+<td>0.54</td>
+<td>1.08</td>
+</tr>
+<tr>
+<td>Ammonium nitrate (kg/d)</td>
+<td>0.06</td>
+<td>0.12</td>
+</tr>
+<tr>
+<td>Per crew rotation, 171.2 d (kg)</td>
+<td>361</td>
+<td>723</td>
+</tr>
+<tr>
+<td>Over 500 d (t)</td>
+<td>1.06</td>
+<td>2.11</td>
+</tr>
+</tbody>
+</table>
+<h2>Limits</h2>
+<ul>
+<li>The root-zone model assumes no plant uptake and no plating out, the conservative case. Solution volume (3 L per m2) and 30-day renewal are planning values [CL].</li>
+<li>The 10 ug/L limit is a third of one study's lowest effect level, in lettuce [CL]. Other crops are not tested.</li>
+<li>Iodine (the ISS heritage biocide) is named in the requirement but not modelled.</li>
+<li>The cartridge media and the silver measurement are maker or test items (HOLD 150).</li>
+<li>Maturity 1: one desk look on sourced effect levels.</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li>Spencer et al. (2024), Microorganisms 12:515, NASA Kennedy Space Center: ionic silver and hydroponic lettuce.</li>
+<li>Muirhead et al., ICES-2020-522: ionic silver at about 400 ug/L proposed as the potable biocide.</li>
+<li>ICES-2025-194: silver to replace iodine for future missions.</li>
+</ul>
+<p>AI safety gate not passed; human review required (DR-25).</p></body></html>
