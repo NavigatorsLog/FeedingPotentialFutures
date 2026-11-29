@@ -1,0 +1,97 @@
+<html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>E-187 Condensate treatment and galley wastewater</title></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b></div><h1>E-187 report</h1>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>Condensate treatment (HOLD 31):</strong> condensate now goes back to the roots, so it doesn't need drinking-water treatment.</li>
+<li><strong>Filter and UV:</strong> a 5 micron filter, then UV at 40 mJ/cm² at the pump's full flow of 3 L/min, the NSF/ANSI 55 Class A dose.</li>
+<li><strong>Leak check:</strong> a conductivity sensor, AT-Gn-209. Clean condensate in this cabin is pH 5.5 and barely conducts (0.00125 dS/m), 80 times below the 0.1 dS/m alarm, so there are no false alarms. On alarm the condensate pump stops and the condensate is held back.</li>
+<li><strong>Materials:</strong> no copper or zinc in the coils or the condensate path.</li>
+<li><strong>The limit, honestly:</strong> the alarm only sees a big coolant leak, 2 to 5% coolant in the condensate (about 6 to 44 kg a day per room).</li>
+<li><strong>Smaller leaks</strong> still rely on the coolant tank level switches (LS-Gn-305, LS-Gn-315) and the weekly solution analysis.</li>
+<li><strong>Galley wastewater (HOLD 35):</strong> it goes to the habitat's wastewater collection, as E-147 assumed when you chose hot-water sanitizing (DR-55).</li>
+<li><strong>The other route,</strong> to the commons bioreactor and on to the crops, was excluded by the frozen rule: food-contact wastewater would reach the roots through untested steps.</li>
+<li><strong>The hardware:</strong><ul>
+<li>the dishwasher and sinks drain through 25 mm air gaps, as the Food Code requires, into a 126 L sump;</li>
+<li>a pump sends about 99 L a day up a new 1 in line, WW-SP-01, at 0.65 m/s;</li>
+<li>the line runs in the corridor the removed condensate header used.</li>
+</ul>
+</li>
+<li><strong>A correction to E-185:</strong></li>
+<li><strong>The cause:</strong> the galley really draws about 109 kg a day (cooking 15, dishwasher 84, sinks 10). The water balance (C-253) and E-185 counted only the 15.</li>
+<li>~~The 0.70 m³ reserve gives 7.5 days~~ <strong>With the galley on it, the reserve gives only 3.3 days.</strong></li>
+<li><strong>The fix:</strong> a new valve, XV-W-C1, shuts the galley branch while on reserve, so the reserve serves only the growth rooms. That gives 9.4 days at 98% recovery, or 2.3 days at 90%. During a habitat outage the galley uses the habitat's own stores.</li>
+<li><strong>HOLDs 31 and 35 are resolved.</strong> Every water hold inside the rooms is now closed. Drawings: Rev DD, 48 sheets.</li>
+</ul>
+<h2>Frozen before running</h2>
+<p>FROZEN_HASHES_E187.txt holds the preregistration, the inputs and the script, then the results.
+- <strong>Corrected before freezing:</strong> a units slip in my conductivity line. I caught it reading the script and fixed it before hashing.
+- <strong>Checker amendment, disclosed in CHECKER_AMENDMENT_E187.txt:</strong> it adds the WW (galley wastewater) line service code, as E-171 did for HFE.</p>
+<h2>Controls and decoys</h2>
+<ul>
+<li><strong>C1:</strong> dishwasher water 84 L a sol matches E-147. Pass.</li>
+<li><strong>D1 decoy:</strong> an alarm at 0.001 dS/m sits below normal condensate (margin 0.8) and fails, as required.</li>
+</ul>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+<th>Limit</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K1 no false alarms</td>
+<td>normal 0.00125 dS/m, 80 times below 0.1</td>
+<td>at least 10 times</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>K2 leak detection</td>
+<td>2.0% to 4.9% coolant</td>
+<td>at most 5%</td>
+<td>pass (big leaks only)</td>
+</tr>
+<tr>
+<td>K3 outlet route</td>
+<td>habitat collection (bioreactor route excluded)</td>
+<td>rule</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>K4 sump and line</td>
+<td>126 L; 1 in at 0.65 m/s; pump about 7 min a day</td>
+<td>at least 0.6 m/s</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>K5 reserve with galley</td>
+<td>3.3 d (1.6 d at 90%)</td>
+<td>at least 7 d</td>
+<td><strong>fail as written</strong></td>
+</tr>
+<tr>
+<td>K5 fallback, growth rooms only</td>
+<td>9.4 d (2.3 d at 90%)</td>
+<td>at least 7 d</td>
+<td>pass</td>
+</tr>
+</tbody>
+</table>
+<h2>Disclosures</h2>
+<ul>
+<li><strong>Planning values [CL]:</strong></li>
+<li>sink 10 L/d, cooking discard 5 L/d;</li>
+<li>coolant conductivity 2 to 5 dS/m;</li>
+<li>the 0.1 dS/m alarm;</li>
+<li>the 5 micron filter;</li>
+<li>sump and pump sizes;</li>
+<li>the 0.6 m/s self-cleansing velocity.</li>
+<li><strong>New interface requirement on the habitat team (by others):</strong> the habitat accepts about 99 L/d of galley wastewater at its collection point. It contains no chemical sanitizer (DR-55), and food solids are strained in the sump.</li>
+<li><strong>The 90% recovery case is fragile either way:</strong> about 2 days of reserve. HOLD 36, measuring recovery, matters.</li>
+<li><strong>A process slip:</strong> I first packaged Rev DD before its drawing check had finished. That check failed on one table header. The package was discarded and rebuilt after a clean pass, and the hash list says so.</li>
+</ul>
+<h2>Maturity</h2>
+<p>One look, desk design.</p>
+<p>AI safety gate not passed; human review required (DR-25).</p></body></html>
