@@ -1,0 +1,171 @@
+<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow"><meta charset='utf-8'><title>E-213 report. Restoring the grown-food margin once EVA days are counted: about 4.5% more growing area (DR-86)</title><style>body{font-family:sans-serif;max-width:1000px;margin:2em auto;line-height:1.5}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px;vertical-align:top}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-213 report: what the missing margin costs</h1>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>The problem (from TP-20).</strong> The menu averages 3,134 kcal a day once EVA days are counted. The crops grow 1,585, just over half. If the harvest falls about 1% short, Earth food is more than half, which breaks the challenge rule (REQ-003). DR-06 meant to keep a 2.5-point buffer, but the EVA days use most of it.</li>
+<li><strong>Restoring the full buffer (O1) costs about:</strong></li>
+<li>15 m² more growing area (+4.5%, to 355 m²);</li>
+<li>9 kW more crop light (+7.5%);</li>
+<li>16 kW more design power (+5.8%);</li>
+<li>4 to 5% more total launch-equivalent mass, depending on the site.</li>
+</ul>
+<p>The crops would then grow 1,645 kcal, 52.5% of the full menu, and could fall about 5% short before breaking the rule.
+- <strong>A halfway option (O2)</strong> costs about half as much: +7.6 m², +3.8 kW of light, and +2% mass. It gives a yield margin of about 3%.
+- <strong>The optimizer meets the extra calories with more white and sweet potato and milled wheat.</strong>
+  - White potato rises to its toxin cap (496 g a day).
+  - Mushrooms drop slightly (80 to 71 g).
+  - The light grows faster than the area, because potatoes are light-hungry.
+- <strong>My preregistered rule recommends O1.</strong> It is the cheapest option with at least a 4.5% margin, and its mass increase stays under 5% at every site.
+- <strong>Every prediction I made was wrong:</strong>
+  - the area increase came in just over my range;
+  - the mass increase was bigger than I expected;
+  - the optimizer used slightly more area than simply scaling every crop up, because it minimizes mass and lighting cost, not area.
+- <strong>Not decided here:</strong>
+  - where the extra 15 m² goes on the drawings;
+  - a new menu check;
+  - the knock-on effects on the Moon load-shed plan (16 kW more load).</p>
+<p>All three follow a decision.</p>
+<h2>What was frozen (FROZEN_HASHES_E213.txt)</h2>
+<ul>
+<li>The preregistration.</li>
+<li><code>e213_run.py</code>.</li>
+<li>The upstream E-047 and E-046 results.</li>
+<li>E-045's <code>explore_e045_f55.py</code> pipeline, run unmodified except for the grown share in the final solve.</li>
+</ul>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Grown kcal per person per day</th>
+<th>Share of the 3,134 kcal menu</th>
+<th>Yield margin</th>
+<th>Lit area (m²)</th>
+<th>Crop light (kW)</th>
+<th>Design power (kW)</th>
+<th>Growth ESM (t)</th>
+<th>Total ESM, Moon fission / Moon solar / Mars (t)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O0 current (52.5% of 3,020)</td>
+<td>1,585.5</td>
+<td>50.6%</td>
+<td>1.2%</td>
+<td>339.9</td>
+<td>118.2</td>
+<td>267.8</td>
+<td>95.6</td>
+<td>117.1 / 171.4 / 126.5</td>
+</tr>
+<tr>
+<td>O2 middle (51.5% of 3,134)</td>
+<td>1,614.2</td>
+<td>51.5%</td>
+<td>2.9%</td>
+<td>347.5 (+2.2%)</td>
+<td>122.0 (+3.2%)</td>
+<td>274.9</td>
+<td>97.9 (+2.3%)</td>
+<td>119.3 / 175.0 / 129.1 (+1.9 to 2.1%)</td>
+</tr>
+<tr>
+<td><strong>O1 restore (52.5% of 3,134)</strong></td>
+<td>1,645.5</td>
+<td>52.5%</td>
+<td>4.8%</td>
+<td>355.3 (+4.5%)</td>
+<td>127.1 (+7.5%)</td>
+<td>283.4</td>
+<td>100.5 (+5.0%)</td>
+<td>121.9 / 179.3 / 132.2 (+4.1 to 4.6%)</td>
+</tr>
+<tr>
+<td>K2 decoy (50% of 3,020)</td>
+<td>1,510.0</td>
+<td>48.2%</td>
+<td>−3.8%</td>
+<td>323.8</td>
+<td>113.4</td>
+<td>255.9</td>
+<td>91.2</td>
+<td>112.6 / 164.5 / 121.5</td>
+</tr>
+</tbody>
+</table>
+<p>The yield margin here is the share of grown energy that can be lost before Earth food passes half. TP-20 states the same margin as a crop-yield factor, leaving out the mushrooms grown on straw: 98.6% at O0, a 1.4% margin.</p>
+<p><strong>Crop grams per person per sol:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Crop</th>
+<th>O0</th>
+<th>O1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Whole wheat</td>
+<td>141.8</td>
+<td>141.8</td>
+</tr>
+<tr>
+<td>Milled wheat</td>
+<td>82.3</td>
+<td>104.0</td>
+</tr>
+<tr>
+<td>White potato</td>
+<td>469.4</td>
+<td>495.6 (at its toxin cap)</td>
+</tr>
+<tr>
+<td>Sweet potato</td>
+<td>416.4</td>
+<td>397.4</td>
+</tr>
+<tr>
+<td>Mushroom</td>
+<td>80</td>
+<td>71</td>
+</tr>
+<tr>
+<td>Others</td>
+<td>unchanged</td>
+<td>unchanged</td>
+</tr>
+</tbody>
+</table>
+<h2>Checks</h2>
+<ul>
+<li><strong>K1 (control): pass.</strong> O0 reproduced E-046 Part A exactly: area, lighting and growth ESM all differ by 0.00.</li>
+<li><strong>K2 (decoy): pass.</strong> A smaller share needs less area (323.8 against 339.9 m²).</li>
+<li><strong>Fair comparison.</strong> Scaling every P9 crop up by 3.8% would need 352.8 m² and 122.7 kW. That is slightly less than the optimizer's O1. The optimizer minimizes growth ESM under the diet rules, so its answer differs from plain scaling. Plain scaling was not checked against the diet rules or for mass.</li>
+</ul>
+<h2>Predictions</h2>
+<ul>
+<li><strong>P1 (O1 needs 3.0 to 4.5% more area and light): wrong.</strong> Area rose 4.53% and light 7.52%.</li>
+<li><strong>P2 (O1's total ESM rises by less than 3%): wrong.</strong> It rose 4.1 to 4.6%.</li>
+<li><strong>P3 (the optimizer needs less area than uniform scaling): wrong.</strong> It needs 355.3 against 352.8 m².</li>
+</ul>
+<h2>Decision rule applied</h2>
+<ol>
+<li><strong>The least-cost option with a yield margin of at least 4.5% is O1.</strong> It is recommended.</li>
+<li><strong>O1's total ESM rises by less than 5% at every site</strong> (4.1 to 4.6%), so by the rule O2 is not put forward. It is reported above for information.</li>
+<li><strong>Christopher decides.</strong></li>
+</ol>
+<h2>If O1 is chosen, the follow-on work</h2>
+<ul>
+<li><strong>Where the 15 m² goes</strong> (about 3.9 m² per room): a longer upper tier, more rack length, or longer rooms. This is a drawing study on D-310 and D-400.</li>
+<li><strong>A menu re-solve and nutrition check</strong> (E-046 Part B) on the new harvest.</li>
+<li><strong>Potato at its glycoalkaloid cap.</strong> This puts more weight on TP-25 and REQ-038's fallback.</li>
+<li><strong>The Moon and Mars load-shed plans</strong> carry 16 kW more design load. Rerun plan v8's tiers.</li>
+<li><strong>Water and oxygen</strong> scale up about 5%: transpiration, the IR-10 and IR-13 interfaces, and E-211's phase-1 values are recomputed.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>The planning values are BVAD crop rates.</li>
+<li>The LP is E-044 and E-045's, unmodified. Its limits carry over.</li>
+<li>The ESM model is E-034's.</li>
+</ul>
+<p>AI safety gate not passed; human review required (DR-25).</p></body></html>
