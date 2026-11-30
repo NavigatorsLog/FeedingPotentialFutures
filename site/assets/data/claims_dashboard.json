@@ -4,9 +4,11 @@
   "date": "2026-11-29",
   "rev": "DY",
   "corrected": 4,
-  "no_test": 9,
+  "no_test": 3,
+  "no_test_e212": 9,
+  "partial": 4,
   "levels": "1 at level 1, 6 at level 2, 12 at level 3, 1 at level 4",
-  "checker": "E-212 v2 post hoc PASS (frozen v1 FAIL, disclosed)",
+  "checker": "E-212 v2 post hoc PASS (frozen v1 FAIL, disclosed); rerun after test procedures v6: PASS",
   "status": "AI safety gate not passed; human review required (DR-25)"
  },
  "claims": [
@@ -58,9 +60,10 @@
     ],
     "tests": [
      "TP-14",
-     "T4"
+     "T4",
+     "TP-21"
     ],
-    "test_gap": "TP-14 tests burning dried residue (DR-81), not the daily oxidation rate that makes the CO2; no test measures the 89% split",
+    "test_gap": "TP-14 tests burning dried residue (DR-81), not the daily oxidation rate that makes the CO2; TP-21 measures the crops' gas exchange; no test measures the 89% split",
     "maturity": 3,
     "maturity_basis": "Computed in E-088 (R1). E-088 predates the E-190 and E-193 carbon and oxygen balance and was not rerun for the Moon after them.",
     "failure_case": "No CO2 return for 30 days: food kept 47%, habitat O2 about 13 kg/d, fails the 10 kg/d supply (E-199, E-201).",
@@ -131,7 +134,8 @@
     ],
     "tests": [
      "T2",
-     "P4"
+     "P4",
+     "TP-26"
     ],
     "maturity": 3,
     "maturity_basis": "Load-shed plan v8 (E-200) computes the light levels with every loss counted; E-200 reproduced plan v7 first (a control, not an independent recompute).",
@@ -270,8 +274,9 @@
     "hazards": [
      "G187"
     ],
-    "tests": [],
-    "test_gap": "No test of the dust lock: purge times (5 and 10 min) and the 0.3 mg/m3 interlock are modelled only",
+    "tests": [
+     "TP-22"
+    ],
     "maturity": 3,
     "maturity_basis": "E-137 dust model, with a control that reproduced NASA's ISS lab example (66.2 against 67 min).",
     "failure_case": "Not in the E-199 failure set.",
@@ -545,9 +550,9 @@
      "G116"
     ],
     "tests": [
+     "TP-23",
      "TP-19"
     ],
-    "test_gap": "TP-19 times a tray carry and hatch at the Mars shared cell; no timed egress walk is in the test index",
     "maturity": 2,
     "maturity_basis": "Walk times are a table on D-700 from planning walking speeds.",
     "failure_case": "With the first spine segment on fire, C1, G1 and G3 have one clear route, up to 11.8 min nominal and 24.0 min conservative (D-700); the second connector is a requirement on the habitat (IR-02) and is not yet built.",
@@ -602,8 +607,10 @@
      "G200",
      "G203"
     ],
-    "tests": [],
-    "test_gap": "P3 excludes the Earth chamber's outside-pressure (buckling) case; code design and inspection (HOLD 115) come first",
+    "tests": [
+     "TP-28"
+    ],
+    "test_gap": "TP-28 runs only after the licensed engineer's code design (HOLD 115) sets the proof",
     "maturity": 3,
     "maturity_basis": "Shell thickness computed for full vacuum (E-109, E-118).",
     "failure_case": "Not in the E-199 failure set; chamber buckling (G197) is catastrophic and open.",
@@ -680,8 +687,9 @@
     "hazards": [
      "G202"
     ],
-    "tests": [],
-    "test_gap": "No test of the standby generator carrying the survival loads is in the test index",
+    "tests": [
+     "TP-27"
+    ],
     "maturity": 2,
     "maturity_basis": "Drawn on D-202; generator rating open (HOLD 84).",
     "failure_case": "Earth utility power loss (G202) is catastrophic and open; the generator is sized only for survival loads (32 to 43 kW).",
@@ -713,10 +721,14 @@
     "hazards": [
      "G108"
     ],
-    "tests": [],
-    "test_gap": "None of the four (menu tasting, potato toxin testing, Moon low-light crop survival, human-factors trial) is in the 32-test index; the potato limit exists only as a harvest rule (REQ-038)",
+    "tests": [
+     "TP-24",
+     "TP-25",
+     "TP-26"
+    ],
+    "test_gap": "The human-factors trial is a study design, not a pass-fail test, and is still not written (OI-260)",
     "maturity": 1,
-    "maturity_basis": "A list of intentions; no test procedure is written for any of the four.",
+    "maturity_basis": "A list of intentions; three of the four now have written procedures (TP-24 to TP-26, v6), none run.",
     "failure_case": "Not applicable.",
     "discipline": "Food scientist, plant physiologist and human factors researcher [CL]",
     "reviewer": "not yet assigned (DR-25: no human review yet)",
@@ -804,14 +816,15 @@
     "independent": [
      "E-210"
     ],
-    "tests": [],
-    "test_gap": "No grow-out test of crop yield at base pressure is in the 32-test index; the whole calorie claim rests on published crop rates (BVAD) until the twin grows a crop",
+    "tests": [
+     "TP-20"
+    ],
     "maturity": 4,
-    "maturity_basis": "The calorie balance at 339.9 m2 of lit area was independently recomputed (E-210: 1,588 against 1,585 kcal per person per day). Not on hardware.",
+    "maturity_basis": "The calorie balance at 339.9 m2 of lit area was independently recomputed (E-210: 1,588 against 1,585 kcal per person per day). Not on hardware. Yield margin: the crops must reach 98.6% of the model's calorie-weighted yield to keep Earth food at most half once EVA days are counted (TP-20, from E-047 and E-210).",
     "failure_case": "Lose one room: 74 to 76% of food kept. Double failures: 35 to 66%. Food holds in every single failure tested (E-199, E-201, E-210).",
     "discipline": "Crop scientist and nutritionist [CL]",
     "reviewer": "not yet assigned (DR-25: no human review yet)",
-    "plain": "The strongest desk result on the site, checked twice independently; but no crop has been grown, and no test to grow one is written. Found by this check."
+    "plain": "The strongest desk result on the site, checked twice independently. But the margin is thin: the crops must reach 98.6% of the model's yield, and no crop has been grown yet. TP-20 now says how to test it."
    }
   ],
   [
@@ -852,9 +865,9 @@
      "G132"
     ],
     "tests": [
-     "TP-18"
+     "TP-18",
+     "TP-24"
     ],
-    "test_gap": "TP-18 times the cooking; no tasting or acceptability panel is in the test index",
     "maturity": 3,
     "maturity_basis": "Menu solved against the nutrition standard (E-046); recipes and process book (E-144, E-148).",
     "failure_case": "Menus under failures not modelled; the food reserve covers every single failure tested.",
@@ -950,8 +963,9 @@
      "G001",
      "G214"
     ],
-    "tests": [],
-    "test_gap": "No test measures crop oxygen output at base pressure",
+    "tests": [
+     "TP-21"
+    ],
     "maturity": 3,
     "maturity_basis": "Crop O2 14.76 kg/d (E-193); two independent looks agree the base is short of O2 overall, not on by how much.",
     "failure_case": "The food system as a whole is short of O2 (habitat adds 5.2 kg/d nominal, up to 9.7 kg/d with a room lost); double failures exceed the habitat supply (G214, accepted residual risk).",
