@@ -1,0 +1,107 @@
+<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow"><meta charset='utf-8'><title>E-216 report. Load-shed tiers with the P10 crops: one reactor out now dims the crops to about 84%, not 90% (DR-87, OI-262 step 3)</title><style>body{font-family:sans-serif;max-width:1000px;margin:2em auto;line-height:1.5}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px;vertical-align:top}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-216 report: power tiers with the bigger crop plan</h1>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>The bigger crop plan uses up most of the power headroom.</strong></li>
+<li>With one reactor out, crop light falls to about 84% on the Moon with the harvest robots paused, and 81 to 83% with them on. Today it is 90%, and 86.5 to 88.8% with them on.</li>
+<li>With two out it falls to about 49% (today 53%), and with one left to about 13.5% (today 15%).</li>
+<li><strong>Every load-shed rule still holds:</strong></li>
+<li>with one reactor out and the robots on, the 2.0 t food reserve lasts at least 702 days against the 201 required;</li>
+<li>at the 10 kW harvest peak, the lights still have power;</li>
+<li>with all four reactors, full load fits.</li>
+<li><strong>With one reactor left, the reserve runs out about 14 days before the next crew flight</strong> (157 days against the 171.2-day gap). Today it is about 5 days short. DR-52's extra food flight already covers this case. The reserve runs faster with a bigger grown share, because each lost harvest is a bigger part of the diet.</li>
+<li><strong>Mars is the same within 0.2 points.</strong></li>
+<li><strong>I found an error of my own from E-212.</strong> When I corrected the Moon page, I took "about 91%" and "about 54%" from the v6 tier table inside the load-shed plan. The plan says in words that this table's light and reserve columns are superseded, but they are not struck through, and I missed it. The current figures are 90.0% and 52.6% (E-177, plan v7 and v8). The Moon page and the Questions page are corrected again under strike-through, and the claims page now shows the right numbers.</li>
+<li>This run's own control was aimed at the same wrong row. I froze "91.1% robots paused" as the target, so the frozen control failed.</li>
+<li>The instrument itself reproduced the current plan exactly: 90.0% paused, 86.5% and 88.8% robots on.</li>
+</ul>
+<h2>What was frozen (FROZEN_HASHES_E216.txt)</h2>
+<ul>
+<li>The preregistration.</li>
+<li><code>e216_run.py</code>: the E-200 tier function, unchanged.</li>
+<li>Every input it reads: E-200, E-136, E-156, E-173, E-177 and E-213.</li>
+</ul>
+<h2>Inputs changed (from E-213 O1)</h2>
+<ul>
+<li><strong>Crop lighting:</strong> 118.2 to 127.1 kW.</li>
+<li><strong>Non-lighting design load:</strong> 149.6 to 156.3 kW.</li>
+<li><strong>Survival residual:</strong> scaled with lit area, 42.6 to 44.5 kW [CL, conservative]. Leaving it unscaled changes one-out light by only 0.1 point.</li>
+<li><strong>Grown share of the base energy:</strong> 0.525 to 0.545.</li>
+</ul>
+<h2>Results: crop light (%) and reserve (days) for 4 / 3 / 2 / 1 / 0 units running</h2>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Light today (P9)</th>
+<th>Light with P10</th>
+<th>Reserve with P10 (days)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Moon, robots paused</td>
+<td>100.0 / 90.0 / 52.6 / 15.2 / 0.0</td>
+<td>100.0 / 84.0 / 48.8 / 13.5 / 0.0</td>
+<td>none / 849 / 265 / 157 / 136</td>
+</tr>
+<tr>
+<td>Moon, robots on, 2.6 kW</td>
+<td>100.0 / 88.8 / 51.4 / 14.0 / 0.0</td>
+<td>100.0 / 82.9 / 47.7 / 12.4 / 0.0</td>
+<td>none / 795 / 260 / 155 / 136</td>
+</tr>
+<tr>
+<td>Moon, robots on, 7.7 kW</td>
+<td>100.0 / 86.5 / 49.1 / 11.8 / 0.0</td>
+<td>100.0 / 80.8 / 45.5 / 10.3 / 0.0</td>
+<td>none / 706 / 250 / 152 / 136</td>
+</tr>
+<tr>
+<td>Mars, robots paused</td>
+<td>100.0 / 89.8 / 52.4 / 15.1 / 0.0</td>
+<td>100.0 / 83.9 / 48.6 / 13.4 / 0.0</td>
+<td>none / 843 / 265 / 157 / 136</td>
+</tr>
+<tr>
+<td>Mars, robots on, 2.6 kW</td>
+<td>100.0 / 88.7 / 51.3 / 13.9 / 0.0</td>
+<td>100.0 / 82.8 / 47.5 / 12.3 / 0.0</td>
+<td>none / 789 / 259 / 155 / 136</td>
+</tr>
+<tr>
+<td>Mars, robots on, 7.7 kW</td>
+<td>100.0 / 86.4 / 49.0 / 11.6 / 0.0</td>
+<td>100.0 / 80.6 / 45.4 / 10.2 / 0.0</td>
+<td>none / 702 / 249 / 151 / 136</td>
+</tr>
+</tbody>
+</table>
+<p>Under plan v8 the robots run only with one unit out. With two or more out they pause, so the "robots paused" rows apply there.</p>
+<h2>Checks</h2>
+<ul>
+<li><strong>K1 (control), as frozen: failed.</strong> I set the target to plan v8's v6 table row, 91.1% robots paused, which is superseded. The instrument gave 90.0%, the plan's current value. The robots-on targets, 86.5% and 88.8%, were reproduced exactly.</li>
+<li><strong>K1, post hoc against the plan's current table: pass.</strong></li>
+<li>Moon 100 / 90.0 / 52.6 / 15.2 / 0, with 1,406 / 298 / 166 / 141 days;</li>
+<li>Mars 89.8 / 52.4 / 15.1 with one unit out, two out and one left, also as in the plan.</li>
+<li><strong>K2 (decoy): pass.</strong> 50% more lighting gives less one-out light.</li>
+</ul>
+<h2>Decision rule</h2>
+<ul>
+<li><strong>R1 pass:</strong> one out, robots on, at least 702 days against 201.2.</li>
+<li><strong>R2:</strong> with one unit left, about 157 days (paused) against the 171.2-day gap. The extra food flight (DR-52) covers it, as it already does today (166 days).</li>
+<li><strong>R3 pass:</strong> the lights still have power at the 10 kW peak.</li>
+<li><strong>R4 pass:</strong> full load fits with four units.</li>
+<li><strong>Nothing goes back to Christopher on the rules.</strong> The 6-point loss of one-out light is reported here, and it carries into plan v9 with the P10 drawings.</li>
+</ul>
+<h2>Predictions</h2>
+<ul>
+<li><strong>P1 (one-out light falls by 2 to 4 points): wrong.</strong> It fell by 6.0 points.</li>
+<li><strong>P2 (R1, R3, R4 hold): right.</strong></li>
+<li><strong>P3 (fewer days with one unit left): right.</strong> 157 days against 166.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>The yield-in-proportion-to-light assumption (E-091 [CL]) is unchanged; TP-26 tests it.</li>
+<li>The shortfall counts from day one, with no harvest lag.</li>
+</ul>
+<p>AI safety gate not passed; human review required (DR-25).</p></body></html>
