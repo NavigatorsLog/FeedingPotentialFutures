@@ -1,0 +1,141 @@
+<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow"><meta charset='utf-8'><title>E-212 report. Claim-to-evidence dashboard: 20 headline claims traced (R-03 C10, R-04 section 11)</title><style>body{font-family:sans-serif;max-width:1000px;margin:2em auto;line-height:1.5}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px;vertical-align:top}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-212 report: what each headline claim rests on</h1>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>New site page: Claims and evidence</strong> (claims.html, in the menu). It covers the site's 20 headline design claims. For each, it shows eight things:</li>
+<li>the experiment or decision behind it;</li>
+<li>the drawing;</li>
+<li>how mature it is;</li>
+<li>the open holds;</li>
+<li>the hazard groups;</li>
+<li>how it fares in the failure cases;</li>
+<li>the test that would prove it;</li>
+<li>who must review it.</li>
+<li><strong>4 of the 20 claims were wrong or overstated.</strong> All four are corrected on the site under strike-through:</li>
+<li><strong>Moon power</strong> was out of date. Losing one reactor does dim the crops, to about 91%. Losing two dims them to about 54%, not 61%.</li>
+<li><strong>Moon cover</strong> overstated the radiation protection. Half a metre of regolith stops solar storms, but does little against cosmic rays.</li>
+<li><strong>Mars water</strong> stated the 98% condensate recovery as fact. It is a planning value until test TP-16 measures it.</li>
+<li><strong>Mars "two ways back"</strong> depends on a second connector that the habitat has not built (IR-02). Until it is built, a fire in the first spine segment leaves three rooms with one route.</li>
+<li><strong>9 of the 20 claims have no physical test written.</strong> Four more are only partly covered. The biggest gap is the headline claim itself: the rooms grow about half the crew's calories.</li>
+<li>That claim is the best-checked on the site. Two independent computations agree (E-210).</li>
+<li>But none of the 32 written tests grows a crop and weighs the harvest.</li>
+<li>Also untested: crop oxygen output, the Moon dust lock, a timed escape walk, and a tasting panel.</li>
+<li>The Earth page promises four tests (tasting, potato toxins, Moon low-light crops, a human-factors trial). None of them is written anywhere.</li>
+<li><strong>No claim has been reviewed by a person.</strong> Each one names the discipline that should review it [CL].</li>
+<li><strong>Found on the way: 15 sheet descriptions named the wrong hold numbers.</strong> Most were off by one after the holds were renumbered. All are corrected. The release gate now checks every hold reference, and it would have caught 19 errors in the old text.</li>
+<li><strong>The checker failed its own frozen rules first.</strong></li>
+<li>My frozen checker had two flaws: two of its decoys overwrote each other, and it could not accept a rounded number such as "about 2,340" for 2,337.</li>
+<li>It also accepted a number that its source shows only as struck through. That is the worse flaw.</li>
+<li>A post hoc version 2 fixes all three. It is disclosed, and two new decoys test the fixes. Version 2 passes all 20 entries and catches all 6 decoys.</li>
+</ul>
+<h2>What was frozen (FROZEN_HASHES_E212.txt)</h2>
+<ul>
+<li>The preregistration.</li>
+<li><code>extract_claims.py</code> and its output <code>claims_frozen.json</code>. The 20 claims were chosen by rule [CL] before any evidence was looked up.</li>
+<li><code>build_universe.py</code> and <code>universe.json</code>: every ID in the registers, and the open or resolved state of each of the 150 holds.</li>
+<li><code>check_dashboard.py</code>, the checker, with rules R1 to R6.</li>
+<li><code>decoys.json</code>, the four decoys.</li>
+</ul>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Real entries passing</th>
+<th>Decoys caught</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frozen checker, first run</td>
+<td>13 of 20</td>
+<td>3 counted of 4 (two shared a key)</td>
+<td><strong>FAIL</strong></td>
+</tr>
+<tr>
+<td>Version 2, post hoc</td>
+<td>20 of 20</td>
+<td>6 of 6 (4 frozen and 2 new)</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p>Why the seven entries failed the frozen run:
+- <strong>5 rounding cases:</strong> 9 against 9.0 kg; 2,340 against 2,337; 2,300 against 2,290; 15 against 14.76 kg; 10 and 20 against 10.0 and 20.5 min.
+- <strong>1 entry error:</strong> I listed "0.5 m" for a page that says "Half a metre".
+- <strong>1 extraction flaw:</strong> the frozen claim text read "m2" where the page shows "m²".</p>
+<p>The frozen run also passed one entry wrongly. PC-02's "61%" was found in load-shed plan v8, but only as superseded, struck text. Version 2 ignores struck text, so it now fails that number. That is what showed the Moon power claim was out of date.</p>
+<p>Version 2's changes, each disclosed:
+- decoys get unique keys;
+- struck text in sources is ignored;
+- a rounded number passes only if the entry names the exact source value, that value is in the source, and the two differ by 3% or less;
+- the superscript 2 is normalized;
+- a corrected claim must show its old wording struck and its new wording on the page.</p>
+<p>The two new decoys test these changes:
+- a 15 kg claim pointed at a 6.6 kg source value (more than 3% apart), which must fail;
+- the struck 61%, which must fail.</p>
+<p>Both are caught.</p>
+<p><strong>Before and after (the fair comparison):</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Before E-212</th>
+<th>After E-212</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claims naming any evidence ID on the page</td>
+<td>14 of 20</td>
+<td>20 of 20</td>
+</tr>
+<tr>
+<td>Claims naming the physical test that would prove them</td>
+<td>0 of 20</td>
+<td>11 of 20 (4 only partly)</td>
+</tr>
+<tr>
+<td>Claims with a row in the catalog's Claims register</td>
+<td>4 of 20</td>
+<td>4 of 20 (the register stops at E-085, C-380)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Maturity:</strong>
+- 1 claim at level 1 (the Earth test list);
+- 6 at level 2;
+- 12 at level 3;
+- 1 at level 4: the growing area and calorie share, independently recomputed in E-210.</p>
+<p>Nothing is at level 5, because nothing has been tested on hardware.</p>
+<p><strong>Open holds behind the 20 claims:</strong> 24 of the 84 open holds.</p>
+<h2>Open items raised</h2>
+<ul>
+<li><strong>OI-260: write the missing tests.</strong></li>
+<li>TP-20, crop grow-out yield at 56.5 kPa, for the headline claim;</li>
+<li>crop O2 output;</li>
+<li>Moon dust lock purge;</li>
+<li>timed escape walk;</li>
+<li>tasting and acceptability panel;</li>
+<li>potato glycoalkaloid lab method;</li>
+<li>Moon low-light crop survival;</li>
+<li>standby generator on survival loads;</li>
+<li>Earth chamber buckling (outside-pressure) proof.</li>
+<li><strong>OI-261: two stale computations.</strong></li>
+<li>E-096 (the community room feeds 131 people) used the room before DR-46 shortened it.</li>
+<li>E-088 (the Moon CO2 from burning residue) predates the E-190 and E-193 carbon and oxygen balance.</li>
+</ul>
+<p>Rerun both.
+- <strong>R-03 C10 and the R-04 dashboard suggestion are closed</strong> by the new page. Widening it to the other numbers on the site is left for later.</p>
+<h2>Limits</h2>
+<ul>
+<li>I chose which claims count as headline claims, and the reviewing discipline for each [CL]. No reviewers are named, because none are assigned.</li>
+<li>The checker proves the claims can be traced to their sources, not that they are right. A traced number can still be wrong.</li>
+<li>The maturity levels were assigned by me under a rule the checker enforces. A claim takes the level of its weakest number.</li>
+<li>The chips that link to hold numbers on the Moon, Mars and Earth "open work" cards were replaced in place, not struck. They are reference links, not claims. This report records the change:</li>
+<li>HOLD 112, 113 → 113, 114;</li>
+<li>HOLD 102 to 104 → 103 to 105;</li>
+<li>HOLD 105 to 106 → 106, 107;</li>
+<li>HOLD 114 to 119 → 115 to 120.</li>
+</ul>
+<p>AI safety gate not passed; human review required (DR-25).</p></body></html>
