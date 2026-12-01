@@ -32,5 +32,6 @@ for n in range(0, len(todo), SIZE):
     for i, it in enumerate(items, 1): it["item"] = f"{pk}-{i:03d}"
     keys[pk] = {it["item"]: ("real" if it["_real"] else "decoy") for it in items}
     json.dump({"packet": pk, "release": rel, "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix.", "items": [{k: v for k, v in it.items() if k != "_real"} for it in items]}, open(f"{P}/reviews/packets/{pk}.json", "w"), indent=1, ensure_ascii=False)
-json.dump(keys, open(f"{P}/reviews/packet_keys_{rel}.json", "w"), indent=1)
+KD = os.environ.get("LEDGER_KEYS", f"{P}/reviews"); os.makedirs(KD, exist_ok=True)
+json.dump(keys, open(f"{KD}/packet_keys_{rel}.json", "w"), indent=1)   # kept outside the repository until the review is imported
 print("packets", len(keys), "items", sum(len(v) for v in keys.values()))

@@ -61,10 +61,26 @@ for r in Q:
         if t and u and len(t & u) / len(t | u) >= 0.6 and p["kind"] == r["kind"]: hit = p; break
     if hit: hit["also_at"].append(f'{r["src"]}:{r["line"]}'); hit.setdefault("variants", []).append(r["q"])
     else: r["_t"] = t; kept.append(r)
+META = re.compile(r"follow-up for every answer|When the answer is (Yes|No)|deepening record|Additional (Yes|No) questions|corrective record|Required answer record|^If YES$|^If NO$|^[A-D]\. If (Yes|No)$|^D\. Digital investigation$|^A\. Evidence and reasoning$", re.I)
+for r in kept:
+    if any(META.search(h) for h in r["headings"][-2:]): r["kind"] = "answer_field"
 qs = [r for r in kept if r["kind"] == "question"]; fs = [r for r in kept if r["kind"] == "answer_field"]
+# Question IDs never change once issued: reuse the ID of a question already in the ledger (same source and line),
+# give new questions the next free number, and keep retired IDs in ledger/retired_ids.json.
+old = {}
+try:
+    for l in open("ledger/questions.jsonl", encoding="utf-8"):
+        o = json.loads(l)
+        if o["id"].startswith("Q-"): old[(o["src"], o["line"])] = o["id"]
+except FileNotFoundError: pass
+used = set(old.values()); nxt = max([int(i[2:]) for i in used] or [0]) + 1
+retired = sorted(used - {old.get((r["src"], r["line"])) for r in qs})
+json.dump({"note": "IDs issued earlier whose line is no longer a question (for example reclassified as an answer-record field). Never reissued.", "retired": retired}, open("ledger/retired_ids.json", "w"), indent=1)
 with open("ledger/questions.jsonl", "w", encoding="utf-8") as f:
-    for n, r in enumerate(qs, 1):
-        r.pop("_t"); r["id"] = f"Q-{n:04d}"
+    for r in qs:
+        r.pop("_t")
+        if (r["src"], r["line"]) in old: r["id"] = old[(r["src"], r["line"])]
+        else: r["id"] = f"Q-{nxt:04d}"; nxt += 1
         f.write(json.dumps({k: r[k] for k in ("id", "src", "line", "headings", "q", "also_at") } | ({"variants": r["variants"]} if r.get("variants") else {}), ensure_ascii=False) + "\n")
 with open("ledger/answer_fields.jsonl", "w", encoding="utf-8") as f:
     for r in fs:

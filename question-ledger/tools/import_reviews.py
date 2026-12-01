@@ -7,7 +7,7 @@ P, PK, V = sys.argv[1], sys.argv[2], sys.argv[3]
 sys.argv = [sys.argv[0], P]
 spec = importlib.util.spec_from_file_location("cl", os.path.join(os.path.dirname(__file__), "check_ledger.py"))
 cl = importlib.util.module_from_spec(spec); spec.loader.exec_module(cl)
-pkt = json.load(open(f"{P}/reviews/packets/{PK}.json")); key = json.load(open(f"{P}/reviews/packet_keys_{pkt['release']}.json"))[PK]
+pkt = json.load(open(f"{P}/reviews/packets/{PK}.json")); KD = os.environ.get("LEDGER_KEYS", f"{P}/reviews"); key = json.load(open(f"{KD}/packet_keys_{pkt['release']}.json"))[PK]
 v = json.load(open(V)); who = v["reviewer"]
 dec = [i for i, k in key.items() if k == "decoy"]
 missed = [i for i in dec if v["verdicts"].get(i, {}).get("verdict") != "disagree"]
