@@ -5,3 +5,6 @@ b011_fix.py holds the corrections after blind review packets P010 to P018 and a 
 docstring lists the lessons. Never rerun an older batch alone without rerunning every later one after it.
 b012_fix follows b011_fix.
 b013_e222 records four answers for release E-222 (after carry_forward from E-221).
+b014_remap.jsonl (generated) moves resource-closure and units answers from OI-271 (checker fault injection, a wrong fix) to OI-297.
+b015
+b016_fix
