@@ -4,13 +4,15 @@ Every project is held to every question. Each question gets one current answer p
 
 AI safety gate not passed; human review required (DR-25).
 
+**Status (release 2026-12-01-RevDZ-E-222):** all 3,151 questions answered (960 Yes, 2,034 No, 157 N/A). The check still fails, as intended, until every answer has passed blind review; see site/ledger.html for the live count.
+
 ## What is in here
 
 | Path | What it is |
 |---|---|
 | `sources/` | The review texts the questions came from (ChatGPT and Gemini reviews, Drive notes) |
-| `ledger/questions.jsonl` | Every question, with its source line and the headings it sat under, so it can be answered in context. 3,172 from the sources after removing repeats and moving answer-record prompts to answer fields, plus the 37 R-05 core questions (3,209 in all). IDs never change; retired IDs are in ledger/retired_ids.json |
-| `ledger/answer_fields.jsonl` | The 90 "If YES / If NO", diagnostic-record and investigation-record prompts from the source checklists. They are not separate questions; they became the fields of every answer |
+| `ledger/questions.jsonl` | Every question, with its source line and the headings it sat under, so it can be answered in context. ~~3,172 from the sources after removing repeats and moving answer-record prompts to answer fields, plus the 37 R-05 core questions (3,209 in all).~~ 3,114 from the sources after removing repeats and moving answer-record prompts to answer fields, plus the 37 R-05 core questions (3,151 in all, since 2026-12-01). IDs never change; retired IDs are in ledger/retired_ids.json |
+| `ledger/answer_fields.jsonl` | The ~~90~~ 148 "If YES / If NO", diagnostic-record and investigation-record prompts from the source checklists. They are not separate questions; they became the fields of every answer |
 | `projects/<name>/answers/` | One file per question. Each holds the full history: one answer per release, never overwritten |
 | `projects/<name>/facts.json` | Standing facts many answers rest on (for example "no Earth-twin test has run"), each with a machine check |
 | `projects/<name>/tp_runs.json`, `human_reviews.json`, `hardware_built.json` | Records of real events. Empty lists are statements of fact |
@@ -59,4 +61,5 @@ Copy `projects/mars-to-table/` to `projects/<new>/`, point `config.json` at the 
 - **Counting rule for test procedures (E-222):** 35 written (TP-01 to TP-28 and P1 to P7), plus the six Earth-twin failure tests T1 to T6.
 - **Evidence files kept as received:** `evidence/ConOps_v1_1.html` and `evidence/Moon_load_shed_plan_v8.md` carry P9-era figures. On the P10 crops the one-unit-out light is about 84% with robots paused and 81 to 83% with them on, two out 48.8%, one left 13.5% with the reserve lasting about 157 days against the 171.2-day gap (E-216, E-220). Cite E-216 for current values.
 - `tools/import_reviews.py` now refuses to attach an agree verdict to an answer that changed after its packet was cut, and hashes carried answers the way the checker does.
+- **Harder decoys (from packet P019):** reviewers spotted the old two stock decoy sentences. A decoy now borrows the answer, basis, evidence and fix of a real answer to a different question with the opposite answer, so it reads like a real one. Answers whose review was voided go back into packets.
 - **Problem questions not yet analysed [CL]:** for a question that asks whether a problem exists (polarity.json), a risk that has not been analysed is answered Yes ("not ruled out") with a code and a fix, because a No there would claim the problem is absent without evidence.
