@@ -1,0 +1,515 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>R-05 review loop and question bank (loop v1)</title><style>body{font-family:sans-serif;max-width:1000px;margin:2em auto;line-height:1.5}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px;vertical-align:top}</style></head><body><h1>R-05 review loop and question bank (loop v1)</h1>
+<p>Date 2026-12-01. First run against release 2026-12-01-RevDZ-E-219.
+AI safety gate not passed; human review required (DR-25).</p>
+<h2>Plain-language summary</h2>
+<ul>
+<li>From now on, every outside review goes through the same loop: save it, remove repeats, check each claim against our record, fix what is real under a pre-written test, and answer a fixed set of 37 questions plus 24 drawn at random from everything reviewers have ever asked.</li>
+<li>The random draw is locked to the release name, so nobody (including Claude) can pick the easy questions.</li>
+<li>First run: of the 37 core questions, 17 are Yes, 11 Partly, 7 No, 2 not checked. Every No became a work item.</li>
+</ul>
+<h2>Why this exists</h2>
+<p>Outside reviewers (ChatGPT, Gemini, and later people) keep producing long question lists. Read one at a time they repeat, drift, and pull the project toward whatever the last reviewer cared about. This loop turns them into a fixed, reusable instrument: the same core questions every time, plus a fair random draw from everything anyone has asked, answered against our own record, reported whichever way it lands.</p>
+<h2>The loop, each iteration [CL]</h2>
+<ol>
+<li><strong>Intake.</strong> New review text goes into a raw folder, is hashed, and is de-duplicated against every earlier intake. Duplicates are counted, not re-read.</li>
+<li><strong>Extract.</strong> Questions go to the question bank (new bank version, old one kept). Findings go to the register.</li>
+<li><strong>Triage.</strong> Each finding is checked against the live site and our files before it means anything. Status: Confirmed, Fixed, Already fixed, Open (OI), Needs a person, Not ours, Carried.</li>
+<li><strong>Fix what is confirmed live</strong> under a preregistered experiment: frozen checker, a control (it must find the known defects first), planted decoys, strike-through fixes, report either way.</li>
+<li><strong>Ask the core bank</strong> (CQ below) every time. Answers: Yes (with evidence), Partly, No, or Not checked. A Yes without a pointer to evidence counts as No.</li>
+<li><strong>Draw</strong> two questions per theme from the full bank, seeded by the release ID (bank/draw.py), and answer them the same way. Same release, same draw: nobody can pick easy questions.</li>
+<li><strong>Maturity gate for findings.</strong> One reviewer's finding is "reported". Our own check makes it "confirmed". Two independent reviewers plus our check make it "corroborated". ChatGPT reviewing Gemini is one look, not two.</li>
+<li><strong>Carry forward.</strong> Every No and Not checked becomes an OI or a named carry. Next iteration starts from those.</li>
+</ol>
+<p>What we measure with: the core bank and the frozen full bank (hashes below). What keeps it honest against the answer we hope for: evidence pointers for every Yes, the seeded draw, the control and decoys on any fix, and publishing No answers as plainly as Yes.</p>
+<h2>The core bank, in Mars-to-Table terms, with iteration 1 answers</h2>
+<h3>A. Which design are we talking about?</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+<th>Iteration 1 answer</th>
+<th>Evidence or next step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CQ-01</td>
+<td>Do every page, the drawing package and release.json name the same release (revision, sheets, latest experiment)?</td>
+<td>Yes</td>
+<td>Release gate passed, 2026-12-01</td>
+</tr>
+<tr>
+<td>CQ-02</td>
+<td>Is every public count generated from the catalog and backed by a written counting rule?</td>
+<td>Partly</td>
+<td>Generated, yes; only experiments have a rule (OI-274)</td>
+</tr>
+<tr>
+<td>CQ-03</td>
+<td>Is there exactly one crop plan in use, with older plans struck?</td>
+<td>Yes</td>
+<td>P10, 355 m² (DR-87); P9 struck (E-219)</td>
+</tr>
+<tr>
+<td>CQ-04</td>
+<td>Is the mission stated the same way everywhere: 500 days on the Moon, 500 sols (513.75 days) on Mars?</td>
+<td>Yes, top pages</td>
+<td>E-219 rule S2, 0 hits</td>
+</tr>
+<tr>
+<td>CQ-05</td>
+<td>When a number changes (crop plan, room length), can we list every claim, sheet and test it touches?</td>
+<td>Partly</td>
+<td>Claims cite sources; no automatic list (OI-274)</td>
+</tr>
+</tbody>
+</table>
+<h3>B. Is the measuring honest?</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+<th>Iteration 1 answer</th>
+<th>Evidence or next step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CQ-06</td>
+<td>Was the tool (model, script, checker, procedure) frozen and hashed before the result was seen?</td>
+<td>Yes</td>
+<td>FROZEN_HASHES files, E-212 to E-219</td>
+</tr>
+<tr>
+<td>CQ-07</td>
+<td>Was the pass rule written first, and is the result reported whichever way it lands?</td>
+<td>Yes</td>
+<td>E-212 v1 fail, E-216 K1 fail, E-219 control miss, all published</td>
+</tr>
+<tr>
+<td>CQ-08</td>
+<td>Did the checker find the known defect (control) and catch planted ones (decoys)?</td>
+<td>Yes</td>
+<td>E-212 6 of 6, E-219 6 of 6 decoys</td>
+</tr>
+<tr>
+<td>CQ-09</td>
+<td>Is every after-the-fact change to a checker labelled post hoc, with its difference shown?</td>
+<td>Yes</td>
+<td>E-212 v2, E-219 v2, claims check v3</td>
+</tr>
+<tr>
+<td>CQ-10</td>
+<td>Does each checker fail closed on a missing file, bad hash or stale manifest?</td>
+<td>Not checked</td>
+<td>OI-271</td>
+</tr>
+</tbody>
+</table>
+<h3>C. How strong is the evidence?</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+<th>Iteration 1 answer</th>
+<th>Evidence or next step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CQ-11</td>
+<td>Is each claim's maturity no higher than its cited evidence allows?</td>
+<td>Yes</td>
+<td>E-212 rule R3, 20 of 20</td>
+</tr>
+<tr>
+<td>CQ-12</td>
+<td>Are desk maturity, human review and hardware testing shown as three separate ladders?</td>
+<td>Partly</td>
+<td>One sentence today (OI-272)</td>
+</tr>
+<tr>
+<td>CQ-13</td>
+<td>Is "validated" kept for its defined level, never meaning reviewed by a person or tested?</td>
+<td>Partly</td>
+<td>Rule stated; wording change open (OI-272)</td>
+</tr>
+<tr>
+<td>CQ-14</td>
+<td>Will every measured value a test produces trace to raw data, a calibrated instrument, a run, an operator and a witness?</td>
+<td>No</td>
+<td>OI-268</td>
+</tr>
+<tr>
+<td>CQ-15</td>
+<td>Does every test procedure fix both the lower and upper test conditions?</td>
+<td>Not checked</td>
+<td>OI-268</td>
+</tr>
+<tr>
+<td>CQ-16</td>
+<td>Is every page free of "proven", "recovers", "is oxidized" and similar wording where only a desk result exists?</td>
+<td>Yes (for the 12 known phrasings)</td>
+<td>E-219, 0 hits; new phrasings need new rules</td>
+</tr>
+</tbody>
+</table>
+<h3>D. Is the comparison fair?</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+<th>Iteration 1 answer</th>
+<th>Evidence or next step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CQ-17</td>
+<td>Is each design choice compared with a named alternative under the same assumptions?</td>
+<td>Partly</td>
+<td>Atmosphere A and B both carried; choosing criteria open (OI-277)</td>
+</tr>
+<tr>
+<td>CQ-18</td>
+<td>Does each food percentage name its denominator (design capacity, menu as eaten, whole stay with startup)?</td>
+<td>Partly</td>
+<td>Shown together; two may predate P10 (register F38)</td>
+</tr>
+</tbody>
+</table>
+<h3>E. Food, air, water, power, mass, safety, the twin, operations</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+<th>Iteration 1 answer</th>
+<th>Evidence or next step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CQ-19</td>
+<td>Does the food last through the worst rotation gap day by day, not just on average?</td>
+<td>No</td>
+<td>157-day reserve vs 171.2-day gap (E-216); OI-265</td>
+</tr>
+<tr>
+<td>CQ-20</td>
+<td>Is the grown share computed on the current crop plan, with EVA days and startup?</td>
+<td>Yes</td>
+<td>E-215, 52.56%</td>
+</tr>
+<tr>
+<td>CQ-21</td>
+<td>Is the Moon crop CO2 backed by a full carbon balance and a test that measures the burned share?</td>
+<td>No</td>
+<td>OI-264, OI-261</td>
+</tr>
+<tr>
+<td>CQ-22</td>
+<td>Is the atmosphere choice tied to measurable criteria and a named specialist review?</td>
+<td>Partly</td>
+<td>HOLD 145, OH-01; OI-277</td>
+</tr>
+<tr>
+<td>CQ-23</td>
+<td>Is water recovery called "designed to" until TP-16 measures it?</td>
+<td>Yes</td>
+<td>E-219 rule S5</td>
+</tr>
+<tr>
+<td>CQ-24</td>
+<td>Does every power total name its boundary and operating state, and reproduce 317, 337 and 283.4 kW?</td>
+<td>No</td>
+<td>OI-263</td>
+</tr>
+<tr>
+<td>CQ-25</td>
+<td>Does every mass line have a boundary, source, maturity, uncertainty and owner?</td>
+<td>Partly</td>
+<td>121 t qualified; OI-270</td>
+</tr>
+<tr>
+<td>CQ-26</td>
+<td>Is every vehicle-fit statement (about 12 flights, 0.15 m) labelled desk analysis where it appears?</td>
+<td>Yes</td>
+<td>Adopt page (E-198)</td>
+</tr>
+<tr>
+<td>CQ-27</td>
+<td>For each catastrophic hazard group, are the two safeguards checked for shared power, logic, sensors, final element, location, maintenance, operator and supplier?</td>
+<td>No</td>
+<td>OI-267, G058 first</td>
+</tr>
+<tr>
+<td>CQ-28</td>
+<td>Does each occupancy hold have a test, configuration, specialist, independent reviewer, acceptance authority and closure record, with no automatic closure?</td>
+<td>Partly</td>
+<td>Holds and tests listed; people unassigned (OI-266, DR-25)</td>
+</tr>
+<tr>
+<td>CQ-29</td>
+<td>Is the code path for the vessels and the Earth chamber listed for the human reviewer?</td>
+<td>Partly</td>
+<td>OI-273</td>
+</tr>
+<tr>
+<td>CQ-30</td>
+<td>For each requirement, do we say whether the twin can test it, partly test it, needs another facility, or only analysis?</td>
+<td>No</td>
+<td>OI-269</td>
+</tr>
+<tr>
+<td>CQ-31</td>
+<td>Is every twin activity described as proposed, not happening?</td>
+<td>Yes</td>
+<td>E-219 rule S10</td>
+</tr>
+<tr>
+<td>CQ-32</td>
+<td>Are stop, abort and evacuate criteria and emergency roles defined, with authority?</td>
+<td>No</td>
+<td>OI-258</td>
+</tr>
+<tr>
+<td>CQ-33</td>
+<td>Is hand operation backed by a planned trial with representative operators?</td>
+<td>Partly</td>
+<td>OI-260 planned, not run</td>
+</tr>
+</tbody>
+</table>
+<h3>F. Outside input</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+<th>Iteration 1 answer</th>
+<th>Evidence or next step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CQ-34</td>
+<td>Was every number an outside reviewer gave checked against our record before use?</td>
+<td>Yes</td>
+<td>R-05 register, Gemini table</td>
+</tr>
+<tr>
+<td>CQ-35</td>
+<td>Are other tools' IDs kept out of our record unless we re-derive them?</td>
+<td>Yes</td>
+<td>R-05 register ground rule 2</td>
+</tr>
+<tr>
+<td>CQ-36</td>
+<td>Is any synthetic or example data marked so it can never be read as a result?</td>
+<td>Yes</td>
+<td>Gemini 2027-04-12 submission not imported</td>
+</tr>
+<tr>
+<td>CQ-37</td>
+<td>Does a claim earn stronger words only after a second independent look?</td>
+<td>Yes, as a rule</td>
+<td>Few claims at level 4; none at 5</td>
+</tr>
+</tbody>
+</table>
+<p>Iteration 1 tally (37 questions): Yes 17, Partly 11, No 7, Not checked 2.</p>
+<h2>The draw, iteration 1</h2>
+<p>Seed: sha256("2026-12-01-RevDZ-E-219"), first 16 hex digits 1efb7db8abb83083. Two per theme, 12 themes, 24 questions (bank/draw_iter1.json).</p>
+<table>
+<thead>
+<tr>
+<th>Bank ID</th>
+<th>Theme</th>
+<th>Question (as written by the reviewer)</th>
+<th>Answer</th>
+<th>Evidence or next step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>XQ-1487</td>
+<td>release</td>
+<td>Are subsystem boundaries defined well enough to prevent omitted or double-counted functions?</td>
+<td>No</td>
+<td>Power and mass boundaries not reconciled (OI-263, OI-270)</td>
+</tr>
+<tr>
+<td>XQ-2648</td>
+<td>release</td>
+<td>Which release documents contain this value?</td>
+<td>Partly</td>
+<td>DataValues table (201 rows); claim number sources for 20 headline claims; no full value index</td>
+</tr>
+<tr>
+<td>XQ-1777</td>
+<td>evidence</td>
+<td>Are optimization results independently reviewed before being adopted?</td>
+<td>No</td>
+<td>P10 adopted (DR-87) after one computation (E-213); not independently recomputed</td>
+</tr>
+<tr>
+<td>XQ-2630</td>
+<td>evidence</td>
+<td>Could an independent team reproduce the central calculations?</td>
+<td>Not shown</td>
+<td>Scripts and hashes are in the repo; no outside team has tried</td>
+</tr>
+<tr>
+<td>XQ-1289</td>
+<td>safety</td>
+<td>Are hazards arising from combinations of failures considered?</td>
+<td>Partly</td>
+<td>Food and power double failures modelled (E-216, PC-16); hazard common causes not (OI-267)</td>
+</tr>
+<tr>
+<td>XQ-0346</td>
+<td>safety</td>
+<td>Carbon dioxide removal declines: is there sufficient independent monitoring?</td>
+<td>Partly</td>
+<td>Gas analyzer drift is the top-ranked degradation (C-330); independence not shown (OI-267)</td>
+</tr>
+<tr>
+<td>XQ-2609</td>
+<td>tests</td>
+<td>Does every test have an acceptance criterion?</td>
+<td>Yes</td>
+<td>TP-01 to TP-28, pass rules fixed before any run</td>
+</tr>
+<tr>
+<td>XQ-1321</td>
+<td>tests</td>
+<td>Are required instruments and measurement methods identified?</td>
+<td>Partly</td>
+<td>Measurements named; calibration and raw-data trail not required (OI-268)</td>
+</tr>
+<tr>
+<td>XQ-0320</td>
+<td>food</td>
+<td>One crop fails completely: can the remaining crops provide adequate nutrition?</td>
+<td>Partly</td>
+<td>Crop failure is a ConOps contingency (C-252); no crop-by-crop nutrition check found (OI-265)</td>
+</tr>
+<tr>
+<td>XQ-0094</td>
+<td>food</td>
+<td>Is the CO2 output usable by the crop system at the required rate?</td>
+<td>Partly</td>
+<td>BioSim held CO2 at 1,233 to 1,662 ppm with supplied CO2 (C-267); Moon residue share untested (OI-264)</td>
+</tr>
+<tr>
+<td>XQ-1996</td>
+<td>power</td>
+<td>Are interface dimensions, loads and capacities rechecked?</td>
+<td>Partly</td>
+<td>E-217 rechecked O2, CO2, water and nutrients on P10; power boundary open (OI-263)</td>
+</tr>
+<tr>
+<td>XQ-2160</td>
+<td>power</td>
+<td>Have loss-of-power and degraded-power conditions been evaluated?</td>
+<td>Yes (desk)</td>
+<td>Load-shed tiers (E-091, E-216); light-tier crop test planned, not run (E-101)</td>
+</tr>
+<tr>
+<td>XQ-0736</td>
+<td>air</td>
+<td>Can the crew manually verify critical atmosphere conditions if the primary control system fails?</td>
+<td>No</td>
+<td>Nothing found in the catalog (OI-276)</td>
+</tr>
+<tr>
+<td>XQ-0599</td>
+<td>air</td>
+<td>Can the same temperature or pressure event disable it?</td>
+<td>Not checked</td>
+<td>Part of OI-267 (physical independence)</td>
+</tr>
+<tr>
+<td>XQ-0716</td>
+<td>water</td>
+<td>Can contaminated water be isolated without disabling the entire water system?</td>
+<td>Partly</td>
+<td>Each room reuses its own condensate (DR-71); isolation procedure not found (OI-276)</td>
+</tr>
+<tr>
+<td>XQ-0529</td>
+<td>water</td>
+<td>Treatment performance declines: can water quality be verified?</td>
+<td>Partly</td>
+<td>Biocide quality (E-206), TP-16; no in-mission check found (OI-276)</td>
+</tr>
+<tr>
+<td>XQ-0466</td>
+<td>carbon</td>
+<td>Have waste storage limits been evaluated?</td>
+<td>No</td>
+<td>Residue split is a TBD (OI-99); OI-264</td>
+</tr>
+<tr>
+<td>XQ-0469</td>
+<td>carbon</td>
+<td>Have alternative waste-processing pathways been assessed?</td>
+<td>Partly</td>
+<td>Bioreactor (C-165) and oxidizer both in the record; no ranked fallback (OI-264)</td>
+</tr>
+<tr>
+<td>XQ-0099</td>
+<td>mass</td>
+<td>Is every mass item assigned to a physical subsystem?</td>
+<td>Partly</td>
+<td>ESM by subsystem from E-006 on; no P10 roll-up (OI-270)</td>
+</tr>
+<tr>
+<td>XQ-1821</td>
+<td>mass</td>
+<td>Are packaging, transport, installation and deployment constraints evaluated?</td>
+<td>Partly</td>
+<td>Bay fit and flights (E-198, desk); installation not analysed</td>
+</tr>
+<tr>
+<td>XQ-0676</td>
+<td>twin</td>
+<td>Are startup, commissioning, transition and shutdown periods included?</td>
+<td>No</td>
+<td>No twin commissioning plan found (OI-269)</td>
+</tr>
+<tr>
+<td>XQ-1137</td>
+<td>twin</td>
+<td>Are the proposed activities and facility uses defined?</td>
+<td>Partly</td>
+<td>Twin drawn (E-138), procedures written, light test planned (E-101)</td>
+</tr>
+<tr>
+<td>XQ-1356</td>
+<td>operations</td>
+<td>Are emergency roles and responsibilities defined?</td>
+<td>No</td>
+<td>Not found (OI-258)</td>
+</tr>
+<tr>
+<td>XQ-0382</td>
+<td>operations</td>
+<td>A procedure is misunderstood: can the error be detected before harm?</td>
+<td>No</td>
+<td>Not found (OI-260)</td>
+</tr>
+</tbody>
+</table>
+<p>Draw tally (24 questions): Yes 2, Partly 13, No 7, Not shown or not checked 2. Every No and Not checked above maps to an OI.</p>
+<h2>The full bank</h2>
+<p>R05_external_question_bank_v1.json: 2,733 questions after de-duplication (from 3,487 raw), each with its source file, position, how many near-copies it absorbed, and up to three theme tags. Sources: DN-174028 1,532; CG-EVAL1 1,064; CG-EVAL2 79; DN-174939 45; DN-174526 13. GEM-50-68 has no question lines. Checklist statements that are not phrased as questions (for example the 44-item iteration 69 checklist) are not in v1 of the bank [CL]; the next bank version can add them.</p>
+<p>Frozen hashes:
+- R05_external_question_bank_v1.json d1fa95b7cf7a7d652d70eca51ce4aa2ec26c927150b42ab580559b28b653d4d8
+- draw.py 62e710111d4dc716691cd67df13082088b85c6d6959e595513738020e6069c3e</p>
+<p>AI safety gate not passed; human review required (DR-25).</p></body></html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow"><meta charset='utf-8'><title>E-219 report. R-05 intake and public-language corrections</title><style>body{font-family:sans-serif;max-width:1000px;margin:2em auto;line-height:1.5}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px;vertical-align:top}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-219 report: R-05 intake and public-language corrections</h1>
+<p>Date 2026-12-01. Release 2026-12-01-RevDZ-E-219.
+AI safety gate not passed; human review required (DR-25).</p>
+<h2>Plain-language summary</h2>
+<ul>
+<li>The outside reviews were right about one thing above all: the website said the design was "proven" in the Earth twin. Nothing has been built or tested, so that is now struck and replaced with "designed to be tested first".</li>
+<li>Ten more overstated or out-of-date phrases were fixed the same way (Mars is 500 sols, not 500 days; 355 m², not 340; 28 test procedures, not 26; water "designed to" be recovered; the 89% waste-burning figure is a model, not a measurement; and so on).</li>
+<li>The checker built for this missed one thing it should have caught and flagged one true sentence it should not have. Both are reported, as always; a corrected second version then passed.</li>
+</ul>
+<h2>Question</h2>
+<p>Outside reviewers (ChatGPT, reviewing the site and Gemini's iterations 50 to 68; Drive notes of iterations 6 to 10) said the public site still claims more than the record supports. Was that true on 2026-12-01, and does it stop being true after correction?</p>
+<h2>Instrument, fixed before any change</h2>
+<ul>
+<li>check_maturity_language.py: 12 rules (S1 to S12) over the 17 top-level pages, struck text removed first. Some rules accept a phrase when an honest qualifier sits close by.</li>
+<li>prereg_E219.md: the decision rule below.</li>
+<li>Hashes in FROZEN_HASHES_E219.txt (checker 32a59a38..., preregistration 21f908af...).</li>
+</ul>
+<p>Decision rule: pass if (a) all 12 rules hit the pre-fix site (the control: the checker must see the known defects), (b) 6 of 6 planted decoys caught, (c) 0 hits after the fixes, (d) the release gate still passes.</p>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Frozen checker</th>
+<th>Post hoc v2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a) Control on the pre-fix copy</td>
+<td>11 of 12 rules hit (61 hits). S12 missed</td>
+<td>12 of 12</td>
+</tr>
+<tr>
+<td>(b) Decoys</td>
+<td>6 of 6</td>
+<td>6 of 6</td>
+</tr>
+<tr>
+<td>(c) After fixes</td>
+<td>1 hit</td>
+<td>0</td>
+</tr>
+<tr>
+<td>(d) Release gate</td>
+<td>passed</td>
+<td>passed</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict: FAIL as frozen, on (a) and (c); PASS on the post hoc v2, disclosed.</strong></p>
+<p>Why the frozen checker failed:
+- S12 (the P9 power peak) missed on the control because its 160-character qualifier window reached an unrelated "P9" in the sentence before. A real instrument weakness.
+- The 1 hit after the fixes was the true historical sentence "test procedures v6 wrote TP-20 to TP-28" on the claims page. The text is right; the rule was too broad. It was not reworded to satisfy the checker.</p>
+<p>Post hoc v2 changes (two lines): S4 skips "v6 wrote"; S12's window shrinks to 60 characters. Hash recorded in FROZEN_HASHES_E219.txt.</p>
+<h2>What was fixed (strike-through, nothing deleted)</h2>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Was</th>
+<th>Now</th>
+<th>Pages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>proven first in an Earth twin</td>
+<td>designed to be tested first in an Earth twin</td>
+<td>all 17 (footer), home</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>the Moon and Mars for 500 days</td>
+<td>500 days on the Moon and 500 sols (513.75 days) on Mars</td>
+<td>all 17, home</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>340 m², 13.5 m rooms</td>
+<td>355 m² (P10, DR-87), 13.7 m (DR-88)</td>
+<td>Mars, Questions, PC-07</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>26 written test procedures, v5</td>
+<td>28, v7</td>
+<td>Safety</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>the base recovers as clean condensate</td>
+<td>is designed to recover (98% is a planning value until TP-16)</td>
+<td>Why, PC-18</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>89% of crop waste is oxidized</td>
+<td>is modeled to be oxidized (earlier model value, E-088, not measured or rerun; OI-261)</td>
+<td>Moon, Questions, Drawings, PC-01</td>
+</tr>
+<tr>
+<td>S7, S12</td>
+<td>P9 needs about 118 kW of light; peak 317 kW</td>
+<td>P10 needs about 127 kW (E-213); 317 kW is P9; 337 kW (D-205) and 283.4 kW (E-213) use other boundaries; OI-263</td>
+<td>Questions</td>
+</tr>
+<tr>
+<td>S8</td>
+<td>A complete, open proposal</td>
+<td>An integrated preliminary design proposal</td>
+<td>Home</td>
+</tr>
+<tr>
+<td>S9</td>
+<td>131 people a portion (E-096)</td>
+<td>adds: worked on the earlier room geometry; rerun open, OI-261</td>
+<td>Earth, PC-15</td>
+</tr>
+<tr>
+<td>S10</td>
+<td>twin cooks the menu, panels score</td>
+<td>is planned to cook, panels that would score; Earth story labelled an imagined day</td>
+<td>Earth menu, Earth</td>
+</tr>
+<tr>
+<td>S11</td>
+<td>100 hours of power-free heating</td>
+<td>adds: by design calculation, not yet tested</td>
+<td>Mars, Moon, Earth, Drawings, PC-09</td>
+</tr>
+</tbody>
+</table>
+<p>The claims dashboard can now carry several corrections per claim and "qualified" claims (words added, nothing struck). Its checker became check_dashboard_v3_e219.py (post hoc; the only change is how R6 reads corrections). Result: 20 of 20 claims pass, 6 of 6 decoys caught. Corrected or qualified claims: 10.</p>
+<h2>What this does not show</h2>
+<p>It checks 12 known phrasings on the top pages. A new overstated phrase needs a new rule. Dated report pages are history and were left alone. Nothing here is a physical result.</p>
+<h2>Also in this pass</h2>
+<ul>
+<li>R-05 external review register: 8 files in, 43 findings triaged (11 fixed here, 3 already fixed, 1 not ours, 17 new open items OI-263 to OI-279, the rest carried or sent to the human packet).</li>
+<li>R-05 review loop v1: 37 core questions in Mars-to-Table terms, a 2,733-question frozen bank, a seeded draw of 24, all answered against the record.</li>
+</ul>
+<p>AI safety gate not passed; human review required (DR-25).</p></body></html>

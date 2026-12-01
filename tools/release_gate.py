@@ -12,7 +12,8 @@ RESEARCH = "/home/claude/m2t_research/E071"
 
 def _text(path):
     s = open(path, encoding="utf-8").read()
-    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", s)).split()), s
+    live = re.sub(r"<s>.*?</s>", " ", s, flags=re.S)  # E-218: struck (superseded) text is not a current claim
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", live)).split()), s
 
 def _sha(path):
     return hashlib.sha256(open(path, "rb").read()).hexdigest()
@@ -29,6 +30,37 @@ def _holds(rev):
                 tot.add(int(m.group(1)))
                 if t[i + 1].startswith("RESOLVED"): res.add(int(m.group(1)))
     return {"numbered": len(tot), "first": min(tot), "last": max(tot), "resolved": len(res), "open": len(tot) - len(res)}
+
+def _hold_refs(rev, data_json):
+    """E-212: every hold a sheet's plain-language text names (outside strike-through) must be labelled on that sheet
+    or on a sheet the same text names, and a resolved hold may only be named as resolved."""
+    d = os.path.join(RESEARCH, "rev" + rev); T = lambda x: x.get("text", "") if isinstance(x, dict) else str(x)
+    if not os.path.exists(data_json) or not os.path.exists(os.path.join(d, "manifest_D-003.json")): return []
+    labels, resolved = {}, set()
+    for f in glob.glob(os.path.join(d, "manifest_D-*.json")):
+        m = json.load(open(f)); ts = [T(x) for x in m["texts"]]
+        labels[m["sheet"]] = {int(x) for t in ts for x in re.findall(r"^HOLD (\d+)$", t.strip())}
+        if m["sheet"] in ("D-003", "D-005"):
+            for i, t in enumerate(ts):
+                k = re.fullmatch(r"HOLD (\d+)", t.strip())
+                if k and i + 1 < len(ts) and ts[i + 1].startswith("RESOLVED"): resolved.add(int(k.group(1)))
+    out = []
+    for sh in json.load(open(data_json))["sheets"]:
+        sid = sh["id"]
+        if sid in ("D-003", "D-005"): continue
+        txt = re.sub(r"<s>.*?</s>|~~.*?~~", " ", sh.get("open", ""))
+        named = {sid} | set(re.findall(r"D-\d{3}", txt))
+        for sent in re.split(r"(?<=[.;])\s", txt):
+            for grp in re.findall(r"HOLDs? ([\d ,to and]+)", sent):
+                ns = set()
+                for a, b in re.findall(r"(\d+) to (\d+)", grp): ns |= set(range(int(a), int(b) + 1))
+                ns |= {int(x) for x in re.findall(r"\d+", re.sub(r"\d+ to \d+", "", grp))}
+                for n in ns:
+                    if n in resolved:
+                        if "resolved" not in sent.lower(): out.append(f"drawings_explained {sid}: HOLD {n} is resolved but not named as resolved")
+                    elif not any(n in labels.get(x, set()) for x in named):
+                        out.append(f"drawings_explained {sid}: HOLD {n} is not labelled on {sid} or on a sheet the text names")
+    return out
 
 def build_and_check(site):
     fails = []
@@ -78,4 +110,5 @@ def build_and_check(site):
             if int(n) != holds["numbered"]: fails.append(f"drawings.html: says {n} holds numbered, manifests have {holds['numbered']}")
         for n in re.findall(r"(\d+) are still open", dr):
             if int(n) != holds["open"]: fails.append(f"drawings.html: says {n} open holds, manifests have {holds['open']}")
+    fails += _hold_refs(rev, os.path.join(os.path.dirname(site), "data", "drawings_explained.json"))
     return fails
