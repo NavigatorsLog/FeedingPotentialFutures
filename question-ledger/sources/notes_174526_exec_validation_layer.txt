@@ -1,0 +1,1721 @@
+This iteration turns the framework into something that can actually be built and tested. Rather than adding another large batch of audit questions, I’m introducing an executable validation layer.  
+The central design decision is that the system must be able to detect when its own engineering records are unreliable. It should catch contradictions, missing evidence, outdated configurations, unsupported Yes answers, incomplete tests, and safety claims that have not been independently verified.  
+It should also preserve the difference between an engineering problem and a documentation problem. A missing document is not necessarily a failed design; a failed physical test is not merely a missing document.  
+Engineering Assurance Platform  
+Iteration 5 — Executable Prototype, Validation Engine, Data Integrity, and Adversarial Testing  
+Status: Proposed software implementation specification  
+Primary objective: Build a functional engineering audit prototype that can ingest structured project records, validate their integrity, identify deficiencies, generate corrective actions, and produce reproducible engineering assurance reports.  
+1\. WHAT THIS ITERATION MUST DELIVER  
+The previous iterations established the audit methodology, data structures, engineering relationships, and proposed technology stack.  
+This iteration establishes the first working software milestone.  
+The prototype must be able to:  
+• Load project records.  
+• Validate their structure.  
+• Check whether answers have sufficient evidence.  
+• Detect configuration mismatches.  
+• Detect contradictory numerical values.  
+• Identify unsupported claims.  
+• Identify requirements without verification methods.  
+• Identify simulations without reproducibility information.  
+• Identify tests without acceptance criteria.  
+• Identify hazards without verified safeguards.  
+• Identify corrective actions without owners.  
+• Generate a prioritized issue register.  
+• Preserve previous answers and decisions.  
+• Generate an audit report.  
+• Run automated tests against deliberately defective project records.  
+The first version should not attempt to perform engineering calculations itself. It should verify that engineering calculations, tests, evidence, and decisions are correctly represented and traceable.  
+That distinction keeps the initial software manageable.  
+2\. SYSTEM ARCHITECTURE  
+2.1 Proposed prototype architecture  
+PROJECT RECORDS | v DATA INGESTION | v SCHEMA CHECKS | v RELATIONSHIP CHECKS | v ENGINEERING RULE ENGINE | +------------+------------+ | | | v v v Evidence Configuration Safety checks checks checks | | | +------------+------------+ | v ISSUE GENERATION | v PRIORITY CALCULATION | v AUDIT DATABASE | +--------+--------+ | | | v v v Reports Dashboard Export  
+2.2 Initial technology choices  
+FunctionInitial choiceReasonProgrammingPythonBroad scientific and engineering ecosystemData formatJSONInteroperabilitySchema validationPydanticStructured validationDatabaseSQLite initiallySimple local prototypeGraph analysisNetworkXRelationship and dependency analysisNumerical checksNumPyNumerical comparisonsData analysispandasReporting and aggregationAutomated testingpytestRepeatable validationDashboardStreamlitRapid prototype interfaceVersion controlGitRevision historyFile integritySHA-256Artifact identification  
+These are proposed tools. Their use should be recorded as RECOMMENDED until implementation confirms otherwise.  
+For a larger deployment, consider PostgreSQL, FastAPI, a dedicated graph database if justified, and a separate authentication and authorization layer.  
+3\. PROJECT DIRECTORY  
+Create the following initial structure:  
+engineering-assurance/ │ ├── README.md ├── requirements.txt │ ├── schemas/ │ ├── project.json │ ├── configuration.json │ ├── question.json │ ├── evidence.json │ ├── investigation.json │ ├── hazard.json │ ├── decision.json │ └── action.json │ ├── data/ │ ├── project.json │ ├── configurations.json │ ├── questions.json │ ├── requirements.json │ ├── evidence.json │ ├── investigations.json │ ├── hazards.json │ ├── safeguards.json │ ├── decisions.json │ └── actions.json │ ├── engine/ │ ├── loader.py │ ├── schemas.py │ ├── validation.py │ ├── relationships.py │ ├── rules.py │ ├── priorities.py │ ├── reporting.py │ └── main.py │ ├── tests/ │ ├── test\_schemas.py │ ├── test\_evidence.py │ ├── test\_configuration.py │ ├── test\_safety.py │ ├── test\_reproducibility.py │ └── test\_adversarial.py │ ├── reports/ │ └── dashboard/ └── app.py  
+4\. INITIAL DATA MODEL  
+4.1 Standardized answer vocabulary  
+The engineering answer remains Yes or No.  
+Administrative and applicability states are recorded separately.  
+ANSWER\_VALUES = {"YES", "NO"} APPLICABILITY\_VALUES = { "APPLICABLE", "NOT\_APPLICABLE", "UNDETERMINED" } ASSESSMENT\_STATES = { "ASSESSED", "NOT\_ASSESSED", "UNDER\_REVIEW", "SUPERSEDED" }  
+A missing answer must never silently become Yes.  
+A Not Applicable determination must include a reason and reviewer.  
+4.2 Example question record  
+{ "id": "QST-000001", "type": "audit\_question", "section": "structural\_engineering", "question": "Has the pressure vessel demonstrated compliance with its approved structural requirements?", "project\_id": "PRJ-001", "configuration\_id": "CFG-001", "applicability": "APPLICABLE", "applicability\_reason": "The active configuration includes a pressure vessel.", "assessment\_state": "ASSESSED", "answer": "NO", "required\_maturity": 6, "current\_maturity": 3, "criticality": "SAFETY\_CRITICAL", "reason\_codes": \[ "ME", "NT" \], "evidence\_ids": \[ "EVD-000001" \], "investigation\_ids": \[ "SIM-000001" \], "action\_ids": \[ "ACT-000001" \], "reviewer\_id": "REV-000001" }  
+4.3 Example evidence record  
+{ "id": "EVD-000001", "title": "Preliminary pressure vessel analysis", "type": "COMPUTATIONAL\_ANALYSIS", "configuration\_id": "CFG-001", "maturity": 3, "status": "AVAILABLE", "supports": \[ "REQ-000021" \], "contradicts": \[\], "limitations": \[ "No representative physical pressure test has been completed." \], "independent\_review": { "completed": false, "reviewer\_id": null }, "artifact": { "path": "evidence/pressure\_vessel\_analysis.pdf", "sha256": null } }  
+4.4 Example investigation record  
+{ "id": "SIM-000001", "type": "FINITE\_ELEMENT\_ANALYSIS", "title": "Preliminary pressure vessel structural assessment", "configuration\_id": "CFG-001", "software": { "name": "CalculiX", "version": "UNKNOWN", "status": "RECOMMENDED" }, "inputs": \[\], "assumptions": \[\], "boundary\_conditions": \[\], "execution": { "commit": null, "environment\_id": null, "execution\_date": null }, "verification": { "benchmark\_completed": false, "convergence\_checked": false, "independent\_check": false }, "validation": { "physical\_test\_comparison": false }, "reproducibility": { "instructions\_available": false, "input\_files\_archived": false, "output\_files\_archived": false }, "conclusion": "NOT\_ESTABLISHED" }  
+5\. FIRST VALIDATION ENGINE  
+The initial validation engine should detect incomplete and inconsistent records.  
+The following is a proposed starting implementation, not a claim that it has already been deployed or tested against the project.  
+5.1 Dependencies  
+pydantic\>=2 numpy pandas networkx pytest streamlit  
+For a controlled release, pin exact tested versions in a lockfile rather than leaving dependencies floating.  
+5.2 Core validation code  
+\# engine/rules.py from dataclasses import dataclass from typing import Any @dataclass class Issue: issue\_id: str severity: str category: str record\_id: str message: str recommended\_action: str def validate\_yes\_answers( questions: list\[dict\], evidence: list\[dict\] ) -\> list\[Issue\]: issues = \[\] evidence\_by\_id = { item\["id"\]: item for item in evidence } for question in questions: if question.get("answer") \!= "YES": continue required = question.get("required\_maturity", 0) linked\_ids = question.get("evidence\_ids", \[\]) if not linked\_ids: issues.append(Issue( issue\_id="EVIDENCE-001", severity="HIGH", category="MISSING\_EVIDENCE", record\_id=question\["id"\], message="YES answer has no linked evidence.", recommended\_action="Attach and review supporting evidence." )) continue available = \[ evidence\_by\_id\[eid\] for eid in linked\_ids if eid in evidence\_by\_id \] if len(available) \!= len(linked\_ids): issues.append(Issue( issue\_id="EVIDENCE-002", severity="HIGH", category="BROKEN\_REFERENCE", record\_id=question\["id"\], message="One or more evidence references do not exist.", recommended\_action="Repair evidence relationships." )) continue if not any( item.get("maturity", 0) \>= required and item.get("status") == "AVAILABLE" for item in available ): issues.append(Issue( issue\_id="EVIDENCE-003", severity="HIGH", category="INSUFFICIENT\_MATURITY", record\_id=question\["id"\], message="YES answer lacks evidence at the required maturity.", recommended\_action="Obtain appropriate evidence or revise the answer." )) return issues def validate\_configuration\_links( questions: list\[dict\], evidence: list\[dict\], active\_configuration: str ) -\> list\[Issue\]: issues = \[\] evidence\_by\_id = { item\["id"\]: item for item in evidence } for question in questions: if question.get("answer") \!= "YES": continue for evidence\_id in question.get("evidence\_ids", \[\]): item = evidence\_by\_id.get(evidence\_id) if not item: continue if item.get("configuration\_id") \!= active\_configuration: issues.append(Issue( issue\_id="CONFIG-001", severity="CRITICAL", category="CONFIGURATION\_MISMATCH", record\_id=question\["id"\], message=( f"Evidence {evidence\_id} does not reference " "the active configuration." ), recommended\_action=( "Reassess applicability, repeat analysis, " "or update the configuration." ) )) return issues def validate\_investigations( investigations: list\[dict\] ) -\> list\[Issue\]: issues = \[\] for investigation in investigations: if investigation.get("type") not in { "SIMULATION", "FINITE\_ELEMENT\_ANALYSIS", "COMPUTATIONAL\_MODEL" }: continue execution = investigation.get("execution", {}) reproducibility = investigation.get("reproducibility", {}) software = investigation.get("software", {}) missing = \[\] if software.get("version") in (None, "", "UNKNOWN"): missing.append("software version") if not execution.get("commit"): missing.append("source revision") if not execution.get("environment\_id"): missing.append("execution environment") if not reproducibility.get("input\_files\_archived"): missing.append("archived input files") if missing: issues.append(Issue( issue\_id="REPRO-001", severity="MEDIUM", category="REPRODUCIBILITY", record\_id=investigation\["id"\], message=( "Missing reproducibility information: " + ", ".join(missing) ), recommended\_action=( "Complete the computational investigation manifest." ) )) return issues  
+5.3 Important limitation  
+The first validation rule checks whether an answer has an evidence record of sufficient maturity. It does not establish that the evidence is scientifically correct.  
+A maturity number is a classification, not a guarantee of quality.  
+A production implementation must also check evidence type, relevance, independence, scope, operating conditions, validity, and reviewer authorization.  
+6\. SAFETY VALIDATION RULES  
+Safety requires stronger rules than ordinary documentation completeness.  
+6.1 Hazard and safeguard relationships  
+Each hazard should identify:  
+• Hazard ID.  
+• Hazard description.  
+• Severity.  
+• Initiating causes.  
+• Credible consequences.  
+• Applicable operating conditions.  
+• Safeguard IDs.  
+• Required safeguard independence.  
+• Verification method.  
+• Test status.  
+• Human approval status.  
+• Residual risk decision.  
+Each safeguard should identify:  
+• Safeguard ID.  
+• Associated hazard.  
+• Engineering function.  
+• Failure modes.  
+• Dependencies.  
+• Common-cause vulnerabilities.  
+• Test procedure.  
+• Test result.  
+• Verification evidence.  
+• Responsible reviewer.  
+6.2 Safety rule example  
+def validate\_critical\_hazards( hazards: list\[dict\], safeguards: list\[dict\] ) -\> list\[Issue\]: issues = \[\] safeguards\_by\_id = { item\["id"\]: item for item in safeguards } for hazard in hazards: if hazard.get("severity") \!= "CATASTROPHIC": continue safeguard\_ids = hazard.get("safeguard\_ids", \[\]) if not safeguard\_ids: issues.append(Issue( issue\_id="SAFETY-001", severity="CRITICAL", category="UNMITIGATED\_HAZARD", record\_id=hazard\["id"\], message="Catastrophic hazard has no linked safeguards.", recommended\_action="Escalate for safety engineering review." )) continue verified = \[\] for safeguard\_id in safeguard\_ids: safeguard = safeguards\_by\_id.get(safeguard\_id) if not safeguard: continue if ( safeguard.get("verification\_status") == "PASSED" and safeguard.get("verification\_evidence\_id") ): verified.append(safeguard) if not verified: issues.append(Issue( issue\_id="SAFETY-002", severity="CRITICAL", category="UNVERIFIED\_SAFEGUARD", record\_id=hazard\["id"\], message=( "No linked safeguard has a recorded passed " "verification and supporting evidence." ), recommended\_action=( "Block the applicable safety gate pending " "verification and authorized review." ) )) return issues  
+This is only a minimum completeness check.  
+A real safety assessment must examine whether the safeguards are independent, effective, correctly implemented, and appropriate to the hazard. Two database entries do not constitute two independent engineered safeguards.  
+6.3 Mandatory safety gate conditions  
+The platform must block an operational approval recommendation if any applicable condition below remains unresolved:  
+• Critical hazard lacks an acceptable disposition.  
+• Required safeguard verification is incomplete.  
+• Safety-critical physical tests have failed.  
+• Required human safety review is absent.  
+• Evidence refers to an obsolete configuration.  
+• Residual risk has not been accepted by the authorized authority.  
+The platform may report that a gate is blocked. It must not issue a safety certification.  
+7\. CONTRADICTION DETECTION  
+A major capability should be identifying when the same project quantity appears differently in different records.  
+7.1 Numerical claim record  
+Each numerical claim should have:  
+• Quantity name.  
+• Value.  
+• Unit.  
+• Configuration.  
+• Date.  
+• Operating conditions.  
+• Source.  
+• Status: current, historical, proposed, or withdrawn.  
+Example:  
+\[ { "id": "CLM-001", "quantity": "lit\_crop\_area", "value": 340, "unit": "m2", "configuration\_id": "CFG-P9", "status": "CURRENT" }, { "id": "CLM-002", "quantity": "lit\_crop\_area", "value": 355, "unit": "m2", "configuration\_id": "CFG-P10", "status": "PROPOSED" } \]  
+These are not necessarily contradictory because they refer to different configurations.  
+The system should only flag a contradiction when values claim to describe the same quantity, configuration, scope, and time basis.  
+7.2 Numerical consistency checker  
+def compare\_claims(claims, tolerance=0.001): issues = \[\] groups = {} for claim in claims: key = ( claim.get("quantity"), claim.get("configuration\_id"), claim.get("status"), claim.get("unit") ) groups.setdefault(key, \[\]).append(claim) for key, records in groups.items(): if len(records) \< 2: continue values = \[ record\["value"\] for record in records \] if max(values) - min(values) \> tolerance: issues.append(Issue( issue\_id="CLAIM-001", severity="HIGH", category="NUMERICAL\_CONTRADICTION", record\_id=records\[0\]\["id"\], message=( f"Conflicting values for {key\[0\]} " f"under configuration {key\[1\]}." ), recommended\_action=( "Determine whether the values have different " "scopes, dates, assumptions, or source configurations." ) )) return issues  
+Production implementation must normalize units before comparison and distinguish exact quantities from rounded display values.  
+8\. AUTOMATED TESTING  
+8.1 Unit tests  
+Every validation rule must have:  
+• A passing example.  
+• A failing example.  
+• An edge case.  
+• An invalid input case.  
+• A regression test.  
+Example:  
+def test\_yes\_without\_evidence\_is\_flagged(): questions = \[{ "id": "QST-001", "answer": "YES", "required\_maturity": 4, "evidence\_ids": \[\] }\] issues = validate\_yes\_answers( questions, \[\] ) assert any( issue.category == "MISSING\_EVIDENCE" for issue in issues )  
+8.2 Adversarial test scenarios  
+The platform should deliberately be challenged with defective records.  
+TestDeliberate defectExpected resultA01Yes answer without evidenceFlagA02Evidence below required maturityFlagA03Evidence references old configurationFlagA04Evidence ID does not existFlagA05Claim has no sourceFlagA06Two conflicting current valuesFlagA07Simulation has no software versionFlagA08Simulation has no archived inputsFlagA09Test has no acceptance criteriaFlagA10Test marked passed without resultFlagA11Catastrophic hazard has no safeguardCritical flagA12Safeguard has no verification recordCritical flagA13Corrective action has no ownerFlagA14Decision references superseded evidenceFlagA15Not Applicable has no explanationFlagA16Question has no applicable configurationFlagA17Drawing revision differs from release manifestFlagA18Physical test references a different test articleFlagA19Requirement has no acceptance thresholdFlagA20Safety approval assigned to an unauthorized reviewerBlock  
+8.3 False-positive testing  
+The system must also demonstrate that it does not incorrectly flag legitimate conditions.  
+Test:  
+• Historical and current values.  
+• Different configurations.  
+• Different measurement units.  
+• Different operating envelopes.  
+• Rounded values.  
+• Alternative modeling assumptions.  
+• Requirements legitimately marked not applicable.  
+• Evidence that supports one operating range but not another.  
+• Superseded records retained for historical traceability.  
+A validation engine that catches every possible inconsistency but generates thousands of false positives will not be useful.  
+9\. ISSUE CLASSIFICATION AND AUTOMATED ACTION GENERATION  
+9.1 Issue record  
+{ "id": "ISS-000001", "source\_record": "QST-000001", "severity": "HIGH", "category": "INSUFFICIENT\_EVIDENCE", "description": "Current evidence does not meet the required maturity.", "solution\_class": "RETEST", "redesign\_stage": null, "recommended\_investigation": "Perform representative physical testing.", "owner": null, "status": "OPEN", "blocks\_gate": "PROTOTYPE\_APPROVAL" }  
+9.2 Automated corrective-action suggestions  
+The system may suggest:  
+FindingSuggested actionMissing sourceLocate and attach original sourceIncorrect unitNormalize and recalculateConfiguration mismatchReassess affected evidenceMissing benchmarkDevelop benchmark caseMissing physical validationDevelop test planUnverified safeguardInitiate safety verificationContradictory claimsReconcile source recordsMissing acceptance criteriaDefine measurable thresholdsMissing material propertiesObtain representative material dataUnreproducible simulationArchive environment and inputs  
+These are proposed actions, not automatically approved engineering decisions.  
+An authorized person must assign the final action, owner, priority, and deadline.  
+10\. DATABASE DESIGN  
+10.1 Initial relational model  
+Use separate tables for the main entities.  
+TablePrimary keyImportant relationshipsprojectsproject\_idConfigurationsconfigurationsconfiguration\_idProjectrequirementsrequirement\_idSystems, testsquestionsquestion\_idAnswers, evidenceanswersanswer\_idQuestion, reviewerevidenceevidence\_idClaims, requirementsinvestigationsinvestigation\_idModels, evidencemodelsmodel\_idInvestigationsteststest\_idRequirements, evidencehazardshazard\_idSafeguardssafeguardssafeguard\_idHazards, testsdecisionsdecision\_idEvidence, configurationactionsaction\_idIssues, ownersreviewersreviewer\_idReviewsreleasesrelease\_idConfigurations, artifactsaudit\_eventsevent\_idAll record changes  
+10.2 Database integrity rules  
+• Primary keys must be unique.  
+• Foreign keys must resolve.  
+• Deleted records must not silently erase historical relationships.  
+• Every configuration must belong to a project.  
+• Every answer must belong to a question.  
+• Every evidence relationship must resolve.  
+• Every corrective action must have a status.  
+• Every approval must identify an authorized reviewer.  
+• Every release must identify its configuration.  
+• Every important change must generate an audit event.  
+Use immutable revision records or event-based history for important decisions and approvals.  
+Do not use a simple mutable database field as the only record of engineering history.  
+11\. DASHBOARD: FIRST WORKING VERSION  
+The first dashboard should answer five questions.  
+A. What is the current project state?  
+Display:  
+• Active configuration.  
+• Latest release.  
+• Total applicable questions.  
+• Yes answers.  
+• No answers.  
+• Not assessed.  
+• Not applicable.  
+• Open corrective actions.  
+B. What is preventing advancement?  
+Display:  
+• Critical issues.  
+• High-priority issues.  
+• Blocked decision gates.  
+• Missing safety approvals.  
+• Failed tests.  
+• Configuration conflicts.  
+C. Where is evidence weak?  
+Display:  
+• Evidence maturity by subsystem.  
+• Unsupported claims.  
+• Unverified requirements.  
+• Models without validation.  
+• Tests without acceptance criteria.  
+D. What changed?  
+Display:  
+• New evidence.  
+• Superseded evidence.  
+• Changed answers.  
+• Changed configurations.  
+• New decisions.  
+• Reopened issues.  
+E. What should happen next?  
+Display:  
+• Highest-priority unresolved investigations.  
+• Corrective actions without owners.  
+• Tests awaiting execution.  
+• Reviews awaiting authorization.  
+• Evidence packages awaiting independent review.  
+Do not use an overall Yes percentage as a readiness score.  
+12\. RELEASE AND AUDIT INTEGRITY  
+12.1 Release manifest  
+Each release should contain:  
+release: id: "REL-000001" project\_id: "PRJ-001" configuration\_id: "CFG-001" release\_date: "YYYY-MM-DD" repository\_commit: "COMMIT\_HASH" included\_records: questions: \[\] answers: \[\] requirements: \[\] evidence: \[\] investigations: \[\] tests: \[\] hazards: \[\] safeguards: \[\] decisions: \[\] unresolved\_issues: \[\] approvals: technical\_review: null safety\_review: null configuration\_review: null limitations: \[\] release\_status: "DRAFT"  
+12.2 Change history  
+For every important modification, preserve:  
+• Previous value.  
+• New value.  
+• Record identifier.  
+• Person or system responsible.  
+• Date.  
+• Reason.  
+• Supporting evidence.  
+• Approval status.  
+• Affected relationships.  
+A changed answer must not overwrite its previous state.  
+12.3 Evidence integrity  
+For archived files:  
+• Calculate SHA-256 hashes.  
+• Store original filenames.  
+• Store timestamps.  
+• Preserve source locations.  
+• Record file format.  
+• Record file size.  
+• Record associated configuration.  
+• Preserve original versions.  
+A matching hash establishes file identity, not scientific validity.  
+13\. IMPLEMENTATION ACCEPTANCE CRITERIA  
+The first prototype is complete only when it passes the following tests.  
+Data  
+• Can import structured questions.  
+• Can import evidence records.  
+• Can identify missing mandatory fields.  
+• Can identify duplicate IDs.  
+• Can resolve record relationships.  
+• Can preserve historical revisions.  
+Engineering validation  
+• Can flag unsupported Yes answers.  
+• Can identify evidence below required maturity.  
+• Can identify configuration mismatches.  
+• Can identify contradictory numerical claims.  
+• Can identify missing verification methods.  
+• Can identify incomplete investigations.  
+Safety  
+• Can identify catastrophic hazards without safeguards.  
+• Can identify safeguards without verification records.  
+• Can identify missing human approvals.  
+• Can block an applicable release gate when mandatory safety conditions are unmet.  
+Reproducibility  
+• Can identify missing software versions.  
+• Can identify missing input files.  
+• Can identify missing execution environments.  
+• Can identify missing source revisions.  
+• Can produce a reproducibility manifest.  
+Reporting  
+• Can produce a complete issue register.  
+• Can identify blocked gates.  
+• Can identify the active configuration.  
+• Can produce a change-impact report.  
+• Can generate a release manifest.  
+Adversarial testing  
+• All 20 deliberately defective records produce expected findings.  
+• Legitimate historical differences do not generate false contradictions.  
+• Different units are normalized correctly.  
+• Missing evidence cannot be mistaken for passed verification.  
+• Failed tests remain visible.  
+• Superseded records remain retrievable.  
+14\. SECOND-STAGE DEVELOPMENT: ENGINEERING COMPUTATION  
+Once the initial validation engine works, integrate actual computational investigations.  
+14.1 Calculation execution  
+Each calculation should have:  
+• Input schema.  
+• Unit validation.  
+• Calculation script.  
+• Software version.  
+• Test cases.  
+• Output schema.  
+• Uncertainty record.  
+• Result archive.  
+14.2 Automated engineering regression  
+When an input changes:  
+• Identify dependent calculations.  
+• Re-run affected calculations where permitted.  
+• Compare outputs with previous results.  
+• Identify changed requirements or margins.  
+• Identify invalidated evidence.  
+• Generate a review package.  
+• Require human authorization before accepting the new results.  
+A calculation that previously passed must not remain marked passed after its inputs change.  
+14.3 Model hierarchy  
+Establish three levels of models:  
+Level 1 — Screening models  
+• Fast.  
+• Simplified.  
+• Suitable for identifying broad trends.  
+• Not automatically suitable for final design decisions.  
+Level 2 — Engineering models  
+• More detailed.  
+• Appropriate for design comparisons.  
+• Include documented assumptions and uncertainty.  
+• Require benchmark and validation appropriate to their use.  
+Level 3 — High-fidelity models  
+• Computationally intensive.  
+• Represent important physical interactions in greater detail.  
+• Require rigorous numerical verification and physical validation.  
+• Do not automatically replace qualification testing.  
+The platform should record which model level supports each decision.  
+15\. ADVERSARIAL PROJECT TEST SCENARIO  
+Use a deliberately defective example project to evaluate the entire platform.  
+Scenario  
+A proposed habitat has the following records:  
+• Homepage claims a current crop area of 355 m².  
+• Technical calculations identify 340 m² as the active baseline.  
+• A simulation uses an obsolete configuration.  
+• A public claim describes a proposed physical test as completed.  
+• A safety register lists two safeguards for a catastrophic hazard.  
+• Neither safeguard has physical verification evidence.  
+• A test procedure exists but has no acceptance criteria.  
+• A simulation report omits its solver version.  
+• A mass estimate omits a newly added subsystem.  
+• A decision record approves advancement without independent review.  
+Expected system findings  
+FindingExpected classificationConsequenceConflicting crop areasConfiguration conflictBlock affected releaseObsolete simulationInvalid evidenceReassess dependent claimsIncorrect public test claimUnsupported claimCorrect publicationUnverified safeguardsSafety deficiencyBlock applicable safety gateMissing acceptance criteriaVerification deficiencyTest not readyMissing solver versionReproducibility deficiencySimulation not reproducibleIncomplete mass estimateModel completeness deficiencyReconcile system massMissing independent reviewGovernance deficiencyApproval incomplete  
+The system should identify all eight categories of deficiency without requiring a reviewer to read every project document manually.  
+It should also preserve the underlying records so a reviewer can inspect why each issue was generated.  
+16\. WHAT MUST NOT BE AUTOMATED  
+The following decisions must remain subject to appropriate human authority:  
+• Acceptance of catastrophic residual risk.  
+• Safety certification.  
+• Structural qualification.  
+• Approval for human occupancy.  
+• Acceptance of life-support performance.  
+• Approval of pressure-boundary designs.  
+• Regulatory compliance determinations.  
+• Final acceptance of experimental results.  
+• Authorization to proceed beyond safety-critical gates.  
+Automation should make missing evidence and contradictions harder to overlook. It must not manufacture engineering authority.  
+17\. ITERATION 5 COMPLETION STANDARD  
+The prototype is ready for the next development phase when:  
+• It can ingest a representative project dataset.  
+• It can validate records automatically.  
+• It can identify deliberately introduced defects.  
+• It can distinguish historical differences from real contradictions.  
+• It can identify evidence that no longer applies.  
+• It can generate corrective actions.  
+• It can identify blocked decision gates.  
+• It can preserve historical answers and decisions.  
+• It can reproduce its own validation results.  
+• It can generate a complete audit report.  
+Success is not measured by how many problems the software reports. It is measured by whether it detects consequential problems accurately, explains why they matter, and directs investigators toward the evidence needed to resolve them.  
+The next iteration: move from prototype to a project-specific implementation  
+There is an important opportunity here: this framework should not remain a generic audit product. It should be tested against the actual Feeding Potential Futures project.  
+I would use its existing records as the first test dataset, beginning with:  
+• The P9/P10 configuration differences.  
+• The 340/355 m² crop-area discrepancy.  
+• The 500-day/500-sol discrepancy.  
+• The mass-budget reconciliation.  
+• The claims and evidence maturity records.  
+• The unresolved safety holds.  
+• The drawings revision mismatch.  
+• The proposed versus completed Earth-twin tests.  
+That gives us a real-world benchmark rather than invented sample data. It also tests whether the framework can handle a complicated project with historical revisions, conflicting claims, incomplete tests, and multiple evidence types.  
+The next major deliverable should be an actual populated audit database and validation test suite—not another checklist.  
+Iteration 6 should move the framework from prototype design into a controlled migration of the actual project record. The key new requirement is to prevent old website statements, revised engineering values, and proposed design changes from being blended into one misleading “current” baseline.  
+This iteration establishes a migration pipeline, a provisional project-specific seed dataset, configuration-aware contradiction detection, and end-to-end acceptance tests. The historical project findings below are migration candidates—not verified current facts. They must be checked against the live site and source documents before being treated as authoritative.  
+Engineering Assurance Platform  
+Iteration 6 — Project-Specific Migration, Seed Dataset, Traceability Graph, and End-to-End Acceptance Testing  
+Status: Proposed implementation specification  
+Relationship to Iteration 5: Builds on the executable prototype, validation engine, and adversarial testing framework.  
+Primary objective: Establish a trustworthy, configuration-aware digital record of the project without losing historical context, source provenance, or engineering uncertainty.  
+1\. The new problem: migrating knowledge without manufacturing certainty  
+An engineering project accumulates information in many forms:  
+• Website pages and public-facing claims  
+• Requirements and design decisions  
+• Drawings and revision histories  
+• Engineering calculations  
+• Simulation outputs  
+• Experiment plans and test procedures  
+• Test results  
+• Risk registers and hazard analyses  
+• Research papers and external references  
+• Meeting notes and unresolved questions  
+• AI-generated analyses and recommendations  
+These sources are not necessarily synchronized.  
+A value may be correct for an older configuration but incorrect for the current one. Two statements may appear contradictory while actually describing different operating conditions. A newer document may supersede an older one without explicitly identifying everything it replaces.  
+A migration system must preserve these distinctions.  
+Core rule: Never overwrite history to create the appearance of consistency.  
+The platform must retain what was stated, when it was stated, which configuration it described, where it came from, and whether anyone has independently verified it.  
+1.1 Five independent dimensions of information  
+Every migrated record must distinguish:  
+• Source identity: Where did the information originate?  
+• Temporal identity: When was it published, revised, or retrieved?  
+• Configuration identity: Which design version or operating configuration does it describe?  
+• Epistemic status: Is it a requirement, assumption, calculation, observation, or verified result?  
+• Review status: Has a qualified human reviewed the extracted and interpreted information?  
+Do not collapse these into a single status field.  
+For example, a calculation can be:  
+• Correctly extracted from an old document.  
+• Associated with a superseded configuration.  
+• Mathematically reproducible.  
+• Not physically validated.  
+• Not yet reviewed by an engineer.  
+Those statements can all be true simultaneously.  
+2\. Migration architecture  
+2.1 Proposed pipeline  
+The migration process should be a controlled sequence.  
+SOURCE COLLECTION | v IMMUTABLE ARCHIVE | v HASH + METADATA | v CONTENT EXTRACTION | v RECORD NORMALIZATION | v ENTITY RESOLUTION | v CONFIGURATION CLASSIFICATION | v RELATIONSHIP VALIDATION | v HUMAN REVIEW | v CONTROLLED IMPORT | v TRACEABILITY GRAPH | v AUTOMATED TESTS + DASHBOARDS  
+Every stage must produce an auditable output.  
+A failed stage must not silently pass information to the next stage.  
+2.2 Pipeline requirements  
+StageRequired behaviorFailure conditionCollectionEnumerate source files, pages, and revisionsMissing or inaccessible sourceArchivePreserve an unmodified copySource cannot be preservedHashGenerate cryptographic file hashHash unavailable or inconsistentExtractionPreserve original text and metadataText extraction incompleteNormalizationCreate structured recordsMeaning or units ambiguousResolutionLink records to existing entitiesDuplicate or identity unresolvedConfigurationIdentify applicable design baselineConfiguration unknownRelationshipsValidate references and dependenciesBroken or circular referencesReviewObtain appropriate human reviewRequired review absentImportCommit records with historyValidation or authorization failure  
+The system must retain failed migration records in a quarantine area rather than discard them.  
+3\. Migration manifest  
+Every imported source fragment must have its own provenance record.  
+3.1 Required manifest fields  
+FieldPurposesource\_idStable source identifiersource\_typeWebsite, PDF, drawing, spreadsheet, calculation, etc.source\_locationURL, repository path, or document locationsource\_revisionRevision, version, or publication identifierretrieved\_atDate and time retrievedpublished\_atSource publication date, if knownexact\_excerptOriginal unmodified textpage\_or\_sectionExact source locationnormalized\_record\_idDestination recordextraction\_methodManual, parser, OCR, AI-assistedextraction\_confidenceConfidence in extraction accuracyinterpretation\_confidenceConfidence in the assigned meaningreview\_statusMachine-extracted, model-interpreted, or human-verifiedcontent\_hashSHA-256 or equivalentsupersedes\_source\_idEarlier source, when establishednotesAmbiguities and extraction limitations  
+Important distinction: extraction confidence is not engineering confidence.  
+A system may extract a number perfectly while misunderstanding what the number represents.  
+3.2 Example manifest record  
+{ "source\_id": "SRC-WEB-0001", "source\_type": "website\_page", "source\_location": "https://example.org/project", "source\_revision": "unknown", "retrieved\_at": "2026-11-29T00:00:00Z", "published\_at": null, "exact\_excerpt": "The habitat provides 340 square meters of growing area.", "page\_or\_section": "Homepage / Agriculture", "normalized\_record\_id": "CLM-0001", "extraction\_method": "machine\_extracted", "extraction\_confidence": "unassessed", "interpretation\_confidence": "unassessed", "review\_status": "pending\_human\_review", "content\_hash": null, "supersedes\_source\_id": null, "notes": "Illustrative migration record; verify against source." }  
+The example is a template. It does not establish that the source was retrieved or hashed.  
+3.3 Immutable source preservation  
+The platform should retain:  
+• Original file.  
+• Original filename.  
+• Original URL or repository location.  
+• Retrieval timestamp.  
+• Content hash.  
+• Extracted text.  
+• Extraction software and version.  
+• Any OCR output.  
+• Normalized records.  
+• Human corrections.  
+• Import history.  
+Never edit the original source copy to correct a spelling mistake, unit, or technical error.  
+Corrections belong in normalized records, with a link to the original source.  
+4\. Configuration-aware project records  
+A project needs a formal configuration register before meaningful contradiction detection can occur.  
+4.1 Configuration classes  
+Use explicit configuration classifications:  
+ClassificationMeaningCURRENTApproved baseline for the stated scopePROPOSEDSuggested future design, not yet approvedHISTORICALPreviously applicable designWITHDRAWNExplicitly rejected or withdrawnEXPERIMENTALTest or research configurationREFERENCEExternal reference configurationUNKNOWNCannot establish configuration  
+Each configuration should include:  
+• Configuration ID.  
+• Parent configuration.  
+• Revision.  
+• Effective date.  
+• Approval authority.  
+• Applicable subsystems.  
+• Change history.  
+• Superseded configurations.  
+• Associated requirements.  
+• Associated drawings.  
+• Associated claims and calculations.  
+4.2 Example configuration hierarchy  
+PROJECT | +-- HABITAT-BASELINE | | | +-- AGRICULTURE-P9 | | | +-- HABITAT-REV-DY | +-- PROPOSED-DESIGN | | | +-- AGRICULTURE-P10 | +-- EARTH-TWIN | +-- EXPERIMENTAL-CONFIGURATION  
+This is an illustrative hierarchy, not an assertion that these configurations have formal approval.  
+4.3 Configuration inheritance rules  
+A subsystem can inherit a parent configuration only when:  
+• Its interface assumptions remain compatible.  
+• No change invalidates its requirements.  
+• Its dependencies have been checked.  
+• The inheritance is explicitly recorded.  
+A parent configuration change must trigger an impact assessment for dependent subsystems.  
+A subsystem must never automatically inherit approval merely because its parent configuration is approved.  
+5\. Project-specific migration seed dataset  
+The following are candidate records derived from prior project reviews. They are deliberately marked provisional.  
+The migration team must verify each against the actual current source material.  
+5.1 Agricultural area: 340m² versus 355m²  
+RecordCandidate valueConfigurationClassificationAgriculture area A340m²P9Historical baseline candidateAgriculture area B355m²P10Proposed design candidate  
+Migration interpretation: These are not automatically contradictory. They may describe different design configurations.  
+Required actions:  
+• Identify the exact source of each value.  
+• Confirm whether the 355m² includes restored margins or other changes.  
+• Identify whether the P10 configuration is approved.  
+• Recalculate affected lighting, thermal, water, nutrient, and structural requirements.  
+• Identify all public pages displaying the earlier number.  
+• Preserve both values in the historical record.  
+Automated rule: Do not raise a contradiction solely because two values differ when their configuration identifiers differ.  
+Raise a configuration-transition review if the newer value is presented as current without an approved change record.  
+5.2 Mission duration: 500 days versus 500 sols  
+RecordCandidate valueUnitHomepage duration500Earth daysQuestions page duration500Martian sols  
+Using a mean Martian sol of approximately 24 hours, 39 minutes, and 35 seconds:  
+\[  
+500\\text{ sols}\\approx513.75\\text{ Earth days}  
+\]  
+Migration interpretation: This is a genuine unresolved semantic conflict if both statements describe the same mission.  
+Required actions:  
+• Establish the official mission-duration requirement.  
+• Determine whether the mission is Earth-day-based or sol-based.  
+• Update public-facing claims.  
+• Check consumables, food, water, waste, maintenance, and crew exposure calculations.  
+• Record the authoritative decision.  
+Automated rule: A difference in units does not excuse a contradiction when both claims purport to represent the same requirement.  
+5.3 Electrical demand: 118kW versus 317kW  
+RecordCandidate valueQuantity typeP9 grow lighting118kWSubsystem demandConnected peak317kWAggregate connected demand  
+These values must not be compared as though they describe the same load.  
+Required actions:  
+• Identify the exact lighting equipment included.  
+• Identify whether the 317kW includes startup, transient, or simultaneous loads.  
+• Confirm voltage, power factor, operating conditions, and diversity assumptions.  
+• Reconcile subsystem demand with the power distribution model.  
+• Check thermal rejection and backup generation requirements.  
+Automated rule: Compare electrical values only when their measurement definitions, scope, configuration, and operating conditions are compatible.  
+5.4 Mass estimate: historical total and later additions  
+Candidate records:  
+RecordCandidate valueStatusMain-case mass\~121tHistorical estimatePressure vessel allowance31.5tLater additionMars heater3.0–3.4tLater addition  
+Do not automatically calculate a new launch mass by adding these values.  
+The additions may overlap with earlier mass accounting, use different boundaries, or describe alternative designs.  
+Required actions:  
+• Establish the mass accounting boundary.  
+• Identify dry mass, operational mass, payload mass, and launch mass separately.  
+• Check whether allowances are included in the historical estimate.  
+• Identify structural and subsystem double-counting.  
+• Reconcile every mass item to a configuration.  
+• Generate a current mass-properties report.  
+Automated rule: A current total mass cannot be published unless all included components, exclusions, uncertainty allowances, and configuration boundaries are identifiable.  
+5.5 Food-production percentages  
+Candidate records:  
+ValueCandidate interpretation52.5%Calories designed to be grown locally50.7%Menu calories as eaten that are locally grown40.8%Whole-stay locally grown share including startup  
+These values have different denominators and potentially different time boundaries.  
+Required actions:  
+• Define calorie accounting methodology.  
+• Identify whether percentages use planned or consumed calories.  
+• Include startup and crop establishment periods.  
+• Identify Earth-supplied food, EVA bars, and contingency food.  
+• Define edible yield and post-harvest losses.  
+• Recalculate the percentages using a common accounting model.  
+Automated rule: A percentage without a denominator, scope, time interval, and accounting method is incomplete.  
+5.6 Safety evidence and occupancy holds  
+Candidate prior-review findings:  
+• 62 of 63 catastrophic hazard groups reportedly had safeguards represented in drawings and checked by two AI systems.  
+• G058 was identified as a challenge to the assertion that every catastrophic hazard had two independent engineered safeguards.  
+• Fifteen groups were flagged for human review.  
+• Six occupancy holds were identified: OH-01 through OH-06.  
+• No physical tests were reported as completed in the prior review.  
+• Human safety-engineer review had not been established.  
+These are migration leads, not safety certification findings.  
+Each hazard record must distinguish:  
+• Hazard identification.  
+• Initiating event.  
+• Hazardous condition.  
+• Consequence.  
+• Preventive safeguard.  
+• Mitigative safeguard.  
+• Independence argument.  
+• Failure-mode analysis.  
+• Verification method.  
+• Test evidence.  
+• Residual risk.  
+• Human approval.  
+Two safeguards are not independent merely because they have separate names or database entries.  
+Occupancy hold migration register  
+HoldCandidate subjectRequired verificationOH-01Fire/material behavior under proposed atmosphereRepresentative material and fire testingOH-02Dry wheat/straw flame spreadPhysical flame-spread testingOH-03Crop oxygen surplus removalWhole-system oxygen balance and testingOH-04Separate second connector volumeDesign review and physical verificationOH-05Flour dust ignition/explosionDust hazard assessment and specialist reviewOH-06Spine opening limit under cover/impactDefined dimensional and impact tests  
+The precise acceptance criteria must come from approved engineering requirements and qualified specialists.  
+Hard gate: No occupancy authorization based solely on AI review, drawing representation, or simulation.  
+5.7 Earth twin readiness  
+Candidate prior finding: the Earth twin was proposed but not established as a qualified test facility.  
+Required migration fields:  
+• Facility requirements.  
+• Site and building design.  
+• Structural engineering.  
+• Pressure-boundary design.  
+• Fire and life safety.  
+• Electrical systems.  
+• HVAC and thermal control.  
+• Water and waste systems.  
+• Commissioning plan.  
+• Test instrumentation.  
+• Operating procedures.  
+• Emergency procedures.  
+• Independent inspections.  
+• Facility authorization.  
+Distinguish:  
+CONCEPT → DESIGNED → UNDER\_CONSTRUCTION → COMMISSIONED → QUALIFIED\_FOR\_SPECIFIC\_TESTS  
+Qualification must be scoped. A facility qualified for crop trials is not automatically qualified for human occupancy or pressure-vessel testing.  
+5.8 Drawings revision conflict  
+Candidate prior finding:  
+• Header: Rev BB / 37 sheets.  
+• Body/footer: Rev DY / 52 sheets.  
+Migration actions:  
+• Archive the exact drawing package.  
+• Extract title block revisions.  
+• Compare sheet indexes.  
+• Identify missing or duplicated drawings.  
+• Identify superseded sheets.  
+• Check cross-sheet references.  
+• Establish one authoritative drawing register.  
+• Identify downstream calculations and claims affected by each drawing revision.  
+Automated rule: A drawing package with inconsistent revision identifiers cannot be marked as a controlled release.  
+5.9 Earth community estimate  
+Candidate prior finding: approximately 131 people/day was calculated using older room geometry before DR-46 shortened rooms.  
+Required actions:  
+• Retrieve the original calculation.  
+• Identify the geometry version.  
+• Retrieve the DR-46 change.  
+• Recalculate usable capacity.  
+• Define occupancy, throughput, and operating hours.  
+• Mark the original figure as historical until recalculated.  
+5.10 Carbon loop: PC-01  
+Candidate prior finding:  
+• Approximately 89% crop-waste oxidation.  
+• Approximately 9kg additional CO₂ supply.  
+• Calculation associated with E-088.  
+• Later carbon/oxygen balance work E-190 and E-193 may have changed the underlying model.  
+Required actions:  
+• Reconstruct the original calculation.  
+• Identify the waste stream composition.  
+• Define oxidation efficiency.  
+• Identify carbon and oxygen accounting boundaries.  
+• Reconcile later calculations.  
+• Determine whether the 89% is measured, modeled, assumed, or inferred.  
+• Define a physical test of the waste-processing pathway.  
+Automated rule: An assumption must not be promoted to a measured process efficiency through repetition in later documents.  
+5.11 Mars atmospheric oxygen  
+Candidate prior parameters:  
+• Total pressure: 56.5kPa.  
+• Oxygen fraction: 34%.  
+• Calculated dry oxygen partial pressure: approximately 19.21kPa.  
+\[  
+P\_{O\_2}=56.5\\times0.34=19.21\\text{ kPa}  
+\]  
+This is a calculation, not a determination of physiological safety.  
+Required actions:  
+• Define dry versus humidified gas composition.  
+• Identify pressure measurement location.  
+• Account for temperature and water vapor where applicable.  
+• Evaluate fire behavior.  
+• Evaluate decompression and physiological effects.  
+• Obtain flight-medicine and life-support specialist review.  
+5.12 Transportation packaging  
+Candidate prior finding:  
+• Earlier six-flight native Starship fit claim withdrawn.  
+• Vessel split into two bolted halves.  
+• Approximately 0.15m desk-analysis clearance.  
+• Approximately 12 vessel flights indicated in later analysis.  
+Required actions:  
+• Preserve the withdrawn claim.  
+• Identify the current packaging configuration.  
+• Obtain current authoritative vehicle interface information.  
+• Establish dimensional tolerances.  
+• Include lifting and handling clearances.  
+• Include restraints and launch loads.  
+• Evaluate assembly and inspection.  
+• Verify transport constraints.  
+The 0.15m clearance must not be treated as verified flight clearance.  
+5.13 Robotic harvesting  
+Candidate prior findings:  
+• DR-49 assigns some shuttle tasks to crew.  
+• Estimated mass saving: 1.4–2.9t across four rooms.  
+• Estimated labor: 0.75–0.80 hours/day per room.  
+Required actions:  
+• Define the robot's complete task list.  
+• Define human intervention requirements.  
+• Reconcile automated and manual task allocations.  
+• Include maintenance and spare parts.  
+• Define failure recovery.  
+• Establish repeatable harvest trials.  
+• Measure labor, yield, crop damage, and reliability.  
+The mass saving and labor figures remain model outputs until their assumptions and physical basis are verified.  
+6\. Entity resolution and duplicate detection  
+A migration platform must distinguish duplicates from legitimate revisions and related records.  
+6.1 Entity types  
+At minimum:  
+• Project  
+• Configuration  
+• Subsystem  
+• Requirement  
+• Claim  
+• Source  
+• Evidence item  
+• Calculation  
+• Model  
+• Simulation  
+• Experiment  
+• Test  
+• Hazard  
+• Safeguard  
+• Drawing  
+• Material  
+• Component  
+• Interface  
+• Decision  
+• Action  
+• Alternative  
+• Tool  
+• Release  
+6.2 Matching hierarchy  
+Use the following matching order:  
+• Exact stable ID.  
+• Exact source reference.  
+• Explicit supersession relationship.  
+• Exact title plus configuration.  
+• Normalized text plus technical scope.  
+• Semantic similarity as a candidate only.  
+Never merge two records solely because an AI system believes they are semantically similar.  
+Duplicate classification  
+ClassificationMeaningEXACT\_DUPLICATESame underlying recordREVISIONUpdated version of the same recordRELATEDDifferent records with a relationshipPOSSIBLE\_DUPLICATERequires human reviewCONTRADICTORYIncompatible claims under the same scopeUNRELATEDNo meaningful relationship  
+6.3 Entity resolution rules  
+• Stable IDs take precedence over titles.  
+• A changed title does not necessarily create a new entity.  
+• A changed configuration may create a new record or revision, depending on the entity type.  
+• A superseded calculation remains accessible.  
+• A new test result never overwrites the original test result.  
+• A failed test must remain visible.  
+• An AI-generated summary must not replace its source.  
+Every merge must have an audit event identifying the records, rationale, reviewer, and date.  
+7\. Normalized record model  
+The following fields should exist on every engineering record.  
+{ "id": "CLM-0001", "record\_type": "claim", "title": "Agricultural growing area", "statement": "340 square meters of growing area", "configuration\_id": "AGRICULTURE-P9", "status": "historical", "source\_ids": \["SRC-WEB-0001"\], "created\_at": null, "updated\_at": null, "owner": null, "review\_status": "pending\_human\_review", "engineering\_maturity": "unknown", "validation\_status": "not\_assessed", "supersedes": \[\], "superseded\_by": \[\], "dependencies": \[\], "tags": \["agriculture", "area"\], "notes": "Provisional migration candidate." }  
+The record must not silently assign a maturity level merely because it has been imported.  
+7.1 Quantity schema  
+Every technical quantity should include:  
+{ "value": 340, "unit": "m2", "quantity\_type": "growing\_area", "configuration\_id": "AGRICULTURE-P9", "system\_boundary": "crop\_growth\_area", "operating\_condition": null, "time\_basis": null, "uncertainty": null, "source\_id": "SRC-WEB-0001", "verification\_status": "not\_assessed" }  
+Additional fields should be required where relevant:  
+• Reference temperature.  
+• Reference pressure.  
+• Wet/dry basis.  
+• Nominal/peak/continuous rating.  
+• Installed/usable area.  
+• Gross/net mass.  
+• Startup/steady-state condition.  
+• Measurement instrument.  
+• Calibration date.  
+• Statistical confidence interval.  
+A quantity should be considered incomplete if its interpretation depends on missing information.  
+8\. Contradiction detection: compare meaning, not just numbers  
+A naive contradiction detector compares two values and flags a difference.  
+A reliable detector asks whether the values describe the same thing.  
+8.1 Comparison prerequisites  
+Before comparing two records, check:  
+• Same quantity type?  
+• Same unit or valid conversion?  
+• Same configuration?  
+• Same system boundary?  
+• Same time interval?  
+• Same operating condition?  
+• Same measurement basis?  
+• Same source authority?  
+• Same definition?  
+• Compatible uncertainty?  
+Only then should the system classify a discrepancy.  
+8.2 Proposed comparison outcomes  
+OutcomeMeaningCONSISTENTCompatible within defined toleranceDIFFERENT\_SCOPEDifferent boundaries or definitionsDIFFERENT\_CONFIGURATIONDifferent design baselinesDIFFERENT\_TIME\_BASISDifferent time intervalsUNIT\_MISMATCHConversion or unit definition unresolvedPOTENTIAL\_CONTRADICTIONPossible incompatibilityCONFIRMED\_CONTRADICTIONReviewed incompatibilityINSUFFICIENT\_INFORMATIONCannot responsibly compare  
+The system must never label a potential contradiction as confirmed without adequate evidence.  
+8.3 Illustrative Python implementation  
+from dataclasses import dataclass from enum import Enum class ComparisonResult(str, Enum): CONSISTENT = "CONSISTENT" DIFFERENT\_CONFIGURATION = "DIFFERENT\_CONFIGURATION" DIFFERENT\_SCOPE = "DIFFERENT\_SCOPE" DIFFERENT\_TIME\_BASIS = "DIFFERENT\_TIME\_BASIS" POTENTIAL\_CONTRADICTION = "POTENTIAL\_CONTRADICTION" INSUFFICIENT\_INFORMATION = "INSUFFICIENT\_INFORMATION" @dataclass class Quantity: value: float unit: str quantity\_type: str configuration\_id: str | None system\_boundary: str | None time\_basis: str | None def compare\_quantities(a, b, tolerance=0.001): required = \[ a.quantity\_type, b.quantity\_type, a.configuration\_id, b.configuration\_id, a.system\_boundary, b.system\_boundary, a.unit, b.unit \] if any(value is None for value in required): return ComparisonResult.INSUFFICIENT\_INFORMATION if a.quantity\_type \!= b.quantity\_type: return ComparisonResult.DIFFERENT\_SCOPE if a.configuration\_id \!= b.configuration\_id: return ComparisonResult.DIFFERENT\_CONFIGURATION if a.system\_boundary \!= b.system\_boundary: return ComparisonResult.DIFFERENT\_SCOPE if a.time\_basis \!= b.time\_basis: return ComparisonResult.DIFFERENT\_TIME\_BASIS if a.unit \!= b.unit: return ComparisonResult.INSUFFICIENT\_INFORMATION relative\_difference = abs(a.value - b.value) / max( abs(a.value), abs(b.value), 1e-12 ) if relative\_difference \<= tolerance: return ComparisonResult.CONSISTENT return ComparisonResult.POTENTIAL\_CONTRADICTION  
+This is a screening example, not a production engineering comparison engine.  
+A production implementation must use a dimensional unit library, support uncertainty intervals, distinguish nominal from measured values, and apply quantity-specific comparison rules.  
+9\. End-to-end migration acceptance test  
+This is the first major integration test the platform should pass.  
+Scenario: two public pages contain different technical values  
+Input records  
+Source A: Homepage  
+• Growing area: 340m².  
+• Mission duration: 500 days.  
+Source B: Questions page  
+• Growing area: 340m².  
+• Mission duration: 500 sols.  
+Source C: Later design record  
+• Proposed growing area: 355m².  
+• Configuration: P10.  
+Expected processing  
+• Archive all three sources.  
+• Record retrieval timestamps and hashes.  
+• Extract the four statements.  
+• Create separate normalized records.  
+• Identify P9 and P10 as distinct configurations if supported by source evidence.  
+• Associate the 340m² statements with their verified configuration.  
+• Associate 355m² with the proposed P10 configuration.  
+• Compare the two growing-area claims.  
+• Classify them as different configurations if confirmed.  
+• Compare the mission-duration claims.  
+• Convert sols to Earth days.  
+• Raise a potential contradiction.  
+• Create an investigation record.  
+• Assign a responsible owner.  
+• Identify affected public pages and dependent engineering calculations.  
+• Block publication of an unapproved reconciled claim.  
+• Preserve the original records.  
+Expected outcome  
+\<badge color="success"\>Expected test behavior\</badge\>  
+• The 340m² and 355m² values are not incorrectly merged or flagged as a direct contradiction.  
+• The 500-day and 500-sol statements generate a reconciliation issue.  
+• The platform identifies all affected claims and pages.  
+• No system-generated correction is published without authorization.  
+10\. Migration-specific automated tests  
+The following tests should be added to the Iteration 5 test suite.  
+def test\_different\_configurations\_are\_not\_false\_contradictions(): p9 = Quantity( 340, "m2", "growing\_area", "P9", "crop\_growth\_area", "steady\_state" ) p10 = Quantity( 355, "m2", "growing\_area", "P10", "crop\_growth\_area", "steady\_state" ) assert compare\_quantities(p9, p10) == ( ComparisonResult.DIFFERENT\_CONFIGURATION ) def test\_identical\_values\_same\_scope\_are\_consistent(): a = Quantity( 340, "m2", "growing\_area", "P9", "crop\_growth\_area", "steady\_state" ) b = Quantity( 340, "m2", "growing\_area", "P9", "crop\_growth\_area", "steady\_state" ) assert compare\_quantities(a, b) == ( ComparisonResult.CONSISTENT ) def test\_missing\_configuration\_prevents\_comparison(): a = Quantity( 340, "m2", "growing\_area", None, "crop\_growth\_area", "steady\_state" ) b = Quantity( 355, "m2", "growing\_area", "P10", "crop\_growth\_area", "steady\_state" ) assert compare\_quantities(a, b) == ( ComparisonResult.INSUFFICIENT\_INFORMATION ) def test\_different\_time\_bases\_are\_not\_directly\_compared(): a = Quantity( 500, "day", "mission\_duration", "MISSION-A", "mission", "earth\_days" ) b = Quantity( 500, "sol", "mission\_duration", "MISSION-A", "mission", "martian\_sols" ) assert compare\_quantities(a, b) == ( ComparisonResult.DIFFERENT\_TIME\_BASIS )  
+Additional required tests:  
+• Duplicate source imported twice.  
+• Superseded drawing remains retrievable.  
+• Missing source hash.  
+• Conflicting revision identifiers.  
+• Unresolved configuration.  
+• Unsupported engineering claim.  
+• AI-generated statement incorrectly classified as human-verified.  
+• Historical value presented as current.  
+• Failed physical test overwritten by later passing test.  
+• Source deletion or modification detected.  
+• Public claim with no source.  
+• Safety claim with no human review.  
+• Calculation with incompatible units.  
+• Changed requirement with unreviewed dependent calculations.  
+• Proposed design mistakenly marked approved.  
+11\. Traceability graph  
+The platform should now implement a graph connecting the complete project record.  
+11.1 Relationship types  
+SOURCE SUPPORTS CLAIM SOURCE DEFINES REQUIREMENT CLAIM DERIVED\_FROM CALCULATION CALCULATION USES MODEL MODEL IMPLEMENTS ASSUMPTION REQUIREMENT VERIFIED\_BY TEST TEST PRODUCES EVIDENCE EVIDENCE SUPPORTS DECISION DECISION APPROVES CONFIGURATION CONFIGURATION CONTAINS SUBSYSTEM DRAWING DEFINES INTERFACE HAZARD CONTROLLED\_BY SAFEGUARD SAFEGUARD VERIFIED\_BY TEST CHANGE AFFECTS REQUIREMENT CHANGE SUPERSEDES RECORD  
+11.2 Example graph  
+flowchart TD S\[Source document\] --\> C\[Engineering claim\] C --\> Q\[Requirement\] C --\> M\[Calculation or model\] M --\> E\[Evidence\] E --\> T\[Test or experiment\] T --\> V\[Verification result\] V --\> D\[Engineering decision\] D --\> CFG\[Approved configuration\] CFG --\> R\[Release manifest\]  
+The graph must support reverse traceability.  
+For any public claim, a reviewer should be able to navigate backward to the source, calculation, assumptions, and evidence.  
+For any changed requirement, the reviewer should be able to navigate forward to all affected subsystems, models, drawings, tests, decisions, and public statements.  
+11.3 Change-impact analysis  
+When a requirement changes, the platform should automatically generate an impact report:  
+• Directly affected records.  
+• Indirectly affected records.  
+• Potentially invalidated calculations.  
+• Simulations requiring reruns.  
+• Tests requiring revision.  
+• Drawings requiring review.  
+• Safety analyses requiring review.  
+• Public statements requiring correction.  
+• Decisions potentially requiring reopening.  
+The system should distinguish confirmed impacts from possible impacts.  
+12\. Migration quality gates  
+The platform must not report migration complete merely because all files have been imported.  
+Gate A — Source integrity  
+• Every source has an identifier.  
+• Every source has a retrieval or acquisition record.  
+• Every source has an integrity hash where technically possible.  
+• Original source content is preserved.  
+• Extraction limitations are recorded.  
+Gate B — Record integrity  
+• Every normalized record has a unique identifier.  
+• Every extracted claim links to its source.  
+• Every quantity has a unit.  
+• Every relevant quantity has a configuration.  
+• Every revision relationship is explicit or marked unresolved.  
+• Duplicate candidates are resolved or quarantined.  
+Gate C — Engineering traceability  
+• Public claims link to supporting evidence.  
+• Requirements link to verification methods.  
+• Calculations link to assumptions and input sources.  
+• Models link to their software and version.  
+• Tests link to procedures and acceptance criteria.  
+• Decisions link to their evidence and authority.  
+Gate D — Safety integrity  
+• Every identified catastrophic hazard has a traceable record.  
+• Safeguards have defined functions.  
+• Independence claims are justified.  
+• Verification methods exist.  
+• Unresolved occupancy holds remain visible.  
+• Human safety review is documented where required.  
+Gate E — Release integrity  
+• A single release configuration is identified.  
+• All included records are revision-consistent.  
+• Unresolved contradictions are disclosed.  
+• Critical open actions are visible.  
+• Required approvals are recorded.  
+• The release can be reconstructed from archived inputs.  
+No percentage-complete score can override a failed critical gate.  
+13\. Recommended implementation stack  
+The objective is to implement the migration system without overengineering it.  
+FunctionInitial choiceLater optionData recordsJSONPostgreSQLSchema validationPydanticJSON Schema integrationInitial databaseSQLitePostgreSQLRelationship graphNetworkXGraph database if justifiedNumerical analysisNumPy / SciPySpecialized solversUnit handlingPintDomain-specific quantity servicesData analysispandasDedicated analytics pipelineTestingpytestExpanded CI test suitesInterfaceStreamlitReact applicationVersion controlGitGit + LFS / DVCReproducibilityEnvironment lockfilesContainersAutomationGitHub ActionsControlled CI/CDArchivalVersioned repositoryDOI-backed release archive  
+Do not introduce a graph database, distributed architecture, or microservices until the record volume and query requirements justify them.  
+13.1 Proposed repository additions  
+engineering-assurance/ | +-- schemas/ | +-- source.schema.json | +-- configuration.schema.json | +-- claim.schema.json | +-- requirement.schema.json | +-- evidence.schema.json | +-- quantity.schema.json | +-- migration.schema.json | +-- migration/ | +-- collectors/ | +-- extractors/ | +-- normalizers/ | +-- entity\_resolution/ | +-- configuration\_mapping/ | +-- validators/ | +-- quarantine/ | +-- seed\_data/ | +-- sources/ | +-- configurations/ | +-- claims/ | +-- requirements/ | +-- hazards/ | +-- investigations/ | +-- graph/ | +-- relationships.py | +-- impact\_analysis.py | +-- tests/ | +-- migration/ | +-- entity\_resolution/ | +-- configuration/ | +-- contradictions/ | +-- traceability/ | +-- release/ | +-- reports/ | +-- migration\_report.py | +-- discrepancy\_report.py | +-- traceability\_report.py | +-- releases/ | +-- docs/ +-- migration\_policy.md +-- data\_dictionary.md +-- review\_procedure.md +-- release\_policy.md  
+14\. First-week implementation plan  
+Day 1 — Establish the source inventory  
+• Enumerate website pages.  
+• Identify existing project documents.  
+• Identify drawing packages and revisions.  
+• Identify calculation and simulation repositories.  
+• Identify the existing audit checklist.  
+• Record inaccessible and missing sources.  
+Deliverable: Source inventory and acquisition manifest.  
+Day 2 — Establish configuration identities  
+• Identify the latest claimed baseline.  
+• Identify historical configurations.  
+• Identify proposed configurations.  
+• Identify withdrawn designs.  
+• Map subsystem relationships.  
+• Record unknown configuration associations.  
+Deliverable: Configuration register.  
+Day 3 — Build the migration schemas  
+• Implement source records.  
+• Implement normalized claim records.  
+• Implement quantity records.  
+• Implement configuration records.  
+• Implement review states.  
+• Implement immutable provenance references.  
+Deliverable: Validated schema package.  
+Day 4 — Migrate a limited project sample  
+Start with:  
+• Homepage claims.  
+• Questions page.  
+• Agricultural configuration.  
+• Mission duration.  
+• Power demand.  
+• Mass estimate.  
+• Drawing revision records.  
+Do not migrate the entire project before testing the process.  
+Deliverable: Small, reviewable seed dataset.  
+Day 5 — Build contradiction and traceability tests  
+• Test configuration separation.  
+• Test unit conversion.  
+• Test scope mismatches.  
+• Test historical versus current values.  
+• Test missing evidence.  
+• Test broken references.  
+• Test change-impact propagation.  
+Deliverable: Automated migration test suite.  
+Day 6 — Conduct human review  
+• Review extracted statements.  
+• Resolve duplicate candidates.  
+• Confirm configuration associations.  
+• Identify unsupported claims.  
+• Assign investigation owners.  
+• Document uncertainty.  
+Deliverable: Reviewed pilot migration.  
+Day 7 — Generate the first assurance report  
+The report should contain:  
+• Sources collected.  
+• Sources not collected.  
+• Records extracted.  
+• Records awaiting review.  
+• Duplicate candidates.  
+• Configuration ambiguities.  
+• Potential contradictions.  
+• Confirmed contradictions.  
+• Broken traceability links.  
+• Safety review status.  
+• Critical release blockers.  
+Deliverable: First reproducible project migration report.  
+15\. New requirement: the migration system must audit itself  
+A platform that imports unreliable data can create an appearance of rigor without actually improving engineering assurance.  
+Therefore, the migration system needs its own verification regime.  
+It must be tested against:  
+• A document with incorrect OCR.  
+• A source with conflicting revision numbers.  
+• A calculation with missing units.  
+• A claim copied across multiple pages.  
+• A historical value labeled current.  
+• A proposed value mistakenly labeled approved.  
+• A withdrawn design still referenced by a current page.  
+• A drawing that contradicts a calculation.  
+• A test procedure with no acceptance criteria.  
+• A model output incorrectly presented as a physical test result.  
+• An AI interpretation that changes the meaning of the original source.  
+• A missing source that makes a claim impossible to verify.  
+• A source that has changed since its previous retrieval.  
+• A duplicate record with a different identifier.  
+• A safety claim with no qualified human review.  
+The platform should produce an explicit failure or review flag for every applicable scenario.  
+15.1 Independent migration validation  
+Select a random sample of imported records.  
+Have a human reviewer independently compare each normalized record with the original source.  
+Measure:  
+• Extraction accuracy.  
+• Unit accuracy.  
+• Configuration assignment accuracy.  
+• Entity resolution accuracy.  
+• Relationship accuracy.  
+• Classification accuracy.  
+• False-positive rate.  
+• False-negative rate.  
+Report results by record type. A 98% overall accuracy score could conceal poor performance on safety-critical records.  
+16\. Additional design improvement: separate project truth from publication truth  
+A particularly important distinction emerges from this iteration.  
+A project may have a technically correct internal record while its website continues to display an outdated claim.  
+Conversely, a website may accurately describe an early design while that design is no longer the approved baseline.  
+The platform must therefore maintain two separate views:  
+Engineering record: What the project currently believes, with supporting evidence, assumptions, and review status.  
+Publication record: What the project has publicly stated, where it was stated, and whether that statement remains consistent with the approved engineering record.  
+Every public claim should have:  
+• A publication identifier.  
+• A publication location.  
+• Exact published wording.  
+• Publication date.  
+• Referenced configuration.  
+• Supporting engineering record.  
+• Last review date.  
+• Correction or withdrawal history.  
+A publication should never be silently rewritten in the historical record.  
+This makes it possible to answer two different questions:  
+• What does the project currently claim is true?  
+• What has the project previously told the public?  
+Both are important to research integrity.  
+17\. New release concept: the Engineering Assurance Snapshot  
+Each project release should create a reproducible snapshot.  
+A snapshot should contain:  
+• Configuration manifest.  
+• Requirement register.  
+• Claim register.  
+• Evidence register.  
+• Source inventory.  
+• Drawing index.  
+• Model and software versions.  
+• Test and experiment status.  
+• Hazard and safeguard register.  
+• Open investigations.  
+• Decisions and approvals.  
+• Unresolved contradictions.  
+• Known limitations.  
+• Change history.  
+• File hashes.  
+The snapshot should be immutable once released.  
+A new revision creates a new snapshot rather than modifying the previous one.  
+17.1 Release manifest example  
+{ "release\_id": "EA-RELEASE-0001", "project\_id": "PROJECT-001", "release\_status": "DRAFT", "configuration\_id": "UNCONFIRMED", "created\_at": null, "source\_snapshot": null, "schema\_version": "1.0", "included\_record\_count": null, "unresolved\_critical\_issues": null, "human\_approvals": \[\], "release\_notes": "Pilot migration snapshot." }  
+A release status must not be interpreted as a technical certification.  
+Possible release classes:  
+• INTERNAL\_WORKING  
+• REVIEW\_CANDIDATE  
+• ENGINEERING\_BASELINE  
+• TEST\_BASELINE  
+• PUBLICATION\_BASELINE  
+• ARCHIVED  
+These are administrative release categories, not safety ratings.  
+18\. Iteration 6 acceptance criteria  
+Iteration 6 is complete only when the following are demonstrated.  
+Acceptance criterionRequired resultSource inventorySources and gaps are recordedSource integrityOriginal content can be reconstructedProvenanceEvery migrated claim has source lineageConfigurationCurrent, proposed, and historical values are distinguishableEntity resolutionDuplicate candidates are identifiedQuantity handlingUnits, boundaries, and time bases are preservedContradiction engineDifferent configurations do not create false conflictsConflict detectionSame-scope incompatible claims are flaggedTraceabilityClaims can be followed to supporting evidenceImpact analysisChanges identify dependent recordsSafety migrationSafety records preserve human-review requirementsPublication integrityPublic claims can be compared against engineering recordsRelease snapshotA reproducible, immutable snapshot can be generatedSelf-testingMigration adversarial tests pass  
+Passing these criteria establishes a functioning migration capability. It does not establish that the underlying engineering project is correct, safe, feasible, or ready for construction.  
+19\. What Iteration 7 should address  
+The next logical development is a full Engineering Change Control and Configuration Management System.  
+It should introduce:  
+• Formal engineering change requests.  
+• Change proposals and impact assessments.  
+• Requirement baseline control.  
+• Drawing and model revision synchronization.  
+• Approval workflows.  
+• Configuration audits.  
+• Regression testing.  
+• Automatic identification of stale claims.  
+• Public-document synchronization.  
+• Rollback and supersession procedures.  
+• Change authority by discipline.  
+• Release authorization and signatures.  
+• Independent review requirements.  
+• Safety-related change escalation.  
+• Evidence preservation after redesign.  
+The most important addition will be a rule that prevents a design change from becoming the new baseline until its downstream effects have been assessed.  
+A revised component can invalidate a previously verified subsystem. A revised subsystem can invalidate an integration test. A revised mission duration can invalidate food, water, oxygen, power, and consumables calculations.  
+The platform must make those consequences visible before approving the change.  
+Final design principle  
+An engineering assurance platform must preserve the difference between what was said, what was designed, what was calculated, what was tested, what was independently verified, and what was formally approved.  
+The migration system should make it harder to lose that distinction—not easier to produce polished reports that conceal it.  
+Next iteration: I would build Iteration 7 as the actual change-control engine, including change-request schemas, approval authority, automated dependency impact analysis, regression testing, and baseline release gates.  
+  
+Iteration 7 advances the platform from preserving and reconciling project information to controlling how the engineering design changes.  
+The central problem is that a change is rarely local. Altering a crop-room dimension can affect growing area, lighting, cooling, water recovery, structural loads, crew access, mass, and published performance claims. A change-control system must identify those consequences before a revised design becomes the new baseline.  
+This iteration defines a formal engineering change process, discipline-specific approval authority, automated impact propagation, regression testing, configuration audits, and controlled release gates. It also addresses a critical failure mode: a technically valid local change can still invalidate a previously verified system.  
+Engineering Assurance Platform  
+Iteration 7 — Engineering Change Control, Configuration Management, Dependency Impact Analysis, and Controlled Release  
+Status: Proposed system specification  
+Builds on: Iterations 1–6  
+Primary objective: Ensure that every engineering change is identified, assessed, authorized, implemented, verified, and traceably incorporated into an approved project baseline.  
+1\. The fundamental problem: engineering changes propagate  
+An engineering change is not complete when someone updates a drawing, edits a calculation, or changes a component specification.  
+It is complete only when the project has established:  
+• What changed.  
+• Why it changed.  
+• Which requirements it affects.  
+• Which assumptions it invalidates.  
+• Which calculations and models require updating.  
+• Which interfaces are affected.  
+• Which hazards and safeguards require reassessment.  
+• Which tests must be repeated.  
+• Which previous approvals remain valid.  
+• Whether the change can safely enter the new baseline.  
+Consider a simple example:  
+A crop-growing room is shortened.  
+That might affect:  
+• Growing area.  
+• Crop yield.  
+• Lighting power.  
+• Electrical distribution.  
+• Cooling demand.  
+• Water recovery.  
+• Nutrient circulation.  
+• Robot access.  
+• Crew movement.  
+• Structural framing.  
+• Mass.  
+• Food-production percentages.  
+• Oxygen production.  
+• Carbon dioxide consumption.  
+• Public performance claims.  
+An apparently minor geometric change can therefore invalidate multiple engineering conclusions.  
+New governing principle: No engineering change may be considered isolated until its dependencies have been assessed.  
+2\. Establish the formal change-control lifecycle  
+Every proposed engineering change must pass through a controlled lifecycle.  
+2.1 Change states  
+StateMeaningDRAFTChange proposal is being preparedSUBMITTEDFormal change request receivedSCREENINGCompleteness and initial classificationIMPACT\_ASSESSMENTTechnical and operational consequences evaluatedDISCIPLINE\_REVIEWRelevant engineering authorities reviewingSAFETY\_REVIEWSafety implications evaluated when applicableREJECTEDProposal rejectedDEFERREDProposal postponedAPPROVED\_FOR\_IMPLEMENTATIONAuthorized to proceed with implementationIMPLEMENTATIONApproved changes being incorporatedVERIFICATIONUpdated design being checkedVALIDATIONIntended performance being evaluatedRELEASE\_REVIEWBaseline consistency and approval checkRELEASEDIncorporated into an authorized baselineSUPERSEDEDReplaced by a later changeCANCELLEDWithdrawn before implementation  
+A change may not skip required states simply because the change appears small.  
+A genuinely administrative correction may use a streamlined route, but its classification and authorization must still be recorded.  
+2.2 State-transition diagram  
+flowchart TD A\[DRAFT\] --\> B\[SUBMITTED\] B --\> C\[SCREENING\] C --\> D\[IMPACT ASSESSMENT\] D --\> E\[DISCIPLINE REVIEW\] E --\> F{Safety review required?} F --\>|Yes| G\[SAFETY REVIEW\] F --\>|No| H\[Implementation approval\] G --\> H H --\> I\[IMPLEMENTATION\] I --\> J\[VERIFICATION\] J --\> K\[VALIDATION\] K --\> L\[RELEASE REVIEW\] L --\> M\[RELEASED\] C --\> N\[REJECTED\] D --\> O\[DEFERRED\] E --\> N G --\> N L --\> O M --\> P\[SUPERSEDED\]  
+A failed verification returns the change to investigation or implementation. It must not automatically progress to release.  
+2.3 Two different approval decisions  
+The system must distinguish:  
+Approval to implement: Permission to make the proposed change.  
+Approval to release: Permission to incorporate the completed and verified change into the controlled baseline.  
+These are different decisions.  
+Approval to implement is not evidence that implementation succeeded.  
+Successful implementation is not evidence that the revised design meets its requirements.  
+3\. Engineering Change Request (ECR)  
+Every change begins with an Engineering Change Request.  
+3.1 Mandatory ECR fields  
+FieldRequired contentChange IDStable unique identifierTitleShort descriptionOriginatorPerson or organization submittingDateSubmission dateAffected configurationCurrent configurationAffected subsystemDirectly affected subsystemChange categoryType of proposed changeReasonWhy the change is neededExisting conditionCurrent approved designProposed conditionExact proposed changeRequirements affectedKnown affected requirementsEvidenceSources supporting the proposalAlternativesOther options consideredConsequences of no changeBaseline risk of retaining existing designPreliminary riskInitial assessmentUrgencyReason for requested timingImplementation conceptHow the change would be introducedRequested decisionWhat authority is being asked to approve  
+3.2 Change categories  
+Use a controlled classification vocabulary.  
+• CORRECTION: Fixing an identified error.  
+• CLARIFICATION: Resolving ambiguous documentation.  
+• REQUIREMENT\_CHANGE: Changing an approved requirement.  
+• DESIGN\_MODIFICATION: Changing an existing design.  
+• COMPONENT\_SUBSTITUTION: Replacing a component or material.  
+• INTERFACE\_CHANGE: Changing a connection or boundary.  
+• PERFORMANCE\_CHANGE: Changing expected performance.  
+• SAFETY\_CHANGE: Affecting hazards, safeguards, or safety requirements.  
+• CONFIGURATION\_CHANGE: Changing the overall system arrangement.  
+• SOFTWARE\_CHANGE: Changing control or software behavior.  
+• PROCESS\_CHANGE: Changing an operating or manufacturing process.  
+• DOCUMENTATION\_CHANGE: Changing documentation without changing technical intent.  
+• DEVIATION: Requesting permission to depart from an approved requirement.  
+• WAIVER: Requesting an authorized exception under defined conditions.  
+Do not allow an originator to classify a technical modification as documentation-only merely to avoid review.  
+3.3 Example ECR record  
+{ "id": "ECR-0001", "title": "Revise crop-room geometry", "originator": null, "submitted\_at": null, "configuration\_id": "AGRICULTURE-P9", "change\_category": "DESIGN\_MODIFICATION", "reason": "Proposed revision to room dimensions", "existing\_condition": { "record\_id": "CFG-AG-P9" }, "proposed\_condition": { "record\_id": "CFG-AG-P10" }, "affected\_requirements": \[\], "evidence\_ids": \[\], "alternatives": \[\], "no\_change\_consequences": \[\], "preliminary\_risk": "UNASSESSED", "status": "DRAFT", "implementation\_approval": null, "release\_approval": null }  
+This is a schema illustration. It does not establish that the P10 configuration has been formally approved.  
+4\. Change classification and review depth  
+Not every change requires the same level of review. However, the review level must be determined by consequences, not convenience.  
+4.1 Proposed change classes  
+ClassDescriptionMinimum reviewCC-0Administrative correction, no technical effectDocument controlCC-1Local technical change with demonstrated bounded effectsResponsible disciplineCC-2Cross-discipline changeAll affected disciplinesCC-3Major architecture, performance, or interface changeSystem engineering authorityCC-4Safety-critical or occupancy-affecting changeIndependent specialist safety review and applicable authority  
+These classes are proposed administrative categories, not a substitute for a formal hazard classification.  
+4.2 Escalation rules  
+Automatically escalate review when a change:  
+• Alters a safety requirement.  
+• Alters a catastrophic hazard control.  
+• Changes a pressure boundary.  
+• Changes atmospheric composition or pressure.  
+• Changes fire protection or material behavior.  
+• Changes structural load paths.  
+• Changes crew escape or emergency access.  
+• Changes a critical electrical protection system.  
+• Changes life-support control logic.  
+• Alters a verified operating envelope.  
+• Changes a requirement with safety significance.  
+• Invalidates previously accepted test evidence.  
+• Changes an interface with an external vehicle or facility.  
+A small physical change can still require a high review class.  
+Conversely, a large document change may have no engineering consequence. Classification must be evidence-based.  
+5\. Change authority and responsibility  
+One of the most important improvements is separating the people who propose, implement, review, and approve changes.  
+5.1 Authority roles  
+RoleResponsibilityOriginatorSubmits proposed changeChange coordinatorManages workflowConfiguration managerControls configuration identity and baselineRequirements ownerEvaluates requirement implicationsDiscipline engineerReviews relevant technical domainSystems engineerAssesses integration and system-level effectsSafety authorityReviews safety consequencesIndependent reviewerChallenges evidence and assumptionsVerification authorityReviews verification resultsRelease authorityAuthorizes baseline releaseProject authorityResolves cross-project conflicts  
+One individual may occupy multiple administrative roles in a small project, but the system must identify conflicts of interest.  
+A person should not be treated as independent merely because they are assigned a different role in the software.  
+5.2 Approval matrix  
+Change typeTechnical reviewSafety reviewRelease authorityDocumentation-onlyDocument controlNormally not requiredConfiguration managerLocal subsystem modificationDiscipline ownerIf applicableDesignated engineering authorityCross-discipline modificationAffected discipline ownersIf applicableSystems engineering authorityRequirement changeRequirement owner and affected disciplinesIf safety-relatedAuthorized requirements authoritySafety-critical changeRelevant technical specialistsRequired independent reviewDesignated safety and project authoritiesMajor architecture changeSystems engineering and affected disciplinesRequired when safety affectedProject engineering authority  
+The exact authority structure must be formally established by the project.  
+The software must not invent or assume professional authority.  
+6\. Automated dependency impact analysis  
+This is the core technical capability of Iteration 7.  
+The platform must use the traceability graph from Iteration 6 to identify affected records.  
+6.1 Direct and indirect dependencies  
+Suppose a room geometry record changes.  
+The graph may contain:  
+ROOM GEOMETRY | +--\> GROWING AREA | | | +--\> CROP YIELD | +--\> FOOD PRODUCTION | +--\> CALORIE SHARE | +--\> LIGHTING LAYOUT | | | +--\> ELECTRICAL LOAD | +--\> THERMAL LOAD | +--\> WATER SYSTEM | | | +--\> TRANSPIRATION | +--\> RECOVERY | +--\> STRUCTURAL LAYOUT | | | +--\> MASS | +--\> LOAD PATHS | +--\> CREW ACCESS | | | +--\> HUMAN FACTORS | +--\> EMERGENCY EGRESS | +--\> ROBOT OPERATIONS | +--\> TASK DURATION +--\> MAINTENANCE  
+This is not merely a diagram.  
+Each relationship must be represented as a machine-readable graph edge with a defined meaning.  
+6.2 Dependency edge schema  
+{ "edge\_id": "EDGE-0001", "source\_record": "CFG-AG-P9", "target\_record": "REQ-AG-001", "relationship": "AFFECTS", "dependency\_strength": "DIRECT", "impact\_type": "GEOMETRY\_DEPENDENCY", "verification\_required": true, "review\_status": "UNASSESSED" }  
+Supported relationship types should include:  
+• DERIVED\_FROM  
+• DEPENDS\_ON  
+• AFFECTS  
+• IMPLEMENTS  
+• VERIFIED\_BY  
+• VALIDATED\_BY  
+• SUPPORTED\_BY  
+• CONSTRAINED\_BY  
+• INTERFACES\_WITH  
+• SUPERSEDES  
+• CONTRADICTS  
+• APPROVED\_BY  
+6.3 Impact classification  
+Every affected record should receive one of the following classifications:  
+ClassificationMeaningDIRECT\_IMPACTDirectly changedDEPENDENCY\_IMPACTDepends on changed recordPOTENTIAL\_IMPACTPossible relationship requiring investigationNO\_IMPACT\_JUSTIFIEDReviewed and determined unaffectedNOT\_ASSESSEDImpact has not been evaluatedINVALIDATEDPrevious result no longer appliesREQUIRES\_REVERIFICATIONPrevious evidence must be repeated or reviewedREQUIRES\_REVALIDATIONIntended performance must be reassessed  
+An impact engine must not automatically mark every downstream record invalid.  
+It should generate a candidate impact set. Qualified reviewers determine which records truly require recalculation, retesting, or reapproval.  
+6.4 Impact propagation algorithm  
+A simplified approach:  
+• Identify the changed record.  
+• Retrieve its direct dependencies.  
+• Traverse the graph.  
+• Collect downstream records.  
+• Remove duplicates.  
+• Classify records by relationship.  
+• Identify safety-related dependencies.  
+• Identify previous verification evidence.  
+• Create review tasks.  
+• Require human disposition.  
+Illustrative Python:  
+import networkx as nx def calculate\_change\_impact(graph, changed\_record): if changed\_record not in graph: raise ValueError("Changed record does not exist") impacted = nx.descendants(graph, changed\_record) result = \[\] for record\_id in sorted(impacted): result.append({ "record\_id": record\_id, "impact\_status": "NOT\_ASSESSED", "requires\_review": True }) return result  
+This implementation assumes dependency edges are directed from the changed record toward affected records.  
+A production implementation must support relationship direction, edge semantics, configuration boundaries, dependency cycles, and explicit exceptions.  
+7\. Change impact assessment  
+The impact engine should generate a structured report rather than simply a list of affected IDs.  
+7.1 Required impact domains  
+A. Requirements  
+• Which requirements are directly changed?  
+• Which requirements depend on the changed design?  
+• Are existing acceptance criteria still valid?  
+• Are any requirements now impossible to satisfy?  
+B. Architecture  
+• Are subsystem boundaries affected?  
+• Are new components required?  
+• Are interfaces altered?  
+• Are redundancy assumptions affected?  
+C. Physical design  
+• Dimensions.  
+• Mass.  
+• Volume.  
+• Structural loads.  
+• Thermal loads.  
+• Fluid flow.  
+• Electrical demand.  
+• Materials.  
+• Manufacturing tolerances.  
+D. Life-support closure  
+• Water.  
+• Oxygen.  
+• Carbon dioxide.  
+• Nutrients.  
+• Food.  
+• Waste.  
+• Heat.  
+• Consumables.  
+E. Human factors  
+• Access.  
+• Reach.  
+• Visibility.  
+• Ergonomics.  
+• Workload.  
+• Emergency egress.  
+• Maintenance access.  
+• Crew training.  
+F. Safety  
+• New hazards.  
+• Changed hazard probabilities.  
+• Changed consequences.  
+• Safeguard effectiveness.  
+• Safeguard independence.  
+• Common-cause failures.  
+• Emergency procedures.  
+• Residual risk.  
+G. Digital systems  
+• Software.  
+• Control logic.  
+• Sensor locations.  
+• Interfaces.  
+• Cybersecurity.  
+• Data structures.  
+• Simulation assumptions.  
+• Model versions.  
+H. Verification and validation  
+• Previously completed tests.  
+• Required new tests.  
+• Required regression tests.  
+• Changed acceptance criteria.  
+• Calibration requirements.  
+• Validation scope.  
+I. External dependencies  
+• Vehicle interfaces.  
+• Facility interfaces.  
+• Supplier specifications.  
+• Regulatory requirements.  
+• Standards.  
+• External research assumptions.  
+J. Publication  
+• Homepage.  
+• Technical descriptions.  
+• Questions and answers.  
+• Drawings.  
+• Public reports.  
+• Research publications.  
+• Performance summaries.  
+8\. Engineering change assessment template  
+Every change should produce an Impact Assessment Report.  
+CHANGE IMPACT ASSESSMENT Change ID: Change title: Current baseline: Proposed baseline: Assessment owner: Assessment date: 1. CHANGE DESCRIPTION 2. TECHNICAL JUSTIFICATION 3. REQUIREMENTS AFFECTED 4. CONFIGURATION AFFECTED 5. DIRECT DEPENDENCIES 6. INDIRECT DEPENDENCIES 7. MASS AND VOLUME IMPACT 8. POWER AND THERMAL IMPACT 9. WATER AND RESOURCE IMPACT 10. STRUCTURAL IMPACT 11. SOFTWARE AND CONTROL IMPACT 12. HUMAN FACTORS IMPACT 13. HAZARD AND SAFETY IMPACT 14. TESTING AND VERIFICATION IMPACT 15. VALIDATION IMPACT 16. EXTERNAL INTERFACE IMPACT 17. DOCUMENTATION IMPACT 18. PUBLICATION IMPACT 19. ALTERNATIVES 20. UNCERTAINTY AND LIMITATIONS 21. OPEN INVESTIGATIONS 22. REQUIRED APPROVALS 23. RECOMMENDATION 24. FINAL DISPOSITION  
+Every section must be either completed, explicitly marked not applicable with justification, or assigned an investigation.  
+An empty section is not equivalent to a determination of no impact.  
+9\. Regression testing and verification preservation  
+A design change can invalidate earlier test results.  
+The platform needs a regression test engine.  
+9.1 Test classification  
+Test classPurposeUnit testChecks an individual component or functionIntegration testChecks interactions between componentsSystem testChecks system-level requirementsRegression testChecks that previously working behavior remains validQualification testDemonstrates performance against qualification requirementsAcceptance testDetermines whether specified acceptance conditions are metEnvironmental testChecks performance under defined environmental conditionsSafety testEvaluates specified safety-related behaviorOperational trialEvaluates performance in representative operation  
+These categories can overlap, but the purpose and acceptance criteria must be explicit.  
+9.2 Test invalidation rules  
+A previous test result should be reviewed if:  
+• The tested hardware changed.  
+• The tested software changed.  
+• The configuration changed.  
+• The operating envelope changed.  
+• The test procedure changed.  
+• The acceptance criteria changed.  
+• The test instrument or calibration changed.  
+• The environment changed beyond the validated range.  
+• A test assumption is no longer valid.  
+A previous test does not automatically become invalid simply because a revision number changed. The system must identify the relevant dependencies.  
+9.3 Verification evidence states  
+Use:  
+• VALID\_FOR\_CURRENT\_CONFIGURATION  
+• VALID\_WITH\_LIMITATIONS  
+• REQUIRES\_REVIEW  
+• REQUIRES\_RETEST  
+• INVALIDATED  
+• NOT\_APPLICABLE  
+• UNKNOWN  
+A passing test under an older configuration must never be displayed as a passing test under a newer configuration without an explicit applicability determination.  
+9.4 Regression matrix  
+For each change, generate:  
+Test IDTested subsystemPrevious configurationProposed configurationActionTST-001LightingP9P10Review/recalculateTST-002CoolingP9P10Review/recalculateTST-003Water recoveryP9P10Impact assessmentTST-004Structural supportP9P10Engineering reviewTST-005Crew accessP9P10Human-factors review  
+These are illustrative test entries. They are not evidence that such tests exist or have been conducted.  
+10\. Requirement and baseline management  
+A particularly dangerous situation occurs when a design change is implemented but its underlying requirement remains unchanged.  
+The platform must explicitly manage requirement revisions.  
+10.1 Requirement lifecycle  
+DRAFT | SUBMITTED | REVIEWED | APPROVED | BASELINED | CHANGED / SUPERSEDED | ARCHIVED  
+A requirement must preserve:  
+• Original wording.  
+• Revised wording.  
+• Reason for change.  
+• Source authority.  
+• Verification method.  
+• Acceptance criteria.  
+• Affected configurations.  
+• Approval history.  
+• Dependencies.  
+• Supersession relationships.  
+10.2 Requirement change rules  
+A requirement may not be changed merely because the design fails to meet it.  
+The system must distinguish:  
+• The requirement is incorrect.  
+• The requirement is technically infeasible.  
+• The design is inadequate.  
+• The verification method is inadequate.  
+• The operating assumptions have changed.  
+• The requirement is no longer applicable.  
+• The project is intentionally reducing performance.  
+These have different engineering and governance consequences.  
+10.3 Requirement relaxation warning  
+A requirement relaxation should generate a special review flag.  
+For example:  
+• Increasing allowable power consumption.  
+• Reducing reliability requirements.  
+• Relaxing a structural safety factor.  
+• Increasing permissible crew workload.  
+• Reducing redundancy.  
+• Increasing acceptable leakage.  
+• Reducing emergency response time requirements.  
+The platform should not interpret a requirement becoming easier to satisfy as proof that the design has improved.  
+11\. Configuration management and baseline locking  
+Iteration 6 introduced configuration identities. Iteration 7 makes them enforceable.  
+11.1 Baseline types  
+BaselinePurposeRequirements baselineApproved requirementsFunctional baselineApproved system functionsAllocated baselineRequirements allocated to subsystemsDesign baselineApproved design definitionTest baselineApproved test configurationAs-built baselineWhat was actually constructedAs-tested baselineWhat was physically testedOperational baselineAuthorized operating configurationPublication baselineApproved public technical description  
+These baselines may have different revision numbers.  
+They must not be assumed to be interchangeable.  
+11.2 Baseline lock  
+Once a baseline is approved:  
+• Its contents are immutable.  
+• New changes require an ECR.  
+• The original release remains retrievable.  
+• Changes generate a new candidate baseline.  
+• Approvals are associated with a specific release.  
+• Unapproved records cannot silently enter the baseline.  
+A baseline should be reproducible from its manifest and archived source records.  
+11.3 Configuration audit  
+A configuration audit should verify:  
+• Correct component identity.  
+• Correct revision.  
+• Correct drawing.  
+• Correct software version.  
+• Correct model version.  
+• Correct material specification.  
+• Correct interface definition.  
+• Correct installation state.  
+• Correct test configuration.  
+• Correct approval records.  
+Two distinct audits are recommended:  
+Functional Configuration Audit: Does the system definition satisfy its approved requirements?  
+Physical Configuration Audit: Does the actual physical implementation match its approved design documentation?  
+A paper audit cannot establish physical conformity when inspection or measurement is required.  
+12\. Deviations and waivers  
+A change-control platform needs a formal way to manage situations where a requirement cannot be met or a temporary departure is proposed.  
+12.1 Deviation  
+A deviation is a documented departure from an approved requirement or design condition.  
+12.2 Waiver  
+A waiver is an authorized decision to accept a specified nonconformance under defined conditions.  
+Neither should silently modify the original requirement.  
+12.3 Mandatory waiver fields  
+• Waiver ID.  
+• Requirement ID.  
+• Configuration ID.  
+• Description of departure.  
+• Reason.  
+• Technical justification.  
+• Safety assessment.  
+• Compensating controls.  
+• Operating limitations.  
+• Duration.  
+• Expiration date.  
+• Review authority.  
+• Approval authority.  
+• Monitoring requirements.  
+• Closure criteria.  
+A waiver must be explicitly scoped.  
+A waiver for one component, configuration, or operating condition cannot be automatically applied to another.  
+12.4 Prohibited waiver behavior  
+The platform must not allow:  
+• Automatic waiver approval.  
+• Indefinite waivers without review.  
+• Waivers that conceal failed tests.  
+• Waivers that silently lower safety requirements.  
+• Waivers without an identified authority.  
+• Waivers that are inherited by successor configurations without review.  
+13\. Rollback and recovery  
+A change can be approved, implemented, and subsequently discovered to be defective.  
+The system must support rollback.  
+13.1 Rollback scenarios  
+• Verification failure.  
+• Unexpected integration behavior.  
+• New safety concern.  
+• Material or component incompatibility.  
+• Model discrepancy.  
+• Manufacturing defect.  
+• Operational failure.  
+• New external interface constraint.  
+13.2 Rollback record  
+Every rollback must preserve:  
+• Original change ID.  
+• Failed configuration.  
+• Failure description.  
+• Detection method.  
+• Affected tests.  
+• Affected requirements.  
+• Safety implications.  
+• Recovery action.  
+• Restored baseline.  
+• Required additional investigations.  
+• Authorization.  
+Rollback restores a known configuration state. It does not erase the failed change or its associated evidence.  
+14\. Automated workflow rules  
+The following rules should be implemented in the platform.  
+RuleTriggerRequired actionCR-001Change submittedRequire complete ECRCR-002Affected configuration unknownBlock impact assessment completionCR-003Safety-related dependency foundEscalate safety reviewCR-004Requirement changedIdentify dependent verification recordsCR-005Model input changedIdentify affected model outputsCR-006Drawing revision changedIdentify affected calculations and interfacesCR-007Previously passed test affectedDetermine evidence applicabilityCR-008Cross-discipline dependency foundRequire affected discipline reviewCR-009Change implementation completeRequire implementation evidenceCR-010Verification incompleteBlock releaseCR-011Required approval missingBlock releaseCR-012Public claim affectedGenerate publication review taskCR-013Baseline changedGenerate new release candidateCR-014Waiver expiredFlag noncompliance and require dispositionCR-015Change supersededPreserve historical relationships  
+14.1 Hard versus soft rules  
+Hard rules block a transition:  
+• Missing required approval.  
+• Unresolved critical safety gate.  
+• Missing required verification.  
+• Invalid baseline reference.  
+• Missing mandatory change authority.  
+• Uncontrolled configuration.  
+• Failed mandatory regression test.  
+Soft rules create a warning or review task:  
+• Possible duplicate.  
+• Potentially stale source.  
+• Uncertain dependency.  
+• Incomplete uncertainty analysis.  
+• Possible public wording inconsistency.  
+Hard rules must be approved by project governance. The software should not independently determine what constitutes an acceptable safety risk.  
+15\. Implementation: data structures  
+15.1 Change record  
+{ "id": "ECR-0001", "title": "Example engineering change", "change\_class": "CC-2", "change\_category": "DESIGN\_MODIFICATION", "originator\_id": null, "configuration\_before": "BASELINE-A", "configuration\_after": "CANDIDATE-B", "status": "IMPACT\_ASSESSMENT", "reason": "Technical justification required", "affected\_records": \[\], "impact\_assessments": \[\], "required\_reviews": \[\], "implementation\_tasks": \[\], "verification\_tasks": \[\], "validation\_tasks": \[\], "approvals": \[\], "release\_id": null, "created\_at": null, "updated\_at": null }  
+15.2 Approval record  
+{ "approval\_id": "APR-0001", "change\_id": "ECR-0001", "approval\_type": "TECHNICAL\_REVIEW", "authority\_role": "DISCIPLINE\_ENGINEER", "reviewer\_id": null, "decision": "PENDING", "decision\_date": null, "conditions": \[\], "evidence\_reviewed": \[\], "conflicts\_of\_interest": \[\], "signature\_reference": null }  
+A signature reference must connect to a real authenticated approval mechanism. A text field containing someone's name is not a secure digital signature.  
+15.3 Implementation task  
+{ "task\_id": "ACT-0001", "change\_id": "ECR-0001", "description": "Update affected subsystem definition", "owner": null, "due\_date": null, "status": "NOT\_STARTED", "deliverables": \[\], "completion\_evidence": \[\], "review\_status": "NOT\_ASSESSED" }  
+15.4 Impact disposition  
+{ "record\_id": "MOD-0001", "impact\_classification": "POTENTIAL\_IMPACT", "reviewer": null, "disposition": "PENDING", "rationale": null, "required\_action": null, "evidence": \[\], "review\_date": null }  
+Every identified impact must receive a disposition.  
+An unreviewed impact cannot disappear from the workflow simply because the originating change is approved.  
+16\. Database additions  
+Add the following tables to the Iteration 5/6 data model:  
+TablePurposechange\_requestsMain ECR recordschange\_categoriesControlled category definitionschange\_impactsIdentified affected recordsimpact\_dispositionsHuman impact decisionschange\_reviewsDiscipline reviewschange\_approvalsFormal approvalsimplementation\_tasksAssigned implementation workverification\_tasksVerification actionsvalidation\_tasksValidation actionsbaseline\_releasesControlled release recordsbaseline\_membersRecords included in a releaseconfiguration\_auditsAudit resultswaiversAuthorized exceptionsdeviationsDocumented departuresrollback\_eventsRecovery historyapproval\_authoritiesAuthority definitionsreview\_assignmentsRequired reviewerschange\_historyImmutable workflow events  
+All tables should use stable identifiers and explicit relationships.  
+Use database constraints to prevent orphaned records, duplicate release membership, and invalid status transitions where practical.  
+17\. Adversarial acceptance tests  
+The change-control system must be tested against realistic failures.  
+17.1 Workflow tests  
+• A change is released without implementation approval.  
+• A change is released without verification.  
+• A required discipline reviewer is missing.  
+• A safety review is bypassed.  
+• A reviewer approves their own proposal without required independence.  
+• An expired waiver is treated as valid.  
+• A change is implemented outside its authorized scope.  
+• A rejected change enters a release.  
+• A superseded change is accidentally reactivated.  
+• A rollback erases the original failure history.  
+Expected behavior: the platform rejects or flags each prohibited transition.  
+17.2 Dependency tests  
+• A changed requirement fails to trigger dependent model review.  
+• A drawing revision fails to trigger interface review.  
+• A changed material fails to trigger fire and compatibility assessment.  
+• A geometry change fails to identify affected power demand.  
+• A software change fails to identify affected control tests.  
+• A mission-duration change fails to identify consumables calculations.  
+• A changed safety safeguard fails to reopen hazard verification.  
+• A public claim remains unchanged after its supporting calculation is invalidated.  
+Expected behavior: relevant dependencies appear in the impact report.  
+17.3 False-positive tests  
+• A documentation correction unnecessarily invalidates unrelated physical tests.  
+• A changed drawing title triggers a major engineering review despite no technical change.  
+• A new component revision is incorrectly treated as a new system architecture.  
+• An unaffected subsystem is repeatedly escalated.  
+• A historical test is incorrectly discarded even though its applicability remains valid.  
+Expected behavior: the platform allows justified exclusions, but requires recorded rationale.  
+17.4 Regression tests  
+• A previously passing test becomes invalid after a relevant configuration change.  
+• A passing test is retained when a documented impact assessment establishes that the change does not affect its scope.  
+• A failed test remains visible after a subsequent passing test.  
+• A changed acceptance criterion triggers test review.  
+• A model update triggers reproducibility checks.  
+• A new baseline cannot inherit unreviewed verification evidence.  
+Expected behavior: evidence status reflects actual applicability, not simply the newest test result.  
+18\. Integration with the project-specific migration dataset  
+Iteration 6 identified several provisional historical discrepancies.  
+Iteration 7 should turn them into controlled change-management cases.  
+Prior-review findingChange-control treatment340m² P9 versus 355m² proposed P10Configuration transition and impact assessment500 days versus 500 solsRequirement clarification or change request118kW lighting versus 317kW connected peakScope and load-definition reconciliation121t mass estimate and later additionsMass baseline reconciliationFood-production percentagesAccounting-method and performance-model reviewG058 safeguard challengeSafety review and hazard-control investigationOH-01 through OH-06Explicit occupancy-gate trackingEarth twin not qualifiedFacility development and qualification workflowRev BB versus Rev DY drawing discrepancyConfiguration and document-control investigationE-096 community estimateRecalculation following geometry changePC-01 oxidation assumptionModel revision and physical validation planningMars oxygen calculationPhysiological and fire-safety reviewTransportation packaging revisionExternal interface change controlDR-49 harvesting assumptionsLabor, mass, and automation validation  
+These cases should initially be imported as investigations or change candidates, not automatically classified as approved changes.  
+19\. Change-control dashboard  
+The dashboard should answer practical engineering management questions.  
+19.1 Overview  
+• Open change requests.  
+• Changes awaiting impact assessment.  
+• Changes awaiting discipline review.  
+• Changes awaiting safety review.  
+• Changes approved for implementation.  
+• Changes under verification.  
+• Changes blocked from release.  
+• Released changes.  
+• Rejected and deferred changes.  
+19.2 Impact dashboard  
+• Affected requirements.  
+• Affected subsystems.  
+• Affected drawings.  
+• Affected calculations.  
+• Affected models.  
+• Affected tests.  
+• Affected hazards.  
+• Affected public claims.  
+19.3 Risk and overdue work  
+• High-consequence changes.  
+• Changes affecting critical safeguards.  
+• Overdue investigations.  
+• Expiring waivers.  
+• Unreviewed impact records.  
+• Unverified implementation tasks.  
+• Failed regression tests.  
+• Changes with unresolved dependencies.  
+19.4 Configuration comparison  
+The platform should support side-by-side comparison of two configurations.  
+Compare:  
+• Requirements.  
+• Components.  
+• Dimensions.  
+• Materials.  
+• Mass.  
+• Power.  
+• Thermal loads.  
+• Water flows.  
+• Oxygen and carbon balances.  
+• Software.  
+• Interfaces.  
+• Hazards.  
+• Verification evidence.  
+• Open issues.  
+Every difference should be classified as intentional, incidental, unresolved, or unknown.  
+20\. Release authorization  
+The final change-control gate should produce a release-readiness report.  
+A release candidate must include:  
+• Approved ECR.  
+• Approved impact assessment.  
+• Required discipline reviews.  
+• Required safety reviews.  
+• Completed implementation tasks.  
+• Updated technical records.  
+• Updated drawings.  
+• Updated models and calculations.  
+• Regression test results.  
+• Verification evidence.  
+• Validation evidence where required.  
+• Updated hazard records.  
+• Updated public claims.  
+• Configuration audit results.  
+• Outstanding deviations and waivers.  
+• Release approval.  
+20.1 Release gate rules  
+ConditionRelease decisionAll mandatory work completedEligible for reviewMissing noncritical documentationConditional review, if authorizedMissing mandatory verificationBlockUnresolved critical safety issueBlockUnapproved requirement changeBlockUncontrolled configurationBlockMissing required approvalBlockKnown limitation with authorized dispositionReview under stated restrictionsFailed regression testBlock until resolved or formally dispositioned  
+The release authority must receive an intelligible explanation of all unresolved issues.  
+A green dashboard must never conceal an unresolved critical gate.  
+21\. New quality metric: change effectiveness  
+Counting completed change requests is not a useful measure of engineering quality.  
+The platform should instead track whether changes actually resolve the problems that justified them.  
+Suggested metrics:  
+MetricDefinitionChange cycle timeSubmission to final dispositionImpact completenessIdentified impacts receiving dispositionRegression successApplicable regression tests passingReopened change rateReleased changes subsequently reopenedChange escape rateImpacts discovered after releaseRequirement churnRate of requirement modificationEvidence freshnessEvidence applicable to current baselineReview independenceReviews meeting defined independence criteriaRework rateWork repeated due to incomplete change assessmentBaseline integrityReleased records matching the approved manifest  
+Do not optimize for short approval times at the expense of technical review.  
+A longer review can be the correct result when a change affects life support or crew safety.  
+22\. Implementation roadmap  
+Phase 1 — Change request foundation  
+• Implement ECR schema.  
+• Implement status lifecycle.  
+• Implement change categories.  
+• Implement authority roles.  
+• Implement immutable history.  
+Completion test: A change can be submitted, screened, rejected, or deferred with complete history.  
+Phase 2 — Dependency engine  
+• Connect ECRs to the Iteration 6 traceability graph.  
+• Implement directed dependency traversal.  
+• Identify direct and indirect impacts.  
+• Create impact dispositions.  
+• Add dependency tests.  
+Completion test: A changed record generates a reproducible impact report.  
+Phase 3 — Review and approval workflow  
+• Implement review assignments.  
+• Implement approval records.  
+• Implement escalation rules.  
+• Implement safety review gates.  
+• Implement separation of implementation and release approval.  
+Completion test: Unauthorized workflow transitions are blocked.  
+Phase 4 — Regression and evidence control  
+• Connect changes to test records.  
+• Implement evidence applicability states.  
+• Trigger regression reviews.  
+• Track invalidated evidence.  
+• Preserve historical test results.  
+Completion test: A new configuration cannot silently inherit outdated verification evidence.  
+Phase 5 — Configuration and release management  
+• Implement baseline locking.  
+• Implement release manifests.  
+• Implement configuration audits.  
+• Implement waivers and deviations.  
+• Implement rollback.  
+Completion test: Every release can be reconstructed and compared with its predecessor.  
+Phase 6 — Dashboard and project migration  
+• Populate the system with reviewed project records.  
+• Connect provisional historical findings.  
+• Generate change-impact dashboards.  
+• Review open safety and engineering issues.  
+• Generate the first controlled change-management report.  
+Completion test: The platform can manage a real project change from proposal through release without losing provenance or approval history.  
+23\. Iteration 7 completion criteria  
+Iteration 7 is complete when the system can demonstrate all of the following:  
+• An engineering change can be submitted and uniquely identified.  
+• Its configuration boundary is known.  
+• Its impact dependencies can be calculated.  
+• Each impact receives a documented disposition.  
+• Relevant technical and safety reviews are assigned.  
+• Required approvals are authenticated.  
+• Implementation work is tracked.  
+• Verification and validation requirements are identified.  
+• Previously accepted evidence is reviewed for applicability.  
+• Regression testing is performed where required.  
+• The baseline is immutable after release.  
+• The change history is reconstructable.  
+• Rollback preserves all prior records.  
+• Public technical claims can be identified for revision.  
+• No critical approval or verification gate can be bypassed through ordinary workflow operations.  
+Passing these criteria demonstrates a change-control capability. It does not certify the underlying engineering design.  
+24\. Iteration 8 — Recommended next development  
+The next logical step is a Quantitative Engineering Analysis and Model Assurance Engine.  
+Iterations 5–7 have established how information is stored, reconciled, changed, and released.  
+What remains is a more rigorous framework for determining whether the engineering calculations and models themselves are trustworthy.  
+Iteration 8 should address:  
+• Model inventory and model ownership.  
+• Analytical versus numerical model classification.  
+• Dimensional analysis and unit validation.  
+• Mass, energy, water, oxygen, carbon, and nutrient closure.  
+• Numerical solver verification.  
+• Mesh and timestep convergence.  
+• Sensitivity analysis.  
+• Parameter uncertainty.  
+• Propagation of uncertainty through linked models.  
+• Model calibration.  
+• Independent benchmark comparisons.  
+• Experimental validation.  
+• Model applicability boundaries.  
+• Co-simulation and subsystem coupling.  
+• Digital twin synchronization.  
+• Model versioning and reproducibility.  
+• AI-assisted calculation review.  
+• Detection of circular reasoning.  
+• Independent replication.  
+• Model acceptance and retirement criteria.  
+A particularly important capability will be automated conservation-law checking.  
+For example, a habitat's oxygen, carbon, water, and energy systems should not be evaluated as isolated calculations when their outputs and inputs are physically coupled.  
+The assurance engine should be capable of identifying when individually plausible subsystem calculations collectively fail to close.  
+Final principle  
+A change is not controlled because someone approved it. A change is controlled when its consequences are understood, its implementation is traceable, its verification is complete, and its release is tied to a specific configuration.  
+The system should make unauthorized changes difficult, incomplete changes visible, and unsupported claims impossible to mistake for verified engineering results.  
+The next major technical leap is Iteration 8: building the quantitative model-assurance engine, especially cross-subsystem conservation checks and uncertainty propagation.

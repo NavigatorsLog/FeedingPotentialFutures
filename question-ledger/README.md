@@ -1,0 +1,44 @@
+# Question ledger
+
+Every project is held to every question. Each question gets one current answer per release, every answer cites evidence that lives in this repository, and every answer is reviewed by someone other than the person who wrote it. A check runs on every push and fails until all of that is true.
+
+AI safety gate not passed; human review required (DR-25).
+
+## What is in here
+
+| Path | What it is |
+|---|---|
+| `sources/` | The review texts the questions came from (ChatGPT and Gemini reviews, Drive notes) |
+| `ledger/questions.jsonl` | Every question, with its source line and the headings it sat under, so it can be answered in context. 3,239 from the sources after removing repeats, plus the 37 R-05 core questions |
+| `ledger/answer_fields.jsonl` | The 23 "If YES / If NO" prompts from the source checklist. They are not separate questions; they became the fields of every answer |
+| `projects/<name>/answers/` | One file per question. Each holds the full history: one answer per release, never overwritten |
+| `projects/<name>/facts.json` | Standing facts many answers rest on (for example "no Earth-twin test has run"), each with a machine check |
+| `projects/<name>/tp_runs.json`, `human_reviews.json`, `hardware_built.json` | Records of real events. Empty lists are statements of fact |
+| `projects/<name>/evidence_index.json` | Every ID an answer may cite (experiments, decisions, open items, claims, sources, test procedures, holds, sheets), with a hash of its current content |
+| `projects/<name>/decoys/` | Planted wrong answers. The check must catch every one |
+| `projects/<name>/reviews/` | Blind review packets, their verdicts, and the log of planted decoys caught |
+| `tools/` | Build, answer, review and check scripts |
+
+## How a question is answered
+
+Adapted from the source checklist's own rules (DN-174028, Part I) [CL]:
+
+- **Yes** means present evidence shows the requirement is met within a stated scope. A plan, a proposed change, a model run on its own, or an AI review does not make a Yes. A Yes must say what makes it Yes, cite evidence, give an evidence maturity (E0 assertion to E7 operational), and say what would turn it into a No.
+- **No** means not presently shown, not met, contradicted, or not enough information. A No must give at least one diagnostic code (ND not defined, MI missing information, ME missing evidence, CT contradiction, MO model uncertainty, MF model failure, TF test failure, NT not tested, IN integration, IF interface, SF safety, MA material, PR production, CO cost, TI time, RC regulatory or code, CF configuration, OP operational, CY cyber or data, UN unresolved) and a fix: an open item that exists, or "accepted:" with the reason. Where redesign is needed it names the earliest stage to revisit (S0 concept to S8 operations).
+- **N/A** is allowed only with a reason of at least eight words, and the reviewer must agree with it. "Partly" is not an answer; a partial result is a No with the remainder named.
+
+## The check (runs on every push)
+
+L1 every question answered for the current release · L2 allowed values · L3 Yes fields · L4 No fields · L5 N/A reason · L6 every cited ID or file exists · L7 standing facts still hold, and an answer whose cited evidence or fact has changed since it was written is STALE · L8 contradictions (a Yes resting on an open fix; maturity E4 or higher with no test run or hardware recorded; a Yes that says tested, measured, validated or proven with no test run recorded) · L9 an independent review with verdict agree, by someone other than the answerer, on exactly the answer as it stands now · L10 every planted decoy answer is caught by the rule it targets.
+
+## How answers are reviewed
+
+`tools/review_packets.py` makes blind packets of answers with about one planted wrong answer in ten. The reviewer does not know which. A packet's agree verdicts count only if the reviewer disagreed with every planted one. Disagreements go back for re-answering. AI review is recorded as AI review; it never counts as the human review that DR-25 requires.
+
+## Answering again
+
+When a project moves to a new release, every question needs an answer for that release. An answer whose evidence and facts are unchanged can be re-confirmed; anything whose evidence moved is flagged STALE by the check and must be answered fresh. This is how the same questions get answered many times over a project without losing track.
+
+## Using it for a new project
+
+Copy `projects/mars-to-table/` to `projects/<new>/`, point `config.json` at the new project's catalog and records, empty the answers, and run the check. It will fail with every question unanswered, which is the honest starting point.

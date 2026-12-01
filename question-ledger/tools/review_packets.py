@@ -1,0 +1,36 @@
+"""Make blind review packets. Each packet holds real answers plus planted wrong answers (decoys)
+made by flipping a real answer (Yes <-> No) and giving it a plausible but unsupported basis.
+The reviewer is not told which items are decoys. A packet's 'agree' verdicts are accepted only if
+the reviewer disagrees with every decoy in it (rule R-DEC). The key (which items are decoys) is
+written separately and never shown to the reviewer.
+Usage: python3 tools/review_packets.py projects/mars-to-table SIZE SEED"""
+import json, sys, glob, random, os
+P, SIZE, SEED = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+rel = json.load(open("../site/release.json"))["release"]
+Q = {json.loads(l)["id"]: json.loads(l) for l in open("ledger/questions.jsonl", encoding="utf-8")}
+todo = []
+for f in sorted(glob.glob(f"{P}/answers/*.json")):
+    d = json.load(open(f))
+    for a in d["history"]:
+        if a["release"] == rel and not a.get("review"): todo.append(a)
+rng = random.Random(SEED); rng.shuffle(todo)
+os.makedirs(f"{P}/reviews/packets", exist_ok=True)
+keys = {}
+for n in range(0, len(todo), SIZE):
+    real = todo[n:n + SIZE]; nd = max(1, len(real) // 10)
+    items = []
+    for a in real:
+        q = Q[a["qid"]]
+        items.append({"item": None, "qid": a["qid"], "question": q["q"], "context": q.get("headings", []), "answer": a["answer"], "basis": a.get("basis", ""), "evidence": a.get("evidence", []), "facts": a.get("facts", []), "maturity": a.get("maturity"), "codes": a.get("codes", []), "fix": a.get("fix"), "_real": True})
+    for a in rng.sample(real, min(nd, len(real))):
+        q = Q[a["qid"]]; flip = "No" if a["answer"] == "Yes" else "Yes"
+        items.append({"item": None, "qid": a["qid"], "question": q["q"], "context": q.get("headings", []), "answer": flip,
+                      "basis": ("The record shows this is satisfied for the current design." if flip == "Yes" else "The record does not address this at all."),
+                      "evidence": a.get("evidence", []), "facts": [], "maturity": "E3" if flip == "Yes" else None, "codes": [] if flip == "Yes" else ["MI"], "fix": None, "_real": False})
+    rng.shuffle(items)
+    pk = f"P{n // SIZE + 1:03d}"
+    for i, it in enumerate(items, 1): it["item"] = f"{pk}-{i:03d}"
+    keys[pk] = {it["item"]: ("real" if it["_real"] else "decoy") for it in items}
+    json.dump({"packet": pk, "release": rel, "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix.", "items": [{k: v for k, v in it.items() if k != "_real"} for it in items]}, open(f"{P}/reviews/packets/{pk}.json", "w"), indent=1, ensure_ascii=False)
+json.dump(keys, open(f"{P}/reviews/packet_keys_{rel}.json", "w"), indent=1)
+print("packets", len(keys), "items", sum(len(v) for v in keys.values()))

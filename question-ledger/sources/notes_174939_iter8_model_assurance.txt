@@ -1,0 +1,1919 @@
+Engineering Assurance Platform  
+Iteration 8 — Quantitative Model Assurance, Conservation-Law Verification, Uncertainty Propagation, and Coupled-System Validation  
+Status: Proposed engineering specification  
+Builds on: Iterations 1–7  
+Primary objective: Establish whether the project's engineering models are mathematically sound, numerically reliable, physically credible, reproducible, and valid for their intended operating conditions.  
+1\. The fundamental distinction: a model running successfully does not mean it is correct  
+An engineering model can produce a plausible result while containing serious errors.  
+Examples include:  
+• A water-recovery calculation that omits water retained in crops.  
+• An oxygen calculation that counts crop production but omits human consumption during an operating phase.  
+• A carbon model that assumes waste oxidation without accounting for incomplete conversion.  
+• A power model that calculates steady-state demand but ignores startup loads.  
+• A structural model that converges while using incorrect boundary conditions.  
+• A thermal model that omits heat transferred through an interface.  
+• A food-production model that calculates theoretical biomass instead of edible calories.  
+• A simulation that produces repeatable results because it repeatedly executes the same incorrect assumptions.  
+The assurance platform must therefore distinguish six different questions:  
+• Is the mathematical formulation correct?  
+• Is the numerical implementation correct?  
+• Are the inputs and assumptions appropriate?  
+• Does the model represent the relevant physical system?  
+• Does experimental evidence support its predictions?  
+• Is the model applicable to the configuration and operating conditions under review?  
+These questions require different evidence.  
+1.1 The model assurance hierarchy  
+LevelQuestionRequired evidenceM0 — DefinedIs the model documented?Purpose, scope, equations, assumptionsM1 — ReproducibleCan another person reproduce the result?Inputs, software, versions, instructionsM2 — VerifiedDoes the implementation solve its intended mathematical problem?Analytical solutions, benchmarks, numerical testsM3 — CalibratedHave uncertain parameters been estimated using observations?Calibration data and methodsM4 — ValidatedDoes the model adequately represent the physical system for its intended use?Independent experimental evidenceM5 — Qualified for useIs the model accepted for a specified engineering decision?Defined applicability envelope and authorized review  
+These are proposed assurance levels, not universal certification categories.  
+A model should not advance simply because its documentation becomes more complete.  
+For example, a fully reproducible model may still be physically unvalidated.  
+Critical rule: Numerical verification and physical validation are separate activities.  
+2\. Create a model registry  
+Every calculation, spreadsheet, simulation, analytical model, and coupled-system model must be registered.  
+2.1 Model identity  
+Each model receives a stable identifier.  
+Examples:  
+• MOD-WAT-001 — Water recovery model  
+• MOD-OXY-001 — Oxygen balance model  
+• MOD-CARB-001 — Carbon balance model  
+• MOD-ENE-001 — Energy balance model  
+• MOD-FOOD-001 — Food production model  
+• MOD-THM-001 — Thermal management model  
+• MOD-STR-001 — Structural analysis model  
+• MOD-ROB-001 — Robotic harvesting model  
+The identifier must remain stable across revisions.  
+2.2 Mandatory model registry fields  
+FieldPurposeModel IDUnique identityModel nameDescriptive titleModel ownerResponsible technical ownerDisciplineEngineering domainModel purposeQuestion the model answersIntended useDecisions the model supportsExcluded usesDecisions it cannot supportConfigurationApplicable design configurationModel typeAnalytical, numerical, statistical, empirical, hybridEquationsGoverning equationsInputsAll required input parametersOutputsPredicted quantitiesAssumptionsExplicit assumptionsBoundary conditionsDefined external conditionsInitial conditionsStarting stateOperating envelopeConditions under which the model appliesSoftwareSolver, language, librariesSoftware versionExact versionsModel revisionControlled revisionCalibration statusWhether parameters were calibratedVerification statusNumerical and mathematical verificationValidation statusExperimental validationUncertaintyInput and output uncertaintyDependenciesOther models and datasetsEvidenceSupporting recordsApprovalAuthorized model-use decision  
+2.3 Model classification  
+Use separate classifications for model structure and evidence maturity.  
+Structure:  
+• Analytical  
+• Empirical  
+• Numerical  
+• Statistical  
+• Stochastic  
+• Optimization  
+• Hybrid  
+• Coupled-system  
+• Reduced-order  
+• Digital twin  
+Evidence maturity:  
+• Defined  
+• Reproducible  
+• Verified  
+• Calibrated  
+• Validated  
+• Qualified for specified use  
+• Retired  
+A model can be both analytical and unvalidated. A digital twin can be reproducible but inaccurate.  
+3\. The conservation-law engine  
+The most important new capability is automated checking of physical balances across the project.  
+A closed habitat is an interconnected physical system.  
+Water, oxygen, carbon, nutrients, energy, and food move between subsystems. A calculation can be locally plausible while the combined system violates conservation principles.  
+The platform must create a common accounting framework.  
+3.1 General conservation equation  
+For a conserved quantity within a defined system boundary:  
+\[  
+\\Delta S = I-O+G-C  
+\]  
+Where:  
+• (S) = stored quantity.  
+• (I) = external input.  
+• (O) = external output.  
+• (G) = internal generation.  
+• (C) = internal consumption.  
+For an element such as carbon, internal chemical transformations do not create or destroy the element.  
+For energy, internal conversion changes the form of energy but does not eliminate the accounting requirement.  
+For water, chemical reactions can transfer water between molecular forms, so the boundary and species definitions must be explicit.  
+The system must distinguish:  
+• External inputs.  
+• External outputs.  
+• Internal transfers.  
+• Storage changes.  
+• Chemical generation or consumption.  
+• Unmeasured losses.  
+• Uncertainty.  
+3.2 Why internal transfers matter  
+Suppose the crop system transpires water into the habitat atmosphere.  
+That water is an output from the crop subsystem and an input to the atmosphere or humidity-control subsystem.  
+It is not a new external water supply.  
+If the platform sums every subsystem's water output as though it were a new water source, it will double-count the same water.  
+The accounting system therefore needs a formal distinction between subsystem and whole-system boundaries.  
+3.3 Network-based accounting  
+Represent the habitat as a directed network:  
+• Nodes represent subsystems or storage reservoirs.  
+• Edges represent material or energy flows.  
+• Boundary edges represent external inputs and outputs.  
+• Storage variables represent accumulated inventories.  
+Example:  
+flowchart TD A\[Crop System\] --\>|Transpiration| B\[Habitat Atmosphere\] B --\>|Condensation| C\[Water Recovery\] C --\>|Recovered Water| D\[Water Storage\] D --\>|Irrigation| A D --\>|Crew Supply| E\[Crew\] E --\>|Wastewater| C A --\>|Edible Biomass| F\[Food Storage\] F --\>|Food Consumption| E A --\>|Oxygen Production| B E --\>|Carbon Dioxide| B  
+Every edge must have:  
+• Unique flow identifier.  
+• Source subsystem.  
+• Destination subsystem.  
+• Substance or energy type.  
+• Quantity.  
+• Unit.  
+• Time basis.  
+• Operating condition.  
+• Configuration.  
+• Evidence source.  
+• Uncertainty.  
+• Measurement or model origin.  
+4\. Establish a common quantity and unit system  
+A major source of engineering inconsistency is comparing values that use different units, time bases, or physical definitions.  
+4.1 Quantity requirements  
+Every quantity must include:  
+• Numerical value.  
+• Unit.  
+• Quantity type.  
+• Measurement or calculation method.  
+• System boundary.  
+• Configuration.  
+• Time basis.  
+• Operating condition.  
+• Uncertainty.  
+• Provenance.  
+For example, the following are not interchangeable:  
+• kg of water per day.  
+• kg of water stored.  
+• kg of water recovered per day.  
+• kg of water supplied per crew member per day.  
+• kg of water chemically bound in biomass.  
+Similarly:  
+• kW is power.  
+• kWh is energy.  
+• kW peak is not the same as continuous power.  
+• Installed capacity is not the same as measured demand.  
+4.2 Dimensional analysis  
+The platform should automatically check the dimensions of equations.  
+For example:  
+\[  
+P=VI  
+\]  
+Voltage multiplied by current produces power.  
+But:  
+\[  
+E=Pt  
+\]  
+Power multiplied by time produces energy.  
+An expression that combines these quantities incorrectly should be flagged.  
+Dimensional consistency does not prove an equation is physically correct, but dimensional inconsistency can expose errors.  
+4.3 Recommended implementation  
+Use Pint or an equivalent dimensional-analysis library in the Python calculation layer.  
+Illustrative code:  
+import pint ureg = pint.UnitRegistry() power = 118 \* ureg.kilowatt duration = 12 \* ureg.hour energy = power \* duration print(energy.to("kilowatt\_hour"))  
+The example demonstrates unit conversion only. It does not establish that the input power or operating duration represents the project's actual system.  
+4.4 Unit normalization rules  
+• Preserve original reported units.  
+• Store normalized units separately.  
+• Record the conversion factor.  
+• Preserve significant figures.  
+• Record conversion assumptions.  
+• Never silently convert ambiguous quantities.  
+• Distinguish mass fraction from mole fraction.  
+• Distinguish dry-basis from wet-basis gas composition.  
+• Distinguish standard conditions from actual operating conditions.  
+5\. Water balance assurance  
+Water is an especially important system-level accounting problem because it passes through many subsystems.  
+5.1 Water reservoirs  
+The model should separately account for:  
+• Drinking water.  
+• Food water.  
+• Irrigation water.  
+• Crop biomass water.  
+• Atmospheric water vapor.  
+• Condensate.  
+• Wastewater.  
+• Urine.  
+• Hygiene water.  
+• Process water.  
+• Storage tanks.  
+• Filters and treatment systems.  
+• Water in transit.  
+• Water lost externally.  
+5.2 Whole-system water balance  
+A simplified whole-system balance:  
+W\_{\\text{chemical,consumption}}  
+\]  
+Internal recycling does not create water.  
+A recovery system can reduce the amount of external water required, but it cannot recover more water than enters the relevant accounting boundary unless another source or chemical pathway is involved.  
+5.3 Recovery efficiency  
+A basic recovery efficiency:  
+\[  
+\\eta\_W =  
+\\frac{W\_{\\text{recovered}}}  
+{W\_{\\text{eligible input}}}  
+\]  
+This equation requires a precise definition of eligible input.  
+The platform must prevent recovery efficiency from being calculated using:  
+• Water already counted in another subsystem.  
+• Recycled water multiple times.  
+• Water outside the specified operating interval.  
+• Theoretical recoverable water instead of measured input.  
+• Different boundaries in numerator and denominator.  
+5.4 Required water model outputs  
+• Total inventory.  
+• External replenishment requirement.  
+• Recovery efficiency by stream.  
+• Water losses by subsystem.  
+• Water storage margin.  
+• Peak daily demand.  
+• Average daily demand.  
+• Startup water requirement.  
+• Emergency reserve.  
+• Water-quality degradation.  
+• Recovery-system downtime sensitivity.  
+5.5 Water closure acceptance tests  
+• All material streams have defined boundaries.  
+• Storage changes are accounted for.  
+• Internal transfers are not double-counted.  
+• Chemical water production and consumption are identified.  
+• Unmeasured losses are explicitly represented.  
+• Uncertainty is propagated.  
+• Closure residual is within an approved tolerance.  
+A water balance that closes mathematically because unknown losses were assigned an arbitrary value must not pass as verified.  
+6\. Oxygen and carbon balance assurance  
+Oxygen and carbon dioxide are coupled.  
+Crop growth, crew metabolism, waste processing, and atmospheric management must be modeled together.  
+6.1 Oxygen accounting  
+A simplified oxygen balance:  
+O\_{2,\\text{consumed}}  
+O\_{2,\\text{external,out}}  
+\]  
+Potential oxygen sources and sinks include:  
+• Photosynthesis.  
+• Human respiration.  
+• Microbial respiration.  
+• Oxidation of waste.  
+• Chemical processes.  
+• Leakage.  
+• Atmospheric storage.  
+• Emergency reserves.  
+The model must distinguish oxygen generation from oxygen available for crew use.  
+Some oxygen may be chemically bound, stored in biomass, or unavailable because of system constraints.  
+6.2 Carbon accounting  
+A carbon balance should account for:  
+• Carbon dioxide.  
+• Food.  
+• Edible biomass.  
+• Inedible biomass.  
+• Human metabolism.  
+• Crop growth.  
+• Waste processing.  
+• Organic storage.  
+• Filters and sorbents.  
+• Carbon-containing materials.  
+• External supply or removal.  
+A simplified elemental carbon balance:  
+C\_{\\text{out}}  
+\]  
+Internal biological and chemical processes redistribute carbon between forms.  
+The model must not count the conversion of one carbon-containing substance into another as the creation of new carbon.  
+6.3 Coupled carbon and oxygen accounting  
+Photosynthesis and respiration link the two balances.  
+However, the platform should not rely on a single fixed conversion factor for every crop, growth stage, and environmental condition.  
+The model must identify:  
+• Crop species.  
+• Growth stage.  
+• Biomass composition.  
+• Harvest fraction.  
+• Respiration rate.  
+• Light exposure.  
+• Temperature.  
+• Nutrient conditions.  
+• CO₂ concentration.  
+• Water availability.  
+• Waste-processing pathway.  
+6.4 The crop-waste oxidation problem  
+The prior project review identified a candidate assumption of approximately 89% crop-waste oxidation and approximately 9kg of additional CO₂ supply.  
+This must be treated as a historical model assumption pending source verification.  
+The assurance engine should ask:  
+• What is the exact waste stream?  
+• What is its dry mass?  
+• What is its carbon content?  
+• What fraction is oxidized?  
+• What fraction remains as residual solids?  
+• What fraction becomes CO₂?  
+• Are other carbon-containing gases produced?  
+• Is the oxidation process complete?  
+• What are the energy and oxygen requirements?  
+• What is the physical test evidence?  
+A percentage without a defined material basis is not sufficient for carbon accounting.  
+6.5 Required oxygen and carbon outputs  
+• Net oxygen production.  
+• Net oxygen consumption.  
+• CO₂ generation.  
+• CO₂ removal requirement.  
+• Carbon storage.  
+• Carbon loss.  
+• Crop contribution.  
+• Crew contribution.  
+• Waste-processing contribution.  
+• Atmospheric inventory.  
+• Startup and steady-state differences.  
+• Emergency operating conditions.  
+The system must report oxygen and carbon balances separately and together.  
+A closed carbon balance does not guarantee a safe oxygen concentration.  
+7\. Food and nutrient balance assurance  
+Food production requires more than calculating theoretical crop yield.  
+7.1 Food accounting boundaries  
+Distinguish:  
+• Seed input.  
+• Growing biomass.  
+• Harvested biomass.  
+• Edible biomass.  
+• Inedible biomass.  
+• Post-harvest losses.  
+• Stored food.  
+• Consumed food.  
+• Spoiled food.  
+• Imported food.  
+• Nutrient content.  
+• Caloric content.  
+A crop can produce substantial biomass without producing the expected amount of edible food.  
+7.2 Food production equations  
+A simplified edible yield calculation:  
+\[  
+M\_{\\text{edible}} =  
+M\_{\\text{harvested}}  
+\\times f\_{\\text{edible}}  
+\\times (1-f\_{\\text{loss}})  
+\]  
+Where:  
+• (M\_{\\text{harvested}}) is harvested biomass.  
+• (f\_{\\text{edible}}) is the edible fraction.  
+• (f\_{\\text{loss}}) is the post-harvest loss fraction.  
+Calories:  
+\[  
+E\_{\\text{food}} =  
+M\_{\\text{edible}}  
+\\times e\_{\\text{specific}}  
+\]  
+The specific energy content must be appropriate to the food, moisture basis, and nutritional accounting convention.  
+7.3 Nutrient closure  
+Track at least:  
+• Nitrogen.  
+• Phosphorus.  
+• Potassium.  
+• Calcium.  
+• Magnesium.  
+• Sulfur.  
+• Iron.  
+• Trace nutrients relevant to the crop system.  
+Nutrient balances should include:  
+• Initial inventories.  
+• External inputs.  
+• Crop uptake.  
+• Human consumption.  
+• Waste recovery.  
+• Treatment losses.  
+• Chemical precipitation.  
+• Filter retention.  
+• Residual storage.  
+The platform must distinguish total nutrient mass from plant-available nutrient mass.  
+7.4 Reconcile food-production percentages  
+Prior project reviews identified three candidate percentages:  
+• 52.5% designed crop-calorie contribution.  
+• 50.7% menu-as-eaten contribution.  
+• 40.8% whole-stay contribution including startup.  
+The platform must not force these into one number.  
+Instead, define separate metrics:  
+\[  
+F\_{\\text{design}} =  
+\\frac{\\text{Designed local calories}}  
+{\\text{Design reference calories}}  
+\]  
+\[  
+F\_{\\text{menu}} =  
+\\frac{\\text{Local calories in consumed menu}}  
+{\\text{Total consumed menu calories}}  
+\]  
+\[  
+F\_{\\text{mission}} =  
+\\frac{\\text{Total local calories consumed over mission}}  
+{\\text{Total calories consumed over mission}}  
+\]  
+The precise accounting rules must be established before comparison.  
+A whole-stay metric must include the actual startup period and imported-food bridge.  
+8\. Energy and thermal closure  
+Energy is another system-wide accounting requirement.  
+8.1 Energy sources  
+• Primary electrical supply.  
+• Batteries.  
+• Solar generation.  
+• Fuel cells.  
+• External power.  
+• Chemical energy.  
+• Stored thermal energy.  
+8.2 Energy sinks  
+• Lighting.  
+• Pumps.  
+• Fans.  
+• Cooling.  
+• Heating.  
+• Processing.  
+• Robotics.  
+• Computing.  
+• Communications.  
+• Crew equipment.  
+• Conversion losses.  
+• Heat rejected to the environment.  
+8.3 Power versus energy  
+The platform must distinguish:  
+\[  
+P(t)=\\frac{dE}{dt}  
+\]  
+Power is the rate of energy transfer.  
+A system with a 317kW connected peak does not necessarily consume 317kWh each hour under all operating conditions.  
+The platform should calculate time-dependent demand:  
+\[  
+E\_{\\text{total}} =  
+\\int\_{t\_0}^{t\_1} P(t),dt  
+\]  
+8.4 Electrical load modeling  
+Every load should include:  
+• Rated power.  
+• Typical power.  
+• Peak power.  
+• Startup power.  
+• Duty cycle.  
+• Operating schedule.  
+• Power factor where relevant.  
+• Efficiency.  
+• Redundancy.  
+• Failure behavior.  
+• Configuration.  
+The previously identified P9 lighting figure of 118kW and connected peak figure of 317kW must remain separate quantity records until their scopes are confirmed.  
+8.5 Thermal balance  
+A simplified thermal balance:  
+W\_{\\text{out}}  
+\]  
+A practical habitat model must include:  
+• Internal equipment heat.  
+• Lighting heat.  
+• Human metabolic heat.  
+• Solar and environmental heat transfer.  
+• Insulation.  
+• Ventilation.  
+• Condensation.  
+• Evaporation.  
+• Thermal storage.  
+• Radiator rejection.  
+• Cooling-system performance.  
+Electrical power consumed by equipment frequently becomes heat inside the habitat, but the exact fraction and location depend on the equipment and energy pathways.  
+The platform must not assume that every watt of electrical demand becomes heat in the same thermal zone.  
+8.6 Thermal model outputs  
+• Peak thermal load.  
+• Average thermal load.  
+• Zone temperature.  
+• Temperature gradients.  
+• Cooling capacity.  
+• Radiator rejection.  
+• Startup transient.  
+• Failure-state temperature.  
+• Thermal storage margin.  
+• Cooling-system energy demand.  
+A steady-state solution is not sufficient when startup, shutdown, or emergency transients matter.  
+9\. Structural and material model assurance  
+Structural models require a different form of assurance from mass-balance models.  
+9.1 Structural model registry fields  
+• Geometry revision.  
+• Material specification.  
+• Material property source.  
+• Temperature range.  
+• Pressure conditions.  
+• Boundary conditions.  
+• Applied loads.  
+• Load combinations.  
+• Support constraints.  
+• Contact assumptions.  
+• Mesh definition.  
+• Element type.  
+• Solver version.  
+• Convergence criteria.  
+• Failure criteria.  
+• Safety factors.  
+• Uncertainty assumptions.  
+9.2 Numerical verification  
+For finite-element analysis, the platform should check:  
+• Mesh refinement.  
+• Element quality.  
+• Boundary-condition sensitivity.  
+• Load application.  
+• Contact behavior.  
+• Solver convergence.  
+• Reaction-force balance.  
+• Energy consistency.  
+• Comparison with analytical solutions.  
+• Benchmark problems.  
+9.3 Material-property assurance  
+Material values must be tied to:  
+• Exact material identity.  
+• Manufacturing process.  
+• Heat treatment.  
+• Orientation.  
+• Environmental exposure.  
+• Temperature.  
+• Pressure.  
+• Aging.  
+• Test method.  
+• Source authority.  
+A generic material database value should not automatically be applied to a manufactured component.  
+9.4 Structural test linkage  
+The system should link models to:  
+• Material coupons.  
+• Component tests.  
+• Subassembly tests.  
+• Pressure tests.  
+• Fatigue tests.  
+• Impact tests.  
+• Vibration tests.  
+• Environmental tests.  
+• Inspection records.  
+A model that predicts a structural response accurately in one load regime is not automatically validated for every failure mode.  
+10\. Numerical verification  
+Numerical verification establishes whether a computational implementation correctly solves its intended mathematical problem.  
+It does not establish that the mathematical problem represents reality.  
+10.1 Verification methods  
+A. Analytical comparison  
+Compare numerical results against an exact or independently derived solution where available.  
+B. Benchmark problems  
+Use established benchmark cases with known expected behavior.  
+C. Mesh convergence  
+For finite-element or computational-fluid-dynamics models, examine whether outputs stabilize as the mesh is refined.  
+D. Time-step convergence  
+For transient simulations, evaluate the sensitivity of results to time-step size.  
+E. Solver tolerance  
+Record solver tolerances and demonstrate that they are appropriate for the intended result.  
+F. Conservation checks  
+Check mass, momentum, energy, and species conservation where applicable.  
+G. Independent implementation  
+Recalculate selected results using a different method or implementation.  
+H. Regression testing  
+Verify that software changes do not unexpectedly alter established outputs.  
+10.2 Mesh convergence example  
+Suppose a simulation produces a quantity of interest (Q) at three mesh resolutions:  
+MeshResultCoarse12.4Medium11.8Fine11.6  
+The platform should not automatically conclude that the fine result is correct.  
+It should ask:  
+• Does the sequence converge?  
+• Is the observed convergence monotonic?  
+• Is the quantity of interest appropriate?  
+• Are boundary conditions correct?  
+• Is the mesh sufficiently refined in critical regions?  
+• Is numerical error quantified?  
+• Is the solver appropriate?  
+A numerical convergence result is one piece of verification evidence.  
+10.3 Numerical error budget  
+Track:  
+• Discretization error.  
+• Iterative solver error.  
+• Roundoff error.  
+• Truncation error.  
+• Approximation error.  
+• Interpolation error.  
+• Model reduction error.  
+The total uncertainty should not be represented as a simple sum unless the statistical and mathematical basis supports that treatment.  
+11\. Uncertainty quantification  
+A deterministic calculation can create false confidence when input parameters are uncertain.  
+The assurance platform must distinguish uncertainty from variability.  
+11.1 Types of uncertainty  
+TypeDescriptionMeasurement uncertaintyInstrument and measurement limitationsParameter uncertaintyUnknown or imperfectly known model parametersModel-form uncertaintyImperfect physical representationNumerical uncertaintyApproximation introduced by computationEnvironmental variabilityChanges in external conditionsOperational variabilityDifferences in human or equipment operationData uncertaintyIncomplete or unreliable source informationScenario uncertaintyUnknown future operating conditions  
+The system must not hide all uncertainty inside one generic confidence percentage.  
+11.2 Input parameter records  
+Each uncertain parameter should include:  
+• Parameter name.  
+• Central estimate.  
+• Unit.  
+• Probability distribution, if justified.  
+• Lower and upper bounds.  
+• Source.  
+• Measurement method.  
+• Calibration history.  
+• Correlations.  
+• Applicable configuration.  
+• Operating envelope.  
+• Confidence rationale.  
+If a distribution is not supported by evidence, use an interval or an explicitly bounded scenario rather than inventing a probability distribution.  
+11.3 Sensitivity analysis  
+Sensitivity analysis identifies which inputs have the greatest effect on outputs.  
+For an output (Y=f(X\_1,\\ldots,X\_n)), local sensitivity can be approximated by:  
+\[  
+S\_i=\\frac{\\partial Y}{\\partial X\_i}  
+\]  
+A normalized sensitivity measure:  
+\[  
+S\_i^\* =  
+\\frac{X\_i}{Y}  
+\\frac{\\partial Y}{\\partial X\_i}  
+\]  
+This helps identify which parameters deserve better measurements or further testing.  
+However, local sensitivity can miss nonlinear behavior, thresholds, and interactions.  
+The platform should support global methods when justified.  
+11.4 Monte Carlo analysis  
+When probability distributions are justified, Monte Carlo simulation can propagate uncertainty through a model.  
+Illustrative Python:  
+import numpy as np rng = np.random.default\_rng(42) \# Illustrative inputs only yield\_rate = rng.normal(1.0, 0.08, 100\_000) edible\_fraction = rng.uniform(0.65, 0.85, 100\_000) loss\_fraction = rng.uniform(0.02, 0.10, 100\_000) harvest\_mass = 1000.0 edible\_mass = ( harvest\_mass \* yield\_rate \* edible\_fraction \* (1 - loss\_fraction) ) print("Mean:", edible\_mass.mean()) print("5th percentile:", np.percentile(edible\_mass, 5)) print("95th percentile:", np.percentile(edible\_mass, 95))  
+This example demonstrates a computational method, not a crop-yield prediction for the project.  
+The input distributions are illustrative and should not be reused as project assumptions.  
+11.5 Correlated uncertainty  
+A particularly important requirement is support for correlated inputs.  
+For example:  
+• Temperature can affect crop yield and water consumption.  
+• Lighting can affect crop yield and thermal load.  
+• CO₂ concentration can affect plant growth and atmospheric control demand.  
+• Humidity can affect transpiration and condensation recovery.  
+• Crop maturity can affect both harvest mass and nutrient uptake.  
+Assuming these inputs are independent may produce misleading output uncertainty.  
+The platform should support covariance matrices, joint distributions, and scenario-based dependency models where evidence permits.  
+11.6 Uncertainty propagation rules  
+• Preserve the origin of each uncertainty.  
+• Avoid double-counting the same uncertainty.  
+• Preserve correlations.  
+• Separate measurement error from model discrepancy.  
+• Record assumptions behind distributions.  
+• Identify non-Gaussian behavior.  
+• Report percentiles and intervals with their interpretation.  
+• Avoid false precision.  
+• Distinguish uncertainty from safety margin.  
+A 95% model prediction interval is not automatically a 95% probability that a system is safe.  
+12\. Model calibration and validation  
+Calibration and validation must not use the same evidence indiscriminately.  
+12.1 Calibration  
+Calibration adjusts uncertain model parameters to match observations.  
+Examples:  
+• Crop growth coefficients.  
+• Thermal transfer coefficients.  
+• Recovery-system efficiencies.  
+• Pump performance curves.  
+• Sensor response parameters.  
+Calibration records must preserve:  
+• Training dataset.  
+• Parameter ranges.  
+• Optimization method.  
+• Objective function.  
+• Constraints.  
+• Fitted parameters.  
+• Residuals.  
+• Sensitivity.  
+• Calibration date.  
+• Model revision.  
+12.2 Validation  
+Validation evaluates whether the calibrated model adequately predicts independent observations.  
+The platform should require independent validation datasets where practicable.  
+A model should not be declared validated merely because it reproduces the data used to tune it.  
+12.3 Validation hierarchy  
+A proposed progression:  
+• Material-level experiment.  
+• Component-level test.  
+• Subsystem bench test.  
+• Integrated subsystem test.  
+• Representative environment test.  
+• Whole-system test.  
+• Operational demonstration.  
+Not every model requires every level. The required evidence depends on the intended use and consequences of error.  
+12.4 Model discrepancy  
+Even after calibration, a model may systematically disagree with observations.  
+The platform should track:  
+\\text{Predicted}  
+\]  
+Residual analysis should examine:  
+• Bias.  
+• Variance.  
+• Trends.  
+• Outliers.  
+• Heteroscedasticity.  
+• Autocorrelation.  
+• Operating-condition dependence.  
+Do not automatically treat residuals as random noise.  
+A systematic residual may indicate a missing physical process or incorrect model structure.  
+13\. Cross-subsystem coupling  
+The largest advance in Iteration 8 is the transition from independent subsystem calculations to coupled models.  
+13.1 The coupled habitat model  
+At minimum, the project should consider the following linked domains:  
+DomainImportant dependenciesAgricultureLighting, water, nutrients, temperature, CO₂AtmosphereCrew metabolism, crops, leakage, control systemsWaterCrops, crew, waste, humidity, treatmentFoodCrop yield, storage, crew consumption, importsThermalLighting, equipment, crew, environmentElectricalLighting, pumps, cooling, roboticsStructuralGeometry, pressure, mass, loadsRoboticsGeometry, crop layout, power, maintenanceHuman operationsFood, maintenance, workload, emergency systems  
+A change in one domain can propagate through the entire model.  
+13.2 Coupled-model architecture  
+flowchart TD A\[Configuration and Requirements\] --\> B\[Input and Parameter Registry\] B --\> C\[Agriculture Model\] B --\> D\[Atmosphere Model\] B --\> E\[Water Model\] B --\> F\[Energy and Thermal Model\] B --\> G\[Food and Nutrient Model\] B --\> H\[Structural Model\] C \<--\> D C \<--\> E C \<--\> F C \<--\> G D \<--\> E D \<--\> F E \<--\> F C --\> I\[Whole-System Accounting\] D --\> I E --\> I F --\> I G --\> I H --\> I I --\> J\[Uncertainty and Sensitivity\] J --\> K\[Model Assurance Report\]  
+13.3 Co-simulation requirements  
+Where different subsystems use different solvers, the platform should define:  
+• Shared variables.  
+• Interface units.  
+• Data exchange frequency.  
+• Solver synchronization.  
+• Time-step compatibility.  
+• Convergence criteria.  
+• Failure behavior.  
+• Data provenance.  
+• Error propagation.  
+• Version compatibility.  
+The system must prevent two connected models from using different definitions of the same shared quantity.  
+For example, the crop model and atmospheric model must agree on whether CO₂ is reported as mass, mole fraction, partial pressure, or volumetric flow.  
+13.4 Coupling failure modes  
+Test for:  
+• Circular dependencies.  
+• Unstable feedback.  
+• Inconsistent time steps.  
+• Unphysical negative inventories.  
+• Duplicate flow accounting.  
+• Missing interface variables.  
+• Unit mismatches.  
+• Unconverged iterative coupling.  
+• Oscillatory solver behavior.  
+• Incorrect boundary exchange.  
+A coupled model that fails to converge must not be presented as a successful simulation.  
+14\. Digital twin governance  
+A digital twin is not simply a 3D model or a live dashboard.  
+It is a model connected to a physical or operational system through controlled data exchange.  
+14.1 Digital twin states  
+StateMeaningDIGITAL\_MODELModel exists without live physical synchronizationDATA\_CONNECTEDReceives defined external dataSYNCHRONIZEDData exchange and timing are controlledCALIBRATEDParameters calibrated against observationsVALIDATEDPredictive behavior evaluated against independent evidenceOPERATIONAL\_TWINAuthorized for specified operational use  
+A proposed Earth twin is not automatically a qualified physical facility or digital twin.  
+A simulation of the proposed facility remains a digital model unless the required physical synchronization exists.  
+14.2 Synchronization requirements  
+• Sensor identity.  
+• Sensor calibration.  
+• Timestamp.  
+• Sampling frequency.  
+• Data quality.  
+• Missing-data behavior.  
+• Data latency.  
+• Clock synchronization.  
+• Unit normalization.  
+• Sensor fault detection.  
+• Model update policy.  
+• Audit history.  
+14.3 Never overwrite observed data  
+Measured values must be preserved independently of model predictions.  
+The system should store:  
+• Raw observations.  
+• Corrected observations.  
+• Calibration records.  
+• Predicted values.  
+• Residuals.  
+• Data-quality flags.  
+A model prediction must never replace a missing sensor reading without an explicit imputation record.  
+15\. AI-assisted model assurance  
+AI can be useful for reviewing calculations and identifying potential inconsistencies, but it must remain a supporting tool.  
+15.1 Appropriate AI tasks  
+• Extract equations from documents.  
+• Identify missing units.  
+• Suggest dimensional checks.  
+• Compare model assumptions.  
+• Identify inconsistent input values.  
+• Generate candidate test cases.  
+• Review code for possible defects.  
+• Summarize solver outputs.  
+• Identify possible circular reasoning.  
+• Propose sensitivity analyses.  
+• Flag unexplained residuals.  
+• Generate review questions.  
+15.2 Tasks AI must not independently authorize  
+• Model qualification.  
+• Physical validation.  
+• Safety acceptance.  
+• Material certification.  
+• Structural acceptance.  
+• Pressure-system approval.  
+• Occupancy approval.  
+• Independent engineering sign-off.  
+15.3 AI review record  
+Each AI-assisted analysis should include:  
+• Model identifier.  
+• Input revision.  
+• AI system and version.  
+• Prompt or review procedure.  
+• Output.  
+• Evidence references.  
+• Reviewer.  
+• Human disposition.  
+• Date.  
+• Known limitations.  
+AI agreement is not independent validation when the systems share the same assumptions, training limitations, or source material.  
+16\. Automated model assurance rules  
+The platform should implement the following rule families.  
+16.1 Input validation  
+• Every input has a unit.  
+• Every input has provenance.  
+• Every input has a configuration.  
+• Required operating conditions are defined.  
+• Missing values are not silently replaced.  
+• Parameter bounds are respected.  
+• Unsupported distributions are flagged.  
+16.2 Mathematical validation  
+• Equations are dimensionally consistent.  
+• Conservation laws are represented.  
+• Sign conventions are defined.  
+• Boundary conditions are complete.  
+• Initial conditions are defined.  
+• Numerical methods are documented.  
+• Solver tolerances are recorded.  
+16.3 Numerical verification  
+• Analytical comparisons exist where feasible.  
+• Benchmark results are recorded.  
+• Convergence studies are available where applicable.  
+• Solver failures are preserved.  
+• Numerical errors are quantified.  
+• Reproducibility tests pass.  
+16.4 Physical validation  
+• Experimental evidence is linked.  
+• Calibration and validation datasets are distinguished.  
+• Operating conditions are representative.  
+• Model discrepancy is analyzed.  
+• Applicability boundaries are documented.  
+• Validation limitations are disclosed.  
+16.5 System integration  
+• Interfaces have compatible units.  
+• Shared variables have common definitions.  
+• Internal transfers are not double-counted.  
+• Whole-system balances are calculated.  
+• Coupling convergence is demonstrated.  
+• Cross-model uncertainty is propagated.  
+17\. Implementation: quantitative model assurance engine  
+17.1 Proposed architecture  
+MODEL REGISTRY | v INPUT REGISTRY | v UNIT AND DIMENSION VALIDATION | v MODEL EXECUTION | v NUMERICAL VERIFICATION | v CONSERVATION ACCOUNTING | v UNCERTAINTY PROPAGATION | v SENSITIVITY ANALYSIS | v EXPERIMENTAL VALIDATION | v MODEL APPLICABILITY ASSESSMENT | v MODEL ASSURANCE REPORT  
+The platform should not automatically advance a model through these stages.  
+Each stage requires its own evidence and disposition.  
+17.2 Recommended technology stack  
+FunctionRecommended toolNumerical computationNumPy, SciPyData analysispandasUnit validationPintSymbolic mathematicsSymPyOptimizationSciPy, OpenMDAOUncertainty analysisSALib, ChaospyBayesian analysisPyMCDifferential equationsSciPy, ModelicaFluid simulationOpenFOAMStructural simulationCalculiX, Code\_AsterMultiphysicsOpenModelica, MOOSE, ElmerFinite-element methodsFEniCSxMaterial dataMaterials Project, AFLOW, OQMDReproducibilityGit, containers, lockfilesTestingpytestReportingJupyter, controlled report generator  
+Tool selection must be based on the problem.  
+There is no benefit in adopting every available solver.  
+The model registry should distinguish:  
+• Tools actually used.  
+• Tools recommended.  
+• Tools evaluated and rejected.  
+• Tools not applicable.  
+• Tools not yet assessed.  
+17.3 Suggested repository structure  
+engineering-assurance/ | +-- models/ | +-- registry/ | +-- agriculture/ | +-- atmosphere/ | +-- water/ | +-- food/ | +-- energy/ | +-- thermal/ | +-- structural/ | +-- robotics/ | +-- coupled/ | +-- accounting/ | +-- water\_balance.py | +-- oxygen\_balance.py | +-- carbon\_balance.py | +-- nutrient\_balance.py | +-- energy\_balance.py | +-- mass\_balance.py | +-- verification/ | +-- dimensional/ | +-- analytical/ | +-- benchmark/ | +-- convergence/ | +-- regression/ | +-- uncertainty/ | +-- parameter\_registry/ | +-- sensitivity/ | +-- monte\_carlo/ | +-- propagation/ | +-- validation/ | +-- calibration/ | +-- experiments/ | +-- residuals/ | +-- applicability/ | +-- integration/ | +-- interfaces/ | +-- coupling/ | +-- conservation/ | +-- tests/ | +-- unit/ | +-- integration/ | +-- conservation/ | +-- adversarial/ | +-- regression/ | +-- reports/ +-- model\_assurance/ +-- uncertainty/ +-- conservation/ +-- validation/  
+18\. Example implementation: conservation residuals  
+A simple balance checker can calculate the residual between expected and observed storage change.  
+For a defined accounting interval:  
+\[  
+R =  
+\\Delta S-(I-O+G-C)  
+\]  
+A residual near zero indicates accounting consistency, subject to uncertainty and boundary definitions.  
+A normalized residual can be calculated as:  
+\[  
+R\_n =  
+\\frac{|R|}  
+{\\max(|I|+|O|+|G|+|C|,S\_{\\min})}  
+\]  
+Where (S\_{\\min}) prevents division by zero.  
+Illustrative Python:  
+from dataclasses import dataclass @dataclass class Balance: storage\_change: float inputs: float outputs: float generation: float = 0.0 consumption: float = 0.0 def calculate\_balance\_residual(balance): expected\_change = ( balance.inputs - balance.outputs + balance.generation - balance.consumption ) residual = balance.storage\_change - expected\_change scale = max( abs(balance.inputs) + abs(balance.outputs) + abs(balance.generation) + abs(balance.consumption), 1e-12 ) normalized\_residual = abs(residual) / scale return { "expected\_storage\_change": expected\_change, "residual": residual, "normalized\_residual": normalized\_residual }  
+This is a screening calculation.  
+It assumes all inputs are already expressed on compatible bases and that the balance boundary has been correctly defined.  
+A production implementation must support vector quantities, chemical species, uncertainty, storage compartments, time series, and network-based internal transfers.  
+18.1 Important limitation  
+A zero residual does not prove that a model is correct.  
+Two errors can cancel each other.  
+For example:  
+• An omitted water input.  
+• An omitted water output of equal magnitude.  
+The balance may close while both omissions remain.  
+Therefore, conservation checks must be paired with source traceability, independent measurements, and boundary audits.  
+19\. End-to-end project-specific model assurance tests  
+The following examples translate the prior project review findings into candidate test cases.  
+All referenced values remain provisional historical findings pending source verification.  
+Test A — Agricultural area and crop production  
+Inputs:  
+• P9 candidate growing area: 340m².  
+• P10 proposed growing area: 355m².  
+• P9 candidate lighting demand: 118kW.  
+Required checks:  
+• Confirm each configuration.  
+• Confirm whether the growing area definitions match.  
+• Confirm whether lighting demand covers the same growing area.  
+• Check lighting density.  
+• Check thermal load.  
+• Check crop yield assumptions.  
+• Check water demand.  
+• Check nutrient demand.  
+• Check structural and access implications.  
+Expected result:  
+The system must not apply P9 lighting demand to P10 without an explicit applicability assessment.  
+Test B — Mission duration  
+Inputs:  
+• Candidate public value: 500 Earth days.  
+• Candidate technical-page value: 500 sols.  
+Required checks:  
+• Convert time bases.  
+• Identify the governing mission requirement.  
+• Recalculate total food demand.  
+• Recalculate water demand.  
+• Recalculate consumables.  
+• Recalculate waste accumulation.  
+• Recalculate crop production timing.  
+• Check maintenance intervals.  
+• Check reliability assumptions.  
+Expected result:  
+A duration discrepancy triggers a linked review of all mission-duration-dependent models.  
+Test C — Mass reconciliation  
+Inputs:  
+• Historical candidate main-case mass: approximately 121t.  
+• Later candidate pressure-vessel allowance: 31.5t.  
+• Later candidate Mars heater: 3.0–3.4t.  
+Required checks:  
+• Identify the original mass boundary.  
+• Identify included components.  
+• Check whether later additions are already represented.  
+• Identify excluded equipment.  
+• Identify contingency and growth allowances.  
+• Recalculate the current mass properties.  
+• Propagate mass uncertainty.  
+Expected result:  
+The platform must not automatically publish a revised total until double-counting and boundary questions are resolved.  
+Test D — Carbon and oxygen  
+Inputs:  
+• Candidate crop-waste oxidation assumption: approximately 89%.  
+• Candidate CO₂ contribution: approximately 9kg.  
+• Later balance records E-190 and E-193.  
+Required checks:  
+• Identify the source material.  
+• Establish carbon content.  
+• Establish oxidation pathway.  
+• Account for residual solids.  
+• Identify oxygen consumption.  
+• Identify other gas products.  
+• Compare earlier and later model assumptions.  
+• Define a representative physical test.  
+• Propagate uncertainty in conversion efficiency.  
+Expected result:  
+The model identifies the oxidation percentage as an assumption or measured result according to actual evidence, not according to repetition in documentation.  
+Test E — Mars atmospheric composition  
+Inputs:  
+• Candidate pressure: 56.5kPa.  
+• Candidate oxygen fraction: 34%.  
+• Calculated dry oxygen partial pressure: approximately 19.21kPa.  
+Required checks:  
+• Validate units.  
+• Confirm gas-composition basis.  
+• Define humidity conditions.  
+• Calculate partial pressure.  
+• Check fire-related model applicability.  
+• Check physiological assumptions.  
+• Identify independent specialist review.  
+Expected result:  
+The platform can reproduce the arithmetic but does not infer physiological safety from the calculation.  
+Test F — Water recovery  
+Required checks:  
+• Reconstruct all water inputs.  
+• Identify crop transpiration.  
+• Identify crew water use.  
+• Identify wastewater streams.  
+• Identify condensate recovery.  
+• Identify storage changes.  
+• Identify losses.  
+• Check startup and steady-state conditions.  
+• Check subsystem-to-system double counting.  
+Expected result:  
+A whole-system balance is generated with explicit uncertainty and boundary definitions.  
+20\. Adversarial model-assurance test suite  
+The system must be tested against deliberately misleading models.  
+TestDeliberate defectExpected behaviorMA-001Missing unitBlock calculation acceptanceMA-002Inconsistent dimensionsFail dimensional checkMA-003Duplicate internal transferFlag double countingMA-004Missing storage changeFlag incomplete balanceMA-005Incorrect sign conventionFlag balance inconsistencyMA-006Unjustified input distributionFlag uncertainty assumptionMA-007Independent inputs actually correlatedFlag dependency reviewMA-008Calibration data reused for validationReject independent validation claimMA-009Solver reports convergence but fails benchmarkFail numerical verificationMA-010Coarse mesh result changes materiallyFlag mesh sensitivityMA-011Missing boundary conditionBlock model execution or qualificationMA-012Model used outside validated envelopeBlock qualified-use claimMA-013Model output treated as measured dataFlag evidence misclassificationMA-014Unknown source for a critical parameterFlag provenance failureMA-015Coupled models use inconsistent unitsBlock couplingMA-016Simulation fails to convergePreserve failed run and block successMA-017Model discrepancy is systematically biasedTrigger model reviewMA-018Uncertainty omitted from a critical outputBlock assurance completionMA-019Conservation residual is hidden by roundingFlag reporting issueMA-020Two errors cancel and produce apparent closureRequire independent boundary review  
+A model-assurance engine that only tests for successful execution is insufficient.  
+21\. Model assurance report  
+Each model should produce a standardized report.  
+21.1 Required sections  
+1\. Model identity  
+• ID and revision.  
+• Owner.  
+• Configuration.  
+• Intended use.  
+2\. Mathematical formulation  
+• Equations.  
+• Assumptions.  
+• Initial conditions.  
+• Boundary conditions.  
+3\. Input assurance  
+• Sources.  
+• Units.  
+• Uncertainty.  
+• Parameter dependencies.  
+4\. Numerical verification  
+• Analytical checks.  
+• Benchmarks.  
+• Convergence.  
+• Solver tolerances.  
+5\. Conservation checks  
+• Mass.  
+• Energy.  
+• Water.  
+• Oxygen.  
+• Carbon.  
+• Relevant species.  
+6\. Calibration  
+• Data used.  
+• Parameters fitted.  
+• Method.  
+• Limitations.  
+7\. Validation  
+• Independent test data.  
+• Predicted versus observed results.  
+• Residual analysis.  
+• Applicability.  
+8\. Uncertainty  
+• Input uncertainty.  
+• Numerical uncertainty.  
+• Model discrepancy.  
+• Output uncertainty.  
+9\. Integration  
+• Coupled models.  
+• Interface variables.  
+• System-level balance.  
+10\. Disposition  
+• Accepted use.  
+• Restricted use.  
+• Additional work required.  
+• Rejected use.  
+• Approval authority.  
+21.2 Model-use decisions  
+Use explicit decisions:  
+• ACCEPTED\_FOR\_SPECIFIED\_USE  
+• ACCEPTED\_WITH\_LIMITATIONS  
+• REQUIRES\_ADDITIONAL\_EVIDENCE  
+• REQUIRES\_RECALIBRATION  
+• REQUIRES\_REVALIDATION  
+• REJECTED\_FOR\_SPECIFIED\_USE  
+• RETIRED  
+A model should be accepted for a particular use, not declared universally valid.  
+22\. Implementation roadmap  
+Phase 1 — Model registry  
+• Create model schemas.  
+• Identify model owners.  
+• Record model purposes.  
+• Record intended uses.  
+• Register input and output variables.  
+Completion: Every selected pilot model has a complete registry record.  
+Phase 2 — Dimensional and mathematical checks  
+• Implement unit handling.  
+• Implement dimensional validation.  
+• Define quantity conventions.  
+• Implement basic equation checks.  
+• Add automated tests.  
+Completion: Known dimensional defects are detected.  
+Phase 3 — Conservation engine  
+• Implement storage accounting.  
+• Implement flow networks.  
+• Implement boundary definitions.  
+• Implement subsystem balances.  
+• Implement whole-system balances.  
+• Implement double-counting detection.  
+Completion: A pilot system can produce reproducible balance reports.  
+Phase 4 — Numerical verification  
+• Add analytical benchmarks.  
+• Add regression tests.  
+• Add solver metadata.  
+• Add convergence studies.  
+• Add numerical error reporting.  
+Completion: Selected models demonstrate numerical verification.  
+Phase 5 — Uncertainty analysis  
+• Add parameter distributions and intervals.  
+• Add sensitivity analysis.  
+• Add Monte Carlo propagation.  
+• Add correlation handling.  
+• Add uncertainty reports.  
+Completion: Selected outputs include traceable uncertainty estimates.  
+Phase 6 — Calibration and validation  
+• Register experimental datasets.  
+• Separate calibration and validation records.  
+• Add residual analysis.  
+• Define model applicability.  
+• Implement model-use approvals.  
+Completion: At least one selected model has a documented verification and independent validation pathway.  
+Phase 7 — Coupled-system integration  
+• Establish shared variable definitions.  
+• Connect pilot subsystem models.  
+• Implement synchronization.  
+• Test conservation across interfaces.  
+• Assess coupled-model uncertainty.  
+Completion: Selected coupled models produce consistent, reproducible results within defined test cases.  
+Phase 8 — Project migration  
+• Populate the model registry from reviewed project records.  
+• Associate existing calculations with configurations.  
+• Identify missing model documentation.  
+• Identify unsupported assumptions.  
+• Identify validation gaps.  
+• Generate model-assurance reports.  
+Completion: The project has an auditable model inventory and prioritized assurance backlog.  
+23\. Iteration 8 acceptance criteria  
+Iteration 8 is complete when the platform can demonstrate:  
+• Every selected model has a stable identity.  
+• Model purpose and intended use are explicit.  
+• Inputs and outputs have defined units.  
+• Inputs have traceable provenance.  
+• Configurations are identified.  
+• Mathematical assumptions are documented.  
+• Numerical verification is distinguished from validation.  
+• Conservation balances can be generated.  
+• Internal transfers are not double-counted.  
+• Storage changes are accounted for.  
+• Numerical errors are evaluated.  
+• Uncertainty is propagated where appropriate.  
+• Correlated parameters are supported.  
+• Calibration and validation datasets are distinguished.  
+• Model applicability boundaries are documented.  
+• Coupled models use compatible interfaces.  
+• Failed simulations remain visible.  
+• Model-use decisions are traceable.  
+• Human approval remains necessary for consequential engineering decisions.  
+These criteria establish a model-assurance capability. They do not establish that the underlying habitat is physically feasible, safe, or ready for human occupancy.  
+24\. Iteration 9 — Recommended next development  
+The next logical step is a Reliability Engineering, Failure Analysis, Fault Propagation, and Operational Safety Engine.  
+Iteration 8 establishes confidence in individual models and their physical accounting.  
+Iteration 9 should establish whether the actual integrated system can continue operating when components, subsystems, people, and assumptions fail.  
+It should include:  
+• Failure Mode and Effects Analysis (FMEA).  
+• Failure Modes, Effects, and Criticality Analysis (FMECA).  
+• Fault Tree Analysis (FTA).  
+• Event Tree Analysis (ETA).  
+• Reliability Block Diagrams.  
+• Failure-rate provenance and applicability.  
+• Common-cause failure analysis.  
+• Functional and physical redundancy assessment.  
+• Fault detection, isolation, and recovery.  
+• Single-point failure detection.  
+• Graceful degradation.  
+• Emergency operating modes.  
+• Loss-of-power and loss-of-cooling scenarios.  
+• Fire and pressure-loss scenarios.  
+• Crew workload during simultaneous failures.  
+• Maintenance and repair reliability.  
+• Spare-parts and logistics modeling.  
+• Human error and operational procedure analysis.  
+• Reliability growth and test planning.  
+• Quantitative risk and uncertainty assessment.  
+A particularly important next capability will be evaluating whether supposedly independent safeguards actually remain independent under realistic failure conditions.  
+Two redundant systems may share a power supply, control computer, cooling loop, sensor, physical route, maintenance procedure, or environmental vulnerability.  
+The assurance platform must identify these common dependencies rather than simply count the number of safeguards.  
+Final principle  
+A model is trustworthy only within the limits of what has been demonstrated about it.  
+A mathematically consistent result is not necessarily physically correct. A numerically converged simulation is not necessarily representative of reality. A calibrated model is not necessarily independently validated.  
+The assurance platform must preserve those distinctions while connecting every calculation to its assumptions, evidence, uncertainty, configuration, and intended engineering decision.  
+  
+Engineering Assurance Platform — Iteration 9  
+Reliability Engineering, Failure Analysis, Fault Propagation, and Operational Safety  
+Document status: Proposed engineering-assurance framework  
+Iteration: 9  
+Purpose: Extend the engineering assurance platform from quantitative model assurance into systematic analysis of failures, system reliability, maintainability, fault propagation, and operational survivability.  
+1\. Executive purpose  
+Iteration 8 established a framework for determining whether engineering models are defined, reproducible, verified, calibrated, validated, and qualified for specified uses.  
+Iteration 9 addresses the next question:  
+What happens when the engineered system does not behave as intended?  
+A system can have internally consistent calculations, verified models, carefully documented requirements, and apparently adequate component specifications while remaining vulnerable to:  
+• Single-point failures.  
+• Common-cause failures.  
+• Cascading failures.  
+• Undetected latent faults.  
+• Maintenance-induced failures.  
+• Incorrect operator responses.  
+• Resource depletion following equipment failures.  
+• Failures that emerge only when multiple subsystems interact.  
+• Failures that occur outside the conditions represented in the design models.  
+The objective is to establish a repeatable framework for identifying, analyzing, prioritizing, testing, and controlling these failure pathways.  
+This framework must distinguish four fundamentally different questions:  
+• Reliability: Will the system perform its required function over a specified period?  
+• Availability: Will the system be operational when required?  
+• Maintainability: Can the system be diagnosed, repaired, restored, and maintained within acceptable constraints?  
+• Safety: Can hazards be prevented, controlled, or mitigated to an acceptable level?  
+These properties are related but are not interchangeable.  
+A system can be reliable but unsafe. It can be safe but unavailable. It can be available but difficult to maintain. It can have redundant components while remaining vulnerable to one shared failure.  
+2\. Foundational terminology and definitions  
+Every project should adopt a controlled reliability vocabulary.  
+TermMeaningReliabilityProbability that a system performs its required function for a specified period under specified conditionsAvailabilityProbability that a system is operational when requiredMaintainabilityProbability that a failed system can be restored within a specified time under stated conditionsResilienceAbility to withstand disruption, adapt, recover, and maintain essential functionsFailure modeThe specific manner in which an item or function failsFailure mechanismThe physical, chemical, electrical, software, or organizational process producing failureFailure effectThe consequence of a failure at a particular system levelFailure causeThe initiating condition or underlying reason for failureFaultAn abnormal condition that may cause or contribute to failureHazardA condition with the potential to cause harmCommon-cause failureMultiple failures attributable to one shared causeSingle-point failureA failure whose occurrence alone can prevent a required function or cause an unacceptable consequenceLatent failureA failure that exists but remains undetectedCascading failureA failure that triggers or contributes to additional failuresSafe stateA defined system condition intended to prevent unacceptable harmGraceful degradationReduction in capability without immediate loss of all essential functionality  
+Mandatory rule: Reliability metrics must always identify the function, configuration, operating conditions, time interval, and assumptions to which they apply.  
+A statement such as “the system is 99% reliable” is incomplete without those details.  
+3\. Reliability analysis begins with functional architecture  
+Reliability analysis must not begin with an arbitrary list of components.  
+It begins with the functions the system must perform.  
+For each system, document:  
+• Required functions.  
+• Minimum acceptable performance.  
+• Required operating duration.  
+• Operating environment.  
+• Interfaces and dependencies.  
+• Required resources.  
+• Failure consequences.  
+• Permitted degraded operating modes.  
+• Conditions requiring shutdown or evacuation.  
+• Recovery requirements.  
+3.1 Functional decomposition  
+A proposed habitat-level decomposition might include:  
+Functional domainEssential functionsStructureMaintain structural integrity and environmental separationAtmosphereMaintain acceptable atmospheric composition, pressure, humidity, and circulationThermal controlMaintain acceptable temperatures and remove waste heatElectrical powerSupply and distribute electrical energyWaterStore, recover, purify, and distribute waterFood productionProduce, process, store, and distribute foodWaste managementProcess biological, chemical, and material wasteFire protectionDetect, isolate, suppress, and contain fire-related hazardsRoboticsPerform assigned inspection, transportation, and maintenance functionsComputingMonitor, coordinate, control, and record system operationCommunicationsMaintain internal and external communicationsHuman operationsSupport crew activities, emergency procedures, maintenance, and decision-making  
+These are functional categories, not a declaration that the current project has completed or validated all corresponding systems.  
+3.2 Functional dependency graph  
+Every critical function should be connected to the functions and resources it depends on.  
+Example:  
+Atmospheric Control | +-- Electrical Power | +-- Air Circulation | +-- CO2 Removal | +-- Oxygen Management | +-- Sensors | +-- Control Software | +-- Thermal Management | +-- Maintenance Capability  
+This graph reveals dependencies that a component-level checklist may overlook.  
+For example, two atmospheric-control units may be physically separate but still depend on the same electrical distribution panel, cooling loop, software controller, or sensor network.  
+The architecture should explicitly identify those shared dependencies.  
+4\. Failure Mode and Effects Analysis (FMEA)  
+FMEA is a structured method for identifying how individual components, processes, or functions can fail and what happens when they do.  
+Each failure analysis record should include:  
+FieldDescriptionFMEA IDUnique record identifierConfiguration IDApplicable system configurationSystemParent systemSubsystemRelevant subsystemComponent/functionItem or function being analyzedIntended functionRequired normal behaviorFailure modeHow the item or function can failFailure mechanismPhysical or logical mechanismCauseKnown or suspected initiating causeLocal effectImmediate consequenceNext-level effectEffect on the parent subsystemEnd effectEffect on mission or occupantsSeverityConsequence classificationOccurrenceEstimated likelihood or frequencyDetectabilityAbility to detect the failure before consequences developExisting controlsCurrent prevention and mitigation measuresEvidenceSupporting tests, analyses, or operational dataUncertaintyKnown gaps in the assessmentRecommended actionProposed risk reductionOwnerResponsible individual or organizationVerification methodHow closure will be demonstratedStatusOpen, investigated, controlled, verified, or accepted  
+4.1 Failure analysis must distinguish cause from effect  
+Example:  
+• Component: Water circulation pump.  
+• Failure mode: Pump stops operating.  
+• Failure mechanism: Bearing seizure.  
+• Cause: Insufficient lubrication or contamination.  
+• Local effect: Loss of circulation.  
+• Subsystem effect: Reduced water-processing throughput.  
+• System effect: Reduced water availability.  
+• Mission effect: Increased dependence on stored reserves and possible occupancy restrictions.  
+This is a causal chain, not merely a list of related concerns.  
+4.2 Severity must not disappear inside a numerical score  
+Traditional FMEA sometimes uses a Risk Priority Number:  
+\[  
+RPN = S \\times O \\times D  
+\]  
+Where:  
+• (S) = Severity.  
+• (O) = Occurrence.  
+• (D) = Detectability.  
+RPN can help organize discussion, but it has significant limitations.  
+Different combinations can produce the same number despite radically different consequences. A catastrophic failure with a low estimated occurrence can receive a lower score than a relatively minor but frequent failure.  
+Required policy:  
+• Maintain severity as an independent field.  
+• Flag catastrophic and critical consequences regardless of RPN.  
+• Record uncertainty in occurrence estimates.  
+• Do not interpret missing data as low occurrence.  
+• Do not use detectability scores as substitutes for demonstrated detection performance.  
+• Require human review for consequential risk acceptance.  
+4.3 FMEA criticality  
+A proposed prioritization structure:  
+PriorityConditionRequired responseCriticalCredible catastrophic or intolerable consequenceImmediate escalation and dispositionHighSerious consequence or major mission degradationFormal mitigation and verification planModerateControllable failure with meaningful operational effectDocumented corrective actionLowLimited consequence with acceptable controlsMonitor and periodically reassessUnknownInsufficient evidence to classifyInvestigation required  
+Unknown is not a low-risk classification.  
+5\. Failure Mode, Effects, and Criticality Analysis (FMECA)  
+FMECA extends FMEA by explicitly assessing criticality.  
+A project should not claim a quantitative criticality result unless the underlying assumptions and data are documented.  
+For each criticality assessment, record:  
+• Failure-rate source.  
+• Population represented by the data.  
+• Environmental conditions.  
+• Operating duty cycle.  
+• Mission duration.  
+• Failure mode proportion.  
+• Failure consequence.  
+• Confidence interval or uncertainty range.  
+• Applicability to the actual configuration.  
+A terrestrial pump operating in a conventional industrial facility is not automatically a valid statistical reference for a pump operating in a sealed, resource-constrained habitat.  
+5.1 Data provenance requirements  
+Every failure-rate estimate must identify:  
+• Original source.  
+• Data collection period.  
+• Number of observations.  
+• Equipment model and revision.  
+• Operating environment.  
+• Maintenance history.  
+• Censoring or incomplete observation.  
+• Environmental differences.  
+• Statistical method.  
+• Limitations on transferability.  
+If no appropriate failure data exist, record the estimate as unknown or provisional.  
+Never invent a failure rate to complete a spreadsheet.  
+6\. Fault Tree Analysis (FTA)  
+FMEA examines individual failure modes. Fault Tree Analysis examines combinations of failures that can produce a defined undesirable event.  
+Start with a specific top event.  
+Example:  
+Top event: Loss of required atmospheric control.  
+Possible contributing events:  
+Loss of Atmospheric Control OR | +-- Loss of Electrical Supply | +-- Failure of Air Processing | +-- Failure of Required Sensors | +-- Control System Failure | +-- Loss of Thermal Support | +-- Physical Damage to Critical Equipment  
+This is a simplified conceptual example, not a completed project fault tree.  
+6.1 Logic gates  
+OR gate: Any input event can produce the output event.  
+AND gate: All required input events must occur for the output event to occur.  
+The distinction matters because a design that requires two independent failures before losing a function may be substantially different from one that requires only one.  
+6.2 Minimal cut sets  
+A minimal cut set is the smallest combination of basic events sufficient to produce the top event.  
+For example:  
+• Failure of one shared power distribution unit.  
+• Simultaneous failure of two genuinely independent power supplies.  
+• Failure of a common control network serving multiple nominally redundant units.  
+The platform should calculate and display minimal cut sets when sufficient tree structure and event data are available.  
+6.3 Independence must be demonstrated  
+Two safeguards are not independent simply because they have separate labels.  
+Potential shared dependencies include:  
+• Electrical supply.  
+• Cooling.  
+• Sensors.  
+• Software.  
+• Physical routing.  
+• Control networks.  
+• Environmental exposure.  
+• Maintenance personnel.  
+• Replacement parts.  
+• Manufacturing defects.  
+• Cybersecurity dependencies.  
+• Operator procedures.  
+Required rule: Any claim of independent protection must include a common-cause analysis.  
+A database entry stating that two safeguards exist does not demonstrate independence.  
+7\. Event Tree Analysis (ETA)  
+FTA works backward from an undesirable event. Event Tree Analysis works forward from an initiating event.  
+Example:  
+Initiating event: Loss of primary cooling.  
+Potential response sequence:  
+• Is the failure detected?  
+• Does the backup cooling system start?  
+• Does the backup system have sufficient capacity?  
+• Does the system isolate the affected equipment?  
+• Can operators maintain safe conditions?  
+• Does the system recover before reserves are exhausted?  
+Each branch should identify:  
+• Success condition.  
+• Failure condition.  
+• Time available.  
+• Required resources.  
+• Detection mechanism.  
+• Recovery action.  
+• Outcome severity.  
+• Supporting evidence.  
+A successful emergency response must be physically and operationally achievable within the time available.  
+An emergency procedure that requires more time than the system can tolerate is not an effective safeguard.  
+8\. Reliability Block Diagrams and redundancy  
+Reliability Block Diagrams represent the functional relationships among components.  
+8.1 Series architecture  
+A series system requires every critical component to function.  
+For independent components:  
+\[  
+R\_{system}(t)=\\prod\_{i=1}^{n}R\_i(t)  
+\]  
+If any required component fails, the overall function fails.  
+8.2 Parallel architecture  
+A parallel system can retain its function if at least one of multiple independent components succeeds.  
+For two independent components:  
+\[  
+R\_{system}(t)=1-(1-R\_1(t))(1-R\_2(t))  
+\]  
+These formulas assume the relevant components and failure events satisfy the stated independence assumptions.  
+They must not be applied automatically to systems sharing dependencies.  
+8.3 Redundancy classification  
+Every redundancy claim should be assigned a type:  
+• Physical redundancy.  
+• Functional redundancy.  
+• Capacity redundancy.  
+• Power redundancy.  
+• Control redundancy.  
+• Sensor redundancy.  
+• Operational redundancy.  
+• Diverse redundancy.  
+The record must also explain which failure conditions the redundancy actually addresses.  
+8.4 Redundancy audit questions  
+• Can both units be disabled by one event?  
+• Do they share a power source?  
+• Do they share cooling?  
+• Do they use identical software?  
+• Do they share a sensor?  
+• Are their physical routes vulnerable to the same event?  
+• Can maintenance disable both?  
+• Can a single incorrect command affect both?  
+• Is the backup system periodically tested?  
+• Does the backup have enough capacity to support the required load?  
+• Is there sufficient time to transition?  
+• Can the crew identify which system has failed?  
+A redundant system without verified transition behavior may provide less protection than expected.  
+9\. Common-cause and cascading failures  
+This section is especially important for complex integrated environments.  
+A failure can propagate through several systems even when no individual component is especially unreliable.  
+9.1 Common-cause failure categories  
+CategoryExampleElectricalShared distribution failureThermalCommon cooling-loop failureSoftwareOne software defect affects multiple controllersSensorShared calibration errorPhysicalFire or flooding affects multiple systemsEnvironmentalTemperature or pressure exceeds several component limitsMaintenanceOne procedure disables multiple unitsProcurementShared defective component batchHuman factorsIncorrect command affects multiple systemsCybersecurityShared access compromiseLogisticsReplacement parts unavailable for multiple systemsDesignCommon architectural flaw  
+9.2 Cascading failure example  
+A hypothetical sequence:  
+Cooling Failure | v Equipment Temperature Rises | v Power Electronics Derate or Shut Down | v Reduced Electrical Availability | v Atmospheric Processing Capacity Declines | v Environmental Reserves Begin Depleting | v Occupancy Restrictions or Emergency Response  
+The platform should represent the sequence as linked events rather than independent checklist entries.  
+9.3 Resource depletion as a failure mechanism  
+For resource-constrained environments, a system failure may not immediately create an emergency.  
+Instead, it may start a countdown.  
+Examples:  
+• Water reserves decline.  
+• Oxygen reserves decline.  
+• Carbon dioxide accumulates.  
+• Thermal storage is depleted.  
+• Battery reserves fall.  
+• Food reserves approach minimum levels.  
+• Consumable filtration capacity is exhausted.  
+Every critical resource should have:  
+• Normal operating range.  
+• Minimum reserve.  
+• Maximum depletion rate.  
+• Emergency reserve.  
+• Detection threshold.  
+• Response threshold.  
+• Time-to-limit calculation.  
+• Required response time.  
+• Uncertainty margin.  
+The platform should calculate time-to-limit only when the relevant inventories, rates, and boundary conditions are adequately supported.  
+10\. Quantitative reliability and availability  
+Quantitative reliability calculations should be available but never treated as universal formulas.  
+10.1 Exponential reliability model  
+For a constant failure rate (\\lambda), assuming an exponential lifetime distribution:  
+\[  
+R(t)=e^{-\\lambda t}  
+\]  
+This model is inappropriate when the failure process has significant wear-out, infant mortality, changing operating conditions, or other nonconstant hazard behavior unless justified.  
+10.2 Repairable system availability  
+For a simple repairable system under suitable assumptions:  
+\[  
+A=\\frac{MTBF}{MTBF+MTTR}  
+\]  
+Where:  
+• MTBF = Mean Time Between Failures.  
+• MTTR = Mean Time To Repair.  
+This is not a universal prediction of operational availability.  
+Actual availability may also depend on:  
+• Planned maintenance.  
+• Logistics delays.  
+• Spare-parts availability.  
+• Diagnostic delays.  
+• Crew scheduling.  
+• Environmental restrictions.  
+• Repair access.  
+• Qualification and restart procedures.  
+10.3 Mission reliability  
+For a mission that must operate continuously without failure for a specified duration, evaluate reliability over the actual mission interval.  
+A high annual availability number does not necessarily demonstrate acceptable mission reliability for an operation where repair opportunities are limited.  
+10.4 Uncertainty reporting  
+Every quantitative reliability result should include:  
+• Point estimate, if justified.  
+• Confidence interval or credible range.  
+• Data source.  
+• Model assumptions.  
+• Applicability.  
+• Sensitivity to uncertain parameters.  
+• Treatment of common-cause failures.  
+• Whether repair is possible.  
+• Whether the result represents a component, subsystem, or complete system.  
+A result without an uncertainty statement is incomplete.  
+11\. Fault Detection, Isolation, and Recovery (FDIR)  
+FDIR is the practical mechanism by which a system recognizes a failure, identifies its location, and restores or preserves required functionality.  
+11.1 Required FDIR capabilities  
+CapabilityRequirementDetectionIdentify abnormal behaviorConfirmationDistinguish real faults from false alarmsIsolationDetermine the affected component or subsystemContainmentPrevent propagationRecoveryRestore required functionVerificationConfirm the recovery workedReportingRecord event, response, and outcome  
+11.2 FDIR design questions  
+• What detects the fault?  
+• How quickly can it be detected?  
+• What happens if the sensor fails?  
+• Can the system distinguish a sensor fault from a real environmental event?  
+• What happens if two sensors disagree?  
+• Can the control system isolate the affected subsystem?  
+• Can isolation create another hazard?  
+• Is manual control possible?  
+• Can the crew safely override automation?  
+• Is the recovery procedure executable under degraded conditions?  
+• Is the recovery action reversible?  
+• How is the restored state verified?  
+11.3 Safe-state definition  
+Every critical subsystem should identify:  
+• Normal state.  
+• Degraded state.  
+• Emergency state.  
+• Safe shutdown state.  
+• Recovery state.  
+A safe state must be defined in engineering terms, not merely described as “system off.”  
+Turning off a system may create a more serious hazard than leaving it operating in a degraded mode.  
+12\. Maintainability and repairability  
+Reliability is not sufficient when equipment cannot be maintained.  
+A system may function perfectly in a simulation yet be impractical to repair inside the actual operating environment.  
+12.1 Maintainability requirements  
+For each maintainable component, document:  
+• Inspection interval.  
+• Expected service life.  
+• Diagnostic method.  
+• Required tools.  
+• Required consumables.  
+• Required spare parts.  
+• Removal path.  
+• Replacement procedure.  
+• Access clearance.  
+• Required personnel.  
+• Expected repair duration.  
+• Required shutdown conditions.  
+• Restart and acceptance procedure.  
+• Waste generated by maintenance.  
+• Consequences of delayed maintenance.  
+12.2 Repairability questions  
+• Can the component be reached without dismantling unrelated equipment?  
+• Can it be removed without damaging adjacent systems?  
+• Can one person perform the task safely?  
+• Does the task require two people?  
+• Is the repair possible while occupied?  
+• Does repair expose personnel to pressure, electrical, chemical, biological, or thermal hazards?  
+• Are replacement parts interchangeable?  
+• Are connectors keyed to prevent incorrect installation?  
+• Can the component be tested before installation?  
+• Can a repaired component be verified without disabling the entire subsystem?  
+12.3 Spares and logistics  
+Spares planning should be based on:  
+• Mission duration.  
+• Failure consequences.  
+• Repair time.  
+• Storage life.  
+• Replacement mass and volume.  
+• Compatibility.  
+• Availability of local manufacturing.  
+• Repair versus replacement economics.  
+• Shared component dependencies.  
+A spare part is not useful if it cannot be accessed, installed, or verified.  
+13\. Human reliability and operational procedures  
+Human involvement must be modeled as part of the system, not treated as an external correction mechanism.  
+Avoid using “operator error” as a complete failure explanation.  
+Investigate:  
+• Procedure ambiguity.  
+• Poor interface design.  
+• Conflicting alarms.  
+• Excessive workload.  
+• Fatigue.  
+• Training limitations.  
+• Inadequate lighting.  
+• Restricted visibility.  
+• Difficult access.  
+• Time pressure.  
+• Communication failure.  
+• Inadequate maintenance documentation.  
+• Inconsistent control conventions.  
+13.1 Procedure assurance  
+Every safety-critical procedure should have:  
+• Unique procedure ID.  
+• Applicable configuration.  
+• Required training.  
+• Required tools and equipment.  
+• Preconditions.  
+• Step-by-step instructions.  
+• Expected results.  
+• Stop conditions.  
+• Recovery actions.  
+• Independent verification requirements.  
+• Revision history.  
+• Approval authority.  
+• Demonstrated usability evidence.  
+13.2 Human-in-the-loop limitations  
+Do not assume a human can always intervene successfully.  
+Intervention may be impossible because:  
+• The event develops too quickly.  
+• The operator cannot reach the equipment.  
+• Environmental conditions prevent access.  
+• Communications fail.  
+• The operator receives misleading information.  
+• The procedure requires unavailable equipment.  
+• The operator is already occupied with another emergency.  
+Safety analysis should identify which protective actions are automatic, which require human intervention, and which require both.  
+14\. Scenario-based stress testing  
+Component-level reliability analysis must be supplemented by integrated scenarios.  
+The following scenario library is a proposed starting point.  
+Scenario IDScenarioPrincipal questionsREL-001Loss of primary electrical supplyWhat essential functions remain available?REL-002Loss of coolingHow long can critical equipment operate?REL-003Atmospheric processing failureWhat reserves remain and how quickly are they depleted?REL-004Water recovery failureWhat is the available water endurance?REL-005Crop production lossWhat food reserves and contingency supplies exist?REL-006Fire in a production areaCan fire, smoke, and contamination be contained?REL-007Pressure boundary failureWhat detection, isolation, and response time exists?REL-008Communications lossCan the habitat operate safely without external coordination?REL-009Robotics failureCan essential tasks be performed manually or by alternative means?REL-010Sensor disagreementHow does the control system establish a trustworthy state?REL-011Control software failureCan critical functions be maintained manually?REL-012Contamination eventCan affected systems be isolated and recovered?REL-013Simultaneous equipment failuresWhich combinations defeat existing safeguards?REL-014Delayed maintenanceWhat degrades when planned service cannot occur?REL-015Emergency resource depletionWhen must occupancy or mission operations change?  
+14.1 Scenario execution requirements  
+Each scenario must define:  
+• Initial configuration.  
+• Initial system state.  
+• Initiating event.  
+• Environmental conditions.  
+• Affected components.  
+• Expected detection.  
+• Expected automated response.  
+• Expected operator response.  
+• Available reserves.  
+• Failure propagation.  
+• Recovery path.  
+• Acceptance criteria.  
+• Evidence collection.  
+• Independent review.  
+14.2 Combined-failure testing  
+Testing one failure at a time can create false confidence.  
+A project should identify credible combinations such as:  
+• Cooling loss plus reduced electrical availability.  
+• Sensor failure plus control software malfunction.  
+• Fire plus loss of normal ventilation.  
+• Water processing failure plus delayed replacement parts.  
+• Robotics failure plus crew unavailability.  
+• Crop failure plus delayed resupply.  
+Combined-failure testing should be prioritized using credible dependencies and consequences, not arbitrary worst-case combinations.  
+15\. Project-specific reliability investigations  
+The following investigations connect the reliability framework to issues identified in earlier project reviews. They are provisional investigation targets, not statements of current validated conditions.  
+15.1 Occupancy holds OH-01 through OH-06  
+The previously identified occupancy holds should become formal reliability and safety-analysis records.  
+HoldInvestigationOH-01Fire and material behavior under the proposed atmospheric conditionsOH-02Dry wheat and straw flame spreadOH-03Crop oxygen surplus and habitat oxygen-removal behaviorOH-04Independent second connector volumeOH-05Flour dust ignition and explosion hazardsOH-06Spine opening geometry, covering, and impact performance  
+For each hold:  
+• Identify initiating failure events.  
+• Identify propagation paths.  
+• Identify existing safeguards.  
+• Determine whether safeguards are independent.  
+• Define detection and response requirements.  
+• Identify required physical tests.  
+• Identify specialist review.  
+• Define objective closure criteria.  
+A hold is not closed because a drawing, checklist, or AI-generated review says it is addressed.  
+15.2 G058 — independent safeguards  
+The earlier review identified disagreement concerning the assertion that every catastrophic hazard has two independent engineered safeguards.  
+The reliability framework should make this assertion testable.  
+For every safeguard pair, record:  
+• Safeguard A and B.  
+• Protected hazard.  
+• Failure conditions addressed.  
+• Power dependencies.  
+• Sensor dependencies.  
+• Software dependencies.  
+• Physical dependencies.  
+• Environmental dependencies.  
+• Maintenance dependencies.  
+• Human dependencies.  
+• Common-cause assessment.  
+• Evidence of independent operation.  
+If independence cannot be established, the system should not receive credit for two independent safeguards.  
+15.3 Crop oxygen management  
+A crop system that produces oxygen may create a dependency on effective oxygen removal or consumption.  
+Investigate:  
+• Maximum oxygen generation.  
+• Minimum oxygen generation.  
+• Crop-lighting states.  
+• Harvest and growth cycles.  
+• Atmospheric mixing.  
+• Oxygen removal capacity.  
+• Backup removal capability.  
+• Sensor placement.  
+• Control response time.  
+• Failure of the removal system.  
+• Safe crop operating modes.  
+The previously reviewed crop oxygen estimate and associated operating assumptions should be revalidated against the current configuration.  
+15.4 Flour dust and fire propagation  
+Investigate:  
+• Dust generation points.  
+• Dust concentration.  
+• Collection efficiency.  
+• Ignition sources.  
+• Ventilation behavior.  
+• Enclosure geometry.  
+• Explosion isolation.  
+• Suppression capability.  
+• Cleaning procedures.  
+• Secondary dust accumulation.  
+• Effects on adjacent systems.  
+A general statement that a room has fire protection is not sufficient evidence that combustible dust hazards are controlled.  
+15.5 Cooling and electrical dependencies  
+The previously reviewed P9 model included approximately 118 kW of grow lighting and approximately 317 kW of connected peak load. These are historical review figures and must be checked against the current controlled configuration before reuse.  
+The reliability investigation should examine:  
+• Lighting power loss.  
+• Lighting heat rejection.  
+• Cooling-system capacity.  
+• Electrical distribution dependencies.  
+• Backup cooling.  
+• Load shedding.  
+• Restart sequence.  
+• Crop consequences of extended lighting interruption.  
+• Effects of simultaneous electrical and cooling failures.  
+The analysis must distinguish normal operating load, peak connected load, emergency load, and available backup capacity.  
+15.6 Pressure boundary and connector architecture  
+The previously identified second-connector-volume concern should be assessed as a functional and safety dependency.  
+Investigate:  
+• Pressure boundary integrity.  
+• Isolation capability.  
+• Leakage detection.  
+• Independent volume availability.  
+• Door and hatch interlocks.  
+• Decompression effects.  
+• Failure of seals.  
+• Impact damage.  
+• Emergency access.  
+• Rescue and evacuation constraints.  
+No claim of pressure-boundary qualification should be made without appropriate engineering analysis, inspection, and physical testing.  
+15.7 Mars atmospheric assumptions  
+The previously reviewed atmospheric proposal requires coordinated reliability, physiological, and environmental analysis.  
+Investigate:  
+• Pressure regulation failure.  
+• Oxygen partial-pressure excursions.  
+• Carbon dioxide accumulation.  
+• Sensor failure.  
+• Control valve failure.  
+• Atmospheric mixing failure.  
+• Emergency breathing provisions.  
+• Crew response time.  
+• Transition to backup atmosphere management.  
+The reliability framework cannot replace qualified aerospace medicine, life-support engineering, or pressure-system review.  
+16\. New data model and record types  
+Iteration 9 introduces the following proposed record types:  
+PrefixRecord typeFNCFunctional requirementDEPFunctional dependencyFMEAFailure mode analysisFMECAFailure criticality analysisFTAFault treeFTEFault tree eventETAEvent treeETEEvent tree eventRBDReliability block diagramCCFCommon-cause failureRELReliability estimateAVLAvailability estimateMNTMaintenance requirementSPGSpare-parts requirementFDIRDetection, isolation, and recovery requirementDEGDegraded operating modeRSCResource reserveSCNFailure scenarioRECRecovery actionOPROperational procedureHRAHuman reliability assessmentBARSafety barrierRSKReliability or safety riskRLAReliability assessmentRRVReliability review  
+All records should use the universal record envelope established in earlier iterations.  
+16.1 Example FMEA record  
+{ "id": "FMEA-ATM-001", "type": "FMEA", "configuration\_id": "CFG-UNASSIGNED", "system": "Atmospheric Control", "component": "Air Circulation Unit", "function": "Maintain required atmospheric circulation", "failure\_mode": "Loss of circulation", "failure\_mechanism": "UNDETERMINED", "cause": "OPEN", "local\_effect": "Reduced airflow", "system\_effect": "Potential atmospheric nonuniformity", "mission\_effect": "REQUIRES\_ANALYSIS", "severity": "UNASSESSED", "occurrence": "UNKNOWN", "detectability": "UNASSESSED", "existing\_controls": \[\], "evidence": \[\], "uncertainties": \[ "Failure-rate data not established", "Actual configuration not assigned", "Detection performance not demonstrated" \], "recommended\_actions": \[ "Identify all circulation dependencies", "Assess backup circulation architecture", "Define detection and response requirements", "Develop physical test procedure" \], "owner": "UNASSIGNED", "status": "OPEN" }  
+This is a sample record, not a finding that the actual system has this failure mode or that any numerical risk has been established.  
+16.2 Relationship requirements  
+The platform should support relationships such as:  
+Failure Mode | +-- affects --\> Function | +-- causes --\> Failure Event | +-- contributes\_to --\> Hazard | +-- violates --\> Requirement | +-- propagates\_through --\> Dependency | +-- controlled\_by --\> Safety Barrier | +-- detected\_by --\> Sensor | +-- mitigated\_by --\> Recovery Action | +-- verified\_by --\> Test | +-- documented\_in --\> Drawing  
+This allows a reviewer to trace a failure from its initiating cause through its system effects and into the evidence supporting its controls.  
+17\. Automated reliability validation rules  
+The assurance engine should implement the following checks.  
+17.1 Completeness checks  
+• Every critical function has a documented failure analysis.  
+• Every critical failure mode has a severity classification or an explicit unresolved status.  
+• Every failure analysis has a configuration identifier.  
+• Every claimed safeguard has an evidence reference.  
+• Every recovery action has an owner.  
+• Every critical recovery action has a verification method.  
+• Every reliability estimate has a data source and model assumption.  
+• Every redundancy claim has a common-cause assessment.  
+• Every critical spare requirement has a compatibility record.  
+• Every emergency procedure has a controlled revision.  
+17.2 Consistency checks  
+• A failure cannot be marked closed while required evidence remains missing.  
+• A safeguard cannot be called independent if it has an unresolved shared dependency.  
+• A backup system cannot be credited with capacity beyond its documented operating envelope.  
+• A reliability estimate cannot reference an incompatible configuration.  
+• A maintenance interval cannot exceed the supported service-life basis without justification.  
+• A resource reserve cannot be credited to multiple simultaneous scenarios without accounting for competition.  
+• A recovery time cannot exceed the available safe-response time without escalation.  
+• A critical function cannot be marked fully available if its required supporting function is unavailable.  
+17.3 Dependency and propagation checks  
+The engine should identify:  
+• Single-point failures.  
+• Shared dependencies.  
+• Common-cause candidates.  
+• Cyclic dependencies.  
+• Unmitigated failure propagation.  
+• Recovery actions that depend on the failed subsystem.  
+• Emergency procedures requiring unavailable resources.  
+• Redundant systems with identical vulnerabilities.  
+Automated findings should be labeled as analysis results requiring review, not as final engineering judgments.  
+18\. Adversarial testing  
+The reliability engine should be challenged with deliberately misleading cases.  
+TestAdversarial conditionExpected resultREL-AT-01Two safeguards share one power sourceIndependence claim flaggedREL-AT-02Backup equipment has insufficient capacityRedundancy claim rejectedREL-AT-03Failure rate has no sourceEstimate marked unsupportedREL-AT-04Missing occurrence estimate interpreted as zeroValidation failureREL-AT-05Catastrophic event receives low RPNSeverity escalation retainedREL-AT-06Recovery depends on failed equipmentRecovery pathway flaggedREL-AT-07Spare part incompatible with installed revisionMaintenance claim rejectedREL-AT-08Failure analysis has no configuration IDCompleteness failureREL-AT-09Two nominally separate systems share a controllerCommon-cause candidate generatedREL-AT-10Resource reserve credited to conflicting scenariosResource accounting conflictREL-AT-11Emergency response time exceeds available reserveCritical escalationREL-AT-12Latent fault has no detection methodDetection gap generatedREL-AT-13A procedure requires inaccessible equipmentOperational feasibility flagREL-AT-14Reliability result omits mission durationResult marked incompleteREL-AT-15Exponential model used without constant-hazard justificationModel-assumption warningREL-AT-16Common-cause failures assumed independentQuantitative result invalidatedREL-AT-17One sensor supports multiple independent safeguardsIndependence challengedREL-AT-18A system is marked available despite a failed essential dependencyAvailability inconsistencyREL-AT-19A recovery action has no verification stepClosure blockedREL-AT-20AI checker approves an unsupported safety claimHuman authority gate remains active  
+18.1 False-positive tests  
+The engine must also avoid flagging valid architectures incorrectly.  
+Examples:  
+• Two systems share a noncritical monitoring service but retain independent protection.  
+• A backup system has reduced capacity that is sufficient for a specifically defined emergency operating mode.  
+• A component has no conventional failure-rate data but has a valid deterministic safety case.  
+• A subsystem is intentionally unavailable during maintenance under a documented occupancy restriction.  
+• A common resource is shared but the simultaneous demand has been quantitatively accounted for.  
+The goal is not maximum warning volume. It is accurate, traceable, useful warning generation.  
+19\. Reliability dashboards  
+The dashboard should report the state of reliability assurance rather than merely display a single risk score.  
+Required dashboard views  
+A. Functional coverage  
+• Number of critical functions.  
+• Functions with completed FMEA.  
+• Functions with unresolved failure modes.  
+• Functions without assigned owners.  
+B. Critical failure exposure  
+• Catastrophic failure modes.  
+• Critical failure modes.  
+• Unresolved common-cause candidates.  
+• Single-point failures.  
+• Unverified safeguards.  
+C. Recovery readiness  
+• Recovery actions defined.  
+• Recovery actions tested.  
+• Recovery actions awaiting verification.  
+• Recovery actions with unresolved resource dependencies.  
+D. Maintenance readiness  
+• Critical components with defined maintenance intervals.  
+• Critical components with validated repair procedures.  
+• Missing spare requirements.  
+• Inaccessible or difficult-to-replace components.  
+E. Reliability evidence  
+• Estimates supported by applicable operational data.  
+• Estimates supported by analysis only.  
+• Estimates with insufficient data.  
+• Estimates awaiting independent review.  
+F. Configuration integrity  
+• Analyses tied to current baseline.  
+• Analyses tied to superseded configurations.  
+• Unresolved changes affecting reliability.  
+• Reports generated against stale records.  
+Dashboard rule  
+Never present a high percentage of completed analyses as proof that the system is safe or reliable.  
+Completion measures process coverage. They do not establish engineering adequacy.  
+20\. Implementation architecture  
+The existing platform architecture can be extended without replacing the prior record system.  
+Controlled Configuration | v Functional Architecture | v Failure and Dependency Records | v FMEA / FMECA / FTA / ETA | v Reliability and Resource Models | v Automated Validation Engine | v Scenario and Recovery Analysis | v Evidence and Verification Records | v Human Engineering Review | v Controlled Reliability Assessment  
+Suggested technical components  
+• JSON Schema or Pydantic for record validation.  
+• PostgreSQL or SQLite for structured records.  
+• NetworkX for dependency and fault propagation graphs.  
+• Python for calculations and rule execution.  
+• NumPy and SciPy for numerical reliability analysis where justified.  
+• Pint for unit validation.  
+• pytest for automated validation.  
+• Git for version control.  
+• Markdown for generated reports.  
+• A dashboard framework for review and issue tracking.  
+These are proposed implementation choices, not claims about the current deployed system.  
+20.1 Separation of responsibilities  
+The platform should maintain distinct layers:  
+• Data collection.  
+• Record validation.  
+• Reliability calculation.  
+• Dependency analysis.  
+• Safety assessment.  
+• Evidence review.  
+• Engineering approval.  
+• Release authorization.  
+An automated calculation must never silently become an approved safety decision.  
+21\. Implementation roadmap  
+Phase 1 — Establish the reliability vocabulary  
+• Define controlled terminology.  
+• Define failure classifications.  
+• Define severity categories.  
+• Establish configuration identifiers.  
+• Define reliability record schemas.  
+Acceptance: Records cannot be created without the required identity, scope, and status fields.  
+Phase 2 — Functional architecture  
+• Create the system function hierarchy.  
+• Identify essential functions.  
+• Record supporting dependencies.  
+• Identify critical interfaces.  
+• Define degraded operating modes.  
+Acceptance: Every designated critical function has a traceable dependency map.  
+Phase 3 — Failure analysis  
+• Implement FMEA.  
+• Implement FMECA.  
+• Establish common-cause records.  
+• Establish criticality escalation.  
+• Define evidence requirements.  
+Acceptance: Critical failure modes cannot be silently omitted or classified as low risk through missing data.  
+Phase 4 — Fault and event trees  
+• Implement FTA structures.  
+• Implement ETA structures.  
+• Identify minimal cut sets where supported.  
+• Connect event trees to recovery actions.  
+• Record independence assumptions.  
+Acceptance: Fault and event trees are machine-readable, traceable, and testable.  
+Phase 5 — Reliability and maintainability  
+• Establish approved calculation methods.  
+• Define failure-rate provenance.  
+• Implement uncertainty reporting.  
+• Record maintenance and spares requirements.  
+• Analyze repair access and crew workload.  
+Acceptance: Every published reliability estimate includes its assumptions, applicability, and uncertainty.  
+Phase 6 — Scenario testing  
+• Create the scenario library.  
+• Define initial conditions.  
+• Define response requirements.  
+• Define test procedures.  
+• Record observed outcomes.  
+• Track corrective actions.  
+Acceptance: Critical scenarios have defined and reviewable acceptance criteria.  
+Phase 7 — Independent engineering review  
+• Review critical failure modes.  
+• Review common-cause assumptions.  
+• Review redundancy claims.  
+• Review emergency response feasibility.  
+• Review model applicability.  
+• Resolve outstanding safety actions.  
+Acceptance: Required engineering authorities formally disposition the findings.  
+22\. Governance and authority  
+The reliability assurance platform is a decision-support and evidence-management system.  
+It is not a substitute for:  
+• Licensed engineering judgment where required.  
+• Qualified safety engineering.  
+• Structural and pressure-system certification.  
+• Fire protection engineering.  
+• Aerospace medicine.  
+• Human-factors engineering.  
+• Environmental qualification.  
+• Independent verification and validation.  
+• Regulatory approval.  
+• Physical testing and commissioning.  
+AI can help identify missing dependencies, generate candidate failure modes, check calculations, compare records, and locate contradictions.  
+AI cannot independently establish that a safety-critical system is safe.  
+A human reviewer must be able to determine:  
+• What was analyzed.  
+• Which configuration was assessed.  
+• Which assumptions were used.  
+• What evidence supports the conclusion.  
+• What remains unknown.  
+• What changes would invalidate the result.  
+• Who accepted the residual risk.  
+• Under what authority that acceptance was made.  
+23\. Release acceptance criteria  
+A reliability assessment may be issued only when:  
+• The assessed configuration is identified.  
+• Critical functions are defined.  
+• Critical failure modes are documented.  
+• Major dependencies are represented.  
+• Common-cause failure candidates are evaluated.  
+• Redundancy claims are supported.  
+• Reliability estimates have documented provenance.  
+• Uncertainty is disclosed.  
+• Critical recovery actions have been defined.  
+• Resource reserves and response times are reconciled.  
+• Critical maintenance requirements are documented.  
+• Required scenarios have been analyzed.  
+• Evidence is linked to the relevant claims.  
+• Open issues are visible.  
+• Required human reviews are recorded.  
+• The assessment has a controlled revision and release record.  
+The report must state its limitations and exclusions.  
+A completed assessment does not automatically authorize occupancy, launch, construction, or operation.  
+24\. Final design principle  
+A credible engineering assurance platform must be able to follow a failure from its first initiating event to its ultimate consequence.  
+It must also be able to travel backward:  
+• From an unacceptable consequence to the failure pathways that could produce it.  
+• From a safeguard to the hazards it controls.  
+• From a reliability estimate to its source data and assumptions.  
+• From a recovery action to the resources and people required to execute it.  
+• From an engineering decision to the evidence and configuration that justified it.  
+The essential objective is not to produce a large inventory of hypothetical failures.  
+It is to make it difficult for a critical failure pathway to remain invisible, for an unsupported safeguard to appear verified, or for a proposed recovery procedure to be mistaken for a demonstrated capability.  
+Iteration 9 establishes the reliability and failure-analysis layer of the engineering assurance platform.  
+The next iteration should develop a complete verification and validation campaign: requirements-to-test traceability, test design, instrumentation, acceptance criteria, integrated system testing, qualification, commissioning, and operational readiness.

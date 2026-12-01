@@ -1,0 +1,125 @@
+"""Question ledger check. Run from question-ledger/:
+    python3 tools/check_ledger.py projects/mars-to-table [--release ID] [--self-test]
+Fails (exit 1) unless every rule passes. Rules:
+ L1 every question has an answer for the current release
+ L2 answer is Yes, No or N/A; maturity E0..E7; No codes from the list; stage S0..S8
+ L3 a Yes states what makes it Yes, cites evidence, gives a maturity, and says what would make it No
+ L4 a No gives at least one diagnostic code and a fix (an OI that exists) or 'accepted: <reason>'
+ L5 an N/A gives a reason of at least 8 words
+ L6 every cited ID or file exists in the evidence index or the repository
+ L7 every cited standing fact holds now; if a fact or cited evidence changed since the answer, the answer is STALE
+ L8 contradictions: a Yes may not cite a fix OI that is still open; E4 or above needs a recorded test run or build;
+    'tested', 'measured', 'validated' or 'proven' in a Yes needs a recorded test run
+ L9 every answer has an independent review whose reviewer is not the answerer and whose verdict is 'agree'
+ L10 self-test: every planted decoy answer must fail at least one rule (proves the checker is not toothless)"""
+import json, sys, os, re, glob, hashlib
+P = sys.argv[1]; ARGS = sys.argv[2:]
+cfg = json.load(open(f"{P}/config.json")); R = cfg["repo_root"]
+H = lambda s: hashlib.sha256(s.encode("utf-8")).hexdigest()[:16]
+CODES = set("ND MI ME CT MO MF TF NT IN IF SF MA PR CO TI RC CF OP CY UN".split())
+STAGES = {f"S{i}" for i in range(9)}; MAT = {f"E{i}" for i in range(8)}
+TEST_WORDS = re.compile(r"\b(tested|measured|validated|proven|demonstrated in hardware)\b", re.I)
+Q = [json.loads(l) for l in open("ledger/questions.jsonl", encoding="utf-8")]
+EV = json.load(open(f"{P}/evidence_index.json"))["ids"]
+rel = json.load(open(os.path.join(R, cfg["release_file"])))["release"]
+if "--release" in ARGS: rel = ARGS[ARGS.index("--release") + 1]
+cat = json.load(open(os.path.join(R, cfg["catalog"])))
+OI_STATUS = {r[0]: r[3] for r in cat["OpenItems"]["rows"]}
+def oi_open(oi): s = OI_STATUS.get(oi, ""); return bool(re.search(r"\bopen\b", re.sub(r"~~.*?~~", "", s), re.I)) and not re.search(r"\b(closed|done|decided)\b", re.sub(r"~~.*?~~", "", s), re.I)
+def records(f): return json.load(open(f))["records"]
+def fact_value(f):
+    c = f["check"]; t = c["type"]
+    if t == "empty_records": r = records(c["file"]); return (len(r) == 0, H(json.dumps(r)))
+    if t == "id_count": n = sum(1 for k, v in EV.items() if k.startswith(c["prefix"]) and v["kind"] == c["kind"]); return (n == c["equals"], str(n))
+    if t == "id_count_min": n = sum(1 for k, v in EV.items() if k.startswith(c["prefix"]) and v["kind"] == c["kind"]); return (n >= c["min"], "ok" if n >= c["min"] else str(n))
+    if t == "json_fields": d = json.load(open(c["file"])); return (all(d.get(k) for k in c["fields"]), "ok")
+    if t == "regex_in_file": return (re.search(c["pattern"], open(c["file"], encoding="utf-8").read()) is not None, "ok")
+    if t == "experiments_prereg":
+        rows = [r for r in cat["Experiments"]["rows"] if int(r[0][2:]) >= c["from"]]
+        bad = [r[0] for r in rows if not (r[2].strip() and r[3].strip())]
+        return (not bad, "ok" if not bad else ",".join(bad))
+    raise ValueError(t)
+FACTS = {f["id"]: f for f in json.load(open(f"{P}/facts.json"))["facts"]}
+FV = {k: fact_value(f) for k, f in FACTS.items()}
+tp_runs = records(f"{P}/tp_runs.json"); built = records(f"{P}/hardware_built.json")
+def file_ok(ref): return os.path.exists(os.path.join(R, ref))
+def ev_hash(ref):
+    if ref in EV: return EV[ref]["h"]
+    p = os.path.join(R, ref)
+    return H(open(p, encoding="utf-8", errors="replace").read()) if os.path.isfile(p) else None
+def check_answer(a, qids):
+    e = []
+    if a.get("qid") not in qids: e.append("L1 unknown question id")
+    ans = a.get("answer")
+    if ans not in ("Yes", "No", "N/A"): e.append("L2 answer must be Yes, No or N/A")
+    if a.get("maturity") and a["maturity"] not in MAT: e.append("L2 maturity must be E0..E7")
+    if any(c not in CODES for c in a.get("codes", [])): e.append("L2 unknown diagnostic code")
+    if a.get("stage") and a["stage"] not in STAGES: e.append("L2 stage must be S0..S8")
+    basis = a.get("basis", "")
+    if ans == "Yes":
+        if len(basis.split()) < 5: e.append("L3 Yes needs a basis")
+        if not a.get("evidence"): e.append("L3 Yes needs evidence")
+        if a.get("maturity") not in MAT: e.append("L3 Yes needs a maturity E0..E7")
+        if len(a.get("reopen_if", "").split()) < 4: e.append("L3 Yes needs reopen_if (what would make it No)")
+    if ans == "No":
+        if not a.get("codes"): e.append("L4 No needs a diagnostic code")
+        fx = a.get("fix", "")
+        if not (re.fullmatch(r"OI-\d+", fx) and fx in EV) and not fx.startswith("accepted:"): e.append("L4 No needs fix = existing OI or 'accepted: reason'")
+        if len(basis.split()) < 5: e.append("L4 No needs a basis")
+    if ans == "N/A" and len(basis.split()) < 8: e.append("L5 N/A needs a reason of 8+ words")
+    for ref in a.get("evidence", []):
+        if ref not in EV and not file_ok(ref): e.append(f"L6 evidence not found: {ref}")
+    for f in a.get("facts", []):
+        if f not in FACTS: e.append(f"L6 unknown fact {f}")
+        elif not FV[f][0]: e.append(f"L7 fact no longer holds: {f}")
+    stale = False
+    for ref, h in a.get("evidence_hashes", {}).items():
+        if ev_hash(ref) != h: stale = True
+    for f, v in a.get("fact_values", {}).items():
+        if f in FV and FV[f][1] != v: stale = True
+    if stale: e.append("L7 STALE: cited evidence or fact changed since this answer")
+    if ans == "Yes":
+        fx = a.get("fix", "")
+        if re.fullmatch(r"OI-\d+", fx or "") and oi_open(fx): e.append("L8 Yes cites an open fix")
+        if a.get("maturity") in {"E4", "E5", "E6", "E7"} and not (tp_runs or built): e.append("L8 E4+ claimed but no test run or hardware recorded")
+        if TEST_WORDS.search(basis) and not tp_runs and not re.search(r"\b(not|never|no|un)\w*\s+(been\s+)?(tested|measured|validated|proven)", basis, re.I): e.append("L8 Yes basis claims testing but no test run is recorded")
+    rv = a.get("review")
+    if not rv: e.append("L9 no independent review")
+    elif rv.get("reviewer") == a.get("answered_by") or rv.get("reviewer") in cfg["answerers"]: e.append("L9 reviewer is the answerer")
+    elif rv.get("verdict") != "agree": e.append(f"L9 review verdict {rv.get('verdict')}")
+    elif rv.get("answer_hash") != answer_hash(a): e.append("L9 answer changed after review")
+    return e
+def answer_hash(a): return H(json.dumps({k: a.get(k) for k in ("qid", "release", "answer", "basis", "evidence", "facts", "maturity", "codes", "stage", "fix", "reopen_if")}, sort_keys=True, ensure_ascii=False))
+def current(files):
+    out = {}
+    for f in files:
+        d = json.load(open(f, encoding="utf-8"))
+        for a in d.get("history", []):
+            if a.get("release") == rel: out[a["qid"]] = a
+    return out
+def main():
+    qids = {q["id"] for q in Q}
+    files = sorted(glob.glob(f"{P}/answers/*.json"))
+    A = current(files)
+    res = {"release": rel, "questions": len(Q), "answered": 0, "passing": 0, "failing": {}, "by_answer": {"Yes": 0, "No": 0, "N/A": 0}, "facts": {k: v[0] for k, v in FV.items()}}
+    for q in Q:
+        a = A.get(q["id"])
+        if not a: res["failing"].setdefault("L1 unanswered for this release", []).append(q["id"]); continue
+        res["answered"] += 1; res["by_answer"][a.get("answer")] = res["by_answer"].get(a.get("answer"), 0) + 1
+        errs = check_answer(a, qids)
+        if errs:
+            for x in errs: res["failing"].setdefault(re.sub(r":.*", "", x), []).append(q["id"])
+        else: res["passing"] += 1
+    # L10 self-test on decoys
+    dec = json.load(open(f"{P}/decoys/decoy_answers.json"))["decoys"]
+    caught = [d["id"] for d in dec if any(x.startswith(d["targets"]) for x in check_answer(d["answer"], qids))]
+    res["decoys"] = {"n": len(dec), "caught": len(caught), "missed": [d["id"] for d in dec if d["id"] not in caught]}
+    if len(caught) < len(dec): res["failing"].setdefault("L10 decoy not caught", []).extend(res["decoys"]["missed"])
+    for k, f in FV.items():
+        if not f[0]: res["failing"].setdefault("L7 standing fact false", []).append(k)
+    res["verdict"] = "PASS" if not res["failing"] else "FAIL"
+    out = {k: (v if k != "failing" else {kk: {"n": len(vv), "first": vv[:10]} for kk, vv in v.items()}) for k, v in res.items()}
+    json.dump(out, open(f"{P}/ledger_status.json", "w"), indent=1)
+    print(json.dumps(out, indent=1))
+    sys.exit(0 if res["verdict"] == "PASS" else 1)
+if __name__ == "__main__": main()

@@ -1,0 +1,15 @@
+name: question-ledger
+on: [push, workflow_dispatch]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Rebuild the evidence index from the repository
+        working-directory: question-ledger
+        run: python3 tools/build_evidence_index.py projects/mars-to-table
+      - name: Check every question has an honest, reviewed, current answer
+        working-directory: question-ledger
+        run: python3 tools/check_ledger.py projects/mars-to-table
