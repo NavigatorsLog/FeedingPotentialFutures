@@ -18,10 +18,14 @@ for it in pkt["items"]:
     if vd.get("verdict") == "disagree": log["disagree"].append({"qid": it["qid"], "reason": vd.get("reason", "")})
     if not missed and vd.get("verdict") == "agree":
         f = f"{P}/answers/{it['qid']}.json"; d = json.load(open(f))
+        same = lambda a: all((a.get(k) or None) == (it.get(k) or None) for k in ("answer", "basis", "evidence", "maturity", "fix"))
         for a in d["history"]:
             if a["release"] == pkt["release"]:
-                a["review"] = {"reviewer": who, "verdict": "agree", "reason": vd.get("reason", ""), "date": log["date"], "packet": PK, "answer_hash": cl.answer_hash(a)}
+                if not same(a):   # the answer was changed after the packet was cut: the reviewer never saw this version
+                    log.setdefault("skipped_changed", []).append(it["qid"]); continue
+                a["review"] = {"reviewer": who, "verdict": "agree", "reason": vd.get("reason", ""), "date": log["date"], "packet": PK,
+                               "answer_hash": cl.answer_hash(dict(a, release=a.get("carried_from") or a.get("release")))}
         json.dump(d, open(f, "w"), indent=1, ensure_ascii=False); log["agree"] += 1
 os.makedirs(f"{P}/reviews/log", exist_ok=True)
 json.dump(log, open(f"{P}/reviews/log/{PK}.json", "w"), indent=1, ensure_ascii=False)
-print(json.dumps({k: (v if k != "disagree" else len(v)) for k, v in log.items()}))
+print(json.dumps({k: (v if k not in ("disagree", "skipped_changed") else len(v)) for k, v in log.items()}))

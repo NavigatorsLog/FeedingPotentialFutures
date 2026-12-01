@@ -121,7 +121,7 @@ N("Q-1418","Failure consequences for critical mechanical parts are not evaluated
 N("Q-1419","No structural model exists to check against independent calculations.",["MI"],"OI-289")
 Y("Q-1420","Maintenance access is drawn (aisles and service clearances on the room sheets, Rev DZ).",[DRAW],"E1","If a part is found that cannot be reached for service.")
 N("Q-1421","Repair procedures are not written, so their practicality is not judged.",["ND"],"OI-260")
-Y("Q-1422","Representative physical tests are defined in the 28 test procedures.",[TP],"E2","If a critical part is found with no test procedure.",["FACT-04"])
+Y("Q-1422","Representative physical tests are defined in the 35 written procedures (TP-01 to TP-28 and P1 to P7).",[TP],"E2","If a critical part is found with no test procedure.",["FACT-04"])
 # SECTION 10 electrical
 Y("Q-1423","The electrical architecture is drawn on the power sheets (buses, dc distribution, split essential bus, Rev DZ).",[DRAW,"DR-16"],"E2","If a load is found not shown on the power sheets.")
 N("Q-1424","Voltages and power are set; current and frequency limits are not defined for each bus.",["MI"],"OI-278",["DR-14"])
@@ -216,7 +216,7 @@ N("Q-1508","No facility qualification step is defined.",["ND"],"OI-269")
 # SECTION 15 testing
 N("Q-1509","Not every critical requirement has a verification method assigned.",["ND"],"OI-284")
 N("Q-1510","Analysis and test are distinguished; inspection and demonstration are not assigned as methods.",["ND"],"OI-284")
-Y("Q-1511","The 28 test procedures are written before any test (TP v7).",[TP],"E2","If a test is found run without a procedure.",["FACT-04"])
+Y("Q-1511","The 35 written procedures (TP-01 to TP-28 and P1 to P7) are written before any test (TP v7).",[TP],"E2","If a test is found run without a procedure.",["FACT-04"])
 Y("Q-1512","Pass rules are fixed before results (common rule 1).",[TP],"E2","If a pass rule is changed after results.",["FACT-04"])
 N("Q-1513","Test uncertainties are not stated in the procedures.",["ND"],"OI-286",[TP])
 N("Q-1514","Sample representativeness is not argued in each procedure.",["ND"],"OI-268")

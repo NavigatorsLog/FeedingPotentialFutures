@@ -38,7 +38,7 @@ N("Q-0940","Calculations were not reviewed one by one for digital implementation
 N("Q-0941","Physical processes were not systematically screened for modelling.",["ND"],"OI-291")
 N("Q-0942","Alternative tools were not considered for critical analyses (BioSim was used as a cross-check only).",["ND"],"OI-282")
 N("Q-0943","Tasks that cannot be simulated are not listed.",["ND"],"OI-291")
-Y("Q-0944","Tasks needing physical tests are identified: the 28 test procedures and the holds they close.",[TP],"E2","If a hold needing a test is found with no procedure.",["FACT-04"])
+Y("Q-0944","Tasks needing physical tests are identified: the 35 written procedures (TP-01 to TP-28 and P1 to P7) and the holds they close.",[TP],"E2","If a hold needing a test is found with no procedure.",["FACT-04"])
 N("Q-0945","Tasks needing both digital and physical work are not listed as such.",["ND"],"OI-269")
 Y("Q-0946","Repetitive tasks are automated (drawing builds, checkers, site build, release gate, this ledger's check).",[REL,DRAW,LEDGER])
 N("Q-0947","Publishing to catalog, Sheet, Drive and D: is partly manual.",["ND"],"OI-282")

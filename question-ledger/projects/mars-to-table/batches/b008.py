@@ -1,7 +1,7 @@
 from helpers import *
 # SECTION 10 physical testing
-N("Q-1102","Many uncertainties have a test procedure (28), but not every important uncertainty has a verification method assigned.",["ND"],"OI-284",[TP])
-Y("Q-1103","Physical tests are the 28 test procedures; digital experiments are the E-numbered experiments; the two are separate records.",[TP,CAT],"E2","If a digital run is recorded as a test procedure result.",["FACT-04"])
+N("Q-1102","Many uncertainties have a written procedure (35: TP-01 to TP-28 and P1 to P7), but not every important uncertainty has a verification method assigned.",["ND"],"OI-284",[TP])
+Y("Q-1103","Physical tests are the 35 written procedures (TP-01 to TP-28 and P1 to P7); digital experiments are the E-numbered experiments; the two are separate records.",[TP,CAT],"E2","If a digital run is recorded as a test procedure result.",["FACT-04"])
 Y("Q-1104","Each test procedure states measurable quantities and a pass rule with numbers (for example TP-12 organic carbon at most 100 mg/L in 9 of 10 samples).",[TP,"TP-12"],"E2","If a procedure is found with an unmeasurable objective.",["FACT-04"])
 Y("Q-1105","Pass rules are fixed before any run (common rule 1).",[TP],"E2","If a pass rule is changed after data without a post hoc label.",["FACT-04"])
 N("Q-1106","Instrument calibration requirements are not defined in the procedures.",["ND"],"OI-286",[TP])
