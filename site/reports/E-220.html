@@ -1,0 +1,149 @@
+<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow"><meta charset='utf-8'><title>E-220 report. Day-by-day food reserve with harvest lag</title><style>body{font-family:sans-serif;max-width:1000px;margin:2em auto;line-height:1.5}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px;vertical-align:top}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-220 report: day-by-day food reserve with harvest lag (OI-265)</h1>
+<p>Date 2026-12-01. AI safety gate not passed; human review required (DR-25).</p>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>Crops already growing when the power drops still give part of a harvest.</strong> Counting that, the 2.0 t Moon reserve lasts about 206 days with one reactor left, not 157. That clears the 171.2-day gap between crew flights and, just barely, the 30-day margin (201.2 days).</li>
+<li><strong>It is too thin to rely on.</strong> With the harvest robots running it is 201 days, 0.2 days short of the margin. And the whole gain rests on an untested assumption: that a crop's yield falls in proportion to its light, all the way down to 13.5% light. At very low light that is probably optimistic. With no reactor at all, it is plainly wrong, because crops in darkness die within days rather than finishing slowly. <strong>The extra food flight on need (DR-52) should stay as it is.</strong></li>
+<li><strong>Losing a whole crop to disease is covered.</strong> The worst case is wheat (which also stops the mushrooms). It uses about 674 kg of the 2.0 t over a gap. With one reactor out at the same time, about 1.1 t would still be left when the next flight arrives.</li>
+<li><strong>Mars has no gap to compare against.</strong> There is no crew flight during a 500-sol stay, and our record never set what the Mars reserve must cover. That is now an open item rather than something I made up.</li>
+</ul>
+<h2>What was frozen (FROZEN_HASHES_E220.txt, before the run)</h2>
+<ul>
+<li>E220_preregistration.md</li>
+<li>inputs_frozen.json</li>
+<li>e220_sim.py</li>
+</ul>
+<p>The inputs were the P10 crop plan (E-213), the crop growth periods (E-047, BVAD), and the light tiers and reserve basis (E-216, E-200, E-136).</p>
+<p><strong>Yield rule [CL]:</strong> each weekly planting's harvest scales with the average light it got over its own growing period (E-091, extended).</p>
+<h2>Controls and decoy</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1: with lag switched off, the sim reproduces E-216's reserve days (Moon: 849, 265, 157, 136)</td>
+<td>Pass (849, 265, 157, 135; the last differs by one day of rounding)</td>
+</tr>
+<tr>
+<td>C2: with all four units running, there is no shortfall</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>C3: P10 grown energy is 1,645.5 kcal per person-day</td>
+<td>Pass (1,645.5)</td>
+</tr>
+<tr>
+<td>D1: doubling every growth period must lengthen the reserve</td>
+<td>Pass</td>
+</tr>
+</tbody>
+</table>
+<h2>Results (Moon; failure on day 0 of a gap)</h2>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Old way, shortfall from day one (days)</th>
+<th>Day by day (days)</th>
+<th>Verdict by the frozen rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One unit out, robots paused</td>
+<td>849</td>
+<td>898</td>
+<td>Covered with margin</td>
+</tr>
+<tr>
+<td>Two out</td>
+<td>265</td>
+<td>314</td>
+<td>Covered with margin</td>
+</tr>
+<tr>
+<td><strong>One unit left, robots paused</strong></td>
+<td><strong>157</strong></td>
+<td><strong>206</strong></td>
+<td><strong>Covered with margin (by 4.8 days)</strong></td>
+</tr>
+<tr>
+<td>One unit left, robots on</td>
+<td>152</td>
+<td>201</td>
+<td>Gap only (0.2 days short of the margin)</td>
+</tr>
+<tr>
+<td>None left</td>
+<td>136</td>
+<td>185</td>
+<td>Gap only, but the yield rule does not hold in darkness (see Limits)</td>
+</tr>
+<tr>
+<td>One unit left, 5% processing loss</td>
+<td></td>
+<td>202</td>
+<td>Covered with margin (by 0.8 days)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Losing one whole crop at full power,</strong> with 7 days to clean and replant [CL]. Reserve used over a 171.2-day gap:</p>
+<table>
+<thead>
+<tr>
+<th>Crop lost</th>
+<th>Reserve used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wheat, which also stops the mushrooms</td>
+<td>674 kg</td>
+</tr>
+<tr>
+<td>White potato</td>
+<td>474 kg</td>
+</tr>
+<tr>
+<td>Sweet potato</td>
+<td>281 kg</td>
+</tr>
+<tr>
+<td>Peanut</td>
+<td>68 kg</td>
+</tr>
+<tr>
+<td>Every other crop</td>
+<td>49 kg or less</td>
+</tr>
+</tbody>
+</table>
+<p>None of these runs the reserve out. Wheat lost with one unit out leaves about 1,096 kg at the gap.</p>
+<p><strong>Mars,</strong> in the same cases: 892, 314, 206 and 185 days day by day, against 842, 264, 156 and 135 the old way. There is no stated period to cover.</p>
+<h2>Predictions</h2>
+<ul>
+<li><strong>P1 (lag adds 40 to 70 days): right.</strong> It added 49 days.</li>
+<li><strong>P2 (covers the gap but not the margin): wrong for robots paused.</strong> It covers the margin by 4.8 days. It is right for robots on, which is 0.2 days short.</li>
+<li><strong>P3 (worst crop is white potato or wheat, under 1 t): right.</strong> Wheat, 674 kg.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li><strong>The yield rule is the whole result.</strong> Yield in proportion to light is untested (TP-26 tests it), and it is unlikely to hold near 13.5% light. Plants have a light level below which they stop gaining.</li>
+<li>With no light at all, standing crops die within days (wheat seedlings recover after 2 days of darkness, not 4: E-084, OI-83). For "none left," the old figure of 136 days is the right floor.</li>
+<li>The honest range for one unit left is <strong>157 to 206 days</strong>, until TP-26 measures the curve.</li>
+<li><strong>Harvesting early is not modelled.</strong> A crop near maturity can be picked early, which would help.</li>
+<li><strong>Not modelled:</strong> robot downtime beyond the light tiers, stored-food spoilage (the reserve is rotated within its shelf life, E-099), and a crop that keeps failing after replanting.</li>
+<li><strong>One look, by one model.</strong> By the maturity gate, nothing here strengthens a public claim. The site keeps the 157-day figure.</li>
+</ul>
+<h2>What changes</h2>
+<ul>
+<li><strong>OI-265:</strong> this part is done. The day-by-day model exists and is frozen.</li>
+<li><strong>New OI-280:</strong> measure yield against light down to 10% and through 0 to 4 days of darkness (TP-26, extended), so the 157-to-206-day range can narrow.</li>
+<li><strong>New OI-281:</strong> set what the Mars reserve must cover (no resupply in 500 sols).</li>
+<li><strong>DR-52 stands unchanged.</strong> No decision is needed from you on this result.</li>
+</ul>
+<p>AI safety gate not passed; human review required (DR-25).</p></body></html>

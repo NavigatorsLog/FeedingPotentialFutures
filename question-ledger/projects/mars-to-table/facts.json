@@ -1,11 +1,118 @@
-{"note": "Standing facts: statements many answers rest on. Each has a machine check run on every push. When a fact's value changes, every answer that cites it is flagged STALE and must be re-answered.",
+{
+ "note": "Standing facts: statements many answers rest on. Each has a machine check run on every push. When a fact's value changes, every answer that cites it is flagged STALE and must be re-answered.",
  "facts": [
-  {"id": "SF-01", "statement": "No Earth-twin test procedure has been run.", "check": {"type": "empty_records", "file": "projects/mars-to-table/tp_runs.json"}},
-  {"id": "SF-02", "statement": "No independent person has reviewed the design; the AI safety gate is not passed (DR-25).", "check": {"type": "empty_records", "file": "projects/mars-to-table/human_reviews.json"}},
-  {"id": "SF-03", "statement": "No hardware has been built; the Earth twin exists only as drawings.", "check": {"type": "empty_records", "file": "projects/mars-to-table/hardware_built.json"}},
-  {"id": "SF-04", "statement": "28 Earth-twin test procedures (TP-01 to TP-28) are written, each with its pass rule fixed before any run.", "check": {"type": "id_count", "prefix": "TP-", "kind": "TestProcedure", "equals": 28}},
-  {"id": "SF-05", "statement": "Each public release is identified by a generated release record (release.json) checked by the release gate.", "check": {"type": "json_fields", "file": "../site/release.json", "fields": ["release", "drawing_revision", "package_sha256", "catalog_sha256", "latest_experiment"]}},
-  {"id": "SF-06", "statement": "The crop baseline is P10 (DR-87).", "check": {"type": "regex_in_file", "file": "../site/assets/data/decisions.json", "pattern": "DR-87[^}]*P10"}},
-  {"id": "SF-07", "statement": "Every experiment from E-188 on has its decision rule written before it was run and its instrument frozen by hash.", "check": {"type": "experiments_prereg", "from": 188}},
-  {"id": "SF-08", "statement": "Open problems are tracked as numbered open items with owner and status in the public catalog.", "check": {"type": "id_count_min", "prefix": "OI-", "kind": "OpenItems", "min": 1}}
- ]}
+  {
+   "id": "SF-01",
+   "statement": "No Earth-twin test procedure has been run.",
+   "check": {
+    "type": "empty_records",
+    "file": "projects/mars-to-table/tp_runs.json"
+   }
+  },
+  {
+   "id": "SF-02",
+   "statement": "No independent person has reviewed the design; the AI safety gate is not passed (DR-25).",
+   "check": {
+    "type": "empty_records",
+    "file": "projects/mars-to-table/human_reviews.json"
+   }
+  },
+  {
+   "id": "SF-03",
+   "statement": "No hardware has been built; the Earth twin exists only as drawings.",
+   "check": {
+    "type": "empty_records",
+    "file": "projects/mars-to-table/hardware_built.json"
+   }
+  },
+  {
+   "id": "SF-04",
+   "statement": "28 Earth-twin test procedures (TP-01 to TP-28) are written, each with its pass rule fixed before any run.",
+   "check": {
+    "type": "id_count",
+    "prefix": "TP-",
+    "kind": "TestProcedure",
+    "equals": 28
+   }
+  },
+  {
+   "id": "SF-05",
+   "statement": "Each public release is identified by a generated release record (release.json) checked by the release gate.",
+   "check": {
+    "type": "json_fields",
+    "file": "../site/release.json",
+    "fields": [
+     "release",
+     "drawing_revision",
+     "package_sha256",
+     "catalog_sha256",
+     "latest_experiment"
+    ]
+   }
+  },
+  {
+   "id": "SF-06",
+   "statement": "The crop baseline is P10 (DR-87).",
+   "check": {
+    "type": "regex_in_file",
+    "file": "../site/assets/data/decisions.json",
+    "pattern": "DR-87[^}]*P10"
+   }
+  },
+  {
+   "id": "SF-07",
+   "statement": "Every experiment from E-188 on has its decision rule written before it was run and its instrument frozen by hash.",
+   "check": {
+    "type": "experiments_prereg",
+    "from": 188
+   }
+  },
+  {
+   "id": "SF-08",
+   "statement": "Open problems are tracked as numbered open items with owner and status in the public catalog.",
+   "check": {
+    "type": "id_count_min",
+    "prefix": "OI-",
+    "kind": "OpenItems",
+    "min": 1
+   }
+  },
+  {
+   "id": "SF-09",
+   "statement": "The 20 headline public claims carry a maturity level checked against their cited evidence (claims dashboard, E-212, E-219).",
+   "check": {
+    "type": "regex_in_file",
+    "file": "../site/assets/data/claims_dashboard.json",
+    "pattern": "PC-20"
+   }
+  },
+  {
+   "id": "SF-10",
+   "statement": "Every design decision is a numbered decision record with date, basis and who decided (DR-01 onward).",
+   "check": {
+    "type": "id_count_min",
+    "prefix": "DR-",
+    "kind": "Decision",
+    "min": 89
+   }
+  },
+  {
+   "id": "SF-11",
+   "statement": "Experiment scripts, frozen inputs and hash files are kept on Google Drive and the D: drive, not in this repository; the repository holds the reports.",
+   "check": {
+    "type": "regex_in_file",
+    "file": "projects/mars-to-table/config.json",
+    "pattern": "repo_root"
+   }
+  },
+  {
+   "id": "SF-12",
+   "statement": "Superseded statements are struck through and kept, not deleted, across the catalog and site.",
+   "check": {
+    "type": "regex_in_file",
+    "file": "../site/assets/data/catalog.json",
+    "pattern": "~~"
+   }
+  }
+ ]
+}

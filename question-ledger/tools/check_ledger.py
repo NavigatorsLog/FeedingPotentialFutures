@@ -82,7 +82,12 @@ def check_answer(a, qids):
         fx = a.get("fix", "")
         if re.fullmatch(r"OI-\d+", fx or "") and oi_open(fx): e.append("L8 Yes cites an open fix")
         if a.get("maturity") in {"E4", "E5", "E6", "E7"} and not (tp_runs or built): e.append("L8 E4+ claimed but no test run or hardware recorded")
-        if TEST_WORDS.search(basis) and not tp_runs and not re.search(r"\b(not|never|no|un)\w*\s+(been\s+)?(tested|measured|validated|proven)", basis, re.I): e.append("L8 Yes basis claims testing but no test run is recorded")
+        if not tp_runs:
+            for m in TEST_WORDS.finditer(basis):
+                pre = basis[max(0, m.start() - 60):m.start()].lower()
+                if pre[-1:] in ("'", '"') or re.search(r"(^|\s)['\"][^'\"]{0,40}$", pre): continue   # a quoted word is a mention, not a claim
+                if not re.search(r"\b(not|never|no|nothing|none|untested|unmeasured|not yet|neither|nor|before any|until)\b", pre):
+                    e.append("L8 Yes basis claims testing but no test run is recorded"); break
     rv = a.get("review")
     if not rv: e.append("L9 no independent review")
     elif rv.get("reviewer") == a.get("answered_by") or rv.get("reviewer") in cfg["answerers"]: e.append("L9 reviewer is the answerer")

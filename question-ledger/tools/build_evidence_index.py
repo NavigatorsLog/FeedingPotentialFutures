@@ -28,5 +28,9 @@ for m in sorted(set(re.findall(r"\b(PC-\d\d)\b", site_txt))):
     idx[m] = {"kind": "PublicClaim", "h": "present", "where": cfg["site_dir"]}
 for m in sorted(set(re.findall(r"\b(G\d{3})\b", site_txt))):
     idx[m] = {"kind": "HazardGroup", "h": "present", "where": cfg["site_dir"]}
+for f in sorted(glob.glob(os.path.join(os.path.dirname(P) if False else P, "evidence", "*.csv"))):
+    t = open(f, encoding="utf-8").read()
+    for m in sorted(set(re.findall(r"\b(G\d{3})\b", t))):
+        idx.setdefault(m, {"kind": "HazardGroup", "h": "present", "where": os.path.relpath(f, R)})
 json.dump({"n": len(idx), "ids": idx}, open(f"{P}/evidence_index.json", "w"), indent=0, sort_keys=True)
 print("evidence ids", len(idx))
