@@ -18,6 +18,12 @@ for line in open(B, encoding="utf-8"):
     a["fact_values"] = {f: cl.FV[f][1] for f in a.get("facts", []) if f in cl.FV}
     f = f"{P}/answers/{a['qid']}.json"
     d = json.load(open(f)) if os.path.exists(f) else {"qid": a["qid"], "history": []}
+    prev = [h for h in d["history"] if h.get("release") == cl.rel]
+    if prev and prev[0].get("review"):
+        p = prev[0]
+        same = cl.answer_hash(p) == cl.answer_hash(a) and all(p.get("evidence_hashes", {}).get(r) == h for r, h in a["evidence_hashes"].items())
+        if same: a["review"] = p["review"]              # nothing changed: the review still applies
+        else: a["review_voided"] = {"date": a["date"], "why": "answer or its pinned evidence changed after review", "old_review": p["review"]}
     d["history"] = [h for h in d["history"] if h.get("release") != cl.rel] + [a]
     json.dump(d, open(f, "w"), indent=1, ensure_ascii=False); n += 1
 print("recorded", n, "answers for", cl.rel)

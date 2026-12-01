@@ -20,3 +20,6 @@ def emit(path):
     with open(path, "w", encoding="utf-8") as f:
         for a in OUT: f.write(json.dumps(a, ensure_ascii=False) + "\n")
     print(len(OUT), "answers written to", path)
+def NEG_OK(q, basis, ev, mat="E2", reopen="If a case of the problem this question asks about is found."):
+    """For a question asking whether a problem exists (ledger/polarity.json): answer No, with Yes-style fields."""
+    OUT.append(dict(qid=q, answer="No", basis=basis, evidence=list(ev), facts=[], maturity=mat, reopen_if=reopen))

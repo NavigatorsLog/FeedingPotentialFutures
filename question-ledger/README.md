@@ -9,8 +9,8 @@ AI safety gate not passed; human review required (DR-25).
 | Path | What it is |
 |---|---|
 | `sources/` | The review texts the questions came from (ChatGPT and Gemini reviews, Drive notes) |
-| `ledger/questions.jsonl` | Every question, with its source line and the headings it sat under, so it can be answered in context. 3,239 from the sources after removing repeats, plus the 37 R-05 core questions |
-| `ledger/answer_fields.jsonl` | The 23 "If YES / If NO" prompts from the source checklist. They are not separate questions; they became the fields of every answer |
+| `ledger/questions.jsonl` | Every question, with its source line and the headings it sat under, so it can be answered in context. 3,172 from the sources after removing repeats and moving answer-record prompts to answer fields, plus the 37 R-05 core questions (3,209 in all). IDs never change; retired IDs are in ledger/retired_ids.json |
+| `ledger/answer_fields.jsonl` | The 90 "If YES / If NO", diagnostic-record and investigation-record prompts from the source checklists. They are not separate questions; they became the fields of every answer |
 | `projects/<name>/answers/` | One file per question. Each holds the full history: one answer per release, never overwritten |
 | `projects/<name>/facts.json` | Standing facts many answers rest on (for example "no Earth-twin test has run"), each with a machine check |
 | `projects/<name>/tp_runs.json`, `human_reviews.json`, `hardware_built.json` | Records of real events. Empty lists are statements of fact |
@@ -42,3 +42,11 @@ When a project moves to a new release, every question needs an answer for that r
 ## Using it for a new project
 
 Copy `projects/mars-to-table/` to `projects/<new>/`, point `config.json` at the new project's catalog and records, empty the answers, and run the check. It will fail with every question unanswered, which is the honest starting point.
+
+## Notes added 2026-12-01
+- Standing facts are FACT-nn (renamed from SF-nn, which the drawings use for safety functions). Review hashes are computed on the original names, so earlier reviews stay valid.
+- `ledger/polarity.json` lists questions that ask whether a problem exists; for those, No is the satisfied answer and needs the Yes fields.
+- Files under `site/` are living registers pinned to the release, not to a hash; cite a specific ID when an answer rests on one record.
+- `tools/carry_forward.py` moves answers to a new release only where every pinned record and fact is unchanged; reviews carry with them. Anything whose evidence moved must be answered again.
+- Re-recording an answer keeps its review only if the answer and its pinned evidence are unchanged; otherwise the review is voided and recorded as such.
+- Status page: site/ledger.html, rebuilt by `tools/report.py`.

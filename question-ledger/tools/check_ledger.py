@@ -38,6 +38,10 @@ def fact_value(f):
         rows = [r for r in cat["Experiments"]["rows"] if int(r[0][2:]) >= c["from"]]
         bad = [r[0] for r in rows if not (r[2].strip() and r[3].strip())]
         return (not bad, "ok" if not bad else ",".join(bad))
+    if t == "decisions_have_decider":
+        D = json.load(open(os.path.join(R, cfg["decisions"])))
+        bad = [x["id"] for x in D if not (x.get("decided_by") or re.search(r"[Dd]ecided by|Christopher", x["text"]))]
+        return (not bad, "ok" if not bad else ",".join(bad))
     raise ValueError(t)
 FACTS = {f["id"]: f for f in json.load(open(f"{P}/facts.json"))["facts"]}
 FV = {k: fact_value(f) for k, f in FACTS.items()}
@@ -47,8 +51,11 @@ def ev_hash(ref):
     if ref in EV: return EV[ref]["h"]
     p = os.path.join(R, ref)
     return H(open(p, encoding="utf-8", errors="replace").read()) if os.path.isfile(p) else None
+NEG = set(json.load(open("ledger/polarity.json"))["negative"]) if os.path.exists("ledger/polarity.json") else set()
 def check_answer(a, qids):
-    e = []
+    e = []; orig = a
+    if a.get("qid") in NEG and a.get("answer") in ("Yes", "No"):   # a 'No' to a problem question is the satisfied answer
+        a = dict(a, answer={"Yes": "No", "No": "Yes"}[a["answer"]])
     if a.get("qid") not in qids: e.append("L1 unknown question id")
     ans = a.get("answer")
     if ans not in ("Yes", "No", "N/A"): e.append("L2 answer must be Yes, No or N/A")
@@ -92,9 +99,11 @@ def check_answer(a, qids):
     if not rv: e.append("L9 no independent review")
     elif rv.get("reviewer") == a.get("answered_by") or rv.get("reviewer") in cfg["answerers"]: e.append("L9 reviewer is the answerer")
     elif rv.get("verdict") != "agree": e.append(f"L9 review verdict {rv.get('verdict')}")
-    elif rv.get("answer_hash") != answer_hash(a): e.append("L9 answer changed after review")
+    elif rv.get("answer_hash") != answer_hash(dict(orig, release=orig.get("carried_from") or orig.get("release"))): e.append("L9 answer changed after review")
     return e
-def answer_hash(a): return H(json.dumps({k: a.get(k) for k in ("qid", "release", "answer", "basis", "evidence", "facts", "maturity", "codes", "stage", "fix", "reopen_if")}, sort_keys=True, ensure_ascii=False))
+def _canon(k, v):   # standing facts were renamed SF-nn -> FACT-nn on 2026-12-01 (SF- is also the drawings' safety-function prefix); hash the canonical name
+    return [re.sub(r"^FACT-(\d+)$", r"SF-\1", x) for x in v] if k == "facts" and v else v   # hash in the original SF- form so earlier reviews stay valid
+def answer_hash(a): return H(json.dumps({k: _canon(k, a.get(k)) for k in ("qid", "release", "answer", "basis", "evidence", "facts", "maturity", "codes", "stage", "fix", "reopen_if")}, sort_keys=True, ensure_ascii=False))
 def current(files):
     out = {}
     for f in files:

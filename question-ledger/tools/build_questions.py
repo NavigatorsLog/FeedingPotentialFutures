@@ -61,7 +61,7 @@ for r in Q:
         if t and u and len(t & u) / len(t | u) >= 0.6 and p["kind"] == r["kind"]: hit = p; break
     if hit: hit["also_at"].append(f'{r["src"]}:{r["line"]}'); hit.setdefault("variants", []).append(r["q"])
     else: r["_t"] = t; kept.append(r)
-META = re.compile(r"follow-up for every answer|When the answer is (Yes|No)|deepening record|Additional (Yes|No) questions|corrective record|Required answer record|^If YES$|^If NO$|^[A-D]\. If (Yes|No)$|^D\. Digital investigation$|^A\. Evidence and reasoning$", re.I)
+META = re.compile(r"follow-up for every answer|When the answer is (Yes|No)|deepening record|Additional (Yes|No) questions|corrective record|Required answer record|^If YES$|^If NO$|^[A-D]\\. If (Yes|No)$|^D\\. Digital investigation$|^A\\. Evidence and reasoning$|^Investigation identification$|^Engineering question$|^Verification and validation$|^Decision$|^GUIDING PRINCIPLE$|Required diagnostic record", re.I)
 for r in kept:
     if any(META.search(h) for h in r["headings"][-2:]): r["kind"] = "answer_field"
 qs = [r for r in kept if r["kind"] == "question"]; fs = [r for r in kept if r["kind"] == "answer_field"]
@@ -73,8 +73,10 @@ try:
         o = json.loads(l)
         if o["id"].startswith("Q-"): old[(o["src"], o["line"])] = o["id"]
 except FileNotFoundError: pass
-used = set(old.values()); nxt = max([int(i[2:]) for i in used] or [0]) + 1
-retired = sorted(used - {old.get((r["src"], r["line"])) for r in qs})
+try: prev_retired = set(json.load(open("ledger/retired_ids.json"))["retired"])
+except FileNotFoundError: prev_retired = set()
+used = set(old.values()); nxt = max([int(i[2:]) for i in used | prev_retired] or [0]) + 1
+retired = sorted(prev_retired | (used - {old.get((r["src"], r["line"])) for r in qs}))
 json.dump({"note": "IDs issued earlier whose line is no longer a question (for example reclassified as an answer-record field). Never reissued.", "retired": retired}, open("ledger/retired_ids.json", "w"), indent=1)
 with open("ledger/questions.jsonl", "w", encoding="utf-8") as f:
     for r in qs:
