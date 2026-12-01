@@ -61,9 +61,9 @@ for r in Q:
         if t and u and len(t & u) / len(t | u) >= 0.6 and p["kind"] == r["kind"]: hit = p; break
     if hit: hit["also_at"].append(f'{r["src"]}:{r["line"]}'); hit.setdefault("variants", []).append(r["q"])
     else: r["_t"] = t; kept.append(r)
-META = re.compile(r"follow-up for every answer|When the answer is (Yes|No)|deepening record|Additional (Yes|No) questions|corrective record|Required answer record|^If YES$|^If NO$|^[A-D]\\. If (Yes|No)$|^D\\. Digital investigation$|^A\\. Evidence and reasoning$|^Investigation identification$|^Engineering question$|^Verification and validation$|^Decision$|^GUIDING PRINCIPLE$|Required diagnostic record", re.I)
+META = re.compile(r"follow-up for every answer|When the answer is (Yes|No)|deepening record|Additional (Yes|No) questions|corrective record|Required answer record|^If YES$|^If NO$|^[A-D]\. If (Yes|No)$|^D\. Digital investigation$|^A\. Evidence and reasoning$|^Investigation identification$|^Engineering question$|^Verification and validation$|^Decision$|^GUIDING PRINCIPLE$|Required diagnostic record|Required redesign decision record|^Worksheet [A-Z]|^FieldEntry|^Root cause$|^Failure boundary$|^Model uncertainty$|^Finding$", re.I)
 for r in kept:
-    if any(META.search(h) for h in r["headings"][-2:]): r["kind"] = "answer_field"
+    if any(META.search(h) for h in r["headings"][-2:]) or any(re.match(r"^Worksheet [A-Z]", h) for h in r["headings"]): r["kind"] = "answer_field"
 qs = [r for r in kept if r["kind"] == "question"]; fs = [r for r in kept if r["kind"] == "answer_field"]
 # Question IDs never change once issued: reuse the ID of a question already in the ledger (same source and line),
 # give new questions the next free number, and keep retired IDs in ledger/retired_ids.json.

@@ -15,7 +15,7 @@ for f in sorted(glob.glob(f"{P}/answers/*.json")):
     old = [h for h in hist if h["release"] == FROM]
     if not old: continue
     a = old[0]
-    ok = all(cl.ev_hash(r) == h for r, h in a.get("evidence_hashes", {}).items()) and all(cl.FV.get(k, (None, None))[1] == v or cl.FV.get(k.replace("SF-", "FACT-"), (None, None))[1] == v for k, v in a.get("fact_values", {}).items())
+    ok = all(cl.ev_hash(r) == h or any(r.startswith(p) for p in cl.cfg.get("living_prefixes", [])) for r, h in a.get("evidence_hashes", {}).items()) and all(cl.FV.get(k, (None, None))[1] == v or cl.FV.get(k.replace("SF-", "FACT-"), (None, None))[1] == v for k, v in a.get("fact_values", {}).items())
     if not ok: s += 1; stale.append(a["qid"]); continue
     n = dict(a); n["release"] = cl.rel; n["carried_from"] = a.get("carried_from") or FROM; n["carried_on"] = datetime.date.today().isoformat()
     if not a.get("carried_from"): n["carried_from"] = FROM

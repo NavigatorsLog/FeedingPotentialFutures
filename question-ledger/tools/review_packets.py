@@ -14,6 +14,7 @@ for f in sorted(glob.glob(f"{P}/answers/*.json")):
     for a in d["history"]:
         if a["release"] == rel and not a.get("review"): todo.append(a)
 rng = random.Random(SEED); rng.shuffle(todo)
+START = len(glob.glob(f"{P}/reviews/packets/P*.json"))
 os.makedirs(f"{P}/reviews/packets", exist_ok=True)
 keys = {}
 for n in range(0, len(todo), SIZE):
@@ -28,10 +29,12 @@ for n in range(0, len(todo), SIZE):
                       "basis": ("The record shows this is satisfied for the current design." if flip == "Yes" else "The record does not address this at all."),
                       "evidence": a.get("evidence", []), "facts": [], "maturity": "E3" if flip == "Yes" else None, "codes": [] if flip == "Yes" else ["MI"], "fix": None, "_real": False})
     rng.shuffle(items)
-    pk = f"P{n // SIZE + 1:03d}"
+    pk = f"P{n // SIZE + 1 + START:03d}"
     for i, it in enumerate(items, 1): it["item"] = f"{pk}-{i:03d}"
     keys[pk] = {it["item"]: ("real" if it["_real"] else "decoy") for it in items}
     json.dump({"packet": pk, "release": rel, "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix.", "items": [{k: v for k, v in it.items() if k != "_real"} for it in items]}, open(f"{P}/reviews/packets/{pk}.json", "w"), indent=1, ensure_ascii=False)
 KD = os.environ.get("LEDGER_KEYS", f"{P}/reviews"); os.makedirs(KD, exist_ok=True)
-json.dump(keys, open(f"{KD}/packet_keys_{rel}.json", "w"), indent=1)   # kept outside the repository until the review is imported
+kf = f"{KD}/packet_keys_{rel}.json"
+old = json.load(open(kf)) if os.path.exists(kf) else {}
+old.update(keys); json.dump(old, open(kf, "w"), indent=1)   # kept outside the repository until the review is imported
 print("packets", len(keys), "items", sum(len(v) for v in keys.values()))

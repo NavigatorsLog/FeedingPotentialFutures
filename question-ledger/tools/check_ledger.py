@@ -81,6 +81,7 @@ def check_answer(a, qids):
         elif not FV[f][0]: e.append(f"L7 fact no longer holds: {f}")
     stale = False
     for ref, h in a.get("evidence_hashes", {}).items():
+        if any(ref.startswith(p) for p in cfg.get("living_prefixes", [])): continue   # living registers are pinned to the release
         if ev_hash(ref) != h: stale = True
     for f, v in a.get("fact_values", {}).items():
         if f in FV and FV[f][1] != v: stale = True
