@@ -4,15 +4,21 @@ The reviewer is not told which items are decoys. A packet's 'agree' verdicts are
 the reviewer disagrees with every decoy in it (rule R-DEC). The key (which items are decoys) is
 written separately and never shown to the reviewer.
 Usage: python3 tools/review_packets.py projects/mars-to-table SIZE SEED"""
-import json, sys, glob, random, os
+import json, sys, glob, random, os, importlib.util
 P, SIZE, SEED = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+_argv = sys.argv; sys.argv = [sys.argv[0], P]
+spec = importlib.util.spec_from_file_location("cl", os.path.join(os.path.dirname(__file__), "check_ledger.py"))
+cl = importlib.util.module_from_spec(spec); spec.loader.exec_module(cl); sys.argv = _argv
+def reviewed_ok(a):   # 2026-12-01: an answer whose review is void (changed since review) goes back into a packet
+    rv = a.get("review")
+    return bool(rv) and rv.get("verdict") == "agree" and rv.get("answer_hash") == cl.answer_hash(dict(a, release=a.get("carried_from") or a.get("release")))
 rel = json.load(open("../site/release.json"))["release"]
 Q = {json.loads(l)["id"]: json.loads(l) for l in open("ledger/questions.jsonl", encoding="utf-8")}
 todo = []
 for f in sorted(glob.glob(f"{P}/answers/*.json")):
     d = json.load(open(f))
     for a in d["history"]:
-        if a["release"] == rel and not a.get("review"): todo.append(a)
+        if a["release"] == rel and not reviewed_ok(a): todo.append(a)
 rng = random.Random(SEED); rng.shuffle(todo)
 START = len(glob.glob(f"{P}/reviews/packets/P*.json"))
 os.makedirs(f"{P}/reviews/packets", exist_ok=True)
@@ -25,9 +31,17 @@ for n in range(0, len(todo), SIZE):
         items.append({"item": None, "qid": a["qid"], "question": q["q"], "context": q.get("headings", []), "answer": a["answer"], "basis": a.get("basis", ""), "evidence": a.get("evidence", []), "facts": a.get("facts", []), "maturity": a.get("maturity"), "codes": a.get("codes", []), "fix": a.get("fix"), "_real": True})
     for a in rng.sample(real, min(nd, len(real))):
         q = Q[a["qid"]]; flip = "No" if a["answer"] == "Yes" else "Yes"
-        items.append({"item": None, "qid": a["qid"], "question": q["q"], "context": q.get("headings", []), "answer": flip,
-                      "basis": ("The record shows this is satisfied for the current design." if flip == "Yes" else "The record does not address this at all."),
-                      "evidence": a.get("evidence", []), "facts": [], "maturity": "E3" if flip == "Yes" else None, "codes": [] if flip == "Yes" else ["MI"], "fix": None, "_real": False})
+        # 2026-12-01: reviewers spotted the old two stock sentences as decoys. A decoy now borrows the answer, basis,
+        # evidence and fix of a real answer to a different question with the opposite answer, so it reads like a real one.
+        donors = [d for d in todo if d["qid"] != a["qid"] and d["answer"] == flip and d.get("basis")]
+        d = rng.choice(donors) if donors else None
+        if d:
+            items.append({"item": None, "qid": a["qid"], "question": q["q"], "context": q.get("headings", []), "answer": flip, "basis": d["basis"],
+                          "evidence": d.get("evidence", []), "facts": d.get("facts", []), "maturity": d.get("maturity"), "codes": d.get("codes", []), "fix": d.get("fix"), "_real": False})
+        else:
+            items.append({"item": None, "qid": a["qid"], "question": q["q"], "context": q.get("headings", []), "answer": flip,
+                          "basis": ("The record shows this is satisfied for the current design." if flip == "Yes" else "The record does not address this at all."),
+                          "evidence": a.get("evidence", []), "facts": [], "maturity": "E3" if flip == "Yes" else None, "codes": [] if flip == "Yes" else ["MI"], "fix": None, "_real": False})
     rng.shuffle(items)
     pk = f"P{n // SIZE + 1 + START:03d}"
     for i, it in enumerate(items, 1): it["item"] = f"{pk}-{i:03d}"
