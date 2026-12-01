@@ -50,3 +50,12 @@ Copy `projects/mars-to-table/` to `projects/<new>/`, point `config.json` at the 
 - `tools/carry_forward.py` moves answers to a new release only where every pinned record and fact is unchanged; reviews carry with them. Anything whose evidence moved must be answered again.
 - Re-recording an answer keeps its review only if the answer and its pinned evidence are unchanged; otherwise the review is voided and recorded as such.
 - Status page: site/ledger.html, rebuilt by `tools/report.py`.
+
+## Notes added 2026-12-01 (after review packets P005 to P018)
+- **Evidence maturity scale used by the answerer [CL]:** E0 assertion; E1 a written record or plan exists; E2 one desk analysis (catalog maturity 1); E3 a desk result repeated or recomputed (catalog maturity 2 or more); E4 component test; E5 integrated test; E6 qualified; E7 in operation. E4 and above need a recorded test run or build (rule L8).
+- **Process questions and performance questions [CL]:** a question asking whether something was evaluated, documented or compared can be a Yes on a desk record that does it, at E2 or E3. A question asking whether the design performs, is validated or is safe cannot be a Yes on a model alone. A partial result is a No with the remainder named; a few examples are not a process.
+- **Open-form questions [CL]:** a question that starts with which, what, who or how is read as "can the project answer this for the items it applies to?", and the answer gives the project's answer in its basis.
+- **Before writing "not analysed" or "none exists", search the catalog.** Reviewers found many such answers false (short circuits E-153, buckling E-094, freezing E-195 and E-196, depressurization E-084, aging E-066). The corrections are batches b011_fix and b012_fix.
+- **Counting rule for test procedures (E-222):** 35 written (TP-01 to TP-28 and P1 to P7), plus the six Earth-twin failure tests T1 to T6.
+- **Evidence files kept as received:** `evidence/ConOps_v1_1.html` and `evidence/Moon_load_shed_plan_v8.md` carry P9-era figures. On the P10 crops the one-unit-out light is about 84% with robots paused and 81 to 83% with them on, two out 48.8%, one left 13.5% with the reserve lasting about 157 days against the 171.2-day gap (E-216, E-220). Cite E-216 for current values.
+- `tools/import_reviews.py` now refuses to attach an agree verdict to an answer that changed after its packet was cut, and hashes carried answers the way the checker does.
