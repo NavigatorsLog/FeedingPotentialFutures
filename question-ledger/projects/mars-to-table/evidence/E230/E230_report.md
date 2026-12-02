@@ -1,4 +1,6 @@
-# E-230: P10 restatement of the Moon and Mars mass totals (OI-270, step 1)
+**SUPERSEDED by E-231 (2026-12-02):** this run started from an old chain (E-157 instead of E-181) and charged the extra P10 power twice; corrected totals Moon 204.8 t, Mars 213.4 t.
+
+# ~~E-230: P10 restatement~~ E-230: P10 restatement of the Moon and Mars mass totals (OI-270, step 1)
 
 AI safety gate not passed; human review required (DR-25). 2026-12-02. Desk restatement, maturity 1.
 
