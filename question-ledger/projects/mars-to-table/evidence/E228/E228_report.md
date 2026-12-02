@@ -38,3 +38,11 @@ AI safety gate not passed; human review required (DR-25). 2026-12-01. Desk analy
 **What it means for the design [CL].** A one-month slip is absorbed at full power or with one reactor out. With two reactors down a slip of more than 54 days empties the reserve, and with one or none left almost any slip does. In those states the DR-52 extra flight is not optional, and it must be called early: by day 117 to 107 of the outage, which leaves only weeks if the failure happens late in a gap.
 
 **Limits.** Failure on day 0 only (a failure later in the gap leaves less time to call the flight); the Earth stock per shift is assumed exactly sized to the gap, and any margin adds day for day to the tolerated delay; E-220's harvest-lag model is the optimistic one (the no-lag view, E-216, gives one left 157 days, so under it even an on-time flight is short); the light-yield rule is untested (TP-26, OI-280); Mars has no resupply plan in the record, so nothing here covers Mars.
+
+## Review notes (post hoc, after blind review P075, 2026-12-01)
+
+These were found by the reviewer and checked afterwards with e228_posthoc_review.py (posthoc_review_E228.json). They are disclosed additions, not part of the frozen run.
+- **One reactor out runs a little worse than reported.** The frozen run used the robots-paused light (84%); plan v8 and DR-78 keep the harvest robots on (80.8%). With robots on, a flight can be 109 days late, not 116, and the call-by day is 209, not 216.
+- **None left is worse than the harvest-lag model says.** With no light, standing crops die within days (E-220 limits), so the no-lag floor applies: the reserve runs out on day 135 of the gap, 36 days before an on-time flight. In that state the extra flight is needed even with no delay, and must be called by about day 63 of the outage.
+- **The decoy proves less than claimed.** With the Earth-half draw off, full power has no shortfall at all, so the reserve cannot fall whatever the code does. The two real checks are C1 (reproducing E-220) and C2 (the hand calculation).
+- **Still open under OI-306:** crop failure combined with a late flight, failure later in the gap, the Earth stock margin per shift, and a Mars resupply plan.

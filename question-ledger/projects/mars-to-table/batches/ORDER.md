@@ -24,3 +24,4 @@ b030_fix: release E-226: corrections after review packets P067 to P071 (66), Q-2
 b031_fix: release E-227: corrections after review packets P072 and P073 (11).
 b032_e228: release E-228: four answers updated with E-228 (late Moon flights).
 b033_oi199: Q-0247 restated after the OI-199 re-check.
+b034_e228_review: four answers restated after E-228 post hoc review notes.
