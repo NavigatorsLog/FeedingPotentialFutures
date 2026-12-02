@@ -20,7 +20,7 @@ for it in pkt["items"]:
         f = f"{P}/answers/{it['qid']}.json"; d = json.load(open(f))
         same = lambda a: all((a.get(k) or None) == (it.get(k) or None) for k in ("answer", "basis", "evidence", "maturity", "fix"))
         for a in d["history"]:
-            if a["release"] == pkt["release"]:
+            if a["release"] == pkt["release"] or (a.get("carried_from") and a["release"] > pkt["release"] and same(a)):   # also the carried copy in a later release (same content)
                 if not same(a):   # the answer was changed after the packet was cut: the reviewer never saw this version
                     log.setdefault("skipped_changed", []).append(it["qid"]); continue
                 a["review"] = {"reviewer": who, "verdict": "agree", "reason": vd.get("reason", ""), "date": log["date"], "packet": PK,

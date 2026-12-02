@@ -17,3 +17,6 @@ b022
 b023_fix (corrections after P019-P023, P034-P038)
 b024_fix (corrections after P024-P033)
 b025_e223_reconfirm.jsonl (generated): 32 answers re-confirmed for release E-223 after their cited records were struck or corrected; content checked unchanged.
+b026_fix: corrections after review packets P039 to P045 and P060 to P066 (122 answers; Q-1681 and Q-1703 reconfirmed after the CQ-04 text fix), plus E-224.
+b027_fix: corrections after review packets P053 to P059 (75 answers).
+b029_e225: release E-225 restatements after DR-90 (Moon in days), plus three reconfirmed.

@@ -1,0 +1,63 @@
+<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow"><meta charset=utf-8><title>E-224 report</title><style>body{font-family:sans-serif;max-width:1000px;margin:2em auto;line-height:1.5}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-224: faults found by ledger review packets P039 to P045 and P060 to P066</h1>
+<p>AI safety gate not passed; human review required (DR-25). 2026-12-01.</p>
+<p><strong>Plain-language summary.</strong> Two blind reviewers checked 936 answers and also reported seven faults on the site and in the records. I checked each against the record, fixed all seven under strike-through, and ran a checker I had frozen beforehand. After the fixes the checker finds none of the seven. The verdict is PARTIAL, not PASS, because one of the checker's seven controls was badly written: it should have failed on the old record and did not.</p>
+<p><strong>Preregistration.</strong> prereg_E224.md and check_e224.py, hashed in FROZEN_HASHES_E224.txt before the control run. The control ran on the committed repository (git HEAD); the CQ-04 text edit made before the prereg was excluded that way, as the prereg discloses.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Fault</th>
+<th>Control (old record)</th>
+<th>After fixes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S31</td>
+<td>E-020 report: a 3.4 to 5.1 m3 bioreactor "recovers most nutrients" (desk result)</td>
+<td>flagged</td>
+<td>clear: "<s>recovers</s> is modelled to recover"</td>
+</tr>
+<tr>
+<td>S32</td>
+<td>Drawings page: Starship fit "about 0.15 m to spare" with no desk-analysis label</td>
+<td>flagged</td>
+<td>clear: "(E-198, desk analysis, post hoc)"</td>
+</tr>
+<tr>
+<td>S33</td>
+<td>TP-V7 page: "three can run" after the batch 6 index says four</td>
+<td>flagged</td>
+<td>clear: <s>three</s> four, adding the TP-28 code design</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>Ledger README status cites release E-222; release.json is E-223</td>
+<td>failed</td>
+<td>true</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>FACT-04 omits TP-28 from procedures awaiting desk work</td>
+<td><strong>true (control did not fire)</strong></td>
+<td>true</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>Closed OI-118 says "fire suppression still HOLD 52"; HOLD 52 was the emergency loop fluid</td>
+<td>failed</td>
+<td>true (struck with note)</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>CQ-04 states "500 days on the Moon"; DR-28 says 500 sols</td>
+<td>failed</td>
+<td>true (struck)</td>
+</tr>
+</tbody>
+</table>
+<p>Decoy: a copy of the E-020 report with the phrase inside <code>&lt;s&gt;</code> was not flagged (pass).</p>
+<p><strong>Verdict: PARTIAL.</strong> Rule (c) holds (zero hits, R1 to R4 true). Rule (a) fails for R2: the check looked for the string "TP-28" anywhere in FACT-04, and the old statement already contained "TP-01 to TP-28". The fault was real (FACT-04 named only TP-09, P4 and part of P3) and is fixed, but this checker could not tell. Not rerun with a corrected check [CL]: the fix is plain text and is shown above.</p>
+<p><strong>Not changed [CL].</strong> evidence/Earth_twin_test_procedures_v7.md keeps its frozen v7 text (64 answers cite its hash). Its "three can run" line and the TP-26 P9 light treatments (91.1, 53.7 and 16.3%; P10 is about 84, 48.8 and 13.5%, E-216) go into procedures v8 (OI-268). The live TP-V7 page carries both corrections.</p>
+<p><strong>Answers.</strong> 122 disputed answers corrected in batch b026_fix after each reviewer point was checked. Lessons: TP-24 does state what a bad result changes (all 35 procedures do); E-196's 24.8 and 371 min are half the room's cool-down time (49.6 and 742 min); E-203 and DR-81 cover the digester outage; E-178 K3, E-180 K5 and E-202 K3 check whole-bus restart; DFR-Gn fail-on outputs and SIS-01 keep essential functions running without the controller; amino acids are not modelled (E-024); E-193's closure check was tautological.</p>
+<p><strong>Still open from the same reviews, for E-225.</strong> Site footer says desk levels 4 and 5 "may be called validated" (conflicts with OI-272); answers still citing release E-222 (CQ-01); E-217 vapour wording; OI-99 leak-detection scope.</p></body></html>

@@ -4,7 +4,11 @@ Every project is held to every question. Each question gets one current answer p
 
 AI safety gate not passed; human review required (DR-25).
 
-**Status (release 2026-12-01-RevDZ-E-222):** all 3,151 questions answered (960 Yes, 2,034 No, 157 N/A). The check still fails, as intended, until every answer has passed blind review; see site/ledger.html for the live count.
+**Status (release 2026-12-01-RevDZ-E-225):** all 3,151 questions answered (875 Yes, 2,146 No, 130 N/A); 2,856 have passed blind review and 295 corrected answers are in review packets P067 to P071. Blind reviewers have caught 364 of 365 planted wrong answers (P027 rejected for its one miss). The check still fails, as intended, until every answer has passed blind review; see site/ledger.html for the live count.
+
+~~**Status (release 2026-12-01-RevDZ-E-223):** all 3,151 questions answered; review rounds P039 to P066 under way (E-224 corrected the release cited here). The check still fails, as intended, until every answer has passed blind review; see site/ledger.html for the live count.~~
+
+~~**Status (release 2026-12-01-RevDZ-E-222):** all 3,151 questions answered (960 Yes, 2,034 No, 157 N/A). The check still fails, as intended, until every answer has passed blind review; see site/ledger.html for the live count.~~
 
 ## What is in here
 
@@ -63,3 +67,9 @@ Copy `projects/mars-to-table/` to `projects/<new>/`, point `config.json` at the 
 - `tools/import_reviews.py` now refuses to attach an agree verdict to an answer that changed after its packet was cut, and hashes carried answers the way the checker does.
 - **Harder decoys (from packet P019):** reviewers spotted the old two stock decoy sentences. A decoy now borrows the answer, basis, evidence and fix of a real answer to a different question with the opposite answer, so it reads like a real one. Answers whose review was voided go back into packets.
 - **Problem questions not yet analysed [CL]:** for a question that asks whether a problem exists (polarity.json), a risk that has not been analysed is answered Yes ("not ruled out") with a code and a fix, because a No there would claim the problem is absent without evidence.
+
+## Notes added 2026-12-01 (evening)
+
+- Import fix: a review is now also stamped on the carried copy of an unchanged answer in a later release. Before this, packets imported after a carry-forward (P046 to P059) were recorded only on the older release, so 729 agreements did not count until re-imported.
+- Stay lengths (DR-90): Mars 500 sols (513.75 days), the NASA challenge length; Moon the same 513.75 days, written in Earth days and never in sols; the Earth twin runs by test campaign. CQ-04's text was corrected under strike-through (E-224, E-225).
+- Lessons from P039 to P066: name partial work instead of writing "not analysed"; a performance question is not Yes on a desk model; check that the fix OI covers the gap (OI-296 is reserve rebuilding only; OI-264 is the residue carbon loop only).
