@@ -1,0 +1,7 @@
+"""Release E-229 (2026-12-02): answers restated after DR-91 (30-day Earth food margin on each Moon flight) and the P077 review note (robots-on figures)."""
+from helpers import *
+OPEN = "Read as: can the project answer this for the items it applies to? [CL]"
+N("Q-2236","Resupply delay is modelled for the Moon day by day, alone (E-228) and with crop loss, later failures and an Earth food margin (E-229), and a 30-day margin on each Moon flight is decided (DR-91); Mars has no resupply plan in the record.",["MI"],"OI-306",["E-228","E-229","DR-91"])
+N("Q-1992",OPEN+" For the Moon, yes (E-228, E-229, robots on: a one-month slip is absorbed at full power or one reactor out even with a crop lost; with two out a slip over 26 to 50 days, or with one left over 1 to 15 days, empties the reserve; DR-91's 30-day margin adds up to 30 days); for Mars no resupply plan exists to analyse.",["MI"],"OI-306",["E-228","E-229","DR-91"])
+Y("Q-0247","Logistics assumptions are documented: crew and food flights every 171.2 days carrying the Earth half for the gap plus a 30-day margin (DR-91), and an extra flight on need whose 72-day lead is the best documented case, not a confirmed service (DR-52; OI-199 re-check 2026-12-01 found no launch-on-need service).",["DR-52","DR-91","OI-199",EVD+"Moon_load_shed_plan_v8.md"],"E2","If a later release or review shows the cited record is wrong or incomplete.")
+emit("b036_dr91.jsonl")

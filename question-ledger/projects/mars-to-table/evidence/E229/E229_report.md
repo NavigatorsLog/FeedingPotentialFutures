@@ -53,12 +53,20 @@ AI safety gate not passed; human review required (DR-25). 2026-12-02. Desk analy
 - Wheat loss with one reactor out under 60 days: wrong (69).
 - Wheat loss with one left short even on time: wrong, but only just (1 day).
 - A later failure tolerates more: right.
-- About one day of tolerance per margin day: right at full power, less once reactors are down. With none left the reserve empties from the crop shortfall alone, so the margin stops helping after 13 days.
+- About one day of tolerance per margin day: right at full power, ~~less once reactors are down~~ less once reactors are down (a 30-day margin adds 30 days at full power, 24 with one out, 18 with two out, 14 with one left). With none left the reserve empties from the crop shortfall alone, so the margin stops helping after 13 days.
 
-**What it means for the design [CL].** Day 0 is the worst time for a failure, so E-228's figures stand as the planning case. A crop loss on top of a reactor failure roughly halves the slack. A 30-day Earth food margin per flight would cost about 369 kg per flight (30 days at 12.29 kg/d). It would raise the one-reactor-out tolerance from 109 to 133 days and one-left from 15 to 29. Whether to carry it is a design choice for Christopher.
+**What it means for the design [CL].** Day 0 is the worst time for a failure, so ~~E-228's figures stand as the planning case~~ the day-0 robots-on row stands as the planning case: 162, 109, 50 and 15 days (none left is not usable for planning; see Limits). ~~A crop loss on top of a reactor failure roughly halves the slack.~~ A wheat loss on top of a reactor failure cuts the slack by 34% at full power, 37% with one out, 48% with two out and 93% with one left (15 days to 1). A 30-day Earth food margin per flight would cost about 369 kg per flight (30 days at 12.29 kg/d). It would raise the one-reactor-out tolerance from 109 to 133 days and one-left from 15 to 29. Whether to carry it is a design choice for Christopher.
 
 **Limits.**
 - The light-yield rule is untested (TP-26, OI-280).
 - None-left uses the harvest-lag rule, which fails in darkness (E-220), so those figures are optimistic.
 - Crop loss and reactor failure are only tested on the same day.
 - Moon only: Mars has no resupply plan in the record.
+
+## Review notes (after blind review P077, 2026-12-02)
+
+- Wording corrected above under strike-through (planning case, crop-loss effect, margin effect).
+- The decoy proves little: a crop name not on the menu never reaches the crop-loss lines. C1, C2 and C3 carry the result.
+- None-left figures are not for planning: with no light the reserve runs out on day 135 of the gap even with an on-time flight (E-228 review notes).
+- DR-78 gives one-out crop light as about 84 to 88% on the earlier basis; the E-216 P10 tier used here is 80.8%.
+- Decision since this run: DR-91 (Christopher, 2026-12-02) puts a 30-day Earth food margin on each Moon flight (R4 30-day row).
