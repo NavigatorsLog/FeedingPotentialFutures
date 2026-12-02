@@ -22,3 +22,5 @@ b027_fix: corrections after review packets P053 to P059 (75 answers).
 b029_e225: release E-225 restatements after DR-90 (Moon in days), plus three reconfirmed.
 b030_fix: release E-226: corrections after review packets P067 to P071 (66), Q-2922 added to polarity.json, and the 44 answers made STALE by E-226 (41 reconfirmed unchanged from b030_stale_ids.json, Q-0049 and Q-1872 restated).
 b031_fix: release E-227: corrections after review packets P072 and P073 (11).
+b032_e228: release E-228: four answers updated with E-228 (late Moon flights).
+b033_oi199: Q-0247 restated after the OI-199 re-check.
