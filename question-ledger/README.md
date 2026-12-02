@@ -4,7 +4,9 @@ Every project is held to every question. Each question gets one current answer p
 
 AI safety gate not passed; human review required (DR-25).
 
-**Status (release 2026-12-01-RevDZ-E-227):** all 3,151 questions answered; 3,140 have passed blind review and the last 11 (corrected after packets P072 and P073) are in packet P074. Blind reviewers have caught 401 of 402 planted wrong answers (P027 rejected for its one miss). The check still fails, as intended, until every answer has passed blind review; see site/ledger.html for the live count.
+**Status (release 2026-12-01-RevDZ-E-227): the check passes.** All 3,151 questions are answered (873 Yes, 2,149 No, 129 N/A) and every answer has passed independent blind review by AI reviewers in packets P001 to P074, which caught 402 of 403 planted wrong answers (P027 rejected for its one miss and re-reviewed). This is AI review only: human review (DR-25) has not happened. The ledger must be answered again for every new release; answers whose evidence changes go STALE and back into review.
+
+~~**Status (release 2026-12-01-RevDZ-E-227):** all 3,151 questions answered; 3,140 have passed blind review and the last 11 (corrected after packets P072 and P073) are in packet P074. Blind reviewers have caught 401 of 402 planted wrong answers (P027 rejected for its one miss). The check still fails, as intended, until every answer has passed blind review; see site/ledger.html for the live count.~~
 
 ~~**Status (release 2026-12-01-RevDZ-E-226):** all 3,151 questions answered (873 Yes, 2,149 No, 129 N/A); 3,042 have passed blind review and 109 (66 corrected after review, 43 re-answered after E-226 changed their evidence) are in review packets P072 and P073. Blind reviewers have caught 391 of 392 planted wrong answers (P027 rejected for its one miss). The check still fails, as intended, until every answer has passed blind review; see site/ledger.html for the live count.~~
 
@@ -79,3 +81,4 @@ Copy `projects/mars-to-table/` to `projects/<new>/`, point `config.json` at the 
 - Lessons from P039 to P066: name partial work instead of writing "not analysed"; a performance question is not Yes on a desk model; check that the fix OI covers the gap (OI-296 is reserve rebuilding only; OI-264 is the residue carbon loop only).
 - Round P067 to P071 (E-226): new open items OI-300 to OI-305 cover gaps no existing item did (waste beyond residue, stores and consumables, electrical transients and battery derating, hazard register completion, decision records and grow-versus-ship, installation and deployment). Drawn controls checked only by desk and AI review do not make a "can it" Yes.
 - Round P072 and P073 (E-227): OI-199 is the extra-flight lead time (not OI-281 or OI-296); new OI-306 resupply delay and failure cases, OI-307 degradation basis.
+- Final packet P074 (2026-12-01): 11 of 11 corrected answers agreed and the planted answer caught; the check passes for release E-227. Evidence copy Moon_load_shed_plan_v8.md still says one left lasts about 169 days (E-157); cite E-216 (about 157 days).
