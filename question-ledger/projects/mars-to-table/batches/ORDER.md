@@ -46,3 +46,7 @@ b052_e241: release E-241: three answers restated after the last OI-308 slip was 
 b053_fix: release E-241: Q-0388 fix is OI-262 (the open per-room re-sizing); Q-1072 cites E-236 and E-240 (after review P094).
 b054_e243: release E-243: five answers restated after the drain-down nitrogen hazard entry G216 (E-242 VOID, E-243 AGREE) and OI-309.
 b055_fix: release E-243: Q-0777 and Q-1080 fix is OI-303 (OI-266 is the occupancy-hold register; after review P096).
+b056_e244: release E-244: 40 answers moved off OI-266 by the E-244 rule (OI-303, OI-200, new OI-310 safety case, new OI-311 fire and escape); answers and bases unchanged.
+b057_fix: release E-244: Q-2553 basis corrected (water mist is drawn, not a hold) and moved to OI-311; Q-3061 re-answered after the OI-309 link to OI-277.
+b058_fix: release E-244: after P098: Q-1100 stays OI-303 (scope added: recheck statuses on the current revision); Q-1097 basis answers the data question, fix OI-307; Q-3061 fix new OI-312 trace contaminants; Q-1086 basis notes the AI desk review.
+b059_stale: release E-244: Q-0777 and Q-1080 re-confirmed unchanged after OI-303's scope was widened (they cite it).
