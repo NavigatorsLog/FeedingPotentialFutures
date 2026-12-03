@@ -35,3 +35,5 @@ b041_e233: release E-233: seven answers restated after the post-E-181 hardware a
 b042_e234: release E-234: four answers restated after the post hoc subsystem split of the base line (E-234, run VOID).
 b043_e235: release E-235: four answers restated after the independent second look confirmed the base split (E-235).
 b044_fix: release E-235: Q-1810 and Q-1072 corrected after review P085 (only M-01 is split by subsystem).
+b045_e236: release E-236: three answers restated after the P10 lines were split by subsystem (E-236).
+b046_fix: release E-236: Q-1810 and Q-1072 wording corrected after review P087.
