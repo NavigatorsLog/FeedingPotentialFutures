@@ -37,3 +37,5 @@ b043_e235: release E-235: four answers restated after the independent second loo
 b044_fix: release E-235: Q-1810 and Q-1072 corrected after review P085 (only M-01 is split by subsystem).
 b045_e236: release E-236: three answers restated after the P10 lines were split by subsystem (E-236).
 b046_fix: release E-236: Q-1810 and Q-1072 wording corrected after review P087.
+b047_e237: release E-237: Q-1810 to Yes (every in-boundary line has a subsystem, E2); Q-1072 and Q-1365 restated (OI-308 grew).
+b048_fix: release E-237: Q-1810 notes crew time and rounding are accounting lines; Q-1072 cites E-236; Q-1365 names the concrete gaps (after review P089).
