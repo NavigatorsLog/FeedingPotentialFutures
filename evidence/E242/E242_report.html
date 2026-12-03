@@ -1,0 +1,76 @@
+<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow"><meta charset=utf-8><title>E-242 report</title><style>body{font-family:sans-serif;max-width:1000px;margin:2em auto;line-height:1.5}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px}</style></head><body><div><h1>E-242 report: the drain-down nitrogen release as a hazard (DR-92, OI-303)</h1>
+<p>AI safety gate not passed; human review required (DR-25). Desk analysis by Claude [CL], 2026-12-03. <strong>Verdict: VOID</strong> (one control set wrong; see below). The numbers were then confirmed by an independent blind recompute (E-243).</p>
+<h2>Plain-language summary</h2>
+<p>Since DR-92, each drain tank vents its pushing nitrogen into the growth room. The question here: is that only a whole-room number, or a hazard to a person?</p>
+<ul>
+<li><strong>Whole room:</strong> fine. With both half loops of the smallest room vented and no fans, the inspired oxygen falls from 128.1 to 127.6 mmHg. That is above NASA's absolute 122 mmHg floor and still just above its 127 mmHg mild-hypoxia line. In altitude terms, the room goes from about 1,190 m to about 1,220 m.</li>
+<li><strong>At the vent:</strong> not fine. The release happens when the room has lost power, so the fans are off. The gas leaving the vent is close to pure nitrogen. If one half loop's puff stays in a half-sphere around the outlet, the air is:</li>
+<li>below the project's 79 mmHg impairment value within about <strong>0.8 m</strong>;</li>
+<li>below NASA's 122 mmHg floor within about <strong>1.7 m</strong>;</li>
+<li>below 127 mmHg within about <strong>2.9 m</strong>.</li>
+<li><strong>So the register entry is Critical [CL]</strong> (fixed in advance: Critical unless the 79 mmHg zone is under 0.1 m). It is controllable: put the vent outlet where nobody breathes, and give the room a rule for entry after a power loss.</li>
+<li><strong>Something bigger, noted for the habitat:</strong> the cabin as designed (56.5 kPa, 34%) sits only 1.1 mmHg above NASA's mild-hypoxia line. Any gas the food system adds or any oxygen it draws counts against that sliver. Logged as new open item OI-309.</li>
+</ul>
+<h2>What was frozen</h2>
+<p>prereg_E242.md and e242_run.py (FROZEN_HASHES_E242.txt). Inputs: E-196 (0.32 kg N2 per half loop, two per room), E-239 (smallest room 251.4 m3), DR-20 (56.5 kPa, 34%). My assumptions: cabin 295 K; gas leaves at 275 K; the puff mixes as a half-sphere. Yardsticks: NASA-STD-3001 Vol 2 (127 mmHg mild-hypoxia lower limit, Rev B table, SRC-173; 122 mmHg absolute 1-hour floor, OCHMO-TB-003 2023, SRC-172) and this project's 79 mmHg impairment value (C-354, C-356).</p>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1 whole room at or above 122 mmHg</td>
+<td>PASS: 127.60 mmHg (O2 33.866%); also above 127</td>
+</tr>
+<tr>
+<td>R2 lowest starting O2 that still passes R1</td>
+<td>32.51%</td>
+</tr>
+<tr>
+<td>R3 vent zone, one half loop (0.462 m3 of N2)</td>
+<td>below 127 mmHg within 2.95 m; below 122 within 1.67 m; below 79 within 0.83 m</td>
+</tr>
+<tr>
+<td>R4 class</td>
+<td>Critical [CL]</td>
+</tr>
+<tr>
+<td>C1 decoy (1 m3) must fail</td>
+<td>fails, as it should</td>
+</tr>
+<tr>
+<td>C2 reproduce E-239's unrounded 33.866%</td>
+<td>33.8663, pass</td>
+</tr>
+<tr>
+<td>C3 sea-level known answer 149.4 to 149.8 mmHg</td>
+<td><strong>149.37, FAIL</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why VOID:</strong> C3 was my own setting error. NASA's sea-level example (149.7 mmHg) uses 21% oxygen; I wrote the check with 20.95%, which gives 149.37. The physics is unaffected, but the rule says a failed control voids the run, so every number above is post hoc until checked again. E-243 did that check.</p>
+<p>Lesson (third control slip after E-234 and E-238): when a control copies a published known answer, copy the published inputs too.</p>
+<h2>The hazard entry (draft G216, Addendum A1)</h2>
+<ul>
+<li><strong>Hazard:</strong> a person breathes near-pure nitrogen at a drain-tank vent during or just after a drain-down.</li>
+<li><strong>Cause:</strong> a room power loss lets the coolant cool to 2 degC, so FPV-CW-Gn opens and CYL-N2-Gn pushes the water into TK-DB-Gn. About 0.46 m3 of cold nitrogen per half loop then leaves the open tank vent. The fans are off, so it does not mix. Crew are likely to enter that room to recover it.</li>
+<li><strong>Proposed controls [CL]:</strong></li>
+<li>Route each tank vent to an outlet at least 1.7 m from any work or walk position, preferably at the room's return-air inlet above the canopy. Never at head height in an aisle. Not yet drawn (D-321 Detail A).</li>
+<li>Entry rule after a room power loss or drain-down: carry a portable O2 monitor, don't work at the drain tanks alone, and restore ventilation before working there.</li>
+<li>Label each tank and vent.</li>
+<li>TP-13 adds oxygen readings at 0.5, 1 and 2 m from the vent during blow-through. It also watches for coolant spray from the open tank when the gas follows the water out.</li>
+<li>Open question: do the room O2 analyzers (AT-Gn-108, -143, -144) stay powered through a room power loss?</li>
+<li><strong>G210 corrected:</strong> its line "asphyxiation negligible" holds for the whole room only, not at the vent.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>The half-sphere puff is a crude planning model. A real release lasts about a minute and dilutes more. But cold nitrogen (about 2% denser than cabin air at these temperatures) can pool near the floor with no fans. Only a test can settle the zone (TP-13).</li>
+<li>I assumed all 0.32 kg leaves through the vent; some stays in the bottle and loop.</li>
+<li>PIO2 is taken at constant cabin pressure. In a sealed room the pressure rises 0.4%, which slightly offsets the dip. Constant pressure is the conservative reading.</li>
+<li>How long the nitrogen lingers with no fans is not computed.</li>
+<li>These are desk values only, with no test and no human review.</li>
+</ul></div></body></html>

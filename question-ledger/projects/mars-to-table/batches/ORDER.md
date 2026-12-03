@@ -44,3 +44,5 @@ b050_e239: release E-239: Q-1365 and Q-1888 restated after DR-92 (vented drain t
 b051_e240: release E-240: four answers restated after the OI-308 restatement (E-240).
 b052_e241: release E-241: three answers restated after the last OI-308 slip was traced (E-241).
 b053_fix: release E-241: Q-0388 fix is OI-262 (the open per-room re-sizing); Q-1072 cites E-236 and E-240 (after review P094).
+b054_e243: release E-243: five answers restated after the drain-down nitrogen hazard entry G216 (E-242 VOID, E-243 AGREE) and OI-309.
+b055_fix: release E-243: Q-0777 and Q-1080 fix is OI-303 (OI-266 is the occupancy-hold register; after review P096).

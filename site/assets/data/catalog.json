@@ -2662,6 +2662,28 @@
     "Mushroom unit power not traced (0 to 0.03 t inside the range); C2 is arithmetic only; desk values",
     "1",
     "2026-12-03"
+   ],
+   [
+    "E-242",
+    "Drain-down nitrogen release (DR-92) as a hazard: whole room against NASA PIO2 limits, vent zone, register class (OI-303)",
+    "prereg_E242.md, e242_run.py (FROZEN_HASHES_E242.txt); E-196, E-239, DR-20 inputs; NASA-STD-3001 Vol 2 limits (SRC-172, SRC-173)",
+    "R1 whole room, both half loops, no air control, PIO2 >= 122 mmHg (also vs 127); R2 lowest starting O2 that passes; R3 vent-zone radii (half-sphere puff) for 127, 122, 79 mmHg; R4 Critical unless 79 mmHg zone < 0.1 m. C1 decoy 1 m3 must fail; C2 reproduce E-239 unrounded 33.866%; C3 sea-level 149.4 to 149.8 mmHg",
+    "VOID: C3 set with 20.95% O2 where NASA's example uses 21% (149.37). Post hoc numbers: room 128.1 to 127.6 mmHg (O2 33.87%), above 122 and 127; passes from 32.5% start O2; one half loop's 0.46 m3 puff below 79 mmHg within 0.83 m, below 122 within 1.67 m, below 127 within 2.95 m; class Critical [CL]; cabin sits 1.1 mmHg above NASA's mild-hypoxia line (OI-309). Draft hazard G216 with controls; G210 asphyxiation line corrected",
+    "VOID",
+    "Half-sphere puff is a planning model (no-fan pooling possible); all 0.32 kg assumed vented; constant-pressure PIO2 (conservative); linger time not computed; desk only",
+    "1",
+    "2026-12-03"
+   ],
+   [
+    "E-243",
+    "Independent blind recompute of E-242 (drain-down nitrogen)",
+    "prereg_E243.md, agent_prompt_E243.md (inputs and formulas only), compare_E243.py (FROZEN_HASHES_E243.txt)",
+    "R1 AGREE if every figure within 0.5% relative (room O2 within 0.005 point); C1 planted 5% radius error flagged; C2 analyst's sea-level check (21% O2) 149.7 within 0.1",
+    "PASS (AGREE 17 of 17): room 127.60 mmHg; vent zone 0.83 / 1.67 / 2.95 m; C1 flagged; C2 149.73. Analyst noted the sealed-room reading (pressure +0.4%) gives 128.17 mmHg; held pressure kept as conservative",
+    "PASS",
+    "Checks arithmetic, not physics: model and 275 K gas temperature shared; zone size needs TP-13",
+    "2",
+    "2026-12-03"
    ]
   ]
  },
@@ -6741,7 +6763,7 @@
     "OI-303",
     "HAZARD REGISTER COMPLETION (question ledger review, 2026-12-01): assess the 122 Critical groups not assessed at Rev Z; add likelihood scoring to hazards; a startup and shutdown hazard sweep; a systematic search of each optimization for new failure modes",
     "Claude",
-    "Open (question ledger review, 2026-12-01) NOTE 2026-12-03 (DR-92): add the freeze-protection nitrogen release into the growth room (0.64 kg per room event; E-239) to the hazard register."
+    "Open (question ledger review, 2026-12-01) ~~NOTE 2026-12-03 (DR-92): add the freeze-protection nitrogen release into the growth room (0.64 kg per room event; E-239) to the hazard register.~~ PROGRESS 2026-12-03 (E-242 VOID, E-243 AGREE): nitrogen release entered as draft G216 (Critical [CL]): whole room stays within NASA limits (127.6 mmHg); near-pure nitrogen at the vent, below 122 mmHg within about 1.7 m with no fans. Controls proposed: vent outlet 1.7 m from breathing positions or at the return-air inlet (to draw on D-321 Detail A), entry rule after power loss with a portable O2 monitor, labels, TP-13 O2 readings at the vent; open question: are the room O2 analyzers powered through a room power loss? G210's asphyxiation line corrected. Rest of OI-303 still open."
    ],
    [
     "OI-304",
@@ -6772,6 +6794,12 @@
     "MASS CHAIN BOOKKEEPING SLIPS (E-235): (1) DR-44 vessel step removes 11.64 t of room-volume charge (1,270 m3) where the base held 11.23 t (1,226 m3), about 0.41 t understated; (2) DR-61 removes the power charge on 272.7 kW including 4.9 kW of commons load the base power line never carried, while the galley power charge stays in the kitchen line; (3) E-167 and E-169 charge fan power at the power factor after DR-61 (possible 0.05 t Moon, 0.06 t Mars double count). Net well under 0.5 t; E-237 adds (4) E-233's per-kW power charges on the ethylene filters and dryer (0.01 to 0.14 t Moon) may double count against the fixed fleet; (5) E-231's P10 power-share removal scales a charge built on 272.7 kW including commons load (same cause as item 2); (6) E-231's 'habitat and thermal losses' line is heat rejection on losses only",
     "Claude",
     "~~~~Open (E-235, 2026-12-02); below the 0.5% correction threshold; fix with the next mass restatement~~ Items 1 and 3 to 6 FIXED in the E-240 restatement (2026-12-03); item 2 (1.65 kW of commons load that may not be charged anywhere) carried as a range, 0 to 0.13 t Moon, 0 to 0.14 t Mars; still open until the embedded power in the automation and biomass-loop lines is traced~~ CLOSED 2026-12-03 (E-241): item 2 traced (galley and residue loop are charged; loop line's extra 0.90 kW removed; mushroom unit 0.36 kW untraced, carried as 0 to 0.03 t inside the range)"
+   ],
+   [
+    "OI-309",
+    "CABIN OXYGEN MARGIN (E-242): the designed cabin (56.5 kPa, 34% O2; DR-20) gives inspired O2 128.1 mmHg, 1.1 mmHg above NASA-STD-3001's 127 mmHg mild-hypoxia lower limit (Rev B: 1 week accepted at publication; 2023 brief: exploration durations need a health monitoring and mitigation plan) and 6 mmHg above the 122 mmHg absolute floor. Count every food-system gas that lowers room O2 against it (drain-down N2, mill CO2 inerting, bioreactor N2 purge, night crop respiration) and agree the habitat's O2 control band and monitoring plan (interface)",
+    "Claude, then habitat team",
+    "Open (E-242, 2026-12-03)"
    ]
   ]
  },
@@ -8485,6 +8513,26 @@
     "https://www.directindustry.com/prod/maurer-gep-kft/product-211011-2281078.html",
     "E-238 vendor brackets (OI-270)",
     "Read 2026-12-03 (search result text)",
+    "2026-12-03 00:00:00"
+   ],
+   [
+    "SRC-172",
+    "NASA-STD-3001 Technical Brief: Habitable Atmosphere (OCHMO-TB-003)",
+    "NASA OCHMO",
+    "2023-12",
+    "https://www.nasa.gov/wp-content/uploads/2023/12/ochmo-tb-003-habitable-atmosphere.pdf",
+    "E-242: 122 mmHg absolute lower limit of the minimum hypoxia range (1-hour TWA); 127 mmHg exploration durations need a health monitoring and mitigation plan; sea-level PIO2 example 149.7",
+    "Read 2026-12-03 (fetched text; Table 6.2-1 not in the extracted text)",
+    "2026-12-03 00:00:00"
+   ],
+   [
+    "SRC-173",
+    "EVA gas-related problems related to spacesuits (NTRS 20220019130), slide reproducing NASA-STD-3001 Vol 2 Rev B Table 6.2-1",
+    "NASA (NTRS)",
+    "2022-12",
+    "https://ntrs.nasa.gov/api/citations/20220019130/downloads/SKC%20EVA%20Gas%20Related%20Problems%20related%20to%20Spacesuits%20Dec%202022_Final.pdf",
+    "E-242: mild-hypoxia lower limit PIO2 127 mmHg, 1 week accepted at publication; normoxia 145 to 155 mmHg",
+    "SECONDARY (Rev B table as reproduced; current Rev E table not read)",
     "2026-12-03 00:00:00"
    ]
   ]
