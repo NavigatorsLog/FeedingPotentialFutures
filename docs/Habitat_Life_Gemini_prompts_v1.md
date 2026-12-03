@@ -81,3 +81,16 @@ AI safety gate not passed; human review required (DR-25). Written by Claude [CL]
 - **Mars strips:** the burner sits outside the rooms. The commons has one table and fifteen chairs.
 - **Earth strip:** nobody is inside the steel chamber, and the chamber has a window, not an open door.
 - **All strips:** no logos, and every bubble is spelled exactly as written.
+
+---
+
+## Lessons from the first six images (2026-12-03) [CL]
+
+Add these to every future prompt. Each comes from an error in images v1 (see the image check):
+- "Nothing floats upward: on the Moon and Mars, dropped things fall, just slowly." (MOON 1 showed soil rising.)
+- "No open flames anywhere, indoors or outdoors." (MOON 3 showed a flame under the cooker; MARS 1 showed campfires in Mars air.)
+- "Lunar south pole: Earth sits low, just above the horizon, never high." (MOON 2.)
+- "Mars sky is butterscotch; only the glow right around a setting Sun is blue." (MARS 2.)
+- "Growth rooms and crops are buried under regolith; equipment is bolted down, no wheels." (MARS 1, MOON 1.)
+- "No flags or national patches." (all six.)
+- Repeat each character's look inside every prompt; the cast list alone did not hold (Rosa and Marg drifted in MOON 2).
