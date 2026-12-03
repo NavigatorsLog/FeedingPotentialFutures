@@ -31,3 +31,4 @@ b037_e230: release E-230: six answers updated with the P10 mass restatement.
 b038_e231: release E-231: six answers restated with E-231 (replaces E-230).
 b039_e232: release E-232: six answers restated with the mass register (E-232).
 b040_fix: release E-232: wording and evidence fixes after review P081 (Q-1810 'inside the boundary', Q-0018 cites OI-263).
+b041_e233: release E-233: seven answers restated after the post-E-181 hardware and spares were costed as ranges (E-233).
