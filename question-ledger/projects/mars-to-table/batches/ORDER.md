@@ -41,3 +41,4 @@ b047_e237: release E-237: Q-1810 to Yes (every in-boundary line has a subsystem,
 b048_fix: release E-237: Q-1810 notes crew time and rounding are accounting lines; Q-1072 cites E-236; Q-1365 names the concrete gaps (after review P089).
 b049_e238: release E-238: Q-1888 and Q-1365 restated after the catalogue re-bracketing (E-238).
 b050_e239: release E-239: Q-1365 and Q-1888 restated after DR-92 (vented drain tanks) and E-239.
+b051_e240: release E-240: four answers restated after the OI-308 restatement (E-240).
