@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-249: review packet format, iteration 1</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><h1>E-249 report: does a richer review packet find more real faults? (iteration 1)</h1>
+<p>AI safety gate not passed; human review required (DR-25). Written by Claude [CL], 2026-12-03. Preregistered before any packet was built: prereg_E249.md, sha256 8f71e2f3.</p>
+<p><strong>Verdict: the new format meets all three preregistered conditions and is adopted. It is a screen on 31 items, not a proven result.</strong></p>
+<p><strong>Plain-language summary.</strong> Two reviewers, the same model, each checked the same 25 real answers and 6 planted wrong answers. One saw the packet as it is now. The other also saw:
+- the text of every cited record, printed beside each answer;
+- the three open items that best match each gap;
+- what Yes and No mean on each question;
+- a four-point checklist to fill in for each item.</p>
+<p>The planted answers were new this time. Each changes one thing in a real answer, so the only way to catch it is to check: a neighbouring open item named as the fix, a test that never ran, or a wrong number.</p>
+<p>The old format caught 5 of the 6 planted answers and found no faults in the real answers. The new format caught all 6 and found 3 real faults, each confirmed against the record, for 9% more tokens.</p>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Old format</th>
+<th>New format</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Planted answers caught</td>
+<td>5 of 6 (missed one neighbouring-fix plant: OI-258 swapped for OI-310)</td>
+<td>6 of 6</td>
+</tr>
+<tr>
+<td>Disagreements on the 25 real answers</td>
+<td>0</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Of those, confirmed against the record</td>
+<td>0</td>
+<td>3</td>
+</tr>
+<tr>
+<td>False alarms</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Tokens</td>
+<td>150,948</td>
+<td>164,613 (1.09 times)</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>3.3 minutes</td>
+<td>4.3 minutes</td>
+</tr>
+</tbody>
+</table>
+<p>Decision rule:
+- <strong>(a) at least as many planted answers caught:</strong> holds, 6 against 5.
+- <strong>(b) at least as many confirmed real faults:</strong> holds, 3 against 0.
+- <strong>(c) no more than 1.5 times the tokens:</strong> holds, at 1.09 times.</p>
+<p><strong>Control C1:</strong> each planted answer changed only its intended field. PASS.</p>
+<h2>The 3 real faults (judged blind to format, then unsealed: all three came from the new format)</h2>
+<ul>
+<li><strong>Q-2348</strong> says power-free heat is studied for 100 hours, "not over days". E-069's own rule R-D reports 14-sol and 14-day results, and 100 hours is itself over four days. Basis wrong.</li>
+<li><strong>Q-0628</strong> names OI-282, which is about publishing scripts, as the fix for software components lacking owners. No open item covers software ownership. Wrong fix, and no right one exists yet.</li>
+<li><strong>Q-1763</strong> names OI-132 (inspection intervals) for lighting degradation. OI-307, the degradation basis per part class, fits better. Wrong fix.</li>
+</ul>
+<p>All three had passed earlier blind review in the old format. They are on the send-back list for the next iteration (reviews/reopen.json, now 15 open).</p>
+<p>The new-format reviewer filled in the checklist for all 31 items and listed what it opened for every one.</p>
+<h2>Limits</h2>
+<ul>
+<li><strong>Small sample.</strong> With 6 planted answers and 25 real ones, a difference of one or two items is within noise. "Adopted" means the next iteration uses it. It is not called better until a repeat holds (the maturity gate).</li>
+<li><strong>One reviewer per format, the same model.</strong> Reviewer-to-reviewer variation could produce a difference this size.</li>
+<li><strong>Partial blinding.</strong> I judged the disagreements without the format shown, but a reviewer's writing style could still give it away.</li>
+<li><strong>The builder's code describes how decoys are made.</strong> It now sits in evidence/E249, so future reviewers' copies must leave evidence/E249 out. It was removed by hand for this run.</li>
+</ul>
+<h2>What changes next</h2>
+<p>The new format goes into the nightly tool, with E-249's decoy kinds and evidence printing. evidence/E249 joins the folders left out of the reviewers' copy. Iteration 2 tests it again on fresh answers, including the 15 sent back, and adds smaller topic-grouped packets.</p></body></html>

@@ -100,3 +100,9 @@ Frozen instrument for nights 1 to 14:
 ## Addendum B (2026-12-03, after packets P114 to P116, still before night 1)
 
 Written by Claude [CL]. Fix 7: reviewers of P114 to P116 found that the stripped copy left out tools that answers cite as evidence (check_ledger.py, build_evidence_index.py), so they could not check those answers. The copy now keeps every tool except those that describe the decoy method or the key (nightly.py, review_packets.py, reviewer_prompt.md, nightly_task_prompt.md, import_reviews.py). Other notes from those reviewers, recorded and not acted on: other packets of the same run sit in the same review_packets folder (they hold no keys); E-246's own catalog row and the public quality page describe the decoy method in general terms, which is the price of reporting it openly. nightly.py sha256 after fix 7: b012a0f61f7c9da8fc9924fc2caccb285b03d3b6b9609cc99b86b16855fad417.
+
+---
+
+## Addendum C (2026-12-03, after E-249, still before night 1)
+
+Written by Claude [CL]. evidence/E249 (its packet builder describes the new decoy method) is added to the folders left out of the reviewers' copy. E-249 adopted a new packet format (evidence printed inline, candidate fixes, polarity, on-topic decoys); it will be built into nightly.py before night 1, and its hashes recorded in a further addendum. nightly.py sha256 now: 5fed040b6d25cc360a850eb4a44bfc16442bcc21e7efd24b4b476f9dfde80f97.
