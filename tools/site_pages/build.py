@@ -25,7 +25,7 @@ BASE = {"revision": _re.search(r"Rev([A-Z]+)\.pdf", _pk[0]).group(1), "sheets": 
 json.dump(BASE, open(os.path.join(S, "assets/data/baseline.json"), "w"), indent=1)
 
 NAV = [("index.html", "Home"), ("why.html", "Why grow food"), ("moon.html", "The Moon"), ("mars.html", "Mars"), ("earth.html", "Earth"), ("menus.html", "Menus"), ("harvest.html", "Robot harvest"),
-       ("drawings.html", "Drawings"), ("adopt.html", "Adopt it"), ("safety.html", "Safety and status"), ("claims.html", "Claims and evidence"), ("quality.html", "Quality control"), ("answers.html", "Questions"), ("library.html", "Library")]
+       ("drawings.html", "Drawings"), ("adopt.html", "Adopt it"), ("safety.html", "Safety and status"), ("claims.html", "Claims and evidence"), ("quality.html", "Quality control"), ("answers.html", "Questions"), ("library.html", "Library"), ("sitemap.html", "Site map")]
 
 LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 28,9 28,23 16,30 4,23 4,9" fill="none" stroke="#c9d1da" stroke-width="1.6"/>'
         '<path d="M16,2 V30 M4,9 L28,23 M28,9 L4,23" stroke="#c9d1da" stroke-opacity=".45" stroke-width="1"/><circle cx="16" cy="16" r="4.2" fill="#f3c98f"/></svg>')
@@ -50,6 +50,7 @@ def shell(slug, title, desc, body, extra_head=""):
 <footer class="site"><div class="wrap">
 <div><b>Feeding Potential Futures</b><br>A proposed crop and food system for crews of 15 <s>on the Moon and Mars for 500 days, proven first in an Earth twin.</s> <s>for 500 days on the Moon and 500 sols (513.75 days) on Mars</s> for 500 sols (513.75 days) on Mars, the NASA challenge length, and the same 513.75 days on the Moon in three crew shifts (DR-28, DR-90), designed to be tested first in an Earth twin (E-219). Offered for adoption by any space agency, organization or company (DR-08). Begun as the Mars to Table project. Navigator's Log R&amp;D, Fresno, California. Lead: Christopher Blake Head (<a href="https://orcid.org/0009-0004-2308-6051">ORCID</a>).</div>
 <div><b>Status</b><br>Concept, not for construction. Drawings Rev {BASE["revision"]} ({BASE["sheets"]} sheets), {UPDATED}. {LABEL}. Shared openly with credit (DR-08, DR-13); no patents.</div>
+<div><b>Find anything</b><br><a href="sitemap.html">Site map</a>: every page, drawing sheet, report and file in one list.</div>
 <div><b>How to read this site</b><br>[CL] marks a choice that came from Claude, the AI working with Christopher, not from him. Struck-through text was superseded and is kept, never deleted. Maturity runs 1 Asserted, 2 Sourced, 3 Recomputed, 4 Independently re-derived, 5 Stress-tested; <s>only 4 and 5 may be called validated.</s> No level is called validated: that word is kept for a result checked against measured data (E-225, OI-272). Nothing here has been tested on hardware yet: every result is a desk result, analytically addressed and physically unverified.</div>
 </div></footer>
 <script src="assets/site.js" defer></script>

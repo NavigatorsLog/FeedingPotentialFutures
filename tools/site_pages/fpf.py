@@ -332,6 +332,7 @@ if __name__ == "__main__":
     for k, v in REDIRECTS.items():
         open(os.path.join(S, k), "w", encoding="utf-8").write(redirect(v))
     n = B.reports()
+    import sitemap_page as SM; open(os.path.join(S, "sitemap.html"), "w", encoding="utf-8").write(SM.page_sitemap())   # 2026-12-03: human site map, built last
     nsm = B.open_to_search(S)  # 2026-12-03: robots.txt, headers and sitemap (whole site indexable)
     print("pages", len(pages), "redirects", len(REDIRECTS), "reports", n, "sitemap", nsm)
     import sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools"))
