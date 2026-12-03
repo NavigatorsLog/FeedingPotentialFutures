@@ -46,7 +46,7 @@ fetch("assets/data/questions.json").then(function(r){if(!r.ok)throw new Error(r.
   var c=d.counts||{},dc=d.decoys||{},au=d.automation||{},n=function(x){return Number(x||0).toLocaleString()};
   var V={questions:n(c.questions),no:n(c.no),yes:n(c.yes),na:n(c.na),reviewed:n(c.reviewed),decoys:n(dc.caught)+" of "+n(dc.planted)};
   $$("[data-k]").forEach(function(el){if(V[el.dataset.k]!=null)el.textContent=V[el.dataset.k]});
-  var qa=$("#qc-auto");if(qa){qa.textContent="List as of "+(d.exported||"")+", release "+(d.release||"")+"."+(au.runs?" Automated nightly review: "+n(au.runs)+" run"+(au.runs==1?"":"s")+", last "+au.last_run+"; "+n(au.answers_with_second_look)+" answers have had a second look by two other AI models; "+n(au.reopened_open)+" sent back for re-answering.":"")}
+  var qa=$("#qc-auto");if(qa){qa.textContent="List as of "+(d.exported||"")+", release "+(d.release||"")+"."+(au.runs?" Automated nightly review (on trial until 14 nights pass, E-246): "+n(au.runs)+" run"+(au.runs==1?"":"s")+", last "+au.last_run+"; "+n(au.answers_with_second_look)+" answers have had a second look by two other AI models; "+n(au.reopened_open)+" sent back for re-answering.":"")}
   Object.keys(d.sources).forEach(function(k){if(d.by_source[k]){var o=document.createElement("option");o.value=k;o.textContent=k+" ("+d.by_source[k]+")";fsrc.appendChild(o)}});
   (d.all_fixes||d.top_fixes).forEach(function(t){var o=document.createElement("option");o.value=t[0];o.textContent=t[0]+" ("+t[1]+")";ffix.appendChild(o)});
   Object.keys(d.codes).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=k+": "+d.codes[k];fcode.appendChild(o)});

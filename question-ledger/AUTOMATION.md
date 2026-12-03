@@ -17,12 +17,13 @@ Plain-language summary: every night one coordinator re-checks the question ledge
 2. `cd question-ledger && python3 tools/nightly.py status projects/mars-to-table`. If it lists missing answers or answers needing review because they went STALE, re-answer them first with `tools/answer.py` from a new batch file (copy every field when re-confirming; see README). Reopened items in `reviews/reopen.json` are re-answered too, then marked `closed` with the date and the new answer.
 3. `LEDGER_KEYS=/home/user/ledger-keys/keys python3 tools/nightly.py cut projects/mars-to-table 2 64 <seed>`, seed = the date as YYYYMMDD.
 4. Push the key repo, then delete the local key clone (`rm -rf /home/user/ledger-keys`), so no key is on disk while reviewers run. Record that in the run file. Reviewers run as the same user, so file permissions would not stop them; absence is the only barrier, plus their instructions. They could in principle clone the key repo themselves; this is a known limit, stated in E-246.
-5. Launch four reviewer subagents at once (general-purpose, run in background), one per packet per model: models `opus` and `sonnet` [CL]. Each gets `tools/reviewer_prompt.md` with its placeholders filled. Wait for all four.
-6. Clone the key repo again. For each packet: `LEDGER_KEYS=... python3 tools/nightly.py combine projects/mars-to-table PNNN /tmp/verdicts/PNNN_opus.json /tmp/verdicts/PNNN_sonnet.json`. Copy the verdict files into `reviews/verdicts_PNNN_<model>.json`.
-7. `python3 tools/nightly.py finish projects/mars-to-table`.
+5. Build the reviewers' copy: `python3 tools/nightly.py review_tree /tmp/review_tree`, then copy tonight's packets into `/tmp/review_tree/review_packets/`. Reviewers get {REPO}=/tmp/review_tree and their packet path inside it. (Fix 5, after blind review P112: in the full repository a reviewer could look up the published answer and spot a planted one.)
+6. Launch four reviewer subagents at once (general-purpose, run in background), one per packet per model: models `opus` and `sonnet` [CL]. Each gets `tools/reviewer_prompt.md` with its placeholders filled. Wait for all four.
+7. Clone the key repo again. For each packet: `LEDGER_KEYS=... python3 tools/nightly.py combine projects/mars-to-table PNNN /tmp/verdicts/PNNN_opus.json /tmp/verdicts/PNNN_sonnet.json`. Copy the verdict files into `reviews/verdicts_PNNN_<model>.json`.
+8. `python3 tools/nightly.py finish projects/mars-to-table`.
    - Exit 0 (PASS): commit everything on `main` with the attribution lines, push. Netlify publishes `site/`.
    - Exit 1 (FAIL): commit nothing to `main`. Push the work to branch `nightly/<date>` and the run record to the key repo.
-8. Push the key repo (keys and a copy of the run record). Send one push message.
+9. Push the key repo (keys and a copy of the run record). Send one push message.
 
 ## Hard limits
 

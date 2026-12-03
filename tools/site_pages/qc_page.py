@@ -12,7 +12,7 @@ def page_quality():
     stats = [(fmt(c["questions"]), "questions", "questions"), (fmt(c["no"]), "answered No: open gaps, each with a named fix", "no"),
              (fmt(c["yes"]), "answered Yes, within a stated scope", "yes"), (fmt(c["na"]), "N/A, each with a reason", "na"),
              (fmt(c["reviewed"]), "answers that passed blind review this release", "reviewed")]
-    if dc.get("planted"): stats.append((f'{fmt(dc["caught"])} of {fmt(dc["planted"])}', "planted wrong answers caught by reviewers", "decoys"))
+    if dc.get("planted"): stats.append((f'{fmt(dc["caught"])} of {fmt(dc["planted"])}', "planted wrong answers caught by reviewers (see the correction below)", "decoys"))
     # 2026-12-03 (E-246): numbers are refreshed from questions.json on load, so nightly runs keep them current
     st = "".join(f'<div class="qcstat"><div class="stat" data-k="{k}">{v}</div><div class="mute">{E(t)}</div></div>' for v, t, k in stats)
     src = "".join(f'<li><b>{E(k)}</b> ({fmt(D["by_source"].get(k, 0))}): {E(v)}</li>' for k, v in D["sources"].items() if D["by_source"].get(k))
@@ -44,6 +44,11 @@ def page_quality():
 <li>It is added with its origin and date. The tool refuses a question that repeats one already on the list (same words, or most of the same words).</li>
 <li>From that moment the ledger check fails until the new question is answered and the answer passes blind review.</li>
 <li>Every release asks every question again. When the evidence behind an answer changes, that answer goes stale and back into review.</li></ol>
+<h2 style="margin-top:40px">How the checking runs</h2>
+<ul class="alu"><li><b>Every change:</b> an automatic check on GitHub, with no AI in it, fails if any question lacks a current, reviewed answer. It also plants 27 broken answers of its own each run and must reject every one.</li>
+<li><b>Every night (on trial, E-246):</b> one coordinator answers again anything that went out of date. It then deals out two packets of about 64 answers, with planted wrong answers mixed in. Each packet is read blind by two different Claude models working at the same time. A review counts only if both models catch every planted answer and both agree. Anything they disagree on goes back to be answered again. If any check fails, nothing is published. Packets with nothing new to review give older answers a second look, so the whole list is re-read in about 25 nights.</li>
+<li><b>What the second look is not:</b> two Claude models share a maker and may share blind spots. A second look never raises an answer's evidence grade. An independent look still needs a person, or a reviewer from outside.</li>
+<li><b>A correction (2026-12-03, OI-320):</b> in the reviews before E-246, each planted wrong answer sat in the same packet as the real answer to the same question. That made the planted one easier to spot, so the catch record from those rounds probably flatters the reviewers. From E-246 on, a planted answer is always to a question not otherwise in its packet.</li></ul>
 <p class="alu">Added so far:</p><ul class="alu">{add_list or "<li>none yet</li>"}</ul>
 <h2 style="margin-top:40px">Where the questions came from</h2><ul class="alu">{src}</ul>
 <p class="src">Each question keeps the headings it sat under in its source, so it can be read in context. Repeats were merged before numbering. Long dashes in source text are shown shortened.</p>

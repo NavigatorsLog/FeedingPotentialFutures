@@ -50,3 +50,47 @@ Before 14 nights the automation is "on trial", and the Quality control page says
 ## Outcome labels
 
 PASS: R1 to R5 hold over 14 nights. FAIL: any R1 violation, or R2 below 95% for either model, or an R3 or R5 breach. INCONCLUSIVE: more than 4 lost nights. Reported on day 15 as E-246's report, whichever label it gets.
+
+---
+
+## Addendum A (2026-12-03, after the night 0 dry run, before night 1)
+
+Written by Claude [CL]. The text above is unchanged and stays hashed (f95560038a2b1d0b908ead4f6d394069c035f4e64489e2c48b5b712134f9c855). This addendum records every change the dry run forced, as the preregistration allowed.
+
+Night 0 (attended, not in the 14-night window): controls C1 to C4 and a positive end-to-end control on scratch copies, then three real packets.
+
+| Packet | Content | Opus decoys | Sonnet decoys | Result |
+|---|---|---|---|---|
+| P111 | 2 first looks, 62 second looks | 6 of 6 | 6 of 6 | accepted; 2 reviews written; 8 sent back |
+| P112 | 64 second looks | 6 of 6 | 4 of 6 | void (Sonnet missed 2); nothing recorded; Opus had read the published answer file (see fix 5) |
+| P113 | 8 first looks (the 8 sent back, re-answered), 56 second looks | 6 of 6 | 6 of 6 | accepted; 8 reviews written; 5 sent back |
+
+Final check: PASS, self-test PASS.
+
+Fixes (each found by a control or a reviewer, not by me in advance):
+1. A packet could be scored twice, doubling its counts. `combine` now refuses a second scoring.
+2. Every planted wrong answer sat in the same packet as the real answer to the same question, so a reviewer only had to spot the pair. This held for every attended round P001 to P110, so their catch record (454 of 455) probably flatters the reviewers (OI-320). Decoys now answer questions not otherwise in the packet. A short run of first looks is topped up with second looks. `review_packets.py` is retired.
+3. `report.py` crashed on two-model logs, which would have crashed every passing night at the publish step (found by the positive control). It is fixed, and a crash at publish is now recorded as a failure. A voided read no longer counts as a second look.
+4. `status` reported the checker's verdict under the wrong key names.
+5. Found by the Opus reviewer of P112: the repository holds the published answers (questions.json, the CSV, the ledger page), so a reviewer could look up the real answer and spot a planted one. That reviewer did look. Reviewers now work in a stripped copy (`nightly.py review_tree`) without answers, batches, reviews, decoys or published answer files.
+6. Found by the Opus reviewer of P113: the stripped copy still held the tool code and runbook, which describe how decoys are made and where the key lives. These now come out of the copy as well.
+
+Known limits, not fixed (OI-320):
+- A planted answer borrows its basis from another question, so it can read off-topic. Reviewers can partly catch decoys from that alone. On-topic generated decoys are the fix.
+- Reviewers share a session with the coordinator. One reviewer said it saw other reviewers' verdict files in its folder; the folder held only its own packet, so it most likely listed the shared verdict folder outside its copy. Isolation still rests on instructions.
+- Until the private key repo exists, the key stays on the disk during review. That was true on night 0.
+
+Because of fixes 2, 5 and 6, the R2 comparison with the attended baseline is not like for like. Catch rates in the window are reported on their own and are not called worse or better than 454 of 455.
+
+Frozen instrument for nights 1 to 14:
+
+| File | sha256 |
+|---|---|
+| question-ledger/tools/nightly.py | 81144a3d15086b0d6282bc0947ac65b2cd16e2e9638ac27831ce8776d59d8841 |
+| question-ledger/tools/check_ledger.py | c02da7318c9392759b7a66aa70f2d5260b4ad3ee0e33a844101ae8f144d907c8 (unchanged) |
+| question-ledger/tools/export_site.py | f0f3acf4ef4f00a6c1fedeff7fc4cd7f833a68cf9dfade23394211310b023eb9 (unchanged) |
+| question-ledger/tools/report.py | c3857f24df33089133b73394de7ce06bca86d18918403e9eed13fce03e0a3563 |
+| question-ledger/tools/reviewer_prompt.md | 3a6d8900827371b7d1b5bdcf68b79c3d7d93d5980835fd218c00c9ac6515b801 |
+| question-ledger/tools/nightly_task_prompt.md | 46b405c99f108ea6e93d96e8013ab853b434b7121ca3eee419e600a69294819b |
+| question-ledger/AUTOMATION.md | 8d8e86b6a5fc0d0bb0cf1d1f484f206720a59ec8ae36709f0b410d75450731e9 |
+| site/assets/quality.js | 9d9ad56225e9de31a0ec1494a94a6875bb67a31d815b1b40c64af4c32af22a81 |

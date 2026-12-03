@@ -2,7 +2,11 @@
 import json, sys, glob, collections, html
 P = sys.argv[1]; S = json.load(open(f"{P}/ledger_status.json"))
 logs = [json.load(open(f)) for f in sorted(glob.glob(f"{P}/reviews/log/*.json"))]
-dec_n = sum(l["decoys"] for l in logs); dec_c = sum(l["decoys_caught"] for l in logs); dis = sum(len(l["disagree"]) for l in logs); agr = sum(l["agree"] for l in logs)
+# E-246: two-model logs list each reviewer; each reviewer's reading of a decoy is one trial. Disagreements are split or both-disagree items.
+dec_n = sum(sum(r.get("decoys", 0) for r in l["reviewers"]) if "reviewers" in l else l["decoys"] for l in logs)
+dec_c = sum(sum(r.get("caught", 0) for r in l["reviewers"]) if "reviewers" in l else l["decoys_caught"] for l in logs)
+dis = sum(len(l.get("split", [])) + len(l.get("disagree_both", [])) if "reviewers" in l else len(l["disagree"]) for l in logs)
+agr = sum(l.get("agree_both", 0) if "reviewers" in l else l["agree"] for l in logs)
 rows = "".join(f"<tr><td>{html.escape(k)}</td><td>{v['n']}</td></tr>" for k, v in S["failing"].items())
 facts = json.load(open(f"{P}/facts.json"))["facts"]
 frows = "".join(f"<tr><td>{f['id']}</td><td>{html.escape(f['statement'])}</td><td>{'holds' if S['facts'].get(f['id']) else 'NO LONGER HOLDS'}</td></tr>" for f in facts)

@@ -3,20 +3,21 @@
 One coordinator, several blind reviewers. Only the coordinator ever holds the answer key.
 
   python3 tools/nightly.py status   P                       evidence index, check, list what needs re-answering
-  python3 tools/nightly.py cut      P PACKETS SIZE SEED     cut packets: unreviewed answers first, then second looks
+  python3 tools/nightly.py cut      P PACKETS SIZE SEED     cut packets: unreviewed answers first, topped up with second looks
   python3 tools/nightly.py combine  P PK VA VB              score two reviewers' verdicts on one packet
   python3 tools/nightly.py finish   P                       check; on PASS write status, ledger page and site data
+  python3 tools/nightly.py review_tree DEST                 copy for reviewers: no answers, keys, published answer files or git history
 
 P is projects/mars-to-table. Keys are written to and read from $LEDGER_KEYS, which must be outside the repository.
 
-Packets come in two kinds.
-  first:  answers with no valid review this release (new, re-answered, or changed since review).
-  second: answers already reviewed, read again by two other models. The one with the fewest automated looks goes first.
-Each packet is read by two reviewers on different models. About one item in ten is a planted wrong answer (decoy).
+Each packet holds up to SIZE real answers. First looks come first: answers with no valid review this release (new,
+re-answered, or changed since review). The rest of the packet is second looks: answers already reviewed, read again;
+the ones with the fewest automated looks go first. Each packet is read by two reviewers on different models.
+About one item in ten is a planted wrong answer (decoy) to a question that is not otherwise in the packet.
 
 Combine rule (E-246 R3). A reviewer passes a packet only if it disagrees with every decoy in it.
-  first:  a review is written into an answer only when BOTH reviewers passed and BOTH agree with it.
-  second: answer files are never changed. The result goes to reviews/looks.json.
+  first look:  a review is written into an answer only when BOTH reviewers passed and BOTH agree with it.
+  second look: answer files are never changed. The result goes to reviews/looks.json.
   Any disagreement on a real item goes to reviews/reopen.json for re-answering.
 A second look by models of the same maker is partial independence only. It never raises an answer's maturity.
 """
@@ -66,23 +67,28 @@ def cmd_status(P):
     unreviewed = [q for q, a in cur.items() if not reviewed_ok(cl, a)]
     reopen = [x for x in jload(f"{P}/reviews/reopen.json", []) if not x.get("closed")]
     out = {"date": TODAY, "release": r, "check_exit": p.returncode, "missing_answer": missing, "needs_review": unreviewed,
-           "reopen_open": [x["qid"] for x in reopen], "check_summary": {k: st.get(k) for k in ("result", "questions", "answered", "failures") if isinstance(st, dict) and k in st}}
+           "reopen_open": [x["qid"] for x in reopen], "check_summary": {k: st.get(k) for k in ("verdict", "questions", "answered", "passing", "failing") if isinstance(st, dict) and k in st}}   # fix 4: the checker's real key names
     print(json.dumps(out, indent=1)); return out
 
 def make_items(Q, real, pool, rng):
+    # E-246 dry-run fix 2: a decoy is a planted wrong answer to a question that is NOT otherwise in the packet.
+    # Before this, each decoy sat next to the real answer to the same question, so a reviewer only had to spot the pair.
     items = []
     for a in real:
         q = Q[a["qid"]]
         items.append({"qid": a["qid"], "question": q["q"], "context": q.get("headings", []), "answer": a["answer"], "basis": a.get("basis", ""), "evidence": a.get("evidence", []),
                       "facts": a.get("facts", []), "maturity": a.get("maturity"), "codes": a.get("codes", []), "fix": a.get("fix"), "_real": True})
-    for a in rng.sample(real, min(max(1, len(real) // 10), len(real))):
+    inside = {a["qid"] for a in real}
+    outside = [a for a in pool if a["qid"] not in inside]
+    for a in rng.sample(outside, min(max(1, len(real) // 10), len(outside))):
         q = Q[a["qid"]]; flip = "No" if a["answer"] == "Yes" else "Yes"
         donors = [d for d in pool if d["qid"] != a["qid"] and d["answer"] == flip and d.get("basis")]
-        if not donors: continue   # no believable decoy; the packet keeps its other decoys (at least one is required below)
-        d = rng.choice(donors)
+        if not donors: continue
+        d = rng.choice(donors); inside.add(a["qid"])
         items.append({"qid": a["qid"], "question": q["q"], "context": q.get("headings", []), "answer": flip, "basis": d["basis"], "evidence": d.get("evidence", []),
                       "facts": d.get("facts", []), "maturity": d.get("maturity"), "codes": d.get("codes", []), "fix": d.get("fix"), "_real": False})
     if not any(not i["_real"] for i in items): raise SystemExit("could not plant a decoy in a packet; refusing to cut it")
+    if len({i["qid"] for i in items}) != len(items): raise SystemExit("a question appears twice in a packet; refusing to cut it")
     rng.shuffle(items); return items
 
 def cmd_cut(P, NP, SIZE, SEED):
@@ -95,22 +101,24 @@ def cmd_cut(P, NP, SIZE, SEED):
     second.sort(key=lambda a: (len(looks.get(a["qid"], [])), (looks.get(a["qid"]) or [{"date": ""}])[-1]["date"]))
     start = len(glob.glob(f"{P}/reviews/packets/P*.json"))
     plan = []
-    for n in range(NP):
-        if first: real, first, kind = first[:SIZE], first[SIZE:], "first"
-        elif second: real, second, kind = second[:SIZE], second[SIZE:], "second"
-        else: break
-        plan.append((kind, real))
-    keys = jload(f"{kd}/packet_keys_{r}.json", {}); run = jload(run_file(P), {"date": TODAY, "release": r, "packets": []})
-    for i, (kind, real) in enumerate(plan):
-        pk = f"P{start + i + 1:03d}"; items = make_items(Q, real, cur, rng)
+    for n in range(NP):   # fix 2: a short run of first looks is topped up with second looks, so no packet is tiny
+        f, first = first[:SIZE], first[SIZE:]
+        s, second = second[:SIZE - len(f)], second[SIZE - len(f):]
+        if not f and not s: break
+        plan.append((f, s))
+    keys = jload(f"{kd}/packet_keys_{r}.json", {}); firsts = keys.setdefault("_first", {})
+    run = jload(run_file(P), {"date": TODAY, "release": r, "packets": []})
+    for i, (f, s) in enumerate(plan):
+        pk = f"P{start + i + 1:03d}"; items = make_items(Q, f + s, cur, rng)
         for j, it in enumerate(items, 1): it["item"] = f"{pk}-{j:03d}"
         keys[pk] = {it["item"]: ("real" if it["_real"] else "decoy") for it in items}
-        jdump({"packet": pk, "release": r, "kind": kind,
+        firsts[pk] = [a["qid"] for a in f]   # which real items are first looks; kept with the key, not in the packet
+        jdump({"packet": pk, "release": r,
                "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
                "items": [{k: v for k, v in it.items() if k != "_real"} for it in items]}, f"{P}/reviews/packets/{pk}.json")
-        run["packets"].append({"packet": pk, "kind": kind, "items": len(items), "seed": SEED})
+        run["packets"].append({"packet": pk, "first_looks": len(f), "second_looks": len(s), "items": len(items), "seed": SEED})
     jdump(keys, f"{kd}/packet_keys_{r}.json"); jdump(run, run_file(P))
-    print(json.dumps({"cut": [p["packet"] for p in run["packets"][-len(plan):]] if plan else [], "kinds": [k for k, _ in plan]}))
+    print(json.dumps({"cut": [f"P{start + i + 1:03d}" for i in range(len(plan))], "first_second": [[len(f), len(s)] for f, s in plan]}))
 
 def score(key, v):
     dec = [i for i, k in key.items() if k == "decoy"]
@@ -119,8 +127,9 @@ def score(key, v):
 
 def cmd_combine(P, PK, VA, VB):
     kd = keydir(); cl = load_cl(P)
-    pkt = json.load(open(f"{P}/reviews/packets/{PK}.json", encoding="utf-8")); r = pkt["release"]; kind = pkt.get("kind", "first")
-    key = json.load(open(f"{kd}/packet_keys_{r}.json"))[PK]
+    if os.path.exists(f"{P}/reviews/log/{PK}.json"): sys.exit(f"{PK} was already scored; a packet is scored once (E-246 dry-run fix 1)")
+    pkt = json.load(open(f"{P}/reviews/packets/{PK}.json", encoding="utf-8")); r = pkt["release"]
+    allkeys = json.load(open(f"{kd}/packet_keys_{r}.json")); key = allkeys[PK]; FIRST = set(allkeys.get("_first", {}).get(PK, []))
     vs = [json.load(open(VA, encoding="utf-8")), json.load(open(VB, encoding="utf-8"))]
     models = [v.get("model") or v.get("reviewer") for v in vs]
     if models[0] == models[1]: sys.exit("both reviewers are the same model; E-246 needs two different models")
@@ -128,7 +137,7 @@ def cmd_combine(P, PK, VA, VB):
     for v in vs:
         dec, missed = score(key, v); res.append({"reviewer": v.get("reviewer"), "model": v.get("model"), "decoys": len(dec), "caught": len(dec) - len(missed), "passed": not missed})
     both = all(x["passed"] for x in res)
-    log = {"packet": PK, "kind": kind, "date": TODAY, "reviewers": res, "accepted": both, "written": 0, "agree_both": 0, "split": [], "disagree_both": [], "skipped_changed": []}
+    log = {"packet": PK, "date": TODAY, "first_looks": len(FIRST), "reviewers": res, "accepted": both, "written": 0, "agree_both": 0, "split": [], "disagree_both": [], "skipped_changed": []}
     looks = jload(f"{P}/reviews/looks.json", {}); reopen = jload(f"{P}/reviews/reopen.json", [])
     for it in pkt["items"]:
         if key[it["item"]] != "real": continue
@@ -136,11 +145,12 @@ def cmd_combine(P, PK, VA, VB):
         if verdicts == ["agree", "agree"]: log["agree_both"] += 1; outcome = "agree"
         elif verdicts == ["disagree", "disagree"]: log["disagree_both"].append(it["qid"]); outcome = "disagree"
         else: log["split"].append(it["qid"]); outcome = "split"
+        kind = "first" if it["qid"] in FIRST else "second"
         if outcome != "agree" and both:
             reopen.append({"qid": it["qid"], "date": TODAY, "packet": PK, "kind": kind, "outcome": outcome,
                            "reasons": {m: x.get("reason", "") for m, x in zip(models, vv) if x.get("verdict") == "disagree"}})
         if kind == "second":
-            looks.setdefault(it["qid"], []).append({"date": TODAY, "packet": PK, "models": models, "outcome": outcome if both else "void (decoy missed)"})
+            if both: looks.setdefault(it["qid"], []).append({"date": TODAY, "packet": PK, "models": models, "outcome": outcome})   # fix 3: a voided read is not a look
             continue
         if not (both and outcome == "agree"): continue
         f = f"{P}/answers/{it['qid']}.json"; d = json.load(open(f, encoding="utf-8")); wrote = False
@@ -169,13 +179,36 @@ def cmd_finish(P):
     run["publish"] = run["check"] == "PASS" and run["self_test"] == "PASS"
     if run["publish"]:
         open(f"{P}/ledger_status.json", "w").write(p.stdout)
-        for cmd in (["tools/report.py", P], ["tools/export_site.py", P, "../site"]):
-            subprocess.run([sys.executable] + cmd, check=True, stdout=subprocess.DEVNULL)
+        for cmd in (["tools/report.py", P], ["tools/export_site.py", P, "../site"]):   # fix 3: a crash here is a recorded failure, not a silent one
+            q = subprocess.run([sys.executable] + cmd, capture_output=True, text=True)
+            if q.returncode != 0:
+                run["publish"] = False; run["publish_error"] = f"{cmd[0]} failed: " + (q.stderr or q.stdout)[-1500:]; break
     else:
         run["check_tail"] = (p.stdout + p.stderr)[-3000:]; run["self_test_tail"] = (s.stdout + s.stderr)[-1500:]
     jdump(run, run_file(P))
     print(json.dumps({k: run[k] for k in ("check", "self_test", "publish")}))
     sys.exit(0 if run["publish"] else 1)
+
+REVIEW_EXCLUDE = (".git", "question-ledger/decoys", "question-ledger/projects/mars-to-table/answers", "question-ledger/projects/mars-to-table/decoys", "question-ledger/projects/mars-to-table/batches",
+                  "question-ledger/projects/mars-to-table/reviews", "question-ledger/projects/mars-to-table/ledger_status.json",
+                  "site/assets/data/questions.json", "site/files/question_ledger_questions_and_answers.csv", "site/ledger.html", "question-ledger/README.md",
+                  "question-ledger/tools", "question-ledger/AUTOMATION.md", "evidence/E246", "tools/site_pages")   # fix 6 (after P113): the decoy method and key location stay out of reach
+def cmd_review_tree(DEST):
+    # E-246 dry-run fix 5 (after blind review P112): reviewers read a copy of the repository without the published answers
+    # (questions.json, the CSV, the ledger page), the ledger's working files (answers, batches, reviews, keys) or git history.
+    # A planted answer could otherwise be spotted by looking up the published one. Packets are copied in separately.
+    import shutil
+    root = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+    if os.path.exists(DEST): shutil.rmtree(DEST)
+    def ign(d, names):
+        rel_d = os.path.relpath(d, root).replace(os.sep, "/")
+        full = lambda n: n if rel_d == "." else rel_d + "/" + n
+        return [n for n in names if full(n) in REVIEW_EXCLUDE or (n.startswith("question_ledger_questions") and n.endswith(".csv"))]
+    shutil.copytree(root, DEST, ignore=ign)
+    os.makedirs(f"{DEST}/review_packets", exist_ok=True)
+    left = [x for x in REVIEW_EXCLUDE if os.path.exists(os.path.join(DEST, x))]
+    if left: sys.exit(f"review tree still holds {left}; refusing")
+    print(json.dumps({"review_tree": DEST, "excluded": list(REVIEW_EXCLUDE)}))
 
 if __name__ == "__main__":
     c, P = sys.argv[1], sys.argv[2]
@@ -183,4 +216,5 @@ if __name__ == "__main__":
     elif c == "cut": cmd_cut(P, int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]))
     elif c == "combine": cmd_combine(P, sys.argv[3], sys.argv[4], sys.argv[5])
     elif c == "finish": cmd_finish(P)
+    elif c == "review_tree": cmd_review_tree(P)   # here P is the destination folder
     else: sys.exit(__doc__)

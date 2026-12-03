@@ -5,6 +5,9 @@ the reviewer disagrees with every decoy in it (rule R-DEC). The key (which items
 written separately and never shown to the reviewer.
 Usage: python3 tools/review_packets.py projects/mars-to-table SIZE SEED"""
 import json, sys, glob, random, os, importlib.util
+# 2026-12-03 (E-246, OI-320): SUPERSEDED by tools/nightly.py cut. This tool plants each decoy next to the real answer to the
+# same question, which makes it easier to spot. Kept for the record; it refuses to run unless LEDGER_ALLOW_PAIRED_DECOYS=1.
+if os.environ.get("LEDGER_ALLOW_PAIRED_DECOYS") != "1": sys.exit("review_packets.py is superseded by tools/nightly.py cut (E-246, OI-320)")
 P, SIZE, SEED = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
 _argv = sys.argv; sys.argv = [sys.argv[0], P]
 spec = importlib.util.spec_from_file_location("cl", os.path.join(os.path.dirname(__file__), "check_ledger.py"))
