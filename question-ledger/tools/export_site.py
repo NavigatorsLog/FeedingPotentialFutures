@@ -56,11 +56,22 @@ for q in Q:
     rows.append(rec)
 
 dec = [json.load(open(f)) for f in glob.glob(os.path.join(proj, "reviews/log/P*.json"))]  # counts only; no keys or decoy text
+# 2026-12-03 (E-246): a two-model log lists each reviewer; every reviewer's reading of a decoy counts as one trial.
+def _dk(d):
+    if "reviewers" in d: return sum(r.get("decoys", 0) for r in d["reviewers"]), sum(r.get("caught", 0) for r in d["reviewers"])
+    return d.get("decoys", 0), d.get("decoys_caught", 0)
+DECOYS = {"planted": sum(_dk(d)[0] for d in dec), "caught": sum(_dk(d)[1] for d in dec), "packets": len(dec)}
+_runs = sorted(glob.glob(os.path.join(proj, "reviews/runs/*.json")))
+_looks = json.load(open(os.path.join(proj, "reviews/looks.json"))) if os.path.exists(os.path.join(proj, "reviews/looks.json")) else {}
+_reopen = json.load(open(os.path.join(proj, "reviews/reopen.json"))) if os.path.exists(os.path.join(proj, "reviews/reopen.json")) else []
+AUTO = {"runs": len(_runs), "last_run": os.path.basename(_runs[-1])[:-5] if _runs else None,
+        "second_looks": sum(len(v) for v in _looks.values()), "answers_with_second_look": len(_looks),
+        "reopened_open": sum(1 for x in _reopen if not x.get("closed"))}
 used_oi = {r.get("f") for r in rows if r.get("f", "").startswith("OI-")} | {e for r in rows for e in r.get("e", []) if e.startswith("OI-")}
 data = {"release": release, "exported": datetime.date.today().isoformat(), "check": status.get("verdict"),
         "counts": {"questions": len(Q), "answered": sum(n_ans.values()), "yes": n_ans["Yes"], "no": n_ans["No"], "na": n_ans["N/A"],
                    "reviewed": n_rev, "added": by_src["ADDED"]},
-        "by_source": dict(by_src), "decoys": {"planted": sum(d.get("decoys", 0) for d in dec), "caught": sum(d.get("decoys_caught", 0) for d in dec), "packets": len(dec)}, "sources": SOURCES, "codes": CODES,
+        "by_source": dict(by_src), "decoys": DECOYS, "automation": AUTO, "sources": SOURCES, "codes": CODES,
         "top_fixes": [[k, v] for k, v in fixes.most_common(15)], "all_fixes": [[k, v] for k, v in fixes.most_common()],
         "oi": {k: dash(OI[k]) for k in sorted(used_oi) if k in OI}, "reports": sorted(r for r in reports if r.startswith(("E-", "TP-", "DR-"))),
         "questions": rows}

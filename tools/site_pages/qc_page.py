@@ -9,11 +9,12 @@ def page_quality():
     D = json.load(open(os.path.join(S, "assets/data/questions.json"), encoding="utf-8"))
     c = D["counts"]; dc = D.get("decoys", {})
     fmt = lambda n: f"{n:,}"
-    stats = [(fmt(c["questions"]), "questions"), (fmt(c["no"]), "answered No: open gaps, each with a named fix"),
-             (fmt(c["yes"]), "answered Yes, within a stated scope"), (fmt(c["na"]), "N/A, each with a reason"),
-             (fmt(c["reviewed"]), "answers that passed blind review this release")]
-    if dc.get("planted"): stats.append((f'{fmt(dc["caught"])} of {fmt(dc["planted"])}', "planted wrong answers caught by reviewers"))
-    st = "".join(f'<div class="qcstat"><div class="stat">{v}</div><div class="mute">{E(t)}</div></div>' for v, t in stats)
+    stats = [(fmt(c["questions"]), "questions", "questions"), (fmt(c["no"]), "answered No: open gaps, each with a named fix", "no"),
+             (fmt(c["yes"]), "answered Yes, within a stated scope", "yes"), (fmt(c["na"]), "N/A, each with a reason", "na"),
+             (fmt(c["reviewed"]), "answers that passed blind review this release", "reviewed")]
+    if dc.get("planted"): stats.append((f'{fmt(dc["caught"])} of {fmt(dc["planted"])}', "planted wrong answers caught by reviewers", "decoys"))
+    # 2026-12-03 (E-246): numbers are refreshed from questions.json on load, so nightly runs keep them current
+    st = "".join(f'<div class="qcstat"><div class="stat" data-k="{k}">{v}</div><div class="mute">{E(t)}</div></div>' for v, t, k in stats)
     src = "".join(f'<li><b>{E(k)}</b> ({fmt(D["by_source"].get(k, 0))}): {E(v)}</li>' for k, v in D["sources"].items() if D["by_source"].get(k))
     codes = " · ".join(f'<b>{k}</b> {E(v)}' for k, v in D["codes"].items())
     added = [q for q in D["questions"] if q["src"] == "ADDED"]
@@ -21,7 +22,7 @@ def page_quality():
     body = f'''<section class="band"><div class="wrap narrow"><span class="kicker">QUALITY CONTROL · THE QUESTIONS</span>
 <h1 style="font-size:clamp(42px,6vw,76px)">Every question we hold the work <em>to</em>.</h1>
 <p class="lede">This design is checked against {fmt(c["questions"])} questions, gathered from reviews of the work and added to whenever a new one turns up. Each question is answered Yes, No or N/A for every release, with the evidence behind the answer. Each answer is then checked by a second AI reviewer working blind, who knows that about one answer in ten was planted wrong and has to catch it. They are all here, as they stand today: what the design can answer, and what it cannot yet.</p>
-<div class="qcstats">{st}</div>
+<div class="qcstats">{st}</div><p class="mute" id="qc-auto" style="margin-top:14px"></p>
 <div class="note" role="note" style="margin-top:22px"><b>What this is not.</b> Every answer and every review so far is by AI (Claude answering, independent AI reviewers checking). No person has reviewed them yet (DR-25). A Yes means the record shows it within the scope stated, mostly from desk work; it is not a test result. Release {E(D["release"] or "")}, ledger check: {E(D["check"] or "")}.</div>
 </div></section>
 <section class="band" style="padding-top:0"><div class="wrap" id="qc-app">
