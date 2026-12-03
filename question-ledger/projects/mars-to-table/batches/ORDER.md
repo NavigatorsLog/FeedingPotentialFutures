@@ -33,3 +33,5 @@ b039_e232: release E-232: six answers restated with the mass register (E-232).
 b040_fix: release E-232: wording and evidence fixes after review P081 (Q-1810 'inside the boundary', Q-0018 cites OI-263).
 b041_e233: release E-233: seven answers restated after the post-E-181 hardware and spares were costed as ranges (E-233).
 b042_e234: release E-234: four answers restated after the post hoc subsystem split of the base line (E-234, run VOID).
+b043_e235: release E-235: four answers restated after the independent second look confirmed the base split (E-235).
+b044_fix: release E-235: Q-1810 and Q-1072 corrected after review P085 (only M-01 is split by subsystem).
