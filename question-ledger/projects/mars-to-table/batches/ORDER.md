@@ -52,3 +52,16 @@ b058_fix: release E-244: after P098: Q-1100 stays OI-303 (scope added: recheck s
 b059_stale: release E-244: Q-0777 and Q-1080 re-confirmed unchanged after OI-303's scope was widened (they cite it).
 b060_e245: release E-245: Q-1100 names the current revision (Rev EA, E-245); six answers re-confirmed unchanged after OI-303 and OI-271 gained progress notes.
 b061_fix: release E-245: Q-1080 names each addendum group's status (all unreviewed by a person, three drafts); Q-2749 notes E-194's near-tautological water balance (reviewer notes P097, P100).
+b062_added: release E-245: first answers to the added questions AQ-0001 to AQ-0004 (tools/add_question.py).
+b063_ledgertools: release E-245: four answers about the ledger's own files restated after add_question.py and added_questions.json.
+b064_fix: release E-245: after P102: AQ-0003 basis corrected and fix OI-314; Q-1677 rests on new rule L11; Q-1703 basis corrected; Q-1711 now No, fix OI-315.
+b065_stale: release E-245: 31 answers that cite check_ledger.py re-confirmed unchanged after rule L11 was added.
+b066_polarity: release E-245: Q-1727, Q-1734, Q-1742 and Q-1743 re-recorded with their codes and fix (problem questions, where Yes needs them); b065 had dropped them.
+b067_fix: release E-245: after P103: Q-2170 rests on the null-field fix (DEC-15 to DEC-18); Q-1683 and Q-2166 to No; fixes moved to new OI-316 and OI-317 (Q-3014, Q-1734, Q-1743, Q-2803); Q-1728 and Q-2160 scoped (site/ and README pinned to release; 43 not 16); Q-2721 rests on every experiment's limits.
+b068_stale: release E-245: 26 answers citing check_ledger.py or the decoy file re-confirmed after the null-field fix; Q-1679 notes DEC-15 to DEC-18.
+b069_fix: release E-245: after P104: checker handles a review given as text and fact values given as a list (DEC-19, DEC-20); DEC-21 plants a wrong evidence hash; Q-2170, Q-1679, Q-2721, Q-2272 restated; Q-2276 to No (fix OI-271, scope added); the rest re-confirmed after the checker changed.
+b070_fix: release E-245: after P105: checker fails malformed answer files by name and refuses empty, folder and climbing references (DEC-22 to DEC-24); Q-2170, Q-1679, Q-1680 restated; Q-2171 and Q-1693 to No (fix new OI-318, placeholder hashes); the rest re-confirmed after the checker changed.
+b071_fix: release E-245: after P106: checker counts an answer given as a list or map as invalid (DEC-25) and refuses absolute paths (DEC-26); CQ-36 and Q-2224 to No (fix new OI-319, synthetic data not marked in the record); Q-2170, Q-1679, Q-1680 restated; the rest re-confirmed after the checker changed.
+b072_fix: release E-245: after P107: NUL character in a reference fails L6 (DEC-27); Q-3017 to No (only the ledger checker is attacked every run; fix OI-271); Q-2170, Q-1679, Q-1680 restated (Q-2170 now says test-run and review records are not schema-checked); OI-318 scope widened; the rest re-confirmed after the checker changed.
+b073_fix: release E-245: after P108: Q-2170 and Q-1677 to No (event-record schema checks and duplicate answer records, OI-298 scope widened); Q-3017 basis notes the drawing checker's one attack (E-245) and failure.
+b074_fix: release E-245: after P109: Q-3017 basis names the earlier checker attacks (E-058, E-109, E-111, E-212, E-219) and leaves the release gate and hold checker as the untested gap.

@@ -11,7 +11,8 @@ Fails (exit 1) unless every rule passes. Rules:
  L8 contradictions: a Yes may not cite a fix OI that is still open; E4 or above needs a recorded test run or build;
     'tested', 'measured', 'validated' or 'proven' in a Yes needs a recorded test run
  L9 every answer has an independent review whose reviewer is not the answerer and whose verdict is 'agree'
- L10 self-test: every planted decoy answer must fail at least one rule (proves the checker is not toothless)"""
+ L10 self-test: every planted decoy answer must fail at least one rule (proves the checker is not toothless)
+ L11 every question ID is used once, and no retired ID is in use (added 2026-12-03 after blind review P102)"""
 import json, sys, os, re, glob, hashlib
 P = sys.argv[1]; ARGS = sys.argv[2:]
 cfg = json.load(open(f"{P}/config.json")); R = cfg["repo_root"]
@@ -46,7 +47,14 @@ def fact_value(f):
 FACTS = {f["id"]: f for f in json.load(open(f"{P}/facts.json"))["facts"]}
 FV = {k: fact_value(f) for k, f in FACTS.items()}
 tp_runs = records(f"{P}/tp_runs.json"); built = records(f"{P}/hardware_built.json")
-def file_ok(ref): return os.path.exists(os.path.join(R, ref))
+def file_ok(ref):   # P105: a reference must name a file, not be empty, a folder, or climb out of the repository
+    if not isinstance(ref, str) or not ref.strip() or ref.strip() in (".", "..") or ".." in ref.replace("\\", "/").split("/"): return False
+    if os.path.isabs(ref) or re.match(r"^[A-Za-z]:", ref): return False   # P106: an absolute path leaves the repository
+    if "\x00" in ref: return False   # P107: a NUL character in a reference fails L6 instead of crashing
+    try:
+        root = os.path.realpath(R); full = os.path.realpath(os.path.join(R, ref))
+        return full.startswith(root + os.sep) and os.path.isfile(full)
+    except (ValueError, OSError): return False
 def ev_hash(ref):
     if ref in EV: return EV[ref]["h"]
     p = os.path.join(R, ref)
@@ -54,6 +62,15 @@ def ev_hash(ref):
 NEG = set(json.load(open("ledger/polarity.json"))["negative"]) if os.path.exists("ledger/polarity.json") else set()
 def check_answer(a, qids):
     e = []; orig = a
+    # 2026-12-03 (blind review P103): a field present but null, or of the wrong type, fails a named rule instead of crashing the check
+    a = {k: v for k, v in a.items() if v is not None}
+    for k in ("basis", "reopen_if", "fix", "answer", "maturity", "stage", "qid"):
+        if k in a and not isinstance(a[k], str): e.append(f"L2 field {k} must be text"); a.pop(k)
+    for k in ("codes", "evidence", "facts"):
+        if k in a and not (isinstance(a[k], list) and all(isinstance(x, str) for x in a[k])): e.append(f"L2 field {k} must be a list of text"); a.pop(k)
+    if "evidence_hashes" in a and not isinstance(a["evidence_hashes"], dict): e.append("L2 field evidence_hashes must be a map"); a.pop("evidence_hashes")
+    if "fact_values" in a and not isinstance(a["fact_values"], dict): e.append("L2 field fact_values must be a map"); a.pop("fact_values")
+    if "review" in a and not isinstance(a["review"], dict): e.append("L9 review must be a record"); a.pop("review")   # P104: a review given as text crashed the check
     if a.get("qid") in NEG and a.get("answer") in ("Yes", "No"):   # a 'No' to a problem question is the satisfied answer
         a = dict(a, answer={"Yes": "No", "No": "Yes"}[a["answer"]])
     if a.get("qid") not in qids: e.append("L1 unknown question id")
@@ -105,12 +122,17 @@ def check_answer(a, qids):
 def _canon(k, v):   # standing facts were renamed SF-nn -> FACT-nn on 2026-12-01 (SF- is also the drawings' safety-function prefix); hash the canonical name
     return [re.sub(r"^FACT-(\d+)$", r"SF-\1", x) for x in v] if k == "facts" and v else v   # hash in the original SF- form so earlier reviews stay valid
 def answer_hash(a): return H(json.dumps({k: _canon(k, a.get(k)) for k in ("qid", "release", "answer", "basis", "evidence", "facts", "maturity", "codes", "stage", "fix", "reopen_if")}, sort_keys=True, ensure_ascii=False))
+MALFORMED = []
 def current(files):
     out = {}
     for f in files:
-        d = json.load(open(f, encoding="utf-8"))
-        for a in d.get("history", []):
-            if a.get("release") == rel: out[a["qid"]] = a
+        try: d = json.load(open(f, encoding="utf-8"))
+        except (ValueError, UnicodeDecodeError): MALFORMED.append(os.path.basename(f)); continue
+        hist = d.get("history") if isinstance(d, dict) else None
+        if not isinstance(hist, list): MALFORMED.append(os.path.basename(f)); continue   # P105: a file that is not a record with a history list fails, not crashes
+        for a in hist:
+            if not isinstance(a, dict): MALFORMED.append(os.path.basename(f)); continue
+            if a.get("release") == rel and isinstance(a.get("qid"), str): out[a["qid"]] = a   # a record with no qid cannot answer anything (P103)
     return out
 def main():
     qids = {q["id"] for q in Q}
@@ -120,11 +142,21 @@ def main():
     for q in Q:
         a = A.get(q["id"])
         if not a: res["failing"].setdefault("L1 unanswered for this release", []).append(q["id"]); continue
-        res["answered"] += 1; res["by_answer"][a.get("answer")] = res["by_answer"].get(a.get("answer"), 0) + 1
+        _k = a.get("answer") if isinstance(a.get("answer"), str) else "invalid"   # P106: an answer given as a list or map is counted as invalid, not a crash
+        res["answered"] += 1; res["by_answer"][_k] = res["by_answer"].get(_k, 0) + 1
         errs = check_answer(a, qids)
         if errs:
             for x in errs: res["failing"].setdefault(re.sub(r":.*", "", x), []).append(q["id"])
         else: res["passing"] += 1
+    for m in MALFORMED: res["failing"].setdefault("L2 malformed answer file", []).append(m)
+    # L11 question IDs unique; retired IDs never reused
+    _seen = {}
+    for q in Q: _seen[q["id"]] = _seen.get(q["id"], 0) + 1
+    try: _ret = set(json.load(open("ledger/retired_ids.json"))["retired"])
+    except FileNotFoundError: _ret = set()
+    for k, n in _seen.items():
+        if n > 1: res["failing"].setdefault("L11 duplicate question id", []).append(k)
+        if k in _ret: res["failing"].setdefault("L11 retired id reused", []).append(k)
     # L10 self-test on decoys
     dec = json.load(open(f"{P}/decoys/decoy_answers.json"))["decoys"]
     caught = [d["id"] for d in dec if any(x.startswith(d["targets"]) for x in check_answer(d["answer"], qids))]

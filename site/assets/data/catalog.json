@@ -6593,7 +6593,7 @@
     "OI-271",
     "CHECKER FAULT INJECTION (R-05 F30, F43): attack our release gate, drawing checker, claims check, hold checker and language checker with missing files, bad hashes, right hash on the wrong file, stale manifest, duplicate run as replicate, omitted value, failed-then-passed retest, unauthorized sign-off, unflagged dependency change; add mass, carbon, water and energy closure checks to model runs",
     "Claude",
-    "Open (R-05, 2026-12-01) FINDING 2026-12-03 (E-245): the drawing checker's number test (D10) passed a planted wrong value (1.9 m for 1.7 m): it matches any of 3,676 registry values after rounding, so every one-decimal value 0.1 to 9.9 and 355 of the integers 1 to 999 pass by chance. Fix to test: match each drawn number only against registry values from the sources the text cites, then rerun on the current revision."
+    "Open (R-05, 2026-12-01) FINDING 2026-12-03 (E-245): the drawing checker's number test (D10) passed a planted wrong value (1.9 m for 1.7 m): it matches any of 3,676 registry values after rounding, so every one-decimal value 0.1 to 9.9 and 355 of the integers 1 to 999 pass by chance. Fix to test: match each drawn number only against registry values from the sources the text cites, then rerun on the current revision. SCOPE ADDED 2026-12-03 (after blind review P104): include planting decoy or synthetic records where they must not go (the public site folder, the drawing package, the public question export) and checking that the gates refuse them; the decoy drawing D-450 once reached the public folder unnoticed (E-223)."
    ],
    [
     "OI-272",
@@ -6755,7 +6755,7 @@
     "OI-298",
     "QUESTION LEDGER PROCESS (question ledger review, 2026-12-01): a test-run record schema with raw-data hashes, the procedure hash, article and configuration IDs, expected data files, exclusions with reasons, and duplicate and reuse detection; an authorization record for human reviewers with scope and expiry; a Not Assessed state separate from No; and a classification for each reviewer disagreement (source revision, assumption, requirement reading, acceptance criterion, missing evidence, fact or policy, boundary, expertise)",
     "Claude",
-    "Open (question ledger, 2026-12-01)"
+    "Open (question ledger, 2026-12-01) SCOPE ADDED 2026-12-03 (after blind review P108): the checker also schema-checks the event records (tp_runs.json, hardware_built.json, human_reviews.json), so a missing key fails a named rule instead of crashing, and flags two answer records for the same question and release instead of letting the later one silently replace the other."
    ],
    [
     "OI-299",
@@ -6840,6 +6840,48 @@
     "TRACE CONTAMINANTS AND GAS RELEASES (E-244, after blind review P098): one generation-and-removal balance for the food system's trace gases (crop volatiles such as ethylene, material off-gassing, residue gases H2S, NH3 and CH4, microbial volatiles, purge and inerting N2 and CO2) against SMAC limits, with the habitat's removal capacity as an interface (IR) and the room O2 margin (OI-309)",
     "Claude, then habitat team",
     "Open (E-244, 2026-12-03)"
+   ],
+   [
+    "OI-313",
+    "FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098",
+    "Claude, checked by blind review",
+    "Open (2026-12-03)"
+   ],
+   [
+    "OI-314",
+    "DRAWING BUILD INPUTS (AQ-0003, after blind review P102): the drawing build writes its own inputs next to each revision (options such as M2T_INK, the label-nudge file, the value registry, script and data hashes, software versions), so any revision can be rebuilt exactly; Rev DZ's nudge file was lost and had to be rebuilt (E-245); Rev EA's inputs were recorded by hand afterwards (build_inputs_RevEA.json)",
+    "Claude",
+    "Open (2026-12-03)"
+   ],
+   [
+    "OI-315",
+    "RETIRED-ID MAP (Q-1711, after blind review P102): for every retired question ID, record why it was retired and, where it was merged into another question, the ID it went to; retired_ids.json lists 154 retired IDs with no pointer",
+    "Claude",
+    "Open (2026-12-03)"
+   ],
+   [
+    "OI-316",
+    "AUTHORIZATION AND INDEPENDENCE (after blind review P103): an authorized-change record, so the ledger can tell an authorized change to an answer, evidence file or register from an unauthorized one (hashes show only that something changed); an evaluation of each reviewer's independence beyond not being the answerer (same model family or shared context count against it); and test-run records that name an approver who did not run the test; the checker enforces all three",
+    "Claude, then human reviewer (DR-25)",
+    "Open (2026-12-03)"
+   ],
+   [
+    "OI-317",
+    "COMPLETENESS AND DEPENDENCY RULES (after blind review P103): a test campaign, or a claim resting on one, passes only when every procedure it requires has a recorded run; and a model's results are marked stale automatically when a frozen input or source it uses changes, as ledger answers already are",
+    "Claude",
+    "Open (2026-12-03)"
+   ],
+   [
+    "OI-318",
+    "EVIDENCE INDEX CONTENT HASHES (after blind review P105): 379 evidence IDs (drawing sheets, holds, public claims, hazard groups, occupancy holds) carry the placeholder 'present' instead of a hash of their content, so a change to one never makes the answers citing it STALE; hash each from its source (manifest, register row or claims record), then re-answer whatever goes STALE",
+    "Claude",
+    "Open (2026-12-03) SCOPE ADDED 2026-12-03 (after blind review P107): also decide, and record why, whether registers under site/ and the ledger README stay pinned to the release or are hashed like other evidence; carry_forward.py skips them too."
+   ],
+   [
+    "OI-319",
+    "SYNTHETIC DATA MARKING (after blind review P106): every decoy, planted or example record carries a visible mark in the record itself (the decoy drawing D-450's title block and sheet, each planted ledger answer, any example dataset), not only a flag in its manifest or a separate file; D-450 reads like a real checked sheet and once reached the public folder (E-223); [CL] marks Claude's choices, not synthetic data",
+    "Claude",
+    "Open (2026-12-03)"
    ]
   ]
  },

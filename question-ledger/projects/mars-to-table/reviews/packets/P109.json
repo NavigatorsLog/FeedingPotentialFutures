@@ -1,0 +1,100 @@
+{
+ "packet": "P109",
+ "release": "2026-12-03-RevEA-E-245",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix.",
+ "items": [
+  {
+   "item": "P109-001",
+   "qid": "Q-1677",
+   "question": "Can duplicate identifiers be detected?",
+   "context": [
+    "10. AUTOMATED ENGINEERING REPORTS",
+    "11. ACCEPTANCE TESTS FOR THE AUDIT SYSTEM ITSELF",
+    "A. Data integrity"
+   ],
+   "answer": "No",
+   "basis": "Duplicate question IDs are detected (rule L11 fails on an ID used twice or a retired ID back in use; add_question.py numbers over every ID used), but duplicate answer records are not: a second record for the same question and release silently replaces the first (found by blind review P108).",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py",
+    "question-ledger/tools/add_question.py",
+    "OI-298"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-298"
+  },
+  {
+   "item": "P109-002",
+   "qid": "Q-3017",
+   "question": "Are test evaluators challenged with invalid evidence?",
+   "context": [
+    "TEST_CAMPAIGN_INTEGRITY_REPORT Reports campaign-level evidence quality",
+    "All No Yes Unanswered",
+    "Yes No Clear"
+   ],
+   "answer": "Yes",
+   "basis": "The record shows this is satisfied for the current design.",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py",
+    "question-ledger/projects/mars-to-table/decoys/decoy_answers.json",
+    "E-245",
+    "OI-271"
+   ],
+   "facts": [],
+   "maturity": "E3",
+   "codes": [],
+   "fix": null
+  },
+  {
+   "item": "P109-003",
+   "qid": "Q-2170",
+   "question": "SW-012 An evaluator crashes on missing fields Does it produce a controlled failure?",
+   "context": [
+    "G1. Software adversarial scenarios",
+    "G2. Required software controls",
+    "ID Scenario Expected challenge"
+   ],
+   "answer": "No",
+   "basis": "Malformed answer input now fails named rules instead of crashing (since 2026-12-03; planted answers DEC-15 to DEC-27 run every time, and malformed answer files fail rule L2), but the event records are not schema-checked: a test-run or hardware record file missing its 'records' key still crashes the check (found by blind review P108).",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py",
+    "question-ledger/projects/mars-to-table/decoys/decoy_answers.json",
+    "OI-298"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-298"
+  },
+  {
+   "item": "P109-004",
+   "qid": "Q-3017",
+   "question": "Are test evaluators challenged with invalid evidence?",
+   "context": [
+    "TEST_CAMPAIGN_INTEGRITY_REPORT Reports campaign-level evidence quality",
+    "All No Yes Unanswered",
+    "Yes No Clear"
+   ],
+   "answer": "No",
+   "basis": "The ledger checker is challenged with invalid evidence on every run (27 planted answers must fail, rule L10), and preregistered experiment checks carry their own decoys; the drawing checker was attacked once and failed (E-245: it passed a planted wrong value, 1.9 m for 1.7 m); the release gate and the claims, hold and language checkers have not been attacked with invalid evidence.",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py",
+    "question-ledger/projects/mars-to-table/decoys/decoy_answers.json",
+    "E-245",
+    "OI-271"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "NT",
+    "MF"
+   ],
+   "fix": "OI-271"
+  }
+ ]
+}

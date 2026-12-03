@@ -1,0 +1,159 @@
+{
+ "packet": "P103",
+ "reviewer": "Independent AI reviewer (blind, general-purpose agent)",
+ "date": "2026-12-03",
+ "verdicts": {
+  "P103-001": {
+   "verdict": "agree",
+   "reason": "Open-form question; L4 requires every No to carry at least one diagnostic code from a fixed list (ME, MO, CT, TF, MF, IN, IF and so on) that classifies the problem; code matches basis; E2 fair."
+  },
+  "P103-002": {
+   "verdict": "disagree",
+   "reason": "Not a controlled failure in all cases: on a copy, a field present as null (fix null on a No, basis/reopen_if/codes/evidence null) raises TypeError/AttributeError inside check_answer and aborts the whole check, and an answer with no qid crashes current(); only absent keys fail named rules L3-L5. Should be No with the remainder named."
+  },
+  "P103-003": {
+   "verdict": "disagree",
+   "reason": "Basis is about automatic model invalidation (a different question) and does not address whether evaluators are challenged with invalid evidence; L10 planted decoys (14 of 14 caught on a copy) show the ledger checker is challenged, so this No is unsupported."
+  },
+  "P103-004": {
+   "verdict": "agree",
+   "reason": "Answers live per question under answers/, separate from questions.jsonl; build_questions.py keeps IDs by (source, line) and never reissues retired IDs (nxt counts prev_retired); scoped and E1 honest."
+  },
+  "P103-005": {
+   "verdict": "disagree",
+   "reason": "Basis is accurate (L9 only checks reviewer is not the answerer or in answerers), but fix OI-298 names an authorization record with scope and expiry, not an evaluation of reviewer independence; the fix does not cover the gap named."
+  },
+  "P103-006": {
+   "verdict": "disagree",
+   "reason": "Partial: hashes detect that an answer or non-living evidence changed, not whether a change was authorized (no authorization record; unkeyed hashes anyone can recompute), and cited site/ files and README are exempt (living_prefixes). Should be No with fix such as OI-298/OI-271."
+  },
+  "P103-007": {
+   "verdict": "agree",
+   "reason": "Matches E-245 (nudge file rebuilt from Rev DZ) and evidence/E245/build_inputs_RevEA.json, which says it was recorded after build following P102; OI-314's own text names exactly this gap; CF/ME fit."
+  },
+  "P103-008": {
+   "verdict": "agree",
+   "reason": "build_questions.py keeps also_at and variants on the parent, merged lines get no ID, retired_ids.json holds 154 IDs with only a generic note; OI-315 names the retired-ID map gap."
+  },
+  "P103-009": {
+   "verdict": "agree",
+   "reason": "L8 only checks that some test run or build exists for E4+, not that the run record is real or tied to the item; OI-298's test-run record schema (raw-data hashes, procedure hash, expected files) covers it."
+  },
+  "P103-010": {
+   "verdict": "agree",
+   "reason": "Open-form; L4 rejects a No whose basis is under five words, so every No states why; accurate to code."
+  },
+  "P103-011": {
+   "verdict": "agree",
+   "reason": "Changed catalog rows or cited files change the hash and the answer fails L7 STALE, identifying the answers resting on revised or voided evidence; note cited site/ files and README are exempt by living_prefixes."
+  },
+  "P103-012": {
+   "verdict": "agree",
+   "reason": "Polarity question: Yes means the problem exists; tp_runs.json is an empty list with no schema or raw-data hash, L7 only covers files an answer cites; ND with fix OI-298 (raw-data hashes) covers it."
+  },
+  "P103-013": {
+   "verdict": "disagree",
+   "reason": "Release scoping of answers (L1) holds, but the claim that the release gate enforces drawing-revision consistency against a stale manifest is untested: OI-271 lists stale-manifest fault injection on the release gate as open, and CQ-10's own answer says site checkers are not tested against stale manifests. Should be No with fix OI-271."
+  },
+  "P103-014": {
+   "verdict": "agree",
+   "reason": "Ledger checker fails on missing cited files and changed hashes (L6, L7); site checkers' fault injection is the open OI-271 whose text names missing files, bad hashes and stale manifests."
+  },
+  "P103-015": {
+   "verdict": "agree",
+   "reason": "Absent required fields fail L3, L4 or L5 (confirmed on a copy) and all 14 decoys are caught; note null-valued fields crash the checker rather than tripping a named rule, which still fails the check."
+  },
+  "P103-016": {
+   "verdict": "agree",
+   "reason": "Within the ledger's scope: L10 runs 14 planted decoys every check (14 of 14 caught on a copy) and E-245's control C2 planted a wrong value; challenge exists even though the drawing checker failed it."
+  },
+  "P103-017": {
+   "verdict": "agree",
+   "reason": "When a cited ID's catalog row or cited file changes, the stored hash no longer matches and the answer fails L7 STALE, so it stops passing; living site/ registers are exempt by design."
+  },
+  "P103-018": {
+   "verdict": "agree",
+   "reason": "L5 requires an N/A reason of at least eight words; matches code and README."
+  },
+  "P103-019": {
+   "verdict": "agree",
+   "reason": "L6 fails any cited ID or file not in the evidence index or repository, and L4 requires fix to match OI-n and exist; malformed references are detected."
+  },
+  "P103-020": {
+   "verdict": "agree",
+   "reason": "Maturity scale separates desk results (E2/E3) from tests (E4+), and L8 blocks E4+ with no recorded run or build; note L8 checks only that some run exists project-wide."
+  },
+  "P103-021": {
+   "verdict": "agree",
+   "reason": "Scoped to the ledger: L7 compares stored evidence hashes and a planted stale-evidence decoy is in the 14 decoys that L10 requires to be caught each run (14/14 on a copy)."
+  },
+  "P103-022": {
+   "verdict": "agree",
+   "reason": "Open-form; L3 requires reopen_if of at least four words on every Yes (and on satisfied No answers to polarity questions); accurate."
+  },
+  "P103-023": {
+   "verdict": "agree",
+   "reason": "Absent fields fail L3-L5, and even the null-field case raises an exception, so the check exits nonzero and never passes; fails closed as stated."
+  },
+  "P103-024": {
+   "verdict": "agree",
+   "reason": "L2 rejects answers other than Yes, No or N/A, maturities outside E0-E7, unknown codes and stages; accurate reading for answer records."
+  },
+  "P103-025": {
+   "verdict": "disagree",
+   "reason": "The basis itself concedes the evaluator fails closed on a missing evidence file (L6), and this is confirmed in code; the site-checker gap belongs to CQ-10 ('each checker'), so No for this question is not supported."
+  },
+  "P103-026": {
+   "verdict": "disagree",
+   "reason": "Problem-exists Yes is right (L8 needs any run, not one per procedure), but fix OI-298 names a run-record schema, not a check that every required procedure in a campaign has a run; the fix does not cover the gap named."
+  },
+  "P103-027": {
+   "verdict": "disagree",
+   "reason": "Overstated: cfg living_prefixes exempts cited site/ files and question-ledger/README.md from the hash check, so it does not hash every cited file; the '16 answers on 2026-12-01' count is not in the records (E-226 says about 45 went STALE, README says 43)."
+  },
+  "P103-028": {
+   "verdict": "agree",
+   "reason": "Structural gaps fail L3/L6/L8 and nothing passes without an independent agree review on the exact answer hash (L9); substantive support is left to review, as stated."
+  },
+  "P103-029": {
+   "verdict": "agree",
+   "reason": "Scoped to the ledger: L6 fails missing evidence and L10 requires all 14 planted decoys to be caught each run (14/14 on a copy)."
+  },
+  "P103-030": {
+   "verdict": "disagree",
+   "reason": "Problem-exists Yes is right (tp_runs.json has no records or approver field), but fix OI-286 names operator and witness qualifications and instrument calibration, not a separation-of-duty rule or approver record; the fix does not cover the gap."
+  },
+  "P103-031": {
+   "verdict": "disagree",
+   "reason": "Basis is accurate, but fix OI-291 (model credibility files: equations, valid domain, uncertainty, independent comparison) does not name automatic invalidation of a model when an input changes; the fix does not cover the gap."
+  },
+  "P103-032": {
+   "verdict": "disagree",
+   "reason": "Basis is about retired-ID traceability (Q-1711) and does not address downstream invalidation of a superseded result; L7 STALE does invalidate dependent answers, so this No and its fix OI-315 do not fit the question."
+  },
+  "P103-033": {
+   "verdict": "disagree",
+   "reason": "Overstated: the checker skips the hash comparison for cited site/ files and question-ledger/README.md (living_prefixes), and ID hashes come from the stored evidence index rather than being recomputed, so 'each cited file' is not checked exactly."
+  },
+  "P103-034": {
+   "verdict": "disagree",
+   "reason": "Basis attributes to L3 a requirement it does not enforce: L3 checks only a 5-word basis, evidence, maturity and reopen_if, not stated scope or assumptions; and it describes ledger answers rather than the assumptions bounding the project's results (e.g. the Experiments limitations column)."
+  },
+  "P103-035": {
+   "verdict": "agree",
+   "reason": "Problem-exists Yes is right: reviews carry no expiry and are voided only by an answer-hash change (L9) or stale evidence (L7); OI-298 names an authorization record with scope and expiry."
+  },
+  "P103-036": {
+   "verdict": "agree",
+   "reason": "Ledger evaluator: a missing cited file or ID fails L6 and the check exits nonzero; a missing-evidence decoy is among the 14 caught each run; scope is the ledger checker."
+  },
+  "P103-037": {
+   "verdict": "agree",
+   "reason": "L11 is in check_ledger.py and on a copy a planted duplicate ID and a reused retired ID were both caught; add_question.py numbers over questions, added and retired IDs and refuses Jaccard >= 0.6 repeats."
+  },
+  "P103-038": {
+   "verdict": "agree",
+   "reason": "L9 checks only that the reviewer is not the answerer or listed answerer; OI-298 names an authorization record for reviewers with scope and expiry, and OI-271 lists unauthorized sign-off."
+  }
+ }
+}

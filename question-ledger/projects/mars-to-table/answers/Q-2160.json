@@ -608,31 +608,43 @@
    }
   },
   {
-   "qid": "Q-2160",
    "answer": "Yes",
-   "basis": "Yes: the checker recomputes each cited file's hash and compares it exactly (rule L7).",
+   "basis": "For pinned evidence the exact hash is checked: each cited ID's or file's hash, taken from the evidence index when it is rebuilt each release (or computed from the file), must equal the hash recorded in the answer (rule L7). Registers under site/ and the ledger README are pinned to the release instead.",
    "evidence": [
-    "question-ledger/tools/check_ledger.py"
+    "question-ledger/tools/check_ledger.py",
+    "question-ledger/tools/build_evidence_index.py"
    ],
    "facts": [],
    "maturity": "E2",
-   "reopen_if": "If a wrong hash is found to pass.",
+   "reopen_if": "If a wrong hash on a pinned file is found to pass.",
+   "qid": "Q-2160",
    "release": "2026-12-03-RevEA-E-245",
    "answered_by": "Claude (answering)",
-   "date": "2026-12-01",
+   "date": "2026-12-03",
    "evidence_hashes": {
-    "question-ledger/tools/check_ledger.py": "a364ec3c679311d9"
+    "question-ledger/tools/check_ledger.py": "c02da7318c939275",
+    "question-ledger/tools/build_evidence_index.py": "51d7c5da6418ad1b"
    },
    "fact_values": {},
-   "carried_from": "2026-12-01-RevDZ-E-222",
-   "carried_on": "2026-12-03",
+   "review_voided": {
+    "date": "2026-12-03",
+    "why": "answer or its pinned evidence changed after review",
+    "old_review": {
+     "reviewer": "Independent AI reviewer (blind, general-purpose agent)",
+     "verdict": "agree",
+     "reason": "Accurate: L7 compares recorded evidence_hashes exactly with the index/file hash (DEC-21's well-formed wrong hash goes STALE), and the site/ and README exemption is disclosed. Caveats: hashes are truncated to 64 bits, the checker trusts the index rather than re-hashing, and the 379 'present' IDs have no content hash (OI-318).",
+     "date": "2026-12-03",
+     "packet": "P107",
+     "answer_hash": "8e78e90c920d40cd"
+    }
+   },
    "review": {
     "reviewer": "Independent AI reviewer (blind, general-purpose agent)",
     "verdict": "agree",
-    "reason": "The ledger check recomputes each cited record's hash and flags any mismatch as STALE (rule L7), so a valid-looking wrong hash is caught within the ledger's scope.",
-    "date": "2026-12-01",
-    "packet": "P046",
-    "answer_hash": "117eb9749e0233ec"
+    "reason": "L7 compares the recorded hash to the index or file hash by exact string match, so a well-formed wrong hash makes the answer STALE (DEC-21). Caveat: ID hashes are trusted from the index, not recomputed, and 379 IDs carry 'present' rather than a content hash (OI-318).",
+    "date": "2026-12-03",
+    "packet": "P108",
+    "answer_hash": "8e78e90c920d40cd"
    }
   }
  ]

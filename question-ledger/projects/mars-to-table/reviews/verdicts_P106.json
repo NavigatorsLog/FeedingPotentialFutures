@@ -1,0 +1,155 @@
+{
+ "packet": "P106",
+ "reviewer": "Independent AI reviewer (blind, general-purpose agent)",
+ "date": "2026-12-03",
+ "verdicts": {
+  "P106-001": {
+   "verdict": "agree",
+   "reason": "Ledger checker runs 24 planted decoys every run (L10, all caught on a copy) and preregistered checkers carry decoys (e.g. claims checker E-212, drawing checker E-245). Caveat: not every checker has been attacked with every kind of invalid evidence (missing file, bad hash, stale manifest: OI-271 open), and no test-campaign evaluator exists yet."
+  },
+  "P106-002": {
+   "verdict": "agree",
+   "reason": "Accurate: L7 STALE fires on changed hashed evidence; living prefixes site/ and README are pinned to the release (config.json), and 379 index IDs carry the placeholder 'present' (counted); OI-318 covers the placeholder gap. Caveat: OI-318 does not cover the living-register pinning, which is a design choice."
+  },
+  "P106-003": {
+   "verdict": "agree",
+   "reason": "L9 only checks the reviewer is not the answerer or a listed answerer; OI-298 includes an authorization record for human reviewers with scope and expiry (OI-316 also relevant)."
+  },
+  "P106-004": {
+   "verdict": "agree",
+   "reason": "L4 rejects a No with a basis under 5 words (and for polarity questions the satisfied No needs the L3 basis). Caveat: the rule checks length only, not that the reason is right."
+  },
+  "P106-005": {
+   "verdict": "agree",
+   "reason": "Accurate: hash change makes dependent answers STALE (L7), living registers are pinned, 379 IDs carry 'present' placeholders; OI-318 covers it. Caveat: downstream models and other records are not invalidated either (OI-317)."
+  },
+  "P106-006": {
+   "verdict": "agree",
+   "reason": "Scoped to the ledger checker: missing Yes/No/N/A fields fail L3, L4, L5, and DEC-02 to DEC-04 are caught by exactly those rules on a copy run."
+  },
+  "P106-007": {
+   "verdict": "disagree",
+   "reason": "[CL] marks Claude-originated assumptions (e.g. E-220 yield rule, 7-day replant), not synthetic data; the decoy drawing D-450 is flagged only in its manifest (draw_ea.py: sheet reads as a real 'Hatch and penetration detail', 'E-128 auto check'), reached the public folder unnoticed (E-223), and OI-271's added scope for gates refusing misplaced decoy or synthetic records is still open; 'any' synthetic data is not so marked."
+  },
+  "P106-008": {
+   "verdict": "agree",
+   "reason": "L6 fails any cited ID or file that does not exist, and DEC-05 (E-999) is caught by L6 every run. Caveat: scope is the ledger checker; site checkers are not tested against missing files (OI-271)."
+  },
+  "P106-009": {
+   "verdict": "agree",
+   "reason": "L1 ties answers to the release and a site release gate exists (E-212, E-218, E-223), but no stale-manifest attack is recorded; OI-271 names exactly that."
+  },
+  "P106-010": {
+   "verdict": "agree",
+   "reason": "L5 requires an N/A reason of at least 8 words; DEC-04 is caught by L5."
+  },
+  "P106-011": {
+   "verdict": "agree",
+   "reason": "L11 in check_ledger.py fails duplicate and retired-reused question IDs; add_question.py numbers over all used IDs including retired and refuses repeats by Jaccard >= 0.6. Caveat: only question IDs; duplicate evidence IDs (e.g. catalog rows) would silently overwrite in build_evidence_index.py."
+  },
+  "P106-012": {
+   "verdict": "agree",
+   "reason": "Scoped to the ledger: decoys live in decoys/decoy_answers.json with release 'DECOY', never counted by current(). Caveat: the drawing decoy D-450 outside the ledger is flagged only in its manifest and once leaked to the public folder (E-223)."
+  },
+  "P106-013": {
+   "verdict": "agree",
+   "reason": "DEC-05 cites a missing reference and fails L6 every run (L10); the reference goes through the same file-existence path (file_ok) as a file. Caveat: no decoy cites a missing file path as such."
+  },
+  "P106-014": {
+   "verdict": "agree",
+   "reason": "Polarity question: Yes (problem exists) with ND and fix; reviews carry no expiry, L9 voids only on answer-hash change and evidence change makes it STALE; OI-298 includes an authorization record with scope and expiry."
+  },
+  "P106-015": {
+   "verdict": "agree",
+   "reason": "L4 requires a diagnostic code on every No; the code list (ME, MO, CT etc.) classifies the problem as the README states."
+  },
+  "P106-016": {
+   "verdict": "disagree",
+   "reason": "Basis is wrong about wrong-type fields: on a copy, an answer file whose 'answer' field is a list or a map crashes check_ledger.py with TypeError (unhashable type) at the by_answer count in main(), before check_answer runs, so no named rule fires and no status file is written. Null/missing fields are handled."
+  },
+  "P106-017": {
+   "verdict": "agree",
+   "reason": "Only ledger answers go STALE (L7); nothing marks model results stale; OI-317 covers exactly that."
+  },
+  "P106-018": {
+   "verdict": "agree",
+   "reason": "Accurate: L9 voids a changed answer's review and L7 flags changed evidence, but no authorized-change record exists and hashes are recomputable; OI-316 covers an authorized-change record."
+  },
+  "P106-019": {
+   "verdict": "agree",
+   "reason": "On a copy DEC-21 (evidence_hashes E-016 = 0000000000000000) fails L7 STALE and DEC-06 (changed FACT-06 value) fails L7 STALE; both checked every run by L10."
+  },
+  "P106-020": {
+   "verdict": "agree",
+   "reason": "L8 only checks that tp_runs or hardware_built is non-empty for E4+; run records are not validated (no schema); OI-298 covers the test-run record schema."
+  },
+  "P106-021": {
+   "verdict": "disagree",
+   "reason": "Basis is about test-run verification (L8) and does not address invalid record types; L2 does reject invalid answer values, unknown codes, maturity and stage, and malformed answer files (see P106-023)."
+  },
+  "P106-022": {
+   "verdict": "agree",
+   "reason": "Missing mandatory fields fail L3, L4, L5 and decoys confirm it. Caveat: the claim that wrong-type fields fail named rules does not hold for the 'answer' field (a list crashes main()), and DEC-01 to DEC-24 do not cover L10 or L11."
+  },
+  "P106-023": {
+   "verdict": "agree",
+   "reason": "L2 rejects answers other than Yes/No/N/A, unknown codes, bad maturity and stage, and malformed answer files. Caveat: tp_runs, hardware_built and human_reviews records have no schema check (OI-298)."
+  },
+  "P106-024": {
+   "verdict": "agree",
+   "reason": "L3 requires reopen_if of 4+ words on every Yes (and on the satisfied No of polarity questions)."
+  },
+  "P106-025": {
+   "verdict": "agree",
+   "reason": "Accurate: ledger checker fails closed on missing refs and changed hashes (L6, L7); site checkers not attacked with missing files or stale manifests; OI-271 covers it."
+  },
+  "P106-026": {
+   "verdict": "agree",
+   "reason": "Form checks L3, L6, L8 plus required agree review (L9) gate passing. Caveat: substance rests on AI review only (no human review, DR-25); the checker checks fields, not that evidence supports the claim."
+  },
+  "P106-027": {
+   "verdict": "agree",
+   "reason": "L7 compares each recorded hash with the current index or file hash, so a valid-looking wrong hash goes STALE (DEC-21); living prefixes excluded as stated. Caveat: for the 379 'present' placeholder IDs the comparison is not a content check (OI-318)."
+  },
+  "P106-028": {
+   "verdict": "agree",
+   "reason": "L7 compares recorded file hashes with current ones and marks STALE; README records 43 answers re-answered after E-226 changed their evidence; living registers excluded as stated."
+  },
+  "P106-029": {
+   "verdict": "disagree",
+   "reason": "Basis (unsupported Yes fails L3/L6/L8) does not address supersession; and downstream invalidation is incomplete: living registers and 379 placeholder IDs never go STALE (OI-318 open) and models are not invalidated (OI-317), so Yes is wrong (see P106-005)."
+  },
+  "P106-030": {
+   "verdict": "disagree",
+   "reason": "[CL] marks Claude-originated assumptions, not synthetic datasets; the synthetic drawing D-450 is labelled decoy only in its manifest, its sheet reads as a real checked drawing, it reached the public folder (E-223), and the gate check for misplaced decoys is open under OI-271."
+  },
+  "P106-031": {
+   "verdict": "disagree",
+   "reason": "Basis overstates: on a copy an absolute path outside the repository (e.g. '/etc/passwd', or an absolute path to another tree) passes L6, because file_ok only rejects '..' segments and os.path.join discards the repo root for absolute paths; references are not confined to the repository."
+  },
+  "P106-032": {
+   "verdict": "agree",
+   "reason": "Polarity question: problem exists; tp_runs.json records are empty with no approver field; L9 only covers ledger answers; OI-316 names test-run approvers who did not run the test."
+  },
+  "P106-033": {
+   "verdict": "disagree",
+   "reason": "Basis is about change authorization (copied from Q-1683), not model execution versus validation; the ledger does distinguish desk maturity (E2/E3) from test maturity (E4+ needs a run, L8)."
+  },
+  "P106-034": {
+   "verdict": "agree",
+   "reason": "L9 checks only reviewer != answerer; all reviews are AI; OI-316 covers independence evaluation including model family and shared context."
+  },
+  "P106-035": {
+   "verdict": "agree",
+   "reason": "Maturity scale separates desk runs (E2/E3) from tests (E4+ needs a recorded run, L8) and test words in a Yes need a run. Caveat: the L8 gate is global (any one run record lifts it for all answers), not per claim (OI-298, OI-317)."
+  },
+  "P106-036": {
+   "verdict": "agree",
+   "reason": "Polarity question: problem exists; replacement is caught only if an answer cites the file by hash (L7); test-run records have no raw-data hash; OI-298 covers raw-data hashes in run records."
+  },
+  "P106-037": {
+   "verdict": "agree",
+   "reason": "Polarity question: problem exists; L8 needs any one recorded run, not each required procedure; OI-317 covers per-procedure completeness."
+  }
+ }
+}

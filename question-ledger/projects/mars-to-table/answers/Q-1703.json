@@ -626,30 +626,31 @@
   {
    "qid": "Q-1703",
    "answer": "Yes",
-   "basis": "Evidence is updated in answers without touching questions; questions are a separate file.",
+   "basis": "Evidence lives in the answers (one file per question under projects/<name>/answers), separate from the questions file, so an evidence change updates the answer and never the question. build_questions.py rewrites questions.jsonl from the sources, but keeps each question's ID and wording; IDs it drops are listed in retired_ids.json and never reused.",
    "evidence": [
-    "question-ledger/ledger/questions.jsonl"
+    "question-ledger/README.md",
+    "question-ledger/tools/build_questions.py",
+    "question-ledger/ledger/retired_ids.json"
    ],
    "facts": [],
    "maturity": "E1",
    "reopen_if": "If an evidence change forces a question edit.",
    "release": "2026-12-03-RevEA-E-245",
    "answered_by": "Claude (answering)",
-   "date": "2026-12-01",
+   "date": "2026-12-03",
    "evidence_hashes": {
-    "question-ledger/ledger/questions.jsonl": "fb872fede0fd84c2"
+    "question-ledger/tools/build_questions.py": "707e9925fbb961a4",
+    "question-ledger/ledger/retired_ids.json": "4823d32e970a9059"
    },
    "fact_values": {},
    "review": {
     "reviewer": "Independent AI reviewer (blind, general-purpose agent)",
     "verdict": "agree",
-    "reason": "Process question: questions live in ledger/questions.jsonl and answers in separate files, so evidence can change without rewriting questions.",
-    "date": "2026-12-01",
-    "packet": "P069",
-    "answer_hash": "6117e71c452de912"
-   },
-   "carried_from": "2026-12-01-RevDZ-E-225",
-   "carried_on": "2026-12-03"
+    "reason": "Answers live per question under answers/, separate from questions.jsonl; build_questions.py keeps IDs by (source, line) and never reissues retired IDs (nxt counts prev_retired); scoped and E1 honest.",
+    "date": "2026-12-03",
+    "packet": "P103",
+    "answer_hash": "ef04091f38e71e6b"
+   }
   }
  ]
 }

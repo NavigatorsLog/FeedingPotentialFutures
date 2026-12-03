@@ -1,0 +1,772 @@
+{
+ "packet": "P103",
+ "release": "2026-12-03-RevEA-E-245",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix.",
+ "items": [
+  {
+   "item": "P103-001",
+   "qid": "Q-2713",
+   "question": "Is the problem missing evidence, inadequate performance, an incorrect assumption or an architectural limitation?",
+   "context": [
+    "Unanswered",
+    "All Unanswered No Yes",
+    "Yes No Clear"
+   ],
+   "answer": "Yes",
+   "basis": "Every No carries diagnostic codes that classify the problem (ME missing evidence, MO model uncertainty, CT contradiction and so on), required by rule L4.",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null
+  },
+  {
+   "item": "P103-002",
+   "qid": "Q-2170",
+   "question": "SW-012 An evaluator crashes on missing fields Does it produce a controlled failure?",
+   "context": [
+    "G1. Software adversarial scenarios",
+    "G2. Required software controls",
+    "ID Scenario Expected challenge"
+   ],
+   "answer": "Yes",
+   "basis": "Yes: answers with missing fields fail named rules (L3, L4, L5) rather than crashing; decoys DEC-02 to DEC-04 prove it.",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py",
+    "question-ledger/projects/mars-to-table/decoys/decoy_answers.json"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null
+  },
+  {
+   "item": "P103-003",
+   "qid": "Q-3017",
+   "question": "Are test evaluators challenged with invalid evidence?",
+   "context": [
+    "TEST_CAMPAIGN_INTEGRITY_REPORT Reports campaign-level evidence quality",
+    "All No Yes Unanswered",
+    "Yes No Clear"
+   ],
+   "answer": "No",
+   "basis": "Models are not invalidated automatically; ledger answers are (STALE rule).",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-291"
+  },
+  {
+   "item": "P103-004",
+   "qid": "Q-1703",
+   "question": "Can an engineer update evidence without rewriting the question?",
+   "context": [
+    "C. Evidence integrity",
+    "D. Engineering logic",
+    "E. User experience"
+   ],
+   "answer": "Yes",
+   "basis": "Evidence lives in the answers (one file per question under projects/<name>/answers), separate from the questions file, so an evidence change updates the answer and never the question. build_questions.py rewrites questions.jsonl from the sources, but keeps each question's ID and wording; IDs it drops are listed in retired_ids.json and never reused.",
+   "evidence": [
+    "question-ledger/README.md",
+    "question-ledger/tools/build_questions.py",
+    "question-ledger/ledger/retired_ids.json"
+   ],
+   "facts": [],
+   "maturity": "E1",
+   "codes": [],
+   "fix": null
+  },
+  {
+   "item": "P103-005",
+   "qid": "Q-3014",
+   "question": "Is reviewer independence evaluated?",
+   "context": [
+    "TEST_CAMPAIGN_INTEGRITY_REPORT Reports campaign-level evidence quality",
+    "All No Yes Unanswered",
+    "Yes No Clear"
+   ],
+   "answer": "No",
+   "basis": "Reviewer independence is not evaluated beyond reviewer not being the answerer.",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-298"
+  },
+  {
+   "item": "P103-006",
+   "qid": "Q-1683",
+   "question": "Can unauthorized changes be detected?",
+   "context": [
+    "10. AUTOMATED ENGINEERING REPORTS",
+    "11. ACCEPTANCE TESTS FOR THE AUDIT SYSTEM ITSELF",
+    "A. Data integrity"
+   ],
+   "answer": "Yes",
+   "basis": "Changes are detected by hashes: a changed answer voids its review (L9) and changed evidence marks it STALE (L7).",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null
+  },
+  {
+   "item": "P103-007",
+   "qid": "AQ-0003",
+   "question": "Are the build inputs of each drawing revision (options, label positions, value registry) kept with it, so the same revision can be rebuilt exactly?",
+   "context": [
+    "Reproducibility"
+   ],
+   "answer": "No",
+   "basis": "Rev DZ's label-nudge file was not kept, so Rev EA had to rebuild it from Rev DZ's manifests (E-245); the build does not record its own options or inputs. Rev EA's command, options, nudge file and hashes were written down by hand afterwards (evidence/E245/build_inputs_RevEA.json), after blind review P102 found the ink option recorded nowhere.",
+   "evidence": [
+    "E-245",
+    "OI-314",
+    "evidence/E245/build_inputs_RevEA.json"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "CF",
+    "ME"
+   ],
+   "fix": "OI-314"
+  },
+  {
+   "item": "P103-008",
+   "qid": "Q-1711",
+   "question": "Are merged records traceable to their predecessor IDs?",
+   "context": [
+    "2. Work package 69.1 — Release reconciliation"
+   ],
+   "answer": "No",
+   "basis": "Merges keep the first question as parent with each merged source line and its wording (also_at, variants), but merged questions never had their own IDs, and the 154 retired IDs carry no record of why each was retired or which question it went to.",
+   "evidence": [
+    "question-ledger/tools/build_questions.py",
+    "question-ledger/ledger/retired_ids.json",
+    "OI-315"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-315"
+  },
+  {
+   "item": "P103-009",
+   "qid": "Q-2168",
+   "question": "SW-010 A test is marked complete without execution Is execution evidence required?",
+   "context": [
+    "G1. Software adversarial scenarios",
+    "G2. Required software controls",
+    "ID Scenario Expected challenge"
+   ],
+   "answer": "No",
+   "basis": "Rule L8 needs a recorded test run for maturity E4 or above, but the run record itself is not verified.",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-298"
+  },
+  {
+   "item": "P103-010",
+   "qid": "Q-2712",
+   "question": "Why is it No?",
+   "context": [
+    "Unanswered",
+    "All Unanswered No Yes",
+    "Yes No Clear"
+   ],
+   "answer": "Yes",
+   "basis": "Every No in the ledger states why in its basis, and rule L4 rejects a No without one.",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null
+  },
+  {
+   "item": "P103-011",
+   "qid": "Q-1693",
+   "question": "Can invalidated evidence be identified?",
+   "context": [
+    "A. Data integrity",
+    "B. Answer integrity",
+    "C. Evidence integrity"
+   ],
+   "answer": "Yes",
+   "basis": "Invalidated evidence shows as STALE answers (L7) when the cited file changes.",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null
+  },
+  {
+   "item": "P103-012",
+   "qid": "Q-1727",
+   "question": "Can a user replace a raw data file after a test has been evaluated?",
+   "context": [
+    "A11 Test configuration differs from frozen configuration Reject",
+    "A12 Test temperature outside the authorized range Reject",
+    "Evidence substitution"
+   ],
+   "answer": "Yes",
+   "basis": "Yes: nothing stops a raw file being replaced; a replacement is caught only if an answer cites that file by hash (rule L7), and test-run records have no raw-data hash field yet.",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py",
+    "question-ledger/projects/mars-to-table/tp_runs.json"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-298"
+  },
+  {
+   "item": "P103-013",
+   "qid": "Q-2166",
+   "question": "SW-008 A stale manifest is submitted Is revision consistency enforced?",
+   "context": [
+    "G1. Software adversarial scenarios",
+    "G2. Required software controls",
+    "ID Scenario Expected challenge"
+   ],
+   "answer": "Yes",
+   "basis": "Yes for answers: each answer is tied to a release, an answer for another release does not count (rule L1), and the release gate checks the drawing revision.",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py",
+    "site/release.json"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null
+  },
+  {
+   "item": "P103-014",
+   "qid": "CQ-10",
+   "question": "Does each checker fail closed on a missing file, bad hash or stale manifest?",
+   "context": [
+    "R-05 core questions",
+    "B. Is the measuring honest?"
+   ],
+   "answer": "No",
+   "basis": "The ledger checker fails closed on missing files and bad hashes (L6, L7), but the site checkers are not tested against missing files or stale manifests.",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-271"
+  },
+  {
+   "item": "P103-015",
+   "qid": "Q-1679",
+   "question": "Can missing mandatory fields be detected?",
+   "context": [
+    "10. AUTOMATED ENGINEERING REPORTS",
+    "11. ACCEPTANCE TESTS FOR THE AUDIT SYSTEM ITSELF",
+    "A. Data integrity"
+   ],
+   "answer": "Yes",
+   "basis": "Missing mandatory fields are detected by rules L3, L4 and L5, and decoys DEC-01 to DEC-14 confirm each rule fires.",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py",
+    "question-ledger/projects/mars-to-table/decoys/decoy_answers.json"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null
+  },
+  {
+   "item": "P103-016",
+   "qid": "Q-3017",
+   "question": "Are test evaluators challenged with invalid evidence?",
+   "context": [
+    "TEST_CAMPAIGN_INTEGRITY_REPORT Reports campaign-level evidence quality",
+    "All No Yes Unanswered",
+    "Yes No Clear"
+   ],
+   "answer": "Yes",
+   "basis": "Evaluators are challenged with invalid evidence on every run: planted decoys must fail (rule L10), and preregistered checkers use decoys.",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py",
+    "question-ledger/projects/mars-to-table/decoys/decoy_answers.json"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null
+  },
+  {
+   "item": "P103-017",
+   "qid": "Q-2171",
+   "question": "SW-013 A previously passing result is superseded Is downstream status invalidated?",
+   "context": [
+    "G1. Software adversarial scenarios",
+    "G2. Required software controls",
+    "ID Scenario Expected challenge"
+   ],
+   "answer": "Yes",
+   "basis": "Yes: when cited evidence changes, dependent answers go STALE (rule L7) and lose their passing status.",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null
+  },
+  {
+   "item": "P103-018",
+   "qid": "Q-1686",
+   "question": "Does the system require a reason for Not Applicable?",
+   "context": [
+    "11. ACCEPTANCE TESTS FOR THE AUDIT SYSTEM ITSELF",
+    "A. Data integrity",
+    "B. Answer integrity"
+   ],
+   "answer": "Yes",
+   "basis": "N/A needs a reason of at least eight words (L5).",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null
+  },
+  {
+   "item": "P103-019",
+   "qid": "Q-1680",
+   "question": "Can malformed references be detected?",
+   "context": [
+    "10. AUTOMATED ENGINEERING REPORTS",
+    "11. ACCEPTANCE TESTS FOR THE AUDIT SYSTEM ITSELF",
+    "A. Data integrity"
+   ],
+   "answer": "Yes",
+   "basis": "Malformed and unknown references are detected by rule L6 against the evidence index.",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null
+  },
+  {
+   "item": "P103-020",
+   "qid": "Q-1689",
+   "question": "Does the system distinguish model execution from model validation?",
+   "context": [
+    "11. ACCEPTANCE TESTS FOR THE AUDIT SYSTEM ITSELF",
+    "A. Data integrity",
+    "B. Answer integrity"
+   ],
+   "answer": "Yes",
+   "basis": "Model runs and validation are separate: E4 or above needs a recorded test run (L8), and desk runs top out at E3.",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null
+  },
+  {
+   "item": "P103-021",
+   "qid": "Q-2272",
+   "question": "Have incorrect hashes been tested?",
+   "context": [
+    "F. Crew and operations",
+    "Yes No Clear",
+    "G. Software and assurance"
+   ],
+   "answer": "Yes",
+   "basis": "Yes for the ledger: a stale-evidence decoy (DEC-06) must fail on every run.",
+   "evidence": [
+    "question-ledger/projects/mars-to-table/decoys/decoy_answers.json",
+    "question-ledger/tools/check_ledger.py"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null
+  },
+  {
+   "item": "P103-022",
+   "qid": "Q-2723",
+   "question": "Under what conditions would the answer become No?",
+   "context": [
+    "All Unanswered No Yes",
+    "Yes No Clear",
+    "Reset answers"
+   ],
+   "answer": "Yes",
+   "basis": "Every Yes records what would turn it to No (reopen_if, required by rule L3).",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null
+  },
+  {
+   "item": "P103-023",
+   "qid": "Q-3018",
+   "question": "Do missing fields fail closed?",
+   "context": [
+    "TEST_CAMPAIGN_INTEGRITY_REPORT Reports campaign-level evidence quality",
+    "All No Yes Unanswered",
+    "Yes No Clear"
+   ],
+   "answer": "Yes",
+   "basis": "Missing fields fail closed in the ledger checker (rules L3 to L5; decoys DEC-02 to DEC-04).",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null
+  },
+  {
+   "item": "P103-024",
+   "qid": "Q-1678",
+   "question": "Can invalid record types be rejected?",
+   "context": [
+    "10. AUTOMATED ENGINEERING REPORTS",
+    "11. ACCEPTANCE TESTS FOR THE AUDIT SYSTEM ITSELF",
+    "A. Data integrity"
+   ],
+   "answer": "Yes",
+   "basis": "Invalid record types are rejected: the checker's L2 rule refuses any answer other than Yes, No or N/A and unknown codes.",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null
+  },
+  {
+   "item": "P103-025",
+   "qid": "Q-2159",
+   "question": "SW-001 A required evidence file is missing Does the evaluator fail closed?",
+   "context": [
+    "G1. Software adversarial scenarios",
+    "G2. Required software controls",
+    "ID Scenario Expected challenge"
+   ],
+   "answer": "No",
+   "basis": "The ledger checker fails closed on missing files and bad hashes (L6, L7), but the site checkers are not tested against missing files or stale manifests.",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-271"
+  },
+  {
+   "item": "P103-026",
+   "qid": "Q-1734",
+   "question": "Can a campaign pass when one required procedure has no run?",
+   "context": [
+    "A12 Test temperature outside the authorized range Reject",
+    "Evidence substitution",
+    "Evidence omission"
+   ],
+   "answer": "Yes",
+   "basis": "Yes: the checker needs some recorded run for maturity E4 or above (rule L8), not a run of each required procedure.",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-298"
+  },
+  {
+   "item": "P103-027",
+   "qid": "Q-1728",
+   "question": "Does the evaluator detect a changed file hash?",
+   "context": [
+    "A11 Test configuration differs from frozen configuration Reject",
+    "A12 Test temperature outside the authorized range Reject",
+    "Evidence substitution"
+   ],
+   "answer": "Yes",
+   "basis": "The checker hashes every cited file and marks an answer STALE when the hash changes (rule L7); this fired on 16 answers on 2026-12-01 when cited records changed.",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null
+  },
+  {
+   "item": "P103-028",
+   "qid": "Q-1684",
+   "question": "Does the system prevent an unsubstantiated Yes from being accepted as verified?",
+   "context": [
+    "11. ACCEPTANCE TESTS FOR THE AUDIT SYSTEM ITSELF",
+    "A. Data integrity",
+    "B. Answer integrity"
+   ],
+   "answer": "Yes",
+   "basis": "An unsupported Yes fails L3, L6 or L8 and is not counted as passing; passing also needs a review.",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null
+  },
+  {
+   "item": "P103-029",
+   "qid": "Q-2271",
+   "question": "Have missing evidence files been tested?",
+   "context": [
+    "F. Crew and operations",
+    "Yes No Clear",
+    "G. Software and assurance"
+   ],
+   "answer": "Yes",
+   "basis": "Yes for the ledger: a decoy citing missing evidence (DEC-05) must fail on every run (rule L10).",
+   "evidence": [
+    "question-ledger/projects/mars-to-table/decoys/decoy_answers.json",
+    "question-ledger/tools/check_ledger.py"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null
+  },
+  {
+   "item": "P103-030",
+   "qid": "Q-1743",
+   "question": "Can the person who conducted a test also serve as its only independent approver?",
+   "context": [
+    "Evidence omission",
+    "Evidence duplication",
+    "Authority manipulation"
+   ],
+   "answer": "Yes",
+   "basis": "Yes for tests: test-run records have no approver field (the ledger itself bars an answerer from reviewing their own answer, rule L9).",
+   "evidence": [
+    "question-ledger/projects/mars-to-table/tp_runs.json",
+    "question-ledger/tools/check_ledger.py"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-286"
+  },
+  {
+   "item": "P103-031",
+   "qid": "Q-2803",
+   "question": "Can a model become invalid automatically when a required input changes?",
+   "context": [
+    "ML-3 — Evidence compared",
+    "ML-4 — Independently challenged",
+    "ML-5 — Qualified for defined use"
+   ],
+   "answer": "No",
+   "basis": "Models are not invalidated automatically; ledger answers are (STALE rule).",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-291"
+  },
+  {
+   "item": "P103-032",
+   "qid": "Q-2171",
+   "question": "SW-013 A previously passing result is superseded Is downstream status invalidated?",
+   "context": [
+    "G1. Software adversarial scenarios",
+    "G2. Required software controls",
+    "ID Scenario Expected challenge"
+   ],
+   "answer": "No",
+   "basis": "Merges keep the first question as parent with each merged source line and its wording (also_at, variants), but merged questions never had their own IDs, and the 154 retired IDs carry no record of why each was retired or which question it went to.",
+   "evidence": [
+    "question-ledger/tools/build_questions.py",
+    "question-ledger/ledger/retired_ids.json",
+    "OI-315"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-315"
+  },
+  {
+   "item": "P103-033",
+   "qid": "Q-2160",
+   "question": "SW-002 A hash is syntactically valid but incorrect Is exact integrity checked?",
+   "context": [
+    "G1. Software adversarial scenarios",
+    "G2. Required software controls",
+    "ID Scenario Expected challenge"
+   ],
+   "answer": "Yes",
+   "basis": "Yes: the checker recomputes each cited file's hash and compares it exactly (rule L7).",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null
+  },
+  {
+   "item": "P103-034",
+   "qid": "Q-2721",
+   "question": "What assumptions bound the result?",
+   "context": [
+    "All Unanswered No Yes",
+    "Yes No Clear",
+    "Reset answers"
+   ],
+   "answer": "Yes",
+   "basis": "Each Yes states its scope in its basis and cites the evidence that bounds it (rule L3).",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py"
+   ],
+   "facts": [],
+   "maturity": "E1",
+   "codes": [],
+   "fix": null
+  },
+  {
+   "item": "P103-035",
+   "qid": "Q-1742",
+   "question": "Can an expired approval be reused?",
+   "context": [
+    "Evidence omission",
+    "Evidence duplication",
+    "Authority manipulation"
+   ],
+   "answer": "Yes",
+   "basis": "Yes: approvals carry no expiry; ledger reviews are voided only when the answer or its evidence changes.",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-298"
+  },
+  {
+   "item": "P103-036",
+   "qid": "Q-2159",
+   "question": "SW-001 A required evidence file is missing Does the evaluator fail closed?",
+   "context": [
+    "G1. Software adversarial scenarios",
+    "G2. Required software controls",
+    "ID Scenario Expected challenge"
+   ],
+   "answer": "Yes",
+   "basis": "Yes: a cited file or ID that is missing fails the check (rule L6), and decoy DEC-05 proves it.",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py",
+    "question-ledger/projects/mars-to-table/decoys/decoy_answers.json"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null
+  },
+  {
+   "item": "P103-037",
+   "qid": "Q-1677",
+   "question": "Can duplicate identifiers be detected?",
+   "context": [
+    "10. AUTOMATED ENGINEERING REPORTS",
+    "11. ACCEPTANCE TESTS FOR THE AUDIT SYSTEM ITSELF",
+    "A. Data integrity"
+   ],
+   "answer": "Yes",
+   "basis": "Duplicate question IDs are detected: check_ledger rule L11 fails on any ID used twice and on any retired ID back in use (added 2026-12-03 after blind review P102; a planted duplicate and a planted reused retired ID were both caught on a copy). add_question.py also takes the next AQ number over every ID the ledger has used and refuses near-repeat wording.",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py",
+    "question-ledger/tools/add_question.py",
+    "question-ledger/ledger/retired_ids.json"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null
+  },
+  {
+   "item": "P103-038",
+   "qid": "Q-2167",
+   "question": "SW-009 An unauthorized reviewer signs off Is authorization independently verified?",
+   "context": [
+    "G1. Software adversarial scenarios",
+    "G2. Required software controls",
+    "ID Scenario Expected challenge"
+   ],
+   "answer": "No",
+   "basis": "Reviewer authorization is not verified beyond reviewer not being the answerer (rule L9).",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-298"
+  }
+ ]
+}

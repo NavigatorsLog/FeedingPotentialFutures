@@ -93,3 +93,9 @@ core = json.load(open("ledger/core_questions.json", encoding="utf-8"))
 with open("ledger/questions.jsonl", "a", encoding="utf-8") as f:
     for r in core: f.write(json.dumps(r, ensure_ascii=False) + "\n")
 print("core questions", len(core))
+# Append questions added during the work (tools/add_question.py, from 2026-12-03) unchanged, keeping their AQ- IDs.
+try: added = json.load(open("ledger/added_questions.json", encoding="utf-8"))
+except FileNotFoundError: added = []
+with open("ledger/questions.jsonl", "a", encoding="utf-8") as f:
+    for r in added: f.write(json.dumps(r, ensure_ascii=False) + "\n")
+print("added questions", len(added))

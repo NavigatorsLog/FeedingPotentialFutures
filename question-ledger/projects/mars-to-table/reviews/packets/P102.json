@@ -1,0 +1,188 @@
+{
+ "packet": "P102",
+ "release": "2026-12-03-RevEA-E-245",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix.",
+ "items": [
+  {
+   "item": "P102-001",
+   "qid": "Q-1681",
+   "question": "Can records be traced to their original sources?",
+   "context": [
+    "10. AUTOMATED ENGINEERING REPORTS",
+    "11. ACCEPTANCE TESTS FOR THE AUDIT SYSTEM ITSELF",
+    "A. Data integrity"
+   ],
+   "answer": "Yes",
+   "basis": "Each question from a source text carries its source file and line; each added question carries its origin (the experiment that raised it), date and author; answers carry evidence IDs.",
+   "evidence": [
+    "question-ledger/ledger/questions.jsonl",
+    "question-ledger/ledger/added_questions.json"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null
+  },
+  {
+   "item": "P102-002",
+   "qid": "AQ-0004",
+   "question": "Is every gas the food system releases into a room counted against the cabin's breathable oxygen margin?",
+   "context": [
+    "Atmosphere and safety"
+   ],
+   "answer": "No",
+   "basis": "The drain-down nitrogen is counted against the room's oxygen (E-239, E-242, E-243: 128.1 to 127.6 mmHg), but the mill CO2 inerting, the bioreactor nitrogen purge and night crop respiration are not yet counted against the cabin's margin.",
+   "evidence": [
+    "E-242",
+    "E-243",
+    "OI-309",
+    "OI-312"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI",
+    "SF"
+   ],
+   "fix": "OI-309"
+  },
+  {
+   "item": "P102-003",
+   "qid": "AQ-0003",
+   "question": "Are the build inputs of each drawing revision (options, label positions, value registry) kept with it, so the same revision can be rebuilt exactly?",
+   "context": [
+    "Reproducibility"
+   ],
+   "answer": "No",
+   "basis": "Rev EA's build inputs (ink option, 81 label nudges, value registry) are kept with E-245, but Rev DZ's label-nudge file was not kept and had to be rebuilt from its manifests, and the build does not record its own inputs.",
+   "evidence": [
+    "E-245",
+    "OI-282"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "CF",
+    "ME"
+   ],
+   "fix": "OI-282"
+  },
+  {
+   "item": "P102-004",
+   "qid": "AQ-0002",
+   "question": "Does the open item named as the fix for each No answer name that gap in its own text?",
+   "context": [
+    "Checks on our own tools"
+   ],
+   "answer": "No",
+   "basis": "Only the 54 answers that named OI-266 were audited (E-244: 40 moved, the rule held for 38 of 40 under blind review). Blind reviewers have checked fix coverage in each packet only since P098; the other No answers' fixes have not been checked against their gaps.",
+   "evidence": [
+    "E-244",
+    "OI-313"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-313"
+  },
+  {
+   "item": "P102-005",
+   "qid": "Q-1677",
+   "question": "Can duplicate identifiers be detected?",
+   "context": [
+    "10. AUTOMATED ENGINEERING REPORTS",
+    "11. ACCEPTANCE TESTS FOR THE AUDIT SYSTEM ITSELF",
+    "A. Data integrity"
+   ],
+   "answer": "Yes",
+   "basis": "Duplicate question IDs cannot arise: build_questions assigns each source question one Q- ID and keeps retired IDs from reuse, and questions added during the work get their own AQ- series from add_question.py, which also refuses a question that repeats an existing one.",
+   "evidence": [
+    "question-ledger/tools/build_questions.py",
+    "question-ledger/ledger/retired_ids.json",
+    "question-ledger/tools/add_question.py"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null
+  },
+  {
+   "item": "P102-006",
+   "qid": "AQ-0001",
+   "question": "Does every number on a drawing match a value from the source that the drawing cites for it, not just any value the checker knows?",
+   "context": [
+    "Checks on our own tools"
+   ],
+   "answer": "No",
+   "basis": "The drawing checker's number test matches a drawn number against any of its 3,676 registry values after rounding, so it passed a planted wrong value (1.9 m for 1.7 m); every one-decimal value from 0.1 to 9.9 passes by chance (E-245). Tying each number to its cited source is the fix, not yet built.",
+   "evidence": [
+    "E-245",
+    "OI-271"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MF",
+    "ME"
+   ],
+   "fix": "OI-271"
+  },
+  {
+   "item": "P102-007",
+   "qid": "AQ-0004",
+   "question": "Is every gas the food system releases into a room counted against the cabin's breathable oxygen margin?",
+   "context": [
+    "Atmosphere and safety"
+   ],
+   "answer": "Yes",
+   "basis": "Each question from a source text carries its source file and line; each added question carries its origin (the experiment that raised it), date and author; answers carry evidence IDs.",
+   "evidence": [
+    "question-ledger/ledger/questions.jsonl",
+    "question-ledger/ledger/added_questions.json"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null
+  },
+  {
+   "item": "P102-008",
+   "qid": "Q-1703",
+   "question": "Can an engineer update evidence without rewriting the question?",
+   "context": [
+    "C. Evidence integrity",
+    "D. Engineering logic",
+    "E. User experience"
+   ],
+   "answer": "Yes",
+   "basis": "Evidence is updated in answers without touching questions; questions are a separate file, which only grows (added questions are appended, never edited in place).",
+   "evidence": [
+    "question-ledger/ledger/questions.jsonl"
+   ],
+   "facts": [],
+   "maturity": "E1",
+   "codes": [],
+   "fix": null
+  },
+  {
+   "item": "P102-009",
+   "qid": "Q-1711",
+   "question": "Are merged records traceable to their predecessor IDs?",
+   "context": [
+    "2. Work package 69.1 — Release reconciliation"
+   ],
+   "answer": "Yes",
+   "basis": "Merged questions keep the first as parent and list their sources; added questions that repeat an existing one are refused rather than merged.",
+   "evidence": [
+    "question-ledger/tools/build_questions.py",
+    "question-ledger/tools/add_question.py"
+   ],
+   "facts": [],
+   "maturity": "E1",
+   "codes": [],
+   "fix": null
+  }
+ ]
+}

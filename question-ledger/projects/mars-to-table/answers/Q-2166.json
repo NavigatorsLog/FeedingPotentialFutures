@@ -630,32 +630,46 @@
    }
   },
   {
-   "qid": "Q-2166",
-   "answer": "Yes",
-   "basis": "Yes for answers: each answer is tied to a release, an answer for another release does not count (rule L1), and the release gate checks the drawing revision.",
+   "answer": "No",
+   "basis": "Answers are tied to a release (an answer for another release does not count, rule L1) and the release gate checks the drawing revision against the package, but the release gate has not been attacked with a stale manifest, so enforcement is not shown.",
+   "codes": [
+    "NT"
+   ],
+   "fix": "OI-271",
    "evidence": [
     "question-ledger/tools/check_ledger.py",
-    "site/release.json"
+    "site/release.json",
+    "OI-271"
    ],
    "facts": [],
-   "maturity": "E2",
-   "reopen_if": "If an answer from an old release counts.",
+   "qid": "Q-2166",
    "release": "2026-12-03-RevEA-E-245",
    "answered_by": "Claude (answering)",
-   "date": "2026-12-01",
+   "date": "2026-12-03",
    "evidence_hashes": {
-    "question-ledger/tools/check_ledger.py": "a364ec3c679311d9"
+    "question-ledger/tools/check_ledger.py": "c02da7318c939275",
+    "OI-271": "842cebd188063c02"
    },
    "fact_values": {},
-   "carried_from": "2026-12-01-RevDZ-E-222",
-   "carried_on": "2026-12-03",
+   "review_voided": {
+    "date": "2026-12-03",
+    "why": "answer or its pinned evidence changed after review",
+    "old_review": {
+     "reviewer": "Independent AI reviewer (blind, general-purpose agent)",
+     "verdict": "agree",
+     "reason": "Accurate: current() only counts answers whose release equals site/release.json (L1), release_gate.py fails if package sheet revisions differ from the revision, and no stale-manifest attack is recorded; OI-271 names the stale manifest attack.",
+     "date": "2026-12-03",
+     "packet": "P107",
+     "answer_hash": "83172b24e84661f6"
+    }
+   },
    "review": {
     "reviewer": "Independent AI reviewer (blind, general-purpose agent)",
     "verdict": "agree",
-    "reason": "Answers are tied to a release and the release gate checks the drawing revision; Yes within the ledger scope.",
-    "date": "2026-12-01",
-    "packet": "P045",
-    "answer_hash": "b88218f22be6c612"
+    "reason": "L1 ties answers to the release and release_gate.py checks package sheet revisions against the release revision, but no stale-manifest attack has been run; OI-271 lists 'stale manifest'.",
+    "date": "2026-12-03",
+    "packet": "P108",
+    "answer_hash": "83172b24e84661f6"
    }
   }
  ]
