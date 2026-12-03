@@ -1,0 +1,152 @@
+<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow"><meta charset=utf-8><title>E-234 report</title><style>body{font-family:sans-serif;max-width:1000px;margin:2em auto;line-height:1.5}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px}</style></head><body><div><h1>E-234 report: splitting the base line M-01 by subsystem (OI-270)</h1>
+<p>AI safety gate not passed; human review required (DR-25). Desk bookkeeping by Claude [CL], 2026-12-02. Maturity 1.</p>
+<h2>Plain-language summary</h2>
+<p>The base line M-01 (about 201 t on the Moon, 209 t on Mars) is now broken into 14 subsystems, and the pieces add back to it within 0.005 t on the Moon and 0.04 t on Mars. On the Moon the biggest shares are the pressure vessels and room volume (26%), the reactor fleet (22%), heat rejection (16%) and crop growth hardware (12%). On Mars heat rejection is the second biggest (21%) because Mars charges more per kW of heat. <strong>But the run is VOID by its own rule:</strong> one control was set too tight. It required the chain to round to E-157's 200.9 t on the Moon; this run lands 0.002 t higher, which rounds to 201.0 t, the figure E-157 says was actually published. So the split below is a disclosed after-the-fact result, not a preregistered one.</p>
+<h2>How it was kept honest</h2>
+<ul>
+<li>The base parts were re-run from E-046's own pipeline in a scratch copy, with one added line that saves the parts. That copy reproduced the published base exactly (control C1 pass: 117.1188 t Moon, 126.4959 t Mars).</li>
+<li>The growth-hardware part splits exactly into area mass, lighting fixtures, volume, power and heat-rejection charges (R4 pass, difference 0.000 t).</li>
+<li>Decoy (C3 pass): leaving out the DR-61 step that removes the power charge, so power is charged twice, misses M-01 by 23.4 t (Moon) and 26.8 t (Mars).</li>
+<li>C2 <strong>failed</strong> as frozen (see summary), so the run is VOID. Disclosed: I had seen the base sums and roughly added the chain steps before writing the rules.</li>
+</ul>
+<h2>Result (post hoc, disclosed)</h2>
+<table>
+<thead>
+<tr>
+<th>Subsystem</th>
+<th>Moon t</th>
+<th>Moon %</th>
+<th>Mars t</th>
+<th>Mars %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Structure and volume (base volume, DR-44 vessels, DR-46 tier)</td>
+<td>52.90</td>
+<td>26.3</td>
+<td>52.90</td>
+<td>25.3</td>
+</tr>
+<tr>
+<td>Power generation (reactor fleet 44 t, net of the removed power charges)</td>
+<td>43.62</td>
+<td>21.7</td>
+<td>43.57</td>
+<td>20.8</td>
+</tr>
+<tr>
+<td>Thermal (heat-rejection charge, loss heat, spine fan coils, emergency loop and radiator)</td>
+<td>31.33</td>
+<td>15.6</td>
+<td>44.51</td>
+<td>21.3</td>
+</tr>
+<tr>
+<td>Crop growth hardware (BVAD 70.2 kg/m2)</td>
+<td>23.86</td>
+<td>11.9</td>
+<td>23.86</td>
+<td>11.4</td>
+</tr>
+<tr>
+<td>Kitchen and food stores</td>
+<td>13.41</td>
+<td>6.7</td>
+<td>13.91</td>
+<td>6.7</td>
+</tr>
+<tr>
+<td>Power distribution (switchboards, cables, converters, panels, enclosures)</td>
+<td>11.59</td>
+<td>5.8</td>
+<td>11.59</td>
+<td>5.5</td>
+</tr>
+<tr>
+<td>Crew time</td>
+<td>11.15</td>
+<td>5.5</td>
+<td>4.99</td>
+<td>2.4</td>
+</tr>
+<tr>
+<td>Lighting fixtures</td>
+<td>3.59</td>
+<td>1.8</td>
+<td>3.59</td>
+<td>1.7</td>
+</tr>
+<tr>
+<td>Power storage (ride-through batteries and bays)</td>
+<td>3.50</td>
+<td>1.7</td>
+<td>3.67</td>
+<td>1.8</td>
+</tr>
+<tr>
+<td>Automation and robots</td>
+<td>2.69</td>
+<td>1.3</td>
+<td>2.75</td>
+<td>1.3</td>
+</tr>
+<tr>
+<td>Biomass loop (includes the oxidizer)</td>
+<td>1.40</td>
+<td>0.7</td>
+<td>1.61</td>
+<td>0.8</td>
+</tr>
+<tr>
+<td>Air (O2 backup)</td>
+<td>1.04</td>
+<td>0.5</td>
+<td>1.08</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td>Consumables (fertilizer)</td>
+<td>0.61</td>
+<td>0.3</td>
+<td>0.61</td>
+<td>0.3</td>
+</tr>
+<tr>
+<td>Spares (OGA and oxidizer only)</td>
+<td>0.48</td>
+<td>0.2</td>
+<td>0.48</td>
+<td>0.2</td>
+</tr>
+<tr>
+<td>Rounding in published chain steps</td>
+<td>0.005</td>
+<td>0.0</td>
+<td>-0.04</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td><strong>M-01</strong></td>
+<td><strong>201.17</strong></td>
+<td></td>
+<td><strong>209.07</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Every line, with its source, is in results_E234.json.</p>
+<h2>What this changes</h2>
+<ul>
+<li>The register now shows where the mass sits. Structure, power and heat together are about 64% on the Moon and 67% on Mars, so trimming crop hardware alone cannot move the total much.</li>
+<li>Crop hardware (23.9 t) is a generic per-area factor, not a sum of parts. The in-room items E-233 costed separately (sumps, standby pumps) may already be inside it.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>VOID run; the split is post hoc and needs a second, independent look before it carries weight.</li>
+<li>Only the last P9 total is split; the P10 changes (M-02 to M-06) stay as their own lines.</li>
+<li>Putting a charge under one subsystem is bookkeeping [CL]; the volume charge, for example, serves every room.</li>
+<li>The Mars fan-coil step (E-168) is taken equal to the Moon's [CL].</li>
+</ul>
+<h2>What would make this stronger</h2>
+<p>A rerun with the C2 control written against the published 201.0 t, done by someone who has not seen this result, and the same split applied to the P10 lines.</p></div></body></html>

@@ -1,0 +1,345 @@
+{
+ "_about": "E-034 frozen inputs: system re-baseline for the adopted crop design P8 (DR-03), with crew time booked once as absolute plan hours (REQ-029, E-033 method). P8 recovered from the E-032 system-cost LP (copied). Downstream formulas from E-029 (E-010/E-011 volume, E-006 power, E-013 growth ESM without its area crew term, E-020 gases and residue, E-022 parts). [CL] marks Claude-originated choices.",
+ "upstream_sha256": {
+  "E029/inputs_frozen.json": "c63871e46be3036cded970000e69b23bfee7c45719d605b24cb41de05be933f1",
+  "E015/E015_results.json": "bd2ceea9c8df62a5ef2a27ab556d37d88d07d204cd7d12e68badc1a4b503a258",
+  "E033/E033_results.json": "7f774f6b71b3217000aafed12150a016c6e98ac45c1b817d098e8de7ffce21ce",
+  "E032/E032_results.json": "375b2862708d6dbadf47c45826e2fa4b0337d1f7e4e20eb7c0b03da6dfd0b11d",
+  "E030/inputs_frozen.json": "5e99baf09d4708fd8ae9663a57f97c826be32ed6b353c41a9f15cc829a9a2ad2"
+ },
+ "e029": {
+  "volume": {
+   "levels_nominal": {
+    "lettuce": 4,
+    "wheat": 2,
+    "sweet_potato": 2,
+    "white_potato": 2,
+    "peanut": 2,
+    "dry_bean": 2,
+    "pepper": 1
+   },
+   "levels_default_unlisted": 2,
+   "aisle_frac": 0.465,
+   "room_height_m": 2.55,
+   "service_frac": 0.5,
+   "p5_total_m3": 1648.4592774978346,
+   "src": "E-010/E-011 method (footprint = area/levels; floor = footprint/(1-aisle); growth = floor x 2.55 m; total = growth x 1.5); soybean/tomato levels default 2 [CL]"
+  },
+  "power": {
+   "n1_nonlighting_kW_per_m2": 0.44,
+   "p5_design_kW": 310.82,
+   "p5_target_kW": 148.1997368478374,
+   "target_nonlighting_scaling": "area [CL]; lighting as sensitivity",
+   "src": "E-006 N1 (lighting + 0.44 kW/m2); E-017 target"
+  },
+  "growth_esm": {
+   "factors": {
+    "src": "BVAD Rev2 Tables 3-3, 3-4, 3-6 (PRIMARY-READ)",
+    "moon_fission": {
+     "vol_kg_m3": {
+      "nominal": 133.1,
+      "lower": 102.0,
+      "upper": 137.3
+     },
+     "power_kg_kwe": {
+      "nominal": 76,
+      "lower": 29,
+      "upper": 749
+     },
+     "thermal_kg_kwth": {
+      "nominal": 102,
+      "lower": 97,
+      "upper": 246
+     },
+     "crew_kg_cmh": {
+      "nominal": 2.1,
+      "lower": 1.48,
+      "upper": 2.1
+     }
+    },
+    "moon_solar_rfc": {
+     "vol_kg_m3": {
+      "nominal": 133.1,
+      "lower": 102.0,
+      "upper": 137.3
+     },
+     "power_kg_kwe": {
+      "nominal": 274.1,
+      "lower": 274.1,
+      "upper": 274.1
+     },
+     "thermal_kg_kwth": {
+      "nominal": 102,
+      "lower": 97,
+      "upper": 246
+     },
+     "crew_kg_cmh": {
+      "nominal": 2.1,
+      "lower": 1.48,
+      "upper": 2.1
+     }
+    },
+    "mars": {
+     "vol_kg_m3": {
+      "nominal": 170,
+      "lower": 170,
+      "upper": 170
+     },
+     "power_kg_kwe": {
+      "nominal": 87,
+      "lower": 54,
+      "upper": 338
+     },
+     "thermal_kg_kwth": {
+      "nominal": 146,
+      "lower": 146,
+      "upper": 170
+     },
+     "crew_kg_cmh": {
+      "nominal": 0.94,
+      "lower": 0.506,
+      "upper": 0.94
+     }
+    }
+   },
+   "mass_kg_per_m2": 70.2,
+   "led_fixture_kg_per_kW": 30.369376980448887,
+   "crew_CMh_per_m2_y": 13.1,
+   "unshielded_vol_kg_m3": 9.16,
+   "mission_days": 513.75,
+   "src": "E-013 formula: mass + volume + power x (power + thermal factors) + crew CMh x crew factor; years = days/365 as E-013"
+  },
+  "biomass": {
+   "inedible_dry_g_m2_d": {
+    "wheat": 30.0,
+    "white_potato": 9.03,
+    "sweet_potato": 16.5,
+    "peanut": 16.88,
+    "dry_bean": 15.0,
+    "lettuce": 0.73,
+    "pepper": 12.74,
+    "src": "BVAD Table 4-90"
+   },
+   "o2_g_m2_d": {
+    "wheat": 56.0,
+    "white_potato": 32.23,
+    "sweet_potato": 41.12,
+    "peanut": 35.84,
+    "dry_bean": 30.67,
+    "lettuce": 7.78,
+    "pepper": 24.71,
+    "src": "BVAD Table 4-91"
+   },
+   "crew_o2_kg_d": 13.425,
+   "note": "soybean and tomato rows taken from the E-005 BVAD flow table where E-020 lacks them [CL]"
+  },
+  "e022": {
+   "days": 513.75,
+   "crew": 15,
+   "kitchen_stores_addition_t": {
+    "S": {
+     "moon_fission": 26.85980060895977,
+     "moon_solar_rfc": 27.50757986354356,
+     "mars": 23.71055369104505
+    },
+    "U": {
+     "moon_fission": 22.417016392344312,
+     "moon_solar_rfc": 23.0647956469281,
+     "mars": 17.945042851925876
+    }
+   },
+   "crew_kg_per_cmh": {
+    "moon_fission": 2.1,
+    "moon_solar_rfc": 2.1,
+    "mars": 0.94
+   },
+   "automation_esm_t": {
+    "S": {
+     "moon_fission": 4.877952258726899,
+     "moon_solar_rfc": 5.150339758726899,
+     "mars": 5.322577258726899
+    },
+    "U": {
+     "moon_fission": 3.6385522587268992,
+     "moon_solar_rfc": 3.9109397587268995,
+     "mars": 3.7141772587268993
+    }
+   },
+   "loop_esm_t": {
+    "bvad": {
+     "S": {
+      "moon_fission": 2.85980263816764,
+      "moon_solar_rfc": 3.2929639420994072,
+      "mars": 3.459516680271675
+     },
+     "U": {
+      "moon_fission": 1.7273928265794976,
+      "moon_solar_rfc": 2.1605541305112648,
+      "mars": 1.9899604910201274
+     }
+    },
+    "ksc": {
+     "S": {
+      "moon_fission": 3.964219934694679,
+      "moon_solar_rfc": 4.128400513730207,
+      "mars": 5.052146317532991
+     },
+     "U": {
+      "moon_fission": 0.4984589252091053,
+      "moon_solar_rfc": 0.6626395042446329,
+      "mars": 0.5545426321557141
+     }
+    }
+   },
+   "loop_reactor_frac": {
+    "bvad": 1.0,
+    "ksc": 0.08364163968496453
+   },
+   "thermal_oxidizer_kg": {
+    "bvad": 60.71029304470915,
+    "ksc": 0.0
+   },
+   "oga_backup_esm_t": {
+    "moon_fission": 1.0384380000000002,
+    "moon_solar_rfc": 1.0384380000000002,
+    "mars": 1.0746
+   },
+   "oga_backup_kg": 908,
+   "spares_frac_of_hw_mass": {
+    "low": 0.25,
+    "nominal": 0.5,
+    "high": 1.0,
+    "note": "OGA and oxidizer spares over the mission ASSUMED [CL] (ICES-2023-047 shows large spares for integrated ECLSS); robot spares already in E-017"
+   },
+   "fertilizer": {
+    "kg_per_person_year_full_diet_2500kcal": [
+     90,
+     100
+    ],
+    "grown_kcal": 1517.5,
+    "recycle_frac_through_reactor": 0.5,
+    "src": "BVAD Rev2 4.14 (Lunn et al. 2017): 90 to 100 kg fertilizer salt per person per year for all calories at 2,500 kcal; >50% recyclable from inedible biomass; scaled by grown calories [CL]"
+   }
+  },
+  "p5_ref": {
+   "area_m2": 459.2171975961975,
+   "fresh_g_pp": 789.9157046629822,
+   "inedible_dry_kg_d": 8.505939
+  }
+ },
+ "kitchen_nocrew_t": {
+  "U": {
+   "moon_fission": 13.405712954844308,
+   "moon_solar_rfc": 14.053492209428102,
+   "mars": 13.911411789425877
+  },
+  "S": {
+   "moon_fission": 17.848497171459766,
+   "moon_solar_rfc": 18.496276426043558,
+   "mars": 19.67692262854505
+  }
+ },
+ "biomass_extra_inedible_g_m2_d": {
+  "soybean": 6.8,
+  "tomato": 12.74,
+  "rice": 21.16,
+  "strawberry": 14.46
+ },
+ "ksc_flows": {
+  "transpiration_kg_m2_d": 3.965,
+  "crop_o2_g_m2_d": 26.2,
+  "crop_co2_g_m2_d": 36.0,
+  "src_flows": "SRC-37 Table 1",
+  "crew_o2_kg_cm_d": 0.895,
+  "crew_co2_kg_cm_d": 1.085,
+  "src_crew": "SRC-03 Table 3-31 EXTRACT-FLAGGED"
+ },
+ "crew": {
+  "days": 513.75,
+  "kg_per_cmh": {
+   "moon_fission": 2.1,
+   "moon_solar_rfc": 2.1,
+   "mars": 0.94
+  },
+  "plans": {
+   "S2": {
+    "cook": 32.8125,
+    "proc": 5.9675,
+    "p5_plant": 33.63911657065816
+   },
+   "S3": {
+    "cook": 26.25,
+    "proc": 5.9675,
+    "p5_plant": 11.213038856886058
+   }
+  },
+  "budgets": {
+   "S2": 90,
+   "S3": 45
+  },
+  "index_A": {
+   "src": "SRC-126: van Heemst, H.D.J., section 6.1 Crop calendar, workability and labour requirements, Tables 67 (harvest) and 68 (on-farm processing), manual column, man-h per tonne of product (text: manual product handling expressed per unit weight). edepot.wur.nl/172074. EXTRACT-FLAGGED: table text garbled in extraction; values read from row order",
+   "sweet_potato": {
+    "harvest": 25,
+    "processing": 0
+   },
+   "white_potato": {
+    "harvest": 5,
+    "processing": 0
+   },
+   "peanut": {
+    "harvest": 195,
+    "processing": 350,
+    "note": "picking 185 + shelling 165"
+   },
+   "dry_bean": {
+    "harvest": 100,
+    "processing": 200,
+    "note": "soya bean used as proxy for dry bean [CL]; mung bean (550 + 80, three pickings) as high case"
+   },
+   "dry_bean_high": {
+    "harvest": 550,
+    "processing": 80
+   },
+   "wheat": {
+    "harvest_low": 0,
+    "harvest_high": 95,
+    "processing": 80,
+    "note": "threshing 80; wheat harvest value not legible, bracket 0 to 95 (rice all-harvest value) [CL]"
+   }
+  },
+  "peanut_kernel_fraction": {
+   "low": 0.65,
+   "nominal": 0.7,
+   "high": 0.75,
+   "note": "kernel share of in-shell mass; P5/P7 peanut mass is kernels [CL]"
+  }
+ },
+ "e020_coverage_nominal": 0.8808876899407393,
+ "crew_o2_kg_d": 13.425,
+ "controls": {
+  "e033_p7_totals_S2": {
+   "design|U|moon_fission": 113.17525332563545,
+   "design|U|moon_solar_rfc": 162.84856678387524,
+   "design|U|mars": 121.09032224170166,
+   "design|S|moon_fission": 273.9233702273029,
+   "design|S|moon_solar_rfc": 323.5966836855426,
+   "design|S|mars": 329.6971249080257,
+   "target|U|moon_fission": 91.37343269241819,
+   "target|U|moon_solar_rfc": 116.78303453582456,
+   "target|U|mars": 92.55198399709704,
+   "target|S|moon_fission": 252.12154959408574,
+   "target|S|moon_solar_rfc": 277.531151437492,
+   "target|S|mars": 301.1587866634211
+  },
+  "e032_s1_total_t": 88.73662936032582,
+  "e032_s1_area": 322.4849407527093,
+  "e032_s1_kW": 101.0364533936103,
+  "e029_p7": {
+   "volume": 1246.53364951871,
+   "design_kW": 244.75072834893217,
+   "o2_bvad": 14.06542215727269,
+   "inedible": 6.583439702816865
+  }
+ }
+}
