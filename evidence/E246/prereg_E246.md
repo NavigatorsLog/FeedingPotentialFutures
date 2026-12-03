@@ -94,3 +94,9 @@ Frozen instrument for nights 1 to 14:
 | question-ledger/tools/nightly_task_prompt.md | 46b405c99f108ea6e93d96e8013ab853b434b7121ca3eee419e600a69294819b |
 | question-ledger/AUTOMATION.md | 8d8e86b6a5fc0d0bb0cf1d1f484f206720a59ec8ae36709f0b410d75450731e9 |
 | site/assets/quality.js | 9d9ad56225e9de31a0ec1494a94a6875bb67a31d815b1b40c64af4c32af22a81 |
+
+---
+
+## Addendum B (2026-12-03, after packets P114 to P116, still before night 1)
+
+Written by Claude [CL]. Fix 7: reviewers of P114 to P116 found that the stripped copy left out tools that answers cite as evidence (check_ledger.py, build_evidence_index.py), so they could not check those answers. The copy now keeps every tool except those that describe the decoy method or the key (nightly.py, review_packets.py, reviewer_prompt.md, nightly_task_prompt.md, import_reviews.py). Other notes from those reviewers, recorded and not acted on: other packets of the same run sit in the same review_packets folder (they hold no keys); E-246's own catalog row and the public quality page describe the decoy method in general terms, which is the price of reporting it openly. nightly.py sha256 after fix 7: b012a0f61f7c9da8fc9924fc2caccb285b03d3b6b9609cc99b86b16855fad417.

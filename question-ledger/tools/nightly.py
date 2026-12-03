@@ -192,7 +192,10 @@ def cmd_finish(P):
 REVIEW_EXCLUDE = (".git", "question-ledger/decoys", "question-ledger/projects/mars-to-table/answers", "question-ledger/projects/mars-to-table/decoys", "question-ledger/projects/mars-to-table/batches",
                   "question-ledger/projects/mars-to-table/reviews", "question-ledger/projects/mars-to-table/ledger_status.json",
                   "site/assets/data/questions.json", "site/files/question_ledger_questions_and_answers.csv", "site/ledger.html", "question-ledger/README.md",
-                  "question-ledger/tools", "question-ledger/AUTOMATION.md", "evidence/E246", "tools/site_pages")   # fix 6 (after P113): the decoy method and key location stay out of reach
+                  "question-ledger/tools/nightly.py", "question-ledger/tools/review_packets.py", "question-ledger/tools/reviewer_prompt.md",
+                  "question-ledger/tools/nightly_task_prompt.md", "question-ledger/tools/import_reviews.py", "question-ledger/tools/__pycache__",
+                  "question-ledger/AUTOMATION.md", "evidence/E246", "tools/site_pages")   # fix 6 (after P113): the decoy method and key location stay out of reach
+                  # fix 7 (after P114 to P116): the other tools stay in, because answers cite them (check_ledger.py, build_evidence_index.py)
 def cmd_review_tree(DEST):
     # E-246 dry-run fix 5 (after blind review P112): reviewers read a copy of the repository without the published answers
     # (questions.json, the CSV, the ledger page), the ledger's working files (answers, batches, reviews, keys) or git history.

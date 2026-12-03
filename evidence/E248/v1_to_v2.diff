@@ -1,0 +1,12 @@
+36c36,38
+<              if re.search(re.escape(h) + r"(?!\d)", t["text"]): holds.setdefault(h, []).append(["text", k, t["text"]])
+---
+>              # E-248 v2 (post hoc, after C1): "HOLD 133 to 161" is a range heading, not a statement about HOLD 133
+>              if re.search(re.escape(h) + r"\s*(to|-|\u2013)\s*\d", t["text"]): continue
+>              holds.setdefault(h, []).append(["text", k, t["text"]])
+39a42,44
+>  # E-248 v2 (post hoc, after R2 failed): the full register (E-079, G001 to G178), the master validation register and the other
+>  # register copies in the project's evidence folder are records of hazard groups too; v1 read only the two site files.
+>  haz_files += sorted(glob.glob(f"{P}/evidence/*.csv"))
+43a49
+>          if "Master_validation_register" in hf or "P0_review_packet" in hf: continue   # v2: occupancy holds come from the hazard registers and drawings, not from every register row that mentions one
