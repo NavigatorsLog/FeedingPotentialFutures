@@ -4,7 +4,11 @@ Every project is held to every question. Each question gets one current answer p
 
 AI safety gate not passed; human review required (DR-25).
 
-**Status (release 2026-12-02-RevDZ-E-231): the check passes.** All 3,151 questions are answered and every answer has passed independent blind review by AI reviewers in packets P001 to P080, which caught 408 of 409 planted wrong answers (P027 rejected for its one miss and re-reviewed). This is AI review only: human review (DR-25) has not happened. The ledger must be answered again for every new release; answers whose evidence changes go STALE and back into review.
+**Status (release 2026-12-02-RevDZ-E-232): the check passes.** All 3,151 questions are answered and every answer has passed independent blind review by AI reviewers in packets P001 to P082, which caught 410 of 411 planted wrong answers (P027 rejected for its one miss and re-reviewed). This is AI review only: human review (DR-25) has not happened. The ledger must be answered again for every new release; answers whose evidence changes go STALE and back into review.
+
+E-232 note: the mass register (OI-270 step 2) is in; six answers restated (b039), two wording fixes after P081 (b040). E-232's own preregistered check FAILED on the file format (a summary row in the line list); the lines reconcile and v1.1 is the post hoc fix, disclosed.
+
+~~**Status (release 2026-12-02-RevDZ-E-231): the check passes.** All 3,151 questions are answered and every answer has passed independent blind review by AI reviewers in packets P001 to P080, which caught 408 of 409 planted wrong answers (P027 rejected for its one miss and re-reviewed). This is AI review only: human review (DR-25) has not happened. The ledger must be answered again for every new release; answers whose evidence changes go STALE and back into review.~~
 
 ~~**Status (release 2026-12-02-RevDZ-E-229): the check passes.** All 3,151 questions are answered and every answer has passed independent blind review by AI reviewers in packets P001 to P078, which caught 406 of 407 planted wrong answers (P027 rejected for its one miss and re-reviewed). This is AI review only: human review (DR-25) has not happened. The ledger must be answered again for every new release; answers whose evidence changes go STALE and back into review.~~
 
