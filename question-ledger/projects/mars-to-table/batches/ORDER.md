@@ -50,3 +50,5 @@ b056_e244: release E-244: 40 answers moved off OI-266 by the E-244 rule (OI-303,
 b057_fix: release E-244: Q-2553 basis corrected (water mist is drawn, not a hold) and moved to OI-311; Q-3061 re-answered after the OI-309 link to OI-277.
 b058_fix: release E-244: after P098: Q-1100 stays OI-303 (scope added: recheck statuses on the current revision); Q-1097 basis answers the data question, fix OI-307; Q-3061 fix new OI-312 trace contaminants; Q-1086 basis notes the AI desk review.
 b059_stale: release E-244: Q-0777 and Q-1080 re-confirmed unchanged after OI-303's scope was widened (they cite it).
+b060_e245: release E-245: Q-1100 names the current revision (Rev EA, E-245); six answers re-confirmed unchanged after OI-303 and OI-271 gained progress notes.
+b061_fix: release E-245: Q-1080 names each addendum group's status (all unreviewed by a person, three drafts); Q-2749 notes E-194's near-tautological water balance (reviewer notes P097, P100).
