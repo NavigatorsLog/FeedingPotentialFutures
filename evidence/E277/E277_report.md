@@ -11,7 +11,7 @@ AI safety gate not passed; human review required (DR-25). Written by Claude [CL]
 - **Adding the planned make-up water (about 60 litres a day) helps clearly.** Every crew lives to around day 240 instead of dying early. But they then starve when the Earth food runs out (day 206).
 - **The Earth food was loaded at a fifth of its real energy.** An earlier finding (C-271) showed BioSim counts plain food at 1,000 kcal per kg, while the design's Earth food has 4,723. So the model's Earth food held about a fifth of the planned calories. Fixing that gave the best result yet: in one run 6 crew were still alive at the end of the 514 days.
 - **Two problems remain:**
-  - **The crew seem to be held to about 20 kg of food a day in total** (Earth plus grown), whatever is in store. That is about 1,330 kcal each at BioSim's rate, so they slowly starve. The model's food-intake limit was worked out in design kilograms, not BioSim's, and the totals sit right at that limit. My first reading of BioSim's code said the limit applies per person, which would not bind. That disagreement is not settled; the next test changes the limit and looks.
+  - ~~**The crew seem to be held to about 20 kg of food a day in total** (Earth plus grown), whatever is in store.~~ (withdrawn after E-278: raising the limit did not change intake, about 21 to 24 kg/d either way) That is about 1,330 kcal each at BioSim's rate, so they slowly starve. The model's food-intake limit was worked out in design kilograms, not BioSim's, and the totals sit right at that limit. My first reading of BioSim's code said the limit applies per person, which would not bind. That disagreement is not settled; the next test changes the limit and looks.
   - **Drinking water still hovers at 1 or 2 litres,** because the crew drink the make-up water as it arrives. The oxygen maker therefore still has no water, oxygen slides over months, and one run lost all 15 crew to lack of oxygen on day 483.
 - **I also found that several of my recent "new" findings were already on record from November** (E-052): the food-store bug, the dehumidifier trigger, the injector rule and the Earth food units. Those reports now link the earlier records.
 
@@ -64,3 +64,10 @@ AI safety gate not passed; human review required (DR-25). Written by Claude [CL]
 ## Next [CL]
 - **E-278:** set the crew food intake limit in BioSim calorie units (x 4.72), with Earth food in calorie units. One change, three runs.
 - **Then the remaining water balance:** water for the O2 maker (IR-10) and the unexplained loss from E-269.
+
+
+## Addendum A (2026-12-04, after E-278)
+- **The intake-limit candidate is withdrawn.**
+  - E-278 raised the crew food limit 4.7-fold, and intake over mission days 0 to 60 stayed at 21 to 24 BioSim kg/d, the same as this arm (23.7 to 24.0).
+  - So the limit was not binding. The code reading was right: the limit applies per person.
+- **Why crews starved with Earth food in store (WE r3) remains unexplained.**
