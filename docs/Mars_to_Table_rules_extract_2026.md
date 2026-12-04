@@ -1,6 +1,6 @@
 # Mars to Table Official Challenge Rules (January 2026, rev. 2026-05-13): extract
 
-AI safety gate not passed; human review required (DR-25). Transcribed by Claude [CL], 2026-12-03, from six phone screenshots Christopher took of the rules PDF (pages 1 to 17 of 20) and the deepspacefood.org deliverables page. The screenshots are in evidence/rules_2026/, hashed in SHA256.txt. Pages 18 to 20 (Appendix B, Table 3, and Appendix C, Table 4, "Performance Criteria and Scoring System") were not captured, so **the point split for scoring is not known from the source**. This extract is the fixed reference for any check of the project against the rules.
+AI safety gate not passed; human review required (DR-25). Transcribed by Claude [CL], 2026-12-03, from six phone screenshots Christopher took of the rules PDF (pages 1 to 17 of 20) and the deepspacefood.org deliverables page. The screenshots are in evidence/rules_2026/, hashed in SHA256.txt. ~~Pages 18 to 20 (Appendix B, Table 3, and Appendix C, Table 4, "Performance Criteria and Scoring System") were not captured, so **the point split for scoring is not known from the source**.~~ Pages 18 to 20 were added later the same evening (screenshot_7); see Appendix B and C below. This extract is the fixed reference for any check of the project against the rules.
 
 ## Mission
 - **Crew and duration.** 15 crew on the Mars surface for 500 Martian sols (513.75 Earth days).
@@ -71,3 +71,39 @@ AI safety gate not passed; human review required (DR-25). Transcribed by Claude 
 
 ## Contact (as given by Christopher)
 Jennifer Edmunson, Acting Program Manager, Marshall Space Flight Center: hq-stmd-centennialchallenges@mail.nasa.gov
+
+## Appendix B, Table 3: operational constraints (page 18)
+- **Volume.** Teams may propose the volume and may add food-only modules (greenhouses, bioreactors, waste treatment). They must describe sizes, power needs, inputs and outputs.
+- **Mass and water.** Neither is constrained, but each must be defined and given a source.
+- **Power.** Not constrained, but it must be estimated and provided. Fail-safe operation on power loss should be considered, for example which elements need battery backup. Teams do not design the power source.
+- **Variety.**
+  - Multiple food sources are required, not one solution for everything: plants, fungi, animals or other organisms.
+  - Pre-packaged meals or food items, including bulk ingredients, spices and pre-made meals, can provide no more than half of the total meal plan (by calories).
+- **Internal environment.** Gravity 3.71 m/s2; atmosphere 8.2 psi (56.5 kPa) with 34% oxygen; temperature 18 to 27 C. The 56.5 kPa and 34% oxygen are set by the challenge, not chosen by the project.
+- **Crew time.**
+  - All continuous maintenance must fit a typical workday for the food systems engineer and the nutrition and meal prep specialist: a 45-hour week over five sols, or nine hours per sol, with no overtime.
+  - The crew is 15, including one food systems engineer and one nutrition and meal prep specialist.
+
+## Two readings of the Earth food limit [CL]
+- **Mission Scenario:** Earth food is "less than half of your food system input (based on calories)". Read this way, the limit covers the whole stay, including start-up.
+- **Table 3:** pre-packaged and bulk food is "no more than half of the total meal plan (by calories)". Read this way, the 14-sol meal plan is what is tested.
+- **The rules do not reconcile the two.** Both are kept here.
+- **Where the project stands:** the current 14-sol menu passes the meal-plan reading (52.6% grown, E-215). The whole-stay reading has not been worked out on the current crop plan (CQ-20).
+
+## Appendix C, Table 4: performance criteria and scoring (pages 19 to 20), 1,000 points
+- **Overall (200; 20%):** form, fit and function (volume, mass, water, power, variety, environment, crew time); adherence to STD-3001 Volume 2, Section 7.
+- **Operational Protocols (300; 30%):**
+  - operational safety (redundancy and contingencies);
+  - food safety at every level;
+  - crew responsibilities (time allocation at the four mission points; a realistic labor assessment);
+  - Concept of Operations (the four mission points and the transitions between them);
+  - processing and preparation.
+- **Design, Feasibility and Mission Fit (200; 20%):**
+  - production methods and feasibility;
+  - inputs and environmental control;
+  - monitoring and control systems;
+  - circular resource systems;
+  - human factors and usability;
+  - scalability and modularity.
+- **Meal Plan and Nutrition (150; 15%):** the 14-sol meal plan; menu flexibility; meal cadence and psychology; nutritional balance; ingredient sourcing; variety.
+- **Communications and Presentation (150; 15%):** submission formatting; the Concept of Operations appendix; blueprint components and layout; the video presentation.
