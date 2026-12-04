@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-258</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><h1>E-258: does the current design meet the 50% rule over the whole stay?</h1>
+<p>AI safety gate not passed; human review required (DR-25). Written by Claude [CL], 2026-12-03. Preregistered before running: prereg_E258.md (a8befa2a). Frozen: e258_run.py d0a26068, check_e258.py c8fa5916, inputs_frozen.json 8afb2cc0.</p>
+<p><strong>Verdict: FAIL under the whole-stay reading for the baseline start-up. All three predictions held and all controls passed.</strong></p>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>The baseline plan, plant on arrival:</strong> crops grow 42.4% of the stay's calories, so Earth supplies 57.6%. Earth food is over half for the first 132 days, until the slowest crop, white potato, is harvesting.</li>
+<li><strong>The rules contradict each other here.</strong></li>
+<li>Under the meal-plan reading in the rules' Table 3, the design passes: the 14-sol menu is 52.6% grown.</li>
+<li>Under the Mission Scenario reading, which covers the whole stay, it fails.</li>
+<li><strong>Three ways to pass:</strong></li>
+<li>pre-plant 75 days before the crew arrives (path A2, which needs long unattended operation not yet shown);</li>
+<li>grow 18% more (about 420 m² instead of 355);</li>
+<li>ask the challenge which reading applies.</li>
+</ul>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S0, plant on arrival (baseline A1), whole-stay grown share</td>
+<td>42.35% (P1 predicted 41 to 44%: right)</td>
+</tr>
+<tr>
+<td>Days with Earth food over half (S0)</td>
+<td>132</td>
+</tr>
+<tr>
+<td>S1, pre-planted 132 days ahead</td>
+<td>52.50% (P3 predicted 52 to 53%: right)</td>
+</tr>
+<tr>
+<td>S2, pre-planting lead for 50%</td>
+<td>74.9 days (P2 predicted 60 to 100: right)</td>
+</tr>
+<tr>
+<td>Growth needed for S0 to reach 50%</td>
+<td>x1.18</td>
+</tr>
+</tbody>
+</table>
+<h2>Controls</h2>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K1: the script on the P9 grams reproduces E-047's 40.8%</td>
+<td>40.83%, PASS</td>
+</tr>
+<tr>
+<td>C1: steady grown energy equals 1,645.5 kcal</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>C2: independent day-by-day simulation, no shared code</td>
+<td>S0 42.36%, S1 52.50%, S2 50.01%; PASS</td>
+</tr>
+</tbody>
+</table>
+<h2>Limits</h2>
+<ul>
+<li><strong>Simplified harvests.</strong> Full first harvests are assumed, BVAD growth periods are used, and processing time after harvest is not modelled (as in E-047).</li>
+<li><strong>Ramp profiles were not recomputed.</strong> That covers lighting and transpiration during start-up.</li>
+</ul>
+<h2>What it changes</h2>
+<ul>
+<li><strong>Readiness gate.</strong> Item T6b is FAIL.</li>
+<li><strong>The start-up decision needs revisiting.</strong> DR-09 chose A1 when the rule's basis was unknown. The basis is now known to be calories, and the whole-stay reading is possible.</li>
+<li><strong>New open item OI-327.</strong> Choose the start-up path, or seek clarification, for the whole-stay reading.</li>
+</ul></body></html>

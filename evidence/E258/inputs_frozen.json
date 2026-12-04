@@ -1,0 +1,51 @@
+{
+ "_about": "E-258 frozen inputs: E-047 rerun on crop baseline P10 (DR-87; E-213 option O1). Only the crop grams and the steady-state target change. [CL] marks Claude-originated choices.",
+ "upstream_sha256": {},
+ "cycle_days": {
+  "source": "BVAD Rev2 Table 4-89, growth period in days after planting (read 2026-11-23)",
+  "wheat": 90,
+  "wheat_low": 75,
+  "white_potato": 132,
+  "sweet_potato": 85,
+  "peanut": 104,
+  "dry_bean": 85,
+  "lettuce": 28,
+  "pepper": 85,
+  "kale": 85,
+  "kale_note": "cabbage value, TRANSFER [CL]",
+  "mushroom": 28,
+  "mushroom_note": "SPX oyster strain growth period as short as 28 d (research report Q6); mushrooms start only after the first wheat straw and bran exist [CL]"
+ },
+ "mission_days": 513.75,
+ "mission_note": "500 sols (REQ-002); growth periods treated as habitat days on the sol clock, no correction [CL]",
+ "planting": "weekly staggered cohorts (E-020) from day 0 of the surface stay; a crop's output is zero until its first cohort is harvested at day L, then steady at the P9 rate [CL]; the area fills one cohort per week, so lit area and lighting power ramp over ceil(L/7) weeks",
+ "shutdown": "no cohort is planted after day D - L; output continues to day D [CL]",
+ "energy": "3,020 kcal base per sol plus EVA energy averaged as in menu v2 (two 800 kcal EVA items per 14 sols) [CL]",
+ "scenarios": {
+  "S0": "planting starts when the crew arrives (day 0)",
+  "S1": "pre-planted by an autonomous precursor so every crop's first harvest falls on arrival day (lead = longest cycle, 132 d)",
+  "S2": "find the pre-planting lead (days before arrival) at which the mission-average grown share reaches 50%"
+ },
+ "outputs": [
+  "mission-average grown share of calories",
+  "startup days with Earth share above 50%",
+  "extra Earth food (kg per person and t for 15 crew) versus a steady-state mission",
+  "lighting power and transpiration ramp profiles for the ConOps feasibility appendix"
+ ],
+ "predictions": {
+  "P1": "S0 (baseline A1, plant on arrival) whole-stay grown share is 41.0 to 44.0%",
+  "P2": "S2 lead needed for 50% is 60 to 100 days",
+  "P3": "S1 (132 d pre-planting) is 52.0 to 53.0%"
+ },
+ "controls": {
+  "C1": "steady daily grown energy equals 1,645.5 kcal within 0.5%",
+  "C2": "independent day-by-day cohort simulation (no shared code) agrees with S0, S1, S2 within 1 point",
+  "K1": "the same script on the P9 grams reproduces E-047 S0 = 40.8% within 0.1 point (known answer)"
+ },
+ "crop_source": "E213/results_E213.json options.O1_restore_52_5_with_EVA.x (DR-87); steady grown energy target 1,645.5 kcal per person per sol",
+ "decision_rules": {
+  "R1": "Mission Scenario reading (Earth food less than half of food system calories over the whole stay): baseline path A1 PASSES only if S0 grown share is above 50%.",
+  "R2": "reported, not deciding: S1, S2 lead, and the grown-capacity scale factor that would bring S0 to 50%",
+  "R3": "meal-plan reading (Table 3): already PASS at 52.56% (E-215); not retested here"
+ }
+}
