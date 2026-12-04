@@ -61,3 +61,8 @@ AI safety gate not passed; human review required (DR-25). Written by Claude [CL]
 - **E-267:** make the dehumidifier trigger on relative humidity, at a growth-room humidity setpoint taken from the design. One change only.
 - **E-268:** hold growth-room CO2 in the crop model's range (design setpoint), so potato growth and its water are realistic.
 - **Then:** P10 and pre-planting.
+
+
+## Addendum A (2026-12-04, found while preparing E-277)
+- **The dehumidifier part was already on record.** BioSim's 52% trigger was recorded in November as C-269 (E-052): "air saturated by day 4 and BioSim's crops then transpired nothing (VPD floored at zero)". It was to be asked as a question (OI-89), not reported as a bug. This report should have cited it.
+- **What is new here** is the exp bug (MathUtils.exp returning abs), which explains why C-278 saw almost no transpiration even at 53% humidity.

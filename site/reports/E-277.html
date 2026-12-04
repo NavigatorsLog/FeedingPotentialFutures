@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="index,follow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-277</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-277 report: make-up water, and Earth food in BioSim calorie units</h1>
+<p>AI safety gate not passed; human review required (DR-25). Written by Claude [CL], 2026-12-04. Preregistration prereg_E277.md (6182bc6a), frozen before the runs with the runner, model, parameters and the E-276 results (FROZEN_HASHES_E277.txt).</p>
+<p><strong>Verdict: FAIL in both arms, as preregistered. Mechanism test T10: NOT CONFIRMED.</strong>
+- <strong>Make-up water delays the first death (H1 TRUE):</strong> days 235 to 242, against 3 to 226 without it.
+- <strong>Earth food in calorie units gave the longest survival so far.</strong> One run ended the mission with 6 of 15 crew alive, and another lasted to day 483.
+- <strong>But the arm's first deaths range from day 73 to day 483,</strong> so no claim is made for it.</p>
+<h2>In plain words</h2>
+<ul>
+<li><strong>Adding the planned make-up water (about 60 litres a day) helps clearly.</strong> Every crew lives to around day 240 instead of dying early. But they then starve when the Earth food runs out (day 206).</li>
+<li><strong>The Earth food was loaded at a fifth of its real energy.</strong> An earlier finding (C-271) showed BioSim counts plain food at 1,000 kcal per kg, while the design's Earth food has 4,723. So the model's Earth food held about a fifth of the planned calories. Fixing that gave the best result yet: in one run 6 crew were still alive at the end of the 514 days.</li>
+<li><strong>Two problems remain:</strong></li>
+<li><strong>The crew seem to be held to about 20 kg of food a day in total</strong> (Earth plus grown), whatever is in store. That is about 1,330 kcal each at BioSim's rate, so they slowly starve. The model's food-intake limit was worked out in design kilograms, not BioSim's, and the totals sit right at that limit. My first reading of BioSim's code said the limit applies per person, which would not bind. That disagreement is not settled; the next test changes the limit and looks.</li>
+<li><strong>Drinking water still hovers at 1 or 2 litres,</strong> because the crew drink the make-up water as it arrives. The oxygen maker therefore still has no water, oxygen slides over months, and one run lost all 15 crew to lack of oxygen on day 483.</li>
+<li><strong>I also found that several of my recent "new" findings were already on record from November</strong> (E-052): the food-store bug, the dehumidifier trigger, the injector rule and the Earth food units. Those reports now link the earlier records.</li>
+</ul>
+<h2>Runs (P10, 132-day lead, precursor mode, O2 line 46.9, all fixes)</h2>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Arm</th>
+<th>Water at arrival (L)</th>
+<th>First death</th>
+<th>Cause</th>
+<th>Alive at end</th>
+<th>Grown share (safe)</th>
+<th>Lowest O2 while alive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W r1</td>
+<td>W</td>
+<td>4,122</td>
+<td>240</td>
+<td>starvation</td>
+<td>0</td>
+<td>24.0%</td>
+<td>15.7 kPa</td>
+</tr>
+<tr>
+<td>W r2</td>
+<td>W</td>
+<td>4,123</td>
+<td>235</td>
+<td>starvation</td>
+<td>0</td>
+<td>24.0%</td>
+<td>15.7 kPa</td>
+</tr>
+<tr>
+<td>W r3</td>
+<td>W</td>
+<td>7,513</td>
+<td>242</td>
+<td>starvation</td>
+<td>0</td>
+<td>23.7%</td>
+<td>15.6 kPa</td>
+</tr>
+<tr>
+<td>WE r1</td>
+<td>WE</td>
+<td>7,517</td>
+<td>73</td>
+<td>thirst</td>
+<td>0</td>
+<td>30.5%</td>
+<td>18.1 kPa</td>
+</tr>
+<tr>
+<td>WE r2</td>
+<td>WE</td>
+<td>7,529</td>
+<td>483</td>
+<td>lack of oxygen</td>
+<td>0</td>
+<td>23.4%</td>
+<td>3.7 kPa</td>
+</tr>
+<tr>
+<td>WE r3</td>
+<td>WE</td>
+<td>4,123</td>
+<td>263</td>
+<td>starvation (9 crew)</td>
+<td><strong>6</strong></td>
+<td>23.6%</td>
+<td>15.3 kPa</td>
+</tr>
+<tr>
+<td>E-276 B r1 to r3</td>
+<td>none</td>
+<td>0 to 2,983</td>
+<td>3, 192, 226</td>
+<td></td>
+<td>0</td>
+<td>17.6 to 20.1%</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Timelines.</strong> Values are potable (L), Earth food (BioSim kg), crew alive and habitat O2 (kPa).</p>
+<table>
+<thead>
+<tr>
+<th>Mission day</th>
+<th>W r1</th>
+<th>WE r2</th>
+<th>WE r3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>4,122, 3,324, 15, 19.2</td>
+<td>7,529, 15,700, 15, 19.2</td>
+<td>4,123, 15,700, 15, 19.2</td>
+</tr>
+<tr>
+<td>60</td>
+<td>2, 2,364, 15, 18.3</td>
+<td>1,212, 14,735, 15, 18.3</td>
+<td>1, 14,735, 15, 18.3</td>
+</tr>
+<tr>
+<td>200</td>
+<td>2, 89, 15, 16.3</td>
+<td>1, 12,452, 15, 16.3</td>
+<td>1, 12,450, 15, 16.3</td>
+</tr>
+<tr>
+<td>300</td>
+<td></td>
+<td>1, 10,822, 15, 14.9</td>
+<td>1, 11,188, 6, 36.8</td>
+</tr>
+<tr>
+<td>400</td>
+<td></td>
+<td>2, 9,191, 15, 13.5</td>
+<td>1, 10,550, 6, 70.1</td>
+</tr>
+<tr>
+<td>513</td>
+<td></td>
+<td>2, 7,850, 0, 21.3</td>
+<td>1, 9,829, 6, 47.2</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Earth food draw was about 16 BioSim kg/d in both arms.</strong> Total intake (Earth plus grown) was about 19 to 20 kg/d here and since E-270 (E-270: 4,486 kg in about 235 days).</li>
+<li><strong>The configured crew food limit</strong> is 2 x 0.415 = 0.83 kg/h, which is 19.9 kg/d, computed at the design's 4.72 kcal/g.</li>
+</ul>
+<h2>T10: NOT CONFIRMED</h2>
+<ul>
+<li>Potable reached zero in 2 of 3 W runs.</li>
+<li>Habitat O2 fell to 15.6 to 15.7 kPa (just under 16) in every W run.</li>
+</ul>
+<h2>H1 (frozen)</h2>
+<ul>
+<li><strong>Make-up water delays the first death: TRUE.</strong> W 235 to 242, against E-276 B 3 to 226.</li>
+<li><strong>Earth calorie units delay it further: FALSE.</strong> WE 73 to 483, which overlaps W.</li>
+</ul>
+<h2>Earlier records linked (found while preparing)</h2>
+<ul>
+<li><strong>C-271</strong> (Earth food units, E-052).</li>
+<li><strong>C-270</strong> (food-store bug; E-270 rediscovered it; issue 4 already drafted). Addendum B added to E-270.</li>
+<li><strong>C-269</strong> (dehumidifier trigger). Addendum added to E-266.</li>
+<li><strong>C-280</strong> (injector type rule). Addendum added to E-268.</li>
+<li><strong>C-277</strong> (processor water output zero, untraced). Addendum added to E-271, which traced it.</li>
+<li><strong>OI-90(b),</strong> the low Earth draw unexplained since E-052, now has a candidate cause: the crew food limit in design units.</li>
+</ul>
+<h2>Either way</h2>
+<ul>
+<li><strong>Three runs per arm. The make-up water and the precursor CO2 are allowances.</strong></li>
+<li><strong>Starvation with food in store (WE r3) is reported, not explained.</strong> The intake-limit reading is a candidate.</li>
+<li><strong>Water is still a knife edge</strong> (WE r1 died of thirst on day 73).</li>
+</ul>
+<h2>Next [CL]</h2>
+<ul>
+<li><strong>E-278:</strong> set the crew food intake limit in BioSim calorie units (x 4.72), with Earth food in calorie units. One change, three runs.</li>
+<li><strong>Then the remaining water balance:</strong> water for the O2 maker (IR-10) and the unexplained loss from E-269.</li>
+</ul></body></html>

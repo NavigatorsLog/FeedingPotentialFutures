@@ -54,3 +54,7 @@ AI safety gate not passed; human review required (DR-25). Written by Claude [CL]
   - why the food processor's water output is unconnected;
   - why harvested potato becomes almost no food;
   - why stored grown food is not eaten.
+
+
+## Addendum A (2026-12-04, found while preparing E-277)
+- **The injector rule was already on record.** BioSim's same-type rule for movers (dev 1 here) was recorded as C-280 (E-052 A3). That earlier condensate return dropped all recovered water for the same reason. This report should have cited it.

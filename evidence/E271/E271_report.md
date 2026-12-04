@@ -47,3 +47,8 @@ AI safety gate not passed; human review required (DR-25). Written by Claude [CL]
   - the grown share compared with E-258's 52.5%.
 - **Before that, a CO2 controller that holds the band.** One change, with its own replicates.
 - **Third BioSim issue draft:** evidence/E271.
+
+
+## Addendum A (2026-12-04, found while preparing E-277)
+- **The symptom was already on record.** The zero water output from the food processor was recorded as C-277 (E-052 A2), with the note "why the processor returns no inedible water not yet traced".
+- **This report traces it** to the loader's missing waterProducer case.

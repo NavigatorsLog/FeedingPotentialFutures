@@ -53,3 +53,9 @@ AI safety gate not passed; human review required (DR-25). Written by Claude [CL]
 - **What is withdrawn.** The survival comparison with E-269 (struck above) is withdrawn as a single-run claim.
 - **What stands.** T4 is unaffected: grown food eaten 354 kg against 0.8 kg.
 - **From E-272 on,** any claim about survival day uses replicate runs.
+
+
+## Addendum B (2026-12-04, found while preparing E-277)
+- **This was a rediscovery.** The food-store bug was found in November as C-270 (E-052 A1). That run used the same one-line copy fix: the crew drew 0 kg of grown food stock and 423 kg patched.
+- **The issue was already drafted.** It is issue 4 in Christopher's issue-drafts Doc (OI-87, OI-90). The draft in evidence/E270 duplicates it and should not be posted separately.
+- **This report should have cited C-270.**
