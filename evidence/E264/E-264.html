@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-264</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><h1>E-264 report: water for BioSim's crop-shelf reservoirs (m2t_biosim v0.4.0)</h1>
+<p>AI safety gate not passed; human review required (DR-25). Written by Claude [CL], 2026-12-04. Preregistration prereg_E264.md (81bc4d08), frozen before the run; hashes in FROZEN_HASHES_E264.txt.</p>
+<p><strong>Verdict: FAIL, as preregistered. The allowance helps but is not enough: the crew die of thirst on day 125 instead of day 56.</strong></p>
+<h2>In plain words</h2>
+<ul>
+<li>BioSim's crop shelves soak up a fixed 17,000 litres. We gave the model that much extra water.</li>
+<li>The crew lived 69 days longer, then ran dry anyway.</li>
+<li>So the shelves explain part of the water loss, not all of it. About 110 litres a day is still going somewhere we cannot see yet.</li>
+<li>The air was fine while the crew were alive.</li>
+</ul>
+<h2>Rules (nominal B0, full stay)</h2>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Result</th>
+<th>Pass?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1 all 15 crew alive at the end</td>
+<td>0 alive; thirst on days 125 to 127</td>
+<td>no</td>
+</tr>
+<tr>
+<td>R2 crops feed the crew</td>
+<td>grown food rose to 7.4 kg before the deaths, never eaten</td>
+<td>no</td>
+</tr>
+<tr>
+<td>R3 habitat O2 16 to 23 kPa</td>
+<td>17.4 to 298.8 kPa over the stay</td>
+<td>no (see note 1)</td>
+</tr>
+<tr>
+<td>R4 potable never zero</td>
+<td>reached zero</td>
+<td>no</td>
+</tr>
+<tr>
+<td>R5 habitat CO2 at most 1.0 kPa</td>
+<td>max 0.33 kPa</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<h2>Controls</h2>
+<ul>
+<li><strong>C1</strong> (same model without the allowance): thirst on days 56 to 58, as in E-262. Behaved as expected.</li>
+<li><strong>D2</strong> (crop power off): no food grown; the crew starved on days 234 to 241 when Earth food ran out. Behaved as expected.</li>
+</ul>
+<h2>What the numbers show</h2>
+<ul>
+<li><strong>The allowance bought 69 days, about 250 L/day of the 17,000 L.</strong></li>
+<li><strong>Post-hoc diagnostic run</strong> (not part of the verdict):</li>
+<li>Over days 1 to 90, grey water fell about 240 L/day and potable about 62 L/day: about 27,000 L in all.</li>
+<li>Shelf fill can account for at most 17,000 L of that.</li>
+<li>That leaves about 10,000 L, or 110 L/day, unexplained.</li>
+<li>Growth-room vapour stayed flat at about 11 L.</li>
+<li>Habitat vapour rose to about 435 L, then levelled.</li>
+<li>Dirty water stayed at zero.</li>
+<li><strong>Earth food eaten:</strong> B0 2,038 kg by day 125; D2 all 3,324 kg by day 237.</li>
+</ul>
+<h2>Notes, either way</h2>
+<ol>
+<li><strong>R3</strong> fails only because O2 builds up after the crew die. While they were alive, habitat O2 stayed between 17.5 and 19.2 kPa. The rule was written for the full stay, so the FAIL stands. Next time the rule should count only the days with crew alive, and that change has to be preregistered first.</li>
+<li><strong>calories_consumed reads 0 in every run.</strong> The runner reads the wrong field. That instrument defect is carried from E-262 and is now fixed in the plan for E-265. Earth food eaten is the usable measure.</li>
+<li><strong>BioSim does not report shelf water or plant uptake through its interface.</strong> So the shelf share is still worked out from the code, not read off the model.</li>
+<li><strong>The O2 fix in BioSim's code is unaffected.</strong> The air loop and CO2 removal hold (max 0.33 kPa).</li>
+</ol>
+<h2>Next (E-265, [CL])</h2>
+<ul>
+<li><strong>Add read-only reporting to BioSim's REST shelf record</strong> (shelf water level, plant water uptake, litres transpired) so the full water balance can be read off directly. It changes no physics, and a control checks that every store trace matches v0.4.0 exactly.</li>
+<li><strong>Find the remaining 110 L/day.</strong></li>
+<li><strong>Fix the calories field.</strong></li>
+</ul></body></html>
