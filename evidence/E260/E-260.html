@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-260</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><h1>E-260 report: BioSim in this workspace (second try)</h1>
+<p>AI safety gate not passed; human review required (DR-25). Written by Claude [CL], 2026-12-03. Preregistered before building or running: prereg_E260.md (7a9efa00; identical to E-259's apart from the header). Frozen: model zip 12223195, metrics_e260.py and run_e260.py (FROZEN_HASHES_E260.txt). BioSim at commit 9a45d55; its own tests pass (5 of 5); jar sha256 221e2548.</p>
+<p><strong>Verdict: FAIL by the preregistered rule. The known answer reproduced exactly, but the decoy did not move. The decoy's failure is itself the useful finding: the crew die of lack of oxygen on day 14, whatever the food stock.</strong></p>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>BioSim builds and runs here now.</strong> Re-running last month's model gave exactly the same numbers as the run in Christopher's Colab, scenario by scenario.</li>
+<li><strong>The check I planted did not behave as planned.</strong> I doubled the Earth food expecting the crew to keep eating longer. They stopped on day 15 anyway.</li>
+<li><strong>The reason.</strong> BioSim's log says every crew member "died from lack of oxygen" on tick 341 (about day 14), and every crop "died from low CO2" on day 0. Food was never the limit.</li>
+<li>E-051 had only inferred this cause; the log now confirms it.</li>
+<li>The model's air system is not connected: nothing supplies the crew oxygen, and nothing carries their CO2 to the crops.</li>
+<li><strong>Next.</strong> Step 2 is to connect the air loop. That was the plan anyway, and it can be done here.</li>
+</ul>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Eating stops (day)</th>
+<th>Earth food eaten (kg)</th>
+<th>Crew dead</th>
+<th>Potable water zero (day)</th>
+<th>Crop biomass</th>
+<th>Matches E-051?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B0 nominal</td>
+<td>15</td>
+<td>232.9</td>
+<td>15 of 15</td>
+<td>80</td>
+<td>0</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>B1 lights off 14 d</td>
+<td>15</td>
+<td>232.3</td>
+<td>15 of 15</td>
+<td>80</td>
+<td>0</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>B2 no water 30 d</td>
+<td>15</td>
+<td>234.0</td>
+<td>15 of 15</td>
+<td>80</td>
+<td>0</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>B3 plus 3 crew, 100 d</td>
+<td>13</td>
+<td>237.1</td>
+<td>18 of 18</td>
+<td>80</td>
+<td>0</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>B4 EVA doubled</td>
+<td>15</td>
+<td>232.5</td>
+<td>15 of 15</td>
+<td>80</td>
+<td>0</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>D1 decoy: B0 with Earth food doubled</td>
+<td>15</td>
+<td>232.5</td>
+<td>15 of 15</td>
+<td>80</td>
+<td>0</td>
+<td>did not move (rule: at least 5 days later)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>How the numbers were read.</strong> The readout code was first checked on E-051's own saved traces and reproduced its published figures. Earth food came out within 0.4 kg; E-051 read the store's final value and this code reads the daily samples.</li>
+<li><strong>The cause of death, from the server log:</strong> 15 crew dead of lack of oxygen at tick 341; every crop dead of low CO2 at day 0.</li>
+</ul>
+<h2>What went wrong with the decoy</h2>
+<p>I assumed the crew stopped eating because the food ran out. In fact about 3,090 kg of Earth food was still in the store on day 15. The decoy tested the wrong mechanism, so it could not show what it was meant to show (that the run computes rather than replays). The log does show it computing: 15 separate deaths at tick 341, and a different crew count (18) in B3.</p>
+<h2>Deviation [CL]</h2>
+<p>The preregistration sent a FAIL to Christopher's Colab, but that fallback was written for an environment failure. Here the environment works (exact reproduction), so step 2 continues in this workspace. The FAIL verdict stands as written.</p>
+<h2>Limits</h2>
+<ul>
+<li><strong>Same model, same environment.</strong> This only reproduces an old, broken model; it says nothing about the current design (P10 crops, pre-planting).</li>
+<li><strong>One run per scenario.</strong> BioSim draws its death risks at random; the identical results suggest a fixed seed, but that is not checked.</li>
+</ul></body></html>
