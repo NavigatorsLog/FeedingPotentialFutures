@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="index,follow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-276</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-276 report: crop O2 return line at the design rate</h1>
+<p>AI safety gate not passed; human review required (DR-25). Written by Claude [CL], 2026-12-04. Preregistration prereg_E276.md (05159a67), frozen before the runs with the runner, both configs, parameters and the E-275 results (FROZEN_HASHES_E276.txt).</p>
+<p><strong>Verdict: FAIL, as preregistered</strong> (every run). <strong>Mechanism test T9: NOT CONFIRMED.</strong>
+- <strong>The old 19.2 mol/h cap was binding:</strong> at its cap in 30% of hours in the logged control run.
+- <strong>Removing it did not stop the oxygen crash.</strong> One run still lost all 15 crew to lack of oxygen on day 192.
+- <strong>My E-275 explanation for the crash is withdrawn</strong> (E-275 addendum A).</p>
+<h2>In plain words</h2>
+<ul>
+<li><strong>The crops' oxygen now reaches the store freely</strong>, at its cap in only 1.7% of hours. But that was not what killed the crew.</li>
+<li><strong>Water decides almost everything:</strong></li>
+<li>In one run the precursor crops used every drop before the crew arrived (0 litres of drinking water) and the crew died of thirst on day 3.</li>
+<li>In the others the crew arrived with about 2,980 litres. Drinking water then hovered near 15 litres from day 60.</li>
+<li><strong>The oxygen loss has a simple cause.</strong> The crops take up less CO2 than the crew and the residue burner make, so less oxygen comes back than is used. CO2 piles up in its store (about 370 mol a day), and oxygen falls until the crew suffocate.</li>
+<li><strong>The design already plans for this.</strong> It supplies the extra oxygen by splitting water (E-193, IR-10) and plans make-up water of about 60 kg a day (C-290). The model has neither a make-up water supply nor water for the oxygen maker.</li>
+</ul>
+<h2>Runs (P10, 132-day lead, precursor mode)</h2>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>O2 line maximum</th>
+<th>At cap (share of hours)</th>
+<th>Water at arrival (potable / grey, L)</th>
+<th>First death</th>
+<th>Cause</th>
+<th>Lowest O2 while alive</th>
+<th>Grown share (safe measure)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B r1</td>
+<td>46.9</td>
+<td>1.7%</td>
+<td>0 / 1</td>
+<td>day 3</td>
+<td>thirst</td>
+<td>19.1 kPa</td>
+<td>n/a (died before day 60)</td>
+</tr>
+<tr>
+<td>B r2</td>
+<td>46.9</td>
+<td>1.7%</td>
+<td>2,983 / 0</td>
+<td>day 192</td>
+<td>lack of oxygen</td>
+<td>3.3 kPa</td>
+<td>20.1%</td>
+</tr>
+<tr>
+<td>B r3</td>
+<td>46.9</td>
+<td>1.7%</td>
+<td>2,983 / 0</td>
+<td>day 226</td>
+<td>starvation</td>
+<td>15.9 kPa</td>
+<td>17.6%</td>
+</tr>
+<tr>
+<td>K (logged control)</td>
+<td>19.2</td>
+<td>30.5%</td>
+<td>2,118 / 0</td>
+<td>day 221</td>
+<td>starvation</td>
+<td>15.9 kPa</td>
+<td>16.6%</td>
+</tr>
+<tr>
+<td>E-275 r1 to r3</td>
+<td>19.2</td>
+<td>not logged</td>
+<td>about 2,140 / 0</td>
+<td>days 192, 231, 192</td>
+<td></td>
+<td></td>
+<td>16.6 to 20.3%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Timeline, B r2:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Mission day</th>
+<th>Potable (L)</th>
+<th>Grey (L)</th>
+<th>Habitat O2 (kPa)</th>
+<th>CO2 store (mol)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>−131</td>
+<td>9,996</td>
+<td>21,703</td>
+<td>19.2</td>
+<td>7,048</td>
+</tr>
+<tr>
+<td>−60</td>
+<td>16,964</td>
+<td>0</td>
+<td>19.2</td>
+<td>11,214</td>
+</tr>
+<tr>
+<td>0</td>
+<td>2,983</td>
+<td>0</td>
+<td>19.2</td>
+<td>4,985</td>
+</tr>
+<tr>
+<td>60</td>
+<td>18</td>
+<td>0</td>
+<td>18.3</td>
+<td>8,168</td>
+</tr>
+<tr>
+<td>150</td>
+<td>16</td>
+<td>0</td>
+<td>17.0</td>
+<td>42,433</td>
+</tr>
+<tr>
+<td>185</td>
+<td>14</td>
+<td>0</td>
+<td>8.4</td>
+<td>55,303</td>
+</tr>
+<tr>
+<td>191</td>
+<td>14</td>
+<td>0</td>
+<td>4.0</td>
+<td>56,772</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Run r1 precursor water:</strong> potable plus grey went from 31,699 L to 0 by mission day −1.</p>
+<h2>T9: NOT CONFIRMED</h2>
+<ul>
+<li><strong>The cap was binding</strong> (K: 30.5% of hours at the cap; at least 10% needed).</li>
+<li><strong>But habitat O2 fell below 16 kPa in two of three B runs</strong> (3.3 and 15.9 kPa).</li>
+</ul>
+<h2>H1 (frozen): the O2 line delays the first death: FALSE</h2>
+<p>B runs died on days 3, 192 and 226, against E-275's 192, 231 and 192.</p>
+<h2>Rules</h2>
+<p>R2 and R5 passed in every run (CO2 at most 0.26 kPa while alive). R3' passed only in r1, which died on day 3. R4 passed only in r2. R1 failed in every run.</p>
+<h2>Either way</h2>
+<ul>
+<li><strong>One logged control run, three B runs.</strong></li>
+<li><strong>The CO2-surplus reading of the oxygen loss is an interpretation of the trace.</strong> It matches E-193's desk finding that the food system alone is short of oxygen.</li>
+<li><strong>The precursor uses about 29,000 L of water in 132 days.</strong> About 17,000 L fills the BioSim crop shelves. The rest is the same unexplained loss seen since E-269 (open).</li>
+</ul>
+<h2>Next [CL]</h2>
+<p><strong>E-277: make-up water at the design figure,</strong> a stand-in for Mars water supply (C-290, about 60 kg/d).
+- It is added to the grey store from the precursor start and through the mission. It is labelled as an allowance.
+- It also gives the backup oxygen maker the water the design assumes for IR-10.
+- One change, three runs, against E-276.</p></body></html>

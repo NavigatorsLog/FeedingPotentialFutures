@@ -11,7 +11,7 @@ AI safety gate not passed; human review required (DR-25). Written by Claude [CL]
 - **The crew eat more home-grown food.** Up to day 200 (or first death), 16.6 to 20.3% of what they eat is grown, against 10.9 to 14.0% when planting starts on arrival.
 - **They still do not survive.**
   - The crops' first months use most of the water. Only about 2,140 litres of drinking water and no grey water are left at arrival, and from day 60 drinking water hovers near 15 litres.
-  - In two runs the habitat oxygen falls from about day 160 and the crew die on day 192. The likely reason is that the line carrying the crops' oxygen to the oxygen store is capped at 19.2 mol/h (the same kind of limit the CO2 injector had), while the crew plus the residue burner need about 25. The backup oxygen maker cannot fill the gap without water.
+  - In two runs the habitat oxygen falls from about day 160 and the crew die on day 192. ~~The likely reason is that the line carrying the crops' oxygen to the oxygen store is capped at 19.2 mol/h (the same kind of limit the CO2 injector had), while the crew plus the residue burner need about 25.~~ (withdrawn after E-276: the cap was binding, but raising it did not stop the crash) The backup oxygen maker cannot fill the gap without water.
   - That cause is inferred from the setup and the trace, not yet tested.
 
 ## Runs (P10, 132-day lead, precursor mode)
@@ -55,3 +55,10 @@ The stand-in CO2 supply used about 15,400 mol (about 680 kg of CO2) over the 132
 ## Next [CL]
 - **E-276:** set the growth-room O2 return line to the design crop O2 production rate, with a check that the 19.2 mol/h cap was binding (one change, three runs).
 - **Then:** precursor water. Size the starting water so the crew arrive with the inventory the design intends, from the design water budget.
+
+
+## Addendum A (2026-12-04, after E-276)
+- **The O2 return line explanation is withdrawn.**
+  - In E-276 a logged rerun of this setup showed the 19.2 mol/h line at its cap in 30% of hours, so the cap was binding.
+  - Raising it to 46.9 mol/h did not prevent the day-192 oxygen crash in one of three runs.
+- **The cause of the crash remains open.** Water is the common factor: the backup oxygen maker had almost no drinking water.

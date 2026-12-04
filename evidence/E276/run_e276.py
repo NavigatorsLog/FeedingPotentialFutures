@@ -1,0 +1,101 @@
+"""E-276: crop O2 return line at 46.9 mol/h (v0.5.3) vs 19.2 (v0.5.2, one logged control run); otherwise E-275 precursor mode (habitat O2 feed and backup O2 generator off, Mars-air CO2 supply on, before crew arrival only); P10 with 132 d pre-planting, 3 runs;
+control = E-274 P10 A1 runs. Controller v2, CO2 supply 46.9 mol/h, all three BioSim fixes plus the crew-arrival extension."""
+import sys, json, hashlib, statistics, subprocess
+sys.path.insert(0, "pkg"); import server
+from m2t_biosim import client, scenarios, config, config_v052
+H = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
+FR = dict(l.split()[::-1] for l in open("FROZEN_HASHES_E276.txt"))
+for f in FR: assert H(f) == FR[f], f
+S = {s["name"]: s for s in scenarios.build(200)}
+MISSION_D = 513.75
+def kpa(env, k): return env[k] / env["totalMoles"] * env["totalPressure"]
+def run(c, label, P, lead_d, cfg=None, cap=46.9):
+    sim = c.start((cfg or config).build(P, S["B0_nominal"]))
+    acc_cap_h = 0; acc_h = 0; gh_o2_max = 0.0
+    hours = int(round((lead_d + MISSION_D) * 24)); arr = int(lead_d * 24)
+    prev = [None, 0.0]; eaten = 0.0; o2a, co2a = [], []; pre_band = []; mis_band = []; daily = []; first_death = None; alive = 15
+    isru_total = 0.0
+    if arr > 0:
+        c.set_consumer(sim, "O2_To_Habitat", "O2", [0.0], ["O2_Store"]); c.set_consumer(sim, "OGS_Backup", "PotableWater", [0.0], ["Potable_Water_Store"])
+    else:
+        c.set_consumer(sim, "Mars_CO2_ISRU", "CO2", [0.0], ["Mars_CO2_ISRU_Store"])
+    for t in range(hours):
+        if t == arr and arr > 0:
+            c.set_consumer(sim, "O2_To_Habitat", "O2", [16.4], ["O2_Store"]); c.set_consumer(sim, "OGS_Backup", "PotableWater", [1.0], ["Potable_Water_Store"])
+            c.set_consumer(sim, "Mars_CO2_ISRU", "CO2", [0.0], ["Mars_CO2_ISRU_Store"])
+        if t < arr:
+            st = c.module(sim, "CO2_Store")["properties"]["currentLevel"]; ir = min(46.9, max(0.0, 5000.0 - st))
+            c.set_consumer(sim, "Mars_CO2_ISRU", "CO2", [ir], ["Mars_CO2_ISRU_Store"]); isru_total += ir
+        g0 = c.module(sim, "Greenhouse_Environment")["properties"]
+        short = 1200e-6 * g0["totalMoles"] - g0["co2Moles"]
+        up = (prev[0] + prev[1] - g0["co2Moles"]) if prev[0] is not None else 0.0
+        rate = min(46.9, max(0.0, short + max(0.0, up)))
+        c.set_consumer(sim, "CO2_To_Growth_Rooms", "CO2", [rate], ["CO2_Store"]); prev = [g0["co2Moles"], rate]
+        ppm = g0["co2Moles"] / g0["totalMoles"] * 1e6
+        (pre_band if t < arr else mis_band).append(1000 <= ppm <= 1400)
+        c.tick(sim)
+        for p_ in c.module(sim, "Crew_Group")["properties"]["crewPeople"]: eaten += p_.get("foodMassConsumed", 0.0)
+        hab = c.module(sim, "Habitat_Environment")["properties"]
+        acc = [x for x in c.module(sim, "O2_From_Growth_Rooms").get("consumers", []) if x["type"] == "O2"][0]["rates"]["actualFlowRates"][0]
+        acc_h += 1; acc_cap_h += acc >= cap - 0.01
+        ghp = c.module(sim, "Greenhouse_Environment")["properties"]; gh_o2_max = max(gh_o2_max, kpa(ghp, "o2Moles"))
+        if t >= arr and alive > 0: o2a.append(kpa(hab, "o2Moles")); co2a.append(kpa(hab, "co2Moles"))
+        if (t + 1) % 24 == 0:
+            md = (t + 1) / 24 - lead_d
+            crew = c.module(sim, "Crew_Group")["properties"]["crewPeople"]
+            alive = sum(1 for x in crew if x["currentActivity"]["name"] != "dead")
+            if alive < len(crew) and first_death is None: first_death = md
+            lv = lambda m: c.module(sim, m)["properties"]["currentLevel"]
+            sh = c.module(sim, "Greenhouse_BiomassPS")["properties"]["shelves"]
+            daily.append(dict(md=md, alive=alive, potable=lv("Potable_Water_Store"), grey=lv("Grey_Water_Store"), grown_food=lv("Grown_Food_Store"), earth_food=lv("Earth_Food_Store"),
+                              co2_store=lv("CO2_Store"), food_eaten=eaten, harvest_kg=sum(x["m2tHarvestMassKg"] for x in sh), ppm=ppm, hab_O2=kpa(hab, "o2Moles"), hab_CO2=kpa(hab, "co2Moles")))
+    json.dump(dict(label=label, lead_d=lead_d, daily=daily, isru_mol_set=isru_total), open(f"trace_E276_{label}.json", "w"))
+    out = summarize(daily, lead_d, o2a, co2a, pre_band, mis_band, first_death); out["isru_mol_set"] = isru_total; out["acc_cap_share"] = acc_cap_h / max(acc_h, 1); out["gh_o2_max_kPa"] = gh_o2_max
+    a = next((d for d in daily if d["md"] >= 0), None); out["water_at_arrival"] = (a["potable"], a["grey"]) if a else None; out["hab_O2_at_arrival"] = a["hab_O2"] if a else None
+    fd = first_death if first_death else MISSION_D
+    out["grown_share_safe"] = share_safe(daily, min(200.0, fd)) if fd >= 60 else None
+    return out
+def share_safe(daily, day):
+    mis = [d for d in daily if d["md"] >= 0]; e0 = mis[0]["earth_food"]; f0 = mis[0]["food_eaten"]
+    d = next((x for x in mis if x["md"] >= day), mis[-1]); tot = d["food_eaten"] - f0
+    return round((tot - (e0 - d["earth_food"])) / tot, 4) if tot > 0 else None
+def summarize(daily, lead_d, o2a, co2a, pre_band, mis_band, first_death):
+    mis = [d for d in daily if d["md"] >= 0]; e0 = mis[0]["earth_food"] if mis else None; f0 = mis[0]["food_eaten"] if mis else 0
+    def share_to(day):
+        d = next((x for x in mis if x["md"] >= day), mis[-1]); tot = d["food_eaten"] - f0
+        return round((tot - (e0 - d["earth_food"])) / tot, 4) if tot > 0 else None
+    g = [d["grown_food"] for d in daily]
+    pre = [d for d in daily if d["md"] < 0]
+    return dict(first_death=first_death, alive_end=mis[-1]["alive"], grown_share_md200=share_to(200), grown_share_first_death=share_to(first_death if first_death else MISSION_D),
+                grown_rose=any(g[i] > g[i-1] + 1e-6 for i in range(1, len(g))), grown_fell=any(g[i] < g[i-1] - 1e-6 and max(g[:i]) > 0 for i in range(1, len(g))),
+                o2_alive=(min(o2a), max(o2a)) if o2a else None, co2_alive_max=max(co2a) if co2a else None, potable_min=min(d["potable"] for d in mis),
+                earth_gone_md=next((d["md"] for d in mis if d["earth_food"] <= 0.5), None), potable_zero_md=next((d["md"] for d in mis if d["potable"] <= 0.5), None),
+                pre_band=(sum(pre_band) / len(pre_band)) if pre_band else None, mis_band=sum(mis_band) / max(len(mis_band), 1),
+                pre_co2_store_min=min((d["co2_store"] for d in pre), default=None), grown_store_at_arrival=(mis[0]["grown_food"] if mis else None),
+                harvest_kg_by_arrival=(pre[-1]["harvest_kg"] if pre else 0.0), harvest_kg_md200=next((d["harvest_kg"] for d in mis if d["md"] >= 200), None))
+def worker(label, pfile, lead_d, port, variant="new"):
+    P = json.load(open(pfile))
+    srv = server.start(port=port, log=f"server_{label}.log", arrival_tick=int(lead_d * 24))
+    try: r = run(client.BioSimClient(f"http://127.0.0.1:{port}"), label, P, lead_d, cfg=(config_v052 if variant == "ctl" else None), cap=(19.2 if variant == "ctl" else 46.9))
+    finally: srv.terminate(); srv.wait()
+    json.dump(r, open(f"run_{label}.json", "w"), default=str)
+if len(sys.argv) > 1 and sys.argv[1] == "worker":
+    worker(sys.argv[2], sys.argv[3], float(sys.argv[4]), int(sys.argv[5]), sys.argv[6]); sys.exit(0)
+jobs = [(f"B_O2cap469_r{i}", "pkg/params_p10.json", 132.0, "new") for i in (1, 2, 3)] + [("K_O2cap192_logged", "pkg/params_p10.json", 132.0, "ctl")]
+for k in range(0, 4, 2):
+    ps = [subprocess.Popen([sys.executable, __file__, "worker", lab, pf, str(ld), str(8071 + j), v]) for j, (lab, pf, ld, v) in enumerate(jobs[k:k + 2])]
+    for p in ps: assert p.wait() == 0
+res = {lab: json.load(open(f"run_{lab}.json")) for lab, pf, ld, v in jobs}
+B = [res[l] for l, _, _, v in jobs if v == "new"]; K = res["K_O2cap192_logged"]
+e275 = json.load(open("../E275/results_E275.json"))["runs"]; C = list(e275.values())
+rules_ok = lambda b: dict(R1=b["alive_end"] == 15, R2=b["grown_rose"] and b["grown_fell"], R3p=b["o2_alive"] is not None and 16 <= b["o2_alive"][0] and b["o2_alive"][1] <= 23, R4=b["potable_min"] > 0, R5=b["co2_alive_max"] is not None and b["co2_alive_max"] <= 1.0)
+rules = {l: rules_ok(res[l]) for l, _, _, v in jobs if v == "new"}
+T9 = dict(B_o2_low=[b["o2_alive"][0] if b["o2_alive"] else None for b in B], K_acc_cap_share=K["acc_cap_share"], B_acc_cap_share=[b["acc_cap_share"] for b in B])
+T9["cap_was_binding"] = K["acc_cap_share"] >= 0.10
+T9["confirmed"] = T9["cap_was_binding"] and all(x is not None and x >= 16 for x in T9["B_o2_low"])
+fdv = lambda L: [v if v is not None else 514 for v in L]
+cmp = dict(first_death=dict(B=[b["first_death"] for b in B], E275=[c["first_death"] for c in C]), grown_share_safe=dict(B=[b["grown_share_safe"] for b in B], E275=[c["grown_share_safe"] for c in C]))
+H1 = dict(o2_line_delays_first_death=min(fdv(cmp["first_death"]["B"])) > max(fdv(cmp["first_death"]["E275"])))
+out = dict(rules=rules, verdict="PASS" if all(all(v.values()) for v in rules.values()) else "FAIL", T9=T9, comparison=cmp, H1=H1, runs=res, script_sha256=H(__file__))
+json.dump(out, open("results_E276.json", "w"), indent=1, default=str)
+print(json.dumps(dict(rules=rules, verdict=out["verdict"], T9=T9, comparison=cmp, H1=H1), indent=1, default=str))
