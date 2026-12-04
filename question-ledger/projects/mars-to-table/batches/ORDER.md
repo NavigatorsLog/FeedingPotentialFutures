@@ -73,4 +73,4 @@ b079_e248fix: release E-247: after blind reviews P114 to P116: fixes corrected (
 b080_reopen: release E-249: the 15 answers sent back by P113, P118 and E-249 re-answered against the record: fixes corrected (Q-3141 OI-266; Q-1472, Q-1536 new OI-322 drills; Q-2563 OI-312; Q-0230 OI-273; Q-1920 new OI-323 amino acids; Q-2937 OI-269; Q-0219 OI-295; Q-0628 new OI-324 software register; Q-1763 OI-307); bases corrected (Q-2876, Q-0230, Q-2937, Q-2348); Q-1104 count three to four; Q-1336 Yes to No; Q-0601 No to Yes (integrity bands set on D-610, design targets only).
 b081_reopen: release E-249: Q-1763 corrected after blind review P119 (E-066 does include LED dimming, about 3.7% over the mission, and lamps and drivers as spares, for Rev P; not redone for P10).
 - b082_reopen.jsonl: 8 send-backs re-answered after blind reviews P119 to P121 and E-250 [CL]; reviewed in P122 (7 written, Q-1380 split).
-- b083_reopen.jsonl: Q-1380 re-answered after P122 (scoped to the pre-P10 CO2 account) [CL]; awaiting review.
+- b083_reopen.jsonl: Q-1380 re-answered after P122 (scoped to the pre-P10 CO2 account) [CL]; passed P123.
