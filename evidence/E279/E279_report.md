@@ -46,3 +46,7 @@ AI safety gate not passed; human review required (DR-25). Written by Claude [CL]
   - Log the processor's biomass in, food out with its water content, the inedible water returned and the dry waste.
   - Test returning all non-food water from harvested biomass, as the design does through residue processing (E-161 family).
   - One change, three runs, against these three.
+
+
+## Addendum, 2026-12-04 (E-280)
+The 6,538 L "not returned" was not lost inside the food processor or the food chain. BioSim passed on at most 9.7 kg of each shelf harvest to the biomass store and dropped the rest with its water (1,000 kg/h divided by 103 shelves). E-280 raised that rate: every kilogram arrived, and the drinking-water low point went from 0 to 20 L up to 8,800 to 11,700 L. My wording "the food chain never returns" pointed at the wrong place; the loss happens at the hand-off from shelf to store.

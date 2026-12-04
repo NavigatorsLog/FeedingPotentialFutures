@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="index,follow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-280</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-280 report: BioSim stops discarding most of each harvest</h1>
+<p>AI safety gate not passed; human review required (DR-25). Written by Claude [CL], 2026-12-04. Preregistration prereg_E280.md (7282bd77), frozen before the runs together with the runner, model, parameters and jar (FROZEN_HASHES_E280.txt).</p>
+<p><strong>Verdict: FAIL on the preregistered rules (R3prime habitat O2 only). Mechanism CONFIRMED (T12). H1a FALSE, as stated in advance. H1b TRUE.</strong></p>
+<h2>In plain words</h2>
+<ul>
+<li><strong>The leak is plugged.</strong> BioSim used to pass on at most 9.7 kg of each shelf harvest and throw away the rest. With the one rate raised, every kilogram harvested reached the biomass store in all three runs (delivered share 1.000).</li>
+<li><strong>All 15 crew lived to day 514 in all three runs.</strong> Under the same build without the fix (E-278), only one run in three got there.</li>
+<li><strong>Water stopped being the problem.</strong> The lowest drinking-water level was 8,800 to 11,700 L, against 0 to 20 L before. By the end, the store had grown to 18,300 to 19,800 L.</li>
+<li><strong>The crops now feed about 40% of what the crew eat</strong> up to day 200, against 23 to 31% before. All grown food was eaten, and about half the Earth food was left over.</li>
+<li><strong>Oxygen is now the limit.</strong> Habitat O2 falls at the same steady pace in every run: 19.2 kPa at arrival, below 16 kPa on day 222, 11.8 kPa at the end. That fails R3prime. E-278 F r1, the one control run that lived, showed the same slide to the same 11.7 kPa, so this fix did not cause it.</li>
+</ul>
+<h2>Decision rules against outcomes</h2>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>r1</th>
+<th>r2</th>
+<th>r3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1 all 15 alive at end</td>
+<td>pass</td>
+<td>pass</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>R2 grown store rises and falls</td>
+<td>pass</td>
+<td>pass</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>R3prime habitat O2 16 to 23 kPa while alive</td>
+<td><strong>fail</strong> (11.7 to 19.5)</td>
+<td><strong>fail</strong></td>
+<td><strong>fail</strong></td>
+</tr>
+<tr>
+<td>R4 potable never zero</td>
+<td>pass</td>
+<td>pass</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>R5 habitat CO2 at most 1.0 kPa</td>
+<td>pass (0.20)</td>
+<td>pass (0.20)</td>
+<td>pass (0.26)</td>
+</tr>
+<tr>
+<td>T12 delivered share at least 0.90</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>1.000</td>
+</tr>
+</tbody>
+</table>
+<h2>Against the control (E-278 F, same build without the fix)</h2>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>E-278 F r1 / r2 / r3</th>
+<th>E-280 H r1 / r2 / r3</th>
+<th>Ranges overlap?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First death (mission day)</td>
+<td>none / 35 / 73</td>
+<td>none / none / none</td>
+<td>yes (both include "none")</td>
+</tr>
+<tr>
+<td>Alive at end</td>
+<td>15 / 0 / 0</td>
+<td>15 / 15 / 15</td>
+<td>yes (both include 15)</td>
+</tr>
+<tr>
+<td>Lowest potable water (L)</td>
+<td>18 / 20 / 0</td>
+<td>8,810 / 8,913 / 11,730</td>
+<td><strong>no</strong></td>
+</tr>
+<tr>
+<td>Grown share to day 200 or first death</td>
+<td>0.231 / n.a. / 0.307</td>
+<td>0.396 / 0.398 / 0.404</td>
+<td><strong>no</strong> (H1b TRUE)</td>
+</tr>
+<tr>
+<td>Harvest delivered to store (kg)</td>
+<td>about 9% of harvest (E-279 estimate)</td>
+<td>66,535 / 65,917 / 76,911 (100%)</td>
+<td>n.a.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>H1a (first death later than every control run) is FALSE, as stated in advance.</strong> Control r1 already lived to the end, so H1a could not come out TRUE.</li>
+<li><strong>Under the replicate rule I make no survival claim:</strong> the alive-at-end ranges overlap at 15.</li>
+<li><strong>What the evidence does support, with ranges that do not overlap:</strong> the water margin and the grown share both rose.</li>
+</ul>
+<h2>What this explains</h2>
+<ul>
+<li><strong>E-279's "6,500 L lost in the food chain" was this limit.</strong> The harvested water was thrown away at the hand-off to the biomass store, before it reached the processor. An addendum is added to E-279.</li>
+<li><strong>It is also a likely explanation for E-268 and E-273, where big harvests became little food.</strong> That is not yet checked against those runs, so it stays a likely explanation.</li>
+</ul>
+<h2>Still open</h2>
+<ul>
+<li><strong>Habitat O2 slide.</strong> It is about 0.014 kPa a day, identical across runs, so it looks like a steady deficit rather than chance. Water is no longer short, so it is probably not the O2 maker going dry. That is not yet checked.</li>
+<li><strong>Growth-room CO2 in band during the mission</strong> varied a lot: 78%, 78% and 24%. Habitat CO2 stayed safe.</li>
+<li><strong>The 800 to 2,700 L of uncounted crop uptake</strong> (E-279) was not addressed.</li>
+<li><strong>Grown share is 40%,</strong> against the E-258 design figure of 52.5%.</li>
+</ul>
+<h2>Maturity</h2>
+<ul>
+<li><strong>The mechanism has been seen in development plus three runs of one build.</strong> That is one independent look, so it stays at "observed in this build".</li>
+<li><strong>It is also a BioSim source finding</strong> that the BioSim maintainers have not reviewed. It is a candidate for a short issue, which he would post if he chooses.</li>
+</ul>
+<h2>Files</h2>
+<ul>
+<li>prereg_E280.md, FROZEN_HASHES_E280.txt, run_e280.py, server.py, pkg/ (config v0.6.2), dev_log_E280.md, results_E280.json, run_H_r1..3.json, trace_E280_H_r1..3.json, server logs.</li>
+</ul></body></html>
