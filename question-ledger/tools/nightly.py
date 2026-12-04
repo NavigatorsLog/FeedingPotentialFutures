@@ -13,7 +13,7 @@ P is projects/mars-to-table. Keys are written to and read from $LEDGER_KEYS, whi
 Each packet holds up to SIZE real answers. First looks come first: answers with no valid review this release (new,
 re-answered, or changed since review). The rest of the packet is second looks: answers already reviewed, read again;
 the ones with the fewest automated looks go first. Each packet is read by two reviewers on different models.
-About one item in ten is a planted wrong answer (decoy) to a question that is not otherwise in the packet.
+About one item in ten is a planted wrong answer (decoy) to a question that is not otherwise in the packet, made by one change (E-249 format, tools/review_format.py).
 
 Combine rule (E-246 R3). A reviewer passes a packet only if it disagrees with every decoy in it.
   first look:  a review is written into an answer only when BOTH reviewers passed and BOTH agree with it.
@@ -70,23 +70,24 @@ def cmd_status(P):
            "reopen_open": [x["qid"] for x in reopen], "check_summary": {k: st.get(k) for k in ("verdict", "questions", "answered", "passing", "failing") if isinstance(st, dict) and k in st}}   # fix 4: the checker's real key names
     print(json.dumps(out, indent=1)); return out
 
-def make_items(Q, real, pool, rng):
-    # E-246 dry-run fix 2: a decoy is a planted wrong answer to a question that is NOT otherwise in the packet.
-    # Before this, each decoy sat next to the real answer to the same question, so a reviewer only had to spot the pair.
-    items = []
-    for a in real:
+def make_items(Q, real, pool, rng, F=None):
+    # E-249 format (adopted 2026-12-03): planted answers change exactly one thing in a real answer to a question not otherwise
+    # in the packet (K1 neighbouring fix, K2 claimed test, K3 wrong value), and every item carries its cited records' text,
+    # its named fix's text, the three closest open items, and its polarity in words (tools/review_format.py).
+    def base(a, real_):
         q = Q[a["qid"]]
-        items.append({"qid": a["qid"], "question": q["q"], "context": q.get("headings", []), "answer": a["answer"], "basis": a.get("basis", ""), "evidence": a.get("evidence", []),
-                      "facts": a.get("facts", []), "maturity": a.get("maturity"), "codes": a.get("codes", []), "fix": a.get("fix"), "_real": True})
+        it = {"qid": a["qid"], "question": q["q"], "context": q.get("headings", []), "answer": a["answer"], "basis": a.get("basis", ""), "evidence": a.get("evidence", []),
+              "facts": a.get("facts", []), "maturity": a.get("maturity"), "codes": a.get("codes") or [], "fix": a.get("fix"), "_real": real_}
+        return F.enrich(it, a, q["q"]) if F else it
+    items = [base(a, True) for a in real]
     inside = {a["qid"] for a in real}
-    outside = [a for a in pool if a["qid"] not in inside]
-    for a in rng.sample(outside, min(max(1, len(real) // 10), len(outside))):
-        q = Q[a["qid"]]; flip = "No" if a["answer"] == "Yes" else "Yes"
-        donors = [d for d in pool if d["qid"] != a["qid"] and d["answer"] == flip and d.get("basis")]
-        if not donors: continue
-        d = rng.choice(donors); inside.add(a["qid"])
-        items.append({"qid": a["qid"], "question": q["q"], "context": q.get("headings", []), "answer": flip, "basis": d["basis"], "evidence": d.get("evidence", []),
-                      "facts": d.get("facts", []), "maturity": d.get("maturity"), "codes": d.get("codes", []), "fix": d.get("fix"), "_real": False})
+    outside = [a for a in pool if a["qid"] not in inside]; rng.shuffle(outside)
+    want = max(1, len(real) // 10); kinds = ["K1", "K2", "K3"]; got = 0; k = 0
+    for a in outside:
+        if got >= want: break
+        r = F.decoy(a, kinds[k % 3], rng, Q[a["qid"]]["q"]) if F else None
+        if r is None: continue
+        d, desc = r; it = base(d, False); it["_decoy"] = desc; items.append(it); inside.add(a["qid"]); got += 1; k += 1
     if not any(not i["_real"] for i in items): raise SystemExit("could not plant a decoy in a packet; refusing to cut it")
     if len({i["qid"] for i in items}) != len(items): raise SystemExit("a question appears twice in a packet; refusing to cut it")
     rng.shuffle(items); return items
@@ -106,16 +107,20 @@ def cmd_cut(P, NP, SIZE, SEED):
         s, second = second[:SIZE - len(f)], second[SIZE - len(f):]
         if not f and not s: break
         plan.append((f, s))
-    keys = jload(f"{kd}/packet_keys_{r}.json", {}); firsts = keys.setdefault("_first", {})
+    import importlib.util as _iu
+    _sp = _iu.spec_from_file_location("review_format", os.path.join(os.path.dirname(os.path.abspath(__file__)), "review_format.py")); _rf = _iu.module_from_spec(_sp); _sp.loader.exec_module(_rf)
+    F = _rf.Format(cl, P)
+    keys = jload(f"{kd}/packet_keys_{r}.json", {}); firsts = keys.setdefault("_first", {}); decoys = keys.setdefault("_decoys", {})
     run = jload(run_file(P), {"date": TODAY, "release": r, "packets": []})
     for i, (f, s) in enumerate(plan):
-        pk = f"P{start + i + 1:03d}"; items = make_items(Q, f + s, cur, rng)
+        pk = f"P{start + i + 1:03d}"; items = make_items(Q, f + s, cur, rng, F)
         for j, it in enumerate(items, 1): it["item"] = f"{pk}-{j:03d}"
         keys[pk] = {it["item"]: ("real" if it["_real"] else "decoy") for it in items}
+        decoys[pk] = {it["item"]: it["_decoy"] for it in items if not it["_real"]}
         firsts[pk] = [a["qid"] for a in f]   # which real items are first looks; kept with the key, not in the packet
         jdump({"packet": pk, "release": r,
                "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
-               "items": [{k: v for k, v in it.items() if k != "_real"} for it in items]}, f"{P}/reviews/packets/{pk}.json")
+               "items": [{k: v for k, v in it.items() if k not in ("_real", "_decoy")} for it in items]}, f"{P}/reviews/packets/{pk}.json")
         run["packets"].append({"packet": pk, "first_looks": len(f), "second_looks": len(s), "items": len(items), "seed": SEED})
     jdump(keys, f"{kd}/packet_keys_{r}.json"); jdump(run, run_file(P))
     print(json.dumps({"cut": [f"P{start + i + 1:03d}" for i in range(len(plan))], "first_second": [[len(f), len(s)] for f, s in plan]}))
@@ -192,7 +197,7 @@ def cmd_finish(P):
 REVIEW_EXCLUDE = (".git", "question-ledger/decoys", "question-ledger/projects/mars-to-table/answers", "question-ledger/projects/mars-to-table/decoys", "question-ledger/projects/mars-to-table/batches",
                   "question-ledger/projects/mars-to-table/reviews", "question-ledger/projects/mars-to-table/ledger_status.json",
                   "site/assets/data/questions.json", "site/files/question_ledger_questions_and_answers.csv", "site/ledger.html", "question-ledger/README.md",
-                  "question-ledger/tools/nightly.py", "question-ledger/tools/review_packets.py", "question-ledger/tools/reviewer_prompt.md",
+                  "question-ledger/tools/nightly.py", "question-ledger/tools/review_packets.py", "question-ledger/tools/review_format.py", "question-ledger/tools/reviewer_prompt.md",
                   "question-ledger/tools/nightly_task_prompt.md", "question-ledger/tools/import_reviews.py", "question-ledger/tools/__pycache__",
                   "question-ledger/AUTOMATION.md", "evidence/E246", "evidence/E249", "tools/site_pages")   # fix 6 (after P113): the decoy method and key location stay out of reach
                   # fix 7 (after P114 to P116): the other tools stay in, because answers cite them (check_ledger.py, build_evidence_index.py)

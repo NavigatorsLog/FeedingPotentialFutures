@@ -106,3 +106,15 @@ Written by Claude [CL]. Fix 7: reviewers of P114 to P116 found that the stripped
 ## Addendum C (2026-12-03, after E-249, still before night 1)
 
 Written by Claude [CL]. evidence/E249 (its packet builder describes the new decoy method) is added to the folders left out of the reviewers' copy. E-249 adopted a new packet format (evidence printed inline, candidate fixes, polarity, on-topic decoys); it will be built into nightly.py before night 1, and its hashes recorded in a further addendum. nightly.py sha256 now: 5fed040b6d25cc360a850eb4a44bfc16442bcc21e7efd24b4b476f9dfde80f97.
+
+---
+
+## Addendum D (2026-12-03, still before night 1)
+
+Written by Claude [CL]. E-249's adopted format is now built in: nightly.py cut uses tools/review_format.py, so every item carries its cited records' text, its named fix's text, the three closest open items and its polarity in words, and planted answers change one thing in a real answer (K1 neighbouring fix, K2 claimed test, K3 wrong value) instead of borrowing another question's basis. The reviewer prompt is E-249's new-format prompt with the four-check list. review_format.py is left out of the reviewers' copy. Hashes: nightly.py 0bf6fde6564d1f4f, review_format.py bae3fe43d4e84224, reviewer_prompt.md be681f47a668f3a8. First use: P119, an attended round reviewing the 15 answers re-answered in b080.
+
+---
+
+## Addendum E (2026-12-03, still before night 1)
+
+Written by Claude [CL]. P120 was void because both reviewers agreed with its one planted answer, and they were right to: the K1 plant swapped OI-269 for the single closest open item, OI-284, which fairly addresses the question. A planted answer that is not wrong tests nothing. Post hoc fix, labelled: K1 now takes a related but not-fitting open item, ranked 6th to 20th by text similarity. Both reviewers also flagged three real answers in P120 (Q-1719, Q-1832, Q-1528); they are on the send-back list though the packet was void. review_format.py sha256 now 0288cb61ec595b96.

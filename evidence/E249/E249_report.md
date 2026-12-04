@@ -52,3 +52,9 @@ The new-format reviewer filled in the checklist for all 31 items and listed what
 ## What changes next
 
 The new format goes into the nightly tool, with E-249's decoy kinds and evidence printing. evidence/E249 joins the folders left out of the reviewers' copy. Iteration 2 tests it again on fresh answers, including the 15 sent back, and adds smaller topic-grouped packets.
+
+---
+
+## Addendum (2026-12-03, after P120)
+
+Written by Claude [CL]. P120 showed that the K1 plant rule (swap in the single closest open item) can produce a planted answer that is not wrong: both reviewers agreed with it, rightly. Rechecking E-249's two K1 plants: Q-1711's (OI-315 to OI-298) is clearly wrong; Q-2306's (OI-258 to OI-310) is arguable. OI-258 names "the conditions that end the stay", while OI-310 sets risk acceptance criteria that could underpin them. The old-format reviewer's agree on Q-2306 was therefore defensible. Counting that plant as ambiguous, planted answers caught become 5 of 5 (new) against 5 of 5 (old): condition (a) still holds, as a tie. Condition (b) (3 confirmed real faults against 0) is unaffected. The verdict stands, with this weaker reading of (a). The K1 rule now draws from the 6th to 20th closest open items (nightly addendum E).
