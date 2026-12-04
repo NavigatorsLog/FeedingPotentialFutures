@@ -1,0 +1,184 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="index,follow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-265</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-265 report: BioSim's shelf water read directly; where the rest of the water goes</h1>
+<p>AI safety gate not passed; human review required (DR-25). Written by Claude [CL], 2026-12-04. Preregistration prereg_E265.md (97e03d08), frozen before the run with the runner, both BioSim builds and the counter patch (FROZEN_HASHES_E265.txt).</p>
+<p><strong>Verdict: SINK FOUND, candidate (a), water the crops take up but never return as vapour.</strong>
+- It totals about 11,970 L by day 120, against 11,417 L of remaining loss (105%).
+- White potato alone took 11,622 L (97%).
+- The crops transpired only 4.4 L in 120 days, all in the first two days.
+- Controls: K1 PASS, K2 PASS, D2 decoy FAIL. The decoy failed because the nominal crops barely transpire either, so it could not tell them apart.</p>
+<h2>In plain words</h2>
+<ul>
+<li><strong>What we added.</strong> Small read-only counters in BioSim, so it now reports how much water each crop shelf holds, gives its plants, and gets back.</li>
+<li><strong>The counters change nothing.</strong> Six runs, three with and three without them, matched within BioSim's normal run-to-run spread.</li>
+<li><strong>Most of the water goes into the potatoes.</strong> In this model the potato plants soak up about 100 litres a day. They give none of it back as vapour, and none has been harvested yet by day 120 (potatoes take 132 days).</li>
+<li><strong>The crops barely breathe out water.</strong> Across all crops, transpiration stopped after day 2. Real crops would breathe out several litres per m² per day, and the real design recovers that water. In this model there is almost nothing to recover.</li>
+<li><strong>Still open.</strong> Whether the potato water is held in the plants (and comes back at harvest) or is lost is not yet separated. Next, I'll count the water standing inside the plants and run past the first potato harvest.</li>
+</ul>
+<h2>Water balance (B0, v0.4.0 with the E-264 allowance, instrumented build)</h2>
+<table>
+<thead>
+<tr>
+<th>Term (litres)</th>
+<th>Day 30</th>
+<th>Day 90</th>
+<th>Day 120</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Net loss from potable + grey + dirty stores</td>
+<td>8,321</td>
+<td>26,440</td>
+<td>31,375</td>
+</tr>
+<tr>
+<td>Rise in shelf reservoir water (now measured)</td>
+<td>5,026</td>
+<td>15,407</td>
+<td>16,645</td>
+</tr>
+<tr>
+<td>Rise in room vapour (both rooms)</td>
+<td>319</td>
+<td>436</td>
+<td>432</td>
+</tr>
+<tr>
+<td>O2 generator water use</td>
+<td>720</td>
+<td>2,160</td>
+<td>2,880</td>
+</tr>
+<tr>
+<td><strong>Remaining loss R</strong></td>
+<td><strong>2,257</strong></td>
+<td><strong>8,437</strong></td>
+<td><strong>11,417</strong></td>
+</tr>
+<tr>
+<td>(a) Taken up by crops</td>
+<td>2,396</td>
+<td>8,857</td>
+<td>11,975</td>
+</tr>
+<tr>
+<td>(b) Transpired, and vapour actually added to room air</td>
+<td>4.4 / 4.3</td>
+<td>4.4 / 4.3</td>
+<td>4.4 / 4.3</td>
+</tr>
+<tr>
+<td>(c) Water in harvested biomass</td>
+<td>0</td>
+<td>89</td>
+<td>198</td>
+</tr>
+<tr>
+<td>(d) Crew: potable in 7,197; grey 3,871 + dirty 2,611 + vapour 1,260 out</td>
+<td></td>
+<td></td>
+<td>about −545 (net gain from food water)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Candidate (a)</strong> = taken up − returned as vapour = 11,971 L, which is 105% of R, over the 50% bar.</li>
+<li><strong>Candidate (b) is ruled out:</strong> vapour added matches litres transpired.</li>
+<li><strong>Candidate (c) is small so far:</strong> 198 L.</li>
+<li><strong>Candidate (d) is a small net gain, not a loss.</strong></li>
+<li><strong>Shelf reservoirs:</strong> gathered 15,848 grey + 12,772 potable = 28,620 L, of which 11,975 L was taken by plants and 16,645 L was in the shelves at day 120. This confirms E-263 addendum A from a direct reading.</li>
+<li><strong>BioSim under-reports the crop draw in its flow logs:</strong> 7,462 L reported against 28,620 L measured.</li>
+</ul>
+<h2>By crop, day 120 (litres)</h2>
+<table>
+<thead>
+<tr>
+<th>Crop</th>
+<th>Shelf water</th>
+<th>Taken up</th>
+<th>Transpired</th>
+<th>In harvests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>White potato</td>
+<td>3,126</td>
+<td>11,622</td>
+<td>0.0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Wheat</td>
+<td>7,302</td>
+<td>197</td>
+<td>4.35</td>
+<td>157</td>
+</tr>
+<tr>
+<td>Peanut</td>
+<td>1,495</td>
+<td>149</td>
+<td>0.0</td>
+<td>35</td>
+</tr>
+<tr>
+<td>Dry bean</td>
+<td>1,191</td>
+<td>5</td>
+<td>0.0</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Tomato</td>
+<td>218</td>
+<td>2</td>
+<td>0.0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Sweet potato</td>
+<td>2,870</td>
+<td>0</td>
+<td>0.0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Lettuce</td>
+<td>443</td>
+<td>0</td>
+<td>0.0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Sweet potato and lettuce take up no water at all. That suggests they are not growing. This is not yet explained.</li>
+<li>Tomato stands in for pepper, and lettuce also covers kale, because BioSim has neither (a choice made in m2t_biosim v0.1 [CL]).</li>
+</ul>
+<h2>Controls</h2>
+<ul>
+<li><strong>K1, the counters change nothing: PASS.</strong></li>
+<li>First crew death: day 125, 125 and 126 unmodified; 125, 128 and 127 instrumented. Mean difference 1.3 days, within the 2-day limit.</li>
+<li>Mean potable at day 30, 60 and 90 differs by 32, 42 and 81 L, against tolerances of 157, 340 and 188 L.</li>
+<li><strong>K2, the counters read true: PASS.</strong></li>
+<li>On every shelf, gathered − taken − level = 0 within 0.0013 L.</li>
+<li>The crew ate 3,617 kcal per person-day (days 0 to 30).</li>
+<li>This also fixes the E-264 calories field.</li>
+<li><strong>D2 decoy (crop power off): FAIL.</strong></li>
+<li>Harvests were zero, as required.</li>
+<li>Transpiration was 4.36 L, the same as the nominal 4.35 L. Both are near zero, so the decoy could not separate them.</li>
+<li>This is a design flaw in the decoy, and itself evidence that the nominal crops transpire almost nothing.</li>
+</ul>
+<h2>Either way</h2>
+<ul>
+<li><strong>One balance run, days 0 to 120, P9 and start-up A1.</strong></li>
+<li><strong>Standing plant water is not instrumented</strong>, so (a) cannot yet be split into "held in the plants" and "destroyed".</li>
+<li><strong>BioSim tests:</strong> run after the verdict on the counter build, 5 of 5 pass.</li>
+<li><strong>The cause of near-zero transpiration is not tested.</strong> One possibility is low growth-room CO2 shutting the leaves' pores (E-262 saw growth-room CO2 near zero); that is a hypothesis, not a finding.</li>
+</ul>
+<h2>Next (E-266, [CL])</h2>
+<ul>
+<li>Count the water standing in each crop's wet biomass, and log the factors behind transpiration hourly: growth-room CO2, humidity and leaf conductance.</li>
+<li>Run past day 132 to see whether the potato water returns at harvest.</li>
+<li>Test the low-CO2 explanation against a control.</li>
+</ul></body></html>
