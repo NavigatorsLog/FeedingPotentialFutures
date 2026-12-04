@@ -120,7 +120,7 @@ def page_home():
 <div class="grid g3">
 <a class="facet plan loc-moon" href="moon.html">{photo("MO-01", cls="art photo")}<span class="kicker">THE MOON · SOUTH POLE</span><h3>Earthlight</h3><p class="alu">Vacuum, grazing sun, Earth on the horizon. Fission power, crews rotating every 171 days, crop air made by burning crop waste.</p></a>
 <a class="facet plan loc-mars" href="mars.html">{photo("LB-06", cls="art photo")}<span class="kicker">MARS</span><h3>Ochre</h3><p class="alu">Thin cold air, dust, a two-year trip home. The fullest drawing set and the longest stay, where a garden is not optional.</p></a>
-<a class="facet plan loc-earth" href="earth.html">{photo("EA-01", cls="art photo")}<span class="kicker">EARTH · FRESNO TWIN</span><h3>The Proving Kitchen</h3><p class="alu">Everything tested before it flies: three rooms in ordinary air and one at true base pressure in a steel chamber.</p></a>
+<a class="facet plan loc-earth" href="earth.html">{photo("EA-01", cls="art photo")}<span class="kicker">EARTH · FRESNO TWIN</span><h3>The Proving Kitchen</h3><p class="alu"><s>Everything tested before it flies</s> Planned: everything tested here before it flies, with three rooms in ordinary air and one at true base pressure in a steel chamber. Not built yet; no test has run.</p></a>
 </div></div></section>
 
 <section class="band"><div class="wrap grid g2">
@@ -150,7 +150,7 @@ def page_why():
             ("Cooper et al. 2017: nutrient stability of space food", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5466603")]
     body = f'''<section class="band"><div class="wrap narrow story">
 <span class="kicker">WHY GROW FOOD</span><h1 style="font-size:clamp(42px,6vw,76px)">Why it is <em>more than a meal</em>.</h1>
-<p class="lede">A crew could live on packages. For a weekend trip they do. This page is about why a crew five hundred days from a grocery store should not, and what tending food on a new world gives a person besides calories.</p></div></section>
+<p class="lede">A crew could live on packages. For a weekend trip they do. This page is about why a crew <s>five hundred days</s> five hundred sols (513.75 days) from a grocery store should not, and what tending food on a new world gives a person besides calories.</p></div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap grid g2">
 <div><span class="kicker">1 · THE PACKAGES RUN DOWN</span><h2>Food wears out, and so does appetite</h2>
@@ -216,7 +216,7 @@ LOC = {
    sheets=["D-203", "D-204", "D-403", "D-415", "D-400", "D-100", "D-300", "D-310"], open="mars", menu="menu-mars.html", venue="Ochre"),
  "earth": dict(slug="earth.html", name="Earth", kicker="EARTH · THE FRESNO TWIN", h1="Prove it <em>here</em> first.", hero="EA-01",
    lede="A full-scale ground twin in California's Central Valley: the same crops, racks, loops, kitchen and menu, with one room held at true base pressure inside a steel vacuum chamber.",
-   year="This is the part that could start now. Before anything flies, every rack, pump, recipe and procedure gets proven on the ground, by crews who can step outside if something goes wrong.",
+   year="This is the part that could start now. Before anything flies, every rack, pump, recipe and procedure <s>gets proven</s> is to be tested on the ground, by crews who can step outside if something goes wrong.",
    story=["(An imagined day once the twin is built; it is not built yet, and none of these tests has run.) It is 40 degrees outside in August and the chillers are running hard. Inside, the commons smells exactly the way the Mars commons will: bread, mushrooms, wet leaves.",
           "Three growth rooms run in ordinary air. The fourth sits inside a steel chamber 7.64 metres across, pumped down to 56.5 kPa, the real base pressure. Through its small window you can see wheat that has never felt sea-level air.",
           "Today's work is a tasting panel. Ten people eat sol 6 of the menu and score it, because a dish that is not eaten feeds nobody. Next week the same panel tests the potatoes for natural toxins, because the menu leans hard on potatoes and every harvest must be checked.",
