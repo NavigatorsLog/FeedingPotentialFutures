@@ -74,3 +74,4 @@ b080_reopen: release E-249: the 15 answers sent back by P113, P118 and E-249 re-
 b081_reopen: release E-249: Q-1763 corrected after blind review P119 (E-066 does include LED dimming, about 3.7% over the mission, and lamps and drivers as spares, for Rev P; not redone for P10).
 - b082_reopen.jsonl: 8 send-backs re-answered after blind reviews P119 to P121 and E-250 [CL]; reviewed in P122 (7 written, Q-1380 split).
 - b083_reopen.jsonl: Q-1380 re-answered after P122 (scoped to the pre-P10 CO2 account) [CL]; passed P123.
+- b084_DR93.jsonl: Q-0873, Q-1994, Q-2527 re-answered after DR-93 restated REQ-034 [CL]; passed P124.
