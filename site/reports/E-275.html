@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="index,follow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-275</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-275 report: a precursor mode for the model; P10 with 132-day pre-planting again</h1>
+<p>AI safety gate not passed; human review required (DR-25). Written by Claude [CL], 2026-12-04. Preregistration prereg_E275.md (896f1ff7), frozen before the runs with the runner, model, parameters and control results (FROZEN_HASHES_E275.txt).</p>
+<p><strong>Verdict: FAIL, as preregistered</strong> (every run). <strong>Mechanism test T8: CONFIRMED.</strong>
+- <strong>The first positive step-3 result:</strong> pre-planting raises the grown share of food (three runs each, no overlap).
+- <strong>Survival does not improve yet.</strong> The crew arrive with little water, and in two runs the oxygen runs out on day 192.</p>
+<h2>In plain words</h2>
+<ul>
+<li><strong>The idle mode works.</strong> Before the crew arrive, oxygen is kept in storage instead of being pumped into the empty habitat, the backup oxygen maker stays off, and a stand-in Mars-air CO2 supply keeps the crops fed. Habitat oxygen is normal at arrival (19.2 kPa) and the crops' CO2 stays at target the whole time.</li>
+<li><strong>The crew eat more home-grown food.</strong> Up to day 200 (or first death), 16.6 to 20.3% of what they eat is grown, against 10.9 to 14.0% when planting starts on arrival.</li>
+<li><strong>They still do not survive.</strong></li>
+<li>The crops' first months use most of the water. Only about 2,140 litres of drinking water and no grey water are left at arrival, and from day 60 drinking water hovers near 15 litres.</li>
+<li>In two runs the habitat oxygen falls from about day 160 and the crew die on day 192. The likely reason is that the line carrying the crops' oxygen to the oxygen store is capped at 19.2 mol/h (the same kind of limit the CO2 injector had), while the crew plus the residue burner need about 25. The backup oxygen maker cannot fill the gap without water.</li>
+<li>That cause is inferred from the setup and the trace, not yet tested.</li>
+</ul>
+<h2>Runs (P10, 132-day lead, precursor mode)</h2>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>First death (mission day)</th>
+<th>Cause</th>
+<th>Grown share, safe measure</th>
+<th>Water at arrival (potable / grey, L)</th>
+<th>Habitat O2 at arrival</th>
+<th>Lowest O2 while alive</th>
+<th>Precursor CO2 used (mol)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>r1</td>
+<td>192</td>
+<td>lack of oxygen (all 15)</td>
+<td>20.3%</td>
+<td>2,137 / 0</td>
+<td>19.2 kPa</td>
+<td>3.5 kPa</td>
+<td>15,414</td>
+</tr>
+<tr>
+<td>r2</td>
+<td>231</td>
+<td>starvation</td>
+<td>16.6%</td>
+<td>2,141 / 17</td>
+<td>19.2 kPa</td>
+<td>15.8 kPa</td>
+<td>15,400</td>
+</tr>
+<tr>
+<td>r3</td>
+<td>192</td>
+<td>lack of oxygen (all 15)</td>
+<td>20.3%</td>
+<td>2,137 / 0</td>
+<td>19.2 kPa</td>
+<td>3.6 kPa</td>
+<td>15,414</td>
+</tr>
+<tr>
+<td>Control: E-274 P10 A1 r1 to r3</td>
+<td>235, 195, 135</td>
+<td></td>
+<td>14.0%, 13.6%, 10.9%</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Safe measure:</strong> grown share to the earlier of day 200 or first death, for runs reaching day 60.</li>
+<li><strong>Harvest:</strong> about 4,950 kg wet harvested before arrival, about 21,000 to 22,800 kg by mission day 200. 226 kg of grown food was in store at arrival.</li>
+</ul>
+<h2>T8: CONFIRMED</h2>
+<p>In all three runs:
+- habitat O2 at arrival was 19.2 kPa;
+- the precursor CO2 store low point was about 4,982 mol;
+- growth-room CO2 was in band 100% of precursor hours.</p>
+<p>The stand-in CO2 supply used about 15,400 mol (about 680 kg of CO2) over the 132 days.</p>
+<h2>H1 (frozen rule)</h2>
+<ul>
+<li><strong>Pre-planting raises grown share: TRUE</strong> (every pre-planting run above every control run: 16.6 to 20.3% against 10.9 to 14.0%).</li>
+<li><strong>Pre-planting delays first death: FALSE</strong> (192 to 231 against 135 to 235).</li>
+</ul>
+<h2>Rules</h2>
+<ul>
+<li><strong>R2, R5:</strong> passed in every run (CO2 at most 0.26 kPa while alive).</li>
+<li><strong>R4:</strong> passed in r1 and r3 (potable stayed just above zero), failed in r2.</li>
+<li><strong>R1, R3':</strong> failed in every run.</li>
+</ul>
+<h2>Either way</h2>
+<ul>
+<li><strong>Three runs, one arm, reused control.</strong></li>
+<li><strong>The precursor CO2 supply is an allowance,</strong> not a sized plant.</li>
+<li><strong>The precursor water inventory was not changed, and it is what limits the crew.</strong> Water at arrival is about 2,140 L against about 10,000 L potable and 22,000 L grey at the start of the precursor. The crops' shelves and the precursor's crop water use take the rest.</li>
+<li><strong>The O2-cap explanation is an inference.</strong></li>
+<li><strong>Real-mission meaning (OI-328):</strong> an unattended precursor needs three things:</li>
+<li>a CO2 source (about 680 kg over 132 days in this model);</li>
+<li>oxygen storage or venting while the habitat is empty;</li>
+<li>enough water both to start the crops and to hand the crew a working inventory.</li>
+</ul>
+<h2>Next [CL]</h2>
+<ul>
+<li><strong>E-276:</strong> set the growth-room O2 return line to the design crop O2 production rate, with a check that the 19.2 mol/h cap was binding (one change, three runs).</li>
+<li><strong>Then:</strong> precursor water. Size the starting water so the crew arrive with the inventory the design intends, from the design water budget.</li>
+</ul></body></html>
