@@ -134,3 +134,20 @@ if(rm){Promise.all([getJSON("assets/data/menus.json"),getJSON("assets/data/food_
 }).catch(function(e){rm.insertAdjacentHTML("beforeend",'<p class="mute">The menu could not load ('+esc(e.message)+').</p>')})}
 
 })();
+
+/* 2026-12-03 (outside review): switch to hide superseded (struck) text while reading; the text stays in the page */
+(function(){
+  var KEY="fpf-hide-superseded", on=false;
+  try{on=localStorage.getItem(KEY)==="1"}catch(e){}
+  function apply(){document.body.classList.toggle("hide-sup",on);var b=document.querySelector(".suptoggle");if(b){b.textContent=on?"Show superseded text":"Hide superseded text";b.setAttribute("aria-pressed",on?"true":"false")}}
+  function init(){
+    if(!document.querySelector("s")){return}
+    var f=document.querySelector(".safety")||document.querySelector("footer.site .wrap")||document.body;
+    var b=document.createElement("button");b.type="button";b.className="suptoggle";if(f.classList&&f.classList.contains("safety")){b.style.marginTop="0";b.style.marginLeft="10px";b.style.minHeight="32px";b.style.padding="2px 12px"}
+    b.title="Superseded text is struck through and kept, never deleted. This only hides it from view.";
+    b.addEventListener("click",function(){on=!on;try{localStorage.setItem(KEY,on?"1":"0")}catch(e){}apply()});
+    f.appendChild(b);apply();
+  }
+  if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",init)}else{init()}
+})();
+
