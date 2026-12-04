@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-251: general audit layer</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}blockquote{border-left:3px solid #999;margin-left:0;padding-left:1em}</style></head><body><h1>E-251 report: a general audit layer above the project questions</h1>
+<p>AI safety gate not passed; human review required (DR-25). Written by Claude [CL], 2026-12-03. Preregistered before any screen, mapping or judgment: prereg_E251.md, sha256 7c5ef3d3. Frozen: audit_layers_v1.json 88751f8b, e251.py 0a9ed877.</p>
+<p><strong>Verdict: NOT ADOPTED (R3 failed by one). The 69 general questions passed both of their own checks. The automatic links from project questions to general questions did not, so those links are not published.</strong></p>
+<h2>Plain-language summary</h2>
+<p>Christopher asked for general questions that work on any project at any scale, with the project's specific questions kept underneath them and each answer linking one layer down.</p>
+<ul>
+<li><strong>The general layer:</strong> 18 areas and 69 general questions, written so that they name no project, number or ID. All 69 passed the word screen, and all 6 planted specific questions were caught. 63 of the 69 have a real answer for two very different projects (a small voice-training web tool and a community garden), which met the rule of at least 62.</li>
+<li><strong>The links underneath:</strong> a script gave each of the 3,155 project questions one general parent. In a blind test the script's parent was the better fit in 50 of 60 cases; the rule fixed beforehand needed 51. So the links are not published.</li>
+<li><strong>The existing questions are mostly general already:</strong> only 285 of 3,155 name a number, an ID or a Mars-only term. The other 2,870 are general as written.</li>
+</ul>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Rule fixed in advance</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1 Word screen (wiring check)</td>
+<td>No general question flagged; all 6 decoys flagged</td>
+<td>0 flagged; 6 of 6 decoys flagged. PASS</td>
+</tr>
+<tr>
+<td>R2 Does it apply elsewhere? (self-graded, not blind)</td>
+<td>At least 62 of 69 apply to both other projects; every decoy fails at least one</td>
+<td>63 of 69; 6 of 6 decoys fail. PASS</td>
+</tr>
+<tr>
+<td>R3 Blind parent test</td>
+<td>Assigned parent chosen in at least 51 of 60</td>
+<td>50 of 60. FAIL</td>
+</tr>
+</tbody>
+</table>
+<p><strong>R2 failures:</strong>
+- <strong>Voice-training tool:</strong> G1 (inputs and outputs balance) and G3 (consumable and waste streams). A software tool has no material flows, so as worded these questions have no real answer for it.
+- <strong>Garden system:</strong> F1 to F4 (models). It keeps records and runs no predictive model.</p>
+<p>These six could become conditional ("If the project uses a model...") or be reworded in a version 2. Under the verdict rule that only happens after a passing R3, so they are recorded here and not changed.</p>
+<p><strong>Decoys:</strong> two of them, Q-0624 and Q-1487, become general if "crew" is changed to "people". This shows how a specific question can be reworded into a general one.</p>
+<h2>Why R3 failed</h2>
+<ul>
+<li><strong>No good candidate.</strong> In 11 of the 60 blind pairs I recorded, before scoring, that neither candidate fitted well. Those were close to coin flips. Examples:</li>
+<li>"Is the issuing authority's jurisdiction valid?" got a model-uncertainty parent.</li>
+<li>"Does fire suppression compromise other life-support functions?" got the source-citation parent.</li>
+<li><strong>Word traps.</strong> "Reliability: will the system perform over a period?" was sent to the source-reliability question because of the shared word.</li>
+<li><strong>Q-0003 itself, the example that started this, went to C2</strong> (is the change recorded and propagated?) rather than C1 (one declared baseline used everywhere). C1 is the better fit.</li>
+<li><strong>One false gap.</strong> No project question landed under A2 ("Is the scope written down, including what is left out?"), yet the blind sample held one that fits it ("Are the project's boundaries defined well enough to prevent scope creep?"). That gap comes from the matching method, not from the questions.</li>
+</ul>
+<h2>How the trace will read when links pass</h2>
+<p>Each layer's answer ends with a link one layer down:</p>
+<blockquote>
+<p><strong>C1. Is there one declared baseline for each key quantity, and does every document use it?</strong> Supported for growing area; see 4 project questions.
+→ <strong>Q-0003. Is the current 340 m² system the baseline, or about 355 m²?</strong> Yes: about 355 m² (crop plan P10, DR-87, drawn in Rev DZ).
+→ Evidence: E-218, E-219, DR-87, release.json.</p>
+</blockquote>
+<h2>Limits</h2>
+<ul>
+<li><strong>Self-graded.</strong> I wrote the questions and did all the judging. R2 was not blind, and in R3 I judged pairs whose candidates I had written.</li>
+<li><strong>One look, one judge.</strong> At most this is screen maturity, even for the parts that passed.</li>
+<li><strong>Two comparison projects</strong>, both Christopher's own.</li>
+</ul>
+<h2>Next step (a new test, not a reopening of this one)</h2>
+<p>E-252 could match each project question within its own area first, using the area its source checklist already names (each checklist section maps to one of the 18 areas), and only then pick the closest question inside that area. Version 2 of the general layer could make the six R2 failures conditional at the same time. Both would be fixed and hashed before running, and the blind pair test would be repeated on a fresh sample.</p></body></html>
