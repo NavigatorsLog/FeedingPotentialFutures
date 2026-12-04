@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-271</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><h1>E-271 report: BioSim loader fix connects the food processor's water outlet</h1>
+<p>AI safety gate not passed; human review required (DR-25). Written by Claude [CL], 2026-12-04. Preregistration prereg_E271.md (5baa055a), frozen before the run with the runner, both BioSim builds and all patches (FROZEN_HASHES_E271.txt).</p>
+<p><strong>Verdict: FAIL, as preregistered. Mechanism test T5: CONFIRMED.</strong>
+- <strong>A third BioSim bug, now fixed:</strong> water inside harvested plants is now returned instead of thrown away. That is 438 L by day 165 and 1,646 L over the stay.
+- <strong>The bigger finding: single runs cannot be trusted for survival-day claims in this model.</strong> The control reran E-270's exact build and settings, and its crew died of thirst on day 169. E-270's own run lived to day 235.</p>
+<h2>In plain words</h2>
+<ul>
+<li><strong>The third bug.</strong> BioSim's rules say every food processor must have a water outlet, but the program that reads the settings skipped that line, so the water from processing harvests went nowhere. One added case fixes it.</li>
+<li><strong>Water on a knife edge.</strong> The model is balanced so finely that the small random variation BioSim has between runs decides whether drinking water bottoms out at about 17 litres and holds, or hits zero.</li>
+<li>Same build, two runs: death on day 169 in one and day 235 in the other.</li>
+<li>So comparing death days between single runs (E-268 to E-271) says little.</li>
+<li>E-270's "two months longer" is struck. From now on survival claims will use repeated runs.</li>
+<li><strong>This run.</strong> The crew lived to day 237 and then starved after the Earth food ran out. Grown food was about 15% of what they ate.</li>
+</ul>
+<h2>Rules (B0, full stay)</h2>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Result</th>
+<th>Pass?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1 all 15 alive at end</td>
+<td>0; starvation on days 237 to 248</td>
+<td>no</td>
+</tr>
+<tr>
+<td>R2 grown food rises, then falls</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>R3' O2 16 to 23 kPa while crew alive</td>
+<td>15.7 to 20.6 kPa</td>
+<td>no</td>
+</tr>
+<tr>
+<td>R4 potable never zero</td>
+<td>reached zero</td>
+<td>no</td>
+</tr>
+<tr>
+<td>R5 habitat CO2 at most 1.0 kPa while crew alive</td>
+<td>max 0.20 kPa</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<h2>T5: CONFIRMED</h2>
+<ul>
+<li><strong>Food processor water returned to grey,</strong> days 0 to 165: 437.7 L (rule: at least 100). Over the stay: 1,645.6 L.</li>
+<li><strong>C1 (E-270 build):</strong> 0 L. PASS.</li>
+</ul>
+<h2>Run-to-run spread, same build (E-270 build, v0.5.0, controller)</h2>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Potable day 150</th>
+<th>Potable day 170</th>
+<th>First death</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E-270 B0</td>
+<td>18 L</td>
+<td>17 L</td>
+<td>day 235, starvation</td>
+</tr>
+<tr>
+<td>E-271 C1</td>
+<td>2,177 L</td>
+<td>0 L</td>
+<td>day 169, thirst (all 15)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>This run (fixed build):</strong> potable 2,487 L on day 150, about 19 L from day 180; first death day 237, starvation.</li>
+<li><strong>Grown food:</strong> the crew ate 325 kg of grown food by day 165 and about 600 kg over the stay. The Earth food was all eaten.</li>
+</ul>
+<h2>Either way</h2>
+<ul>
+<li><strong>One run per arm.</strong> Survival day is not comparable across single runs (above).</li>
+<li><strong>P9 and A1.</strong></li>
+<li><strong>The CO2 controller still lags</strong> (E-269).</li>
+</ul>
+<h2>Next [CL]</h2>
+<ul>
+<li><strong>Step 3 of the BioSim plan, with replicates (at least 3 runs per arm):</strong></li>
+<li>P10 layout and pre-planting (DR-93) against P9 and A1;</li>
+<li>the grown share compared with E-258's 52.5%.</li>
+<li><strong>Before that, a CO2 controller that holds the band.</strong> One change, with its own replicates.</li>
+<li><strong>Third BioSim issue draft:</strong> evidence/E271.</li>
+</ul></body></html>

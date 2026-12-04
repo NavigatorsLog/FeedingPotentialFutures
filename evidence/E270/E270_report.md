@@ -4,12 +4,12 @@ AI safety gate not passed; human review required (DR-25). Written by Claude [CL]
 
 **Verdict: FAIL, as preregistered. Mechanism test T4: CONFIRMED.**
 - **R2 passes for the first time:** grown food is eaten.
-- **The crew now live to day 235.** E-269's crew died of thirst on day 168. This crew dies of starvation on days 235 to 244, after the Earth food runs out on day 204.
+- **The crew now live to day 235.** E-269's crew died of thirst on day 168. This crew dies of starvation on days 235 to 244, after the Earth food runs out on day 204. ~~That is two months longer than E-269.~~ (one run; see addendum A)
 
 ## In plain words
 - **BioSim had a second bug.** When food went into the grown-food store, the store kept a reference to the food item. The code then emptied that item to track what was left to hand out, so the stored food weighed nothing. The crew could never eat any of it. One line fixes it.
 - **With that fixed, the crew eat what the crops produce:** 354 kg by day 165 and about 1,160 kg over their lives, roughly a quarter of all food eaten.
-- **They live two months longer**, but the crops do not yet grow enough to replace Earth food. In this model it is still start-up A1 (planting on arrival) and the old P9 layout. That matches E-258, which found A1 too slow for the 50% rule, and is why DR-93 chose pre-planting.
+- ~~**They live two months longer**~~ (one run; see addendum A), but the crops do not yet grow enough to replace Earth food. In this model it is still start-up A1 (planting on arrival) and the old P9 layout. That matches E-258, which found A1 too slow for the 50% rule, and is why DR-93 chose pre-planting.
 - **Water stays at the edge.** Drinking water sat near 17 litres from about day 165, and oxygen dipped below 16 kPa from day 223, because the backup oxygen generator needs drinking water.
 
 ## Rules (B0, full stay)
@@ -45,3 +45,11 @@ AI safety gate not passed; human review required (DR-25). Written by Claude [CL]
   - a CO2 controller that holds the band.
 - **Then the planned step 3:** P10 layout and pre-planting (DR-93), compared with E-258's 52.5%.
 - **Both BioSim bugs (exp, food store)** go to the maintainers. The food-store issue draft is in evidence/E270.
+
+
+## Addendum A (2026-12-04, after E-271)
+- **What happened.** E-271's control reran this exact build and settings, and the crew died of thirst on day 169. Here they lived to day 235.
+- **Why.** In this run drinking water fell to about 17 L by day 150 and then held there. In the rerun it went to zero. Water is on a knife edge in this model, so BioSim's run-to-run randomness moves the first death by about two months.
+- **What is withdrawn.** The survival comparison with E-269 (struck above) is withdrawn as a single-run claim.
+- **What stands.** T4 is unaffected: grown food eaten 354 kg against 0.8 kg.
+- **From E-272 on,** any claim about survival day uses replicate runs.

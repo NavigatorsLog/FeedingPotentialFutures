@@ -1,0 +1,22 @@
+diff --git a/src/com/traclabs/biosim/server/simulation/framework/SimulationInitializer.java b/src/com/traclabs/biosim/server/simulation/framework/SimulationInitializer.java
+index 3efab1fc..f7e30088 100644
+--- a/src/com/traclabs/biosim/server/simulation/framework/SimulationInitializer.java
++++ b/src/com/traclabs/biosim/server/simulation/framework/SimulationInitializer.java
+@@ -450,6 +450,17 @@ public class SimulationInitializer {
+                                         getMaxFlowRates(child),
+                                         getDesiredFlowRates(child));
+                     }
++                    case "waterProducer" -> { // M2T E-271 fix: the schema requires waterProducer (e.g. FoodProcessor) but the loader ignored it, so produced water went nowhere
++                        WaterProducer myWaterProducer = (WaterProducer) (pModule);
++                        IBioModule[] modules = getOutputs(child);
++                        WaterStore[] outputs = new WaterStore[modules.length];
++                        for (int i = 0; i < modules.length; i++)
++                            outputs[i] = ((WaterStore) modules[i]);
++                        myWaterProducer.getWaterProducerDefinition()
++                                .setWaterOutputs(outputs,
++                                        getMaxFlowRates(child),
++                                        getDesiredFlowRates(child));
++                    }
+                     case "greyWaterProducer" -> {
+                         GreyWaterProducer myGreyWaterProducer = (GreyWaterProducer) (pModule);
+                         IBioModule[] modules = getOutputs(child);
