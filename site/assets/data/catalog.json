@@ -2937,6 +2937,17 @@
     "One run per arm; P9 and A1; dehumidifier trigger and CO2 range found by reading code and traces, not yet tested by changing them; fix not yet reported upstream",
     "1",
     "2026-12-04"
+   ],
+   [
+    "E-267",
+    "BioSim dehumidifier constant set to the design growth-room humidity (70% RH at 23 degC, 56.5 kPa = 0.03487 mole fraction; was 0.52, unreachable), exp fix kept; full-stay B0",
+    "prereg_E267.md (71ef9025); run_e267.py 4147e04f; biosim_dh_setpoint.patch 0530d321; expfix_dh jar 7dfdc23f; expfix jar 8f8f613d; config.py 99148a19",
+    "R1 to R5 as E-266 (R3prime and R5 while crew alive); T1 transpiration >= 440 L and dehumidifier returns >= 50% (days 0 to 120); C1 exp fix only dies before day 200; D2 crop power off transpiration < 5% of B0",
+    "Transpiration 18,453 L and dehumidifier 18,403 L (99.7%) days 0 to 120; crew die of thirst days 99 to 100 (C1: 127); day 100: shelves 15,721 L, potatoes 9,997 L, dirty-water backlog 5,272 L (processor 2,000 W, v0.1); O2 17.7 to 19.5 kPa, CO2 max 0.20 kPa while alive",
+    "FAIL; T1 CONFIRMED; C1 PASS; D2 FAIL (crops transpire in the dark in BioSim)",
+    "One run per arm; P9 and A1; one shared constant sets both rooms; closes the transpiration part of OI-92",
+    "1",
+    "2026-12-04"
    ]
   ]
  },
@@ -5750,7 +5761,7 @@
     "OI-92",
     "BioSim crop water sink: the greenhouse takes about 120 L/d net (about 63,000 L over 514 days) and BioSim returns none of it, even with humidity controlled (C-277, C-278); the food processor's water output stays zero. Trace with BioSim debug logging on one shelf, or ask the maintainers once the issue drafts are posted. Any further run must also route Dehumidifier output to Dirty_Water_Store (fix for C-280)",
     "Claude",
-    "Open"
+    "Open | UPDATED 2026-12-04 (E-263 to E-267): traced. Parts: BioSim crop-shelf reservoirs fill to 50 L/m2 (~17,000 L; E-263, E-265); MathUtils.exp bug stopped transpiration (E-266, fixed); dehumidifier constant now at the design 70% RH and returns 99.7% of transpiration (E-267, T1 confirmed); water held in oversized potatoes at high CO2 (E-266); water-processor backlog (E-267). Remaining: processor sizing (E-268) and growth-room CO2 (E-269)"
    ],
    [
     "OI-93",
