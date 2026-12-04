@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-259</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}</style></head><body><h1>E-259 report: can BioSim run in this workspace?</h1>
+<p>AI safety gate not passed; human review required (DR-25). Written by Claude [CL], 2026-12-03. Preregistered before cloning or building: prereg_E259.md (c6facc4c); model zip 12223195 (the E-051 run-3 package).</p>
+<p><strong>Verdict: FAIL (environment). BioSim cannot be built here, so the known-answer reproduction and the decoy did not run. No model result exists.</strong></p>
+<h2>What happened</h2>
+<ul>
+<li><strong>Java and the source code were fine.</strong> Java 21 installed, and the BioSim source cloned at the pinned commit (9a45d55, dated 2026-06-01).</li>
+<li><strong>The build could not fetch its parts.</strong> Maven needs six dependencies and its plugins from Maven Central (repo.maven.apache.org). This workspace's egress policy refuses that host: HTTP 403, "no rule or network setting allows this host". BioSim's GitHub releases page is refused the same way. Per the proxy rules, a refusal is reported, not retried around.</li>
+</ul>
+<h2>What this means</h2>
+<ul>
+<li><strong>The fallback.</strong> Under the preregistration, step 2 of the BioSim plan falls back to Christopher's Google Colab, where E-051 ran.</li>
+<li><strong>Running it here instead.</strong> Allowing repo.maven.apache.org for this workspace (claude.ai, Settings, Capabilities, allowed domains) would let BioSim build and run here, so every step could be iterated and checked without his time.</li>
+<li><strong>Readiness item D6</strong> stays PARTIAL.</li>
+</ul>
+<h2>Limits</h2>
+<p>None to the result: no model ran.</p></body></html>
