@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="index,follow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-263</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-263 report: where does the water go?</h1>
+<p>AI safety gate not passed; human review required (DR-25). Written by Claude [CL], 2026-12-04. Preregistered before running: prereg_E263.md (cd96e41b). Frozen: run_e263.py (3178c3c1); model v0.3.0 as frozen in E-262 (config.py 4fbfd6fa).</p>
+<p><strong>Verdict: SINK FOUND. About 60% of the water lost before the drinking water ran out was never reported as any flow. It is drawn equally from drinking and grey water by the crops. Their transpired water is then deleted, because BioSim drops anything added to a full store.</strong></p>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>The planted leak checks out.</strong> The test leak showed up at exactly the 10 litres an hour it was set to, so the accounting works.</li>
+<li><strong>The books.</strong> The dirty-water store balanced exactly. Drinking water and grey water each lost about the same amount that no reported flow explains: by day 30, about 2,500 and 2,060 litres.</li>
+<li><strong>Who takes it.</strong> The only module drawing equally from both is the crop system, which is set up with identical connections to each. BioSim also under-reports the crops' uptake.</li>
+<li><strong>Where it goes.</strong> The crops breathe that water out into the growth-room air. BioSim's store code adds only up to a fixed capacity and records the rest as "overflow", which simply disappears (BioSim Store.add). The growth-room vapour sat at its cap (about 11 litres, 1.6% of the air) the whole time. The dehumidifier only acts above 52% vapour, so it never ran.</li>
+<li><strong>So in this model the crops destroy water.</strong> The real design condenses transpired water and reuses it (planning value 98% recovery).</li>
+<li><strong>Next (E-264).</strong> Send the crops' transpiration to a separate condensate space. With almost no other gas in it, the vapour share is high from the start, so BioSim's own dehumidifier can return the water to the dirty-water store. This uses standard BioSim modules only.</li>
+</ul>
+<h2>Results (days 0 to 30, before drinking water ran out on day 31)</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Litres per day (average)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unexplained loss from drinking water</td>
+<td>about 83</td>
+</tr>
+<tr>
+<td>Unexplained loss from grey water</td>
+<td>about 69</td>
+</tr>
+<tr>
+<td>Planted leak (control)</td>
+<td>240.0 (exactly 10.0 L/h on every checked day)</td>
+</tr>
+<tr>
+<td>Crop uptake as BioSim reports it</td>
+<td>22.6 from drinking water plus 18.1 from grey water</td>
+</tr>
+<tr>
+<td>Oxygen generator (water split into O2 and H2, a real use)</td>
+<td>13.5</td>
+</tr>
+<tr>
+<td>Crew intake minus their dirty and grey water</td>
+<td>about 1.5</td>
+</tr>
+<tr>
+<td>Water processor (in = out)</td>
+<td>0 loss</td>
+</tr>
+<tr>
+<td>Habitat air vapour gain</td>
+<td>about 6</td>
+</tr>
+<tr>
+<td>Dirty-water store</td>
+<td>balanced exactly (residual 0.0)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Unexplained share of the loss</strong> (not counting the planted leak): about 4,560 of about 7,650 litres over 30 days, roughly 60%. That clears the preregistered 50% bar for "found".</li>
+<li><strong>Mechanism:</strong> confirmed in BioSim's source. Plant.java adds transpired water to the growth-room vapour store; Store.add keeps only up to capacity and counts the rest as overflow.</li>
+</ul>
+<h2>Deviations</h2>
+<ul>
+<li><strong>The planted leak was too large.</strong> At 240 L/d it drained drinking water faster than everything else, so drinking water ran out on day 31 instead of about day 56. The analysis window was therefore cut from days 0 to 54 to days 0 to 30. The leak still served as a control (exactly 10.0 L/h); only the window changed.</li>
+<li><strong>Per-store books added after the run.</strong> The per-store closure check (which separated drinking, grey and dirty water) was added after the run, as a way of reading the same trace.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>One run, 60 days, the old P9 model.</li>
+<li>The over-capacity water is inferred from the source code and the flat vapour level; BioSim does not report the overflow amount for room air.</li>
+</ul></body></html>
