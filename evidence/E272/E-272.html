@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-272</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><h1>E-272 report: a better CO2 controller, three runs per arm</h1>
+<p>AI safety gate not passed; human review required (DR-25). Written by Claude [CL], 2026-12-04. Preregistration prereg_E272.md (1d6f76e8), frozen before the runs with the runner and model (FROZEN_HASHES_E272.txt).</p>
+<p><strong>Verdict: FAIL, as preregistered</strong> (every run). <strong>Mechanism test T6: NOT CONFIRMED.</strong>
+- <strong>Controller v2 doubles the time in band:</strong> 69% of hours, against 33% for v1. The rule was at least 90%.
+- <strong>The limit is the CO2 injector's 19.2 mol/h ceiling, not the controller.</strong> A post-hoc run shows the crops want about 31 mol/h from about day 83, while the CO2 store holds plenty (about 39,000 mol).</p>
+<h2>In plain words</h2>
+<ul>
+<li><strong>The new controller tops up what the crops used in the last hour as well as what is missing.</strong> That holds CO2 at the target until about day 83.</li>
+<li><strong>After that, the crops are big enough to use CO2 faster than the injector can deliver.</strong> The injector is capped at 19.2 mol per hour, a value set in model version 0.2. So CO2 slides to about 730.</li>
+<li><strong>The CO2 is there in the store;</strong> it just cannot be delivered fast enough.</li>
+<li><strong>With three runs each, the crew's death day does not differ between the controllers.</strong> All six runs end in starvation between days 228 and 241.</li>
+</ul>
+<h2>Runs</h2>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Controller</th>
+<th>In band, days 0 to 120</th>
+<th>Lowest CO2</th>
+<th>First death</th>
+<th>Cause</th>
+<th>Grown share eaten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A r1</td>
+<td>v1</td>
+<td>33.3%</td>
+<td>560</td>
+<td>235</td>
+<td>starvation</td>
+<td>15.3%</td>
+</tr>
+<tr>
+<td>A r2</td>
+<td>v1</td>
+<td>33.3%</td>
+<td>573</td>
+<td>236</td>
+<td>starvation</td>
+<td>14.8%</td>
+</tr>
+<tr>
+<td>A r3</td>
+<td>v1</td>
+<td>33.3%</td>
+<td>576</td>
+<td>238</td>
+<td>starvation</td>
+<td>14.9%</td>
+</tr>
+<tr>
+<td>B r1</td>
+<td>v2</td>
+<td>69.3%</td>
+<td>733</td>
+<td>234</td>
+<td>starvation</td>
+<td>16.3%</td>
+</tr>
+<tr>
+<td>B r2</td>
+<td>v2</td>
+<td>69.3%</td>
+<td>733</td>
+<td>241</td>
+<td>starvation</td>
+<td>18.5%</td>
+</tr>
+<tr>
+<td>B r3</td>
+<td>v2</td>
+<td>69.3%</td>
+<td>733</td>
+<td>228</td>
+<td>starvation</td>
+<td>15.6%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>In-band share is identical within each arm.</strong> CO2 control is deterministic here; the crew side is where runs vary.</li>
+<li><strong>First-death ranges overlap</strong> (A 235 to 238, B 228 to 241), so no survival difference is claimed.</li>
+<li><strong>Grown share</strong> is a little higher with v2 (15.6 to 18.5% against 14.8 to 15.3%). The ranges do not overlap, but the difference is small.</li>
+<li><strong>R1, R3' and R4 failed in every B run.</strong> R2 and R5 passed (CO2 at most 0.26 kPa while alive). O2 fell below 16 kPa in all runs (15.7 to 15.9 minimum).</li>
+</ul>
+<h2>Control</h2>
+<ul>
+<li><strong>Every v1 run was under 50% in band (33.3%).</strong> PASS; this reproduces E-269.</li>
+</ul>
+<h2>Post-hoc diagnosis (not part of the verdict)</h2>
+<p>One v2 run to day 110:</p>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>CO2</th>
+<th>Rate wanted</th>
+<th>Rate set</th>
+<th>CO2 store</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>70</td>
+<td>1,200</td>
+<td>15.7</td>
+<td>15.7</td>
+<td>35,129</td>
+</tr>
+<tr>
+<td>80</td>
+<td>1,199</td>
+<td>18.4</td>
+<td>18.4</td>
+<td>36,518</td>
+</tr>
+<tr>
+<td>90</td>
+<td>761</td>
+<td>30.3</td>
+<td>19.2</td>
+<td>37,418</td>
+</tr>
+<tr>
+<td>100</td>
+<td>752</td>
+<td>30.6</td>
+<td>19.2</td>
+<td>38,286</td>
+</tr>
+<tr>
+<td>110</td>
+<td>742</td>
+<td>31.0</td>
+<td>19.2</td>
+<td>39,153</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The cap bound in 647 of 720 hours after day 80.</strong></li>
+</ul>
+<h2>Next [CL]</h2>
+<ul>
+<li><strong>E-273:</strong> raise the CO2 injector's ceiling to the design's CO2 supply rate (E-188 HOLD 41), with controller v2. One change, three runs.</li>
+<li><strong>Then P10 and pre-planting,</strong> with replicates.</li>
+</ul></body></html>
