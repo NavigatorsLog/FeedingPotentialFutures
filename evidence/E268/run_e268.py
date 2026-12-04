@@ -1,0 +1,74 @@
+"""E-268: growth-room condensate local loop (DR-71) in BioSim v0.5.0; full-stay B0; C1 v0.4.0 config."""
+import sys, json, hashlib, statistics, re
+sys.path.insert(0, "pkg"); import server
+from m2t_biosim import client, scenarios, config
+H = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
+FR = dict(l.split()[::-1] for l in open("FROZEN_HASHES_E268.txt"))
+for f in FR: assert H(f) == FR[f], f
+assert H("pkg/m2t_biosim/config_v040.py").startswith("99148a19")
+from m2t_biosim import config_v040
+P = json.load(open("pkg/params.json")); S = {s["name"]: s for s in scenarios.build(200)}
+NH = int(513.75 * 24); L = 0.018015
+def kpa(env, k): return env[k] / env["totalMoles"] * env["totalPressure"]
+def run(c, label, lights_off=False, days=None, full_log=True, cfg=None):
+    sim = c.start((cfg or config).build(P, S["B0_nominal"]))
+    if lights_off: c.set_consumer(sim, "Greenhouse_BiomassPS", "power", [0.0], ["Main_Power_Store"])
+    hours = NH if days is None else days * 24
+    o2_alive, co2_alive, o2_all = [], [], []; dehum = 0.0; hdehum_acc = [0.0]; cond_ret = [0.0]; ptot = []; first_death = None; daily = []; pot30 = {}
+    for t in range(hours):
+        c.tick(sim)
+        hab = c.module(sim, "Habitat_Environment")["properties"]
+        dh = c.module(sim, "Greenhouse_Dehumidifier")
+        dehum += sum(sum(d["rates"]["actualFlowRates"]) for d in dh.get("producers", []) if "ater" in d["type"])
+        if cfg is None:
+            ct = c.module(sim, "GH_Condensate_Treatment"); cond_ret[0] += sum(sum(d["rates"]["actualFlowRates"]) for d in ct.get("producers", []) if d["type"] == "PotableWater")
+        hdh = c.module(sim, "Habitat_Dehumidifier"); hdehum_acc[0] += sum(sum(d["rates"]["actualFlowRates"]) for d in hdh.get("producers", []) if "ater" in d["type"])
+        o2 = kpa(hab, "o2Moles"); co2 = kpa(hab, "co2Moles"); o2_all.append(o2); ptot.append(hab["totalPressure"])
+        if (t + 1) % 24 == 0 or t == 0:
+            day = (t + 1) / 24
+            crew = c.module(sim, "Crew_Group")["properties"]["crewPeople"]
+            alive = sum(1 for x in crew if x["currentActivity"]["name"] != "dead")
+            if alive < len(crew) and first_death is None: first_death = day
+            if full_log:
+                sh = c.module(sim, "Greenhouse_BiomassPS")["properties"]["shelves"]; gh = c.module(sim, "Greenhouse_Environment")["properties"]
+                lv = lambda m: c.module(sim, m)["properties"]["currentLevel"]
+                by = {}
+                for x in sh:
+                    b = by.setdefault(x["plantType"], dict(transp=0, taken=0, waterIn=0, wetkg=0, harvW=0, harvKg=0))
+                    b["transp"] += x["m2tTranspiredL"]; b["taken"] += x["m2tWaterTaken"]; b["waterIn"] += x["m2tWaterInsideBiomassL"]; b["wetkg"] += x["m2tWetBiomassKg"]; b["harvW"] += x["m2tHarvestWaterL"]; b["harvKg"] += x["m2tHarvestMassKg"]
+                act = [x for x in sh if x["m2tAgeH"] > 0]
+                daily.append(dict(day=day, alive=alive, potable=lv("Potable_Water_Store"), grey=lv("Grey_Water_Store"), dirty=lv("Dirty_Water_Store"),
+                    grown_food=lv("Grown_Food_Store"), earth_food=lv("Earth_Food_Store"), biomass=lv("Biomass_Store"), shelf_water=sum(x["waterLevel"] for x in sh),
+                    transpired=sum(x["m2tTranspiredL"] for x in sh), dehum_L=dehum, cond_return_L=cond_ret[0], hab_dehum_L=hdehum_acc[0], gh_ptot=gh["totalPressure"], hab_ptot=hab["totalPressure"], by_crop=by,
+                    gh_co2_umol=(statistics.mean(x["m2tAvgCO2"] for x in act) if act else 0), gh_vap_kPa=kpa(gh, "vaporMoles"), gh_rh=gh["relativeHumidity"],
+                    sat_vp=(act[0]["m2tSatVP"] if act else 0), hab_rh=hab["relativeHumidity"], hab_O2=o2, hab_CO2=co2))
+            else:
+                p = c.module(sim, "Potable_Water_Store")["properties"]["currentLevel"]
+                if int(day) in (30, 60, 90): pot30[int(day)] = p
+                if first_death is not None and day >= 90: break
+        alive_now = daily[-1]["alive"] if (full_log and daily) else 1
+        if alive_now > 0: o2_alive.append(o2); co2_alive.append(co2)
+    if not full_log: return dict(first_death=first_death, potable=pot30)
+    json.dump(dict(label=label, daily=daily), open(f"trace_E268_{label}.json", "w"))
+    g = [d["grown_food"] for d in daily]
+    return dict(first_death=first_death, alive_end=daily[-1]["alive"], crew_total=15,
+                grown_rose=any(g[i] > g[i-1] + 1e-6 for i in range(1, len(g))), grown_fell=any(g[i] < g[i-1] - 1e-6 and max(g[:i]) > 0 for i in range(1, len(g))),
+                o2_alive=(min(o2_alive), max(o2_alive)) if o2_alive else None, o2_all=(min(o2_all), max(o2_all)), co2_alive_max=max(co2_alive) if co2_alive else None,
+                potable_min=min(d["potable"] for d in daily), transp_0_120=next((d["transpired"] for d in daily if d["day"] >= 120), daily[-1]["transpired"]),
+                dehum_0_120=next((d["dehum_L"] for d in daily if d["day"] >= 120), daily[-1]["dehum_L"]), max_grown=max(g), earth_eaten=daily[0]["earth_food"] - daily[-1]["earth_food"], hab_ptot=(min(ptot), max(ptot)), grown_eaten_est=sum(max(0, g[i-1] - g[i]) for i in range(1, len(g))), cond_0_120=next((d["cond_return_L"] for d in daily if d["day"] >= 120), daily[-1]["cond_return_L"]), dirty_d100=next((d["dirty"] for d in daily if d["day"] >= 100), None))
+res = {}
+srv = server.start(jar="biosim_expfix_dh.jar", log="server_fix.log")
+try:
+    c = client.BioSimClient("http://127.0.0.1:8009")
+    res["C1_v040"] = run(c, "C1_v040", cfg=config_v040)
+    res["B0_v050"] = run(c, "B0_v050")
+finally: srv.terminate()
+b, cc = res["B0_v050"], res["C1_v040"]
+rules = dict(R1=b["alive_end"] == 15, R2=b["grown_rose"] and b["grown_fell"], R3p=b["o2_alive"] is not None and 16 <= b["o2_alive"][0] and b["o2_alive"][1] <= 23,
+             R4=b["potable_min"] > 0, R5=b["co2_alive_max"] is not None and b["co2_alive_max"] <= 1.0)
+T2 = dict(dehum=b["dehum_0_120"], cond_return=b["cond_0_120"], dirty_d100=b["dirty_d100"])
+T2["confirmed"] = T2["cond_return"] >= 0.95 * T2["dehum"] and T2["dirty_d100"] is not None and T2["dirty_d100"] < 500
+controls = dict(C1=cc["first_death"] is not None and cc["first_death"] < 200)
+out = dict(rules=rules, verdict="PASS" if all(rules.values()) else "FAIL", T2=T2, controls=controls, runs=res, script_sha256=H(__file__))
+json.dump(out, open("results_E268.json", "w"), indent=1, default=str)
+print(json.dumps(dict(rules=rules, verdict=out["verdict"], T2=T2, controls=controls, B0={k: b[k] for k in ("first_death", "alive_end", "potable_min", "max_grown", "grown_eaten_est", "earth_eaten", "o2_alive", "co2_alive_max", "transp_0_120")}, C1_first_death=cc["first_death"]), indent=1, default=str))
