@@ -1,0 +1,18 @@
+diff --git a/src/com/traclabs/biosim/server/simulation/crew/CrewGroup.java b/src/com/traclabs/biosim/server/simulation/crew/CrewGroup.java
+index b05b37f5..b63807ff 100755
+--- a/src/com/traclabs/biosim/server/simulation/crew/CrewGroup.java
++++ b/src/com/traclabs/biosim/server/simulation/crew/CrewGroup.java
+@@ -180,9 +180,13 @@ public class CrewGroup extends SimBioModule implements FoodConsumer, AirConsumer
+     /**
+      * Processes a tick by ticking each crew person it knows about.
+      */
++    // M2T E-274 extension: crew arrive at tick m2t.crewArrivalTick (JVM property, default 0); before it the crew group does nothing
++    private static final int M2T_ARRIVAL_TICK = Integer.getInteger("m2t.crewArrivalTick", 0);
++
+     public void tick() {
+         super.tick();
+         clearActualFlowRates();
++        if (getMyTicks() < M2T_ARRIVAL_TICK) return; // M2T E-274: precursor phase, crew not yet on board
+         for (CrewPerson currentPerson : crewPeople.values())
+             currentPerson.tick();
+         //Add those scheduled

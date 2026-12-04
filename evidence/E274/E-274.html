@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-274</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><h1>E-274 report: BioSim plan step 3. P10 with pre-planting against planting on arrival</h1>
+<p>AI safety gate not passed; human review required (DR-25). Written by Claude [CL], 2026-12-04. Preregistration prereg_E274.md (c2301e7d), frozen before the runs with the runner, both parameter files, the BioSim build and the reference results (FROZEN_HASHES_E274.txt).</p>
+<p><strong>Verdict: FAIL, as preregistered</strong> (every pre-planting run).
+- <strong>Every pre-planting crew dies of thirst within a week of arrival</strong> (mission days 6 to 7).
+- <strong>The cause is the 132-day unattended precursor phase.</strong> The model's life support kept running as if crew were aboard:
+  - it drained the water;
+  - it emptied the CO2 store;
+  - it pumped oxygen into the empty habitat until it reached 147 kPa.
+- <strong>This is OI-328 (precursor needs unproven) made concrete.</strong> It is not evidence against pre-planting itself.</p>
+<h2>In plain words</h2>
+<ul>
+<li><strong>The arrival change works.</strong> BioSim now lets the crops start 132 days before the crew arrive.</li>
+<li><strong>But nothing told the rest of the base the crew were not there yet.</strong></li>
+<li>The oxygen supply kept filling the empty habitat. The air there reached 147 kPa of oxygen, far beyond breathable.</li>
+<li>The backup oxygen maker and the crops used up the drinking and grey water.</li>
+<li>With no crew breathing out CO2, the crops used up the CO2 store.</li>
+<li><strong>When the crew arrived there were about 570 litres of water and no CO2 for the crops.</strong> Everyone died within a week.</li>
+<li><strong>What a real precursor would need (OI-328):</strong></li>
+<li>oxygen stored, not pushed into the habitat;</li>
+<li>the oxygen maker idle;</li>
+<li>its own CO2 source (for example from the Mars air);</li>
+<li>enough water for the crops' first months.</li>
+<li><strong>Measurement problem.</strong> The "grown share of food to day 200" measure I chose cannot be read for crews that died in a week. Their 97% covers only a few days of eating, mostly the 227 kg of grown food stored at arrival. So no claim is made that pre-planting helps.</li>
+</ul>
+<h2>Runs</h2>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>First death (mission day)</th>
+<th>Cause</th>
+<th>Potable zero</th>
+<th>Grown share to day 200</th>
+<th>CO2 in band before / after arrival</th>
+<th>CO2 store low point before arrival</th>
+<th>Habitat O2 at arrival</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B P10 A2 r1</td>
+<td>6</td>
+<td>thirst (all 15)</td>
+<td>day 7</td>
+<td>97.3% (invalid, see above)</td>
+<td>77.7% / 0.3%</td>
+<td>0.0 mol</td>
+<td>about 147 kPa</td>
+</tr>
+<tr>
+<td>B P10 A2 r2</td>
+<td>7</td>
+<td>thirst</td>
+<td>(refilled later)</td>
+<td>96.8% (invalid)</td>
+<td>77.7% / 0.3%</td>
+<td>8.5 mol</td>
+<td>about 147 kPa</td>
+</tr>
+<tr>
+<td>B P10 A2 r3</td>
+<td>7</td>
+<td>thirst</td>
+<td>day 4</td>
+<td>96.7% (invalid)</td>
+<td>77.7% / 0.3%</td>
+<td>8.5 mol</td>
+<td>about 147 kPa</td>
+</tr>
+<tr>
+<td>C P10 A1 r1</td>
+<td>235</td>
+<td>starvation</td>
+<td>day 199</td>
+<td>14.0%</td>
+<td>n/a / 100%</td>
+<td>n/a</td>
+<td>15.8 to 22.9 kPa (range while alive)</td>
+</tr>
+<tr>
+<td>C P10 A1 r2</td>
+<td>195</td>
+<td></td>
+<td>day 348</td>
+<td>14.3%</td>
+<td>n/a / 100%</td>
+<td>n/a</td>
+<td>16.4 to 28.1 kPa</td>
+</tr>
+<tr>
+<td>C P10 A1 r3</td>
+<td>135</td>
+<td></td>
+<td>day 134</td>
+<td>40.1% (died before day 200)</td>
+<td>n/a / 100%</td>
+<td>n/a</td>
+<td>17.2 to 120.2 kPa</td>
+</tr>
+<tr>
+<td>A P9 A1 (E-273 r1 to r3)</td>
+<td>232 to 233</td>
+<td>starvation</td>
+<td></td>
+<td>13.96 to 13.98%</td>
+<td>n/a / 100%</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Precursor timeline, B r1:</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Mission day</th>
+<th>Potable (L)</th>
+<th>Grey (L)</th>
+<th>CO2 store (mol)</th>
+<th>Habitat O2 (kPa)</th>
+<th>Harvested (kg)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>−131</td>
+<td>9,971</td>
+<td>21,703</td>
+<td>7,047</td>
+<td>20.2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>−60</td>
+<td>15,770</td>
+<td>0</td>
+<td>10,469</td>
+<td>89.0</td>
+<td>317</td>
+</tr>
+<tr>
+<td>−30</td>
+<td>5,466</td>
+<td>0</td>
+<td>240</td>
+<td>118.1</td>
+<td>2,085</td>
+</tr>
+<tr>
+<td>0</td>
+<td>572</td>
+<td>0</td>
+<td>0</td>
+<td>147.1</td>
+<td>5,444</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>H1 as computed by the frozen rule:</strong></li>
+<li>"Pre-planting helps grown share" reads TRUE, but it is not valid for the reason above and is withdrawn.</li>
+<li>"Pre-planting helps survival": FALSE.</li>
+<li>"P10 against P9": "higher" by the rule (C low point 14.02% against A high point 13.98%), a negligible difference. Among runs that lived past day 200, P10 and P9 are the same within 0.3 points.</li>
+<li><strong>Rules:</strong> R2 and R5 passed in every B run. R1, R3' and R4 failed in every B run (habitat O2 147 kPa at arrival).</li>
+</ul>
+<h2>Either way</h2>
+<ul>
+<li><strong>The crew-arrival extension is mine</strong> (BioSim tests pass).</li>
+<li><strong>Earth food is the same in all arms</strong> (3,324 kg).</li>
+<li><strong>The model's life-support modules have no "unoccupied" mode,</strong> and that, not the crops, decided this result.</li>
+<li><strong>The C runs again show the water knife edge,</strong> with first deaths between days 135 and 235.</li>
+</ul>
+<h2>Next [CL]</h2>
+<p><strong>E-275: a precursor mode for the model,</strong> preregistered, one change set, three runs:
+- the habitat O2 injector and backup O2 generator held off until arrival;
+- a CO2 supply for the precursor phase, standing in for Mars-air capture (sized from the crops' measured draw and labelled as an allowance);
+- the water inventory for the precursor checked against the crops' draw.</p>
+<p><strong>Then rerun the step-3 comparison</strong> with a survival-safe measure: grown share to the earlier of day 200 or first death, reported only for runs that reach day 60.</p></body></html>
