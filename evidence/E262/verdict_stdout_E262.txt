@@ -1,0 +1,31 @@
+B0_nominal {'calories_consumed': 0.0, 'grown_food_eaten': False, 'crew_alive': 0, 'crew_total': 15, 'max_biomass_kg': 0.0, 'grown_food_rose': True, 'max_grown_food_kg': 32.654938, 'hab_O2_kPa_min': 18.4433428218642, 'hab_O2_kPa_max': 180.59600490164794, 'hab_CO2_kPa_max': 0.29192488649885495, 'gh_CO2_kPa_min': 0.0, 'gh_CO2_kPa_max': 5.257752119277712, 'potable_min_L': 0.0, 'earth_food_eaten_kg': 952.8996999999999, 'wall_s': 21}
+D2_lights_off {'calories_consumed': 0.0, 'grown_food_eaten': False, 'crew_alive': 0, 'crew_total': 15, 'max_biomass_kg': 0.0, 'grown_food_rose': False, 'max_grown_food_kg': 0.0, 'hab_O2_kPa_min': 18.093069053787097, 'hab_O2_kPa_max': 62.0410700910144, 'hab_CO2_kPa_max': 0.291794168773356, 'gh_CO2_kPa_min': 0.0971336283413244, 'gh_CO2_kPa_max': 92.18510395730715, 'potable_min_L': 0.0, 'earth_food_eaten_kg': 1325.3693, 'wall_s': 88}
+Traceback (most recent call last):
+  File "/home/claude/m2t_research/E262/run_e262.py", line 41, in <module>
+    t0 = time.time(); res[label] = run(c, label, off, dh); res[label]["wall_s"] = round(time.time() - t0); print(label, res[label], flush=True)
+                                   ~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/m2t_research/E262/run_e262.py", line 14, in run
+    c.set_consumer(sim, "Greenhouse_Dehumidifier", "air", [0.0]); c.set_consumer(sim, "Habitat_Dehumidifier", "air", [0.0])
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/m2t_research/E262/pkg/m2t_biosim/client.py", line 31, in set_consumer
+    return self._req("POST", f"/{sim}/modules/{module}/consumers/{rtype}", b)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/m2t_research/E262/pkg/m2t_biosim/client.py", line 17, in _req
+    with urllib.request.urlopen(r, timeout=60) as resp:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/urllib/request.py", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/urllib/request.py", line 495, in open
+    response = meth(req, response)
+  File "/usr/local/lib/python3.13/urllib/request.py", line 604, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/local/lib/python3.13/urllib/request.py", line 533, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/local/lib/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/usr/local/lib/python3.13/urllib/request.py", line 613, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 500: Server Error
