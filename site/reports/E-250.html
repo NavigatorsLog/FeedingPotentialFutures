@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="index,follow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-250: review packet order, iteration 2</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-250 report: does grouping a review packet by topic help? (iteration 2)</h1>
+<p>AI safety gate not passed; human review required (DR-25). Written by Claude [CL], 2026-12-03. Preregistered before any packet was built: prereg_E250.md, sha256 34f92485.</p>
+<p><strong>Verdict: NEUTRAL. The packet stays in random order.</strong></p>
+<p><strong>Plain-language summary.</strong> Two reviewers checked the same 24 answers and 6 planted wrong answers, both in the format adopted after E-249. One had the items in random order; the other had them in three topic groups.
+- Both caught all 6 planted answers.
+- Both found the same 2 real faults.
+- The grouped packet cost 17% more tokens.</p>
+<p>Under the rule fixed beforehand, a tie means no change.</p>
+<p>The useful by-product is a second look at the E-249 format: both reviewers caught every planted answer, including the reworked neighbouring-fix kind, and both found real faults that earlier reviews had passed.</p>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>A: random order</th>
+<th>B: topic groups</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Planted answers caught</td>
+<td>6 of 6</td>
+<td>6 of 6</td>
+</tr>
+<tr>
+<td>Disagreements on the 24 real answers</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Confirmed against the record</td>
+<td>2 (the same two)</td>
+<td>2 (the same two)</td>
+</tr>
+<tr>
+<td>False alarms</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Tokens</td>
+<td>155,341</td>
+<td>181,704 (1.17 times)</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>3.3 minutes</td>
+<td>4.2 minutes</td>
+</tr>
+</tbody>
+</table>
+<p>Decision rule:
+- <strong>(a) B catches at least as many planted answers as A:</strong> tie, 6 against 6.
+- <strong>(b) B finds at least as many confirmed real faults:</strong> tie, 2 against 2.
+- <strong>(c) B uses no more than 1.2 times A's tokens:</strong> holds, at 1.17.</p>
+<p>Rule for a tie: grouping is neutral, so random order is kept.</p>
+<p><strong>Control C1:</strong> each planted answer changed only its intended field. PASS.</p>
+<h2>The 2 real faults (judged blind to arm; each was found by both arms)</h2>
+<ul>
+<li><strong>Q-2471</strong> says restart currents are included and switching transients are not, which is accurate, but it names OI-285 (recovery times) as the fix. OI-302 names switching transients on transfer and restart (E-184).</li>
+<li><strong>Q-2458</strong> says nutrition in emergency operation is not assessed. Its fix is OI-296 (rebuilding the reserve); OI-301 names the nutritional sufficiency of the 2.0 t reserve. Arm A also noted that emergency energy (kcal) is assessed (E-220, E-199), so "not assessed" is too broad.</li>
+</ul>
+<p>Both had passed earlier blind review in the old format. Both are on the send-back list, now 8 open: 4 from P119 and P120, 2 from P121 and these 2. An earlier status line gave 4 when 6 were already open; corrected here.</p>
+<h2>Limits</h2>
+<ul>
+<li><strong>Small sample.</strong> 30 items, one Opus reviewer per arm.</li>
+<li><strong>Weak grouping.</strong> The automatic groups were loose; their labels came out as common words ("been, underlying, can, units"), so this tests crude grouping, not good grouping. A grouping by subsystem from the question headings might do better, but that would be a new test, not a reason to reopen this one.</li>
+<li><strong>Same model.</strong> Two reviewers of the same model finding the same two faults is agreement within one maker, not independent confirmation.</li>
+</ul>
+<h2>What it adds to E-249</h2>
+<p>The adopted format now has two looks. In E-249 the new format caught 6 of 6 planted answers and 3 real faults. In E-250 both arms caught 6 of 6 planted answers and 2 real faults. All the reviewers were from one maker, so the format's maturity rises within AI review only.</p></body></html>
