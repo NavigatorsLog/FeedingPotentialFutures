@@ -1,0 +1,149 @@
+diff --git a/src/com/traclabs/biosim/server/framework/SimulationController.java b/src/com/traclabs/biosim/server/framework/SimulationController.java
+index 7eb11189..b8be45d6 100644
+--- a/src/com/traclabs/biosim/server/framework/SimulationController.java
++++ b/src/com/traclabs/biosim/server/framework/SimulationController.java
+@@ -578,6 +578,28 @@ public class SimulationController implements TickListener {
+             shelfInfo.put("harvestInterval", shelf.getHarvestInterval());
+             shelfInfo.put("ppfNeeded", shelf.getPlant().getPPFNeeded());
+             shelfInfo.put("molesOfCO2Inhaled", shelf.getPlant().getMolesOfCO2Inhaled());
++            // M2T E-265 read-only water counters
++            shelfInfo.put("waterLevel", shelf.getWaterLevel());
++            shelfInfo.put("waterNeeded", shelf.getWaterNeeded());
++            shelfInfo.put("m2tGreyGathered", shelf.getM2tGreyGathered());
++            shelfInfo.put("m2tPotableGathered", shelf.getM2tPotableGathered());
++            shelfInfo.put("m2tWaterTaken", shelf.getM2tWaterTaken());
++            shelfInfo.put("m2tTranspiredL", shelf.getM2tTranspiredL());
++            shelfInfo.put("m2tVaporAddedMoles", shelf.getM2tVaporAddedMoles());
++            shelfInfo.put("m2tHarvestWaterL", shelf.getM2tHarvestWaterL());
++            shelfInfo.put("m2tHarvestMassKg", shelf.getM2tHarvestMassKg());
++            // M2T E-266 read-only plant state
++            shelfInfo.put("m2tWetBiomassKg", shelf.getPlant().getCurrentTotalWetBiomass());
++            shelfInfo.put("m2tWaterInsideBiomassL", shelf.getPlant().getM2tWaterInsideBiomass());
++            shelfInfo.put("m2tConductance", shelf.getPlant().getM2tLastConductance());
++            shelfInfo.put("m2tVPD", shelf.getPlant().getM2tLastVPD());
++            shelfInfo.put("m2tPhotoperiod", shelf.getPlant().getM2tLastPhotoperiod());
++            shelfInfo.put("m2tAvgCO2", shelf.getPlant().getM2tAverageCO2Concentration());
++            shelfInfo.put("m2tAgeH", shelf.getPlant().getM2tAge());
++            shelfInfo.put("m2tDead", shelf.getPlant().getM2tDead());
++            shelfInfo.put("m2tSatVP", shelf.getPlant().getM2tLastSat());
++            shelfInfo.put("m2tActualVP", shelf.getPlant().getM2tLastActual());
++            shelfInfo.put("m2tProducerEnv", shelf.getPlant().getM2tLastEnv());
+             shelvesInfo.add(shelfInfo);
+         }
+         return shelvesInfo;
+@@ -613,6 +635,13 @@ public class SimulationController implements TickListener {
+             personInfo.put("age", person.getAge());
+             personInfo.put("weight", person.getWeight());
+             personInfo.put("sex", person.getSex().toString());
++            // M2T E-265 read-only per-tick consumption
++            personInfo.put("caloriesConsumed", person.getFoodConsumed());
++            personInfo.put("foodMassConsumed", person.getFoodMassConsumed());
++            personInfo.put("potableWaterConsumed", person.getPotableWaterConsumed());
++            personInfo.put("greyWaterProduced", person.getGreyWaterProduced());
++            personInfo.put("dirtyWaterProduced", person.getDirtyWaterProduced());
++            personInfo.put("vaporProduced", person.getVaporProduced());
+ 
+             // Current Activity Info
+             Activity currentActivity = person.getCurrentActivity();
+diff --git a/src/com/traclabs/biosim/server/simulation/food/Plant.java b/src/com/traclabs/biosim/server/simulation/food/Plant.java
+index 131f202d..c235e3ca 100755
+--- a/src/com/traclabs/biosim/server/simulation/food/Plant.java
++++ b/src/com/traclabs/biosim/server/simulation/food/Plant.java
+@@ -378,6 +378,7 @@ public abstract class Plant {
+         //myLogger.debug("canopySurfaceConductance:" + canopySurfaceConductance);
+         //myLogger.debug("vaporPressureDeficit:" + vaporPressureDeficit);
+         //myLogger.debug("getPhotoperiod(): " + getPhotoperiod());
++        m2tLastConductance = canopySurfaceConductance; m2tLastVPD = vaporPressureDeficit; m2tLastPhotoperiod = photoperiod; m2tLastAirPressure = airPressure; // M2T E-266 record only
+         return 3600f * photoperiod * (18.015f / 998.23f)
+                 * canopySurfaceConductance
+                 * (vaporPressureDeficit / airPressure);
+@@ -390,6 +391,8 @@ public abstract class Plant {
+         //myLogger.debug("actualMoistureVaporPressure:" + actualMoistureVaporPressure);
+         float vaporPressureDeficit = saturatedMoistureVaporPressure
+                 - actualMoistureVaporPressure;
++        m2tLastSat = saturatedMoistureVaporPressure; m2tLastActual = actualMoistureVaporPressure; // M2T E-266 record only
++        m2tLastEnv = myShelf.getBiomassPS().getAirProducerDefinition().getEnvironments()[0].getModuleName();
+         //myLogger.debug("vaporPressureDeficit:" + vaporPressureDeficit);
+         if (vaporPressureDeficit < 0)
+             return 0f;
+@@ -597,6 +600,7 @@ public abstract class Plant {
+         float molesOfWaterAdded = myShelf.getBiomassPS()
+                 .getAirProducerDefinition().getEnvironments()[0]
+                 .getVaporStore().add(molesOfWaterProduced);
++        myShelf.m2tRecordTranspiration(litersOfWaterProduced, molesOfWaterAdded); // M2T E-265 counter
+         myShelf.getBiomassPS().addAirOutputActualFlowRates(0,
+                 molesOfWaterAdded);
+         //myLogger.debug("litersOfWaterProduced:" + litersOfWaterProduced);
+@@ -884,6 +888,21 @@ public abstract class Plant {
+         this.myProductionRate = myProductionRate;
+     }
+ 
++    // M2T E-266 read-only getters
++    private float m2tLastSat = 0f, m2tLastActual = 0f; private String m2tLastEnv = "";
++    public float getM2tLastSat() { return m2tLastSat; }
++    public float getM2tLastActual() { return m2tLastActual; }
++    public String getM2tLastEnv() { return m2tLastEnv; }
++    private float m2tLastConductance = 0f, m2tLastVPD = 0f, m2tLastPhotoperiod = 0f, m2tLastAirPressure = 0f;
++    public float getM2tLastConductance() { return m2tLastConductance; }
++    public float getM2tLastVPD() { return m2tLastVPD; }
++    public float getM2tLastPhotoperiod() { return m2tLastPhotoperiod; }
++    public float getM2tLastAirPressure() { return m2tLastAirPressure; }
++    public float getM2tWaterInsideBiomass() { return myCurrentWaterInsideEdibleBiomass + myCurrentWaterInsideInedibleBiomass; }
++    public float getM2tAverageCO2Concentration() { return myAverageCO2Concentration; }
++    public float getM2tAge() { return myAge; }
++    public boolean getM2tDead() { return hasDied; }
++
+     public float getMolesOfCO2Inhaled() {
+         return myMolesOfCO2Inhaled;
+     }
+diff --git a/src/com/traclabs/biosim/server/simulation/food/Shelf.java b/src/com/traclabs/biosim/server/simulation/food/Shelf.java
+index 421db3dc..f156b690 100755
+--- a/src/com/traclabs/biosim/server/simulation/food/Shelf.java
++++ b/src/com/traclabs/biosim/server/simulation/food/Shelf.java
+@@ -21,6 +21,17 @@ public class Shelf {
+     private float cropAreaUsed = 0f;
+     private float waterLevel = 0f;
+     private float waterNeeded = 0f;
++    // M2T instrumentation (E-265, read-only counters, no effect on behaviour)
++    private double m2tGreyGathered = 0, m2tPotableGathered = 0, m2tWaterTaken = 0, m2tTranspiredL = 0, m2tVaporAddedMoles = 0, m2tHarvestWaterL = 0, m2tHarvestMassKg = 0;
++    public double getM2tGreyGathered() { return m2tGreyGathered; }
++    public double getM2tPotableGathered() { return m2tPotableGathered; }
++    public double getM2tWaterTaken() { return m2tWaterTaken; }
++    public double getM2tTranspiredL() { return m2tTranspiredL; }
++    public double getM2tVaporAddedMoles() { return m2tVaporAddedMoles; }
++    public double getM2tHarvestWaterL() { return m2tHarvestWaterL; }
++    public double getM2tHarvestMassKg() { return m2tHarvestMassKg; }
++    public float getWaterNeeded() { return waterNeeded; }
++    void m2tRecordTranspiration(float liters, float molesAdded) { m2tTranspiredL += liters; m2tVaporAddedMoles += molesAdded; }
+     private float powerLevel = 0f;
+     private int myStartTick;
+ 
+@@ -95,6 +106,7 @@ public class Shelf {
+                         extraWaterNeeded - gatheredGreyWater,
+                         1f / myBiomassPS.getNumberOfShelves());
+         waterLevel += gatheredGreyWater + gatheredPotableWater;
++        m2tGreyGathered += gatheredGreyWater; m2tPotableGathered += gatheredPotableWater;
+     }
+ 
+     private void gatherPower() {
+@@ -107,10 +119,12 @@ public class Shelf {
+     public float takeWater(float pLiters) {
+         if (waterLevel < pLiters) {
+             float waterTaken = waterLevel;
++            m2tWaterTaken += waterTaken;
+             waterLevel = 0;
+             return waterTaken;
+         }
+         waterLevel -= pLiters;
++        m2tWaterTaken += pLiters;
+         return pLiters;
+     }
+ 
+@@ -160,6 +174,7 @@ public class Shelf {
+             if (myCrop.readyForHarvest() || myCrop.isDead()) {
+                 float age = myCrop.getDaysOfGrowth();
+                 BioMatter biomassProduced = myCrop.harvest();
++                m2tHarvestMassKg += biomassProduced.mass; m2tHarvestWaterL += biomassProduced.edibleWaterContent + biomassProduced.inedibleWaterContent;
+                 float inedible = biomassProduced.inedibleFraction;
+                 if (Float.isNaN(inedible))
+                     inedible = 0;

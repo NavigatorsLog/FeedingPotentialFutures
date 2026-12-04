@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-266</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><h1>E-266 report: BioSim's exp function fixed; the full stay rerun</h1>
+<p>AI safety gate not passed; human review required (DR-25). Written by Claude [CL], 2026-12-04. Preregistration prereg_E266.md (3051bece), frozen before the verdict run with the runner, the three BioSim builds and both patches (FROZEN_HASHES_E266.txt).</p>
+<p><strong>Verdict: FAIL, as preregistered. Mechanism test T1: NOT CONFIRMED.</strong>
+- <strong>The crew die of thirst on days 126 to 127.</strong>
+- <strong>The one-line fix to BioSim works as intended.</strong> Crops now see the correct saturation point.
+- <strong>Transpiration still stops after two days, for a second reason.</strong> BioSim's dehumidifier can never switch on in breathable air, so the growth room saturates and stays saturated.
+- <strong>A third, separate problem: potato biomass at 14 t, in an extreme CO2 environment.</strong> By day 120 the potatoes hold about 12,700 L inside 14 tonnes of plant mass, roughly ten times a real crop, while the crops see 7,000 to 30,000 umol/mol CO2.</p>
+<h2>In plain words</h2>
+<ul>
+<li><strong>BioSim had a math bug.</strong> Its "e to the power of" function returned the plain number instead, so crops thought the air was full of water at a third of the true point. That bug is fixed here, and it is a real bug in BioSim itself, there since 2008.</li>
+<li><strong>With it fixed, the growth room fills with water vapour in two days, and then the plants stop breathing out.</strong> BioSim's dehumidifier only starts when more than half of all the air is water vapour. That cannot happen in breathable air (saturated air here is about 5% vapour), so it never runs.</li>
+<li><strong>The missing water is mostly inside the potato plants.</strong> They grow far too big because they sit in air with 10 to 30 times normal greenhouse CO2. The water would come back at harvest (day 132 and later), but the crew run dry first.</li>
+</ul>
+<h2>Rules (B0, full stay, exp fix)</h2>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Result</th>
+<th>Pass?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1 all 15 alive at end</td>
+<td>0 alive; thirst on days 126 to 127</td>
+<td>no</td>
+</tr>
+<tr>
+<td>R2 grown food rises, then falls</td>
+<td>rose to 75.3 kg, never eaten before deaths</td>
+<td>no</td>
+</tr>
+<tr>
+<td>R3' habitat O2 16 to 23 kPa while any crew alive</td>
+<td>17.3 to 19.5 kPa (whole stay 17.3 to 293.9, after deaths)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>R4 potable never zero</td>
+<td>reached zero</td>
+<td>no</td>
+</tr>
+<tr>
+<td>R5 habitat CO2 at most 1.0 kPa while crew alive</td>
+<td>max 0.40 kPa</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<h2>Mechanism test T1 (separate from the verdict)</h2>
+<ul>
+<li><strong>Transpiration, days 0 to 120: 26.6 L.</strong> That is 6 times E-265's 4.4 L but under the 440 L bar.</li>
+<li><strong>Dehumidifier return: 0 L.</strong> NOT CONFIRMED.</li>
+<li><strong>Why:</strong></li>
+<li>The crops' saturation pressure is now 2.81 kPa (was 0.93).</li>
+<li>Growth-room vapour reaches 2.81 kPa by day 2 and stays there.</li>
+<li>BioSim's dehumidifier acts only when vapour is above 52% of all moles in the room (Dehumidifier.java, OPTIMAL_MOISTURE_CONCENTRATION = 0.52, compared with vapour moles / total moles).</li>
+<li>At 56.5 kPa and 23 degC the most vapour air can hold is about 2.81 / 56.85, or 4.9%, so the trigger is unreachable.</li>
+</ul>
+<h2>Where the water is, day 120 (litres)</h2>
+<table>
+<thead>
+<tr>
+<th>Crop</th>
+<th>Taken up</th>
+<th>Held in standing plants</th>
+<th>Transpired</th>
+<th>In harvests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>White potato</td>
+<td>11,312</td>
+<td>12,724 (14,245 kg wet)</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Wheat</td>
+<td>374</td>
+<td>183</td>
+<td>27</td>
+<td>153</td>
+</tr>
+<tr>
+<td>Peanut</td>
+<td>166</td>
+<td>3</td>
+<td>0</td>
+<td>46</td>
+</tr>
+<tr>
+<td>Others</td>
+<td>38</td>
+<td>27</td>
+<td>0</td>
+<td>11</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Potato water held in the plant is more than the water taken up</strong> (12,724 vs 11,312 L). BioSim builds plant water from dry mass times a fixed water fraction, and the shelf supplies only part of it. The model creates about 1,400 L of water inside the potatoes. This is reported, not explained.</li>
+<li><strong>Potato wet mass of 14,245 kg on 69.5 m2 is about 205 kg/m2</strong>, many times a field potato crop. Growth-room CO2 seen by the crops ran 6,781 to 30,712 umol/mol (daily readings), outside the range crop models of this type are usually fitted to.</li>
+</ul>
+<h2>Controls</h2>
+<ul>
+<li><strong>C1 (no fix): PASS.</strong> First death day 126; transpiration 4.36 L, as in E-265.</li>
+<li><strong>D2 decoy (fix, crop power off): FAIL.</strong></li>
+<li>Transpiration was 26.59 L, the same as B0's 26.57 L.</li>
+<li>In both runs the growth room saturates in two days, before light matters, so the decoy cannot separate them.</li>
+<li>That is the same design flaw as E-265, and it is itself evidence that saturation, not the crops, sets the limit.</li>
+<li><strong>K1 (new counters change nothing): PASS.</strong></li>
+<li>First death days 126, 126 and 126 unmodified; 126, 127 and 126 instrumented.</li>
+<li>Potable differences of −39, 68 and 12 L at days 30, 60 and 90 were all within tolerance.</li>
+</ul>
+<h2>Either way</h2>
+<ul>
+<li><strong>One full-stay run per arm; P9 and A1.</strong></li>
+<li><strong>The fix is mine</strong> [CL]. It is not yet reported to BioSim's maintainers.</li>
+<li><strong>The dehumidifier trigger and the CO2 range are each a single cause found by reading code and traces.</strong> Neither has been tested by changing it yet.</li>
+</ul>
+<h2>Next [CL]</h2>
+<ul>
+<li><strong>E-267:</strong> make the dehumidifier trigger on relative humidity, at a growth-room humidity setpoint taken from the design. One change only.</li>
+<li><strong>E-268:</strong> hold growth-room CO2 in the crop model's range (design setpoint), so potato growth and its water are realistic.</li>
+<li><strong>Then:</strong> P10 and pre-planting.</li>
+</ul></body></html>
