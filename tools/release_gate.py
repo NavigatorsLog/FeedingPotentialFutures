@@ -88,7 +88,7 @@ def build_and_check(site):
         "experiment_counting_rule": f"one per catalog row, {ex[0]} to {ex[-1]}; numbers skipped: {gaps or 'none'}; corrected and withdrawn results stay in the count",
         "holds": holds,
         "safety_status": "AI safety gate not passed; human review required (DR-25)",
-        "approval": "not approved; concept, not for construction (DR-08)",
+        "approval": "not approved; concept, not for construction (DR-25: human review required before any use; reference corrected in E-223)",
     }
     json.dump(man, open(os.path.join(site, "release.json"), "w"), indent=1)
     # checks against every built page
