@@ -1940,6 +1940,44 @@
    },
    "carried_from": "2026-12-04-RevEA-E-292",
    "carried_on": "2026-12-05"
+  },
+  {
+   "qid": "Q-1718",
+   "answer": "No",
+   "basis": "The manifest (site/release.json) matches the repository: the release gate checks it against every page, the package and the catalog at each build. Its match with the public site is not checked as part of the release; one manual check on 2026-12-04 found the live deploy of commit 1ef2d8c identical (recorded), but a cached public URL showed an older release, and the public-versus-repository count question Q-1717 is still No.",
+   "evidence": [
+    "site/release.json",
+    "tools/release_gate.py",
+    "question-ledger/projects/mars-to-table/evidence/public_deploy_check_2026-12-04.md"
+   ],
+   "facts": [],
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-274",
+   "reopen_if": "If every release compares its manifest with the public deploy and the repository automatically and records the result.",
+   "release": "2026-12-05-RevEA-E-293",
+   "answered_by": "Claude (answering)",
+   "date": "2026-12-04",
+   "evidence_hashes": {
+    "tools/release_gate.py": "aade366165749b0c",
+    "question-ledger/projects/mars-to-table/evidence/public_deploy_check_2026-12-04.md": "a1c9b09fb10f9a6e"
+   },
+   "fact_values": {},
+   "review": {
+    "reviewer": "Automated blind review, two models (opus + sonnet)",
+    "verdict": "agree",
+    "reason": "release_gate.py builds the manifest and checks it against the pages, package and catalog; the deploy check is one manual check, outside the gate, and records the cached-URL problem. The current repository manifest (built 04:54Z) is later than the deploy that was checked (04:35Z), so No is right. OI-274 is the release reconciliation item for work package 69.1. It is the best available fix, though its text does not name a check of the public deploy. | No is honest: the gate checks only the built site against the manifest, and the public match was a single manual check at an older commit (catalog hash since changed, cached URL stale). OI-274 (release reconciliation) is the closest open item.",
+    "date": "2026-12-04",
+    "packet": "P129",
+    "models": [
+     "opus",
+     "sonnet"
+    ],
+    "answer_hash": "d508141430bbb7e0"
+   },
+   "carried_from": "2026-12-04-RevEA-E-292",
+   "carried_on": "2026-12-05"
   }
  ]
 }

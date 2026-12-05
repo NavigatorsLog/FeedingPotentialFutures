@@ -22,7 +22,7 @@ GROUPS = [("Start here", ["index.html", "why.html", "safety.html", "adopt.html"]
           ("The three bases", ["moon.html", "mars.html", "earth.html"]),
           ("Food", ["menus.html", "menu-moon.html", "menu-mars.html", "menu-earth.html", "menu-data.html", "harvest.html"]),
           ("Drawings", ["drawings.html"]),
-          ("Evidence and checking", ["claims.html", "quality.html", "ledger.html", "answers.html", "library.html"])]
+          ("Evidence and checking", ["claims.html", "quality.html", "readiness.html", "audit.html", "ledger.html", "answers.html", "library.html", "glossary.html"])]
 
 def page_sitemap():
     pages = sorted(os.path.basename(f) for f in glob.glob(os.path.join(S, "*.html")) if os.path.basename(f) != "sitemap.html")

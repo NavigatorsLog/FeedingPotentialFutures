@@ -326,12 +326,13 @@ if __name__ == "__main__":
     md = B.page_menus().replace('"menus.html"', '"menu-data.html"')
     pages = {"index.html": page_home(), "why.html": page_why(), "moon.html": page_loc("moon"), "mars.html": page_loc("mars"), "earth.html": page_loc("earth"),
              "menus.html": page_menus_landing(), "menu-moon.html": page_menu("moon"), "menu-mars.html": page_menu("mars"), "menu-earth.html": page_menu("earth"),
-             "menu-data.html": md, "drawings.html": page_drawings(), "adopt.html": X.page_adopt(), "harvest.html": X.page_harvest(), "safety.html": B.page_safety(), "answers.html": B.page_answers(), "library.html": B.page_library(), "claims.html": Y.page_claims(), "quality.html": QC.page_quality()}
+             "menu-data.html": md, "drawings.html": page_drawings(), "adopt.html": X.page_adopt(), "harvest.html": X.page_harvest(), "safety.html": B.page_safety(), "answers.html": B.page_answers(), "library.html": B.page_library(), "claims.html": Y.page_claims(), "quality.html": QC.page_quality(), "audit.html": __import__("audit_page").page_audit(), "readiness.html": __import__("readiness_page").page_readiness()}
     for k, v in pages.items():
         open(os.path.join(S, k), "w", encoding="utf-8").write(v)
     for k, v in REDIRECTS.items():
         open(os.path.join(S, k), "w", encoding="utf-8").write(redirect(v))
     n = B.reports()
+    import glossary_page as GL; open(os.path.join(S, "glossary.html"), "w", encoding="utf-8").write(GL.page_glossary())   # 2026-12-05: OI-332 glossary
     import sitemap_page as SM; open(os.path.join(S, "sitemap.html"), "w", encoding="utf-8").write(SM.page_sitemap())   # 2026-12-03: human site map, built last
     nsm = B.open_to_search(S)  # 2026-12-03: robots.txt, headers and sitemap (whole site indexable)
     print("pages", len(pages), "redirects", len(REDIRECTS), "reports", n, "sitemap", nsm)
