@@ -1,0 +1,21 @@
+diff --git a/src/com/traclabs/biosim/server/simulation/crew/CrewPerson.java b/src/com/traclabs/biosim/server/simulation/crew/CrewPerson.java
+index 7e1ddc48..5df59f71 100755
+--- a/src/com/traclabs/biosim/server/simulation/crew/CrewPerson.java
++++ b/src/com/traclabs/biosim/server/simulation/crew/CrewPerson.java
+@@ -52,6 +52,7 @@ public class CrewPerson extends BaseCrewPerson {
+     private float CO2Produced = 0f;
+     // How much food this crew member consumed in the current tick
+     private float caloriesConsumed = 0f;
++    private static final float M2T_FOOD_SCALE = Float.parseFloat(System.getProperty("m2t.foodScale", "1.0"));
+     // How much food this crew member consumed in the current tick (in kg)
+     private float foodMassConsumed = 0f;
+     // How much potable water this crew member consumed in the current tick
+@@ -424,7 +425,7 @@ public class CrewPerson extends BaseCrewPerson {
+         joulesNeeded /= 24f;
+         // make it for the tick interval
+         joulesNeeded *= getCurrentCrewGroup().getTickLength();
+-        caloriesNeeded = joulesNeeded / 4.2f;
++        caloriesNeeded = joulesNeeded / 4.2f * M2T_FOOD_SCALE; // m2t E-285: food-only scale, default 1
+         return caloriesNeeded;
+     }
+ 

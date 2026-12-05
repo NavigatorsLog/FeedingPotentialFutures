@@ -1,0 +1,13 @@
+diff --git a/src/com/traclabs/biosim/server/simulation/food/FoodConsumerDefinition.java b/src/com/traclabs/biosim/server/simulation/food/FoodConsumerDefinition.java
+index e5a11c64..4f781535 100644
+--- a/src/com/traclabs/biosim/server/simulation/food/FoodConsumerDefinition.java
++++ b/src/com/traclabs/biosim/server/simulation/food/FoodConsumerDefinition.java
+@@ -30,7 +30,7 @@ public class FoodConsumerDefinition extends StoreFlowRateControllable {
+                             .getMaxFlowRate(i));
+             FoodStore currentFoodStore = (FoodStore) (pConsumer.getStores()[i]);
+             FoodMatter[] takenMatter = currentFoodStore.takeFoodMatterCalories(
+-                    amountNeeded, limitingMassFactor);
++                    amountNeeded - gatheredResource, limitingMassFactor); // m2t E-285: ask each store only for the calories still needed (was the full need)
+             sizeOfMatter += takenMatter.length;
+             gatheredFoodMatterArrays.add(takenMatter);
+             pConsumer.getActualFlowRates()[i] += calculateSizeOfFoodMatter(takenMatter);

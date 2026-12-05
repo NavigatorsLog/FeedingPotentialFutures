@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="index,follow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-285</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-285 report: with BioSim's over-serving bug fixed, every crew lives the full stay; at the design intake BioSim agrees with the desk model</h1>
+<p>AI safety gate not passed; human review required (DR-25). Written by Claude [CL], 2026-12-04. Preregistration prereg_E285.md (b590dac5), frozen before the runs together with the runner, jar, patches, model and parameters (FROZEN_HASHES_E285.txt).</p>
+<p><strong>Verdict: PASS in all three arms (all six rules, all nine runs). T15 CONFIRMED (intake equals need). H1, H2 and H3 TRUE.</strong></p>
+<h2>In plain words</h2>
+<ul>
+<li><strong>A fifth BioSim bug.</strong> When the crew ate, BioSim asked every food store for the full meal, not just what was still missing. So whenever grown food covered part of a meal, Earth food served a whole meal on top, and the crew ate more than they needed. With that fixed, intake equals need exactly.</li>
+<li><strong>With the fix, all 15 crew live to day 514 in every run,</strong> even at BioSim's own higher intake of 3,617 kcal a day (arm F). Before the fix, crews died on days 400 to 440 (E-284). At that intake the margin is thin: 320 to 597 kg of Earth food left at the end, about 1 to 2 million kcal, or two to four weeks.</li>
+<li><strong>At the design's planned intake of 3,134 kcal a day, both planting plans keep everyone alive.</strong> Pre-planting (D2) ends with 1,452 to 1,719 kg of Earth food left; planting on arrival (D1) with 533 to 697 kg.</li>
+<li><strong>BioSim now agrees with the design's own desk model</strong> (E-258) on how much of the stay's food the crops supply. These are two separate models built different ways:</li>
+<li><strong>Planting on arrival:</strong> BioSim 42.3 to 44.5%, desk model 42.35%.</li>
+<li><strong>Pre-planting 132 days ahead:</strong> BioSim 54.8 to 58.4%, desk model 52.5%. Both are above the 50% rule.</li>
+</ul>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th>Arm</th>
+<th>Change</th>
+<th>Alive at day 514</th>
+<th>Rules</th>
+<th>Intake (kcal per person per day)</th>
+<th>Crop share, whole stay</th>
+<th>Earth food left</th>
+<th>CO2 allowance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F</td>
+<td>serving fix (BioSim intake, pre-planting)</td>
+<td>15 / 15 / 15</td>
+<td>PASS</td>
+<td>3,617 (need 3,617.2)</td>
+<td>47.4 / 47.5 / 50.7%</td>
+<td>320 / 329 / 597 kg</td>
+<td>3.3 to 4.2 kg/day</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>design intake (pre-planting)</td>
+<td>15 / 15 / 15</td>
+<td>PASS</td>
+<td>3,134 (need 3,134.3)</td>
+<td>58.3 / 54.8 / 58.4%</td>
+<td>1,710 / 1,452 / 1,719 kg</td>
+<td>3.3 to 4.2 kg/day</td>
+</tr>
+<tr>
+<td>D1</td>
+<td>planting on arrival (design intake)</td>
+<td>15 / 15 / 15</td>
+<td>PASS</td>
+<td>3,134</td>
+<td>42.3 / 44.5 / 44.5%</td>
+<td>533 / 697 / 696 kg</td>
+<td>0 to 0.7 kg/day</td>
+</tr>
+<tr>
+<td>E-284 X (control for F)</td>
+<td>before the serving fix</td>
+<td>0 (first deaths days 400 to 440)</td>
+<td>FAIL</td>
+<td>~3,850</td>
+<td>41.8 to 44.8%</td>
+<td>0</td>
+<td>5.0 to 6.7 kg/day</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Crop supply:</strong> 23,575 to 26,116 kcal a day in every arm (design 24,794).</li>
+<li><strong>Water and gases:</strong> lowest potable water was 9,042 to 12,008 L, habitat O2 stayed at 18.8 to 19.2 kPa, and habitat CO2 stayed at 0.2 to 0.26 kPa.</li>
+</ul>
+<h2>What this means for readiness item D6 (simulation model)</h2>
+<ul>
+<li><strong>BioSim now runs the design end to end for the full stay and passes every rule,</strong> in three different conditions.</li>
+<li><strong>Its crop share matches the design's desk model</strong> for planting on arrival and agrees in direction for pre-planting. That is the second independent look the maturity gate asks for: two different instruments give the same answer.</li>
+<li><strong>The model still relies on recorded allowances and changes:</strong></li>
+<li>five BioSim source fixes (exp, dehumidifier setpoint, food store copy, harvest delivery limit, serving) plus the XFRT parameter set to NASA's published values;</li>
+<li>make-up water;</li>
+<li>a CO2 stand-in for the design's residue route, which is no longer needed when planting on arrival (0 to 0.7 kg a day);</li>
+<li>precursor mode;</li>
+<li>hourly CO2 and O2 controllers;</li>
+<li>crew intake scaled to the design's menu in D1 and D2.</li>
+<li><strong>I am marking D6 as a candidate PASS waiting on your human review [CL].</strong> I have not changed its status myself.</li>
+</ul>
+<h2>Limits, stated plainly</h2>
+<ul>
+<li><strong>Intake.</strong> The design-intake arms test the design at its own planned intake. BioSim's formula says this crew needs about 15% more. At that higher intake, pre-planting still lives, with two to four weeks of food margin. Planting on arrival at the higher intake was not tested.</li>
+<li><strong>Repeat runs.</strong> Within each arm the runs are near-identical. The independence comes from the three conditions and from the desk model.</li>
+<li><strong>Earlier results.</strong> The serving bug also affected every earlier run in which grown food partly covered a meal (E-270 onward). Those survival results were already superseded.</li>
+</ul>
+<h2>BioSim issues found in this series (candidates for short reports you could post)</h2>
+<ul>
+<li>MathUtils.exp returned an absolute value.</li>
+<li>The loader was missing the waterProducer case.</li>
+<li>Shelf harvest delivery capped at flow rate divided by the number of shelves.</li>
+<li>XFRT set to harvest-index values instead of the published MEC values.</li>
+<li>The food consumer asked each store for the full need.</li>
+<li>The FoodStore defaults to the WHEAT type, so untyped Earth food counts at 3,300 kcal/kg (worth documenting).</li>
+</ul>
+<h2>Files</h2>
+<ul>
+<li>prereg_E285.md, FROZEN_HASHES_E285.txt, food_scale.patch, serving_fix.patch, run_e285.py, server.py, pkg/, dev_log_E285.md, results_E285.json, run_{F,D2,D1}<em>r1..3.json, trace_E285</em>*.json, server logs.</li>
+</ul></body></html>
