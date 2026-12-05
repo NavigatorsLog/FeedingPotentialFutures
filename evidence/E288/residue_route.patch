@@ -1,0 +1,36 @@
+diff --git a/src/com/traclabs/biosim/server/simulation/food/FoodProcessor.java b/src/com/traclabs/biosim/server/simulation/food/FoodProcessor.java
+index b1f0ee84..e62a40c6 100755
+--- a/src/com/traclabs/biosim/server/simulation/food/FoodProcessor.java
++++ b/src/com/traclabs/biosim/server/simulation/food/FoodProcessor.java
+@@ -241,8 +241,8 @@ public class FoodProcessor extends SimBioModule implements BiomassConsumer, Powe
+             currentFoodProduced = calculateSizeOfFoodMatter(foodMatterArray);
+             myFoodProducerDefinition
+                     .pushFoodToStore(foodMatterArray);
+-            float currentDryWasteProduced = currentFoodProduced
+-                    - calculateSizeOfBioMatter(biomatterConsumed);
++            float currentDryWasteProduced = Math.max(0f, calculateSizeOfBioMatter(biomatterConsumed)
++                    - currentFoodProduced - currentWaterProduced); // m2t E-288: inedible dry matter (was food - biomass, always negative)
+             myDryWasteProducerDefinition
+                     .pushResourceToStores(currentDryWasteProduced);
+             myWaterProducerDefinition
+diff --git a/src/com/traclabs/biosim/server/simulation/waste/Incinerator.java b/src/com/traclabs/biosim/server/simulation/waste/Incinerator.java
+index 9d1d407e..3bd944e6 100755
+--- a/src/com/traclabs/biosim/server/simulation/waste/Incinerator.java
++++ b/src/com/traclabs/biosim/server/simulation/waste/Incinerator.java
+@@ -31,6 +31,7 @@ public class Incinerator extends SimBioModule implements PowerConsumer, DryWaste
+     //During any given tick, this much O2 is needed for the incinerator to run
+     // optimally
+     private static final float O2_NEEDED_BASE = 10f;
++    private static final float M2T_MOL_C_PER_KG = 0.42f / 0.012f; // m2t E-288: residue carbon fraction 0.42 (E-193 inputs), 1 mol O2 per mol C
+     //Consumers, Producers
+     private final PowerConsumerDefinition myPowerConsumerDefinition;
+     private final DryWasteConsumerDefinition myDryWasteConsumerDefinition;
+@@ -203,7 +204,7 @@ public class Incinerator extends SimBioModule implements PowerConsumer, DryWaste
+      * optimally for one tick.
+      */
+     private void gatherO2() {
+-        float o2Needed = O2_NEEDED_BASE * getTickLength();
++        float o2Needed = currentDryWasteConsumed * M2T_MOL_C_PER_KG; // m2t E-288: O2 for the carbon actually received (was a fixed O2_NEEDED_BASE regardless of waste)
+         currentO2Consumed = myO2ConsumerDefinition
+                 .getResourceFromStores(o2Needed);
+         hasEnoughO2 = !(currentO2Consumed < o2Needed);

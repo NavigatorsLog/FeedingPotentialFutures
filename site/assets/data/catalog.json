@@ -3168,6 +3168,17 @@
     "BioSim crop conditions now follow the design data (DV-009, DV-010) and BVAD; remaining per-crop gaps are BioSim's crop model vs the yield table and offset in total; no further tuning (would fit BioSim to the answer) [CL]",
     "2",
     "2026-12-04"
+   ],
+   [
+    "E-288",
+    "Design residue route replaces the after-arrival CO2 stand-in (fix9: processor dry waste = inedible dry matter; oxidizer burns received residue at 35 mol O2/kg, was a fixed 8.5 mol/h regardless of waste; v0.6.5); design intake; D1 and D2, 3 runs each vs E-287",
+    "prereg_E288.md (70bcd77f); residue_route.patch 961df4c5; run_e288.py 67f6f1e2; fix9 jar 09fa138c; config.py 4c6547c6 (v0.6.5)",
+    "T17 residue burned >= 90% of produced; H1 growth-room CO2 < 400 ppm <= 1% of hours and crop kcal/d >= 90% of E-287; H2 O2 balance (crop - crew - oxidizer) negative in every run (E-193 -5.19 kg/d); R1 to R6",
+    "Residue all burned (1.17 to 1.21 incl. crew waste); no stand-in after arrival; sub-400 hours 10 to 43%; crop kcal/d D1 18,804 to 23,403, D2 11,879 to 15,387 (E-287 ~24,000 to 26,500); residue made 1.8 to 2.9 kg/d vs harvest-log inedible dry ~7.4 (design 6.88); O2 balance D1 +0.37 to +0.41, D2 -0.26 to -0.52 kg/d; D2 r3 lost crew; D1 r2 ended with 0 Earth food",
+    "D1 PASS; D2 FAIL (R1); T17 CONFIRMED; H1 FALSE; H2 FALSE; confounded by a BioSim bug found after the runs",
+    "Sixth BioSim bug: BiomassStore partial take reduces mass but not water, so water is created and dry residue shrinks; likely inflates water margins since E-280; fixed in E-289",
+    "1",
+    "2026-12-04"
    ]
   ]
  },

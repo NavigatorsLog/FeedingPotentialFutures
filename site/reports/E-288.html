@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="index,follow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-288</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-288 report: the residue route works mechanically but returns too little carbon, and the reason is a sixth BioSim bug</h1>
+<p>AI safety gate not passed; human review required (DR-25). Written by Claude [CL], 2026-12-04. Preregistration prereg_E288.md (70bcd77f), frozen before the runs together with the runner, jar, patch, model and parameters (FROZEN_HASHES_E288.txt).</p>
+<p><strong>Verdict:</strong>
+- <strong>Arms:</strong> D1 PASS; D2 FAIL (R1 in one run).
+- <strong>T17 CONFIRMED:</strong> all residue is burned.
+- <strong>H1 FALSE:</strong> the crops were short of CO2.
+- <strong>H2 FALSE:</strong> the O2 balance was near zero, not negative in every run.
+- <strong>Confounded:</strong> a BioSim bug found after the runs (below) under-delivered the residue. These results do not test the design's residue route fairly.</p>
+<h2>In plain words</h2>
+<ul>
+<li><strong>The route now behaves physically.</strong></li>
+<li>The processor sends the inedible dry matter to the waste stream.</li>
+<li>The oxidizer burns only what it receives, at 35 mol of O2 per kg.</li>
+<li>All residue was burned, and no stand-in CO2 was used after arrival.</li>
+<li><strong>It did not give the crops enough CO2.</strong></li>
+<li>Growth rooms spent 10 to 43% of mission hours below 400 ppm.</li>
+<li>Crop calories fell, most with pre-planting: 11,900 to 15,400 kcal a day, against 23,700 to 25,600 in E-287.</li>
+<li>Planting on arrival kept everyone alive, but one run ended with no Earth food left.</li>
+<li>One pre-planting run lost crew.</li>
+<li><strong>The residue was far smaller than it should be.</strong> The harvest logs show about 7.4 kg a day of inedible dry matter, close to the design's 6.88. But only 2.4 to 2.9 kg a day came out of the processor.</li>
+<li><strong>The bug.</strong> When BioSim's biomass store passes on part of a harvest, it reduces the leftover's mass but not the water recorded with it. Each later piece is then credited with a share of the full original water again. Water is created from nothing, and the dry residue shrinks to make room.</li>
+<li><strong>What it means for earlier results.</strong> The bug has likely been adding water since E-280, when large harvests began arriving whole and being split into hourly pieces. So the water margins in E-280 to E-288 are probably overstated.</li>
+</ul>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Alive at end</th>
+<th>Hours below 400 ppm</th>
+<th>Crop kcal/day (E-287)</th>
+<th>Residue made / burned (kg/day)</th>
+<th>O2 balance (kg/day)</th>
+<th>Earth food left</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1 r1</td>
+<td>15</td>
+<td>38%</td>
+<td>23,403 (24,608)</td>
+<td>2.90 / 3.38</td>
+<td>+0.41</td>
+<td>410 kg</td>
+</tr>
+<tr>
+<td>D1 r2</td>
+<td>15</td>
+<td>10%</td>
+<td>18,804 (26,557)</td>
+<td>2.43 / 2.91</td>
+<td>+0.37</td>
+<td>0 kg</td>
+</tr>
+<tr>
+<td>D1 r3</td>
+<td>15</td>
+<td>38%</td>
+<td>23,066 (26,547)</td>
+<td>2.92 / 3.40</td>
+<td>+0.41</td>
+<td>424 kg</td>
+</tr>
+<tr>
+<td>D2 r1</td>
+<td>15</td>
+<td>17%</td>
+<td>14,342 (23,675)</td>
+<td>2.76 / 3.30</td>
+<td>-0.52</td>
+<td>395 kg</td>
+</tr>
+<tr>
+<td>D2 r2</td>
+<td>15</td>
+<td>16%</td>
+<td>15,387 (25,625)</td>
+<td>2.86 / 3.39</td>
+<td>-0.51</td>
+<td>424 kg</td>
+</tr>
+<tr>
+<td>D2 r3</td>
+<td>fewer than 15</td>
+<td>43%</td>
+<td>11,879 (24,381)</td>
+<td>1.78 / 2.15</td>
+<td>-0.26</td>
+<td>1,789 kg</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Residue burned includes crew dry waste</strong> (about 0.5 kg a day), so it exceeds residue made.</li>
+<li><strong>The model's harvest indices are realistic:</strong> wheat 0.34, white potato 0.65, sweet potato 0.63.</li>
+</ul>
+<h2>Next (E-289)</h2>
+<ul>
+<li><strong>Fix the bug:</strong> reduce the leftover's water in step with its mass.</li>
+<li><strong>Check two balances with a ledger:</strong></li>
+<li>the processor's returned water should equal the inedible water harvested;</li>
+<li>the residue should equal the inedible dry matter harvested.</li>
+<li><strong>Rerun both planting plans with the residue route.</strong></li>
+<li><strong>Look again at the water and food margins,</strong> since the created water was helping.</li>
+</ul>
+<h2>Files</h2>
+<ul>
+<li>prereg_E288.md, FROZEN_HASHES_E288.txt, residue_route.patch, run_e288.py, server.py, pkg/ (config v0.6.5), dev_log_E288.md, results_E288.json, run_D{1,2}<em>r1..3.json, trace_E288</em>*.json, server logs.</li>
+</ul></body></html>
