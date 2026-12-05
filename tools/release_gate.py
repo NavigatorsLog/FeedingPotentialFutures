@@ -90,7 +90,11 @@ def build_and_check(site):
         "safety_status": "AI safety gate not passed; human review required (DR-25)",
         "approval": "not approved; concept, not for construction (DR-25: human review required before any use; reference corrected in E-223)",
     }
+    import release_docs as RD   # E-295 (OI-274, Q-1225): every included document listed (D1) and reachable (D2)
+    man["document_rule"] = "every file served from site/ except robots.txt, sitemap.xml, _headers, _redirects, release.json and page assets (css, js, fonts, images); each listed with size and sha256 and reachable by links from index.html (E-295)"
+    man["documents"] = RD.documents(site)
     json.dump(man, open(os.path.join(site, "release.json"), "w"), indent=1)
+    fails += RD.check(site, man["documents"])
     # checks against every built page
     for f in sorted(glob.glob(os.path.join(site, "*.html"))):
         t, raw = _text(f); name = os.path.basename(f)

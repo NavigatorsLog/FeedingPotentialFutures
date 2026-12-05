@@ -1,0 +1,143 @@
+{
+ "packet": "P134",
+ "release": "2026-12-05-RevEA-E-295",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-1225",
+   "question": "Are all included documents identified?",
+   "context": [
+    "SECTION 17 — PROJECT RELEASE AND INDEPENDENT REPRODUCTION"
+   ],
+   "answer": "Yes",
+   "basis": "The release record (site/release.json) now lists every included document (442: report pages, files including superseded ones, drawing sheet PDFs, pages and data files) with size and sha256, under a written rule that excludes only machine files and page assets; the release gate fails the build if any served document is unlisted or cannot be reached by links from the home page (E-295). The 14 report pages that were linked nowhere are now in the site map, and the superseded files have an index page. Scope: the repository build; whether the public deploy matches it is a separate question (Q-1718). [Changed from No after E-295.]",
+   "evidence": [
+    "E-295",
+    "site/release.json",
+    "tools/release_gate.py",
+    "tools/release_docs.py",
+    "site/sitemap.html"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-295": "Experiments row: E-295 | Release document list (OI-274 part; ledger Q-1225): does the release list every included document, and can a reader reach each one by links from the home page? | prereg_E295.md 6a030c5e, amendment A1 02aa9120 (folder links reach only index.html; stricter, before any fix); release_docs.py 2fa4b0f7, A1 66c73ee5 | Yes if after fixes the release gate passes D1 (every included document listed with size and sha256, both ways) and D2 (all reachable from index.html), and controls C1 orphan page and C2 changed file both fail | Before: 14 report pages linked nowhere, 73 superseded files behind a folder link Netlify cannot serve; fixed by a site map section, a superseded index  [...]",
+    "site/release.json": "File site/release.json (first lines): { \"project\": \"Feeding Potential Futures (Mars to Table), Navigator's Log R&D\", \"release\": \"2026-12-05-RevEA-E-295\", \"built_utc\": \"2026-12-05T19:03:04Z\", \"drawing_revision\": \"EA\", \"drawing_sheets\": 52, \"package_pdf\": \"Mars_to_Table_Drawing_Package_Inc2_RevEA.pdf\", \"package_sha256\": \"f62ce49c5fa8db37835af3e3ba4717274f29383ba0dcc3a06c85926708864ff7\", \"catalog_sha256\": \"dd2487f1da9ada91134a912cf9bab9db5ff7c162e461bb752df765224ba1249a\", \"latest_experiment\": \"E-295\", \"experiment_records\": 295, \"experiment_counting_rule\": \"one per catalog row, E-001 to E-295; numbers skipped: none; corrected and withdrawn results stay in the count\", \"holds\": { \"numbered\": 161,  [...]",
+    "tools/release_gate.py": "File tools/release_gate.py (first lines): \"\"\"Release manifest and publish gate (R-04, finding 6). Writes site/release.json from the built site, the drawing package PDF, the research catalog and the drawing manifests, then checks that every page agrees with it. Returns a list of failures; fpf.py refuses to finish (exit 1) if the list is not empty, so a mismatched site is never copied to the repo. AI safety gate not passed; human review required (DR-25). \"\"\" import glob, hashlib, html, json, os, re, datetime from pypdf import PdfReader RESEARCH = \"/home/claude/m2t_research/E071\" def _text(path): s = open(path, encoding=\"utf-8\").read() live = re.sub(r\"<s>.*?</s>\", \" \", s, flags=re.S) # E-218: s [...]",
+    "tools/release_docs.py": "File tools/release_docs.py (first lines): \"\"\"E-295 (OI-274 part, ledger Q-1225): every included document is listed in release.json (D1) and reachable by links from index.html (D2). Rule: m2t_research/E295/prereg_E295.md. Claude [CL], 2026-12-05.\"\"\" import os, re, hashlib, html, json, urllib.parse MACHINE = {\"robots.txt\", \"sitemap.xml\", \"_headers\", \"_redirects\", \"release.json\"} ASSET_EXT = {\".css\", \".js\", \".woff2\", \".woff\", \".webp\", \".png\", \".jpg\", \".jpeg\", \".svg\", \".gif\", \".ico\"} def included(site): out = [] for r, _, fs in os.walk(site): for f in fs: rel = os.path.relpath(os.path.join(r, f), site).replace(os.sep, \"/\") if rel in MACHINE: continue ext = os.path.splitext(f)[1].lower(",
+    "site/sitemap.html": "File site/sitemap.html (first lines): <!DOCTYPE html> <html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"> <meta name=\"robots\" content=\"index,follow\"> <title>Site map · Feeding Potential Futures</title> <meta name=\"description\" content=\"Every page, drawing sheet, report and file on the Feeding Potential Futures site, in one list.\"> <meta name=\"theme-color\" content=\"#05070c\"> <link rel=\"icon\" href=\"data:image/svg+xml,<svg viewBox='0 0 32 32' aria-hidden='true'><polygon points='16,2 28,9 28,23 16,30 4,23 4,9' fill='none' stroke='%23c9d1da' stroke-width='1.6'/><path d='M16,2 V30 M4,9 L28,23 M28,9 L4,23' stroke='%23c9d1da' stroke-opacity [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-298": "OI-298 QUESTION LEDGER PROCESS (question ledger review, 2026-12-01): a test-run record schema with raw-data hashes, the procedure hash, article and configuration IDs, expected data files, exclusions with reasons, and duplicate and reuse detection; an authorization record for human reviewers with sco",
+    "OI-282": "OI-282 REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions Claude Open (quest",
+    "OI-271": "OI-271 CHECKER FAULT INJECTION (R-05 F30, F43): attack our release gate, drawing checker, claims check, hold checker and language checker with missing files, bad hashes, right hash on the wrong file, stale manifest, duplicate run as replicate, omitted value, failed-then-passed retest, unauthorized s"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P134-001"
+  },
+  {
+   "qid": "Q-1503",
+   "question": "Does the prototype represent the important operating conditions?",
+   "context": [
+    "SECTION 14 — FACILITIES, INFRASTRUCTURE, AND PROTOTYPES"
+   ],
+   "answer": "No",
+   "basis": "Twin representativeness is partly assessed (D-405 gravity register, P6 throttling limits, E-138 and E-094 twin deltas); the full matrix is open.",
+   "evidence": [
+    "D-405",
+    "E-138"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-249",
+   "evidence_text": {
+    "D-405": "Sheet D-405 Gravity register (Moon, Mars, Earth twin): g / 0.44 / 2.64 / Mars structure stands; launch (6 g) governs / E-127 / square root of g / 0.66 / 1.63 / Moon pipes 1.25 x Mars diameter / OI-144 / g / 0.44 / 2.64 / Moon pipes 1.25 x Mars diameter / OI-144 / square root of g / 0.66 / 1.63 / Freeze valves open earlier on the Moon / OI-138 / g / 0.44 / 2.64 / Spring-assisted closing on all three bodies / OI-100 / g / 0.44 / 2.64 / Hydrophilic coil fins and fan-driven separator / OI-100 / g / 0.44 / 2.64 / No credit for settling; filters only / E-137 / g / 0.44 / 2.64 / Longer tank residence or a degassing pass / OI-99 / square root of g / 0.66 / 1.63 / Aspirating smoke detection, no relia [...]",
+    "E-138": "Experiments row: E-138 | Earth twin to the Mars drawing level (OI-225): chamber length and saddles, cooling, crew lock oxygen, service size | FROZEN_HASHES_E138.txt (prereg, inputs, script); disclosure: cooling and lock problems suspected before rules were written; Rev BG package f314d108... | R1 adopt 13.6 m if bearing on two 6 m2 saddles at most 72 kPa; R2 dry coolers alone only if design dry bulb + approach at most coolant supply, else chillers 3 x 50% at ASHRAE minimum derated to 40 degC; R3 if lock O2 after 60 min two-person mask prebreathe exceeds 23.5%, overboard exhaust and analyzer interlock; R4 service size; control reproduces E-098 (81.67 t, 66.76 kPa, 2.70 min) | Control pass. Ch [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-249 | From E-144: timed trial of all 36 dishes in the Earth twin kitchen at 56.5 kPa to replace the [CL] crew minutes (E-144 gives 4.05 h per sol against the 7.5 h BVAD basis) and low-pressure cooking times | Claude | Open, [struck: HOLD 79] HOLD 123 on D-510 (Rev BN; Rev BM had the number twice); add plate-surface 71 degC test for the hot-water dishwasher (DR-55)",
+   "closest_open_items": {
+    "OI-269": "OI-269 EARTH TWIN REPRESENTATIVENESS AND COMMISSIONING (R-05 F28): matrix of what the twin can test directly, partly, only in another facility, or only by analysis (gravity, dust, radiation); staged plan: proposed, built, commissioned, test done, independently accepted Claude Open (R-05, 2026-12-01)",
+    "OI-242": "OI-242 From E-137: Earth-twin throttling for gravity-driven tests (heater loop, drains) HOLD 110; Moon freeze-valve opening point against drain time HOLD 111; dust lock structure, hatch sizes and cart fit (with OI-226) HOLD 112; HEPA filter change interval and dust bagging HOLD 113 Claude Open",
+    "OI-299": "OI-299 EARTH TWIN TIMELINES AND COMMUNITY SERVICE LIFE (DR-90): write the timeline each Earth-twin test campaign runs (Moon 513.75 days in three shifts, Mars 500 sols, or a shorter stated slice) and set the community version's service life in years Claude Open (DR-90, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P134-002"
+  },
+  {
+   "qid": "Q-0319",
+   "question": "Release readiness: How accurately and consistently does the published package represent the current project?",
+   "context": [
+    "Tests still required: __________",
+    "Human specialist reviews required: __________",
+    "Suggested interpretation"
+   ],
+   "answer": "No",
+   "basis": "Not fully: remaining gaps are those OI-274 still lists (a written counting rule for every public count, a generated diff between releases, an impact list when an assumption changes, and manifest fields for the crop, area and mission bases); its document-list part is done (E-295: every included document listed with sha256 and reachable). E-223 fixed the Rev BB heading and struck DR-31 and DR-51.",
+   "evidence": [
+    "OI-274",
+    "E-223",
+    "E-295"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "CF"
+   ],
+   "fix": "OI-274",
+   "evidence_text": {
+    "OI-274": "OpenItems row: OI-274 | RELEASE RECONCILIATION (R-05 F15, F31, F38, F41): written counting rule for every public count; generated diff between releases; impact list when an assumption changes (check 50.7% and 40.8% food shares against P10); manifest adds crop model, area, mission basis, mass and power basis, tests written vs run, reviewers, known mismatches; also (question ledger review, P129): list every included document in the release (about 290 report pages, recipe book, meal plans, registers) and link the report pages the library does not index (MVR-1, MVR-2, HZ-A1, P0-REVIEW-1, TP-V1 to V5, R-05-loop) | Claude | Open (R-05, 2026-12-01) DOCUMENT LIST DONE 2026-12-05 (E-295): release.jso [...]",
+    "E-223": "Experiments row: E-223 | Record faults found by ledger review packets P019 to P038: the Moon stay given as 500 days against DR-28's 500 sols, the drawings heading at Rev BB, a decoy drawing (D-450) in the public folder, DR-31, DR-36 and DR-51 old values unstruck, E-153's stale verdict, PC-01 maturity, release.json's DR-08 reference, REQ-034's blank tag, FACT-11 | check_e223.py (rules S28 to S30; record checks C7 to C16) with prereg_E223.md hashed in FROZEN_HASHES_E223.txt before any fix; two crash fixes before any result, disclosed | Pass if S28 to S30 each hit the pre-fix copy and C7 to C16 are false there, the fixed site has 0 hits and C7 to C16 true, E-222 v2 still clean, and the release  [...]",
+    "E-295": "Experiments row: E-295 | Release document list (OI-274 part; ledger Q-1225): does the release list every included document, and can a reader reach each one by links from the home page? | prereg_E295.md 6a030c5e, amendment A1 02aa9120 (folder links reach only index.html; stricter, before any fix); release_docs.py 2fa4b0f7, A1 66c73ee5 | Yes if after fixes the release gate passes D1 (every included document listed with size and sha256, both ways) and D2 (all reachable from index.html), and controls C1 orphan page and C2 changed file both fail | Before: 14 report pages linked nowhere, 73 superseded files behind a folder link Netlify cannot serve; fixed by a site map section, a superseded index  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-274 | RELEASE RECONCILIATION (R-05 F15, F31, F38, F41): written counting rule for every public count; generated diff between releases; impact list when an assumption changes (check 50.7% and 40.8% food shares against P10); manifest adds crop model, area, mission basis, mass and power basis, tests written vs run, reviewers, known mismatches; also (question ledger review, P129): list every included document in the release (about 290 report pages, recipe book, meal plans, register [...]",
+   "closest_open_items": {
+    "OI-325": "OI-325 GENERAL AUDIT LINKS (E-253): the section-heading area rule files any heading with \"required\" under Requirements (181 questions, left unplaced); fix and retest the rule, place the 618 unplaced questions, and have an outside reviewer check a blind sample of the 285 hand-linked parents. E-254: h",
+    "OI-271": "OI-271 CHECKER FAULT INJECTION (R-05 F30, F43): attack our release gate, drawing checker, claims check, hold checker and language checker with missing files, bad hashes, right hash on the wrong file, stale manifest, duplicate run as replicate, omitted value, failed-then-passed retest, unauthorized s",
+    "OI-287": "OI-287 STANDARDS REGISTER (question ledger): list the external standards the design relies on (NASA-STD-3001, pressure vessel and electrical codes, food safety), their current editions, and which design choices are required by a standard versus voluntary Claude Open (question ledger, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P134-003"
+  },
+  {
+   "qid": "Q-1718",
+   "question": "Does the release manifest match both?",
+   "context": [
+    "2. Work package 69.1 — Release reconciliation"
+   ],
+   "answer": "No",
+   "basis": "The manifest (site/release.json) matches the repository: the release gate checks it against every page, the package and the catalog at each build, and since E-295 it lists every included document with sha256, so a public copy could be compared file by file. That comparison with the public site is still not part of the release; one manual check on 2026-12-04 found the live deploy of commit 1ef2d8c identical (recorded), but a cached public URL showed an older release, and the public-versus-repository count question Q-1717 is still No.",
+   "evidence": [
+    "site/release.json",
+    "tools/release_gate.py",
+    "E-295",
+    "question-ledger/projects/mars-to-table/evidence/public_deploy_check_2026-12-04.md"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-274",
+   "evidence_text": {
+    "site/release.json": "File site/release.json (first lines): { \"project\": \"Feeding Potential Futures (Mars to Table), Navigator's Log R&D\", \"release\": \"2026-12-05-RevEA-E-295\", \"built_utc\": \"2026-12-05T19:03:04Z\", \"drawing_revision\": \"EA\", \"drawing_sheets\": 52, \"package_pdf\": \"Mars_to_Table_Drawing_Package_Inc2_RevEA.pdf\", \"package_sha256\": \"f62ce49c5fa8db37835af3e3ba4717274f29383ba0dcc3a06c85926708864ff7\", \"catalog_sha256\": \"dd2487f1da9ada91134a912cf9bab9db5ff7c162e461bb752df765224ba1249a\", \"latest_experiment\": \"E-295\", \"experiment_records\": 295, \"experiment_counting_rule\": \"one per catalog row, E-001 to E-295; numbers skipped: none; corrected and withdrawn results stay in the count\", \"holds\": { \"numbered\": 161,  [...]",
+    "tools/release_gate.py": "File tools/release_gate.py (first lines): \"\"\"Release manifest and publish gate (R-04, finding 6). Writes site/release.json from the built site, the drawing package PDF, the research catalog and the drawing manifests, then checks that every page agrees with it. Returns a list of failures; fpf.py refuses to finish (exit 1) if the list is not empty, so a mismatched site is never copied to the repo. AI safety gate not passed; human review required (DR-25). \"\"\" import glob, hashlib, html, json, os, re, datetime from pypdf import PdfReader RESEARCH = \"/home/claude/m2t_research/E071\" def _text(path): s = open(path, encoding=\"utf-8\").read() live = re.sub(r\"<s>.*?</s>\", \" \", s, flags=re.S) # E-218: s [...]",
+    "E-295": "Experiments row: E-295 | Release document list (OI-274 part; ledger Q-1225): does the release list every included document, and can a reader reach each one by links from the home page? | prereg_E295.md 6a030c5e, amendment A1 02aa9120 (folder links reach only index.html; stricter, before any fix); release_docs.py 2fa4b0f7, A1 66c73ee5 | Yes if after fixes the release gate passes D1 (every included document listed with size and sha256, both ways) and D2 (all reachable from index.html), and controls C1 orphan page and C2 changed file both fail | Before: 14 report pages linked nowhere, 73 superseded files behind a folder link Netlify cannot serve; fixed by a site map section, a superseded index  [...]",
+    "question-ledger/projects/mars-to-table/evidence/public_deploy_check_2026-12-04.md": "File question-ledger/projects/mars-to-table/evidence/public_deploy_check_2026-12-04.md (first lines): # Public deploy check, 2026-12-04 AI safety gate not passed; human review required (DR-25). Recorded by Claude [CL]. A one-time manual comparison of the public site with the repository. It is not part of the release gate. - **First fetch.** https://feeding-potential-futures.netlify.app/release.json returned release E-264 (264 records). That was a stale cached copy, not the live deploy. - **What Netlify showed.** The project feeding-potential-futures had its current deploy 6b1395db91859633cc435067, state ready, built from commit 1ef2d8c (published 2026-12-05 04:41 UTC). - **Second fetch.** Th [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-274 | RELEASE RECONCILIATION (R-05 F15, F31, F38, F41): written counting rule for every public count; generated diff between releases; impact list when an assumption changes (check 50.7% and 40.8% food shares against P10); manifest adds crop model, area, mission basis, mass and power basis, tests written vs run, reviewers, known mismatches; also (question ledger review, P129): list every included document in the release (about 290 report pages, recipe book, meal plans, register [...]",
+   "closest_open_items": {
+    "OI-271": "OI-271 CHECKER FAULT INJECTION (R-05 F30, F43): attack our release gate, drawing checker, claims check, hold checker and language checker with missing files, bad hashes, right hash on the wrong file, stale manifest, duplicate run as replicate, omitted value, failed-then-passed retest, unauthorized s",
+    "OI-282": "OI-282 REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions Claude Open (quest",
+    "OI-318": "OI-318 EVIDENCE INDEX CONTENT HASHES (after blind review P105): 379 evidence IDs (drawing sheets, holds, public claims, hazard groups, occupancy holds) carry the placeholder 'present' instead of a hash of their content, so a change to one never makes the answers citing it STALE; hash each from its s"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P134-004"
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="index,follow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-295</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-295 report: every included document is now listed in the release and reachable from the home page (OI-274 part)</h1>
+<p>AI safety gate not passed; human review required (DR-25). Written by Claude [CL], 2026-12-05.</p>
+<ul>
+<li><strong>Frozen before running:</strong> the preregistration and the document checks (FROZEN_HASHES_E295.txt: prereg 6a030c5e, release_docs.py 2fa4b0f7).</li>
+<li><strong>Amendment A1:</strong> made after the prediction run and before any fix or decision run (prereg 02aa9120, release_docs_A1.py 66c73ee5).</li>
+</ul>
+<p><strong>Verdict: PASS.</strong> The release gate now lists all 442 included documents in release.json with size and sha256. A crawl from the home page reaches every one, and both controls failed as required.</p>
+<h2>In plain words</h2>
+<ul>
+<li><strong>Before.</strong> The release record named only two files: the drawing package and the catalog.</li>
+<li>14 report pages had no link anywhere on the site: 2 decision records, 3 review registers, 5 test-procedure versions, the hazard addendum, 2 validation registers and the human safety packet.</li>
+<li>73 superseded files sat behind a folder link. The live site cannot show a folder, so the link failed when fetched.</li>
+<li><strong>Now.</strong> The release record lists every page, report, file and data file with its fingerprint.</li>
+<li>The site map gained an "Other reports and registers" section.</li>
+<li>The superseded folder has its own index page.</li>
+<li>The release gate fails if any document is ever unlisted or unreachable again.</li>
+<li><strong>One more fix.</strong> The site map said its report list held decision records, registers and test procedures, but it listed only experiment reports. That sentence is struck through and corrected.</li>
+</ul>
+<h2>Instrument</h2>
+<p>tools/release_docs.py, called by tools/release_gate.py on every build, runs two checks:
+- <strong>D1:</strong> every included document is listed in release.json with path, size and sha256, matched exactly both ways. verify_manifest re-checks the fingerprints later.
+- <strong>D2:</strong> a crawl from index.html along every internal link reaches every included document.</p>
+<p>"Included" means every file served from site/ except the machine files (robots.txt, sitemap.xml, _headers, _redirects, release.json) and page assets (CSS, scripts, fonts, images).</p>
+<h2>Amendment A1</h2>
+<ul>
+<li><strong>The flaw.</strong> The frozen crawler counted a link to a folder as reaching every file in it. Netlify serves no folder listings: the live files/superseded/ URL failed when fetched.</li>
+<li><strong>The change.</strong> A1 counts a folder link as reaching only the folder's index.html. That makes the check stricter.</li>
+<li><strong>Prediction run.</strong> It used the original rule and found the 14 unlinked report pages. The prediction named 10 of them; it missed DR-84, DR-85, R-01, R-03, R-04 and TP-V7, and wrongly expected R-05-loop and TP-V5 to be unlinked.</li>
+<li><strong>After A1.</strong> 73 superseded files were added to the unreached list.</li>
+</ul>
+<h2>Decision rule (preregistered)</h2>
+<p><strong>Yes for Q-1225</strong> if, after the fixes, the gate passes D1 and D2 on the built site and both controls fail as required.</p>
+<h2>Controls</h2>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Required</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1: orphan page added, linked nowhere</td>
+<td>D2 fails and names it</td>
+<td>"orphan_e295.html is not reachable". Pass</td>
+</tr>
+<tr>
+<td>C2: a listed file changed after the manifest was written</td>
+<td>D1 fails</td>
+<td>"Master_validation_register_v1.csv changed since the manifest was written". Pass</td>
+</tr>
+</tbody>
+</table>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Unreached</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before fixes, original rule</td>
+<td>14 report pages</td>
+<td></td>
+</tr>
+<tr>
+<td>Before fixes, A1 rule</td>
+<td>87</td>
+<td>14 report pages and 73 superseded files</td>
+</tr>
+<tr>
+<td>After fixes (decision run)</td>
+<td>0</td>
+<td>442 documents listed</td>
+</tr>
+</tbody>
+</table>
+<p>The 442 documents are:
+- 266 report pages;
+- 87 files, the superseded ones included;
+- 52 drawing sheet PDFs;
+- 26 top-level pages;
+- 11 data files.</p>
+<h2>Limits (reported, not deciding)</h2>
+<ul>
+<li><strong>Repository only.</strong> D1 and D2 run on the built site in the repository. Whether the public deploy matches it is still checked only by hand (Q-1718, OI-274).</li>
+<li><strong>Images not listed.</strong> Images are treated as parts of the pages that show them, so they are not listed one by one.</li>
+<li><strong>OI-274 is not closed.</strong> This addresses its document-list part only. Still open:</li>
+<li>a written counting rule for every public count;</li>
+<li>a generated diff between releases;</li>
+<li>an impact list when an assumption changes;</li>
+<li>manifest fields for crop model, area and mission basis.</li>
+<li><strong>Maturity 1.</strong> One desk build.</li>
+</ul>
+<h2>Effect on records</h2>
+<ul>
+<li><strong>Q-1225</strong> ("Are all included documents identified?") can be re-answered Yes.</li>
+<li><strong>OI-274:</strong> the document-list part is done; the rest stays open.</li>
+</ul>
+<h2>Note (same day)</h2>
+<ul>
+<li><strong>Glossary.</strong> Linking the 14 pages exposed a new prefix, MVR- (master validation register pages). The glossary check (E-293) flagged it, it was defined, and the check passes.</li>
+<li><strong>Not yet in the gate.</strong> The glossary check is not part of the release gate, so a new abbreviation is caught only when I run it. Adding it to the gate is a candidate for the rest of OI-274.</li>
+</ul>
+<h2>Addendum A2 (same day, after blind review P134): the repository copy held six files the build did not</h2>
+<ul>
+<li><strong>What the reviewers found.</strong> Both blind reviewers found six superseded drawing packages (Rev BL to Rev BQ) in the repository's site folder that were missing from the build folder. So they were not in release.json and not linked. The gate had checked only the build folder. My Yes on Q-1225 was therefore wrong for the repository, and it was sent back.</li>
+<li><strong>Fix: the files.</strong> Nothing was deleted. The six files were copied back into the build, so the superseded index now lists all 79 superseded files. release.json now lists 449 documents: the six restored files and this report page itself were added.</li>
+<li><strong>Fix: the publish step.</strong> The site sync now lists any file in the repository that the build lacks, and runs the manifest check (verify_manifest) on the repository copy itself. It reads PASS.</li>
+<li><strong>Still unknown.</strong> Why the build folder lost these six files.</li>
+</ul></body></html>

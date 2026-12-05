@@ -1926,6 +1926,45 @@
    },
    "carried_from": "2026-12-05-RevEA-E-292",
    "carried_on": "2026-12-05"
+  },
+  {
+   "qid": "Q-1225",
+   "answer": "Yes",
+   "basis": "The release record (site/release.json) lists every included document (449: report pages, files including all 79 superseded ones, drawing sheet PDFs, pages and data files) with size and sha256, under a written rule that excludes only machine files and page assets. The release gate fails the build if any served document is unlisted or cannot be reached by links from the home page, and since blind review P134 the site sync runs the same check on the repository copy and lists any file the build lacks (E-295, addendum A2). The six superseded Rev BL to BQ packages P134 found unlisted were restored to the build and are now listed and linked. Scope: the repository; the public deploy match is Q-1718. [Changed from No after E-295; re-answered after P134.]",
+   "evidence": [
+    "E-295",
+    "site/release.json",
+    "tools/release_gate.py",
+    "tools/release_docs.py",
+    "site/sitemap.html",
+    "site/files/superseded/index.html",
+    "question-ledger/projects/mars-to-table/evidence/E295/sync_site_E295.py"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "reopen_if": "If a document served from the site or the repository's site folder is missing from release.json or cannot be reached by links from the home page.",
+   "release": "2026-12-05-RevEA-E-295",
+   "answered_by": "Claude (answering)",
+   "date": "2026-12-05",
+   "evidence_hashes": {
+    "E-295": "bbc838935bb6b573",
+    "tools/release_gate.py": "b8c3f7166b2ce815",
+    "tools/release_docs.py": "66c73ee54e6e6061",
+    "question-ledger/projects/mars-to-table/evidence/E295/sync_site_E295.py": "b048b2043efd6149"
+   },
+   "fact_values": {},
+   "review": {
+    "reviewer": "Automated blind review, two models (opus + sonnet)",
+    "verdict": "agree",
+    "reason": "I checked it independently. release.json lists 449 documents with size and sha256, and every hash matches. All 79 superseded files, including Rev BL to BQ, are listed and linked from the superseded index. A crawl from index.html reaches every included file. The release gate calls RD.check, and the sync script runs verify_manifest on the repository copy. The only differences are the 3 answer files taken out of the reviewers' copy, and the font licence files, which the written rule excludes as page assets. The scope is limited to the repository, and E2 (one desk analysis) is the right maturity. | I recomputed the included-file set with the stated rule: 449 documents, sizes and sha256 all match, the six Rev BL to BQ packages are listed, and the 79 superseded files plus the index make 80. The three files absent from the reviewer copy are the answer-bearing files the reviewer copy leaves out. Scope is stated as the repository.",
+    "date": "2026-12-05",
+    "packet": "P135",
+    "models": [
+     "opus",
+     "sonnet"
+    ],
+    "answer_hash": "67adff68130375b2"
+   }
   }
  ]
 }
