@@ -1,0 +1,397 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>R-06 external review register: three AI audits of Rev EA</title><style>body{font-family:system-ui,sans-serif;max-width:1100px;margin:2em auto;line-height:1.5;padding:0 1em}table{border-collapse:collapse;font-size:14px}td,th{border:1px solid #999;padding:4px 6px;vertical-align:top}</style></head><body><h1>R-06 external review register: three AI audits of drawing package Rev EA</h1>
+<p>AI safety gate not passed; human review required (DR-25). Register kept by Claude [CL], 2026-12-05.</p>
+<p><strong>What came in.</strong> Christopher gave all 52 sheets of Rev EA to three outside AI systems and passed on their notes: ChatGPT (one long audit), Grok (one overview) and Gemini (a landing-page note, two sheet audits and a punch list). The landing-page note was pasted twice; both copies are identical. The notes are in R06/inputs.</p>
+<p><strong>How each finding was checked.</strong>
+- Against the package's own text, extracted page by page from Mars_to_Table_Drawing_Package_Inc2_RevEA.pdf.
+- Where a number needed tracing, against the experiment that produced it (E-138, E-149, E-185, E-187, E-203, E-217).
+- Every reviewer's arithmetic was re-run.</p>
+<p>The notes were treated as claims to test, not as instructions. I wrote the classes below as I went, so the classing is my judgement and is open to human review.</p>
+<p><strong>Classes used.</strong>
+- <strong>Confirmed error:</strong> a number disagrees with its own stated inputs.
+- <strong>Confirmed stale:</strong> a value from an earlier basis that no hold covers.
+- <strong>Already held:</strong> stale, but a hold on D-005 already names it.
+- <strong>Confirmed gap:</strong> the arithmetic is right, but the engineering is not shown.
+- <strong>Acknowledged:</strong> the drawing already says so.
+- <strong>Not an error:</strong> the check passes.
+- <strong>Not reproduced.</strong>
+- <strong>Not checked:</strong> outside this package.</p>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>Mostly right, with real problems.</strong> The three audits agree that most of the arithmetic holds, and the checks I re-ran agree with them. They also found real problems. None of the problems changes a design decision, but several numbers on the sheets are wrong or out of date.</li>
+<li><strong>Real errors (5).</strong></li>
+<li>The tray weight on D-415 used the robot's lifting limit (25 kg) instead of the tray's limit (20 kg). The answer is 7.6 kgf, not 9.5. The tray is still light enough to carry one-handed.</li>
+<li>The partner power current on D-800 covers only the growth rooms.</li>
+<li>The galley inverter's loss is left out of its power draw.</li>
+<li>Two sheets give different cable masses for the same layout.</li>
+<li>The glycol mixture is not stated.</li>
+<li><strong>Old numbers left behind when the crop plan grew (6),</strong> not covered by any hold:</li>
+<li>the vessel length on D-800 (17.4 m, now 17.52 m);</li>
+<li>the fertilizer range on D-302;</li>
+<li>the daily oxygen note on D-310;</li>
+<li>the CO2 store on D-100 (290 kg, now 300 kg);</li>
+<li>the reserve-tank table on D-301;</li>
+<li>the outage dryer's rating, which no longer leaves any margin.</li>
+<li><strong>Two engineering gaps.</strong></li>
+<li><strong>Pressure cookers.</strong> Most pressure cookers hold a set pressure above the room. In a 56.5 kPa cabin, a stock cooker would reach about 106 to 115 degC, not the 170 kPa absolute the galley assumes, unless it is rated for about 114 kPa above the room. Nothing checks this yet.</li>
+<li><strong>Long meals.</strong> They take the commons below the 127 mmHg oxygen floor for up to 2 hours. The drawing says so, but nobody has set how long is allowed or why.</li>
+<li><strong>Not problems.</strong> Several reported problems are not problems: the "unexplained" 15.3 kW on D-409 is harvest and fans, and the reserve tank does meet its 7-day rule on the corrected basis. Gemini's "blank pages 42 to 52" could not be reproduced; every page carries its text.</li>
+<li><strong>Open items.</strong> The fixes go into one correction package for the next drawing revision (OI-335). The two gaps get their own open items (OI-336, OI-337).</li>
+<li><strong>Scores not adopted.</strong> The reviewers' percentage scores (about 88% to 95% for mathematics, 0% for physical validation) are their opinions. I have not adopted them.</li>
+</ul>
+<h2>Findings</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>From</th>
+<th>Sheet</th>
+<th>Finding</th>
+<th>Check</th>
+<th>Class</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R06-01</td>
+<td>ChatGPT, Gemini</td>
+<td>D-415 (D-414)</td>
+<td>"Heaviest loaded tray" 9.5 kgf, but trays carry 20 kg at most</td>
+<td>E-149 took the gantry payload (GHR-Gn, 25 kg): 25 x 3.71 / 9.81 = 9.46. A 20 kg tray is 7.6 kgf. The pass (at most 10 kgf) still holds</td>
+<td>Confirmed error</td>
+<td>OI-335; E-149's line "25 kg tray = 9.5 kgf" is corrected here</td>
+</tr>
+<tr>
+<td>R06-02</td>
+<td>Gemini</td>
+<td>D-206 vs D-205</td>
+<td>Chosen layout C: 1,176.7 kg aluminium on D-206; 1,214.6 kg in the D-205 schedule</td>
+<td>D-206 is the E-151 layout comparison; D-205 is the later schedule (E-156 to E-160). They differ by 37.9 kg (3%) with no note</td>
+<td>Confirmed error (unreconciled)</td>
+<td>OI-335: label D-206 as the E-151 basis, or update it</td>
+</tr>
+<tr>
+<td>R06-03</td>
+<td>Gemini</td>
+<td>D-512</td>
+<td>Inverter loss "about 5%" is not in the power figures</td>
+<td>The 13.5 kW managed peak is on the ac side, so the dc draw is about 14.2 kW. Small against the PNL-C1 section ratings</td>
+<td>Confirmed error (minor)</td>
+<td>OI-335: add a loss column, carry the dc peak</td>
+</tr>
+<tr>
+<td>R06-04</td>
+<td>Gemini</td>
+<td>D-301 vs D-610</td>
+<td>Water make-up 168.7 kg/d vs about 173 kg/d (IR-13)</td>
+<td>D-301 is on the earlier crop basis; D-610 is on E-217</td>
+<td>Already held (HOLD 154)</td>
+<td>Re-size under HOLD 154</td>
+</tr>
+<tr>
+<td>R06-05</td>
+<td>Gemini</td>
+<td>D-301, D-511</td>
+<td>Galley takes 109 kg/d and returns 99 L/d</td>
+<td>The difference is water leaving in food and cooking vapour; not stated on the sheet</td>
+<td>Not an error (clarity)</td>
+<td>OI-335: state the difference</td>
+</tr>
+<tr>
+<td>R06-06</td>
+<td>Gemini</td>
+<td>D-100, D-200, D-300, D-310</td>
+<td>Module tables on 339.9 m2 / 118.2 kW, not 355 m2 / 127.1 kW</td>
+<td>D-005 lists HOLD 151 to 159, and D-100 Note 4 says so</td>
+<td>Already held</td>
+<td>Re-size under HOLD 151 to 159</td>
+</tr>
+<tr>
+<td>R06-07</td>
+<td>Gemini</td>
+<td>D-100, D-200</td>
+<td>297.5, 316.7 and 283.4 kW all appear</td>
+<td>316.7 = every room lit; 297.5 = staggered lights (DR-82); 283.4 = Rev DZ design. Three stated bases, mixed during the re-size</td>
+<td>Not an error (held under HOLD 151)</td>
+<td>Re-size</td>
+</tr>
+<tr>
+<td>R06-08</td>
+<td>Gemini</td>
+<td>D-407</td>
+<td>Chamber cylinder 13.6 m vs room 13.67 m</td>
+<td>Stated on the sheet as HOLD 160</td>
+<td>Already held</td>
+<td>HOLD 160</td>
+</tr>
+<tr>
+<td>R06-09</td>
+<td>Gemini</td>
+<td>D-800</td>
+<td>"A whole 17.4 m vessel"</td>
+<td>17.4 m is the pre-DR-88 length; D-400 gives 17.52 m (13.67 + 2 x 1.925). Not in any hold. The conclusion (too long for the standard volume) is unchanged</td>
+<td>Confirmed stale</td>
+<td>OI-335</td>
+</tr>
+<tr>
+<td>R06-10</td>
+<td>Gemini</td>
+<td>D-300, D-302, D-501</td>
+<td>Dry residue 6.9, 6.91 and 6.88 kg/d</td>
+<td>Rounding, plus the residue loop not yet re-sized</td>
+<td>Already held (HOLD 158)</td>
+<td>HOLD 158</td>
+</tr>
+<tr>
+<td>R06-11</td>
+<td>Gemini</td>
+<td>D-302 vs D-610</td>
+<td>Fertilizer 0.76 to 1.51 t vs 1.1 to 2.2 t (IR-14, E-217)</td>
+<td>D-302 is on the earlier basis; the HOLD 151 to 159 list does not name D-302</td>
+<td>Confirmed stale</td>
+<td>OI-335</td>
+</tr>
+<tr>
+<td>R06-12</td>
+<td>Gemini</td>
+<td>D-310 vs D-100, D-610</td>
+<td>D-310 Note 2 says the crop O2 surplus is removed at the habitat; D-100 and D-610 say the food system is about 4.7 kg/d short</td>
+<td>D-310's note predates the E-193 correction (Rev DJ). Both are true over different periods (light-period surplus, daily deficit), but D-310 does not say so</td>
+<td>Confirmed stale (framing)</td>
+<td>OI-335: cross-reference IR-01 and IR-10</td>
+</tr>
+<tr>
+<td>R06-13</td>
+<td>Gemini</td>
+<td>D-100, D-401, D-610</td>
+<td>CO2 store 290, 270 and 300 kg</td>
+<td>D-100's 290 kg = E-190 (20.3 kg/d); D-610's 300 kg = E-217 (21.4 kg/d), so D-100 is stale and not held. D-401's 270 kg is the Moon CO2 buffer (E-089), a different tank</td>
+<td>D-100: confirmed stale. D-401: not an error</td>
+<td>OI-335: D-100 to 300 kg; name the Moon buffer distinctly</td>
+</tr>
+<tr>
+<td>R06-14</td>
+<td>Gemini</td>
+<td>D-205, D-301, D-700</td>
+<td>Reserve water (about 0.73 t) and connectors (about 6.4 t ESM) not shown in the mass total</td>
+<td>D-301 says so</td>
+<td>Acknowledged</td>
+<td>OI-270 (mass roll-up)</td>
+</tr>
+<tr>
+<td>R06-15</td>
+<td>Gemini, ChatGPT</td>
+<td>D-600, D-612</td>
+<td>Most safety functions "specified", not calculated; Case B set points held</td>
+<td>The evidence column states it; HOLD 145</td>
+<td>Acknowledged</td>
+<td>Human review (DR-25)</td>
+</tr>
+<tr>
+<td>R06-16</td>
+<td>ChatGPT</td>
+<td>D-301</td>
+<td>Reserve tank: 560 L usable (595 to 35 L), but the table says 0.66 m3 for 7 days</td>
+<td>The table's "7 d reserve 0.66 m3" and "0.70 m3 lasts 179 h" are E-185 values, which E-187 corrected: the galley branch shuts, so the reserve serves only the growth rooms, and 560 L lasts 9.4 days at 98% recovery. The 179 h used the gross 700 L. The tank meets the 7-day rule; at 90% recovery it lasts about 2 days (HOLD 36)</td>
+<td>Confirmed stale table (requirement met)</td>
+<td>OI-335: replace the table with E-187 values</td>
+</tr>
+<tr>
+<td>R06-17</td>
+<td>ChatGPT</td>
+<td>D-800</td>
+<td>Partner feed 120 V, 2,232 A = 267.8 kW, growth rooms only</td>
+<td>Full food system average 272.7 kW = 2,273 A; peak 316.7 kW = 2,639 A; with harvest cells 2,723 A. The basis is not stated</td>
+<td>Confirmed error (basis)</td>
+<td>OI-335: state the basis; size on the peak</td>
+</tr>
+<tr>
+<td>R06-18</td>
+<td>ChatGPT</td>
+<td>D-501</td>
+<td>Outage dryer rated about 61 kg/d; about 69 kg/d wet less 6.88 dry = 62.1 kg/d</td>
+<td>The rating is E-203's 61.2 kg/d on the earlier residue basis, with no margin. On Rev DZ residue it falls 1 to 2% short</td>
+<td>Confirmed stale (no margin)</td>
+<td>OI-335 and HOLD 158: re-rate with margin; HOLD 149 to include the moisture balance</td>
+</tr>
+<tr>
+<td>R06-19</td>
+<td>ChatGPT</td>
+<td>D-510</td>
+<td>Pressure cookers at 170 kPa absolute mean 113.5 kPa above a 56.5 kPa cabin</td>
+<td>The physics is right. HOLD 123 covers only cooking time. Ordinary cookers regulate gauge pressure. A cooker rated, say, 70 kPa above the room would reach about 126 kPa absolute (about 106 degC) in the cabin, not 170 (about 115 degC). Rating, valve and lid at the cabin difference are not shown. The gauge-regulation point is my addition [CL]</td>
+<td>Confirmed gap</td>
+<td>New OI-336</td>
+</tr>
+<tr>
+<td>R06-20</td>
+<td>ChatGPT</td>
+<td>D-612</td>
+<td>Long meals take the commons to about 126 mmHg for up to 2 h, below the 127 mmHg floor</td>
+<td>The drawing states the excursion, but no allowed duration or medical basis is set</td>
+<td>Acknowledged, not justified</td>
+<td>New OI-337 (human and medical review)</td>
+</tr>
+<tr>
+<td>R06-21</td>
+<td>ChatGPT</td>
+<td>D-612</td>
+<td>Alarms exactly one sensor error from normal</td>
+<td>Meets the stated rule (at least one error). The reviewer asks for repeatability and hysteresis allowance</td>
+<td>Not an error (suggestion)</td>
+<td>Noted for HOLD 145 and human review</td>
+</tr>
+<tr>
+<td>R06-22</td>
+<td>ChatGPT</td>
+<td>D-409</td>
+<td>Site load 388.6 kW; 272.7 + 100.6 = 373.3 leaves 15.3 kW unexplained</td>
+<td>E-138: 272.7 + 7.7 harvest + 100.6 chillers + 7.5 fans = 388.6. The sheet does not itemize it</td>
+<td>Not an error (clarity)</td>
+<td>OI-335: itemize</td>
+</tr>
+<tr>
+<td>R06-23</td>
+<td>ChatGPT</td>
+<td>D-331</td>
+<td>Glycol mixture not stated; 50.4 kW / (1.44 kg/s x 10 K) implies cp 3.50</td>
+<td>Consistent with a glycol/water mix of roughly 40 to 50%, but the concentration is not given</td>
+<td>Confirmed gap (specification)</td>
+<td>OI-335</td>
+</tr>
+<tr>
+<td>R06-24</td>
+<td>Gemini</td>
+<td>D-800</td>
+<td>Shell thickness ratio 1.00 for both cases</td>
+<td>Gemini itself concludes the shell is sized to Case B. The ratio is relative to that shell</td>
+<td>Not an error</td>
+<td>None</td>
+</tr>
+<tr>
+<td>R06-25</td>
+<td>Gemini</td>
+<td>Pages 42 to 52</td>
+<td>"Blank page markers" in the PDF</td>
+<td>All 52 pages carry text (12 to 25 kB each by pdftotext). Gemini later audited them from a separate upload</td>
+<td>Not reproduced</td>
+<td>None (reader issue)</td>
+</tr>
+<tr>
+<td>R06-26</td>
+<td>Grok</td>
+<td>All</td>
+<td>"No fundamental physics or arithmetic errors"</td>
+<td>Contradicted by R06-01, 02, 17 (small, real)</td>
+<td>Not adopted</td>
+<td>None</td>
+</tr>
+<tr>
+<td>R06-27</td>
+<td>Grok</td>
+<td>D-501</td>
+<td>Methane yield 0.18 m3/kg is low (conservative)</td>
+<td>Opinion consistent with the stated range</td>
+<td>Noted</td>
+<td>None</td>
+</tr>
+<tr>
+<td>R06-28</td>
+<td>ChatGPT</td>
+<td>D-501, D-611, D-405, D-407</td>
+<td>Emissions proof beyond 850 degC / 2 s; assembly-level fire tests; gravity scaling as approximations; geotechnical check</td>
+<td>Already held (HOLD 149, TP-01 to TP-11, D-405 notes, HOLD 116)</td>
+<td>Already held</td>
+<td>None</td>
+</tr>
+<tr>
+<td>R06-29</td>
+<td>ChatGPT</td>
+<td>All</td>
+<td>Every important number should carry inputs, units, equation, source, uncertainty and verification status</td>
+<td>Same direction as OI-314 (value-level ties) and OI-334</td>
+<td>Noted</td>
+<td>OI-314, OI-334</td>
+</tr>
+<tr>
+<td>R06-30</td>
+<td>Gemini</td>
+<td>Earlier records</td>
+<td>Claims about earlier model files (recheck_v27.py, a BioSim commit 9a45d55 addFoodMatterArray bug, 300 to 340 kPa cabin pressure)</td>
+<td>Outside this package; not checked against my records here</td>
+<td>Not checked</td>
+<td>None</td>
+</tr>
+<tr>
+<td>R06-31</td>
+<td>Gemini</td>
+<td>Generator</td>
+<td>Asks for plant_model.json and the drawing generator to audit the root causes</td>
+<td>Both are in the private repository. Sharing code with outside services is Christopher's decision</td>
+<td>For Christopher</td>
+<td>Decision</td>
+</tr>
+</tbody>
+</table>
+<h2>Arithmetic the reviewers confirmed, rechecked here</h2>
+<ul>
+<li><strong>Inspired O2.</strong> Case A (423.8 - 47) x 0.34 = 128.1 mmHg; Case B (496.5 - 47) x 0.285 = 128.1 mmHg.</li>
+<li><strong>Crop O2.</strong> 20.30 kg/d CO2 x 32/44 = 14.76 kg/d O2.</li>
+<li><strong>Latent heat.</strong> 2,337 kg/d x 2.45 MJ/kg / 86,400 s = 66.3 kW.</li>
+<li><strong>Galley sum.</strong> Machines total 28.7 kW.</li>
+<li><strong>Chamber bearing pressure.</strong> 73,110 kg x 9.81 / 12 m2 = 59.8 kPa.</li>
+<li><strong>Drum speeds.</strong> At 40% of critical speed: 21.8, 13.4 and 8.9 rpm.</li>
+<li><strong>Escape sets.</strong> 53.8 min and 45.9 min.</li>
+</ul>
+<p>All agree with the sheets within rounding.</p>
+<h2>Result</h2>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Findings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Confirmed error</td>
+<td>5 (R06-01, 02, 03, 17, 23)</td>
+</tr>
+<tr>
+<td>Confirmed stale, not held</td>
+<td>6 (R06-09, 11, 12, 13, 16, 18)</td>
+</tr>
+<tr>
+<td>Confirmed gap</td>
+<td>1 (R06-19)</td>
+</tr>
+<tr>
+<td>Acknowledged, not justified</td>
+<td>1 (R06-20)</td>
+</tr>
+<tr>
+<td>Already held or acknowledged</td>
+<td>7 (R06-04, 06, 08, 10, 14, 15, 28)</td>
+</tr>
+<tr>
+<td>Not an error, noted or not adopted</td>
+<td>8 (R06-05, 07, 21, 22, 24, 26, 27, 29)</td>
+</tr>
+<tr>
+<td>Not reproduced</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Not checked or for Christopher</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>Total: 31 findings.</p>
+<p><strong>Effect on records.</strong>
+- <strong>New open items:</strong>
+  - OI-335: Rev EB correction package, R06-01, 02, 03, 05, 09, 11, 12, 13, 16, 17, 18, 22, 23;
+  - OI-336: pressure cooker rating and regulation at cabin pressure;
+  - OI-337: commons long-meal inspired-O2 excursion.
+- <strong>No design decision changes.</strong> No ledger answer rests on a corrected number.
+- <strong>Consistent answers.</strong> The reserve answers (Q-2462, Q-2555) already use E-201's 9.4 days, which agrees with R06-16.</p></body></html>

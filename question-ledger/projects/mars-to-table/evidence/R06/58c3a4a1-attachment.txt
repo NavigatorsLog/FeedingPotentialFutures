@@ -1,0 +1,62 @@
+Here is the consolidated punch-list of every mathematical discrepancy, unit error, and cross-sheet mismatch identified across the 52-sheet Rev EA drawing set (D-001 through D-800), organized by severity to help prepare Rev EB.
+
+Category 1: Direct Arithmetic & Physics Calculation Errors
+
+These items contain mathematical or unit-conversion inaccuracies that need direct formula corrections in the generator model (plant_model.json).
+
+Sheet(s)	Item / Tag	Stated Value	Correct / Derived Value	Technical Issue & Fix
+D-415	Heaviest loaded tray at Mars gravity	9.5 kgf	7.56 kgf (74.2 N)	A 20 kg max tray (D-411) under Mars gravity (3.71 m/s²) exerts \(20 \times 3.71 = 74.2\text{ N}\). Dividing by standard gravity (\(9.80665\text{ m/s}^2\)) yields 7.56 kgf, not 9.5 kgf.
+D-205 vs. D-206	Total aluminium feeder mass (E-151)	D-205: 1,214.6 kg (1,215 kg)
+D-206: 1,176.7 kg	1,214.6 kg	Summing the 20 individual feeder lines in the D-205 schedule equals 1,214.6 kg. D-206 ("C as drawn") cites 1,176.7 kg—a 37.9 kg discrepancy from an earlier route-length pass.
+D-512	Galley inverter DC input power (INV-GAL-C1)	13.5 kW managed peak
+(0 kW listed for INV-GAL-C1)	14.21 kW DC draw
+(0.71 kW inverter loss)	Note states "Inverter loss about 5% of galley energy," yet INV-GAL-C1 lists 0 kW and PNL-C1 sizing uses 13.5 kW (17.5 kW total with CS-C1 + ML-C1). At 95% efficiency, 13.5 kW AC requires 14.21 kW DC.
+D-301 vs. D-610	Habitat daily water make-up (W-SP-01)	D-301: 168.7 kg/d (60 + 109)
+D-610 (IR-13): 173 kg/d	Align both to 168.7 kg/d (or 173 kg/d)	D-301 sums 59.7 kg/d crop make-up + 109 kg/d galley = 168.7 kg/d (D-300 rounds growth make-up to 60 kg/d). D-610 IR-13 states "about 173 kg/d" without noting the +4.3 kg/d margin or Rev DZ delta.
+D-301 vs. D-610	Galley wastewater return (WW-SP-01)	D-301 Note 5 / D-610 (IR-13): 99 L/d
+D-301 Table / D-511: 109 kg/d (148 L/d gross)	Clarify 109 kg/d in vs. 99 L/d out	D-301 lists 109 kg/d galley water supply (W-C1-01), D-511 Note 1 lists 148 L/d gross water use (including recycled/sanitizing), and WW-SP-01 exports 99 L/d. Explicitly state the 10 L/d evaporative/food retention loss on D-301.
+
+
+Category 2: Un-Propagated Revision Deltas (Rev DZ Crop Expansion)
+
+In Rev DZ (2026-12-01), the growing area expanded from 339.9 m² (118.2 kW avg lighting) to 355 m² (127.1 kW avg lighting, 283.4 kW design load) via DR-87/DR-88. While D-005 logs this under HOLD 151–160, the set currently mixes old and new baselines across sheets:
+
+Sheet(s)	Parameter	Old Baseline (Still Shown)	Rev DZ Baseline	Action Needed for Rev EB
+D-100, D-200, D-300, D-310	Total lit growing area & average lighting power	339.9 m² / 118.2 kW avg (267.8 kW design)	355 m² / 127.1 kW avg (283.4 kW design)	Re-run per-module schedules (G1–G4) in plant_model.json and update module tables (HOLD 151).
+D-100 vs. D-200	Peak system electrical / thermal load	D-100 Note 5: 297.5 kW (staggered)
+D-100 / D-200 Table: 316.7 kW (all lights on)	283.4 kW design (Rev DZ) vs. staggered peak	Reconcile the 297.5 kW staggered peak (E-205) against the new 283.4 kW Rev DZ design figure (D-100 Note 4).
+D-400 vs. D-407	Growth module cylinder length	D-400: 13.7 m (13.67 m on D-001/D-005)
+D-407 (VC-E-01): 13.6 m	13.67 m (or 13.7 m rounded)	Update Earth vacuum chamber VC-E-01 cylinder length from 13.6 m to 13.67 m (HOLD 160) and recalculate shell mass (73.11 t).
+D-400 vs. D-800	Overall growth vessel length	D-400: 17.52 m
+D-800 Note 1: 17.4 m	17.52 m	Update D-800 Note 1 text from "a whole 17.4 m vessel" to 17.52 m (13.67 m + 2 × 1.925 m).
+D-300 / D-302 vs. D-501	Daily dry crop residue (SOL-Gn-01)	D-300: 6.9 kg/d
+D-302: 6.91 kg/d
+D-501: 6.88 kg/d	Re-sized for 355 m² (HOLD 158)	Standardize rounding (6.9 kg/d) on the current baseline, then update all three sheets together when HOLD 158 closes.
+D-302 vs. D-610	Mission fertilizer / nutrient salt mass (500 d)	D-302: 0.76 to 1.51 t (gross) / 0.61 t (net)
+D-610 (IR-14): 1.1 to 2.2 t over 500 d	1.1 to 2.2 t (Rev DZ E-217)	D-610 IR-14 reflects the Rev DZ crop expansion (378–757 kg per 171-day shift × 3 = 1.13–2.27 t), whereas D-302 still shows the pre-Rev DZ 0.76–1.51 t range.
+
+
+Category 3: Cross-Sheet Terminology, Gas Balance & Logic Mismatches
+
+These items are not arithmetic errors per se, but conflicting statements or unclear definitions between sheets that will confuse human reviewers:
+1. Daily Oxygen Balance Framing (D-100 vs. D-310 vs. D-610):
+	• D-310 Note 2 states: "Crop O₂ 14.76 kg/d exceeds crew use 13.4 kg/d by 1.36 kg/d... The surplus leaves in A-Gn-03 to the spine and is removed at ECLSS-HAB."
+	• D-100 Note 9 and D-610 (IR-10) state the system has a net daily deficit of ~4.7 kg/d (up to 9.4 kg/d with one room lost) because TOX-C1 residue oxidation and NIT-C1 nitrification consume more O₂ than the crop surplus.
+	• Fix: Add a cross-reference on D-310 Note 2 clarifying that 14.76 kg/d is gross photosynthetic O₂ before Commons oxidation (TOX-C1/NIT-C1), and that daytime hourly O₂ export (IR-01) coexists with a net 24-hour O₂ import (IR-10).
+2. CO₂ Storage Tank Sizing (D-100 vs. D-401 vs. D-610):
+	• D-100 Diagram: "store about 290 kg usable, 14 d"
+	• D-401 Table: "CO₂ buffer mass: 270 kg" (0.35 m³ liquid volume)
+	• D-610 (IR-08): "store at least 300 kg usable (14 d of crop uptake, 21.4 kg/d, E-217)"
+	• Fix: 21.4 kg/d × 14 d = 299.6 kg (300 kg usable). Update D-100 (290 kg) and D-401 (270 kg) to 300 kg usable (plus heel/ullage) to match Rev DZ (E-217).
+3. Un-charged Mass Items in ESM Roll-Up (D-205 vs. D-301 vs. D-700):
+	• D-205 tracks the system Equivalent System Mass (ESM) total (201.2 t Moon / 209.1 t Mars), yet D-301 Note 5 explicitly notes that the reserve water tank TK-W-RES (~0.6 t water + 131 kg tank = 0.73 t) is "not yet charged to the ESM total," and D-700 Note 5 lists ~6.4 t ESM for the second connector and crossovers (DR-15).
+	• Fix: Add a consolidated ESM reconciliation table on D-005 or D-205 showing whether the 6.4 t connector (D-700) and 0.73 t water reserve (D-301) are included in the 158.8 t (E-128) baseline or need to be added to reach a true total.
+4. Inverter Efficiency & Power Factor Convention (D-512):
+	• D-512 lists 0 kW in the Power (kW) column for INV-GAL-C1 and PNL-GAL-C1 (using that column for load power rather than pass-through rating), which makes it look at first glance as though the inverter has zero power rating or zero loss.
+	• Fix: List pass-through kVA/kW ratings in parentheses (e.g., 0 (15 kW cap)) or add a Loss (kW) column.
+5. Unverified Safety Set Points (D-600 & D-612):
+	• On D-600, 33 of 37 safety functions have Evidence = specified rather than calculated, and D-612 carries HOLD 145 for all Case B (66.2 kPa, 28.5% O₂) alarm and trip set points.
+	• Fix: Run the E-192 sensor-error band derivation for Case B on D-612 and update D-600 evidence tags from specified to calculated wherever trip thresholds are mathematically derived.
+If you'd like to continue preparing Rev EB, I can:
+• Compute the exact Rev DZ scaled numbers (355 m² / 127.1 kW lighting) for G1–G4 to clear HOLD 151–160
+• Derive the Case B (66.2 kPa, 28.5% O₂) alarm and trip set points using the E-192 sensor-error rules to help close HOLD 145

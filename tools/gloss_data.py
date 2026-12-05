@@ -109,6 +109,7 @@ DEF = {
  "WSH":[("wash station", "drawings.html (D-200)")],
  "RSD":[("reseed station", "drawings.html (D-200)")],
  "HV": [("harvest cell (tags such as CTL-HV-Gn)", "E-133")],
+ "GHR":[("gantry harvest robot over the work area (GHR-Gn) [CL inferred from the D-410 label 'gantry']", "D-410, D-414")],
  "SR": [("safety relay (SR-HV-Gn)", "E-133")],
  "STO":[("safe torque off", "std; E-133")],
  "LC": [("light curtain (LC-HV-Gn)", "E-133")],
