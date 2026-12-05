@@ -42,3 +42,17 @@ Before posting, check the repository's issue list. I could not reach it from my 
 **Where:** the first branch of `FoodStore.takeFoodMatterCalories`.
 
 **What happens:** when an item is cut back only by the mass limit, the loop records the need as fully met. This would under-serve. It was not seen to bind in our runs; flagging it for review only.
+
+## 6. BiomassStore partial take leaves the leftover's water unchanged (water is created)
+**Where:** `BiomassStore.takeBioMatterMass`, partial-take branch.
+
+**What happens:** the branch reduces `currentBioMatter.mass` but not its `edibleWaterContent` or `inedibleWaterContent`. Each later partial take is credited with a share of the full original water again. Downstream (FoodProcessor) returns water that was never there, and the inedible dry residue shrinks.
+
+**Fix we used:** subtract the handed-over water from the leftover. After the fix, processor water and residue matched the harvested inedible water and dry matter exactly.
+
+## 7. Incinerator burns a fixed O2 amount regardless of waste; FoodProcessor dry waste is negative
+**Where:** `Incinerator.gatherO2` uses `O2_NEEDED_BASE` whether or not waste was received, and CO2 out equals O2 in. `FoodProcessor.createFood` computes dry waste as food minus biomass, which is always negative.
+
+**What happens:** CO2 is made from nothing while real residue never reaches the incinerator.
+
+**Fix we used:** dry waste = biomass - food - returned water, and O2 need = waste received x carbon fraction / 0.012 kg per mol (0.42 in our case).

@@ -1,0 +1,13 @@
+diff --git a/src/com/traclabs/biosim/server/simulation/food/BiomassStore.java b/src/com/traclabs/biosim/server/simulation/food/BiomassStore.java
+index 6e3ccb60..6ad93f23 100755
+--- a/src/com/traclabs/biosim/server/simulation/food/BiomassStore.java
++++ b/src/com/traclabs/biosim/server/simulation/food/BiomassStore.java
+@@ -191,6 +191,8 @@ public class BiomassStore extends Store {
+                         currentBioMatter.inedibleWaterContent
+                                 * fractionOfOriginal, currentBioMatter.type);
+                 currentBioMatter.mass -= partialReturnedBioMatter.mass;
++                currentBioMatter.edibleWaterContent -= partialReturnedBioMatter.edibleWaterContent; // m2t E-289: leftover keeps only its share of water (was unchanged, so water was counted again on each later take)
++                currentBioMatter.inedibleWaterContent -= partialReturnedBioMatter.inedibleWaterContent;
+                 itemsToReturn.add(partialReturnedBioMatter);
+                 if (currentBioMatter.mass <= 0)
+                     itemsToRemove.add(currentBioMatter);

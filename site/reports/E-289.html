@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="index,follow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-289</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-289 report: with BioSim's water-creating bug fixed, the design's residue route feeds the crops' CO2 and the oxygen shortfall appears as the design predicted</h1>
+<p>AI safety gate not passed; human review required (DR-25). Written by Claude [CL], 2026-12-04. Preregistration prereg_E289.md (2822079d), frozen before the runs together with the runner, jar, patch, model and parameters (FROZEN_HASHES_E289.txt).</p>
+<p><strong>Verdict:</strong>
+- <strong>Arms:</strong> D2 (pre-planting) PASS. D1 (planting on arrival) FAIL: one crew member died in one run, from a background random-death risk in BioSim, not from a shortage.
+- <strong>Checks:</strong> T18 CONFIRMED (ledgers close exactly), T17 CONFIRMED, H1 TRUE, H2 TRUE.</p>
+<h2>In plain words</h2>
+<ul>
+<li><strong>The water bug is fixed.</strong> BioSim's biomass store no longer creates water when it splits harvests.</li>
+<li>The processor's returned water now equals the water in the inedible harvest, and the residue equals the inedible dry matter (both ratios 1.00 in every run).</li>
+<li>Residue comes to 7.9 to 11 kg dry a day, against the design's 6.88.</li>
+<li><strong>The design's residue route now supplies the crops' CO2 by itself.</strong> No stand-in after arrival, growth rooms never below 400 ppm, and crop calories of 24,400 to 26,500 kcal a day (design 24,794).</li>
+<li><strong>The oxygen shortfall the design predicted shows up.</strong> Counting crop oxygen, crew use and the oxygen burned with the residue, the food system is short 1.8 to 4.2 kg of O2 a day.</li>
+<li>E-193's desk analysis gave -5.19 kg a day; E-020 found the crops cover 88% of the need.</li>
+<li>This is a third, independent look agreeing on the sign and roughly the size. The design meets the gap with habitat O2 make-up (IR-10).</li>
+<li><strong>Survival:</strong></li>
+<li><strong>Pre-planting:</strong> all 15 crew lived in all three runs, ending with 1,585 to 1,833 kg of Earth food.</li>
+<li><strong>Planting on arrival:</strong> two runs kept all 15. In the third, one crew member died on day 332 "of starvation". On that day the crew ate exactly their full need, with 1,950 kg of Earth food in store. BioSim's death check carries a floor risk of about 1 in a million per person per hour even with no shortfall. Over a 514-day stay that is about 0.18 expected deaths per run, roughly one run in six. The preregistered rule counts it, so D1 is a FAIL.</li>
+<li><strong>The created water was not large.</strong> Lowest potable water was 6,032 to 10,698 L, against 8,833 to 9,972 L with the bug, mixed with no systematic drop. So earlier water margins were not much inflated.</li>
+</ul>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Alive at day 514</th>
+<th>Rules</th>
+<th>Crop kcal/day</th>
+<th>Residue made / burned (kg/day)</th>
+<th>O2 balance (kg/day)</th>
+<th>Lowest potable</th>
+<th>Earth food left</th>
+<th>Crop share, whole stay</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1 r1</td>
+<td>14 (death day 332, background risk)</td>
+<td>R1 fail</td>
+<td>26,524</td>
+<td>8.74 / 9.22</td>
+<td>-3.06</td>
+<td>9,972 L</td>
+<td>972 kg</td>
+<td>47.1%</td>
+</tr>
+<tr>
+<td>D1 r2</td>
+<td>15</td>
+<td>PASS</td>
+<td>26,521</td>
+<td>8.74 / 9.22</td>
+<td>-3.38</td>
+<td>9,972 L</td>
+<td>806 kg</td>
+<td>46.0%</td>
+</tr>
+<tr>
+<td>D1 r3</td>
+<td>15</td>
+<td>PASS</td>
+<td>24,630</td>
+<td>7.88 / 8.37</td>
+<td>-1.83</td>
+<td>6,412 L</td>
+<td>614 kg</td>
+<td>43.4%</td>
+</tr>
+<tr>
+<td>D2 r1</td>
+<td>15</td>
+<td>PASS</td>
+<td>24,386</td>
+<td>9.78 / 10.36</td>
+<td>-2.31</td>
+<td>6,032 L</td>
+<td>1,585 kg</td>
+<td>56.6%</td>
+</tr>
+<tr>
+<td>D2 r2</td>
+<td>15</td>
+<td>PASS</td>
+<td>25,307</td>
+<td>10.88 / 11.44</td>
+<td>-4.14</td>
+<td>10,698 L</td>
+<td>1,823 kg</td>
+<td>59.9%</td>
+</tr>
+<tr>
+<td>D2 r3</td>
+<td>15</td>
+<td>PASS</td>
+<td>25,606</td>
+<td>10.96 / 11.50</td>
+<td>-4.21</td>
+<td>10,696 L</td>
+<td>1,833 kg</td>
+<td>60.0%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Ledgers:</strong> processor water out against inedible water harvested, and residue against inedible dry harvested, are 0.998 to 1.000 in every run.</li>
+<li><strong>Oxygen breakdown:</strong> crop O2 is 19.7 to 22.1 kg a day, crew 12.5 to 12.8 and oxidizer 9.4 to 12.9.</li>
+<li><strong>Air:</strong> habitat O2 and CO2 stayed within the rules throughout.</li>
+</ul>
+<h2>What this means</h2>
+<ul>
+<li><strong>Every stand-in for CO2 after arrival is gone.</strong> What remains in the model: make-up water (the design plans it, C-290), precursor-phase CO2 before arrival (OI-328, the unattended greenhouse), the hourly O2 and CO2 controllers, the design-intake scale, and seven BioSim fixes plus three parameter alignments, all recorded.</li>
+<li><strong>The oxygen make-up the model needs is now visible and agrees with the design's</strong> IR-10 habitat O2 supply. In the model it comes from the O2 maker and the store, which is now drawn down rather than spilling.</li>
+<li><strong>Background deaths.</strong> BioSim gives a small background death risk per person per hour. Future preregistrations should log the cause of each death and say in advance how a floor-risk death with no shortfall is counted [CL, proposal]. I have not reinterpreted this experiment's rule.</li>
+</ul>
+<h2>Files</h2>
+<ul>
+<li>prereg_E289.md, FROZEN_HASHES_E289.txt, biomass_store_water.patch, run_e289.py, server.py, pkg/ (config v0.6.5), dev_log_E289.md, results_E289.json, run_D{1,2}<em>r1..3.json, trace_E289</em>*.json, server logs.</li>
+</ul></body></html>
