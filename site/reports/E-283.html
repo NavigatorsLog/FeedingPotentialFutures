@@ -1,0 +1,138 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="index,follow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-283</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-283 report: CO2 starvation kills BioSim's seedlings, but it is not the main reason the crops fall short</h1>
+<p>AI safety gate not passed; human review required (DR-25). Written by Claude [CL], 2026-12-04. Preregistration prereg_E283.md (4dc8d2b6), frozen before the runs together with the runner, model, parameters and jar (FROZEN_HASHES_E283.txt).</p>
+<p><strong>Verdict: FAIL (R1: crews still starve). Mechanism CONFIRMED (T14). H1 FALSE (crop calories up 10 to 20%, not 50%). H2 FALSE by a hair (shares overlap).</strong></p>
+<h2>In plain words</h2>
+<ul>
+<li><strong>The CO2 shortage was real.</strong> After the CO2 store emptied, the growth rooms dipped below 400 ppm and newly planted crops died in their first day, about 2,000 to 2,400 times per run. Keeping a CO2 supply on (a labelled stand-in for the design's residue CO2 return) cut that to 0 to 140, and the growth room never went below 400 ppm. Completed harvests rose from about 720 to about 880.</li>
+<li><strong>It helped less than I expected.</strong> Crop calories rose from about 7,700 to 8,700 kcal a day to about 9,300 to 9,700. The design expects 24,794. Crews still starved, though about a week to two weeks later (days 360 to 370 against 354 to 358).</li>
+<li><strong>The bigger gap is the yield of each crop cycle.</strong> Per square metre per day, BioSim's crops make 21 to 57% of what the design assumes. The tubers are furthest off (white potato 24%, sweet potato 21%).</li>
+<li><strong>One number cross-checks well.</strong> The stand-in had to supply about 7.4 to 8.5 kg of CO2 a day. E-019's desk estimate of the crop CO2 shortfall was 8.22 kg a day. That is about what the design's residue route must return.</li>
+</ul>
+<h2>Decision rules against outcomes</h2>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>r1</th>
+<th>r2</th>
+<th>r3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T14 age-0 low-CO2 deaths (control 2,065 to 2,437; limit 10% = 206)</td>
+<td>138</td>
+<td>0</td>
+<td>140</td>
+</tr>
+<tr>
+<td>T14 mission hours below 400 ppm (limit 1%)</td>
+<td>0%</td>
+<td>0%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>H1 crop kcal/day, days 200 to 300 (needs at least 13,061)</td>
+<td>9,272</td>
+<td>9,744</td>
+<td>9,262</td>
+</tr>
+<tr>
+<td>H2 whole-stay calorie share (needs above 20.6%)</td>
+<td>20.3%</td>
+<td>21.7%</td>
+<td>20.3%</td>
+</tr>
+<tr>
+<td>First death (control 354 to 358)</td>
+<td>day 370</td>
+<td>day 369</td>
+<td>day 360</td>
+</tr>
+<tr>
+<td>R1 all alive at end</td>
+<td>fail</td>
+<td>fail</td>
+<td>fail</td>
+</tr>
+<tr>
+<td>R2 to R6</td>
+<td>pass</td>
+<td>pass</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>Allowance CO2 during the stay (kg/day)</td>
+<td>8.30</td>
+<td>7.37</td>
+<td>8.49</td>
+</tr>
+</tbody>
+</table>
+<h2>Per crop, run r1 (mature harvests only)</h2>
+<table>
+<thead>
+<tr>
+<th>Crop</th>
+<th>Cycle (days)</th>
+<th>BioSim edible g/m2/day</th>
+<th>Design edible g/m2/day</th>
+<th>BioSim / design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wheat</td>
+<td>62</td>
+<td>12.3</td>
+<td>21.4</td>
+<td>57%</td>
+</tr>
+<tr>
+<td>Dry bean</td>
+<td>85</td>
+<td>5.2</td>
+<td>10.8</td>
+<td>48%</td>
+</tr>
+<tr>
+<td>Peanut</td>
+<td>104</td>
+<td>1.8</td>
+<td>6.0</td>
+<td>30%</td>
+</tr>
+<tr>
+<td>White potato</td>
+<td>132</td>
+<td>24.7</td>
+<td>102.6</td>
+<td>24%</td>
+</tr>
+<tr>
+<td>Sweet potato</td>
+<td>85</td>
+<td>17.4</td>
+<td>82.1</td>
+<td>21%</td>
+</tr>
+</tbody>
+</table>
+<p>Design figures are the P10 calories per day divided by BioSim's calories per kilogram for the crop and by the P10 area.</p>
+<h2>What this means</h2>
+<ul>
+<li><strong>The model is now short in two places,</strong> both visible in the design's own records.</li>
+<li><strong>CO2.</strong> The model discards inedible plant matter instead of returning its carbon. The design-faithful fix is to model the residue route (E-193) so that it returns about 8 kg of CO2 a day.</li>
+<li><strong>Crop yield per cycle.</strong> Either BioSim's crop model (the Modified Energy Cascade, run at BioSim's own light level and day length for each crop) under-predicts, or the design's yield figures are optimistic, or a growing condition differs between the two.</li>
+<li><strong>That second question decides whether the design's 50% grown-food figure holds.</strong> It is the next experiment: compare BioSim's per-crop conditions and yields with the sources behind the design's yields.</li>
+</ul>
+<h2>Maturity</h2>
+<ul>
+<li>One build, three nearly identical runs.</li>
+<li>The mechanism (CO2 starvation kills seedlings) is confirmed in this build.</li>
+<li>The yield gap is a measurement, not yet explained.</li>
+</ul>
+<h2>Files</h2>
+<ul>
+<li>prereg_E283.md, FROZEN_HASHES_E283.txt, run_e283.py, server.py, pkg/ (config v0.6.4, unchanged from E-282), dev_log_E283.md, results_E283.json, run_C_r1..3.json, trace_E283_C_r1..3.json, server logs.</li>
+</ul></body></html>
