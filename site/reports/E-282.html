@@ -1,0 +1,122 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="index,follow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-282</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-282 report: with the Earth food corrected, every crew starves; pre-planting helps but the crops give a third of the design's calories</h1>
+<p>AI safety gate not passed; human review required (DR-25). Written by Claude [CL], 2026-12-04. Preregistration prereg_E282.md (84cf86de), frozen before the runs together with the runner, model, parameters and jar (FROZEN_HASHES_E282.txt).</p>
+<p><strong>Verdict: FAIL (R1 in all six runs: crews starve). H1 TRUE, H4 TRUE (pre-planting is better). H2 FALSE, H3 FALSE (BioSim does not agree with the desk model; neither arm reaches 50%). E-281's PASS is withdrawn as a design result (see Correction).</strong></p>
+<h2>In plain words</h2>
+<ul>
+<li><strong>I found a big error of mine while setting this up.</strong> BioSim counts an Earth food store as wheat, at 3,300 kcal a kilogram. My earlier conversion assumed 1,000. So from E-277 to E-281 the crew had 3.3 times the design's Earth food: 51.8 million kcal instead of 15.70 million. With that fixed, the Earth food runs out around day 313 to 328 of the 514-day stay.</li>
+<li><strong>After that the crew starve.</strong> First deaths come on days 336 to 344 when planting on arrival (A1), and on days 354 to 358 when pre-planting 132 days ahead (A2). No crew reaches the end.</li>
+<li><strong>Pre-planting is better in every run.</strong> It feeds a larger share (18.2 to 20.6% of calories against 14.5 to 17.7%) and pushes the first death back by about two to three weeks.</li>
+<li><strong>BioSim's crops supply far fewer calories than the design expects.</strong> Once harvests are steady they deliver about 7,700 to 10,400 kcal a day, against the design's 24,794. Over the whole stay that is 15 to 21% of what the crew eat, against 42 to 52% in the desk model (E-258).</li>
+<li><strong>BioSim's crew also eat more than the design plans:</strong> about 57,000 to 58,600 kcal a day (about 3,850 each), against the design's 47,000 (3,134 each).</li>
+<li><strong>Oxygen, CO2 and water all stay within the rules in every run.</strong> The only failure is food.</li>
+</ul>
+<h2>Decision rules against outcomes</h2>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>First death</th>
+<th>R1</th>
+<th>R2 to R6</th>
+<th>Calorie share, whole stay</th>
+<th>Calorie share to day 200</th>
+<th>Mass share to day 200</th>
+<th>Earth food gone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1 r1</td>
+<td>day 336</td>
+<td>fail</td>
+<td>pass</td>
+<td>17.7%</td>
+<td>9.8%</td>
+<td>22.9%</td>
+<td>day 314</td>
+</tr>
+<tr>
+<td>A1 r2</td>
+<td>day 344</td>
+<td>fail</td>
+<td>pass</td>
+<td>14.5%</td>
+<td>9.9%</td>
+<td>23.7%</td>
+<td>day 313</td>
+</tr>
+<tr>
+<td>A1 r3</td>
+<td>day 338</td>
+<td>fail</td>
+<td>pass</td>
+<td>15.6%</td>
+<td>10.0%</td>
+<td>23.8%</td>
+<td>day 314</td>
+</tr>
+<tr>
+<td>A2 r1</td>
+<td>day 358</td>
+<td>fail</td>
+<td>pass</td>
+<td>18.2%</td>
+<td>18.2%</td>
+<td>39.9%</td>
+<td>day 324</td>
+</tr>
+<tr>
+<td>A2 r2</td>
+<td>day 354</td>
+<td>fail</td>
+<td>pass</td>
+<td>18.2%</td>
+<td>18.2%</td>
+<td>39.9%</td>
+<td>day 323</td>
+</tr>
+<tr>
+<td>A2 r3</td>
+<td>day 358</td>
+<td>fail</td>
+<td>pass</td>
+<td>20.6%</td>
+<td>20.2%</td>
+<td>41.0%</td>
+<td>day 328</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>H1 (A2 share above A1, no overlap):</strong> TRUE. 18.2 to 20.6% against 14.5 to 17.7%.</li>
+<li><strong>H4 (A2 first death later than every A1 run):</strong> TRUE. Days 354 to 358 against 336 to 344.</li>
+<li><strong>H2 (within 5 points of E-258):</strong> FALSE in both arms, about 25 to 34 points below.</li>
+<li><strong>H3 (A2 above 50%):</strong> FALSE.</li>
+<li><strong>The whole-stay share counts calories eaten while anyone is alive,</strong> so after deaths it stops changing.</li>
+</ul>
+<h2>Correction to earlier results</h2>
+<ul>
+<li><strong>C-271 is wrong.</strong></li>
+<li>BioSim's schema defaults a food store's crop type to WHEAT (etc/schema/simulation/Food.xsd), and BioSim counts WHEAT at 3,300 kcal/kg. The 1,000 kcal/kg figure applies only to food of unknown type, which the loader never makes for a store.</li>
+<li>This also explains OI-90 (b), the "unexplained" low Earth draw.</li>
+<li><strong>E-277 to E-281 ran with 3.3 times the design's Earth food.</strong></li>
+<li>Their survival results, including E-280's 15 of 15 and E-281's all-rules PASS, describe a crew with far more Earth food than planned.</li>
+<li>The mechanism findings still stand, because they do not depend on food: the harvest delivery limit (E-280), and the oxygen shortfall and closed-loop feed (E-281).</li>
+<li>The E-281 PASS stands as a check of the model's air and water loops, not as a design result. Addenda are added to E-280 and E-281.</li>
+<li><strong>The "grown share" I reported from E-275 to E-281 was a share by food mass, not by calories.</strong></li>
+<li>Grown food is wet and low in calories per kilogram (lettuce 180, potato 760 kcal/kg), so the mass share overstated the calorie share by about two times (A2: 40% by mass against 18% by calories to day 200).</li>
+</ul>
+<h2>What is still unexplained</h2>
+<ul>
+<li><strong>Low crop calories.</strong> In A2, 5,296 kg was harvested before arrival, but only 364 kg of food was in the store when the crew arrived, about 7% of harvest mass, with no one eating. That may be BioSim's harvest mass including inedible plant parts and water, or it may be another loss. A food ledger (harvest to biomass store to processor to food store to eaten, by crop and in calories) will tell, as E-279 did for water.</li>
+<li><strong>BioSim's crew intake is about 23% above the design's.</strong> I have not changed it.</li>
+</ul>
+<h2>Maturity</h2>
+<ul>
+<li><strong>The rules are a FAIL</strong> in six runs of one build under two conditions.</li>
+<li><strong>The Earth food correction is a source finding</strong> confirmed by a daily check (16.4 kg = 54,257 kcal on Earth food alone).</li>
+</ul>
+<h2>Files</h2>
+<ul>
+<li>prereg_E282.md, FROZEN_HASHES_E282.txt, run_e282.py, server.py, pkg/ (config v0.6.4), dev_log_E282.md, results_E282.json, run_A1_r1..3.json, run_A2_r1..3.json, trace_E282_*.json, server logs.</li>
+</ul></body></html>

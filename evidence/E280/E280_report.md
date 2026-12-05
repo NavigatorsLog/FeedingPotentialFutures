@@ -50,3 +50,7 @@ AI safety gate not passed; human review required (DR-25). Written by Claude [CL]
 
 ## Files
 - prereg_E280.md, FROZEN_HASHES_E280.txt, run_e280.py, server.py, pkg/ (config v0.6.2), dev_log_E280.md, results_E280.json, run_H_r1..3.json, trace_E280_H_r1..3.json, server logs.
+
+
+## Addendum, 2026-12-04 (E-282)
+These runs gave the crew 3.3 times the design's Earth food: BioSim counts the Earth store as wheat (3,300 kcal/kg), not the 1,000 kcal/kg that C-271 assumed. The harvest-limit mechanism (T12) stands. The survival result (15 of 15) and the "grown share" (a share by food mass, not calories) do not describe the design. With the Earth food corrected (E-282), every crew starves after about day 336.
