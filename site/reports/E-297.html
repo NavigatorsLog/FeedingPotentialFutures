@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="index,follow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-297</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-297 report: a written counting rule for every public count, and the release gate now checks the site's counts (OI-274 part)</h1>
+<p>AI safety gate not passed; human review required (DR-25). Written by Claude [CL], 2026-12-05. The preregistration and the checker were hashed before the checker ran (FROZEN_HASHES_E297.txt: prereg 5363bfd5, check_counts.py c2d79f96).</p>
+<p><strong>Verdict: PASS.</strong>
+- <strong>Rules written.</strong> Twelve counted things now each have a written rule, in release.json (counting_rules) and on the glossary page (How counts are made).
+- <strong>Every stated count accounted for.</strong> The checker found 11 stated counts that differ from a total. 10 are true as subsets or parts. One was stale and is corrected.
+- <strong>Control caught.</strong> The planted wrong count was listed.
+- <strong>Beyond the preregistration.</strong> The check now runs in the release gate, so a wrong count stops a release. I added this after seeing the results.</p>
+<h2>In plain words</h2>
+<ul>
+<li><strong>The question.</strong> When the site says "296 experiments" or "3,155 questions", is there a written rule for what is counted, and is the number right?</li>
+<li><strong>The rules.</strong> Each counted thing now has a one-line rule. For example, experiments are rows in the catalog's Experiments table, with corrected and withdrawn results included. The 20 public claims are a separate set from the 280 catalog claims.</li>
+<li><strong>What the check found.</strong> Every number on the main pages that follows one of those words was checked:</li>
+<li>10 are parts, not totals (for example, "45 experiments have no report page", which is still true);</li>
+<li>one was out of date. A ledger answer said "every one of the 245 experiments", but there are now 296. It is re-recorded without a fixed number, so it cannot go stale that way again.</li>
+<li><strong>From now on.</strong> The build fails if a stated count disagrees with its rule. The only exceptions are the 8 listed parts, each with its reason (tools/count_dispositions.json).</li>
+</ul>
+<h2>Instrument</h2>
+<ul>
+<li><strong>check_counts.py.</strong> Computes each total from the data files. Then, on every top-level page with struck-through text removed, it lists each number followed by a counted word that differs from its total.</li>
+<li><strong>Counted words:</strong> experiments, claims, open items, sources, requirements, data values, decisions or decision records, questions, answers, drawing sheets or sheets, holds, documents.</li>
+<li><strong>Not counted:</strong> design figures (crew of 15, 500 sols, 36 dishes, 14-sol menu) are listed as design choices, not counts.</li>
+</ul>
+<h2>Decision rule (preregistered)</h2>
+<p><strong>Yes (CQ-02 Yes; Q-1717 re-checked)</strong> if all of these hold:
+- the rules are written;
+- the control is caught;
+- after fixes, every listed count is either (a) a subset or part, true as stated, or (b) dated history.</p>
+<h2>Control</h2>
+<p>A copy of answers.html with "296 experiments" changed to "290" was listed ("290 experiments, 280 claims, ..."). Pass.</p>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Page</th>
+<th>Stated</th>
+<th>Total</th>
+<th>Disposition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0, 4</td>
+<td>audit.html</td>
+<td>0 questions (not yet placed)</td>
+<td>3,155</td>
+<td>(a) none unplaced</td>
+</tr>
+<tr>
+<td>1, 2</td>
+<td>audit.html</td>
+<td>45 experiments with no report</td>
+<td>296</td>
+<td>(a) checked: E-056 and E-087 to E-130 still have no report page (45)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>audit.html</td>
+<td>"every one of the 245 experiments" (ledger Q-2721)</td>
+<td>296</td>
+<td>(c) stale. Re-recorded with no fixed number. Checked: no catalog row has an empty limits column</td>
+</tr>
+<tr>
+<td>5 to 8</td>
+<td>claims.html</td>
+<td>10, 3, 0, 20 claims</td>
+<td>280</td>
+<td>(a) the public-claims set (PC-01 to PC-20), a separate set now named in the rules</td>
+</tr>
+<tr>
+<td>9</td>
+<td>drawings.html</td>
+<td>first 132 holds</td>
+<td>161</td>
+<td>(a) part, on D-003</td>
+</tr>
+<tr>
+<td>10</td>
+<td>quality.html</td>
+<td>about 64 answers per packet</td>
+<td>3,155</td>
+<td>(a) approximate packet size</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Gate check, beyond the preregistration.</strong> The first build with the check failed on item 3, which is what it should do. After Q-2721 is re-recorded, the build passes.</p>
+<h2>Limits (reported, not deciding)</h2>
+<ul>
+<li><strong>Pattern-based.</strong> The checker finds a count only when a number is written right before a counted word. "Experiments: 296" or counts written out in words are not caught.</li>
+<li><strong>Report pages not scanned.</strong> They are dated records, and their counts are history by design.</li>
+<li><strong>Any number in a ledger answer can go stale.</strong> The check now catches stale counts of these words, but not other numbers.</li>
+<li><strong>"Claims" means two sets.</strong> The word names both the 280 catalog claims and the 20 public claims. The rules say so; the page wording is unchanged.</li>
+<li><strong>Maturity 1.</strong></li>
+</ul>
+<h2>Effect on records</h2>
+<ul>
+<li><strong>CQ-02</strong> ("Is every public count generated from the catalog and backed by a written counting rule?") can be answered Yes.</li>
+<li><strong>Q-1717</strong> ("Does the public count match the repository count?"): the counts on the site equal their rules at each build (gate), and the public site equals the repository per release (E-296 deploy check). It can be re-answered with that basis.</li>
+<li><strong>OI-274:</strong> the counting-rule part is done. Still open: the release diff, the impact list and the manifest bases.</li>
+</ul>
+<h2>Addendum (same day, during review)</h2>
+<ul>
+<li><strong>Q-1225 sent back.</strong> Blind review P137 split on Q-1225, because its text gave a fixed document count (449) that had become 451 as report pages were added. It was re-recorded without a fixed count and passed P139.</li>
+<li><strong>P138 was void.</strong> One reviewer missed the planted answer.</li>
+<li><strong>Q-2721 flagged by the new check.</strong> The corrected Q-2721 text mentions the old "245 experiments" as history, and the new gate check flagged it. It is listed as dated history in count_dispositions.json. That key would also hide a new stale "245 experiments" on audit.html.</li>
+<li><strong>CQ-02 re-recorded.</strong> CQ-02 cited the dispositions file, so it was re-recorded.</li>
+<li><strong>Lesson.</strong> Answers should not state counts that grow. They should point to the rule or to release.json instead.</li>
+</ul></body></html>

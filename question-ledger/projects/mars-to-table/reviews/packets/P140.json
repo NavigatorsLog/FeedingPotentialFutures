@@ -1,0 +1,74 @@
+{
+ "packet": "P140",
+ "release": "2026-12-05-RevEA-E-297",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "CQ-02",
+   "question": "Is every public count generated from the catalog and backed by a written counting rule?",
+   "context": [
+    "R-05 core questions",
+    "A. Which design are we talking about?"
+   ],
+   "answer": "Yes",
+   "basis": "Public counts are generated from the catalog and data files, and since E-297 every counted thing (experiments, claims, open items, sources, requirements, data values, decisions, questions, answers, drawing sheets, holds, documents) has a written rule, carried in release.json (counting_rules) and on the glossary page (How counts are made). The release gate fails if a page states one of these counts and it differs from its rule, apart from stated counts listed in tools/count_dispositions.json, each a part or dated history with its reason. Limit: the check finds counts written as a number before the counted word; design figures (crew of 15, 500 sols, 36 dishes) are design choices, not counts. [Changed from No after E-297; re-recorded after the dispositions list gained one dated-history entry.]",
+   "evidence": [
+    "E-297",
+    "site/release.json",
+    "tools/counting_rules.py",
+    "tools/check_counts.py",
+    "tools/count_dispositions.json",
+    "site/glossary.html"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-297": "Experiments row: E-297 | Counting rule (OI-274 part; ledger CQ-02, Q-1717): does every count the site states rest on a written rule, and does each equal what its rule gives? | prereg_E297.md 5363bfd5; check_counts.py c2d79f96 | Yes if rules are written (release.json, glossary), the control (296 changed to 290 experiments in a copy) is listed, and after fixes every listed count is a true subset/part or dated history | 12 rules written; control listed; 11 stated counts differ from totals: 10 true subsets or parts, 1 stale (ledger Q-2721 said 245 experiments; re-recorded without a fixed number); gate now fails on any unlisted mismatch (beyond the prereg) | PASS | Pattern-based (number before a  [...]",
+    "site/release.json": "File site/release.json (first lines): { \"project\": \"Feeding Potential Futures (Mars to Table), Navigator's Log R&D\", \"release\": \"2026-12-05-RevEA-E-297\", \"built_utc\": \"2026-12-05T22:08:56Z\", \"drawing_revision\": \"EA\", \"drawing_sheets\": 52, \"package_pdf\": \"Mars_to_Table_Drawing_Package_Inc2_RevEA.pdf\", \"package_sha256\": \"f62ce49c5fa8db37835af3e3ba4717274f29383ba0dcc3a06c85926708864ff7\", \"catalog_sha256\": \"9a0e007c8a36d8d7277d09e4cfea616de0d5e0805bf19e795142bd9d55bc09ec\", \"latest_experiment\": \"E-297\", \"experiment_records\": 297, \"experiment_counting_rule\": \"one per catalog row, E-001 to E-297; numbers skipped: none; corrected and withdrawn results stay in the count\", \"holds\": { \"numbered\": 161,  [...]",
+    "tools/counting_rules.py": "File tools/counting_rules.py (first lines): \"\"\"E-297 (OI-274; CQ-02): the written counting rule for every public count. Used by the release gate (release.json counting_rules) and the glossary page. tools/check_counts.py recomputes the same counts independently and checks the pages.\"\"\" import json, os RULES = [ (\"experiments\", \"rows in the catalog Experiments table, E-001 to the latest; none skipped; corrected and withdrawn results stay in the count\", lambda d: len(d[\"cat\"][\"Experiments\"][\"rows\"])), (\"claims\", \"rows in the catalog Claims table, struck claims included (the 20 public claims on claims.html are a separate set, PC-01 to PC-20)\", lambda d: len(d[\"cat\"][\"Claims\"][\"rows\"])), (\"open i [...]",
+    "tools/check_counts.py": "File tools/check_counts.py (first lines): \"\"\"E-297 (OI-274 counting rule; ledger CQ-02, Q-1717). Computes each registry count from the data files and lists every stated count on top-level pages that differs. Rule: m2t_research/E297/prereg_E297.md. Usage: check_counts.py SITE [--json OUT]\"\"\" import re, glob, html, json, os, sys S = sys.argv[1] def J(p): return json.load(open(os.path.join(S, p), encoding=\"utf-8\")) cat = J(\"assets/data/catalog.json\"); q = J(\"assets/data/questions.json\"); qq = q[\"questions\"] if isinstance(q, dict) and \"questions\" in q else q rel = J(\"release.json\") TOT = { \"experiment\": len(cat[\"Experiments\"][\"rows\"]), \"claim\": len(cat[\"Claims\"][\"rows\"]), \"open item\": len(cat[\"O [...]",
+    "tools/count_dispositions.json": "File tools/count_dispositions.json (first lines): { \"note\": \"E-297: stated counts that are not the total, each true as a subset or part. The release gate fails on any stated count that differs from its counting rule and is not listed here. Key: page|number|noun.\", \"allowed\": { \"audit.html|0|question\": \"(a) none unplaced: 'Not yet placed: 0 questions'\", \"audit.html|45|experiment\": \"(a) subset: 45 experiments (E-056, E-087 to E-130) have no report page; checked 2026-12-05, still 45\", \"claims.html|10|claim\": \"(a) subset of the 20 public claims (PC-01 to PC-20) on claims.html\", \"claims.html|3|claim\": \"(a) subset of the 20 public claims\", \"claims.html|0|claim\": \"(a) none of the 20 public claims r [...]",
+    "site/glossary.html": "File site/glossary.html (first lines): <!DOCTYPE html> <html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"> <meta name=\"robots\" content=\"index,follow\"> <title>Glossary · Feeding Potential Futures</title> <meta name=\"description\" content=\"Every record prefix and abbreviation on the Feeding Potential Futures site, with where each comes from.\"> <meta name=\"theme-color\" content=\"#05070c\"> <link rel=\"icon\" href=\"data:image/svg+xml,<svg viewBox='0 0 32 32' aria-hidden='true'><polygon points='16,2 28,9 28,23 16,30 4,23 4,9' fill='none' stroke='%23c9d1da' stroke-width='1.6'/><path d='M16,2 V30 M4,9 L28,23 M28,9 L4,23' stroke='%23c9d1da' stro [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-322": "OI-322 PROCEDURE DRILLS (blind reviews P113, after OI-134): run each emergency and recovery procedure as a timed drill in the Earth twin (power loss, fire, decompression response, refuge entry, restart and recovery), each with a pass rule written before the drill, so a procedure counts as tested onl",
+    "OI-271": "OI-271 CHECKER FAULT INJECTION (R-05 F30, F43): attack our release gate, drawing checker, claims check, hold checker and language checker with missing files, bad hashes, right hash on the wrong file, stale manifest, duplicate run as replicate, omitted value, failed-then-passed retest, unauthorized s",
+    "OI-298": "OI-298 QUESTION LEDGER PROCESS (question ledger review, 2026-12-01): a test-run record schema with raw-data hashes, the procedure hash, article and configuration IDs, expected data files, exclusions with reasons, and duplicate and reuse detection; an authorization record for human reviewers with sco"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P140-001"
+  },
+  {
+   "qid": "Q-0599",
+   "question": "Is independence between safeguards demonstrated rather than assumed?",
+   "context": [
+    "SECTION 13 — SAFETY, HAZARDS AND RISK REDUCTION"
+   ],
+   "answer": "No",
+   "basis": "Independence is assumed, not shown (G058).",
+   "evidence": [
+    "G058"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "SF"
+   ],
+   "fix": "OI-199",
+   "evidence_text": {
+    "G058": "hazard_register_status_rev_AE.csv: G058 | Catastrophic hazards rely on fewer than two controls | E-079 register | DESIGN | E-083 (Rev AE) | rejected by both | YES | D-600 table lists, for each catastrophic hazard, its engineered legs only (no alarms, masks, refuges, procedures or habitat items, per D-610); 14 hazards show two engineered legs; water running out and solar storm show one leg each and are marked short for human review (D-600 note). / Master_validation_register_v2_1.csv: G058 | Hazard | Catastrophic hazards rely on fewer than two controls | Catastrophic | Controls claimed, blinded AI check | no | no | Human reviewer | Controls drawn, blinded check, then human safety review (DR-25 [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-199 | Moon reserve follow-ups (DR-32): confirm a launch-on-need lead time of 60 days or less for an extra food flight (assumed [CL]); plan the rotation of the 1.0 t reserve through the menu at each handover; confirm crops survive weeks at about 20% light | Claude to research; Christopher to confirm | Open | PROGRESS 2026-11-25 (E-099): [struck: 60-day lead time assumed] NOT SUPPORTED; reserve raised to about 2.0 t (DR-36). Rotation: reserve foods with at least 3-year shelf life [...]",
+   "closest_open_items": {
+    "OI-316": "OI-316 AUTHORIZATION AND INDEPENDENCE (after blind review P103): an authorized-change record, so the ledger can tell an authorized change to an answer, evidence file or register from an unauthorized one (hashes show only that something changed); an evaluation of each reviewer's independence beyond n",
+    "OI-267": "OI-267 COMMON-CAUSE REVIEW (R-05 F24): for each catastrophic group, check the two safeguards for shared power, logic, sensors, final element, location and environment, maintenance, operator and supplier; G058 first; include independent CO2 and O2 monitoring (C-330). Gemini's G058 redesign is unverif",
+    "OI-254": "OI-254 DRAWINGS (Rev DU): the D-004 revision history is nearly full. Rows were tightened to 0.125 in at 6 pt to fit Rev DU (capacity about 129 rows, 122 used). Before it overflows, add a second revision-history sheet (index and checker sheet count updated) rather than shrinking the text again Claude"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P140-002"
+  }
+ ]
+}

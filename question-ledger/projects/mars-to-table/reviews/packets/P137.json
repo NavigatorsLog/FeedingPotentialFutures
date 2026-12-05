@@ -1,0 +1,221 @@
+{
+ "packet": "P137",
+ "release": "2026-12-05-RevEA-E-297",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "CQ-02",
+   "question": "Is every public count generated from the catalog and backed by a written counting rule?",
+   "context": [
+    "R-05 core questions",
+    "A. Which design are we talking about?"
+   ],
+   "answer": "Yes",
+   "basis": "Public counts are generated from the catalog and data files, and since E-297 every counted thing (experiments, claims, open items, sources, requirements, data values, decisions, questions, answers, drawing sheets, holds, documents) has a written rule, carried in release.json (counting_rules) and on the glossary page (How counts are made). The release gate fails if a page states one of these counts and it differs from its rule, apart from 8 listed parts with reasons (tools/count_dispositions.json). Limit: the check finds counts written as a number before the counted word; design figures (crew of 15, 500 sols, 36 dishes) are design choices, not counts. [Changed from No after E-297.]",
+   "evidence": [
+    "E-297",
+    "site/release.json",
+    "tools/counting_rules.py",
+    "tools/check_counts.py",
+    "tools/count_dispositions.json",
+    "site/glossary.html"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-297": "Experiments row: E-297 | Counting rule (OI-274 part; ledger CQ-02, Q-1717): does every count the site states rest on a written rule, and does each equal what its rule gives? | prereg_E297.md 5363bfd5; check_counts.py c2d79f96 | Yes if rules are written (release.json, glossary), the control (296 changed to 290 experiments in a copy) is listed, and after fixes every listed count is a true subset/part or dated history | 12 rules written; control listed; 11 stated counts differ from totals: 10 true subsets or parts, 1 stale (ledger Q-2721 said 245 experiments; re-recorded without a fixed number); gate now fails on any unlisted mismatch (beyond the prereg) | PASS | Pattern-based (number before a  [...]",
+    "site/release.json": "File site/release.json (first lines): { \"project\": \"Feeding Potential Futures (Mars to Table), Navigator's Log R&D\", \"release\": \"2026-12-05-RevEA-E-297\", \"built_utc\": \"2026-12-05T22:01:16Z\", \"drawing_revision\": \"EA\", \"drawing_sheets\": 52, \"package_pdf\": \"Mars_to_Table_Drawing_Package_Inc2_RevEA.pdf\", \"package_sha256\": \"f62ce49c5fa8db37835af3e3ba4717274f29383ba0dcc3a06c85926708864ff7\", \"catalog_sha256\": \"9a0e007c8a36d8d7277d09e4cfea616de0d5e0805bf19e795142bd9d55bc09ec\", \"latest_experiment\": \"E-297\", \"experiment_records\": 297, \"experiment_counting_rule\": \"one per catalog row, E-001 to E-297; numbers skipped: none; corrected and withdrawn results stay in the count\", \"holds\": { \"numbered\": 161,  [...]",
+    "tools/counting_rules.py": "File tools/counting_rules.py (first lines): \"\"\"E-297 (OI-274; CQ-02): the written counting rule for every public count. Used by the release gate (release.json counting_rules) and the glossary page. tools/check_counts.py recomputes the same counts independently and checks the pages.\"\"\" import json, os RULES = [ (\"experiments\", \"rows in the catalog Experiments table, E-001 to the latest; none skipped; corrected and withdrawn results stay in the count\", lambda d: len(d[\"cat\"][\"Experiments\"][\"rows\"])), (\"claims\", \"rows in the catalog Claims table, struck claims included (the 20 public claims on claims.html are a separate set, PC-01 to PC-20)\", lambda d: len(d[\"cat\"][\"Claims\"][\"rows\"])), (\"open i [...]",
+    "tools/check_counts.py": "File tools/check_counts.py (first lines): \"\"\"E-297 (OI-274 counting rule; ledger CQ-02, Q-1717). Computes each registry count from the data files and lists every stated count on top-level pages that differs. Rule: m2t_research/E297/prereg_E297.md. Usage: check_counts.py SITE [--json OUT]\"\"\" import re, glob, html, json, os, sys S = sys.argv[1] def J(p): return json.load(open(os.path.join(S, p), encoding=\"utf-8\")) cat = J(\"assets/data/catalog.json\"); q = J(\"assets/data/questions.json\"); qq = q[\"questions\"] if isinstance(q, dict) and \"questions\" in q else q rel = J(\"release.json\") TOT = { \"experiment\": len(cat[\"Experiments\"][\"rows\"]), \"claim\": len(cat[\"Claims\"][\"rows\"]), \"open item\": len(cat[\"O [...]",
+    "tools/count_dispositions.json": "File tools/count_dispositions.json (first lines): {\"note\": \"E-297: stated counts that are not the total, each true as a subset or part. The release gate fails on any stated count that differs from its counting rule and is not listed here. Key: page|number|noun.\", \"allowed\": { \"audit.html|0|question\": \"(a) none unplaced: 'Not yet placed: 0 questions'\", \"audit.html|45|experiment\": \"(a) subset: 45 experiments (E-056, E-087 to E-130) have no report page; checked 2026-12-05, still 45\", \"claims.html|10|claim\": \"(a) subset of the 20 public claims (PC-01 to PC-20) on claims.html\", \"claims.html|3|claim\": \"(a) subset of the 20 public claims\", \"claims.html|0|claim\": \"(a) none of the 20 public claims re [...]",
+    "site/glossary.html": "File site/glossary.html (first lines): <!DOCTYPE html> <html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"> <meta name=\"robots\" content=\"index,follow\"> <title>Glossary · Feeding Potential Futures</title> <meta name=\"description\" content=\"Every record prefix and abbreviation on the Feeding Potential Futures site, with where each comes from.\"> <meta name=\"theme-color\" content=\"#05070c\"> <link rel=\"icon\" href=\"data:image/svg+xml,<svg viewBox='0 0 32 32' aria-hidden='true'><polygon points='16,2 28,9 28,23 16,30 4,23 4,9' fill='none' stroke='%23c9d1da' stroke-width='1.6'/><path d='M16,2 V30 M4,9 L28,23 M28,9 L4,23' stroke='%23c9d1da' stro [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-298": "OI-298 QUESTION LEDGER PROCESS (question ledger review, 2026-12-01): a test-run record schema with raw-data hashes, the procedure hash, article and configuration IDs, expected data files, exclusions with reasons, and duplicate and reuse detection; an authorization record for human reviewers with sco",
+    "OI-271": "OI-271 CHECKER FAULT INJECTION (R-05 F30, F43): attack our release gate, drawing checker, claims check, hold checker and language checker with missing files, bad hashes, right hash on the wrong file, stale manifest, duplicate run as replicate, omitted value, failed-then-passed retest, unauthorized s",
+    "OI-322": "OI-322 PROCEDURE DRILLS (blind reviews P113, after OI-134): run each emergency and recovery procedure as a timed drill in the Earth twin (power loss, fire, decompression response, refuge entry, restart and recovery), each with a pass rule written before the drill, so a procedure counts as tested onl"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P137-001"
+  },
+  {
+   "qid": "Q-1717",
+   "question": "Does the public count match the repository count?",
+   "context": [
+    "2. Work package 69.1 — Release reconciliation"
+   ],
+   "answer": "Yes",
+   "basis": "At this release the counts the site states equal what their written rules give from the repository's data (release gate check C1, E-297; one stale count found and corrected), and the public site serves the repository's release: each release is checked after its push against Netlify's deploy record, the permalink release.json and sampled pages (E-296; checks for E-295 and E-296 recorded). Limits: the count check is pattern-based (a number before a counted word); the public comparison is a recorded per-release step, not automatic, and compares titles rather than bytes. [Changed from No after E-296 and E-297.]",
+   "evidence": [
+    "E-297",
+    "E-296",
+    "site/release.json",
+    "tools/check_counts.py",
+    "question-ledger/projects/mars-to-table/evidence/deploy_checks/2026-12-05-RevEA-E-296.md"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-297": "Experiments row: E-297 | Counting rule (OI-274 part; ledger CQ-02, Q-1717): does every count the site states rest on a written rule, and does each equal what its rule gives? | prereg_E297.md 5363bfd5; check_counts.py c2d79f96 | Yes if rules are written (release.json, glossary), the control (296 changed to 290 experiments in a copy) is listed, and after fixes every listed count is a true subset/part or dated history | 12 rules written; control listed; 11 stated counts differ from totals: 10 true subsets or parts, 1 stale (ledger Q-2721 said 245 experiments; re-recorded without a fixed number); gate now fails on any unlisted mismatch (beyond the prereg) | PASS | Pattern-based (number before a  [...]",
+    "E-296": "Experiments row: E-296 | Public deploy check (OI-274 part; ledger Q-1718): does the public site serve the release manifest, checked per release by a recorded procedure? | prereg_E296.md 998769b6 (amendment A1: a later commit changing nothing under site/ also passes K1); sample_E296.json 6ef6dda0 (5 pages, seed 296) | Yes if K1 (Netlify production deploy ready, commit = release commit), K2 (permalink release.json release, built_utc, catalog_sha256 equal) and K3 (5 sampled titles equal) pass for E-295, the control (2026-12-04 deploy) fails, and the release procedure requires a deploy check file per release | E-295 deploy 6b146222 commit 13e998f: K1, K2 pass; K3 4 titles exact, 1 long title mat [...]",
+    "site/release.json": "File site/release.json (first lines): { \"project\": \"Feeding Potential Futures (Mars to Table), Navigator's Log R&D\", \"release\": \"2026-12-05-RevEA-E-297\", \"built_utc\": \"2026-12-05T22:01:16Z\", \"drawing_revision\": \"EA\", \"drawing_sheets\": 52, \"package_pdf\": \"Mars_to_Table_Drawing_Package_Inc2_RevEA.pdf\", \"package_sha256\": \"f62ce49c5fa8db37835af3e3ba4717274f29383ba0dcc3a06c85926708864ff7\", \"catalog_sha256\": \"9a0e007c8a36d8d7277d09e4cfea616de0d5e0805bf19e795142bd9d55bc09ec\", \"latest_experiment\": \"E-297\", \"experiment_records\": 297, \"experiment_counting_rule\": \"one per catalog row, E-001 to E-297; numbers skipped: none; corrected and withdrawn results stay in the count\", \"holds\": { \"numbered\": 161,  [...]",
+    "tools/check_counts.py": "File tools/check_counts.py (first lines): \"\"\"E-297 (OI-274 counting rule; ledger CQ-02, Q-1717). Computes each registry count from the data files and lists every stated count on top-level pages that differs. Rule: m2t_research/E297/prereg_E297.md. Usage: check_counts.py SITE [--json OUT]\"\"\" import re, glob, html, json, os, sys S = sys.argv[1] def J(p): return json.load(open(os.path.join(S, p), encoding=\"utf-8\")) cat = J(\"assets/data/catalog.json\"); q = J(\"assets/data/questions.json\"); qq = q[\"questions\"] if isinstance(q, dict) and \"questions\" in q else q rel = J(\"release.json\") TOT = { \"experiment\": len(cat[\"Experiments\"][\"rows\"]), \"claim\": len(cat[\"Claims\"][\"rows\"]), \"open item\": len(cat[\"O [...]",
+    "question-ledger/projects/mars-to-table/evidence/deploy_checks/2026-12-05-RevEA-E-296.md": "File question-ledger/projects/mars-to-table/evidence/deploy_checks/2026-12-05-RevEA-E-296.md (first lines): # Deploy check: release 2026-12-05-RevEA-E-296 AI safety gate not passed; human review required (DR-25). Recorded by Claude [CL], 2026-12-05, under the E-296 procedure. **K1 deploy record (Netlify API, site c25b02a0).** Current production deploy 6b148197b13fbf20d6b67d1c: - state ready, context production, published 2026-12-05T21:27:06Z; - commit_ref 07e731c3502224de271130962e2aa76acf16f927, which equals the release commit pushed after the ledger check read PASS. **PASS.** **K2 public manifest.** Fetched from https://6b148197b13fbf20d6b67d1c--feeding-potential-futures.netlify.app/releas [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-282": "OI-282 REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions Claude Open (quest",
+    "OI-271": "OI-271 CHECKER FAULT INJECTION (R-05 F30, F43): attack our release gate, drawing checker, claims check, hold checker and language checker with missing files, bad hashes, right hash on the wrong file, stale manifest, duplicate run as replicate, omitted value, failed-then-passed retest, unauthorized s",
+    "OI-318": "OI-318 EVIDENCE INDEX CONTENT HASHES (after blind review P105): 379 evidence IDs (drawing sheets, holds, public claims, hazard groups, occupancy holds) carry the placeholder 'present' instead of a hash of their content, so a change to one never makes the answers citing it STALE; hash each from its s"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P137-002"
+  },
+  {
+   "qid": "Q-1225",
+   "question": "Are all included documents identified?",
+   "context": [
+    "SECTION 17 — PROJECT RELEASE AND INDEPENDENT REPRODUCTION"
+   ],
+   "answer": "Yes",
+   "basis": "The release record (site/release.json) lists every included document (449: report pages, files including all 79 superseded ones, drawing sheet PDFs, pages and data files) with size and sha256, under a written rule that excludes only machine files and page assets. The release gate fails the build if any served document is unlisted or cannot be reached by links from the home page, and since blind review P134 the site sync runs the same check on the repository copy and lists any file the build lacks (E-295, addendum A2). The six superseded Rev BL to BQ packages P134 found unlisted were restored to the build and are now listed and linked. Scope: the repository; the public deploy match is Q-1718. [Changed from No after E-295; re-answered after P134; re-recorded after E-297 added the count check to the same release gate.]",
+   "evidence": [
+    "E-295",
+    "site/release.json",
+    "tools/release_gate.py",
+    "tools/release_docs.py",
+    "site/sitemap.html",
+    "site/files/superseded/index.html",
+    "question-ledger/projects/mars-to-table/evidence/E295/sync_site_E295.py"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-295": "Experiments row: E-295 | Release document list (OI-274 part; ledger Q-1225): does the release list every included document, and can a reader reach each one by links from the home page? | prereg_E295.md 6a030c5e, amendment A1 02aa9120 (folder links reach only index.html; stricter, before any fix); release_docs.py 2fa4b0f7, A1 66c73ee5 | Yes if after fixes the release gate passes D1 (every included document listed with size and sha256, both ways) and D2 (all reachable from index.html), and controls C1 orphan page and C2 changed file both fail | Before: 14 report pages linked nowhere, 73 superseded files behind a folder link Netlify cannot serve; fixed by a site map section, a superseded index  [...]",
+    "site/release.json": "File site/release.json (first lines): { \"project\": \"Feeding Potential Futures (Mars to Table), Navigator's Log R&D\", \"release\": \"2026-12-05-RevEA-E-297\", \"built_utc\": \"2026-12-05T22:01:16Z\", \"drawing_revision\": \"EA\", \"drawing_sheets\": 52, \"package_pdf\": \"Mars_to_Table_Drawing_Package_Inc2_RevEA.pdf\", \"package_sha256\": \"f62ce49c5fa8db37835af3e3ba4717274f29383ba0dcc3a06c85926708864ff7\", \"catalog_sha256\": \"9a0e007c8a36d8d7277d09e4cfea616de0d5e0805bf19e795142bd9d55bc09ec\", \"latest_experiment\": \"E-297\", \"experiment_records\": 297, \"experiment_counting_rule\": \"one per catalog row, E-001 to E-297; numbers skipped: none; corrected and withdrawn results stay in the count\", \"holds\": { \"numbered\": 161,  [...]",
+    "tools/release_gate.py": "File tools/release_gate.py (first lines): \"\"\"Release manifest and publish gate (R-04, finding 6). Writes site/release.json from the built site, the drawing package PDF, the research catalog and the drawing manifests, then checks that every page agrees with it. Returns a list of failures; fpf.py refuses to finish (exit 1) if the list is not empty, so a mismatched site is never copied to the repo. AI safety gate not passed; human review required (DR-25). \"\"\" import glob, hashlib, html, json, os, re, sys, datetime from pypdf import PdfReader RESEARCH = \"/home/claude/m2t_research/E071\" def _text(path): s = open(path, encoding=\"utf-8\").read() live = re.sub(r\"<s>.*?</s>\", \" \", s, flags=re.S) # E-2 [...]",
+    "tools/release_docs.py": "File tools/release_docs.py (first lines): \"\"\"E-295 (OI-274 part, ledger Q-1225): every included document is listed in release.json (D1) and reachable by links from index.html (D2). Rule: m2t_research/E295/prereg_E295.md. Claude [CL], 2026-12-05.\"\"\" import os, re, hashlib, html, json, urllib.parse MACHINE = {\"robots.txt\", \"sitemap.xml\", \"_headers\", \"_redirects\", \"release.json\"} ASSET_EXT = {\".css\", \".js\", \".woff2\", \".woff\", \".webp\", \".png\", \".jpg\", \".jpeg\", \".svg\", \".gif\", \".ico\"} def included(site): out = [] for r, _, fs in os.walk(site): for f in fs: rel = os.path.relpath(os.path.join(r, f), site).replace(os.sep, \"/\") if rel in MACHINE: continue ext = os.path.splitext(f)[1].lower(",
+    "site/sitemap.html": "File site/sitemap.html (first lines): <!DOCTYPE html> <html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"> <meta name=\"robots\" content=\"index,follow\"> <title>Site map · Feeding Potential Futures</title> <meta name=\"description\" content=\"Every page, drawing sheet, report and file on the Feeding Potential Futures site, in one list.\"> <meta name=\"theme-color\" content=\"#05070c\"> <link rel=\"icon\" href=\"data:image/svg+xml,<svg viewBox='0 0 32 32' aria-hidden='true'><polygon points='16,2 28,9 28,23 16,30 4,23 4,9' fill='none' stroke='%23c9d1da' stroke-width='1.6'/><path d='M16,2 V30 M4,9 L28,23 M28,9 L4,23' stroke='%23c9d1da' stroke-opacity [...]",
+    "site/files/superseded/index.html": "File site/files/superseded/index.html (first lines): <!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"description\" content=\"Every superseded file, kept and never deleted.\"><title>Superseded files · Feeding Potential Futures</title><link rel=\"stylesheet\" href=\"../../assets/site.css\"></head><body> <div class=\"safety\" role=\"note\"><b>AI safety gate not passed; human review required.</b> These files were replaced by newer versions and are kept for the record. <a href=\"../../safety.html\">What that means</a></div> <main id=\"main\"><section class=\"band\"><div class=\"wrap narrow\"><span class=\"kicker\">SUPERSEDED FIL [...]",
+    "question-ledger/projects/mars-to-table/evidence/E295/sync_site_E295.py": "File question-ledger/projects/mars-to-table/evidence/E295/sync_site_E295.py (first lines): import os,shutil,filecmp src='/home/claude/m2t_site2/site'; dst='/home/claude/feedingpotentialfutures/site' skip={'assets/data/questions.json','files/question_ledger_questions_and_answers.csv','ledger.html'}; n=0 for root,_,fs in os.walk(src): for f in fs: rel=os.path.relpath(os.path.join(root,f),src) if rel in skip: continue d=os.path.join(dst,rel) if not os.path.exists(d) or not filecmp.cmp(os.path.join(root,f),d,shallow=False): os.makedirs(os.path.dirname(d),exist_ok=True); shutil.copy2(os.path.join(root,f),d); n+=1 print('copied',n) # E-295 (after blind review P134): the repository site must match  [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-298": "OI-298 QUESTION LEDGER PROCESS (question ledger review, 2026-12-01): a test-run record schema with raw-data hashes, the procedure hash, article and configuration IDs, expected data files, exclusions with reasons, and duplicate and reuse detection; an authorization record for human reviewers with sco",
+    "OI-271": "OI-271 CHECKER FAULT INJECTION (R-05 F30, F43): attack our release gate, drawing checker, claims check, hold checker and language checker with missing files, bad hashes, right hash on the wrong file, stale manifest, duplicate run as replicate, omitted value, failed-then-passed retest, unauthorized s",
+    "OI-282": "OI-282 REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions Claude Open (quest"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P137-003"
+  },
+  {
+   "qid": "Q-0586",
+   "question": "Can the project demonstrate that the integrated design meets its system requirements?",
+   "context": [
+    "SECTION 12 — SYSTEM INTEGRATION AND INTERFACES"
+   ],
+   "answer": "No",
+   "basis": "No: desk analysis only, without a requirements verification matrix or tests.",
+   "evidence": [],
+   "facts": [
+    "FACT-01"
+   ],
+   "maturity": null,
+   "codes": [
+    "NT",
+    "ND"
+   ],
+   "fix": "OI-288",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-288 | FEASIBILITY GATES (question ledger): name the minimum viable configuration and the essential versus optional functions; write the criteria at which development of a concept stops, is modified, or is abandoned, and when a problem sends work back to an earlier design stage | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-284": "OI-284 REQUIREMENTS VERIFICATION MATRIX (question ledger): for every REQ, the design element that meets it, the analysis behind it, the verification method (test, analysis, inspection, demonstration), its current status, and whether it can be verified now; flag requirements not written in measurable",
+    "OI-269": "OI-269 EARTH TWIN REPRESENTATIVENESS AND COMMISSIONING (R-05 F28): matrix of what the twin can test directly, partly, only in another facility, or only by analysis (gravity, dust, radiation); staged plan: proposed, built, commissioned, test done, independently accepted Claude Open (R-05, 2026-12-01)",
+    "OI-292": "OI-292 CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P137-004"
+  },
+  {
+   "qid": "Q-2721",
+   "question": "What assumptions bound the result?",
+   "context": [
+    "All Unanswered No Yes",
+    "Yes No Clear",
+    "Reset answers"
+   ],
+   "answer": "Yes",
+   "basis": "Every row of the catalog's Experiments table records the assumptions and limits that bound its result in its 'Sensitivities and limits' column (none is empty at this release), for example E-242 (half-sphere puff, all gas vented, constant pressure) and E-245 (checker cannot confirm small numbers). Not every report repeats them under a Limits heading. [Re-recorded after E-297: the earlier text gave a fixed count, 245 experiments, which had gone stale.]",
+   "evidence": [
+    "site/assets/data/catalog.json",
+    "E-242",
+    "E-245",
+    "E-297"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "site/assets/data/catalog.json": "File site/assets/data/catalog.json (first lines): { \"Experiments\": { \"cols\": [ \"ID\", \"Question\", \"Frozen instrument (hashes)\", \"Decision rules (preregistered)\", \"Result\", \"Verdict\", \"Sensitivities and limits\", \"Maturity\", \"Date\" ], \"rows\": [ [ \"E-001\", \"Baseline sizing of the non-Earth calorie half: crops only vs crops plus capped SCP\", \"inputs 27278160cb680871...; prereg 63dd4246a3549316...; script 32ff06b7d10c65f1...\", \"R1 lighting > 100 kWe means power-dominated; R2 SCP included if >=10% lower energy at nominal and lower across range; R3 SCP intake vs EFSA-assessed intake\", \"Arm A 451 m2, 109 kW avg lighting. Arm B 334 m2, 82 kW (-25%). SCP supplies 13% of total calories at the nuc",
+    "E-242": "Experiments row: E-242 | Drain-down nitrogen release (DR-92) as a hazard: whole room against NASA PIO2 limits, vent zone, register class (OI-303) | prereg_E242.md, e242_run.py (FROZEN_HASHES_E242.txt); E-196, E-239, DR-20 inputs; NASA-STD-3001 Vol 2 limits (SRC-172, SRC-173) | R1 whole room, both half loops, no air control, PIO2 >= 122 mmHg (also vs 127); R2 lowest starting O2 that passes; R3 vent-zone radii (half-sphere puff) for 127, 122, 79 mmHg; R4 Critical unless 79 mmHg zone < 0.1 m. C1 decoy 1 m3 must fail; C2 reproduce E-239 unrounded 33.866%; C3 sea-level 149.4 to 149.8 mmHg | VOID: C3 set with 20.95% O2 where NASA's example uses 21% (149.37). Post hoc numbers: room 128.1 to 127.6 m [...]",
+    "E-245": "Experiments row: E-245 | Drawing Rev EA: drain-tank vent outlet and entry rule on D-321 (G216, DR-92) | prereg_E245.md, check_e245d.py (E-218 checker, rules unchanged), registry_e245.json (+1.667 m E-243), frame_check.py; nudge file rebuilt from Rev DZ (disclosed) | R1 D1 to D20 zero and frame check; R2 D-321 shows vent line, outlet VO-DB-Gn-A, 1.7 m clearance, entry rule, HOLD 161; C1 only title blocks, D-003 to D-005 and D-321 change; C2 checker must fail a planted 1.9 m | R1 PASS, R2 PASS; C1 FAIL as worded (D-001 rolling revision rows and decoy D-450 hold number also changed, mechanical); C2 FAIL: the checker's number test passes every one-decimal value 0.1 to 9.9 and 355 of integers 1 t [...]",
+    "E-297": "Experiments row: E-297 | Counting rule (OI-274 part; ledger CQ-02, Q-1717): does every count the site states rest on a written rule, and does each equal what its rule gives? | prereg_E297.md 5363bfd5; check_counts.py c2d79f96 | Yes if rules are written (release.json, glossary), the control (296 changed to 290 experiments in a copy) is listed, and after fixes every listed count is a true subset/part or dated history | 12 rules written; control listed; 11 stated counts differ from totals: 10 true subsets or parts, 1 stale (ledger Q-2721 said 245 experiments; re-recorded without a fixed number); gate now fails on any unlisted mismatch (beyond the prereg) | PASS | Pattern-based (number before a  [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-271": "OI-271 CHECKER FAULT INJECTION (R-05 F30, F43): attack our release gate, drawing checker, claims check, hold checker and language checker with missing files, bad hashes, right hash on the wrong file, stale manifest, duplicate run as replicate, omitted value, failed-then-passed retest, unauthorized s",
+    "OI-160": "OI-160 Galley burn and cut guarding, hot-surface limits and protective equipment (E-071) Claude Open",
+    "OI-307": "OI-307 DEGRADATION BASIS (question ledger review, 2026-12-01): set accelerated degradation assumptions per part class beyond E-066's pumps-and-fans case, with the source of each and how a test would check it Claude Open (question ledger review, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P137-005"
+  },
+  {
+   "qid": "Q-0319",
+   "question": "Release readiness: How accurately and consistently does the published package represent the current project?",
+   "context": [
+    "Tests still required: __________",
+    "Human specialist reviews required: __________",
+    "Suggested interpretation"
+   ],
+   "answer": "No",
+   "basis": "Not fully: remaining gaps are those OI-274 still lists (a generated diff between releases, an impact list when an assumption changes, and manifest fields for the crop, area and mission bases). Done so far: every included document listed with sha256 and reachable (E-295), a recorded public deploy check per release (E-296), and a written counting rule for every public count checked by the release gate (E-297). E-223 fixed the Rev BB heading and struck DR-31 and DR-51.",
+   "evidence": [
+    "OI-274",
+    "E-223",
+    "E-295",
+    "E-296",
+    "E-297"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "CF"
+   ],
+   "fix": "OI-274",
+   "evidence_text": {
+    "OI-274": "OpenItems row: OI-274 | RELEASE RECONCILIATION (R-05 F15, F31, F38, F41): written counting rule for every public count; generated diff between releases; impact list when an assumption changes (check 50.7% and 40.8% food shares against P10); manifest adds crop model, area, mission basis, mass and power basis, tests written vs run, reviewers, known mismatches; also (question ledger review, P129): list every included document in the release (about 290 report pages, recipe book, meal plans, registers) and link the report pages the library does not index (MVR-1, MVR-2, HZ-A1, P0-REVIEW-1, TP-V1 to V5, R-05-loop) | Claude | Open (R-05, 2026-12-01) DOCUMENT LIST DONE 2026-12-05 (E-295): release.jso [...]",
+    "E-223": "Experiments row: E-223 | Record faults found by ledger review packets P019 to P038: the Moon stay given as 500 days against DR-28's 500 sols, the drawings heading at Rev BB, a decoy drawing (D-450) in the public folder, DR-31, DR-36 and DR-51 old values unstruck, E-153's stale verdict, PC-01 maturity, release.json's DR-08 reference, REQ-034's blank tag, FACT-11 | check_e223.py (rules S28 to S30; record checks C7 to C16) with prereg_E223.md hashed in FROZEN_HASHES_E223.txt before any fix; two crash fixes before any result, disclosed | Pass if S28 to S30 each hit the pre-fix copy and C7 to C16 are false there, the fixed site has 0 hits and C7 to C16 true, E-222 v2 still clean, and the release  [...]",
+    "E-295": "Experiments row: E-295 | Release document list (OI-274 part; ledger Q-1225): does the release list every included document, and can a reader reach each one by links from the home page? | prereg_E295.md 6a030c5e, amendment A1 02aa9120 (folder links reach only index.html; stricter, before any fix); release_docs.py 2fa4b0f7, A1 66c73ee5 | Yes if after fixes the release gate passes D1 (every included document listed with size and sha256, both ways) and D2 (all reachable from index.html), and controls C1 orphan page and C2 changed file both fail | Before: 14 report pages linked nowhere, 73 superseded files behind a folder link Netlify cannot serve; fixed by a site map section, a superseded index  [...]",
+    "E-296": "Experiments row: E-296 | Public deploy check (OI-274 part; ledger Q-1718): does the public site serve the release manifest, checked per release by a recorded procedure? | prereg_E296.md 998769b6 (amendment A1: a later commit changing nothing under site/ also passes K1); sample_E296.json 6ef6dda0 (5 pages, seed 296) | Yes if K1 (Netlify production deploy ready, commit = release commit), K2 (permalink release.json release, built_utc, catalog_sha256 equal) and K3 (5 sampled titles equal) pass for E-295, the control (2026-12-04 deploy) fails, and the release procedure requires a deploy check file per release | E-295 deploy 6b146222 commit 13e998f: K1, K2 pass; K3 4 titles exact, 1 long title mat [...]",
+    "E-297": "Experiments row: E-297 | Counting rule (OI-274 part; ledger CQ-02, Q-1717): does every count the site states rest on a written rule, and does each equal what its rule gives? | prereg_E297.md 5363bfd5; check_counts.py c2d79f96 | Yes if rules are written (release.json, glossary), the control (296 changed to 290 experiments in a copy) is listed, and after fixes every listed count is a true subset/part or dated history | 12 rules written; control listed; 11 stated counts differ from totals: 10 true subsets or parts, 1 stale (ledger Q-2721 said 245 experiments; re-recorded without a fixed number); gate now fails on any unlisted mismatch (beyond the prereg) | PASS | Pattern-based (number before a  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-274 | RELEASE RECONCILIATION (R-05 F15, F31, F38, F41): written counting rule for every public count; generated diff between releases; impact list when an assumption changes (check 50.7% and 40.8% food shares against P10); manifest adds crop model, area, mission basis, mass and power basis, tests written vs run, reviewers, known mismatches; also (question ledger review, P129): list every included document in the release (about 290 report pages, recipe book, meal plans, register [...]",
+   "closest_open_items": {
+    "OI-271": "OI-271 CHECKER FAULT INJECTION (R-05 F30, F43): attack our release gate, drawing checker, claims check, hold checker and language checker with missing files, bad hashes, right hash on the wrong file, stale manifest, duplicate run as replicate, omitted value, failed-then-passed retest, unauthorized s",
+    "OI-325": "OI-325 GENERAL AUDIT LINKS (E-253): the section-heading area rule files any heading with \"required\" under Requirements (181 questions, left unplaced); fix and retest the rule, place the 618 unplaced questions, and have an outside reviewer check a blind sample of the 285 hand-linked parents. E-254: h",
+    "OI-318": "OI-318 EVIDENCE INDEX CONTENT HASHES (after blind review P105): 379 evidence IDs (drawing sheets, holds, public claims, hazard groups, occupancy holds) carry the placeholder 'present' instead of a hash of their content, so a change to one never makes the answers citing it STALE; hash each from its s"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P137-006"
+  }
+ ]
+}

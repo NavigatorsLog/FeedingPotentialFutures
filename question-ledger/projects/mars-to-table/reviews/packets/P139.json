@@ -1,0 +1,81 @@
+{
+ "packet": "P139",
+ "release": "2026-12-05-RevEA-E-297",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-1225",
+   "question": "Are all included documents identified?",
+   "context": [
+    "SECTION 17 — PROJECT RELEASE AND INDEPENDENT REPRODUCTION"
+   ],
+   "answer": "Yes",
+   "basis": "The release record (site/release.json) lists every included document (report pages, files including all 79 superseded ones, drawing sheet PDFs, pages and data files; the number for each release is in release.json and the glossary's How counts are made) with size and sha256, under a written rule that excludes only machine files and page assets. The release gate fails the build if any served document is unlisted or cannot be reached by links from the home page, and the site sync runs the same check on the repository copy and lists any file the build lacks (E-295, addendum A2). The six superseded Rev BL to BQ packages blind review P134 found unlisted were restored and are listed and linked. Scope: the repository; the public deploy match is Q-1718. [Changed from No after E-295; re-answered after P134; re-recorded after P137 without a fixed document count, which goes stale as reports are added.]",
+   "evidence": [
+    "E-295",
+    "site/release.json",
+    "tools/release_gate.py",
+    "tools/release_docs.py",
+    "site/sitemap.html",
+    "site/files/superseded/index.html",
+    "question-ledger/projects/mars-to-table/evidence/E295/sync_site_E295.py"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-295": "Experiments row: E-295 | Release document list (OI-274 part; ledger Q-1225): does the release list every included document, and can a reader reach each one by links from the home page? | prereg_E295.md 6a030c5e, amendment A1 02aa9120 (folder links reach only index.html; stricter, before any fix); release_docs.py 2fa4b0f7, A1 66c73ee5 | Yes if after fixes the release gate passes D1 (every included document listed with size and sha256, both ways) and D2 (all reachable from index.html), and controls C1 orphan page and C2 changed file both fail | Before: 14 report pages linked nowhere, 73 superseded files behind a folder link Netlify cannot serve; fixed by a site map section, a superseded index  [...]",
+    "site/release.json": "File site/release.json (first lines): { \"project\": \"Feeding Potential Futures (Mars to Table), Navigator's Log R&D\", \"release\": \"2026-12-05-RevEA-E-297\", \"built_utc\": \"2026-12-05T22:01:16Z\", \"drawing_revision\": \"EA\", \"drawing_sheets\": 52, \"package_pdf\": \"Mars_to_Table_Drawing_Package_Inc2_RevEA.pdf\", \"package_sha256\": \"f62ce49c5fa8db37835af3e3ba4717274f29383ba0dcc3a06c85926708864ff7\", \"catalog_sha256\": \"9a0e007c8a36d8d7277d09e4cfea616de0d5e0805bf19e795142bd9d55bc09ec\", \"latest_experiment\": \"E-297\", \"experiment_records\": 297, \"experiment_counting_rule\": \"one per catalog row, E-001 to E-297; numbers skipped: none; corrected and withdrawn results stay in the count\", \"holds\": { \"numbered\": 161,  [...]",
+    "tools/release_gate.py": "File tools/release_gate.py (first lines): \"\"\"Release manifest and publish gate (R-04, finding 6). Writes site/release.json from the built site, the drawing package PDF, the research catalog and the drawing manifests, then checks that every page agrees with it. Returns a list of failures; fpf.py refuses to finish (exit 1) if the list is not empty, so a mismatched site is never copied to the repo. AI safety gate not passed; human review required (DR-25). \"\"\" import glob, hashlib, html, json, os, re, sys, datetime from pypdf import PdfReader RESEARCH = \"/home/claude/m2t_research/E071\" def _text(path): s = open(path, encoding=\"utf-8\").read() live = re.sub(r\"<s>.*?</s>\", \" \", s, flags=re.S) # E-2 [...]",
+    "tools/release_docs.py": "File tools/release_docs.py (first lines): \"\"\"E-295 (OI-274 part, ledger Q-1225): every included document is listed in release.json (D1) and reachable by links from index.html (D2). Rule: m2t_research/E295/prereg_E295.md. Claude [CL], 2026-12-05.\"\"\" import os, re, hashlib, html, json, urllib.parse MACHINE = {\"robots.txt\", \"sitemap.xml\", \"_headers\", \"_redirects\", \"release.json\"} ASSET_EXT = {\".css\", \".js\", \".woff2\", \".woff\", \".webp\", \".png\", \".jpg\", \".jpeg\", \".svg\", \".gif\", \".ico\"} def included(site): out = [] for r, _, fs in os.walk(site): for f in fs: rel = os.path.relpath(os.path.join(r, f), site).replace(os.sep, \"/\") if rel in MACHINE: continue ext = os.path.splitext(f)[1].lower(",
+    "site/sitemap.html": "File site/sitemap.html (first lines): <!DOCTYPE html> <html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"> <meta name=\"robots\" content=\"index,follow\"> <title>Site map · Feeding Potential Futures</title> <meta name=\"description\" content=\"Every page, drawing sheet, report and file on the Feeding Potential Futures site, in one list.\"> <meta name=\"theme-color\" content=\"#05070c\"> <link rel=\"icon\" href=\"data:image/svg+xml,<svg viewBox='0 0 32 32' aria-hidden='true'><polygon points='16,2 28,9 28,23 16,30 4,23 4,9' fill='none' stroke='%23c9d1da' stroke-width='1.6'/><path d='M16,2 V30 M4,9 L28,23 M28,9 L4,23' stroke='%23c9d1da' stroke-opacity [...]",
+    "site/files/superseded/index.html": "File site/files/superseded/index.html (first lines): <!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"description\" content=\"Every superseded file, kept and never deleted.\"><title>Superseded files · Feeding Potential Futures</title><link rel=\"stylesheet\" href=\"../../assets/site.css\"></head><body> <div class=\"safety\" role=\"note\"><b>AI safety gate not passed; human review required.</b> These files were replaced by newer versions and are kept for the record. <a href=\"../../safety.html\">What that means</a></div> <main id=\"main\"><section class=\"band\"><div class=\"wrap narrow\"><span class=\"kicker\">SUPERSEDED FIL [...]",
+    "question-ledger/projects/mars-to-table/evidence/E295/sync_site_E295.py": "File question-ledger/projects/mars-to-table/evidence/E295/sync_site_E295.py (first lines): import os,shutil,filecmp src='/home/claude/m2t_site2/site'; dst='/home/claude/feedingpotentialfutures/site' skip={'assets/data/questions.json','files/question_ledger_questions_and_answers.csv','ledger.html'}; n=0 for root,_,fs in os.walk(src): for f in fs: rel=os.path.relpath(os.path.join(root,f),src) if rel in skip: continue d=os.path.join(dst,rel) if not os.path.exists(d) or not filecmp.cmp(os.path.join(root,f),d,shallow=False): os.makedirs(os.path.dirname(d),exist_ok=True); shutil.copy2(os.path.join(root,f),d); n+=1 print('copied',n) # E-295 (after blind review P134): the repository site must match  [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-298": "OI-298 QUESTION LEDGER PROCESS (question ledger review, 2026-12-01): a test-run record schema with raw-data hashes, the procedure hash, article and configuration IDs, expected data files, exclusions with reasons, and duplicate and reuse detection; an authorization record for human reviewers with sco",
+    "OI-271": "OI-271 CHECKER FAULT INJECTION (R-05 F30, F43): attack our release gate, drawing checker, claims check, hold checker and language checker with missing files, bad hashes, right hash on the wrong file, stale manifest, duplicate run as replicate, omitted value, failed-then-passed retest, unauthorized s",
+    "OI-318": "OI-318 EVIDENCE INDEX CONTENT HASHES (after blind review P105): 379 evidence IDs (drawing sheets, holds, public claims, hazard groups, occupancy holds) carry the placeholder 'present' instead of a hash of their content, so a change to one never makes the answers citing it STALE; hash each from its s"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P139-001"
+  },
+  {
+   "qid": "Q-3202",
+   "question": "Can the control system isolate the affected subsystem?",
+   "context": [
+    "R(t)=e^{-\\\\lambda t}",
+    "A=\\\\frac{MTBF}{MTBF+MTTR}",
+    "11. Fault Detection, Isolation, and Recovery (FDIR)"
+   ],
+   "answer": "No",
+   "basis": "Some automatic isolation is drawn (spine segment isolation on a fast pressure fall, C-349; make-up shutoff LCV-Gn-205, DR-79; O2-high lights-off trip, D-610), not for every subsystem.",
+   "evidence": [
+    "C-349",
+    "DR-79",
+    "D-610"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-267",
+   "evidence_text": {
+    "C-349": "Claims row: C-349 | Rev T draws the galley cooking line for 34% O2 (induction hob, enclosed oven, hood with fire damper, power contactor, fixed water mist, two detectors), an inside no-power gas shutoff with fusible links, spine segment isolation on a fast pressure fall with a crew-clear delay, refuge kits, escape respirators and cylinder caches; checker PASS | E-071 | revT, revT2, chkT2_5.json | 2.0 | Concept level",
+    "DR-79": "Decision: AI safety gate not passed; human review required (DR-25). Basis: E-201. Decided by Christopher Blake Head on 2026-11-29 (chose the recommended options). Options drafted by Claude [CL]. Plain-language summary: one room's condensate pump stopping could drain the shared growth-room water in 14 to 45 h, so each room gets a standby P-CD-Gn and a make-up shutoff (LCV-Gn-205) if return is not restored (D-301, D-600 SF-13, Rev DS). Double failures need up to about 15 kg/d of habitat O2; design basis stays single failure and doubles are a recorded residual risk. Options not chosen: flow trip only; standby pump only; raise IR-10 to 15 kg/d.",
+    "D-610": "Sheet D-610 Safety requirements, set points and interfaces: 79.1 / 94.4 / 26.9 / 23.0 / 1.12 / 0.96 / 79.1 / 94.4 / 53.8 / 45.9 / 2.24 / 1.91 / 135.6 / 161.8 / 53.8 / 45.9 / 2.24 / 1.91 / 150.7 / 179.8 / 53.8 / 45.9 / 2.24 / 1.91 / integrity level 2 equivalent / 0.001 to 0.01 / 6 months / integrity level 1 equivalent / 0.01 to 0.1 / 12 months / type test plus function test / not applicable / 12 months / Habitat O2 removal at least 0.1 kg/h, the hourly surplus with the DR-82 light schedule plus margin (E-204); the habitat sends an O2-high signal to SIS-01 (new input) that cuts crop lights in every module / SA-056 / Second connector enters a habitat volume separate from the main connector and  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-267 | COMMON-CAUSE REVIEW (R-05 F24): for each catastrophic group, check the two safeguards for shared power, logic, sensors, final element, location and environment, maintenance, operator and supplier; G058 first; include independent CO2 and O2 monitoring (C-330). Gemini's G058 redesign is unverified input | Claude | Open (R-05, 2026-12-01)",
+   "closest_open_items": {
+    "OI-165": "OI-165 SAFETY WP2 Safety layer and power (8 groups) Claude Open; integrity targets on D-610 (E-073); residuals: single K-HTR-Gn contactor, level 1 grading of some catastrophic-hazard functions, habitat O2 input as a common trip, items to carry into D-310 and D-600",
+    "OI-168": "OI-168 SAFETY WP5 Air quality and gases (10 groups) Claude Open; off-gas shutoff XV-OG-C1 and IR-04 drawn (E-073); residual: H2S monitoring, off-gas still routed to the habitat",
+    "OI-177": "OI-177 SAFETY (E-078, design-closable Catastrophic): habitat O2-high signal and surplus control drawn; dc wet-room shock and arc protection that trips (not alarm only); gas bank stand-off and fragment shield set (HOLD 59); cooking power interlock while a fire channel is bypassed; SF-35 crew-clear de"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P139-002"
+  }
+ ]
+}

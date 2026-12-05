@@ -1,0 +1,77 @@
+{
+ "packet": "P138",
+ "release": "2026-12-05-RevEA-E-297",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-1225",
+   "question": "Are all included documents identified?",
+   "context": [
+    "SECTION 17 — PROJECT RELEASE AND INDEPENDENT REPRODUCTION"
+   ],
+   "answer": "Yes",
+   "basis": "The release record (site/release.json) lists every included document (report pages, files including all 79 superseded ones, drawing sheet PDFs, pages and data files; the number for each release is in release.json and the glossary's How counts are made) with size and sha256, under a written rule that excludes only machine files and page assets. The release gate fails the build if any served document is unlisted or cannot be reached by links from the home page, and the site sync runs the same check on the repository copy and lists any file the build lacks (E-295, addendum A2). The six superseded Rev BL to BQ packages blind review P134 found unlisted were restored and are listed and linked. Scope: the repository; the public deploy match is Q-1718. [Changed from No after E-295; re-answered after P134; re-recorded after P137 without a fixed document count, which goes stale as reports are added.]",
+   "evidence": [
+    "E-295",
+    "site/release.json",
+    "tools/release_gate.py",
+    "tools/release_docs.py",
+    "site/sitemap.html",
+    "site/files/superseded/index.html",
+    "question-ledger/projects/mars-to-table/evidence/E295/sync_site_E295.py"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-295": "Experiments row: E-295 | Release document list (OI-274 part; ledger Q-1225): does the release list every included document, and can a reader reach each one by links from the home page? | prereg_E295.md 6a030c5e, amendment A1 02aa9120 (folder links reach only index.html; stricter, before any fix); release_docs.py 2fa4b0f7, A1 66c73ee5 | Yes if after fixes the release gate passes D1 (every included document listed with size and sha256, both ways) and D2 (all reachable from index.html), and controls C1 orphan page and C2 changed file both fail | Before: 14 report pages linked nowhere, 73 superseded files behind a folder link Netlify cannot serve; fixed by a site map section, a superseded index  [...]",
+    "site/release.json": "File site/release.json (first lines): { \"project\": \"Feeding Potential Futures (Mars to Table), Navigator's Log R&D\", \"release\": \"2026-12-05-RevEA-E-297\", \"built_utc\": \"2026-12-05T22:01:16Z\", \"drawing_revision\": \"EA\", \"drawing_sheets\": 52, \"package_pdf\": \"Mars_to_Table_Drawing_Package_Inc2_RevEA.pdf\", \"package_sha256\": \"f62ce49c5fa8db37835af3e3ba4717274f29383ba0dcc3a06c85926708864ff7\", \"catalog_sha256\": \"9a0e007c8a36d8d7277d09e4cfea616de0d5e0805bf19e795142bd9d55bc09ec\", \"latest_experiment\": \"E-297\", \"experiment_records\": 297, \"experiment_counting_rule\": \"one per catalog row, E-001 to E-297; numbers skipped: none; corrected and withdrawn results stay in the count\", \"holds\": { \"numbered\": 161,  [...]",
+    "tools/release_gate.py": "File tools/release_gate.py (first lines): \"\"\"Release manifest and publish gate (R-04, finding 6). Writes site/release.json from the built site, the drawing package PDF, the research catalog and the drawing manifests, then checks that every page agrees with it. Returns a list of failures; fpf.py refuses to finish (exit 1) if the list is not empty, so a mismatched site is never copied to the repo. AI safety gate not passed; human review required (DR-25). \"\"\" import glob, hashlib, html, json, os, re, sys, datetime from pypdf import PdfReader RESEARCH = \"/home/claude/m2t_research/E071\" def _text(path): s = open(path, encoding=\"utf-8\").read() live = re.sub(r\"<s>.*?</s>\", \" \", s, flags=re.S) # E-2 [...]",
+    "tools/release_docs.py": "File tools/release_docs.py (first lines): \"\"\"E-295 (OI-274 part, ledger Q-1225): every included document is listed in release.json (D1) and reachable by links from index.html (D2). Rule: m2t_research/E295/prereg_E295.md. Claude [CL], 2026-12-05.\"\"\" import os, re, hashlib, html, json, urllib.parse MACHINE = {\"robots.txt\", \"sitemap.xml\", \"_headers\", \"_redirects\", \"release.json\"} ASSET_EXT = {\".css\", \".js\", \".woff2\", \".woff\", \".webp\", \".png\", \".jpg\", \".jpeg\", \".svg\", \".gif\", \".ico\"} def included(site): out = [] for r, _, fs in os.walk(site): for f in fs: rel = os.path.relpath(os.path.join(r, f), site).replace(os.sep, \"/\") if rel in MACHINE: continue ext = os.path.splitext(f)[1].lower(",
+    "site/sitemap.html": "File site/sitemap.html (first lines): <!DOCTYPE html> <html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"> <meta name=\"robots\" content=\"index,follow\"> <title>Site map · Feeding Potential Futures</title> <meta name=\"description\" content=\"Every page, drawing sheet, report and file on the Feeding Potential Futures site, in one list.\"> <meta name=\"theme-color\" content=\"#05070c\"> <link rel=\"icon\" href=\"data:image/svg+xml,<svg viewBox='0 0 32 32' aria-hidden='true'><polygon points='16,2 28,9 28,23 16,30 4,23 4,9' fill='none' stroke='%23c9d1da' stroke-width='1.6'/><path d='M16,2 V30 M4,9 L28,23 M28,9 L4,23' stroke='%23c9d1da' stroke-opacity [...]",
+    "site/files/superseded/index.html": "File site/files/superseded/index.html (first lines): <!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"description\" content=\"Every superseded file, kept and never deleted.\"><title>Superseded files · Feeding Potential Futures</title><link rel=\"stylesheet\" href=\"../../assets/site.css\"></head><body> <div class=\"safety\" role=\"note\"><b>AI safety gate not passed; human review required.</b> These files were replaced by newer versions and are kept for the record. <a href=\"../../safety.html\">What that means</a></div> <main id=\"main\"><section class=\"band\"><div class=\"wrap narrow\"><span class=\"kicker\">SUPERSEDED FIL [...]",
+    "question-ledger/projects/mars-to-table/evidence/E295/sync_site_E295.py": "File question-ledger/projects/mars-to-table/evidence/E295/sync_site_E295.py (first lines): import os,shutil,filecmp src='/home/claude/m2t_site2/site'; dst='/home/claude/feedingpotentialfutures/site' skip={'assets/data/questions.json','files/question_ledger_questions_and_answers.csv','ledger.html'}; n=0 for root,_,fs in os.walk(src): for f in fs: rel=os.path.relpath(os.path.join(root,f),src) if rel in skip: continue d=os.path.join(dst,rel) if not os.path.exists(d) or not filecmp.cmp(os.path.join(root,f),d,shallow=False): os.makedirs(os.path.dirname(d),exist_ok=True); shutil.copy2(os.path.join(root,f),d); n+=1 print('copied',n) # E-295 (after blind review P134): the repository site must match  [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-298": "OI-298 QUESTION LEDGER PROCESS (question ledger review, 2026-12-01): a test-run record schema with raw-data hashes, the procedure hash, article and configuration IDs, expected data files, exclusions with reasons, and duplicate and reuse detection; an authorization record for human reviewers with sco",
+    "OI-271": "OI-271 CHECKER FAULT INJECTION (R-05 F30, F43): attack our release gate, drawing checker, claims check, hold checker and language checker with missing files, bad hashes, right hash on the wrong file, stale manifest, duplicate run as replicate, omitted value, failed-then-passed retest, unauthorized s",
+    "OI-318": "OI-318 EVIDENCE INDEX CONTENT HASHES (after blind review P105): 379 evidence IDs (drawing sheets, holds, public claims, hazard groups, occupancy holds) carry the placeholder 'present' instead of a hash of their content, so a change to one never makes the answers citing it STALE; hash each from its s"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P138-001"
+  },
+  {
+   "qid": "Q-2295",
+   "question": "Can the habitat recover from a power or thermal event without creating a future food emergency?",
+   "context": [
+    "Resupply occurs as planned Cargo is delayed Resource shortfall",
+    "21. My independent strategic assessment",
+    "Top three campaign priorities"
+   ],
+   "answer": "No",
+   "basis": "Power events are worked for food use (E-216, E-220); thermal events and crop survival are not.",
+   "evidence": [
+    "E-216"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-297",
+   "evidence_text": {
+    "E-216": "Experiments row: E-216 | Moon and Mars load-shed tiers with the P10 crop load (DR-87, DR-88; OI-262 step 3) | prereg, e216_run.py (E-200 tier function unchanged) and every input hashed in FROZEN_HASHES_E216.txt | v8 rules: R1 one out, robots on, reserve at least 201.2 d; R2 one left reported against 171.2 d (DR-52 flight); R3 light above zero at the 10 kW peak; R4 full load fits with four units | Moon one out 84.0% paused, 80.8 to 82.9% robots on (was 90.0, 86.5 to 88.8); two out 48.8% (was 52.6); one left 13.5%, 157 d against 171.2 (was 15.2%, 166 d); Mars within 0.2 points. R1 (at least 702 d), R3, R4 pass; R2 covered by DR-52. K1 as frozen FAILED: my target was a superseded v6 table row ( [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-297 | RESOURCE CLOSURE, HEAT AND UNITS (question ledger review, 2026-12-01): one closed account on the P10 crops for water, O2, CO2, nitrogen, phosphorus and trace nutrients, heat and stored inventory over the full stay ([struck: 500 days and 500 sols] [struck: 500 sols on the Moon and on Mars, DR-28] 500 sols on Mars and the same 513.75 days on the Moon, DR-90), with accumulation, losses, startup, maintenance and shutdown needs, minimum and maximum demand, heat paths and worst [...]",
+   "closest_open_items": {
+    "OI-280": "OI-280 LOW-LIGHT YIELD CURVE (E-220): measure yield against light down to 10% and crop survival over 0 to 4 days of darkness (extend TP-26), so the one-unit-left reserve range (157 to 206 days) can narrow Claude Open (E-220, 2026-12-01)",
+    "OI-281": "OI-281 MARS RESERVE BASIS (E-220): no crew or food flight comes during a 500-sol stay, and the record never set what the 2.0 t reserve must cover on Mars (until departure window, abort, or a set number of days); decide the basis Christopher (decision), then Claude Open (E-220, 2026-12-01)",
+    "OI-278": "OI-278 INTERFACE CONTROL SHEETS (R-05 F34): one per by-others connection: physical, electrical, fluid, thermal, data, control, maintenance and verification Claude Open (R-05, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P138-002"
+  }
+ ]
+}

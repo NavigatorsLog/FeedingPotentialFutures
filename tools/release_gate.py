@@ -5,7 +5,7 @@ manifests, then checks that every page agrees with it. Returns a list of failure
 (exit 1) if the list is not empty, so a mismatched site is never copied to the repo.
 AI safety gate not passed; human review required (DR-25).
 """
-import glob, hashlib, html, json, os, re, datetime
+import glob, hashlib, html, json, os, re, sys, datetime
 from pypdf import PdfReader
 
 RESEARCH = "/home/claude/m2t_research/E071"
@@ -93,6 +93,19 @@ def build_and_check(site):
     import release_docs as RD   # E-295 (OI-274, Q-1225): every included document listed (D1) and reachable (D2)
     man["document_rule"] = "every file served from site/ except robots.txt, sitemap.xml, _headers, _redirects, release.json and page assets (css, js, fonts, images); each listed with size and sha256 and reachable by links from index.html (E-295)"
     man["documents"] = RD.documents(site)
+    import counting_rules as CR   # E-297 (OI-274; CQ-02): written counting rule for every public count
+    man["counting_rules"] = CR.compute(site, man); man["design_figures_note"] = CR.DESIGN
+    try:   # E-297: every stated count must equal its rule or be listed in count_dispositions.json
+        import subprocess, tempfile
+        tf = tempfile.mktemp(suffix=".json"); here = os.path.dirname(os.path.abspath(__file__))
+        json.dump(man, open(os.path.join(site, "release.json"), "w"), indent=1)
+        subprocess.run([sys.executable, os.path.join(here, "check_counts.py"), site, "--json", tf], check=True, capture_output=True)
+        allowed = json.load(open(os.path.join(here, "count_dispositions.json")))["allowed"]
+        for it in json.load(open(tf))["items"]:
+            if f"{it['page']}|{it['n']}|{it['noun']}" not in allowed:
+                fails.append(f"C1: {it['page']} states {it['n']} {it['noun']}s; the counting rule gives {it['total']} ({it['ctx'][-90:]})")
+    except Exception as err:
+        fails.append(f"C1: count check could not run ({err})")
     json.dump(man, open(os.path.join(site, "release.json"), "w"), indent=1)
     fails += RD.check(site, man["documents"])
     # checks against every built page
