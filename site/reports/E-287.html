@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="index,follow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-287</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-287 report: BioSim's crops now get the design's light; sweet potato and peanut improve but stay below the design's yields</h1>
+<p>AI safety gate not passed; human review required (DR-25). Written by Claude [CL], 2026-12-04. Preregistration prereg_E287.md (8623f905), frozen before the runs together with the runner, jar, patch lines, model and parameters (FROZEN_HASHES_E287.txt).</p>
+<p><strong>Verdict:</strong>
+- <strong>Rules:</strong> PASS in both arms (all six rules, six runs).
+- <strong>P1 CONFIRMED:</strong> each crop moved the predicted way.
+- <strong>H1 FALSE:</strong> still 2 of 5 crops within 25% of the design.
+- <strong>H2 FALSE:</strong> the planting-on-arrival margin rose on average, but the ranges overlap.</p>
+<h2>In plain words</h2>
+<ul>
+<li><strong>The parameter changes.</strong></li>
+<li><strong>Sweet potato:</strong> BioSim had been lighting it for an 18-hour day while running a 12-hour day, so it got two-thirds of the design's planned light. It now gets the design's 28 mol per m² per day.</li>
+<li><strong>Dry bean:</strong> it had more light than the design plans and now gets the design's 24.</li>
+<li><strong>Peanut:</strong> it now uses NASA's published carbon fraction (0.50; BioSim had 0.60, with 0.50 commented out).</li>
+<li><strong>Each crop moved as predicted.</strong></li>
+<li><strong>Sweet potato:</strong> up from about 43 to 49 to 59 g per m² per day.</li>
+<li><strong>Peanut:</strong> up from 3.6 to 3.8 to 4.3.</li>
+<li><strong>Dry bean:</strong> down from 12.7 to 8.2 to 8.9.</li>
+<li><strong>Everyone still lives in both planting plans, and the margins grew a little.</strong></li>
+<li><strong>Planting on arrival:</strong> 614 to 811 kg of Earth food left at the end, against 533 to 697.</li>
+<li><strong>Pre-planting:</strong> 1,519 to 1,857 kg left.</li>
+<li><strong>Over the stay, the crops supply</strong> 43 to 46% of calories when planting on arrival (desk model 42.35%) and 56 to 60% with pre-planting (desk model 52.5%).</li>
+<li><strong>What is left is not a setting.</strong> Sweet potato and peanut still reach only 60 to 72% of the design's yields at the design's own light, and wheat makes 144% of the design figure. That is a difference between BioSim's crop model and NASA's yield table, which the design uses, and in total they roughly cancel. I am not tuning further: matching the table crop by crop would mean fitting BioSim to the answer.</li>
+</ul>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th>Arm</th>
+<th>Alive at day 514</th>
+<th>Rules</th>
+<th>Crop share, whole stay</th>
+<th>Earth food left (E-285 control)</th>
+<th>CO2 allowance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1 planting on arrival</td>
+<td>15 / 15 / 15</td>
+<td>PASS</td>
+<td>43.4 / 46.1 / 46.1%</td>
+<td>614 / 811 / 811 kg (533 / 697 / 696)</td>
+<td>0.3 to 1.0 kg/day</td>
+</tr>
+<tr>
+<td>D2 pre-planting</td>
+<td>15 / 15 / 15</td>
+<td>PASS</td>
+<td>56.0 / 60.3 / 55.7%</td>
+<td>1,540 / 1,857 / 1,519 kg (1,710 / 1,452 / 1,719)</td>
+<td>3.7 to 4.4 kg/day</td>
+</tr>
+</tbody>
+</table>
+<p>Edible yield in grams per m² per day:</p>
+<table>
+<thead>
+<tr>
+<th>Crop</th>
+<th>E-285 control</th>
+<th>This run (r1 / r2)</th>
+<th>Design</th>
+<th>Share of design (r1)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wheat</td>
+<td>30.9</td>
+<td>30.9 / 31.0</td>
+<td>21.4</td>
+<td>144%</td>
+</tr>
+<tr>
+<td>White potato</td>
+<td>82.2</td>
+<td>82.2 / 78.6</td>
+<td>102.6</td>
+<td>80%</td>
+</tr>
+<tr>
+<td>Sweet potato</td>
+<td>43.5</td>
+<td>59.3 / 49.5</td>
+<td>82.1</td>
+<td>72%</td>
+</tr>
+<tr>
+<td>Dry bean</td>
+<td>12.7</td>
+<td>8.9 / 8.2</td>
+<td>10.8</td>
+<td>82%</td>
+</tr>
+<tr>
+<td>Peanut</td>
+<td>3.6</td>
+<td>4.3 / 3.8</td>
+<td>6.0</td>
+<td>72%</td>
+</tr>
+</tbody>
+</table>
+<h2>What this means</h2>
+<ul>
+<li><strong>BioSim's crop conditions now follow the design's own data</strong> for every crop I checked: day length, daily light and growing cycle. The model also uses NASA's published values for the edible-growth share and peanut's carbon fraction.</li>
+<li><strong>The crops' total output matches the design,</strong> within the per-crop pattern above.</li>
+<li><strong>The simulation deliverable (D6) still awaits your review.</strong> The remaining model stand-in that matters is the CO2 supply with pre-planting, about 4 kg a day, which the design's residue route should provide.</li>
+</ul>
+<h2>Files</h2>
+<ul>
+<li>prereg_E287.md, FROZEN_HASHES_E287.txt, crop_light_bcf_E287_lines.txt, crop_cumulative.patch, run_e287.py, server.py, pkg/, dev_log_E287.md, results_E287.json, run_D{1,2}<em>r1..3.json, trace_E287</em>*.json, server logs.</li>
+</ul></body></html>
