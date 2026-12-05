@@ -71,6 +71,7 @@ PREFIX = {  # identifier prefixes: meaning, where the records live
  "MGS": [("Mars Global Simulant (MGS-1)", "std; TP-V5")],
  "PVH": [("part of a maker's model code (ISEKI PVH-103)", "E-036")],
  "SB":  [("USDA publication number (SB-346)", "SRC-125")],
+ "MVR": [("Master validation register report page (MVR-1 v1; MVR-2 spot-check and v2)", "reports/MVR-1.html, MVR-2.html")],
  "ZQXV":[("not a record prefix: the fake token planted by E-293's control, named in its report", "E-293")],
 }
 
@@ -204,7 +205,7 @@ DEF = {
  "KB":[("kilobyte", "std")], "MB":[("megabyte", "std")], "UTC":[("Coordinated Universal Time", "std")],
  "PDF":[("Portable Document Format", "std")], "CSV":[("comma-separated values file", "std")], "JSON":[("JavaScript Object Notation file", "std")],
  "HTTP":[("Hypertext Transfer Protocol", "std")], "REST":[("REST web interface style (BioSim server)", "std; E-262")],
- "README":[("read-me file", "std")], "IP":[("intellectual property", "std")], "Q&A":[("questions and answers", "std")],
+ "README":[("read-me file", "std")], "API":[("application programming interface", "std")], "HTML":[("Hypertext Markup Language (web page format)", "std")], "IP":[("intellectual property", "std")], "Q&A":[("questions and answers", "std")],
  "DN25":[("nominal pipe size 25 mm", "std")], "DN32":[("nominal pipe size 32 mm", "std")], "DN40":[("nominal pipe size 40 mm", "std")],
  "TM1080":[("MIL-STD-750 test method 1080 (single-event burnout)", "std; TP-V5")],
  "TF2":[("EN 54-20 test fire 2 (smouldering wood)", "std; TP-V5")], "TF3":[("EN 54-20 test fire 3 (glowing cotton)", "std; TP-V5")],

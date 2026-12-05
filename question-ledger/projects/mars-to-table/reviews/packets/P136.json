@@ -1,0 +1,104 @@
+{
+ "packet": "P136",
+ "release": "2026-12-05-RevEA-E-296",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-1355",
+   "question": "Are manufacturing tolerances achievable?",
+   "context": [
+    "SECTION 6 — MATERIALS AND MANUFACTURING"
+   ],
+   "answer": "No",
+   "basis": "Manufacturing tolerances are not defined, so achievability cannot be judged.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-290",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-290 | FLUID SYSTEMS SIZING (question ledger): flow rates, pressure losses, pump, valve and filter sizing, leak rates and isolation times, water hammer, cavitation, freezing, condensation and blockage, for coolant, nutrient, condensate and air loops | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-294": "OI-294 COST AND PROCUREMENT (question ledger): the design is costed only as equivalent system mass (ESM); add a money estimate tied to the configuration, its confidence, cost drivers, lead times, single-source and hard-to-replace parts, manufacturing, assembly, maintenance and life-cycle cost Claude",
+    "OI-97": "OI-97 Power total labels: proposal v1.3 ConOps 'steady total, design 267.8' omits the commons 4.92 kW; correct to growth modules plus commons in v1.4 (C-288) Claude Open (Core Message Set fixed in v1.1) | PROGRESS 2026-11-26: cannot be fixed in v1.3, which is frozen by DR-10; any change is v1.4 with",
+    "OI-91": "OI-91 Christopher's hypothesis (2026-11-23): plants' water-use cycles carry Earth-adapted, partly hard-wired rhythms; under harvest-and-replant without Earth seed restocking they will change over generations, possibly drastically and unexpectedly. Test idea [CL]: keep a frozen Earth seed reserve as "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P136-001"
+  },
+  {
+   "qid": "Q-1718",
+   "question": "Does the release manifest match both?",
+   "context": [
+    "2. Work package 69.1 — Release reconciliation"
+   ],
+   "answer": "Yes",
+   "basis": "Yes, by a per-release recorded procedure, not an automatic script: after each push that changes the site, the release procedure (question-ledger README, Publishing a release) requires a deploy check file that confirms Netlify's production deploy was built from the release commit, that release.json fetched from the deploy's own permalink has the same release, build time and catalog hash as the repository, and that five sampled pages match. Release 2026-12-05-RevEA-E-295 passed all three, and the 2026-12-04 deploy, used as a control, failed them (E-296). The manifest also matches the repository at every build (release gate, E-295). Limits: titles, not bytes, are compared on the public side; each release is checked just after it is published, so the newest release's file follows its push. [Changed from No after E-296.]",
+   "evidence": [
+    "E-296",
+    "E-295",
+    "site/release.json",
+    "question-ledger/README.md",
+    "question-ledger/projects/mars-to-table/evidence/deploy_checks/2026-12-05-RevEA-E-295.md"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-296": "Experiments row: E-296 | Public deploy check (OI-274 part; ledger Q-1718): does the public site serve the release manifest, checked per release by a recorded procedure? | prereg_E296.md 998769b6 (amendment A1: a later commit changing nothing under site/ also passes K1); sample_E296.json 6ef6dda0 (5 pages, seed 296) | Yes if K1 (Netlify production deploy ready, commit = release commit), K2 (permalink release.json release, built_utc, catalog_sha256 equal) and K3 (5 sampled titles equal) pass for E-295, the control (2026-12-04 deploy) fails, and the release procedure requires a deploy check file per release | E-295 deploy 6b146222 commit 13e998f: K1, K2 pass; K3 4 titles exact, 1 long title mat [...]",
+    "E-295": "Experiments row: E-295 | Release document list (OI-274 part; ledger Q-1225): does the release list every included document, and can a reader reach each one by links from the home page? | prereg_E295.md 6a030c5e, amendment A1 02aa9120 (folder links reach only index.html; stricter, before any fix); release_docs.py 2fa4b0f7, A1 66c73ee5 | Yes if after fixes the release gate passes D1 (every included document listed with size and sha256, both ways) and D2 (all reachable from index.html), and controls C1 orphan page and C2 changed file both fail | Before: 14 report pages linked nowhere, 73 superseded files behind a folder link Netlify cannot serve; fixed by a site map section, a superseded index  [...]",
+    "site/release.json": "File site/release.json (first lines): { \"project\": \"Feeding Potential Futures (Mars to Table), Navigator's Log R&D\", \"release\": \"2026-12-05-RevEA-E-296\", \"built_utc\": \"2026-12-05T21:23:00Z\", \"drawing_revision\": \"EA\", \"drawing_sheets\": 52, \"package_pdf\": \"Mars_to_Table_Drawing_Package_Inc2_RevEA.pdf\", \"package_sha256\": \"f62ce49c5fa8db37835af3e3ba4717274f29383ba0dcc3a06c85926708864ff7\", \"catalog_sha256\": \"15b5662af36f57bc09de931cfb9fa5fc26bfc874aff871707d7c7d31c211b204\", \"latest_experiment\": \"E-296\", \"experiment_records\": 296, \"experiment_counting_rule\": \"one per catalog row, E-001 to E-296; numbers skipped: none; corrected and withdrawn results stay in the count\", \"holds\": { \"numbered\": 161,  [...]",
+    "question-ledger/README.md": "File question-ledger/README.md (first lines): # Question ledger Every project is held to every question. Each question gets one current answer per release, every answer cites evidence that lives in this repository, and every answer is reviewed by someone other than the person who wrote it. A check runs on every push and fails until all of that is true. AI safety gate not passed; human review required (DR-25). **Status (release [struck: 2026-12-05-RevEA-E-292] [struck: 2026-12-05-RevEA-E-293] [struck: 2026-12-05-RevEA-E-294] 2026-12-05-RevEA-E-295):** ledger check PASS; 3,155 questions, all reviewed. E-257 set a readiness gate against the Mars to Table rules (readiness.html: not ready; 42 ite [...]",
+    "question-ledger/projects/mars-to-table/evidence/deploy_checks/2026-12-05-RevEA-E-295.md": "File question-ledger/projects/mars-to-table/evidence/deploy_checks/2026-12-05-RevEA-E-295.md (first lines): # Deploy check: release 2026-12-05-RevEA-E-295 AI safety gate not passed; human review required (DR-25). Recorded by Claude [CL], 2026-12-05, under E-296 (prereg_E296.md). **K1 deploy record (Netlify API, site c25b02a0).** Current production deploy 6b1462226fbf77958106cd29: - state ready, context production, published 2026-12-05T19:12:43Z; - commit_ref 13e998f81f1b679da1f88790123cf4217c280c17, which equals the repository commit that passed the ledger check; - netlify.toml publishes site/ with no build command. **PASS.** **K2 public manifest.** Fetched from https://6b1462226fbf77958106c [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-271": "OI-271 CHECKER FAULT INJECTION (R-05 F30, F43): attack our release gate, drawing checker, claims check, hold checker and language checker with missing files, bad hashes, right hash on the wrong file, stale manifest, duplicate run as replicate, omitted value, failed-then-passed retest, unauthorized s",
+    "OI-318": "OI-318 EVIDENCE INDEX CONTENT HASHES (after blind review P105): 379 evidence IDs (drawing sheets, holds, public claims, hazard groups, occupancy holds) carry the placeholder 'present' instead of a hash of their content, so a change to one never makes the answers citing it STALE; hash each from its s",
+    "OI-298": "OI-298 QUESTION LEDGER PROCESS (question ledger review, 2026-12-01): a test-run record schema with raw-data hashes, the procedure hash, article and configuration IDs, expected data files, exclusions with reasons, and duplicate and reuse detection; an authorization record for human reviewers with sco"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P136-002"
+  },
+  {
+   "qid": "Q-0319",
+   "question": "Release readiness: How accurately and consistently does the published package represent the current project?",
+   "context": [
+    "Tests still required: __________",
+    "Human specialist reviews required: __________",
+    "Suggested interpretation"
+   ],
+   "answer": "No",
+   "basis": "Not fully: remaining gaps are those OI-274 still lists (a written counting rule for every public count, a generated diff between releases, an impact list when an assumption changes, and manifest fields for the crop, area and mission bases). Its document-list part is done (E-295: every included document listed with sha256 and reachable) and its public deploy comparison is now a recorded per-release step (E-296). E-223 fixed the Rev BB heading and struck DR-31 and DR-51.",
+   "evidence": [
+    "OI-274",
+    "E-223",
+    "E-295",
+    "E-296"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "CF"
+   ],
+   "fix": "OI-274",
+   "evidence_text": {
+    "OI-274": "OpenItems row: OI-274 | RELEASE RECONCILIATION (R-05 F15, F31, F38, F41): written counting rule for every public count; generated diff between releases; impact list when an assumption changes (check 50.7% and 40.8% food shares against P10); manifest adds crop model, area, mission basis, mass and power basis, tests written vs run, reviewers, known mismatches; also (question ledger review, P129): list every included document in the release (about 290 report pages, recipe book, meal plans, registers) and link the report pages the library does not index (MVR-1, MVR-2, HZ-A1, P0-REVIEW-1, TP-V1 to V5, R-05-loop) | Claude | Open (R-05, 2026-12-01) DOCUMENT LIST DONE 2026-12-05 (E-295): release.jso [...]",
+    "E-223": "Experiments row: E-223 | Record faults found by ledger review packets P019 to P038: the Moon stay given as 500 days against DR-28's 500 sols, the drawings heading at Rev BB, a decoy drawing (D-450) in the public folder, DR-31, DR-36 and DR-51 old values unstruck, E-153's stale verdict, PC-01 maturity, release.json's DR-08 reference, REQ-034's blank tag, FACT-11 | check_e223.py (rules S28 to S30; record checks C7 to C16) with prereg_E223.md hashed in FROZEN_HASHES_E223.txt before any fix; two crash fixes before any result, disclosed | Pass if S28 to S30 each hit the pre-fix copy and C7 to C16 are false there, the fixed site has 0 hits and C7 to C16 true, E-222 v2 still clean, and the release  [...]",
+    "E-295": "Experiments row: E-295 | Release document list (OI-274 part; ledger Q-1225): does the release list every included document, and can a reader reach each one by links from the home page? | prereg_E295.md 6a030c5e, amendment A1 02aa9120 (folder links reach only index.html; stricter, before any fix); release_docs.py 2fa4b0f7, A1 66c73ee5 | Yes if after fixes the release gate passes D1 (every included document listed with size and sha256, both ways) and D2 (all reachable from index.html), and controls C1 orphan page and C2 changed file both fail | Before: 14 report pages linked nowhere, 73 superseded files behind a folder link Netlify cannot serve; fixed by a site map section, a superseded index  [...]",
+    "E-296": "Experiments row: E-296 | Public deploy check (OI-274 part; ledger Q-1718): does the public site serve the release manifest, checked per release by a recorded procedure? | prereg_E296.md 998769b6 (amendment A1: a later commit changing nothing under site/ also passes K1); sample_E296.json 6ef6dda0 (5 pages, seed 296) | Yes if K1 (Netlify production deploy ready, commit = release commit), K2 (permalink release.json release, built_utc, catalog_sha256 equal) and K3 (5 sampled titles equal) pass for E-295, the control (2026-12-04 deploy) fails, and the release procedure requires a deploy check file per release | E-295 deploy 6b146222 commit 13e998f: K1, K2 pass; K3 4 titles exact, 1 long title mat [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-274 | RELEASE RECONCILIATION (R-05 F15, F31, F38, F41): written counting rule for every public count; generated diff between releases; impact list when an assumption changes (check 50.7% and 40.8% food shares against P10); manifest adds crop model, area, mission basis, mass and power basis, tests written vs run, reviewers, known mismatches; also (question ledger review, P129): list every included document in the release (about 290 report pages, recipe book, meal plans, register [...]",
+   "closest_open_items": {
+    "OI-271": "OI-271 CHECKER FAULT INJECTION (R-05 F30, F43): attack our release gate, drawing checker, claims check, hold checker and language checker with missing files, bad hashes, right hash on the wrong file, stale manifest, duplicate run as replicate, omitted value, failed-then-passed retest, unauthorized s",
+    "OI-325": "OI-325 GENERAL AUDIT LINKS (E-253): the section-heading area rule files any heading with \"required\" under Requirements (181 questions, left unplaced); fix and retest the rule, place the 618 unplaced questions, and have an outside reviewer check a blind sample of the 285 hand-linked parents. E-254: h",
+    "OI-319": "OI-319 SYNTHETIC DATA MARKING (after blind review P106): every decoy, planted or example record carries a visible mark in the record itself (the decoy drawing D-450's title block and sheet, each planted ledger answer, any example dataset), not only a flag in its manifest or a separate file; D-450 re"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P136-003"
+  }
+ ]
+}

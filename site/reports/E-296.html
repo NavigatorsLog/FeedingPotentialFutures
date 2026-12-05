@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="index,follow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-296</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-296 report: each release is now checked against the public site, and release E-295 matches (OI-274 part)</h1>
+<p>AI safety gate not passed; human review required (DR-25). Written by Claude [CL], 2026-12-05.</p>
+<ul>
+<li><strong>Frozen before any comparison:</strong> the preregistration and the page sample (FROZEN_HASHES_E296.txt: prereg 998769b6, sample_E296.json 6ef6dda0).</li>
+<li><strong>Amendment A1:</strong> a commit that only records a deploy check also counts. It was added after the E-295 checks and before any later release was checked.</li>
+</ul>
+<p><strong>Verdict: PASS.</strong> For release 2026-12-05-RevEA-E-295:
+- the public deploy was built from the release commit;
+- its manifest equals the repository's;
+- five sampled pages have the same titles.</p>
+<p>The control (yesterday's deploy) failed every check, as required. The check is now a written step in the release procedure, with one record file per release.</p>
+<h2>In plain words</h2>
+<ul>
+<li><strong>The question.</strong> Is the public website the same as the release in the repository? Before today this had been checked once, by hand, and the result was not part of any release.</li>
+<li><strong>The three checks.</strong></li>
+<li><strong>K1.</strong> Netlify's own record says the live site was built from exactly the commit that passed our checks.</li>
+<li><strong>K2.</strong> The live site's release record, fetched from an address that cannot be cached, has the same release name, build time and catalog fingerprint as the repository's.</li>
+<li><strong>K3.</strong> Five pages picked at random beforehand have the same titles.</li>
+<li><strong>The control.</strong> Run against yesterday's deploy, all three checks fail, as they should.</li>
+<li><strong>Not automatic.</strong> This workspace cannot fetch the website from a program, so the check is a recorded step done after each push, not a script. A release with no record file has not been checked.</li>
+</ul>
+<h2>Instrument</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Source</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K1</td>
+<td>Netlify API, site c25b02a0, current production deploy</td>
+<td>ready; production; commit equals the pushed commit (A1: or a later commit changing nothing under site/); site/ published with no build command</td>
+</tr>
+<tr>
+<td>K2</td>
+<td>release.json from the deploy permalink (WebFetch)</td>
+<td>release, built_utc, catalog_sha256 equal the repository</td>
+</tr>
+<tr>
+<td>K3</td>
+<td>5 HTML pages, seed 296, drawn before freezing</td>
+<td>page titles equal the repository</td>
+</tr>
+</tbody>
+</table>
+<h2>Decision rule (preregistered)</h2>
+<p><strong>Yes for Q-1718</strong> if all of these hold:
+- K1 to K3 pass for release E-295;
+- the control fails as required;
+- the release procedure lists the deploy check as a required step, with a record file per release.</p>
+<p>The basis must say the check is per release and recorded, not automatic.</p>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Release E-295 (deploy 6b146222, commit 13e998f)</th>
+<th>Control: deploy 6b1395db, commit 1ef2d8c</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K1</td>
+<td>Pass: commit equals the release commit; ready, production</td>
+<td>Fails as required: commit differs</td>
+</tr>
+<tr>
+<td>K2</td>
+<td>Pass: release, built_utc, catalog_sha256 and latest_experiment all equal</td>
+<td>Fails as required: release E-292</td>
+</tr>
+<tr>
+<td>K3</td>
+<td>Pass: 4 titles equal; 1 long title (149 characters) matched at both ends, read in two parts</td>
+<td>glossary.html missing (client error), as required</td>
+</tr>
+</tbody>
+</table>
+<p>The full record is in evidence/deploy_checks/2026-12-05-RevEA-E-295.md.</p>
+<h2>Limits (reported, not deciding)</h2>
+<ul>
+<li><strong>K3 is not byte-level.</strong> It compares titles, not bytes.</li>
+<li><strong>Fetch tool limits.</strong> The fetch tool is a model reading the page. It would not quote the long E-209 title whole, and it miscounted its length (151 against 149).</li>
+<li><strong>K1 trusts Netlify.</strong> It relies on Netlify's record that it published the committed folder unchanged.</li>
+<li><strong>One release behind.</strong> Each release is checked after it is pushed, so the release that records an answer is checked one step later. This release's own check (E-296) is filed after its push.</li>
+<li><strong>Maturity 1.</strong> One release checked under the new procedure.</li>
+</ul>
+<h2>Effect on records</h2>
+<ul>
+<li><strong>Q-1718</strong> ("Does the manifest match the public site?") can be re-answered Yes, under the stated basis.</li>
+<li><strong>OI-274:</strong> the public deploy comparison is done as a recorded procedure. Still open: the counting rule, the release diff, the impact list and the manifest bases.</li>
+</ul></body></html>
