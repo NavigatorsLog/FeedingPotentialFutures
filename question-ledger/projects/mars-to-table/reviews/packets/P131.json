@@ -1,0 +1,75 @@
+{
+ "packet": "P131",
+ "release": "2026-12-05-RevEA-E-292",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-0565",
+   "question": "Are all discrepancies assigned an explanation or open finding?",
+   "context": [
+    "SECTION 11 — MASS, ENERGY, WATER, AIR AND RESOURCE BALANCES"
+   ],
+   "answer": "No",
+   "basis": "Most known discrepancies have open items (OI-263 power, OI-261 stale computations, R-05 F38 food shares under OI-274, drawing numbers under OI-271), but not all: R-05 F37 (the robot page describes the earlier architecture) is carried without an open item, and E-247 left 385 Rev EA drawing-number mismatches unclassified.",
+   "evidence": [
+    "OI-263",
+    "OI-261",
+    "OI-274",
+    "OI-271",
+    "E-247"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-333",
+   "evidence_text": {
+    "OI-263": "OpenItems row: OI-263 | POWER ROLL-UP (R-05 F07, F22): one load reconciliation for every reported total (317 kW P9 connected peak, 337 kW D-205 main bus, 316.7 kW Rev DY block diagram, 283.4 kW P10 design E-213): equipment, operating state, continuous, peak and transient, losses, and what each figure sizes. Gemini's 335.5 kW is unverified input | Claude | Open (R-05, 2026-12-01)",
+    "OI-261": "OpenItems row: OI-261 | Rerun two stale computations found by E-212: E-096 community room (131 people) for the DR-46 room size, and E-088 Moon CO2 from residue after the E-190 and E-193 balance | Claude | Open",
+    "OI-274": "OpenItems row: OI-274 | RELEASE RECONCILIATION (R-05 F15, F31, F38, F41): written counting rule for every public count; generated diff between releases; impact list when an assumption changes (check 50.7% and 40.8% food shares against P10); manifest adds crop model, area, mission basis, mass and power basis, tests written vs run, reviewers, known mismatches; also (question ledger review, P129): list every included document in the release (about 290 report pages, recipe book, meal plans, registers) and link the report pages the library does not index (MVR-1, MVR-2, HZ-A1, P0-REVIEW-1, TP-V1 to V5, R-05-loop) | Claude | Open (R-05, 2026-12-01)",
+    "OI-271": "OpenItems row: OI-271 | CHECKER FAULT INJECTION (R-05 F30, F43): attack our release gate, drawing checker, claims check, hold checker and language checker with missing files, bad hashes, right hash on the wrong file, stale manifest, duplicate run as replicate, omitted value, failed-then-passed retest, unauthorized sign-off, unflagged dependency change; add mass, carbon, water and energy closure checks to model runs | Claude | Open (R-05, 2026-12-01) FINDING 2026-12-03 (E-245): the drawing checker's number test (D10) passed a planted wrong value (1.9 m for 1.7 m): it matches any of 3,676 registry values after rounding, so every one-decimal value 0.1 to 9.9 and 355 of the integers 1 to 999 pas [...]",
+    "E-247": "Experiments row: E-247 | Source-tied drawing number test D10S (OI-271): does matching each number only against values registered to its own cited sources catch planted wrong numbers that D10 lets through? | prereg_E247.md (2e4ebbb3), check_e247d.py (E-245 checker plus report-only D10S), plant_e247.py, registry_e247.json (E-245 registry) | R1 D10S catches at least 95% of 60 perturb plants (x1.1) and 40 cross-source plants; R2 D10 under 50% on cross plants confirms its weakness; R3 GATE if R1 and zero Rev EA failures, REPORT if R1 only, else FAIL; C1 D1 to D20 equal E-245 | D10S caught 47/60 perturb (78.3%) and 28/40 cross (70.0%); old D10 16/60 and 0/40. 24 of 25 misses collide with another v [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-333 | DISCREPANCY REGISTER (question ledger review, P130): give every known discrepancy an explanation or an open item, starting with R-05 F37 (the robot page describes the earlier architecture; carried, not checked, with no open item) and the 385 Rev EA drawing-number mismatches E-247 left unclassified (OI-271) | Claude | Open (2026-12-05)",
+   "closest_open_items": {
+    "OI-274": "OI-274 RELEASE RECONCILIATION (R-05 F15, F31, F38, F41): written counting rule for every public count; generated diff between releases; impact list when an assumption changes (check 50.7% and 40.8% food shares against P10); manifest adds crop model, area, mission basis, mass and power basis, tests w",
+    "OI-261": "OI-261 Rerun two stale computations found by E-212: E-096 community room (131 people) for the DR-46 room size, and E-088 Moon CO2 from residue after the E-190 and E-193 balance Claude Open",
+    "OI-271": "OI-271 CHECKER FAULT INJECTION (R-05 F30, F43): attack our release gate, drawing checker, claims check, hold checker and language checker with missing files, bad hashes, right hash on the wrong file, stale manifest, duplicate run as replicate, omitted value, failed-then-passed retest, unauthorized s"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P131-001"
+  },
+  {
+   "qid": "Q-2164",
+   "question": "SW-006 A failed replicate is omitted Are complete run records required?",
+   "context": [
+    "G1. Software adversarial scenarios",
+    "G2. Required software controls",
+    "ID Scenario Expected challenge"
+   ],
+   "answer": "No",
+   "basis": "Common rule 2 requires every run, failed and aborted included, to be reported, but nothing checks that run records are complete.",
+   "evidence": [
+    "question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-300",
+   "evidence_text": {
+    "question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md": "File question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md (first lines): --- title: \"Earth-twin test procedures v7: TP-20 and TP-21 pass marks reset for crop baseline P10 (DR-87, OI-262); otherwise as v6\" date: 2026-11-29 author: Christopher Blake Head, Navigator's Log R&D (drafted by Claude [CL]; programme order decided by Christopher, DR-83) status: AI safety gate not passed; human review required (DR-25). Paper procedures; no spending; to be reviewed by the lab or engineer who runs each test. --- # Earth-twin test procedures v7 (v6 with the TP-20 and TP-21 pass marks reset for P10; 35 written) ## Plain-language summary - **v7 resets two pass marks for the bigge [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-300 | WASTE BEYOND CROP RESIDUE (question ledger review, 2026-12-01): storage, containment and alternate disposal for waste other than crop residue (packaging, spent media and filters, galley waste, failed equipment), and a disposal strategy for failed equipment | Claude | Open (question ledger review, 2026-12-01)",
+   "closest_open_items": {
+    "OI-271": "OI-271 CHECKER FAULT INJECTION (R-05 F30, F43): attack our release gate, drawing checker, claims check, hold checker and language checker with missing files, bad hashes, right hash on the wrong file, stale manifest, duplicate run as replicate, omitted value, failed-then-passed retest, unauthorized s",
+    "OI-268": "OI-268 TEST PROCEDURES v8 (R-05 F29): every procedure fixes lower and upper test conditions; every reported value traces to raw instrument output, calibrated instrument, run, time, operator and witness; typed summaries count as unverified; failed runs stay visible Claude Open (R-05, 2026-12-01)",
+    "OI-298": "OI-298 QUESTION LEDGER PROCESS (question ledger review, 2026-12-01): a test-run record schema with raw-data hashes, the procedure hash, article and configuration IDs, expected data files, exclusions with reasons, and duplicate and reuse detection; an authorization record for human reviewers with sco"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P131-002"
+  }
+ ]
+}
