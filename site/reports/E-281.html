@@ -1,0 +1,138 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="index,follow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-281</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-281 report: a closed-loop oxygen feed holds the habitat at 19 kPa</h1>
+<p>AI safety gate not passed; human review required (DR-25). Written by Claude [CL], 2026-12-04. Preregistration prereg_E281.md (c4655d5f), frozen before the runs together with the runner, model, parameters and jar (FROZEN_HASHES_E281.txt).</p>
+<p><strong>Verdict: PASS. All six preregistered rules hold in all three runs, the first all-rules PASS for the full BioSim model of the design. Mechanism CONFIRMED (T13). H1 TRUE.</strong></p>
+<h2>In plain words</h2>
+<ul>
+<li><strong>The oxygen slide is fixed.</strong> The model used to feed the habitat a fixed 16.4 mol of oxygen an hour. The crew use 16.65, so the air lost about a quarter of a mole an hour. Now the feed tops up to 19.0 kPa each hour, and habitat oxygen stays between 18.8 and 19.2 kPa for the whole 514 days.</li>
+<li><strong>All 15 crew lived to the end in all three runs.</strong> Water stayed above 8,880 L, and grown food was about 40% of what the crew ate to day 200, as in E-280.</li>
+<li><strong>The cause matched the prediction.</strong> The crew's measured extra use (0.245 mol/h above the fixed feed) equals the E-280 slide (about 0.244 mol/h).</li>
+<li><strong>Oxygen never went near the fire-trip limit:</strong> the maximum was 34.0% against the 35.0% trip.</li>
+</ul>
+<h2>Decision rules against outcomes</h2>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>r1</th>
+<th>r2</th>
+<th>r3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1 all 15 alive at end</td>
+<td>pass</td>
+<td>pass</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>R2 grown store rises and falls</td>
+<td>pass</td>
+<td>pass</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>R3prime habitat O2 16 to 23 kPa while alive</td>
+<td>pass (18.77 to 19.21)</td>
+<td>pass</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>R4 potable never zero</td>
+<td>pass (min 8,900 L)</td>
+<td>pass (8,882)</td>
+<td>pass (11,730)</td>
+</tr>
+<tr>
+<td>R5 habitat CO2 at most 1.0 kPa</td>
+<td>pass (0.20)</td>
+<td>pass (0.20)</td>
+<td>pass (0.26)</td>
+</tr>
+<tr>
+<td>R6 habitat O2 at most 35.0% by volume</td>
+<td>pass (33.97%)</td>
+<td>pass</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>T13 crew use minus 16.4 in 0.183 to 0.305 mol/h</td>
+<td>0.245</td>
+<td>0.245</td>
+<td>0.245</td>
+</tr>
+</tbody>
+</table>
+<h2>Against the control (E-280 H, fixed 16.4 mol/h feed)</h2>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>E-280 r1 / r2 / r3</th>
+<th>E-281 r1 / r2 / r3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lowest habitat O2 (kPa)</td>
+<td>11.70 / 11.70 / 11.70</td>
+<td>18.77 / 18.77 / 18.77 (H1 TRUE; no overlap)</td>
+</tr>
+<tr>
+<td>Alive at end</td>
+<td>15 / 15 / 15</td>
+<td>15 / 15 / 15</td>
+</tr>
+<tr>
+<td>Lowest potable (L)</td>
+<td>8,810 / 8,913 / 11,730</td>
+<td>8,900 / 8,882 / 11,730</td>
+</tr>
+<tr>
+<td>Grown share to day 200</td>
+<td>0.396 / 0.398 / 0.404</td>
+<td>0.398 / 0.398 / 0.406</td>
+</tr>
+<tr>
+<td>Mean O2 feed (mol/h)</td>
+<td>16.4 (fixed)</td>
+<td>16.64</td>
+</tr>
+</tbody>
+</table>
+<h2>Two honest limits on this PASS</h2>
+<ol>
+<li><strong>The three runs are not three independent looks.</strong></li>
+<li>r1 and r2 agree to many decimal places, and 16 of 30 summary fields are identical. Run r3, which ran alone, differs mainly in growth-room CO2 control (22% of hours in band against 77%).</li>
+<li>The model's run-to-run spread has almost vanished now that water is not on a knife edge.</li>
+<li>So "3 of 3" here is closer to one look than to three. This PASS stays at maturity 1, observed in this build.</li>
+<li>A second independent look needs a different condition, for example the planned step-3 rerun or a stress case, not a repeat.</li>
+<li><strong>The growth rooms hold almost no oxygen.</strong></li>
+<li>The model's oxygen collector (O2_From_Growth_Rooms, up to 46.9 mol/h) empties the growth-room air to about 0.1% O2 within the first month of the precursor, and it stays there.</li>
+<li>BioSim's crops do not react to oxygen, so nothing in these runs fails. Real plants respire oxygen at night and roots need it, though.</li>
+<li>This is a model limit the result does not test. It was present in earlier runs too.</li>
+<li>Once the oxygen store fills (about mission day 80), the surplus is spilled from the store, which in practice means vented.</li>
+</ol>
+<h2>What this means for the deliverable (readiness D6)</h2>
+<ul>
+<li><strong>The model now runs the design end to end in BioSim and passes all six rules in one build.</strong> The rules cover crew alive, food grown and eaten, water, CO2 and O2.</li>
+<li><strong>The build still rests on allowances and runner-side controls,</strong> each recorded:</li>
+<li>make-up water (C-290);</li>
+<li>a Mars-air CO2 stand-in;</li>
+<li>precursor mode;</li>
+<li>hourly CO2 and O2 controllers;</li>
+<li>five BioSim source patches.</li>
+<li><strong>I am keeping D6 at PARTIAL [CL],</strong> pending a second independent look and your human review.</li>
+</ul>
+<h2>Still open</h2>
+<ul>
+<li><strong>Growth-room O2 floor</strong> (above).</li>
+<li><strong>Growth-room CO2 band</strong> varies (22 to 77% of mission hours in band).</li>
+<li><strong>Uncounted crop uptake</strong> (E-279).</li>
+<li><strong>Grown share is about 40%,</strong> against the E-258 design figure of 52.5%.</li>
+<li><strong>Why r3 differs</strong> when it runs alone (possibly thread timing inside BioSim; not checked).</li>
+</ul>
+<h2>Files</h2>
+<ul>
+<li>prereg_E281.md, FROZEN_HASHES_E281.txt, run_e281.py, server.py, pkg/ (config v0.6.3), dev_log_E281.md, results_E281.json, run_O_r1..3.json, trace_E281_O_r1..3.json, server logs.</li>
+</ul></body></html>
