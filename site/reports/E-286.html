@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="index,follow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-286</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-286 report: planting on arrival has about 7% intake headroom, and the margin arithmetic predicted it to within 2 kg</h1>
+<p>AI safety gate not passed; human review required (DR-25). Written by Claude [CL], 2026-12-04. Preregistration prereg_E286.md (ca309c82), frozen before the runs together with the runner, jar, model and parameters (FROZEN_HASHES_E286.txt).</p>
+<p><strong>Verdict:</strong>
+- <strong>Margin model SUPPORTED:</strong> P1 and P2 both hold.
+- <strong>Arms:</strong> M PASS (all six rules, three runs). H FAIL (R1 in two of three runs, as predicted).
+- <strong>T16 FALSE in one run:</strong> an arm H crew survived while eating below need.</p>
+<h2>In plain words</h2>
+<ul>
+<li><strong>The question.</strong> In E-285, planting on arrival kept everyone alive at the design's planned 3,134 kcal per person per day, but with little Earth food left over. From that leftover I predicted the crew could afford about 3,362 kcal before running out: they should live at 3,300 and not all live at BioSim's 3,617.</li>
+<li><strong>At 3,300 kcal, all 15 lived in all three runs.</strong> Earth food left at the end was 146, 144 and 322 kg. I had predicted about 145 kg for the worst case.</li>
+<li><strong>At 3,617 kcal the Earth food ran out on day 450 to 467.</strong></li>
+<li>Two runs lost crew: 8 and 12 alive at the end, first deaths on days 499 and 502.</li>
+<li>The third run kept all 15 alive by eating less than needed for the last seven weeks (an average of 3,440 kcal over the stay).</li>
+<li><strong>The planting-on-arrival plan has roughly 7% intake headroom</strong> over the design's planned diet. Pre-planting has more: it survives at 3,617 with two to four weeks of food left (E-285).</li>
+</ul>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th>Arm</th>
+<th>Intake need</th>
+<th>Alive at day 514</th>
+<th>First death</th>
+<th>Earth food gone</th>
+<th>Earth food left</th>
+<th>Crop share, whole stay</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M r1 / r2 / r3</td>
+<td>3,300</td>
+<td>15 / 15 / 15</td>
+<td>none</td>
+<td>not gone</td>
+<td>146 / 144 / 322 kg</td>
+<td>40.2 / 40.1 / 42.4%</td>
+</tr>
+<tr>
+<td>H r1 / r2 / r3</td>
+<td>3,617</td>
+<td>8 / 15 / 12</td>
+<td>day 499 / none / day 502</td>
+<td>day 450 / 467 / 467</td>
+<td>0</td>
+<td>39.4 / 40.8 / 40.7%</td>
+</tr>
+<tr>
+<td>E-285 D1 (control)</td>
+<td>3,134</td>
+<td>15 / 15 / 15</td>
+<td>none</td>
+<td>not gone</td>
+<td>533 to 697 kg</td>
+<td>42.3 to 44.5%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Intake check (T16):</strong> M ate exactly 3,300. H r2 averaged 3,440 against a need of 3,617, so T16 is FALSE: that crew survived underfed. BioSim lets crew run a calorie deficit for some weeks before anyone dies.</li>
+<li><strong>Rules:</strong> water, oxygen and CO2 stayed within the rules in every run (R2 to R6 pass in all six).</li>
+</ul>
+<h2>Process note</h2>
+<ul>
+<li><strong>The runner's parent process was stopped partway through</strong> (the session paused), after four of six runs had finished.</li>
+<li><strong>The missing runs, M r2 and M r3,</strong> were rerun with the same frozen script in its worker mode.</li>
+<li><strong>The analysis section was copied verbatim</strong> into analyse_e286.py and run. No rule, input or code path changed.</li>
+</ul>
+<h2>What this means</h2>
+<ul>
+<li><strong>For the deliverable.</strong> The design's planting-on-arrival plan works at the planned diet but has thin headroom: about 230 kcal per person per day, or about 7%. A crew that needs BioSim's figure would run short in the last two months. Pre-planting (DR-93) roughly triples the margin.</li>
+<li><strong>For the method.</strong> A number predicted in advance from one run's leftovers matched the next experiment within 2 kg. That is good evidence the model's food accounting is now internally consistent.</li>
+</ul>
+<h2>Also in this folder</h2>
+<ul>
+<li><strong>BioSim_issue_drafts_2026-12-04.md:</strong> five short issue drafts for you to post if you choose. I could not check the repository's issue list from my workspace.</li>
+</ul>
+<h2>Files</h2>
+<ul>
+<li>prereg_E286.md, FROZEN_HASHES_E286.txt, run_e286.py, analyse_e286.py, server.py, pkg/, dev_log_E286.md, results_E286.json, run_{H,M}<em>r1..3.json, trace_E286</em>*.json, server logs, BioSim_issue_drafts_2026-12-04.md.</li>
+</ul></body></html>
