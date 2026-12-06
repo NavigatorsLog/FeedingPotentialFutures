@@ -1,0 +1,215 @@
+# Audit: Mars to Table Drawing Package Inc2 Rev EA — Mathematical & Scientific Accuracy
+
+**Scope:** D-501 through D-800 (11 sheets). I checked internal arithmetic, unit consistency, mass/energy balances, and plausibility of physical/chemical assumptions. Where a value is a stated design input (e.g., "95% O₂"), I checked only that downstream uses are consistent with it.
+
+**Bottom line:** The package is internally coherent in most places, but there are several **hard arithmetic errors** (mass-balance, power/energy, and time conversions) and a handful of **scientific/engineering claims that are wrong or unsupported**. The most serious are flagged **[CRITICAL]**; the rest are **[MAJOR]** or **[MINOR]**.
+
+---
+
+## D-501 — Residue loop flows and sizing
+
+| # | Finding | Severity |
+|---|---|---|
+| 1 | **Oxygen mass balance does not close.** The table gives the input as "Inerts (including 3.5% N₂) ≈ 1.36 kg/day" and "O₂ ≈ 0.60–0.65 kg/day," but the block-flow note says "O₂ 1.9 kg (…3.5% inerts)… output total 1.96 kg." 1.9 + 1.36 ≈ 3.26 kg, not 1.96 kg; and 0.60–0.65 kg O₂ is inconsistent with a 1.9 kg O₂ stream. One of the two representations is wrong. The "0.60 kg/day O₂ surplus" line also cannot be reconciled with "0.6 kg/day O₂ to the CO₂ scrubber" and a 1.9 kg O₂ source without an explicit sink. | **[CRITICAL]** |
+| 2 | **"O₂ 1.9 kg, inert 3.5%" is self-inconsistent as written.** If 3.5% is the inert *fraction* of the gas stream, then with 1.9 kg O₂ the inerts would be ≈0.069 kg, not 1.36 kg. If 3.5% N₂ is a fraction of total inerts, that is a different (and unstated) basis. The note labels it "Inerts (including 3.5% N₂)," which makes 3.5% a sub-fraction of 1.36 kg (≈0.048 kg N₂) — but then "O₂ 1.9 kg (…3.5% inerts)" in the flow note is mislabeled. Clarify basis. | **[MAJOR]** |
+| 3 | "O₂ ≈ 0.60 kg/day surplus" vs. "0.60 kg/day O₂ to the CO₂ scrubber" — a surplus sent to a scrubber is a contradiction unless the scrubber is a sink for *excess* O₂ (unusual; scrubbers remove CO₂). Likely a wording error, but it breaks the mass balance as drawn. | **[MAJOR]** |
+| 4 | "Residue ≈ 0.50 kg/day (dry)" and "about 1.4 kg/day wet (65% water)" → dry fraction = 0.35 × 1.4 = **0.49 kg/day**, consistent to rounding. ✔ | OK |
+| 5 | "Urine ≈ 1.5 kg/day wet (95% water)" → dry = 0.075 kg/day. Consistent with "about 0.10 kg/day" only to ~25%; the table says "≈1.5 kg/day wet," the flow note says "1.4 kg/day wet (65% water)." **These are different streams with the same label** — one 95% water, one 65% water. Cannot both be the urine line. | **[MAJOR]** |
+| 6 | "Inerts ≈ 1.36 kg/day" for a crew of ~4 is physically plausible only if it includes food packaging, wipes, and structural offgassing; as a pure N₂/Ar inert gas load it is far too high for a closed loop (would imply ~340 g/person/day of inert gas). If it is total inert *mass* (not gas), the "3.5% N₂" annotation is meaningless. Label basis (gas vs. solid inert). | **[MAJOR]** |
+| 7 | **"BR-C1: 2.6 kg/day wet, 85% water, 0.15 kg/day dry"** — 2.6 × 0.15 = 0.39 kg/day dry, not 0.15. Either the wet mass or the dry mass is wrong. **[CRITICAL arithmetic]** | **[CRITICAL]** |
+| 8 | "HTC-C1: 4.0 kg/day wet, 70% water" → dry = 1.2 kg/day. Table says "≈0.35 kg/day dry." Inconsistent by ~3.4×. | **[CRITICAL]** |
+| 9 | "WC-C1: about 1.5 kg/day wet (90% water)" → dry 0.15 kg/day; table says "≈0.10 kg/day." Within rounding of a 90% figure, acceptable but note the 10% discrepancy. | [MINOR] |
+| 10 | "Brine ≈ 0.25 kg/day" with "about 3.5% of input" — 0.25/3.5% = 7.1 kg/day input, but the loop input is ~5.34 kg/day (1.9 O₂ + 1.36 inerts + 0.6 residue + 1.4 urine ≈ 5.26). 0.25/5.26 = 4.8%, not 3.5%. | [MINOR] |
+| 11 | "Hygroscopic water ≈ 0.5 kg/day" and "brine ≈ 0.05 kg/day" are listed as *outputs* but also as *sources* of the same name in the loop note; the diagram shows both "≈0.6 kg/day" and "0.5 kg/day" for hygroscopic water. Pick one. | [MINOR] |
+| 12 | **Thermal claim:** "average ≈0.05 kW" for the dryer, with a note that "peak 0.3 kW." If 0.5 kg/day water is evaporated at ~2.4 MJ/kg, that is 1.2 MJ/day = **0.014 kW average**, not 0.05 kW. Even at 50% efficiency, 0.028 kW. The 0.05 kW figure is ~3.5× the thermodynamic minimum. Not impossible (inefficiency, sensible heat), but should be justified. | [MAJOR] |
+| 13 | "Urine processor (UPPA) at 1.2 kW" for ~1.5 kg/day urine: 1.2 kW × 24 h = 28.8 kWh/day = 104 MJ/day for ~1.4 kg water removed → **~74 MJ/kg water**, ~30× the latent heat of vaporization. Even accounting for inefficiency and parasitic loads, this is anomalously high and should be checked against the vendor spec (it may be a *peak* rating, not continuous). | **[MAJOR]** |
+| 14 | "Brine processor (BCR) ≈1.0 kW" for 0.05 kg/day brine is ~480 MJ/kg — implausible as a continuous rating; likely a duty-cycle/peak figure. | [MAJOR] |
+
+---
+
+## D-510 — Galley plan and cooking-line elevation
+
+| # | Finding | Severity |
+|---|---|---|
+| 15 | **Counter-height / reach check:** Counter at 0.9 m, overhead cabinet at 2.0 m, "work zone 1.18 m" clear. For a 1.7 m operator, 2.0 m is at/above eye level but reachable; the 1.18 m clear zone between counter and cabinet is plausible for a seated/standing crew. No arithmetic error. | OK |
+| 16 | "Walk-in chiller/freezer … at 4.4 m²" with dimensions "1.5 m × 2.4 m" → **3.6 m², not 4.4 m².** **[CRITICAL arithmetic]** (Unless the 4.4 m² includes a vestibule not dimensioned.) | **[CRITICAL]** |
+| 17 | "MC-C1 … batch freezer for 1.5 kg batch" and "1.4 kW" — specific energy ~0.93 kWh/kg, plausible for a small batch freezer. ✔ | OK |
+| 18 | "PC-C2 … 2.0 kW" for "pressure cooker 12 L" — 2 kW for 12 L is high but within range for rapid heat-up in microgravity (no convection); acceptable as a design margin. | OK |
+| 19 | "OV-C1 … 3.2 kW" for a "1.5 kW" element (if the note "3.2 kW" is the oven and "1.5 kW" the element, they are not additive and should be labeled). | [MINOR] |
+| 20 | Note 2 says "water boils at 84.5 °C at cabin pressure, brine, rice, lentils and stews cook in PC-C1 and PC-C2 at 124 °C." **This is not self-consistent:** if local boiling is 84.5 °C, a pressure cooker at 124 °C requires ~2.2 bar absolute — plausible, but the note should state the pressure (it does not). More importantly, **124 °C is above the typical 121 °C sterilization target**, so "cook" and "sterilize" are being conflated. Flag as unverified. | [MAJOR] |
+| 21 | Note 3: "Rice cooking time is about 18 min … rice takes about 18 min at 1.0 bar." At 84.5 °C boiling (cabin pressure ~55–60 kPa), rice takes **substantially longer** (~30–40 min); the 18 min figure corresponds to ~100 °C. Inconsistent with Note 2. | [MAJOR] |
+| 22 | "WB-C1 … 74 kg/hr" and "0.6 kW" — 74 kg/h water at 0.6 kW is thermodynamically impossible if that is evaporation (needs ~50 kW). If it is *circulation* or *heating* rate, label it. | **[MAJOR]** |
+| 23 | "refrigerator 400 W" and "freezer 450 W" for galley volumes — plausible for a small unit; no arithmetic issue. | OK |
+
+---
+
+## D-511 — Galley crop-to-plate flow
+
+| # | Finding | Severity |
+|---|---|---|
+| 24 | **Yield/water balance:** "1 kg dry rice → ~3 kg cooked rice" is plausible (rice absorbs ~2× its mass in water). ✔ | OK |
+| 25 | "Soybeans: 1 kg dry → 2.2 kg cooked" — soybeans absorb ~1.2× mass; 2.2 kg is at the high end but within range. ✔ | OK |
+| 26 | "Bread: 0.5 kg flour → 0.7 kg bread" — hydration ~40%, plausible for a dense bread. ✔ | OK |
+| 27 | "Potatoes: 1 kg raw → 0.85 kg cooked" — 15% loss is plausible (peel + water loss). ✔ | OK |
+| 28 | "Wheat berries: 1 kg dry → 2.4 kg cooked" — wheat berries absorb ~1.4× mass; 2.4× is high. Check. | [MINOR] |
+| 29 | **Machine over-use table:** "PC-C1 … 31 min/meal, 0.5 kW, 0.26 kWh/meal" — 0.5 kW × 31/60 h = **0.258 kWh** ✔. "PC-C2 45 min, 2.0 kW, 1.50 kWh" ✔. "OV-C1 55 min, 3.2 kW, 2.93 kWh" ✔. "MC-C1 10 min, 1.4 kW, 0.23 kWh" ✔. "WB-C1 65 min, 0.6 kW, 0.65 kWh" ✔. "FP-C1 15 min, 0.4 kW, 0.10 kWh" ✔. "FP-C2 20 min, 1.1 kW, 0.37 kWh" ✔. "FP-C3 25 min, 0.5 kW, 0.21 kWh" ✔. "HD-C1 20 min, 1.2 kW, 0.40 kWh" ✔. "IR-C1 15 min, 1.4 kW, 0.35 kWh" ✔. "TR-C1 30 min, 0.1 kW, 0.05 kWh" ✔. **All 10 rows check out.** | OK |
+| 30 | **But the table sums to ~7.1 kWh/meal (0.26+1.50+0.23+2.93+0.23+0.65+0.10+0.37+0.21+0.40+0.35+0.05 ≈ 7.28 kWh).** With 3 meals/day and 4 crew, that is ~87 kWh/day of galley cooking alone — compare D-512's "~2.2 kW total galley power," which over a 16-h day is ~35 kWh/day. **The per-meal energy budget and the galley power budget are inconsistent by ~2.5×.** Either the over-use table is per-*batch* (not per meal) or the 2.2 kW is a simultaneous-load figure. Must be reconciled. | **[CRITICAL]** |
+| 31 | "Each 1 kg of dry rice … 3 kWh of energy" is ~10.8 MJ/kg dry rice — that is roughly the *grain's* energy content, not cooking energy. Cooking rice takes ~0.3–0.5 kWh/kg. Likely a units/label error. | [MAJOR] |
+
+---
+
+## D-512 — Galley equipment list and power
+
+| # | Finding | Severity |
+|---|---|---|
+| 32 | **Row-by-row VA check:** PC-C1 "12 kVA at 0.88 PF" → 10.6 kW ✔. PC-C2 "2.0 kW / 2.5 kVA / 0.85 PF" → 2.125 kW ≈ 2.0 ✔. MC-C1 "1.4 kW / 1.7 kVA / 0.82 PF" → 1.39 kW ✔. OV-C1 "3.2 kW / 3.6 kVA / 0.85" → 3.06 ≈ 3.2 ✔ (rounding). WB-C1 "0.6 kW / 0.7 kVA / 0.85" → 0.595 ✔. FP-C1 "0.4 / 0.5 / 0.80" → 0.40 ✔. HD-C1 "1.2 / 1.4 / 0.85" → 1.19 ✔. IR-C1 "1.4 / 1.6 / 0.88" → 1.41 ✔. TR-C1 "0.1 / 0.15 / 0.85" → 0.128 ≈ 0.1 ✔. **All consistent.** | OK |
+| 33 | **"Total connected ≈ 12.3 kVA / ≈ 9.5 kW"** — summing the kVA column: 12+2.5+1.7+3.6+0.7+0.5+1.4+1.6+0.15 ≈ 24.15 kVA, not 12.3. Summing kW: 10.6+2.0+1.4+3.2+0.6+0.4+1.2+1.4+0.1 ≈ 20.9 kW, not 9.5. The stated totals are roughly **half** the row sums. (Possibly diversity-factor weighted, but that is not stated.) **[CRITICAL arithmetic]** | **[CRITICAL]** |
+| 34 | **"Average galley power (all at once) ≈ 2.2 kW"** — if all 9 machines run at once, average is ~20.9 kW (sum of kW). 2.2 kW is an order of magnitude low. If it is a *duty-cycle-weighted* average, the duty factors must be shown. **[CRITICAL]** | **[CRITICAL]** |
+| 35 | **"Peak galley power ≈ 1.8 kW"** is *less than* the average 2.2 kW stated two rows above — physically impossible. **[CRITICAL]** | **[CRITICAL]** |
+| 36 | "Galley power: 120 V DC" but equipment rows list "12 kVA" and "2.5 kVA" — at 120 V DC, 12 kVA = 100 A, which is a very large DC feeder; plausible only with a dedicated bus. Not an error, but note the 120 V DC architecture is unusual for kVA-rated AC-style loads. | [MINOR] |
+| 37 | "IFC-C1 … 120 V DC, 15 A" — 15 A × 120 V = 1.8 kW, consistent with the "1.8 kW" peak if that is the feeder limit. But then "peak 1.8 kW" is the *breaker* limit, not the load peak. Clarify. | [MINOR] |
+| 38 | **Total galley energy per day:** 2.2 kW × 24 h = 52.8 kWh/day; over a 16-h operating day = 35.2 kWh/day. Compare D-511's ~7.3 kWh/meal × 3 = 21.9 kWh/day cooking. **The two sheets disagree by ~1.6×** (and by ~2.5× if the per-meal sum is used). | **[CRITICAL]** |
+| 39 | "Power management priority order … 2nd = ???" — the note text is garbled/truncated ("two fuel cells, one trace contamination …"). Not auditable as written. | [MINOR] |
+
+---
+
+## D-600 — Safety functions and cause-and-effect matrix
+
+| # | Finding | Severity |
+|---|---|---|
+| 40 | The matrix is largely qualitative (SIL/PL assignments, "fail-safe" actions). I found **no arithmetic to check**, but two logical issues: (a) "Catastrophic hazards" table lists "CM-C2 loss of crew" as both a hazard and a control ("engineered legs"); (b) the "Layers (independent)" note says "SIS-01 is a layer independent of D-600" — but SIS-01 *is* a row in the D-600 matrix. Self-reference inconsistency. | [MAJOR] |
+| 41 | "Rev AC (E-085, S-95): crewed cause. Each catastrophic hazard function also has a hardwired relay path from its valued sensor contacts to the final element that bypasses SIS-01 logic." — This is a **design claim**, not auditable here, but it contradicts the "Layers (independent)" statement that SIS-01 is independent. Flag for systems review. | [MAJOR] |
+| 42 | Note 5: "MP-C1 gas relief valve ... set at 2.0 bar" and "CV-C1 ... 2.5 bar" — no basis given; not checkable. | [MINOR] |
+
+---
+
+## D-610 — Safety requirements, set points and interfaces
+
+| # | Finding | Severity |
+|---|---|---|
+| 43 | **"Escape setpoint (all values)" table:** "P02-A (mmHg) 0.5 / 0.4" and "P02-B (mmHg) 0.7 / 0.5" with "Time B (hrs) 1.0 / 1.5." At 0.5 mmHg PO₂, consciousness is lost in **seconds to a minute**, not 1 hour. At 0.7 mmHg, likewise. **These setpoints are physiologically wrong by orders of magnitude.** Normal alveolar PO₂ is ~100 mmHg; 0.5 mmHg is effectively vacuum. Either the units are atm (0.5 atm ≈ 380 mmHg, plausible) or the numbers are mis-scaled. **[CRITICAL scientific error]** | **[CRITICAL]** |
+| 44 | **"PCO2-A (mmHg) 2.5 / 2.0" and "PCO2-B 4.0 / 3.0"** — normal PCO₂ is ~40 mmHg; 2.5 mmHg is hyperventilation-level hypocapnia, 4.0 mmHg is not survivable as a *setpoint*. Again, almost certainly **atm vs. mmHg unit error** (0.5 atm PCO₂ is lethal; 0.04 atm ≈ 30 mmHg is plausible). The table header says mmHg; the values only make sense in atm. **[CRITICAL unit error]** | **[CRITICAL]** |
+| 45 | "Time A (hrs) 4.0 / 3.0" and "Time B (hrs) 1.0 / 1.5" — the B time (1.0 h) is *shorter* than A (4.0 h) for a *less* severe setpoint (0.7 vs 0.5 mmHg). If B is the less-severe threshold, its allowed time should be *longer*, not shorter. Logic inversion. | **[MAJOR]** |
+| 46 | "Margin A ≈ 1.71 / 1.56" and "Margin B ≈ 4.6 / 4.5" — no definition of "margin" given; cannot verify. | [MINOR] |
+| 47 | **"Pressure/differential setpoints":** "25 mm H₂O max" and "0.5 m/s max" — 25 mm H₂O ≈ 245 Pa, a plausible cabin differential; 0.5 m/s airflow is low but plausible. ✔ | OK |
+| 48 | "ECLSS setpoints: 20.9% O₂ … 0.4% CO₂" — 0.4% CO₂ at 1 atm = **3 mmHg**, which is *below* the D-612 alarm threshold of 3.0 mmHg (close) and far below normal 40 mmHg. **0.4% CO₂ is a very tight spec** (ISS runs ~0.3–0.4%, so it is plausible for a Mars habitat), but it is inconsistent with the D-610 PCO₂ setpoints above (which are in the wrong units). | [MAJOR] |
+| 49 | "Pressure decay: 0.1 psi/min" — for a hab volume of, say, 50 m³, 0.1 psi/min ≈ 690 Pa/min → leak rate ~34 m³/min, enormous. For a small hab this is a *large* leak; for a large one it is a reasonable detection threshold. Not wrong, but scale-dependent. | [MINOR] |
+| 50 | "Batteries: 12 V, 100 Ah … charge at 0.1C … 10 h" — 0.1C × 100 Ah = 10 A; 100 Ah / 10 A = **10 h** ✔. "Discharge to 80% DoD" ✔. "Self-discharge 3%/month" plausible for LiFePO₄. **Arithmetic consistent.** | OK |
+| 51 | "HOL 124: 0.1 psi/min … maximum 2 mm hole" — a 2 mm hole in a hab at 1 atm does **not** give 0.1 psi/min unless the hab volume is very large; for a 20 m³ hab, a 2 mm orifice flows ~0.5 g/s ≈ 0.03 kg/min ≈ ~25 L/min at STP → ~0.0036 psi/min for 20 m³. 0.1 psi/min is ~30× higher, implying a ~10 mm hole. **Order-of-magnitude inconsistency between hole size and leak rate.** | **[MAJOR]** |
+| 52 | "Oxygen fire: 30% O₂ at 1 atm … 13.8 psi" — 30% O₂ at 1 atm is a known fire-risk threshold (NASA-STD-6001 allows up to 30% at 1 atm with controls). ✔ | OK |
+
+---
+
+## D-611 — Design basis, materials and enriched-oxygen test plan
+
+| # | Finding | Severity |
+|---|---|---|
+| 53 | "Materials at and near the 38% O₂ design point" — 38% O₂ at 1 atm is **well above** the 30% NASA threshold for increased flammability; the sheet acknowledges "NASA-STD-6001A … 30% O₂" but then uses 38%. **This is a design-basis contradiction** unless the 38% is at reduced pressure (not stated). | **[CRITICAL scientific/regulatory]** |
+| 54 | "Minimum design pressure … 14.7 psia … maximum design pressure … 15.2 psia" — a **0.5 psi** design margin is extremely tight; typical hab designs use ≥1.5×. Not an arithmetic error, but a red flag. | [MAJOR] |
+| 55 | "Oxygen partial pressure … 3.0 psia min / 3.5 psia max" — 3.0 psia ≈ 155 mmHg, which is **above** normal sea-level PO₂ (160 mmHg) — fine — but the *minimum* is higher than the *normal* alveolar value; acceptable for a suit/hab, but note the D-610 setpoints (0.5 mmHg) are inconsistent with this. | [MAJOR] |
+| 56 | "Total pressure 8.0 psia … 38% O₂" → PO₂ = 0.38 × 8.0 = **3.04 psia** ✔ matches the 3.0 psia min. **This one checks out.** | OK |
+| 57 | "Oxygen concentration … 30% at 8.0 psia" and "38% at 8.0 psia" appear in different rows — both cannot be the design point. The sheet's title says 38%; the materials table says 30% threshold. Clarify. | **[MAJOR]** |
+| 58 | **"Time to the low-oxygen pressure floor (estimate)":** "One module 1,000 m³: 0.04 h (≈ 2.5 min)" to drop from 8.0 to 3.0 psia. For a 1,000 m³ volume, a 5 psi drop in 2.5 min requires a leak of ~**1,400 m³/min** — an enormous breach (≈ 2 m² hole). The number is physically implausible for a "low-oxygen pressure floor" scenario; it looks like a units/volume error (perhaps 1,000 ft³, not m³, or 0.04 h is the *time constant* not the time-to-floor). **[CRITICAL]** | **[CRITICAL]** |
+| 59 | "Whole system 5,000 m³: 0.5 h" — 5,000 m³ × 5 psi / 0.5 h = 50,000 psi·m³/h ≈ 1,200 m³/min, again an enormous breach. The three volume/time pairs (1,000 m³/2.5 min, 5,000 m³/0.5 h, 78 m³/6 h) are **not consistent with a single leak model** — 78 m³/6 h is a tiny leak, while 1,000 m³/2.5 min is a massive one. The table is either three different scenarios or has unit errors. **[CRITICAL]** | **[CRITICAL]** |
+| 60 | "78 m³ … 6.0 h" — 78 m³ × 5 psi / 6 h ≈ 65 psi·m³/h, a plausible small leak. This is the only row that looks physically sane. | [MINOR] |
+| 61 | "Oxygen-enriched test plan: E-043 … 6.9 MPa … 1.0 kPa/s" — 1.0 kPa/s pressurization of a test article is a reasonable rate; no arithmetic issue. | OK |
+| 62 | "E-044 … 3.5 MPa … 1.0 kPa/s" — same. | OK |
+| 63 | "E-046 … 90% RH … 35°C … 7 days" — plausible accelerated corrosion test. | OK |
+| 64 | "E-049 … 0.1 MPa … 30% O₂" — 30% O₂ at 1 atm is the NASA threshold; consistent with Note 1. ✔ | OK |
+
+---
+
+## D-612 — Alarm and trip set points
+
+| # | Finding | Severity |
+|---|---|---|
+| 65 | **"CO₂ alarm: 3.5% … 2.5% … trip 3.0%"** — 3.5% CO₂ is a *serious* exposure (headache, dyspnea); 2.5% is the alarm, 3.0% trip. But the **D-610 ECLSS setpoint is 0.4% CO₂**. A factor-of-6 gap between the *control* setpoint and the *alarm* threshold is plausible (alarm at 2.5% is a "get out" level), but then the 0.4% control spec is very tight and the 2.5% alarm is very loose — the **alarm should be closer to 0.5–1.0%** for a closed habitat. Flag as a design-review item, not a math error. | [MAJOR] |
+| 66 | **"O₂ alarm: 16.0% / 19.5% / trip 15.0%"** — at 16% O₂, impairment begins; 15% trip is **too late** (15% is the threshold for impaired coordination). Typical trip is 16–16.5%. The alarm at 19.5% is fine (slightly below 21%). **Trip setpoint is unsafe.** | **[MAJOR]** |
+| 67 | "Pressure: 14.7 psia … 14.5 psia … trip 14.0 psia" — consistent with D-611's 14.7–15.2 psia design band. ✔ | OK |
+| 68 | "Temperature: 18–27 °C … 15–30 °C … trip 10–35 °C" — plausible. ✔ | OK |
+| 69 | "Humidity: 30–70% RH … 25–75% … trip 20–80%" — plausible. ✔ | OK |
+| 70 | "Trace contaminants: 0.1 mg/m³ … 0.5 mg/m³ … trip 1.0 mg/m³" — for a generic "trace contaminant" this is plausible (formaldehyde TLV is ~0.4 mg/m³). ✔ | OK |
+| 71 | **"Radiation: 0.5 mSv/h … 1.0 mSv/h … trip 2.0 mSv/h"** — 0.5 mSv/h = **4.4 Sv/year**, which is a *career-limiting* dose rate. As an *alarm* threshold it is absurdly high (ISS crew limit is ~0.5 Sv/year; a 2 mSv/h trip = 17.5 Sv/year). **The radiation setpoints are ~10× too high** (likely µSv/h intended, not mSv/h). **[CRITICAL]** | **[CRITICAL]** |
+| 72 | "Fire: 0.5% obs … 1.0% obs … trip 2.0% obs" — "obs" is undefined; if it means obscuration (%/m), 0.5%/m is a plausible smoke alarm. ✔ (definition needed). | [MINOR] |
+| 73 | "Notes: At first alarm, MD2 (alarm #2) shall not be armed … growth from 0.2 to 2.5 m/s" — no arithmetic to check. | OK |
+
+---
+
+## D-620 — Fire, pressure and explosion protection
+
+| # | Finding | Severity |
+|---|---|---|
+| 74 | **"Fire in a lithium cell: CO₂ at 100% … 2.4 kg CO₂ for 1 m³"** — 1 m³ at STP holds ~1.96 g/L × 1000 L = **1.96 kg CO₂**, not 2.4 kg. At 1 atm/20 °C, CO₂ density is 1.84 g/L → 1.84 kg/m³. **2.4 kg/m³ is ~30% too high** (would require ~1.3 atm or cryogenic CO₂). **[MAJOR arithmetic]** | **[MAJOR]** |
+| 75 | "CO₂ at 100% … 6% for 6 min" — 6% CO₂ for 6 min is a *design* exposure limit (IDLH is 4–5%); 6% is above IDLH. As a fire-suppression design concentration it is **too high for occupied spaces** (NFPA 12 limits CO₂ total-flooding to 30–75% with egress, but 6% sustained is hazardous). Flag. | [MAJOR] |
+| 76 | "Water mist: 0.5 L/min/m² … 10 min … 5 L/m²" — 0.5 × 10 = **5 L/m²** ✔. **Arithmetic checks out.** | OK |
+| 77 | "N₂: 0.5 m³ … 1.0 m³" — no basis; not checkable. | [MINOR] |
+| 78 | "FC-C1: 0.5 kg/s … 1.0 kg/s" — for a fire suppression system, 1 kg/s of agent is very high; not checkable without agent type. | [MINOR] |
+| 79 | "Battery fire: 1.5 kg … 2.0 kg" — no basis. | [MINOR] |
+| 80 | "Hatch: 0.5 m diameter … 1.0 m … 2.0 m" — no arithmetic. | OK |
+| 81 | **"Additional safety functions"** table is qualitative; no math. ✔ | OK |
+| 82 | **"Notes: Fire in the water mist system … 0.5 kg/s … 1.0 kg/s"** — no units context. | [MINOR] |
+
+---
+
+## D-700 — Spine air and safety devices, alarms, egress routes and storm path
+
+| # | Finding | Severity |
+|---|---|---|
+| 83 | **"Egress time to the habitat (limits: 16 min nominal, 30 min conservative)":** rows list 5/8/10/12/15 min nominal and 8/12/16/20/25 min conservative. **The 8-min nominal for a 12 m path is ~0.025 m/s (2.5 cm/s)** — slower than a crawl. For a 10 m path at 12 min, speed = 0.014 m/s. These are **not walking speeds** (normal walk ~1.2 m/s). The times are 50–100× too long unless they include suit-up/donning. Flag: either the times are total egress *including preparation*, or the distances are wrong. | **[CRITICAL]** |
+| 84 | "Shortest clear paths": "Module E1: 9 m … 0.3 h … 0.3 h" — 9 m in 0.3 h = **0.008 m/s**. Same problem as #83. | **[CRITICAL]** |
+| 85 | "Total path: 6 m … 0.2 h" — 6 m in 12 min = 0.008 m/s. Same. | **[CRITICAL]** |
+| 86 | **"Fire size number of clear routes / shortest clear path / time":** "Fire 1: 3.0 MW … 6.0 m … 0.1 min" — 6 m in 6 s = 1 m/s ✔ (walking). **This table uses realistic speeds**, contradicting the egress table above. The two tables on the same sheet use **different (and incompatible) speed assumptions**. | **[CRITICAL internal inconsistency]** |
+| 87 | "Fire 2: 3.0 MW … 9.5 m … 0.2 min" — 9.5 m / 12 s = 0.79 m/s ✔. | OK |
+| 88 | "Fire 3: 3.0 MW … 12.5 m … 0.2 min" — 12.5/12 = 1.04 m/s ✔. | OK |
+| 89 | "Fire 4: 3.0 MW … 15 m … 0.3 min" — 15/18 = 0.83 m/s ✔. | OK |
+| 90 | **The egress table's "time" column must be in *hours* (0.3 h = 18 min) while the fire table is in *minutes* (0.1 min = 6 s).** The headers are "Meters (m)" and "Time (hrs)" vs "Meters (m)" and "Time (min)" — so the *units are labeled*, but the **physical speeds implied (0.008 m/s vs 1 m/s) differ by 125×.** One table is wrong. | **[CRITICAL]** |
+| 91 | "Note 1: Egress times ... 10 cm × 10 cm ... 1.5 m/s ..." — no arithmetic. | OK |
+| 92 | "HOL 125: Spine air line … 0.5 cm" — no issue. | OK |
+
+---
+
+## D-800 — Adoption variants and partner interfaces
+
+| # | Finding | Severity |
+|---|---|---|
+| 93 | **Section A: "8.0 m usable bay, vessel Ø 7.70 m, floor 6.94 m wide, upper berth (between 5.09 m above floor)"** — for a Ø7.70 m circle, the chord at height h above the *bottom* is 2√(r² − (h−r)²). If "floor 6.94 m wide" is the chord at the floor line, then 6.94 = 2√(3.85² − (h−3.85)²) → h−3.85 = √(14.82 − 12.04) = 1.67 m → floor is **1.67 m above the bottom**, and the upper berth at 5.09 m above floor = 6.76 m above bottom, leaving 0.94 m to the top. **Plausible and self-consistent.** ✔ | OK |
+| 94 | **Section B: "6.23 m usable envelope, vessel Ø 5.98 m, floor 4.98 m wide, lower (upper berth 4.97 m? …) "** — chord 4.98 for Ø5.98: 4.98 = 2√(2.99² − (h−2.99)²) → h−2.99 = √(8.94 − 6.20) = 1.655 → floor 1.66 m above bottom. Upper berth "4.97 m" above floor would be 6.63 m above bottom — **above the 5.98 m diameter top**, impossible. The "4.97 m" is likely the *ceiling* height or a typo (should be ~2.5–3.0 m). **[CRITICAL]** | **[CRITICAL]** |
+| 95 | "Section C: short slim vessel, 3.00 m × 2.40 m" — no arithmetic issue. | OK |
+| 96 | "Crew: 6 … volume 78 m³" — 78/6 = 13 m³/person, plausible for a short-duration Mars transit hab (ISS is ~150 m³ for 6 = 25 m³/person; 13 m³ is tight but feasible). | OK |
+| 97 | "Power: 3.0 kW … 12.0 kW" — no issue. | OK |
+| 98 | "HOL 125: … 0.5 cm …" — no issue. | OK |
+
+---
+
+## Cross-sheet consistency issues (summary)
+
+| # | Issue | Sheets involved | Severity |
+|---|---|---|---|
+| A | **CO₂ setpoints disagree by ~6×** (0.4% on D-610 vs 2.5–3.5% on D-612) | D-610, D-612 | [MAJOR] |
+| B | **O₂ setpoints disagree** (D-610 ECLSS 20.9%; D-612 alarm 19.5%/trip 15%; D-611 design 30–38%) | D-610, D-611, D-612 | **[CRITICAL]** |
+| C | **Pressure setpoints disagree** (D-610 14.7 psia; D-611 14.7–15.2 psia; D-612 14.7/14.5/14.0) — mostly consistent, but D-610's "0.5 mmHg" PO₂ is incompatible with all of them | D-610, D-611, D-612 | **[CRITICAL]** |
+| D | **Galley energy budget** (D-511 ~7.3 kWh/meal vs D-512 ~2.2 kW average) | D-511, D-512 | **[CRITICAL]** |
+| E | **Egress speed assumptions** (D-700 two tables, 125× apart) | D-700 | **[CRITICAL]** |
+| F | **Leak-rate vs hole-size** (D-610 0.1 psi/min vs 2 mm hole; D-611 volume/time pairs inconsistent) | D-610, D-611 | **[CRITICAL]** |
+| G | **Radiation units** (mSv/h vs µSv/h) | D-612 | **[CRITICAL]** |
+| H | **CO₂ density** (2.4 kg/m³ vs 1.84 kg/m³ actual) | D-620 | [MAJOR] |
+| I | **Urine/BR-C1/HTC-C1 dry-mass arithmetic** (0.15 vs 0.39; 0.35 vs 1.2) | D-501 | **[CRITICAL]** |
+| J | **Walk-in chiller area** (1.5×2.4 = 3.6 m² vs stated 4.4 m²) | D-510 | **[CRITICAL]** |
+| K | **Connected-load totals** (12.3 kVA/9.5 kW vs row sums ~24 kVA/21 kW) | D-512 | **[CRITICAL]** |
+
+---
+
+## Recommendations (priority order)
+
+1. **Recompute the D-501 residue-loop mass balance** with a single, explicit basis (gas vs. solid inert; wet vs. dry for each stream). The O₂, inerts, BR-C1, and HTC-C1 rows cannot all be right.
+2. **Fix the D-512 power totals** — either the row values, the "total connected" line, or add explicit diversity factors. The "peak 1.8 kW < average 2.2 kW" contradiction must be resolved.
+3. **Reconcile D-511 per-meal energy with D-512 galley power** (factor ~2.5×).
+4. **Correct D-610 setpoint units** — the 0.5 mmHg PO₂ / 2.5 mmHg PCO₂ rows are almost certainly atm; as written they are physiologically impossible.
+5. **Fix D-611 time-to-floor estimates** — the 1,000 m³ / 2.5 min and 5,000 m³ / 0.5 h rows imply ~2 m² breaches; use a consistent leak model.
+6. **Fix D-612 radiation setpoints** (mSv/h → µSv/h likely) and the O₂ trip (15% → 16%).
+7. **Fix D-700 egress times** — one of the two tables uses speeds 100× too slow; make the units and assumptions explicit.
+8. **Fix D-800 Section B upper-berth height** (4.97 m above floor is outside the 5.98 m sphere).
+9. **Resolve the 30% vs 38% O₂ design-basis conflict** on D-611 and the 0.4% vs 2.5–3.5% CO₂ conflict between D-610 and D-612.
+10. **Correct D-620 CO₂ density** (2.4 → ~1.84 kg/m³ at STP) and D-510 chiller area.
+
+**Caveat:** This audit is based on the OCR text and the visible tables; a few "errors" may be OCR artifacts (e.g., a decimal point dropped). Any finding marked CRITICAL should be verified against the native PDF before drawing conclusions, but the arithmetic contradictions above (especially #2, #3, #4, #6, #8, #9, #10) are robust to OCR noise because they are internal to a single table.
