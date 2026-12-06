@@ -1,0 +1,191 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="index,follow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-299</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-299 report: time to the low-oxygen floor on D-611 (OI-338)</h1>
+<p>AI safety gate not passed; human review required (DR-25). Written by Claude [CL], 2026-12-05. The preregistration and model were hashed before the model was run (prereg_E299.md bfd40e77, e299_blowdown.py ba9ac623).</p>
+<p><strong>Verdict: the D-611 table is not supported on the floor the design names.</strong>
+- On the 127 mmHg floor, the times are 30 to 75 times shorter than the sheet. For the 10 mm design hole: spine segment about 0.5 to 1.1 min (sheet: about 34); module about 6 to 14 min (sheet: about 440).
+- An independent re-derivation agrees within 1.1%.
+- The sheet's numbers fit only a much lower floor that the design never chose.
+- Restating the table needs Christopher to choose a floor for escape planning. Options are below.</p>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>The question.</strong> D-611 says how long a leak takes to bring a room down to the "low-oxygen floor". It never says what that floor is.</li>
+<li><strong>Where the numbers came from.</strong> E-074 put in the 25 mm and 100 mm rows with no recorded working. E-081 added the 10 mm row by scaling them. So the whole table is one unchecked number, scaled.</li>
+<li><strong>What I measured with.</strong> A standard leak model, set before running:</li>
+<li>gas escaping at the speed of sound through a hole;</li>
+<li>two cases, slow leaks where the walls keep the air warm and fast leaks where they do not;</li>
+<li>hole coefficient from 0.6 to 1.0;</li>
+<li>oxygen at 34% normal, or 36% if top-up raises it to the fire limit.</li>
+</ul>
+<p>The model reproduces the textbook flow formula to within 0.05%, and a step-by-step calculation matches it within 0.7%.
+- <strong>What came out.</strong> On the floor already on the drawings (127 mmHg, NASA's mild-hypoxia limit), a 10 mm hole takes a spine segment to the floor in about a minute and a growth module in about 6 to 14 minutes.
+  - The sheet says about 34 and about 440.
+  - The cabin runs only 1 mmHg above that floor, so almost any leak reaches it quickly.
+- <strong>What fits the sheet.</strong> Only floors between 33.7 and 46.9 kPa (inspired oxygen about 70 to 104 mmHg) reproduce it. That is roughly the air at 10,000 to 14,000 ft, which is low enough that aircrews use oxygen.
+- <strong>Why it matters.</strong> The escape rules lean on these times: the longest route is 24.0 min, and module leak search stops at 10 min. On every floor tested except the most lenient one at 36% oxygen, the most pessimistic spine time is shorter than the 24.0 min route.
+- <strong>What did not change.</strong> No ledger answer depends on these times, and no drawing is changed until a floor is chosen. The site's D-611 explanation now carries a caution.</p>
+<h2>Method</h2>
+<ul>
+<li><strong>Instrument:</strong> e299_blowdown.py, frozen. It models choked flow from one volume through one hole to Mars ambient. Closed-form isothermal and adiabatic solutions plus a numerical integration; gamma 1.4, R 287, 295 K. Inspired PO2 = (P - 47 mmHg) x O2 fraction.</li>
+<li><strong>Floors, fixed in advance [CL]:</strong></li>
+<li>F1 127 mmHg (NASA-STD-3001 mild-hypoxia lower limit, on D-612);</li>
+<li>F2 air at 10,000 ft (99.7 mmHg). This one was chosen after seeing the sheet's implied floor and is labelled post hoc;</li>
+<li>F3 air at 14,000 ft (83.7 mmHg).</li>
+</ul>
+<h2>Controls</h2>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Rule</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1 known answer</td>
+<td>model flux matches textbook 0.0404 A P / sqrt(T) within 0.5%</td>
+<td>0.04042; 0.05% off; pass</td>
+</tr>
+<tr>
+<td>C2 independent method</td>
+<td>numerical integration matches closed forms within 1%</td>
+<td>worst 0.67%; pass</td>
+</tr>
+<tr>
+<td>C3 resolution</td>
+<td>report the band of floors passing R1</td>
+<td>33.7 to 46.9 kPa (70 to 104 mmHg at 34%): R1 cannot tell F2 from F3</td>
+</tr>
+<tr>
+<td>Independent re-derivation (maturity gate)</td>
+<td>a fresh reviewer, given only the physics problem, computes 8 cells</td>
+<td>agrees within 1.1% on all 8 (the gaps come from the rounded 56.07 kPa target)</td>
+</tr>
+</tbody>
+</table>
+<h2>Results: 10 mm design hole, minutes (range over coefficient 0.6 to 1.0 and both thermal cases)</h2>
+<table>
+<thead>
+<tr>
+<th>Floor</th>
+<th>Floor pressure</th>
+<th>Module 1,000 m3</th>
+<th>Whole system 5,000 m3</th>
+<th>Spine segment 78 m3</th>
+<th>R1 fits sheet?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sheet (no floor stated)</td>
+<td></td>
+<td>about 440</td>
+<td>about 2,250</td>
+<td>about 34</td>
+<td></td>
+</tr>
+<tr>
+<td>F1 127 mmHg at 34%</td>
+<td>56.07 kPa</td>
+<td>5.9 to 13.7</td>
+<td>29.4 to 68.5</td>
+<td>0.5 to 1.1</td>
+<td>no</td>
+</tr>
+<tr>
+<td>F1 127 mmHg at 36%</td>
+<td>53.30 kPa</td>
+<td>44.5 to 103.5</td>
+<td>223 to 518</td>
+<td>3.5 to 8.1</td>
+<td>no</td>
+</tr>
+<tr>
+<td>F2 10,000 ft at 34% (post hoc)</td>
+<td>45.34 kPa</td>
+<td>170 to 391</td>
+<td>850 to 1,953</td>
+<td>13.3 to 30.5</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>F2 10,000 ft at 36% (post hoc)</td>
+<td>43.17 kPa</td>
+<td>209 to 478</td>
+<td>1,044 to 2,388</td>
+<td>16.3 to 37.3</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>F3 14,000 ft at 34%</td>
+<td>39.08 kPa</td>
+<td>288 to 654</td>
+<td>1,440 to 3,271</td>
+<td>22.5 to 51.0</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>F3 14,000 ft at 36%</td>
+<td>37.26 kPa</td>
+<td>326 to 739</td>
+<td>1,632 to 3,695</td>
+<td>25.5 to 57.6</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p>The 25 mm and 100 mm rows scale by hole area (divide by 6.25 and 100). They are beyond design and are in e299_results.json.</p>
+<h2>Decision rules, as written</h2>
+<ul>
+<li><strong>R1:</strong> F1 fails; F2 and F3 pass. F2 passing proves little, because it was picked after seeing the number.</li>
+<li><strong>R2:</strong> shortest 10 mm times below the 24.0 min route:</li>
+<li>spine segment: on F1, F2, and F3 at 34% (only F3 at 36% clears it, at 25.5 min);</li>
+<li>module: on F1 at 34% (5.9 min), which is also below the 10 min leak-search limit.</li>
+<li><strong>R3:</strong> the table is not kept as drawn. It is to be restated on the floor Christopher adopts.</li>
+</ul>
+<h2>Options for Christopher (the floor is a design and medical choice, not mine)</h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it means</th>
+<th>Gains</th>
+<th>Costs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Plan escapes on 127 mmHg (the floor already used)</td>
+<td>Any spine leak is an immediate low-oxygen event; module leak search cannot use a 10 min window</td>
+<td>Most conservative; one floor everywhere; matches D-612</td>
+<td>Crew must put on the EAN36 sets at once for any leak; module leak-search rule and D-700 note 7 change; more set use</td>
+</tr>
+<tr>
+<td>B. Separate short-term escape floor near 10,000 ft (about 100 mmHg), keep 127 for living</td>
+<td>Module times about 170 to 390 min; spine 13 to 31 min</td>
+<td>Close to the sheet for modules; aviation practice</td>
+<td>Needs a medical basis, like OI-337; spine still under the 24.0 min route at the pessimistic end; sheet still too optimistic for modules</td>
+</tr>
+<tr>
+<td>C. Floor near 14,000 ft (about 84 mmHg)</td>
+<td>Spine 22 to 51 min</td>
+<td>Longest times</td>
+<td>Weakest medical footing: aircrews must use oxygen at all times above this height</td>
+</tr>
+</tbody>
+</table>
+<p>Design levers that help under any floor:
+- a smaller design hole (the spine cover, OH-06);
+- smaller spine segments;
+- sets worn or carried in the spine.</p>
+<h2>Maturity</h2>
+<ul>
+<li>Model numbers, and the claim that the table is not supported on 127 mmHg: level 4, independently re-derived.</li>
+<li>Which floor to use: a design decision, not a finding.</li>
+<li>No level is called validated.</li>
+</ul>
+<h2>Files</h2>
+<ul>
+<li><strong>Preregistration and instrument:</strong> prereg_E299.md, e299_blowdown.py, FROZEN_HASHES_E299.txt.</li>
+<li><strong>Results:</strong> e299_results.json.</li>
+<li><strong>Independent re-derivation:</strong> E299_rederive.json, rederive_compare.json.</li>
+</ul></body></html>
