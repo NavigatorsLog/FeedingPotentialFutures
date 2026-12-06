@@ -17,3 +17,9 @@ Home, Why grow food, The Moon, Mars, Earth, Menus (Earthlight, Ochre, The Provin
 - Food and scene pictures are AI-generated concept art, labelled on the page; they are not photographs.
 
 Shared openly with credit (DR-08, DR-13); no patents. Publishing decision: DR-47 (2026-11-26).
+
+## Licence
+Documents and drawings: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (see `LICENSE-docs`). Code: Apache-2.0 (see `LICENSE`). Free to use, including commercially, with credit; no patents are claimed (DR-08, DR-13, DR-97).
+
+## Contact and where to start
+Open an issue on this repository, or see [Christopher's site](https://chnavigator.netlify.app/) (DR-98). The home page's "Where to start" section points reviewers, researchers, sponsors and adopters to the right pages.

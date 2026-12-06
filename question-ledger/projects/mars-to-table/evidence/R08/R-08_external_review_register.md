@@ -59,3 +59,9 @@ Each option already accounts for the ledger questions it would answer.
   - **Recommended [CL]:** yes, after D1, since the deposit needs a licence. It is free, but it is a public posting, so it is your call.
 - **D4. Custom domain.** It costs money each year.
   - **Recommended [CL]:** keep the free address.
+
+## Decisions taken (added 2026-12-06)
+
+- D1: option A taken (DR-97): documents and drawings CC BY 4.0, code Apache-2.0; put in place by E-308. Correction: D1 does not answer Q-0735, Q-0982 or Q-0421 as this register implied. Those questions are mostly about the licences of tools, data and sources the project uses; they stay No.
+- D2: Christopher chose the repository issues page plus a link to his site, chnavigator.netlify.app (DR-98), and named his email address too. A privacy guard in the workspace refuses scripts that hold the address, so he chose to publish without it. Put in place by E-308; OI-342 addressed.
+- D3 (citable archive copy) and D4 (custom domain): still open.
