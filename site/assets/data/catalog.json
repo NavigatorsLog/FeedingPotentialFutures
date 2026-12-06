@@ -932,7 +932,7 @@
     "R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time to ppO2 11.9 kPa at least 24 min per case; R5 D-400 MPEV holds 1.0 kPa; R6 methods within 0.5 C; R7 adopt if added gas at most 5%; R8 needed BE at most 26%; R9 report; R10 close OI-31 if P9 kcal/kWh not below SPFGC",
     "R1 FAIL (MOE 2.9; limit 14.9 mg/kg as eaten at 70 kg); R2 FAIL (63% ADI at 55 kg; limit 2,400 mg/kg); R3 FAIL (nominal flow 9% short; exploratory resize 0.91 mm at 150 kPa, 183 min); R4 modules and C1 pass to 25 mm, spine to 10 mm, 100 mm 3 to 6 min; R5 FAIL (2.3 to 2.4 kPa; 0.25 m bore needed); R6 84.5 C cabin, 113.2 C cooker; R7 ADOPT (+2.3%, 0.07 t); R8 PASS at edge (25.8%); R9 13.3 mSv upper bound; R10 close (3.7 vs 1.8 kcal/kWh). Rev AF drawn: D1 to D12 0, frame 0",
     "Mixed: 4 preregistered FAILs reported, fixes drawn in Rev AF; check rule FAIL on K4 (4.6%, incompressible vs compressible), same verdict",
-    "Free-air volumes, Cd, CO2 peak factor and 11.9 kPa threshold are planning values [CL]; acute TGA LOAEL applied daily (conservative); kale nitrate unsourced; X1 to X3 exploratory; checker does not test cell overflow (OI-189); Rev AF not reviewed",
+    "Free-air volumes, Cd, CO2 peak factor and 11.9 kPa threshold are planning values [CL]; acute TGA LOAEL applied daily (conservative); kale nitrate unsourced; X1 to X3 exploratory; checker does not test cell overflow (OI-189); Rev AF not reviewed; R4's floor (11.9 kPa oxygen, C-354) retired by DR-93 (2026-12-05): it equals plain air in the cabin, which D-610 rejects for escape; times restated on 100 mmHg in E-300",
     "3 (recomputed by second methods)",
     "2026-11-25 00:00:00"
    ],
@@ -3299,6 +3299,28 @@
     "FAIL for the table as drawn (R3): not supported on the floor the design names; floor choice to Christopher (options A to C)",
     "Floor for escape planning is unstated in the design; F2 chosen after seeing the implied floor (post hoc); R1 band is wide and cannot separate F2 from F3; no make-up gas modelled beyond the 36% bound; single sharp hole, no shell flexing; ADDENDUM: E-299 missed E-084 R4, which used a floor of 11.9 kPa oxygen partial pressure (C-354 [CL], 35.0 kPa at 34% O2) and explains the sheet; that floor equals breathing plain air in the cabin, which D-610 rejects for escape",
     "4 (model and the not-supported claim, independently re-derived); floor choice is a design decision",
+    "2026-12-05"
+   ],
+   [
+    "E-300",
+    "Restate the D-611 time-to-floor table on the DR-93 escape floor and draw the two-floor leak rule (Rev EC)",
+    "prereg_E300.md 6b9c46c2; e300_values.py 7bd1de90 with the E-299 instrument e299_blowdown.py ba9ac623 unchanged; draw_ec.py, d612_section_ec.py; check_e300d.py (E-245 checker, registry extended only with the new values); eval_e300.py ba379e23 (written after the build, before its output was read); package Rev EC 5bbeca35",
+    "R1 restated cells and floor shown, old text gone; R2 design hole at least 24.0 min or masks-at-alarm rule drawn; R3 every other sheet equals Rev EB (control); R4 checker and frame check pass; R5 52 pages",
+    "10 mm: module 170 to 390 min, system 840 to 1,930, spine 13 to 30 (relies on the rule); 25 mm module 27 to 62 (sheet said 70); rule drawn on D-611, D-612, D-700; 47 other sheets equal; checker all 0; 52 pages; two layout fixes by eye (D-612 cell, D-700 note)",
+    "PASS",
+    "Floors are a decision (DR-93), awaiting medical review with OI-337; escape not drilled (DV-162); single sharp hole, fixed O2 fraction, no make-up gas",
+    "4 (times, E-299 instrument independently re-derived); floors are a decision",
+    "2026-12-05"
+   ],
+   [
+    "E-301",
+    "Commons oxygen through meals (OI-337): what is the smallest fix that keeps the commons at or above 127 mmHg inspired O2?",
+    "prereg_E301.md c58aa663; e301_meal_o2.py 4fc084b9 (well-mixed commons 553 m3, 1 s steps; crew 1.167 mol/h each, mushrooms 3.41 mol/h; habitat band bottom 33.8%)",
+    "Choose O2 (meal-time exchange boost) if its flow plus the 167 m3/h spine trunk fits the 1,164 m3/h duct with 20% margin; else O4 (fewer per sitting) if at least 6; O3 (oxygen trim) only if neither. Control: reproduce E-192's 0.254-point dip within 1%",
+    "Design case (10 people, 137 min): 126.68 mmHg at 300 m3/h; 670 m3/h holds 127.0 (duct total 837); oxygen trim 8.19 mol/h (0.60 kg per meal); only 2 people hold 127 at 300 m3/h; 15-crew stress case needs 950 m3/h. Control 0.2542 (pass)",
+    "O2 chosen: raise habitat air to the commons to 670 m3/h during meals (IR-09 change, by others); drawing in the next revision",
+    "Cooks, mushroom RQ 1 and the habitat band are planning values [CL]; not independently re-derived; side observation OI-339 (low-O2 trips below their stated limit on D-612)",
+    "3 (recomputed, known-answer control)",
     "2026-12-05"
    ]
   ]
@@ -7583,13 +7605,19 @@
     "OI-337",
     "COMMONS LONG-MEAL OXYGEN EXCURSION (R-06 R06-20): D-612 lets long meals take the commons to about 126 mmHg inspired O2 for up to about 2 h, below the 127 mmHg floor; set an allowed duration with a medical basis, or change commons ventilation or O2 management",
     "Christopher (human and medical review)",
-    "Open (2026-12-05)"
+    "Fix chosen by E-301 (2026-12-05, DR-94): habitat air to the commons raised from 300 to 670 m3/h during meals keeps it at or above 127 mmHg; IR-09, D-612 note 3 and the commons O2 row to be redrawn in the next revision; medical review of the floors still asked (DR-93)"
    ],
    [
     "OI-338",
     "D-611 TIME TO THE LOW-OXYGEN PRESSURE FLOOR (R-07 side check SC-1, Claude's own check, not a DeepSeek finding): the table gives minutes (10 mm hole: about 440 / 2,250 / 34 min for module, whole system, spine segment) but states no floor pressure. A choked-flow estimate (Cd 0.6, 295 K, no make-up, fixed fraction) with the 127 mmHg floor at 34% O2 (56.07 kPa) gives 13.7 / 68.5 / 1.1 min; at 36% O2 (53.3 kPa) 104 / 518 / 8.1 min; the sheet's 440 min needs a floor near 44.1 kPa. State the floor and its basis on D-611 and reproduce the times; check the egress and leak-search rules that use them (D-700, OH-06). Not confirmed",
     "Christopher (human review)",
-    "Partly addressed by E-299 (2026-12-05): on 127 mmHg the 10 mm times are about 0.5 to 1.1 min (spine) and 6 to 14 min (module), not 34 and 440; ~~basis confirmed missing~~ the sheet rests on E-084 R4's floor of 11.9 kPa oxygen (C-354 [CL]), not written on D-611 and equal to the plain-air level D-610 rejects for escape; floor for escape planning awaits Christopher"
+    "Addressed by E-300 (2026-12-05): DR-93 two-floor rule adopted (act at the 0.5 kPa alarm, about 127 mmHg; out before 100 mmHg); D-611 restated in Rev EC; E-084's 11.9 kPa floor retired; medical review of the floors still needed (with OI-337)"
+   ],
+   [
+    "OI-339",
+    "D-612 LOW-OXYGEN TRIP BASIS (E-301 side observation, Claude [CL]): the low-O2 trips (growth room 33.1%, commons 32.9%, spine 33.2%) sit below the limit printed in their own row (127 mmHg, 33.7%), against note 1 (a trip plus one sensor error stays within its limit). State which floor the low-O2 trips protect (for example DR-93's) or restate them",
+    "Claude (with Christopher's medical review)",
+    "Open (2026-12-05)"
    ]
   ]
  },

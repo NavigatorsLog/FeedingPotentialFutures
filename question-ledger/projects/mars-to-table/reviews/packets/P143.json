@@ -1,0 +1,1677 @@
+{
+ "packet": "P143",
+ "release": "2026-12-05-RevEC-E-300",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-0505",
+   "question": "Are transient pressure changes evaluated?",
+   "context": [
+    "SECTION 8 — THERMAL, FLUID AND PRESSURE SYSTEMS"
+   ],
+   "answer": "No",
+   "basis": "Transient pressure is worked in a few cases (relief sizing E-063, depressurization and hatch equalization E-084 R4 and R5), not across the fluid systems.",
+   "evidence": [
+    "E-063",
+    "E-084"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-290",
+   "evidence_text": {
+    "E-063": "Experiments row: E-063 | Bioreactor relief path (OI-119), coolant failure coverage and habitat cooling interface (OI-120), distribution voltage options (OI-98); Rev M | prereg, round 1 note; e063_coverage.py, draw_m.py, check_e063.py, review packets (hashes in FROZEN_HASHES_E063.txt) | Coverage PASS if every coolant failure mode has an SIS sensor and drawn action; seeded control without flow switches must show 2 uncovered; voltage options for decision (no pass rule); drawing PASS rule as E-058 with decoy, one fix round; hazard OI-107 rule with decoy and seeded claim | Coverage PASS, control 2 uncovered. Voltage: G4 feeder 936 / 702 / 416 / 171 A at 120 / 160 / 270 V dc / 400 V ac; Christophe [...]",
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-290 | FLUID SYSTEMS SIZING (question ledger): flow rates, pressure losses, pump, valve and filter sizing, leak rates and isolation times, water hammer, cavitation, freezing, condensation and blockage, for coolant, nutrient, condensate and air loops | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-263": "OI-263 POWER ROLL-UP (R-05 F07, F22): one load reconciliation for every reported total (317 kW P9 connected peak, 337 kW D-205 main bus, 316.7 kW Rev DY block diagram, 283.4 kW P10 design E-213): equipment, operating state, continuous, peak and transient, losses, and what each figure sizes. Gemini's",
+    "OI-113": "OI-113 Hatch and penetration detail sheet (HT-Gn-01, vestibule across the 1.0 m gap, service crossings) Claude Open",
+    "OI-93": "OI-93 O2 surplus and pressure: with humidity controlled the crops push O2 to 63% and pressure to 106 kPa (C-279). Check the ConOps for an O2 capture or vent path and pressure control, add one to the BioSim configuration, and add total pressure to any atmosphere prediction Claude Open | UPDATED 2026-"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-001"
+  },
+  {
+   "qid": "Q-1792",
+   "question": "Are emergency decompression cases considered?",
+   "context": [
+    "Feeding Potential Futures — Complete Iterations 50–68 Export.txt",
+    "Required investigation",
+    "Challenge questions"
+   ],
+   "answer": "No",
+   "basis": "Decompression is considered for rooms, the Lookout and the spine (E-084 R4, restated in E-300 on the DR-93 floor; E-102, E-107, E-134, G165); whole-base decompression is the habitat's.",
+   "evidence": [
+    "E-084",
+    "E-134",
+    "E-300"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "IF"
+   ],
+   "fix": "OI-278",
+   "evidence_text": {
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]",
+    "E-134": "Experiments row: E-134 | Close OI-221 (time to the crew O2 limit with the hatch valve open against a 100 mm hole, at DR-46 room size) and OI-238 (harvest load in the D-200 schedule) | prereg 84835868...; script 20a7a4e5... (serialization fix 14f7c1fb..., no rule or value change); E-084 inputs 59ffa084...; DR-46 volumes b3dd1877...; Rev BC package a680d32f... | OI-221: control must reproduce 5.08 min within 0.05 or void; prediction 3.0 to 4.6 min both bores; D-400 takes the smaller. OI-238: add D-200 row; prediction total rises 1% to 3% | Control 5.084 min (pass). DR-46: 3.81 min at 0.20 m and 0.25 m bore (hole sets outflow). Harvest 2.6 to 7.7 kW avg, 10.0 kW peak, 0.95% to 2.83% of 272.7 kW [...]",
+    "E-300": "Experiments row: E-300 | Restate the D-611 time-to-floor table on the DR-93 escape floor and draw the two-floor leak rule (Rev EC) | prereg_E300.md 6b9c46c2; e300_values.py 7bd1de90 with the E-299 instrument e299_blowdown.py ba9ac623 unchanged; draw_ec.py, d612_section_ec.py; check_e300d.py (E-245 checker, registry extended only with the new values); eval_e300.py ba379e23 (written after the build, before its output was read); package Rev EC 5bbeca35 | R1 restated cells and floor shown, old text gone; R2 design hole at least 24.0 min or masks-at-alarm rule drawn; R3 every other sheet equals Rev EB (control); R4 checker and frame check pass; R5 52 pages | 10 mm: module 170 to 390 min, system 8 [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-278 | INTERFACE CONTROL SHEETS (R-05 F34): one per by-others connection: physical, electrical, fluid, thermal, data, control, maintenance and verification | Claude | Open (R-05, 2026-12-01)",
+   "closest_open_items": {
+    "OI-322": "OI-322 PROCEDURE DRILLS (blind reviews P113, after OI-134): run each emergency and recovery procedure as a timed drill in the Earth twin (power loss, fire, decompression response, refuge entry, restart and recovery), each with a pass rule written before the drill, so a procedure counts as tested onl",
+    "OI-187": "OI-187 PROPOSED [CL] 2026-11-25: The Lookout, a cupola-style window (fused silica and borosilicate; debris, two pressure and scratch panes; window heaters; outside shutters) in the far 2:1 head of commons C1, with seating for 3 or 4 and hot drinks from the galley. To settle: whether to adopt; cut th",
+    "OI-250": "OI-250 From E-144: source specific models for HOB-C1, BL-C1, PS-C1 and HW-C1; VP-C1 needs a metal motor base (standard CL50 base is composite) to meet the enriched-oxygen route Claude Open, narrowed 2026-11-27 (E-148, Rev BQ): sourced HOB-C1 Zanussi EVO700 372020, BL-C1 Robot Coupe R2, VP-C1 Robot C"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-002"
+  },
+  {
+   "qid": "Q-0440",
+   "question": "Can the model distinguish between a genuine physical failure and a numerical failure?",
+   "context": [
+    "SECTION 5 — MATHEMATICAL MODELS AND COMPUTATIONAL INTEGRITY"
+   ],
+   "answer": "No",
+   "basis": "Not shown: E-084 and E-052 are numerical, and E-008 version 1's iteration diverged, so numerical failure is possible and is not separately checked.",
+   "evidence": [
+    "E-084",
+    "E-052",
+    "E-008"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MO"
+   ],
+   "fix": "OI-291",
+   "evidence_text": {
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]",
+    "E-052": "Experiments row: E-052 | Couple the food system to BioSim's air and water loops (OI-86): shared atmosphere, condensate return, hourly O2/CO2 controller; rerun the five benchmarks live in Colab | prereg 923527bf3ba1c3b4...; v0.2.0 fda2faed42bc691d...; A1: amendment 787605cf7de03145..., v0.2.1 98eb099c137cc683..., notebook 902418c9c028811a...; A2: amendment 6687fbfb8049cb1a..., v0.2.2 5589a29f0818a094..., params 403fb9037e2d8d9d..., notebook 2fa7f78a2b394192...; A3: amendment d45a00fda86bbafd..., notebook c2e4d672f8cd727a... (package and params as A2) | K1 to K4 must hold (K5 reported either way). A1 adds K6 (potable never zero) and K7 (FoodStore reading). A2 adds K8 (CO2 store never empties)  [...]",
+    "E-008": "Experiments row: E-008 | Bottom-up (component and psychrometric) non-lighting power for the P5 chamber in the REQ-011 habitat, with heat-rejection electricity charged to the BVAD thermal factor; reconcile EDEN, LAM-GTD and Earth plant factories; check E-006/E-007 for double counting | inputs d66f2e079d2d2725...; prereg b412f85144d01195...; script v2 c5ff89db02c45e4c... (v1 10158347... diverged, kept) | R1 component totals; R2 nominal within 0.238 to 0.332 kW/m2 = consistent; R3 EDEN TCS double count >5% ESM = material; R4 carried design value; R5 Earth demonstrator vs PFAL range; R6 airflow sanity | Low 144 kW total (0.32 per kW light); nominal 353; high 906, dominated by full-airflow electr [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-291 | MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independent method, and the reason to trust it for that decision | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-258": "OI-258 OPERATING STATES (R-04): define the food system's operating states (nominal, single failure, double failure, beyond design basis) and the conditions that end crop work, or the stay, with the habitat team; the safety page lists E-199 and E-201 results by state, but no evacuation or mission-end",
+    "OI-292": "OI-292 CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the",
+    "OI-306": "OI-306 RESUPPLY DELAY AND FAILURE CASES (question ledger review, 2026-12-01): model late or failed crew and food flights day by day (E-220 model), alone and combined with reactor or crop failures, including when the DR-52 extra flight must be called against its lead time (OI-199) Claude ~~Open (ques"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-003"
+  },
+  {
+   "qid": "Q-1803",
+   "question": "Are sensor drift and calibration uncertainty included?",
+   "context": [
+    "Feeding Potential Futures — Complete Iterations 50–68 Export.txt",
+    "Required investigation",
+    "Challenge questions"
+   ],
+   "answer": "No",
+   "basis": "Sensor error is set for alarms and trips (D-612) and P7 checks trips within it; drift and calibration uncertainty are not included.",
+   "evidence": [
+    "D-612"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-286",
+   "evidence_text": {
+    "D-612": "Sheet D-612 Alarm and trip set points: paramagnetic, 0.1 point / up to 34.7% / 34.8% / 35.0%: lights off (SF-01) / 36% (materials, DR-26) / paramagnetic, 0.1 point / down to 33.7% (night) / 33.6% / 33.1%: CO2 supply shut (SF-46) / PIO2 127 mmHg (33.7%) / paramagnetic, 0.1 point / down to 33.6% (long meal) / 33.4% / 32.9%: SF-46 / PIO2 127 mmHg (33.7%) / paramagnetic, 0.1 point / down to 33.8% / 33.7% / 33.2%: SF-46 / PIO2 127 mmHg (33.7%) / infrared, 30 ppm + 3% / up to 1,500 ppm / 2.00 mmHg / 2.50 mmHg: supply shut (SF-02) / 3 mmHg 1 h (crew) / infrared, 30 ppm + 3% / up to 5,241 ppm (long meal) / 2.35 mmHg / 2.85 mmHg: SF-45 / 3 mmHg 1 h (crew) / 0.5 K / up to 24 degC (day) / 24.5 degC / 2 [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-286 | TEST STAFF AND CALIBRATION (question ledger): name the qualifications for each test's operators and witnesses, and the calibration and accuracy each instrument needs, in the test procedures (with OI-268) | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-292": "OI-292 CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the",
+    "OI-291": "OI-291 MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independen",
+    "OI-295": "OI-295 HUMAN FACTORS AND OPERATIONS (question ledger review, 2026-12-01): crew skills and training for each role (REQ-001), fatigue and shift effects, a human-error analysis beyond the crew-error hazard groups, displays, alarms and controls, written operating, maintenance and repair procedures, emer"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-004"
+  },
+  {
+   "qid": "Q-0506",
+   "question": "Are pumps, valves, regulators, filters, and reservoirs appropriately sized?",
+   "context": [
+    "SECTION 8 — THERMAL, FLUID AND PRESSURE SYSTEMS"
+   ],
+   "answer": "No",
+   "basis": "Some parts are sized (CO2 orifice and equalization bore E-084, coolant pumps and drain tanks E-195, E-196, cartridges E-206); most pumps, valves and filters are not.",
+   "evidence": [
+    "E-084",
+    "E-195",
+    "E-196",
+    "E-206"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-290",
+   "evidence_text": {
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]",
+    "E-195": "Experiments row: E-195 | Module half-loop coolant, pump and exchanger (HOLDs 48, 49, 50, 51) | prereg, inputs, script hashed in FROZEN_HASHES_E195.txt | K48 freeze at least 3 K below the 4 degC habitat supply, non-toxic, in production; choose lowest burst temperature, ties to lower pump power. K49 pump at most 2% of duty, velocity at most 1.5 m/s. K50 5 K coil gap to 13 degC supply air; exchanger 1.2 x half peak at 4 K approach. K51 burst-safe at the cold-soak sink (Mars -100, Moon -170 degC). Options water, PG 35%, PG 50%, EG 40% (decoy), HFE-7200 | Water chosen (only fluid passing K48 and K49; pump 1.32% of duty). PG 35% failed K49 narrowly (2.02% on G1). EG fails K48 (toxic, decoy as pred [...]",
+    "E-196": "Experiments row: E-196 | Power-free freeze protection for the module coolant loops (HOLD 51) | prereg, inputs, script hashed in FROZEN_HASHES_E196.txt | R1 works with no power at all; R2 drain within half the room's 2 to 0 degC time (Mars 50 mm aerogel 24.8 min, Moon 371 min), slower of square-law and linear loop resistance; R3 no water in pipes below 0 degC. Options F1 gravity drain, F2 heaters (decoy), F3 insulation only, F4 gravity plus 50 kPa nitrogen push; prefer no stored gas | F1 fails on Mars (up to 158 min); passes on the Moon (up to 359 min). F2 fails R1 (decoy as predicted). F3 fails R3. F4 passes (12.2 min or less). Gas 0.32 kg N2 per half loop, 2.6 L bottle at 10 MPa; drain tank [...]",
+    "E-206": "Experiments row: E-206 | Water and nutrient interfaces: quantity, biocide quality, resupply mass (R-03 G4) | prereg, inputs, script hashed in FROZEN_HASHES_E206.txt | Quantities from E-185, E-187, E-201, DR-81; root-zone silver = make-up silver x make-up x 30 d / solution (3 L/m2 [CL], sensitivity 6); R1 at most 10 ug/L [CL] (a third of 31 ug/L lettuce effect, Spencer 2024); options Q0 potable (decoy), Q1 habitat biocide-free, Q2 removal on our side; prefer not depending on the habitat; nutrients from E-186 per 171.2 d rotation, no residue credit (HOLD 146) | Water from habitat 169 kg/d (bound 356), back 99 L/d. Q0 478 to 958 ug/L in 30 d (fails, as the decoy should); Q2 1.2 to 2.4 ug/L; Q1  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-290 | FLUID SYSTEMS SIZING (question ledger): flow rates, pressure losses, pump, valve and filter sizing, leak rates and isolation times, water hammer, cavitation, freezing, condensation and blockage, for coolant, nutrient, condensate and air loops | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-138": "OI-138 H25 residual (E-067 hazard reviewer): freeze protection for lines and tanks that works with no power at all (insulation and thermal mass with a proven hold time, or freeze-tolerant drain-down) Claude Open; PARTLY 2026-11-24 (E-068, Rev R): passive 100 h hold not reachable on Mars (needs 0.6 t",
+    "OI-244": "OI-244 From E-140: short slim route (vessels cut to 8.4 m for NASA lander cargo): the six pumps and the tanks do not fit under the floor of a short vessel; design a shared water plant (in the commons, spine or a dedicated vessel) or move tanks into the heads (D-800 HOLD 97). Only needed if a partner",
+    "OI-158": "OI-158 SAFETY: size restriction orifice RO-CO2-Gn (HOLD 41) so a fully open CO2 supply cannot raise crew-level CO2 above 3 mmHg; second CO2 trip channel on its own analyzer (E-071) Claude Open | UPDATED 2026-11-25: E-084: RO-CO2-Gn 0.91 mm at 150 kPa supply drawn on Rev AF (3 mmHg not reached within"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-005"
+  },
+  {
+   "qid": "Q-0525",
+   "question": "Are sensors and actuators assigned measurable performance requirements?",
+   "context": [
+    "SECTION 9 — ELECTRICAL POWER, CONTROL AND INSTRUMENTATION"
+   ],
+   "answer": "No",
+   "basis": "Some sensors have set points: the growth-room O2 trip is at 35.0% with paramagnetic analyzers at 0.1 point (D-612, DR-75). Sensors and actuators do not have performance requirements as a set. [Corrected after blind review P115: the earlier basis quoted the superseded 35.5 to 36.5% trip.]",
+   "evidence": [
+    "D-612",
+    "DR-75"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-292",
+   "evidence_text": {
+    "D-612": "Sheet D-612 Alarm and trip set points: paramagnetic, 0.1 point / up to 34.7% / 34.8% / 35.0%: lights off (SF-01) / 36% (materials, DR-26) / paramagnetic, 0.1 point / down to 33.7% (night) / 33.6% / 33.1%: CO2 supply shut (SF-46) / PIO2 127 mmHg (33.7%) / paramagnetic, 0.1 point / down to 33.6% (long meal) / 33.4% / 32.9%: SF-46 / PIO2 127 mmHg (33.7%) / paramagnetic, 0.1 point / down to 33.8% / 33.7% / 33.2%: SF-46 / PIO2 127 mmHg (33.7%) / infrared, 30 ppm + 3% / up to 1,500 ppm / 2.00 mmHg / 2.50 mmHg: supply shut (SF-02) / 3 mmHg 1 h (crew) / infrared, 30 ppm + 3% / up to 5,241 ppm (long meal) / 2.35 mmHg / 2.85 mmHg: SF-45 / 3 mmHg 1 h (crew) / 0.5 K / up to 24 degC (day) / 24.5 degC / 2 [...]",
+    "DR-75": "Decision: AI safety gate not passed; human review required (DR-25). Basis: E-192. Decided by Christopher Blake Head on 2026-11-28 (chose the recommended option). Options drafted by Claude [CL]. Plain-language summary: as first drawn, growth-room O2 could run up to 35.2% in normal operation, past the 35.0% lights-off trip. Paramagnetic analyzers (0.1 point) and doubled room exchange air (29 to 52 m3/h) keep rooms at most 34.7%, alarm 34.8%, trip unchanged at 35.0%. Options: paramagnetic with doubled air (chosen); electrochemical cells with five times the air (trip moves to 35.4%)."
+   },
+   "named_fix_text": "OpenItems row: OI-292 | CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the-loop tests | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local",
+    "OI-284": "OI-284 REQUIREMENTS VERIFICATION MATRIX (question ledger): for every REQ, the design element that meets it, the analysis behind it, the verification method (test, analysis, inspection, demonstration), its current status, and whether it can be verified now; flag requirements not written in measurable",
+    "OI-276": "OI-276 MANUAL CHECKS WHEN SENSORS FAIL (R-05 F35): portable checks of O2, CO2, pressure and water quality; isolating bad water in one room without stopping the rest; procedure and kit Claude Open (R-05, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-006"
+  },
+  {
+   "qid": "Q-0434",
+   "question": "Are results stable under reasonable changes to numerical settings?",
+   "context": [
+    "SECTION 5 — MATHEMATICAL MODELS AND COMPUTATIONAL INTEGRITY"
+   ],
+   "answer": "No",
+   "basis": "Results can change with numerical settings (E-146 failed a control on whole-minute rounding; solver tolerances; ODE steps in E-084), and stability under such changes is not checked.",
+   "evidence": [
+    "E-146",
+    "E-084"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MO"
+   ],
+   "fix": "OI-291",
+   "evidence_text": {
+    "E-146": "Experiments row: E-146 | Galley power feed and the load-shed tiers: how should the galley's cooking bursts be fed on the Moon and Mars? (OI-247) | prereg 757a99125ffc373f...; inputs 1a772d3c1c7cf62a...; script run 3 hashed in FROZEN_HASHES_E146.txt; model v2 97e0730328e49583...; E-136 tiers | R1 meals within 30 min of no cap; R2 light lost under 0.5% at one-out; R3 battery at 80% DoD, 100 Wh/kg [CL]; R4 prefer no new stored energy if R1 and R2 pass. Controls C1 work, C2 energy, C3 decoy cap 3.27 kW infeasible | Caps: none peak 14.5 kW; 13.52 peak 13.1 kW, worst delay 7 min; 10 and 8.03 kW delay 35 min; 3.27 kW infeasible (oven cannot start). 1.3 kWh a sol above 3.27 kW; battery 1.6 kWh; ligh [...]",
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-291 | MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independent method, and the reason to trust it for that decision | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-317": "OI-317 COMPLETENESS AND DEPENDENCY RULES (after blind review P103): a test campaign, or a claim resting on one, passes only when every procedure it requires has a recorded run; and a model's results are marked stale automatically when a frozen input or source it uses changes, as ledger answers alrea",
+    "OI-292": "OI-292 CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the",
+    "OI-277": "OI-277 ATMOSPHERE DECISION CRITERIA (R-05 F33): publish the physiology for case A (56.5 kPa, 34% O2) and case B (66.2 kPa, 28.5% O2) and write, before any test, the measurable results that would choose one; specialist review Claude Open (R-05, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-007"
+  },
+  {
+   "qid": "Q-1412",
+   "question": "Are pressure boundaries analyzed using applicable engineering methods?",
+   "context": [
+    "SECTION 9 — MECHANICAL, STRUCTURAL, AND THERMAL SYSTEMS"
+   ],
+   "answer": "No",
+   "basis": "Flight vessel pressure boundaries are sized at concept level (E-060 hoop thickness; E-112 and DR-40 shell 4.5 to 6.0 mm with ring frames, NASA-STD-5001B factors) and the Earth chamber in E-094; code-level design is not done.",
+   "evidence": [
+    "E-060",
+    "E-112",
+    "DR-40",
+    "E-094"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-286",
+   "evidence_text": {
+    "E-060": "Experiments row: E-060 | E-057 power, heat and survival checks re-run on the peak basis and the E-059 vessel geometry (OI-109) | prereg and e060_checks.py (hashes in FROZEN_HASHES_E060.txt); E-057 limits unchanged; peaks_e058; sizing_e059 | Same formulas as E-057; verdict changes only if a check crosses its E-057 line; staggering counts as a lever if it removes a unit in any class; seeded control (99 kW gives 1 unit of 100 kWe); independent recompute within 0.5% | Peak 316.7 kW vs 272.7 average. Units at peak / staggered: 100 kWe 4 / 3 (60 / 45 t), 40 kWe 8 / 7 (48 / 42 t), 20 kWe 16 / 14. N-1 never carries the full load in any class (lights must shed on loss of one unit) but always carries  [...]",
+    "E-112": "Experiments row: E-112 | Recommendations for HOLD 59 (shell material and thickness) and HOLD 62 (frame, insulation, liner allowance) | prereg c611eb67...; inputs 431a6df2... (NASA-STD-5001B Table 5, ISS shells NTRS 19960017822, LAT-2 NTRS 20080013395); e112_size.py 86a0646d... | HOLD 59: lighter alloy passing pressure, heritage and buried-depressurized checks; within 10% prefer ISS 2219. HOLD 62: remedy keeping 124 m2, 2.55 m and bay fit; else options | Controls pass (LAT-2 0.028 cm reproduced). Skin 4.5 to 6 mm, T rings 0.10 m at 1.0 m; 2195 11% lighter (10.7 vs 12.0 t). Found E-104/E-105 mismatch: 7.7 m outside vs 7.7 m room. Flown stack 0.15 m/side; no remedy met the rule exactly | HOLD 5 [...]",
+    "DR-40": "Decision: Date 2026-11-26. Decided by Christopher Blake Head (answer to HOLD 59: \"Al-Li 2195 (Recommended)\"). AI safety gate not passed; human review required. Planning sizes until licensed structural review (OI-203). Decision: - Shell is Al-Li 2195-T8 (Orion's crew module alloy, friction stir welded). - Wall 4.5 to 6.0 mm with outside stiffening. - T ring frames about 0.10 m deep every 1.0 m. - About 8.6 to 10.9 t of shell and rings per growth vessel (E-113). - [struck: HOLD 59: shell material (metallic or inflatable) and wall thickness, open.] Basis: E-112. The wall is set by: - flown-module practice (ISS walls are 3.3 to 5.3 times pressure-only thickness); - carrying 0.5 m of regolith if  [...]",
+    "E-094": "Experiments row: E-094 | DR-33: Earth plan basis and design deltas (Fresno hybrid ground twin; northern community version) | inputs_frozen.json 375a067a...; E094_preregistration.md d276bcaa...; e094_run.py 66b83061... | R1 true room as vacuum chamber, ring-stiffened 8.4 m cylinder, frames 1.0 m [CL], buckling factor 3 [CL], FLAG steel over 25 mm at full vacuum; R2 heat and evaporative water, FLAG over 5 t/day; R3 energy and PV; R4 metabolic simulator flows; R5 calories per room vs 1,000-person town, FLAG under 1%. Control: same pressure as internal load on Mars and Moon | R1 load 43.6 kPa operating, 100.1 full vacuum; steel 7.8 / 10.8 mm, aluminium 11.8 / 16.2 mm (rings extra); control 2.4 m [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-286 | TEST STAFF AND CALIBRATION (question ledger): name the qualifications for each test's operators and witnesses, and the calibration and accuracy each instrument needs, in the test procedures (with OI-268) | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-102": "OI-102 Spine and structure TBD: spine interfaces, pressure shell, rack mounts, hatches and penetrations (drawings increment 2) Claude Open. UPDATED 2026-11-23 (E-057): module shape must be a pressure vessel (cylinder, domed ends or inflatable); flat 8 m walls are not credible. UPDATED 2026-11-23 (E-",
+    "OI-273": "OI-273 HUMAN PACKET: CODE AND QUALIFICATION PATHS (R-05 F26, F27): pressure vessels and Earth chamber (code, jurisdiction, materials, welds, fatigue, buckling, supports, inspection, proof test and stored energy, authority); 160 V dc electrical qualification; process-safety review of residue loop, me",
+    "OI-287": "OI-287 STANDARDS REGISTER (question ledger): list the external standards the design relies on (NASA-STD-3001, pressure vessel and electrical codes, food safety), their current editions, and which design choices are required by a standard versus voluntary Claude Open (question ledger, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-008"
+  },
+  {
+   "qid": "Q-1534",
+   "question": "Are environmental extremes included?",
+   "context": [
+    "SECTION 16 — RELIABILITY, ROBUSTNESS, AND FAILURE RECOVERY"
+   ],
+   "answer": "No",
+   "basis": "Some extremes are included (freezing on Moon and Mars, E-196; boiling at cabin pressure, E-084); most hardware extremes are not.",
+   "evidence": [
+    "E-196",
+    "E-084"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-289",
+   "evidence_text": {
+    "E-196": "Experiments row: E-196 | Power-free freeze protection for the module coolant loops (HOLD 51) | prereg, inputs, script hashed in FROZEN_HASHES_E196.txt | R1 works with no power at all; R2 drain within half the room's 2 to 0 degC time (Mars 50 mm aerogel 24.8 min, Moon 371 min), slower of square-law and linear loop resistance; R3 no water in pipes below 0 degC. Options F1 gravity drain, F2 heaters (decoy), F3 insulation only, F4 gravity plus 50 kPa nitrogen push; prefer no stored gas | F1 fails on Mars (up to 158 min); passes on the Moon (up to 359 min). F2 fails R1 (decoy as predicted). F3 fails R3. F4 passes (12.2 min or less). Gas 0.32 kg N2 per half loop, 2.6 L bottle at 10 MPa; drain tank [...]",
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-289 | STRUCTURES AND MATERIALS BEYOND CONCEPT (question ledger): load cases (static, dynamic, impact, vibration, fatigue), buckling, joints and welds, safety factors, stress concentrations, corrosion and compatibility, material properties over the temperature and oxygen range, inspection and replacement; with the human packet (OI-273) | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-77": "OI-77 Cooking at 56.5 kPa: water boils at about 84 C, so legumes, grains and rice need pressure cooking or longer times; vitamin C losses may differ from Earth data; include in ConOps and galley design Claude Open | UPDATED 2026-11-25: E-084: cabin boiling 84.5 C; pressure cooker at cabin plus 103 k",
+    "OI-336": "OI-336 PRESSURE COOKER AT CABIN PRESSURE (R-06 R06-19): D-510 assumes PC-C1-1/2 at 170 kPa absolute, 113.5 kPa above a 56.5 kPa cabin; most cookers regulate gauge pressure, so a stock unit would run near 56.5 kPa plus its rating (about 106 degC at 70 kPa gauge). Show the rating, valve, lid and relie",
+    "OI-290": "OI-290 FLUID SYSTEMS SIZING (question ledger): flow rates, pressure losses, pump, valve and filter sizing, leak rates and isolation times, water hammer, cavitation, freezing, condensation and blockage, for coolant, nutrient, condensate and air loops Claude Open (question ledger, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-009"
+  },
+  {
+   "qid": "Q-0429",
+   "question": "Are solver tolerances and convergence criteria justified?",
+   "context": [
+    "SECTION 5 — MATHEMATICAL MODELS AND COMPUTATIONAL INTEGRITY"
+   ],
+   "answer": "No",
+   "basis": "Solver tolerances are not documented or justified: the linear programs use SciPy HiGHS defaults, E-084 uses root finding and ODE solving, and E-008 version 1 diverged.",
+   "evidence": [
+    "E-002",
+    "E-084",
+    "E-008"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-291",
+   "evidence_text": {
+    "E-002": "Experiments row: E-002 | Nutrient-constrained crop mix for the non-Earth half (linear program); hand mix vs optimized crops vs optimized crops plus capped SCP | inputs c96ca72cd5c28407...; prereg 3a032b7099066560...; script fd77a7e6ea57ae83...; SciPy 1.18.1 HiGHS | R1 optimized at least 15% below hand mix; R2 constraint is a cost driver if dropping it saves 5% or more; R3 robust if no share moves more than 10 points under wheat light x0.5 or x1.5; R4 report SCP difference | Hand mix 109 kW and fails the fat floor (15.6% vs 20%). O1 54.0 kW, 366 m2: sweet potato 40, white potato 35, peanut 25. O2 with SCP 42.9 kW, 287 m2. | R1 improvement (50.5% lower). R2 only the fat range is a cost driver  [...]",
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]",
+    "E-008": "Experiments row: E-008 | Bottom-up (component and psychrometric) non-lighting power for the P5 chamber in the REQ-011 habitat, with heat-rejection electricity charged to the BVAD thermal factor; reconcile EDEN, LAM-GTD and Earth plant factories; check E-006/E-007 for double counting | inputs d66f2e079d2d2725...; prereg b412f85144d01195...; script v2 c5ff89db02c45e4c... (v1 10158347... diverged, kept) | R1 component totals; R2 nominal within 0.238 to 0.332 kW/m2 = consistent; R3 EDEN TCS double count >5% ESM = material; R4 carried design value; R5 Earth demonstrator vs PFAL range; R6 airflow sanity | Low 144 kW total (0.32 per kW light); nominal 353; high 906, dominated by full-airflow electr [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-291 | MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independent method, and the reason to trust it for that decision | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-258": "OI-258 OPERATING STATES (R-04): define the food system's operating states (nominal, single failure, double failure, beyond design basis) and the conditions that end crop work, or the stay, with the habitat team; the safety page lists E-199 and E-201 results by state, but no evacuation or mission-end",
+    "OI-233": "OI-233 From E-132: tuber and pod drum for low gravity: speed (Moon critical 22.2 rpm), residence time (738 s per tray on the Moon), tuber and root damage; feeds the CTE-6 bench test DV-196 (D-410 HOLD 90) Claude Open, narrowed (E-141): speed and residence settled by scaling (Moon 8.9 rpm, 738 s nomi",
+    "OI-277": "OI-277 ATMOSPHERE DECISION CRITERIA (R-05 F33): publish the physiology for case A (56.5 kPa, 34% O2) and case B (66.2 kPa, 28.5% O2) and write, before any test, the measurable results that would choose one; specialist review Claude Open (R-05, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-010"
+  },
+  {
+   "qid": "Q-1433",
+   "question": "Are control-system inputs and outputs documented?",
+   "context": [
+    "SECTION 10 — ELECTRICAL, POWER, AND CONTROL SYSTEMS"
+   ],
+   "answer": "No",
+   "basis": "Alarm and trip signals are listed with their sensors, errors and limits (D-612); process control inputs and outputs are not.",
+   "evidence": [
+    "D-612"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-292",
+   "evidence_text": {
+    "D-612": "Sheet D-612 Alarm and trip set points: paramagnetic, 0.1 point / up to 34.7% / 34.8% / 35.0%: lights off (SF-01) / 36% (materials, DR-26) / paramagnetic, 0.1 point / down to 33.7% (night) / 33.6% / 33.1%: CO2 supply shut (SF-46) / PIO2 127 mmHg (33.7%) / paramagnetic, 0.1 point / down to 33.6% (long meal) / 33.4% / 32.9%: SF-46 / PIO2 127 mmHg (33.7%) / paramagnetic, 0.1 point / down to 33.8% / 33.7% / 33.2%: SF-46 / PIO2 127 mmHg (33.7%) / infrared, 30 ppm + 3% / up to 1,500 ppm / 2.00 mmHg / 2.50 mmHg: supply shut (SF-02) / 3 mmHg 1 h (crew) / infrared, 30 ppm + 3% / up to 5,241 ppm (long meal) / 2.35 mmHg / 2.85 mmHg: SF-45 / 3 mmHg 1 h (crew) / 0.5 K / up to 24 degC (day) / 24.5 degC / 2 [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-292 | CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the-loop tests | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-314": "OI-314 DRAWING BUILD INPUTS (AQ-0003, after blind review P102): the drawing build writes its own inputs next to each revision (options such as M2T_INK, the label-nudge file, the value registry, script and data hashes, software versions), so any revision can be rebuilt exactly; Rev DZ's nudge file wa",
+    "OI-177": "OI-177 SAFETY (E-078, design-closable Catastrophic): habitat O2-high signal and surplus control drawn; dc wet-room shock and arc protection that trips (not alarm only); gas bank stand-off and fragment shield set (HOLD 59); cooking power interlock while a fire channel is bypassed; SF-35 crew-clear de",
+    "OI-278": "OI-278 INTERFACE CONTROL SHEETS (R-05 F34): one per by-others connection: physical, electrical, fluid, thermal, data, control, maintenance and verification Claude Open (R-05, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-011"
+  },
+  {
+   "qid": "Q-0409",
+   "question": "Are conflicting source values reconciled or retained as explicit alternatives?",
+   "context": [
+    "SECTION 4 — TECHNICAL DATA, INPUTS AND SOURCE RELIABILITY"
+   ],
+   "answer": "Yes",
+   "basis": "Conflicts are reconciled or kept as alternatives (E-007, E-084).",
+   "evidence": [
+    "E-007",
+    "E-084"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-007": "Experiments row: E-007 | Replace E-006's single 1999 non-lighting value with sourced alternatives (EDEN ISS measured, Earth plant factories) and the HPS lamp-mass stand-in with vendor LED fixture mass; do E-006 conclusions survive? | inputs 5aac3a05a00eed14...; prereg 203c44eedad41b64...; script df8791c7ba3a9497... | R1 site ranking under all 12 combinations; R2 dominant term; R3 power range; R4 EDEN vs BVAD within 20% = two independent space-analog sources agree; R5 PFAL totals below 75% of N1 = not a physical floor; R6 LED mass; R7 g/kWh | Space-analog models 302 to 315 kW; PFAL ratios 144 to 205 kW (hot climate 302). LED fixtures 3.3 t vs 14.4 t HPS stand-in. Best estimate (N1, LED): Moon [...]",
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-283": "OI-283 SOURCE QUALITY (question ledger): test every source link; mark each source primary or secondary; flag outdated sources and set a review date Claude Open (question ledger, 2026-12-01)",
+    "OI-74": "OI-74 Nutrients not in SR28 (iodine, chromium, molybdenum, biotin, fluoride, chloride) and blank values (dry bean choline): source and assess Claude Open",
+    "OI-25": "OI-25 Variety rule (REQ-019): evaluate a non-plant food source; BVAD mushroom row needs no lighting and could run on inedible biomass; source yield and composition Claude Open"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-012"
+  },
+  {
+   "qid": "Q-1091",
+   "question": "Have failure detection and response times been evaluated?",
+   "context": [
+    "SECTION 9 — SAFETY, HAZARDS, AND FAILURE RESILIENCE"
+   ],
+   "answer": "No",
+   "basis": "Detection and response times are worked for a few cases (depressurization E-084 R4 and E-300, with time to the 0.5 kPa alarm; drain-down E-196); not generally.",
+   "evidence": [
+    "E-084",
+    "E-196",
+    "E-300"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-285",
+   "evidence_text": {
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]",
+    "E-196": "Experiments row: E-196 | Power-free freeze protection for the module coolant loops (HOLD 51) | prereg, inputs, script hashed in FROZEN_HASHES_E196.txt | R1 works with no power at all; R2 drain within half the room's 2 to 0 degC time (Mars 50 mm aerogel 24.8 min, Moon 371 min), slower of square-law and linear loop resistance; R3 no water in pipes below 0 degC. Options F1 gravity drain, F2 heaters (decoy), F3 insulation only, F4 gravity plus 50 kPa nitrogen push; prefer no stored gas | F1 fails on Mars (up to 158 min); passes on the Moon (up to 359 min). F2 fails R1 (decoy as predicted). F3 fails R3. F4 passes (12.2 min or less). Gas 0.32 kg N2 per half loop, 2.6 L bottle at 10 MPa; drain tank [...]",
+    "E-300": "Experiments row: E-300 | Restate the D-611 time-to-floor table on the DR-93 escape floor and draw the two-floor leak rule (Rev EC) | prereg_E300.md 6b9c46c2; e300_values.py 7bd1de90 with the E-299 instrument e299_blowdown.py ba9ac623 unchanged; draw_ec.py, d612_section_ec.py; check_e300d.py (E-245 checker, registry extended only with the new values); eval_e300.py ba379e23 (written after the build, before its output was read); package Rev EC 5bbeca35 | R1 restated cells and floor shown, old text gone; R2 design hole at least 24.0 min or masks-at-alarm rule drawn; R3 every other sheet equals Rev EB (control); R4 checker and frame check pass; R5 52 pages | 10 mm: module 170 to 390 min, system 8 [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-285 | RECOVERY TIMES (question ledger): for each major failure in E-199 and the load-shed plan, the time to detect, isolate, repair and return to service, with the spares and crew hours it needs | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-164": "OI-164 SAFETY WP1 Fire and atmosphere (10 groups): 34% O2 baseline vs Case B, room smoke detection, branch arc detection, de-energize on smoke, LED driver overtemperature, mill dust explosion protection, batteries, hood grease, thermal step damper conflict, 15 crew in C1. Register: https://docs.goog",
+    "OI-292": "OI-292 CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the",
+    "OI-251": "OI-251 From E-149: timed tray carry and hatch trial for the Mars shared cell (walking speeds, hatch times, tote design, set-down rules) to replace the [CL] planning values; HOLD 125 on D-415 Claude Open"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-013"
+  },
+  {
+   "qid": "Q-3172",
+   "question": "Is the mesh sufficiently refined in critical regions?",
+   "context": [
+    "G. Independent implementation",
+    "H. Regression testing",
+    "MeshResultCoarse12.4Medium11.8Fine11.6"
+   ],
+   "answer": "N/A",
+   "basis": "No model in the project uses a spatial mesh, so mesh refinement questions do not apply; time-step and solver checks are asked in Q-0455 and Q-2819 (both No).",
+   "evidence": [
+    "E-084"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-317": "OI-317 COMPLETENESS AND DEPENDENCY RULES (after blind review P103): a test campaign, or a claim resting on one, passes only when every procedure it requires has a recorded run; and a model's results are marked stale automatically when a frozen input or source it uses changes, as ledger answers alrea",
+    "OI-291": "OI-291 MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independen",
+    "OI-276": "OI-276 MANUAL CHECKS WHEN SENSORS FAIL (R-05 F35): portable checks of O2, CO2, pressure and water quality; isolating bad water in one room without stopping the rest; procedure and kit Claude Open (R-05, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-014"
+  },
+  {
+   "qid": "Q-1488",
+   "question": "Can an operator identify an unsafe state?",
+   "context": [
+    "SECTION 13 — HUMAN FACTORS AND OPERATIONS"
+   ],
+   "answer": "No",
+   "basis": "Alarms and trips for O2, CO2, temperature, smoke and pressure are listed (D-612); the operator's ability to identify an unsafe state is not evaluated.",
+   "evidence": [
+    "D-612"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-295",
+   "evidence_text": {
+    "D-612": "Sheet D-612 Alarm and trip set points: paramagnetic, 0.1 point / up to 34.7% / 34.8% / 35.0%: lights off (SF-01) / 36% (materials, DR-26) / paramagnetic, 0.1 point / down to 33.7% (night) / 33.6% / 33.1%: CO2 supply shut (SF-46) / PIO2 127 mmHg (33.7%) / paramagnetic, 0.1 point / down to 33.6% (long meal) / 33.4% / 32.9%: SF-46 / PIO2 127 mmHg (33.7%) / paramagnetic, 0.1 point / down to 33.8% / 33.7% / 33.2%: SF-46 / PIO2 127 mmHg (33.7%) / infrared, 30 ppm + 3% / up to 1,500 ppm / 2.00 mmHg / 2.50 mmHg: supply shut (SF-02) / 3 mmHg 1 h (crew) / infrared, 30 ppm + 3% / up to 5,241 ppm (long meal) / 2.35 mmHg / 2.85 mmHg: SF-45 / 3 mmHg 1 h (crew) / 0.5 K / up to 24 degC (day) / 24.5 degC / 2 [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-295 | HUMAN FACTORS AND OPERATIONS (question ledger review, 2026-12-01): crew skills and training for each role (REQ-001), fatigue and shift effects, a human-error analysis beyond the crew-error hazard groups, displays, alarms and controls, written operating, maintenance and repair procedures, emergency task workload, safety of manual workarounds (S8 hand mode, hand harvest), and a crew-time rerun on the P10 crops (E-030 and E-033 are P7) | Claude | Open (question ledger, 2026- [...]",
+   "closest_open_items": {
+    "OI-329": "OI-329 RESPONSIBLE STATE (question ledger review, P126): identify the responsible State, and the launching State(s), for each proposed space activity (precursor greenhouse, crew stay, cargo), as the Outer Space Treaty Article VI requires; not covered by the standards register (OI-287) or the engagem",
+    "OI-292": "OI-292 CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the",
+    "OI-267": "OI-267 COMMON-CAUSE REVIEW (R-05 F24): for each catastrophic group, check the two safeguards for shared power, logic, sensors, final element, location and environment, maintenance, operator and supplier; G058 first; include independent CO2 and O2 monitoring (C-330). Gemini's G058 redesign is unverif"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-015"
+  },
+  {
+   "qid": "Q-2466",
+   "question": "Is emergency pressure management addressed?",
+   "context": [
+    "Yes No Clear",
+    "C. Food and water survival",
+    "D. Life support, power and thermal"
+   ],
+   "answer": "No",
+   "basis": "Emergency pressure management is analysed for room and spine depressurization (E-084 R4; E-300 restates the times and draws the DR-93 rule: at the 0.5 kPa alarm, EAN36 on and leave), not generally.",
+   "evidence": [
+    "E-084",
+    "E-300",
+    "DR-93"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-290",
+   "evidence_text": {
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]",
+    "E-300": "Experiments row: E-300 | Restate the D-611 time-to-floor table on the DR-93 escape floor and draw the two-floor leak rule (Rev EC) | prereg_E300.md 6b9c46c2; e300_values.py 7bd1de90 with the E-299 instrument e299_blowdown.py ba9ac623 unchanged; draw_ec.py, d612_section_ec.py; check_e300d.py (E-245 checker, registry extended only with the new values); eval_e300.py ba379e23 (written after the build, before its output was read); package Rev EC 5bbeca35 | R1 restated cells and floor shown, old text gone; R2 design hole at least 24.0 min or masks-at-alarm rule drawn; R3 every other sheet equals Rev EB (control); R4 checker and frame check pass; R5 52 pages | 10 mm: module 170 to 390 min, system 8 [...]",
+    "DR-93": "Decision: AI safety gate not passed; human review required (DR-25). Basis: R-07 SC-1, E-299 (time to the low-oxygen floor, independently re-derived), E-300 (Rev EC). Decided by Christopher Blake Head on 2026-12-05 (approved the recommended option; options and recommendation by Claude [CL]). Decision: at the 0.5 kPa pressure-fall alarm (inspired O2 about 127 mmHg, the NASA-STD-3001 mild-hypoxia lower limit) crew put on EAN36 escape sets and leave; unmasked crew must be out before inspired O2 falls to 100 mmHg (about 10,000 ft air), the floor for time-to-floor estimates. Retired: E-084 R4's floor of 11.9 kPa oxygen partial pressure (C-354), which equals breathing plain air in the cabin and whi [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-290 | FLUID SYSTEMS SIZING (question ledger): flow rates, pressure losses, pump, valve and filter sizing, leak rates and isolation times, water hammer, cavitation, freezing, condensation and blockage, for coolant, nutrient, condensate and air loops | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-157": "OI-157 SAFETY: escape from a module or spine segment falling toward vacuum (no pressure garments or pressure-isolated route); time for each volume to reach a crew limit by hole size; second connector route still HOLD 64 (E-071 hazard reviewer round 2) Claude Open | UPDATED 2026-11-25: E-084: times t",
+    "OI-336": "OI-336 PRESSURE COOKER AT CABIN PRESSURE (R-06 R06-19): D-510 assumes PC-C1-1/2 at 170 kPa absolute, 113.5 kPa above a 56.5 kPa cabin; most cookers regulate gauge pressure, so a stock unit would run near 56.5 kPa plus its rating (about 106 degC at 70 kPa gauge). Show the rating, valve, lid and relie",
+    "OI-337": "OI-337 COMMONS LONG-MEAL OXYGEN EXCURSION (R-06 R06-20): D-612 lets long meals take the commons to about 126 mmHg inspired O2 for up to about 2 h, below the 127 mmHg floor; set an allowed duration with a medical basis, or change commons ventilation or O2 management Christopher (human and medical rev"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-016"
+  },
+  {
+   "qid": "Q-0508",
+   "question": "Are fluid properties evaluated under actual operating conditions?",
+   "context": [
+    "SECTION 8 — THERMAL, FLUID AND PRESSURE SYSTEMS"
+   ],
+   "answer": "No",
+   "basis": "Fluid properties at operating conditions are worked for a few cases (boiling at cabin pressure E-084; coolant choice E-195), not systematically.",
+   "evidence": [
+    "E-084",
+    "E-195"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-290",
+   "evidence_text": {
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]",
+    "E-195": "Experiments row: E-195 | Module half-loop coolant, pump and exchanger (HOLDs 48, 49, 50, 51) | prereg, inputs, script hashed in FROZEN_HASHES_E195.txt | K48 freeze at least 3 K below the 4 degC habitat supply, non-toxic, in production; choose lowest burst temperature, ties to lower pump power. K49 pump at most 2% of duty, velocity at most 1.5 m/s. K50 5 K coil gap to 13 degC supply air; exchanger 1.2 x half peak at 4 K approach. K51 burst-safe at the cold-soak sink (Mars -100, Moon -170 degC). Options water, PG 35%, PG 50%, EG 40% (decoy), HFE-7200 | Water chosen (only fluid passing K48 and K49; pump 1.32% of duty). PG 35% failed K49 narrowly (2.02% on G1). EG fails K48 (toxic, decoy as pred [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-290 | FLUID SYSTEMS SIZING (question ledger): flow rates, pressure losses, pump, valve and filter sizing, leak rates and isolation times, water hammer, cavitation, freezing, condensation and blockage, for coolant, nutrient, condensate and air loops | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-258": "OI-258 OPERATING STATES (R-04): define the food system's operating states (nominal, single failure, double failure, beyond design basis) and the conditions that end crop work, or the stay, with the habitat team; the safety page lists E-199 and E-201 results by state, but no evacuation or mission-end",
+    "OI-289": "OI-289 STRUCTURES AND MATERIALS BEYOND CONCEPT (question ledger): load cases (static, dynamic, impact, vibration, fatigue), buckling, joints and welds, safety factors, stress concentrations, corrosion and compatibility, material properties over the temperature and oxygen range, inspection and replac",
+    "OI-77": "OI-77 Cooking at 56.5 kPa: water boils at about 84 C, so legumes, grains and rice need pressure cooking or longer times; vitamin C losses may differ from Earth data; include in ConOps and galley design Claude Open | UPDATED 2026-11-25: E-084: cabin boiling 84.5 C; pressure cooker at cabin plus 103 k"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-017"
+  },
+  {
+   "qid": "Q-0969",
+   "question": "Are numerical convergence and stability considered?",
+   "context": [
+    "SECTION 4 — DIGITAL ENGINEERING TOOLCHAIN AND REPRODUCIBILITY"
+   ],
+   "answer": "No",
+   "basis": "Convergence and stability are not documented; E-084 and E-052 are numerical and E-008 version 1's iteration diverged.",
+   "evidence": [
+    "E-084",
+    "E-052",
+    "E-008"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MO"
+   ],
+   "fix": "OI-291",
+   "evidence_text": {
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]",
+    "E-052": "Experiments row: E-052 | Couple the food system to BioSim's air and water loops (OI-86): shared atmosphere, condensate return, hourly O2/CO2 controller; rerun the five benchmarks live in Colab | prereg 923527bf3ba1c3b4...; v0.2.0 fda2faed42bc691d...; A1: amendment 787605cf7de03145..., v0.2.1 98eb099c137cc683..., notebook 902418c9c028811a...; A2: amendment 6687fbfb8049cb1a..., v0.2.2 5589a29f0818a094..., params 403fb9037e2d8d9d..., notebook 2fa7f78a2b394192...; A3: amendment d45a00fda86bbafd..., notebook c2e4d672f8cd727a... (package and params as A2) | K1 to K4 must hold (K5 reported either way). A1 adds K6 (potable never zero) and K7 (FoodStore reading). A2 adds K8 (CO2 store never empties)  [...]",
+    "E-008": "Experiments row: E-008 | Bottom-up (component and psychrometric) non-lighting power for the P5 chamber in the REQ-011 habitat, with heat-rejection electricity charged to the BVAD thermal factor; reconcile EDEN, LAM-GTD and Earth plant factories; check E-006/E-007 for double counting | inputs d66f2e079d2d2725...; prereg b412f85144d01195...; script v2 c5ff89db02c45e4c... (v1 10158347... diverged, kept) | R1 component totals; R2 nominal within 0.238 to 0.332 kW/m2 = consistent; R3 EDEN TCS double count >5% ESM = material; R4 carried design value; R5 Earth demonstrator vs PFAL range; R6 airflow sanity | Low 144 kW total (0.32 per kW light); nominal 353; high 906, dominated by full-airflow electr [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-291 | MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independent method, and the reason to trust it for that decision | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-292": "OI-292 CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the",
+    "OI-199": "OI-199 Moon reserve follow-ups (DR-32): confirm a launch-on-need lead time of 60 days or less for an extra food flight (assumed [CL]); plan the rotation of the 1.0 t reserve through the menu at each handover; confirm crops survive weeks at about 20% light Claude to research; Christopher to confirm O",
+    "OI-324": "OI-324 SOFTWARE REGISTER (E-249): one register of every project-developed script and tool (experiment scripts, drawing build, checkers, ledger tools, site build) with its owner, purpose, version or hash, inputs and the decisions that rest on it Claude Open (2026-12-03)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-018"
+  },
+  {
+   "qid": "Q-1561",
+   "question": "Are measurement errors quantified?",
+   "context": [
+    "SECTION 18 — UNCERTAINTY AND SENSITIVITY"
+   ],
+   "answer": "No",
+   "basis": "Some sensor errors are set: the growth-room O2 analyzers are paramagnetic at 0.1 point, and each alarm and trip allows for its sensor's error (D-612, DR-75, E-192). Measurement errors are not quantified generally, for example for the test instruments. [Corrected after blind review P114: the earlier basis cited a superseded 0.5-point error on D-610.]",
+   "evidence": [
+    "D-612",
+    "DR-75",
+    "E-192"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-286",
+   "evidence_text": {
+    "D-612": "Sheet D-612 Alarm and trip set points: paramagnetic, 0.1 point / up to 34.7% / 34.8% / 35.0%: lights off (SF-01) / 36% (materials, DR-26) / paramagnetic, 0.1 point / down to 33.7% (night) / 33.6% / 33.1%: CO2 supply shut (SF-46) / PIO2 127 mmHg (33.7%) / paramagnetic, 0.1 point / down to 33.6% (long meal) / 33.4% / 32.9%: SF-46 / PIO2 127 mmHg (33.7%) / paramagnetic, 0.1 point / down to 33.8% / 33.7% / 33.2%: SF-46 / PIO2 127 mmHg (33.7%) / infrared, 30 ppm + 3% / up to 1,500 ppm / 2.00 mmHg / 2.50 mmHg: supply shut (SF-02) / 3 mmHg 1 h (crew) / infrared, 30 ppm + 3% / up to 5,241 ppm (long meal) / 2.35 mmHg / 2.85 mmHg: SF-45 / 3 mmHg 1 h (crew) / 0.5 K / up to 24 degC (day) / 24.5 degC / 2 [...]",
+    "DR-75": "Decision: AI safety gate not passed; human review required (DR-25). Basis: E-192. Decided by Christopher Blake Head on 2026-11-28 (chose the recommended option). Options drafted by Claude [CL]. Plain-language summary: as first drawn, growth-room O2 could run up to 35.2% in normal operation, past the 35.0% lights-off trip. Paramagnetic analyzers (0.1 point) and doubled room exchange air (29 to 52 m3/h) keep rooms at most 34.7%, alarm 34.8%, trip unchanged at 35.0%. Options: paramagnetic with doubled air (chosen); electrochemical cells with five times the air (trip moves to 35.4%).",
+    "E-192": "Experiments row: E-192 | Alarm and trip set points (HOLD 43) | prereg, inputs, script hashed in FROZEN_HASHES_E192.txt | Per signal: R1 alarm beyond normal running by one sensor error, R2 trip plus error within the limit, R3 trip and alarm one error apart, R4 room O2 normal max at most 35.0%. O2 options A (cells, E-166 air), B (paramagnetic, E-166 air), C (paramagnetic, doubled air), D (cells, 5x air). C1 growth CO2 as drawn must pass; D1 option A must fail; D2 commons trip at the crew limit must fail | A fails (room O2 to 35.2%, past the 35.0% trip); B fails R4; C passes (34.7 / 34.8 / 35.0%); D passes (trip to 35.4%). Growth CO2 passes; commons CO2 as drawn fails, set 2.35 / 2.85 mmHg; tem [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-286 | TEST STAFF AND CALIBRATION (question ledger): name the qualifications for each test's operators and witnesses, and the calibration and accuracy each instrument needs, in the test procedures (with OI-268) | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local",
+    "OI-295": "OI-295 HUMAN FACTORS AND OPERATIONS (question ledger review, 2026-12-01): crew skills and training for each role (REQ-001), fatigue and shift effects, a human-error analysis beyond the crew-error hazard groups, displays, alarms and controls, written operating, maintenance and repair procedures, emer",
+    "OI-165": "OI-165 SAFETY WP2 Safety layer and power (8 groups) Claude Open; integrity targets on D-610 (E-073); residuals: single K-HTR-Gn contactor, level 1 grading of some catastrophic-hazard functions, habitat O2 input as a common trip, items to carry into D-310 and D-600"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-019"
+  },
+  {
+   "qid": "Q-0100",
+   "question": "Are conflicting sources acknowledged and reconciled where possible?",
+   "context": [
+    "SECTION 5 — SOURCES, PROVENANCE & EVIDENCE QUALITY"
+   ],
+   "answer": "Yes",
+   "basis": "Conflicts are recorded and reconciled in experiments (for example EDEN versus BVAD non-lighting power, E-007, E-008; wheat darkness tolerance, E-084).",
+   "evidence": [
+    "E-007",
+    "E-008",
+    "E-084"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-007": "Experiments row: E-007 | Replace E-006's single 1999 non-lighting value with sourced alternatives (EDEN ISS measured, Earth plant factories) and the HPS lamp-mass stand-in with vendor LED fixture mass; do E-006 conclusions survive? | inputs 5aac3a05a00eed14...; prereg 203c44eedad41b64...; script df8791c7ba3a9497... | R1 site ranking under all 12 combinations; R2 dominant term; R3 power range; R4 EDEN vs BVAD within 20% = two independent space-analog sources agree; R5 PFAL totals below 75% of N1 = not a physical floor; R6 LED mass; R7 g/kWh | Space-analog models 302 to 315 kW; PFAL ratios 144 to 205 kW (hot climate 302). LED fixtures 3.3 t vs 14.4 t HPS stand-in. Best estimate (N1, LED): Moon [...]",
+    "E-008": "Experiments row: E-008 | Bottom-up (component and psychrometric) non-lighting power for the P5 chamber in the REQ-011 habitat, with heat-rejection electricity charged to the BVAD thermal factor; reconcile EDEN, LAM-GTD and Earth plant factories; check E-006/E-007 for double counting | inputs d66f2e079d2d2725...; prereg b412f85144d01195...; script v2 c5ff89db02c45e4c... (v1 10158347... diverged, kept) | R1 component totals; R2 nominal within 0.238 to 0.332 kW/m2 = consistent; R3 EDEN TCS double count >5% ESM = material; R4 carried design value; R5 Earth demonstrator vs PFAL range; R6 airflow sanity | Low 144 kW total (0.32 per kW light); nominal 353; high 906, dominated by full-airflow electr [...]",
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-83": "OI-83 Crop tolerance to multi-day darkness during a power loss (lights shed first in the ConOps): find sources or define a demonstrator test Claude Open; E-050 uses BioSim's own constants (about 10 days of darkness with little loss, near-total loss by 21 days, C-260), which cite no plant data; a sou",
+    "OI-156": "OI-156 Crop-by-crop darkness and chilling tolerance for P9 crops by growth stage; BioSim 10-day rule is a model rule (E-070) Claude Open | UPDATED 2026-11-25: E-084: see OI-83; peanut 5 C chilling data and pepper and sweet potato thresholds support 15 C warm-crop setpoint; potato and kale unsourced.",
+    "OI-25": "OI-25 Variety rule (REQ-019): evaluate a non-plant food source; BVAD mushroom row needs no lighting and could run on inedible biomass; source yield and composition Claude Open"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-020"
+  },
+  {
+   "qid": "Q-1855",
+   "question": "Are important terms undefined?",
+   "context": [
+    "Assumption discovery register",
+    "19. Known unresolved decisions.",
+    "20. Explicit prohibitions on construction and occupancy."
+   ],
+   "answer": "Yes",
+   "basis": "Some still are. The glossary (glossary.html, E-293) defines every record prefix and abbreviation used on the site with its source, D-001 defines the drawing abbreviations, and every page's footer defines the maturity scale (1 Asserted to 5 Stress-tested, with no level called validated). The terms that separate kinds of evidence and closure (drawn, specified, calculated and tested safeguards; administrative, analytical and physical closure) are not yet defined in one place (OI-272). [Re-answered after blind review P141 found the earlier text predated the glossary.]",
+   "evidence": [
+    "D-001",
+    "E-293",
+    "site/glossary.html",
+    "OI-272"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-272",
+   "evidence_text": {
+    "D-001": "Sheet D-001 Drawing index, general notes and abbreviations: Drawing index, general notes and abbreviations / EC / Concept / Symbols, line types and tag formats / EC / Concept / Hold and open item register / EC / Concept / Revision history (complete) / EC / Concept / Hold register continued and open items / EC / Concept / System block diagram and interfaces / EC / Concept / Electrical one-line diagram and load schedule / EC / Concept / Essential buses ESB-01 and ESB-02 one-line / EC / Concept / Moon power one-line (fission, lunar south pole) / EC / Concept / Earth twin power one-line (Fresno area) / EC / Concept / Mars power one-line (fission, northern mid-latitudes) / EC / Concept / Reactor- [...]",
+    "E-293": "Experiments row: E-293 | Glossary (OI-332): does one site page define every record prefix and abbreviation used twice or more on the site, each with a source, or exclude it with a reason? | prereg_E293.md (= GLOSS/rule_GLOSS.md 4c4f9f99); check_gloss.py e6567b9f; glossary_page.py e4139218; gloss_data.py b9d62d0c; d001_abbr.json 5168e52c (D-001 Rev EA table, verbatim) | Yes if a fresh scan leaves no token used 2+ times outside: defined with source, prefix with record location, or excluded with reason; controls C1 planted ZQXV, C2 TRL row removed must be flagged | Run 1 FAIL (15 tokens the hand pass skipped); run 2: 67 prefixes and 538 tokens all covered; 375 abbreviation entries, 67 prefixes, [...]",
+    "site/glossary.html": "File site/glossary.html (first lines): <!DOCTYPE html> <html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"> <meta name=\"robots\" content=\"index,follow\"> <title>Glossary · Feeding Potential Futures</title> <meta name=\"description\" content=\"Every record prefix and abbreviation on the Feeding Potential Futures site, with where each comes from.\"> <meta name=\"theme-color\" content=\"#05070c\"> <link rel=\"icon\" href=\"data:image/svg+xml,<svg viewBox='0 0 32 32' aria-hidden='true'><polygon points='16,2 28,9 28,23 16,30 4,23 4,9' fill='none' stroke='%23c9d1da' stroke-width='1.6'/><path d='M16,2 V30 M4,9 L28,23 M28,9 L4,23' stroke='%23c9d1da' stro [...]",
+    "OI-272": "OpenItems row: OI-272 | SEPARATE PUBLIC LADDERS (R-05 F17, F18, F40): desk maturity, human review and hardware test shown as three scales; closure types administrative, analytical, physical; drawn vs calculated vs tested safeguards; menu calculation vs supply vs palatability; reconsider the word validated | Claude | Open (R-05, 2026-12-01)"
+   },
+   "named_fix_text": "OpenItems row: OI-272 | SEPARATE PUBLIC LADDERS (R-05 F17, F18, F40): desk maturity, human review and hardware test shown as three scales; closure types administrative, analytical, physical; drawn vs calculated vs tested safeguards; menu calculation vs supply vs palatability; reconsider the word validated | Claude | Open (R-05, 2026-12-01)",
+   "closest_open_items": {
+    "OI-266": "OI-266 OCCUPANCY-HOLD REGISTER (R-05 F25): OH-01 to OH-06 each with required evidence, test, configuration, specialist discipline, independent reviewer, acceptance authority and closure record; rule: no software or AI result closes a hold Claude Open (R-05, 2026-12-01)",
+    "OI-318": "OI-318 EVIDENCE INDEX CONTENT HASHES (after blind review P105): 379 evidence IDs (drawing sheets, holds, public claims, hazard groups, occupancy holds) carry the placeholder 'present' instead of a hash of their content, so a change to one never makes the answers citing it STALE; hash each from its s",
+    "OI-284": "OI-284 REQUIREMENTS VERIFICATION MATRIX (question ledger): for every REQ, the design element that meets it, the analysis behind it, the verification method (test, analysis, inspection, demonstration), its current status, and whether it can be verified now; flag requirements not written in measurable"
+   },
+   "polarity": "On this question Yes means a problem exists or is not ruled out; No means it is ruled out.",
+   "item": "P143-021"
+  },
+  {
+   "qid": "Q-1666",
+   "question": "Which release documents contain this value?",
+   "context": [
+    "NOT_ASSESSED",
+    "4. AUTOMATED AUDIT RULES",
+    "5. ENGINEERING DEPENDENCY GRAPH"
+   ],
+   "answer": "No",
+   "basis": "Read as: does the project have a documented answer for any item? [CL] Only for headline values; a value-to-document index does not exist.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-331",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-331 | OPERATION WITHOUT EXTERNAL COMMUNICATION (question ledger review, P127): define which food-system tasks, decisions and fault responses the crew can carry out with no Earth contact (the Mars solar conjunction blackout of about two weeks, plus unplanned link loss), the procedures and onboard data they need, and check them in a timed Earth twin drill with a pass rule written first | Claude | Open (2026-12-04)",
+   "closest_open_items": {
+    "OI-271": "OI-271 CHECKER FAULT INJECTION (R-05 F30, F43): attack our release gate, drawing checker, claims check, hold checker and language checker with missing files, bad hashes, right hash on the wrong file, stale manifest, duplicate run as replicate, omitted value, failed-then-passed retest, unauthorized s",
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla",
+    "OI-318": "OI-318 EVIDENCE INDEX CONTENT HASHES (after blind review P105): 379 evidence IDs (drawing sheets, holds, public claims, hazard groups, occupancy holds) carry the placeholder 'present' instead of a hash of their content, so a change to one never makes the answers citing it STALE; hash each from its s"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-022"
+  },
+  {
+   "qid": "Q-0430",
+   "question": "Are singularities, discontinuities, and unstable numerical behavior considered?",
+   "context": [
+    "SECTION 5 — MATHEMATICAL MODELS AND COMPUTATIONAL INTEGRITY"
+   ],
+   "answer": "No",
+   "basis": "Numerical behaviour is not documented: E-084 uses ODE solving and root finding, E-052 is a time-stepping simulation, and E-008 version 1's iteration diverged.",
+   "evidence": [
+    "E-084",
+    "E-052",
+    "E-008"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MO"
+   ],
+   "fix": "OI-291",
+   "evidence_text": {
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]",
+    "E-052": "Experiments row: E-052 | Couple the food system to BioSim's air and water loops (OI-86): shared atmosphere, condensate return, hourly O2/CO2 controller; rerun the five benchmarks live in Colab | prereg 923527bf3ba1c3b4...; v0.2.0 fda2faed42bc691d...; A1: amendment 787605cf7de03145..., v0.2.1 98eb099c137cc683..., notebook 902418c9c028811a...; A2: amendment 6687fbfb8049cb1a..., v0.2.2 5589a29f0818a094..., params 403fb9037e2d8d9d..., notebook 2fa7f78a2b394192...; A3: amendment d45a00fda86bbafd..., notebook c2e4d672f8cd727a... (package and params as A2) | K1 to K4 must hold (K5 reported either way). A1 adds K6 (potable never zero) and K7 (FoodStore reading). A2 adds K8 (CO2 store never empties)  [...]",
+    "E-008": "Experiments row: E-008 | Bottom-up (component and psychrometric) non-lighting power for the P5 chamber in the REQ-011 habitat, with heat-rejection electricity charged to the BVAD thermal factor; reconcile EDEN, LAM-GTD and Earth plant factories; check E-006/E-007 for double counting | inputs d66f2e079d2d2725...; prereg b412f85144d01195...; script v2 c5ff89db02c45e4c... (v1 10158347... diverged, kept) | R1 component totals; R2 nominal within 0.238 to 0.332 kW/m2 = consistent; R3 EDEN TCS double count >5% ESM = material; R4 carried design value; R5 Earth demonstrator vs PFAL range; R6 airflow sanity | Low 144 kW total (0.32 per kW light); nominal 353; high 906, dominated by full-airflow electr [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-291 | MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independent method, and the reason to trust it for that decision | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-199": "OI-199 Moon reserve follow-ups (DR-32): confirm a launch-on-need lead time of 60 days or less for an extra food flight (assumed [CL]); plan the rotation of the 1.0 t reserve through the menu at each handover; confirm crops survive weeks at about 20% light Claude to research; Christopher to confirm O",
+    "OI-233": "OI-233 From E-132: tuber and pod drum for low gravity: speed (Moon critical 22.2 rpm), residence time (738 s per tray on the Moon), tuber and root damage; feeds the CTE-6 bench test DV-196 (D-410 HOLD 90) Claude Open, narrowed (E-141): speed and residence settled by scaling (Moon 8.9 rpm, 738 s nomi",
+    "OI-91": "OI-91 Christopher's hypothesis (2026-11-23): plants' water-use cycles carry Earth-adapted, partly hard-wired rhythms; under harvest-and-replant without Earth seed restocking they will change over generations, possibly drastically and unexpectedly. Test idea [CL]: keep a frozen Earth seed reserve as "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-023"
+  },
+  {
+   "qid": "Q-0455",
+   "question": "Are mesh, time-step, and discretization convergence examined where applicable?",
+   "context": [
+    "SECTION 6 — DIGITAL SIMULATION AND MODEL CREDIBILITY"
+   ],
+   "answer": "No",
+   "basis": "Time-step convergence applies (hourly steps in E-204 and E-211, ODE integration in E-084) but was not examined.",
+   "evidence": [
+    "E-204",
+    "E-084"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-291",
+   "evidence_text": {
+    "E-204": "Experiments row: E-204 | Hour-by-hour O2 balance and the growth-room light schedule (R-03 C5) | prereg, inputs, script hashed in FROZEN_HASHES_E204.txt; run 2 correction note, inputs and script frozen before run 2; post hoc swing labelled | Hourly net = crops - crew - residue; crop dark respiration 0.2 of light rate [CL]; crew sleep 0.7 [CL]; schedules SA all together, SB pairs 12 h apart, SC rolling 6 h; IR-01 = chosen peak plus 50%; choose lowest peak removal, ties lowest supply; not SA goes to Christopher; control: hourly sums equal -5.19 kg/d; decoy: daily average shows no removal | Run 1 (16 h photoperiod everywhere, wrong): SA 0.32 / 1.10, SB 0.32 / 0.51, SC 0.04 / 0.61 kg/h removal /  [...]",
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-291 | MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independent method, and the reason to trust it for that decision | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-93": "OI-93 O2 surplus and pressure: with humidity controlled the crops push O2 to 63% and pressure to 106 kPa (C-279). Check the ConOps for an O2 capture or vent path and pressure control, add one to the BioSim configuration, and add total pressure to any atmosphere prediction Claude Open | UPDATED 2026-",
+    "OI-84": "OI-84 Condensate recovery fraction (98% assumed in E-048) and make-up water source: set during ECLSS integration (REQ-022) Claude Open | UPDATED 2026-11-25: Research 2026-11-25: ISS 93 to 94% before the Brine Processor, 98% after. Proposed 98% as the habitat interface target (REQ-022); make-up sourc",
+    "OI-197": "OI-197 NOTE (DR-30): if the Mars plan ever takes its power from its own fission units instead of the habitat (D-200 PWR-HAB), the same reactor stand-off rule (E-089 R1) applies and the Mars site plan must place them; today Mars takes habitat power, so no Mars change now Claude Open (watch item)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-024"
+  },
+  {
+   "qid": "Q-2139",
+   "question": "W-008 Sensors drift Does the system incorrectly report recovery?",
+   "context": [
+    "D1. Processing failure scenarios",
+    "D2. Resource-accounting challenge",
+    "ID Scenario Failure question"
+   ],
+   "answer": "Yes",
+   "basis": "Not ruled out: sensor error is set for trips (D-612) but drift in the residue loop's measurements is not analysed.",
+   "evidence": [
+    "D-612"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-286",
+   "evidence_text": {
+    "D-612": "Sheet D-612 Alarm and trip set points: paramagnetic, 0.1 point / up to 34.7% / 34.8% / 35.0%: lights off (SF-01) / 36% (materials, DR-26) / paramagnetic, 0.1 point / down to 33.7% (night) / 33.6% / 33.1%: CO2 supply shut (SF-46) / PIO2 127 mmHg (33.7%) / paramagnetic, 0.1 point / down to 33.6% (long meal) / 33.4% / 32.9%: SF-46 / PIO2 127 mmHg (33.7%) / paramagnetic, 0.1 point / down to 33.8% / 33.7% / 33.2%: SF-46 / PIO2 127 mmHg (33.7%) / infrared, 30 ppm + 3% / up to 1,500 ppm / 2.00 mmHg / 2.50 mmHg: supply shut (SF-02) / 3 mmHg 1 h (crew) / infrared, 30 ppm + 3% / up to 5,241 ppm (long meal) / 2.35 mmHg / 2.85 mmHg: SF-45 / 3 mmHg 1 h (crew) / 0.5 K / up to 24 degC (day) / 24.5 degC / 2 [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-286 | TEST STAFF AND CALIBRATION (question ledger): name the qualifications for each test's operators and witnesses, and the calibration and accuracy each instrument needs, in the test procedures (with OI-268) | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-292": "OI-292 CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the",
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local",
+    "OI-295": "OI-295 HUMAN FACTORS AND OPERATIONS (question ledger review, 2026-12-01): crew skills and training for each role (REQ-001), fatigue and shift effects, a human-error analysis beyond the crew-error hazard groups, displays, alarms and controls, written operating, maintenance and repair procedures, emer"
+   },
+   "polarity": "On this question Yes means a problem exists or is not ruled out; No means it is ruled out.",
+   "item": "P143-025"
+  },
+  {
+   "qid": "Q-1484",
+   "question": "Are alarm priorities and meanings unambiguous?",
+   "context": [
+    "SECTION 13 — HUMAN FACTORS AND OPERATIONS"
+   ],
+   "answer": "No",
+   "basis": "Alarm and trip set points are defined (E-192, D-612, DR-75), and one expected operator response is drawn (pressure fall: EAN36 on and leave, DR-93); priorities and expected operator responses in general are not.",
+   "evidence": [
+    "E-192",
+    "D-612",
+    "DR-93"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-295",
+   "evidence_text": {
+    "E-192": "Experiments row: E-192 | Alarm and trip set points (HOLD 43) | prereg, inputs, script hashed in FROZEN_HASHES_E192.txt | Per signal: R1 alarm beyond normal running by one sensor error, R2 trip plus error within the limit, R3 trip and alarm one error apart, R4 room O2 normal max at most 35.0%. O2 options A (cells, E-166 air), B (paramagnetic, E-166 air), C (paramagnetic, doubled air), D (cells, 5x air). C1 growth CO2 as drawn must pass; D1 option A must fail; D2 commons trip at the crew limit must fail | A fails (room O2 to 35.2%, past the 35.0% trip); B fails R4; C passes (34.7 / 34.8 / 35.0%); D passes (trip to 35.4%). Growth CO2 passes; commons CO2 as drawn fails, set 2.35 / 2.85 mmHg; tem [...]",
+    "D-612": "Sheet D-612 Alarm and trip set points: paramagnetic, 0.1 point / up to 34.7% / 34.8% / 35.0%: lights off (SF-01) / 36% (materials, DR-26) / paramagnetic, 0.1 point / down to 33.7% (night) / 33.6% / 33.1%: CO2 supply shut (SF-46) / PIO2 127 mmHg (33.7%) / paramagnetic, 0.1 point / down to 33.6% (long meal) / 33.4% / 32.9%: SF-46 / PIO2 127 mmHg (33.7%) / paramagnetic, 0.1 point / down to 33.8% / 33.7% / 33.2%: SF-46 / PIO2 127 mmHg (33.7%) / infrared, 30 ppm + 3% / up to 1,500 ppm / 2.00 mmHg / 2.50 mmHg: supply shut (SF-02) / 3 mmHg 1 h (crew) / infrared, 30 ppm + 3% / up to 5,241 ppm (long meal) / 2.35 mmHg / 2.85 mmHg: SF-45 / 3 mmHg 1 h (crew) / 0.5 K / up to 24 degC (day) / 24.5 degC / 2 [...]",
+    "DR-93": "Decision: AI safety gate not passed; human review required (DR-25). Basis: R-07 SC-1, E-299 (time to the low-oxygen floor, independently re-derived), E-300 (Rev EC). Decided by Christopher Blake Head on 2026-12-05 (approved the recommended option; options and recommendation by Claude [CL]). Decision: at the 0.5 kPa pressure-fall alarm (inspired O2 about 127 mmHg, the NASA-STD-3001 mild-hypoxia lower limit) crew put on EAN36 escape sets and leave; unmasked crew must be out before inspired O2 falls to 100 mmHg (about 10,000 ft air), the floor for time-to-floor estimates. Retired: E-084 R4's floor of 11.9 kPa oxygen partial pressure (C-354), which equals breathing plain air in the cabin and whi [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-295 | HUMAN FACTORS AND OPERATIONS (question ledger review, 2026-12-01): crew skills and training for each role (REQ-001), fatigue and shift effects, a human-error analysis beyond the crew-error hazard groups, displays, alarms and controls, written operating, maintenance and repair procedures, emergency task workload, safety of manual workarounds (S8 hand mode, hand harvest), and a crew-time rerun on the P10 crops (E-030 and E-033 are P7) | Claude | Open (question ledger, 2026- [...]",
+   "closest_open_items": {
+    "OI-292": "OI-292 CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the",
+    "OI-147": "OI-147 Sol lighting for spine, commons and galley on the ISS three-mode pattern (6500 K wake, 4500 K day, 2700 K at 50 lux or less before sleep); fixtures, controls, power (E-070) Claude Open | UPDATED 2026-11-25: Research 2026-11-25: SSLA melatonin and colour-vision results. Proposed: adopt three-m",
+    "OI-268": "OI-268 TEST PROCEDURES v8 (R-05 F29): every procedure fixes lower and upper test conditions; every reported value traces to raw instrument output, calibrated instrument, run, time, operator and witness; typed summaries count as unverified; failed runs stay visible Claude Open (R-05, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-026"
+  },
+  {
+   "qid": "Q-2535",
+   "question": "How many days can it survive with only partial agricultural production?",
+   "context": [
+    "Apply accessibility and preparation",
+    "C. Agricultural continuity",
+    "D. Emergency food endurance"
+   ],
+   "answer": "Yes",
+   "basis": "Read as: can the project answer this for the items it applies to? [CL] Yes for the power tiers: one reactor left about 157 days (157 to 206, E-220); one out at least 702 days with robots on (E-216). This was shown in a recorded test.",
+   "evidence": [
+    "E-216",
+    "E-220"
+   ],
+   "facts": [],
+   "maturity": "E4",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-216": "Experiments row: E-216 | Moon and Mars load-shed tiers with the P10 crop load (DR-87, DR-88; OI-262 step 3) | prereg, e216_run.py (E-200 tier function unchanged) and every input hashed in FROZEN_HASHES_E216.txt | v8 rules: R1 one out, robots on, reserve at least 201.2 d; R2 one left reported against 171.2 d (DR-52 flight); R3 light above zero at the 10 kW peak; R4 full load fits with four units | Moon one out 84.0% paused, 80.8 to 82.9% robots on (was 90.0, 86.5 to 88.8); two out 48.8% (was 52.6); one left 13.5%, 157 d against 171.2 (was 15.2%, 166 d); Mars within 0.2 points. R1 (at least 702 d), R3, R4 pass; R2 covered by DR-52. K1 as frozen FAILED: my target was a superseded v6 table row ( [...]",
+    "E-220": "Experiments row: E-220 | Day-by-day food reserve with harvest lag (OI-265): how long does the 2.0 t Moon reserve last when crops already growing still give part of a harvest, and what does losing a whole crop cost? | e220_sim.py, inputs_frozen.json, E220_preregistration.md hashed in FROZEN_HASHES_E220.txt before the run; inputs E-213, E-047, E-216, E-200, E-136 | Covered with margin if the reserve lasts >= 201.2 d (171.2-d gap + 30 d); gap only if 171.2 to 201.2; else extra flight needed. Controls: lag off reproduces E-216 days (C1), no shortfall at full power (C2), P10 1,645.5 kcal (C3); decoy: longer cycles lengthen the reserve (D1) | C1, C2, C3, D1 pass. One unit left: 206 d (was 157 shor [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-280": "OI-280 LOW-LIGHT YIELD CURVE (E-220): measure yield against light down to 10% and crop survival over 0 to 4 days of darkness (extend TP-26), so the one-unit-left reserve range (157 to 206 days) can narrow Claude Open (E-220, 2026-12-01)",
+    "OI-281": "OI-281 MARS RESERVE BASIS (E-220): no crew or food flight comes during a 500-sol stay, and the record never set what the 2.0 t reserve must cover on Mars (until departure window, abort, or a set number of days); decide the basis Christopher (decision), then Claude Open (E-220, 2026-12-01)",
+    "OI-328": "OI-328 PRECURSOR GREENHOUSE (DR-93): show the greenhouse can run unattended for 90 to 132 days before crew arrival (planting cohorts, lighting and climate, nutrient and water, harvest into storage, fault handling, power); today only a 14-day no-entry test (DV-188) and tray-harvest automation (DV-189"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-027"
+  },
+  {
+   "qid": "Q-1337",
+   "question": "Are numerical convergence criteria documented?",
+   "context": [
+    "SECTION 5 — COMPUTATIONAL MODEL QUALITY"
+   ],
+   "answer": "No",
+   "basis": "Convergence criteria are not documented, though E-084 uses root finding and E-008 version 1 diverged.",
+   "evidence": [
+    "E-084",
+    "E-008"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-291",
+   "evidence_text": {
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]",
+    "E-008": "Experiments row: E-008 | Bottom-up (component and psychrometric) non-lighting power for the P5 chamber in the REQ-011 habitat, with heat-rejection electricity charged to the BVAD thermal factor; reconcile EDEN, LAM-GTD and Earth plant factories; check E-006/E-007 for double counting | inputs d66f2e079d2d2725...; prereg b412f85144d01195...; script v2 c5ff89db02c45e4c... (v1 10158347... diverged, kept) | R1 component totals; R2 nominal within 0.238 to 0.332 kW/m2 = consistent; R3 EDEN TCS double count >5% ESM = material; R4 carried design value; R5 Earth demonstrator vs PFAL range; R6 airflow sanity | Low 144 kW total (0.32 per kW light); nominal 353; high 906, dominated by full-airflow electr [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-291 | MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independent method, and the reason to trust it for that decision | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-258": "OI-258 OPERATING STATES (R-04): define the food system's operating states (nominal, single failure, double failure, beyond design basis) and the conditions that end crop work, or the stay, with the habitat team; the safety page lists E-199 and E-201 results by state, but no evacuation or mission-end",
+    "OI-277": "OI-277 ATMOSPHERE DECISION CRITERIA (R-05 F33): publish the physiology for case A (56.5 kPa, 34% O2) and case B (66.2 kPa, 28.5% O2) and write, before any test, the measurable results that would choose one; specialist review Claude Open (R-05, 2026-12-01)",
+    "OI-199": "OI-199 Moon reserve follow-ups (DR-32): confirm a launch-on-need lead time of 60 days or less for an extra food flight (assumed [CL]); plan the rotation of the 1.0 t reserve through the menu at each handover; confirm crops survive weeks at about 20% light Claude to research; Christopher to confirm O"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-028"
+  },
+  {
+   "qid": "Q-3170",
+   "question": "Is the quantity of interest appropriate?",
+   "context": [
+    "G. Independent implementation",
+    "H. Regression testing",
+    "MeshResultCoarse12.4Medium11.8Fine11.6"
+   ],
+   "answer": "N/A",
+   "basis": "No model in the project uses a spatial mesh, so mesh refinement questions do not apply; time-step and solver checks are asked in Q-0455 and Q-2819 (both No).",
+   "evidence": [
+    "E-084"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-317": "OI-317 COMPLETENESS AND DEPENDENCY RULES (after blind review P103): a test campaign, or a claim resting on one, passes only when every procedure it requires has a recorded run; and a model's results are marked stale automatically when a frozen input or source it uses changes, as ledger answers alrea",
+    "OI-291": "OI-291 MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independen",
+    "OI-276": "OI-276 MANUAL CHECKS WHEN SENSORS FAIL (R-05 F35): portable checks of O2, CO2, pressure and water quality; isolating bad water in one room without stopping the rest; procedure and kit Claude Open (R-05, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-029"
+  },
+  {
+   "qid": "Q-3086",
+   "question": "Are food toxins, microbial hazards, allergens and storage losses addressed?",
+   "context": [
+    "G4 — Electrical safety",
+    "G5 — Thermal safety",
+    "G6 — Water and food safety"
+   ],
+   "answer": "No",
+   "basis": "Food toxins (potato glycoalkaloids, lettuce nitrate) are addressed (E-084, TP-25); microbial hazards (TP-07), allergens and storage losses are not fully addressed.",
+   "evidence": [
+    "E-084",
+    "TP-25",
+    "TP-07"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-293",
+   "evidence_text": {
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]",
+    "TP-25": "Test procedure (TP-V7): TP-25 potato toxin and lettuce nitrate lab method, TP-26 Moon low-light crops, TP-27 Earth standby generator, TP-28 Earth chamber outside-pressure proof. TP-20 found the headline claim's real margin: to keep Earth food at most half the menu (REQ-003) once EVA days are counted, the crops must reach 98.6% of the model's yield, a margin of about 1.4%, not the 2.5 points DR-06 set against the 3,020 kcal base. Still not written: the human-factors trial named on the Earth page (a study design, not a pass-fail test; OI-260 keeps it open). v5 adds batch 5 and completes the set: P2 power-free burner at Moon and Mars outside pressure, P3 vessel proof test and relief valves, P4  [...]",
+    "TP-07": "Test procedure (TP-V7): TP-07 produce microbiology on recycled water, TP-10 harvest motors run to fault. TP-16's pass mark is the 97.1% the 7-day water reserve needs, not the 98% plan value. v2 adds batch 2: the tests behind the crew occupancy holds. TP-02 water mist, TP-03 flour dust, TP-04 battery cells, TP-06 methane, TP-08 dc arcs and aluminium joints. It also corrects the index: v1 missed six test holds. What this is. Christopher chose Earth-first (DR-83): before more desk work on the Moon and Mars, turn the design's untested claims into written tests that a lab or partner could run. Nothing here has been run, and nothing here costs money. Batch 1 covers the five tests that block the mo [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-293 | CROP SPECIFICATION AND BIOLOGY (question ledger): cultivars and strains for every crop, growth conditions per crop, batch variability, disease, pest and contamination plan, nutrient accumulation and depletion over the stay, and yield data taken at base pressure and oxygen (with TP-20) | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-14": "OI-14 Source per-crop intake ceilings beyond potato: lettuce nitrate (EFSA ADI, EU 2023/915), legume antinutrients after cooking, peanut aflatoxin and allergy, celiac prevalence, menu fatigue limits. Until then the 40% single-crop cap stays ASSUMED Claude Open | UPDATED 2026-11-25: E-084: lettuce ni",
+    "OI-301": "OI-301 STORES AND CONSUMABLES (question ledger review, 2026-12-01): nutritional sufficiency of the 2.0 t reserve; access to food if the C1 stores are isolated (G130); shelf life and storage conditions of spares and consumables; what stops when a consumable runs out; storage nutrient losses for the E",
+    "OI-169": "OI-169 SAFETY WP6 Water, food safety, food supply (14 groups) Claude Open | UPDATED 2026-11-25: E-084: potato and lettuce chemical acceptance tests added to D-611 (Rev AF). HACCP plan, PSR, mycotoxins still open."
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-030"
+  },
+  {
+   "qid": "Q-2772",
+   "question": "Are failed or unfavorable experiments retained?",
+   "context": [
+    "C. Numerical verification",
+    "Important distinction",
+    "Validation evidence hierarchy"
+   ],
+   "answer": "Yes",
+   "basis": "Unfavourable desk results are kept (FAIL verdicts in the catalog), and test rule 2 requires every run to be reported.",
+   "evidence": [
+    "E-084",
+    "question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]",
+    "question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md": "File question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md (first lines): --- title: \"Earth-twin test procedures v7: TP-20 and TP-21 pass marks reset for crop baseline P10 (DR-87, OI-262); otherwise as v6\" date: 2026-11-29 author: Christopher Blake Head, Navigator's Log R&D (drafted by Claude [CL]; programme order decided by Christopher, DR-83) status: AI safety gate not passed; human review required (DR-25). Paper procedures; no spending; to be reviewed by the lab or engineer who runs each test. --- # Earth-twin test procedures v7 (v6 with the TP-20 and TP-21 pass marks reset for P10; 35 written) ## Plain-language summary - **v7 resets two pass marks for the bigge [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-317": "OI-317 COMPLETENESS AND DEPENDENCY RULES (after blind review P103): a test campaign, or a claim resting on one, passes only when every procedure it requires has a recorded run; and a model's results are marked stale automatically when a frozen input or source it uses changes, as ledger answers alrea",
+    "OI-268": "OI-268 TEST PROCEDURES v8 (R-05 F29): every procedure fixes lower and upper test conditions; every reported value traces to raw instrument output, calibrated instrument, run, time, operator and witness; typed summaries count as unverified; failed runs stay visible Claude Open (R-05, 2026-12-01)",
+    "OI-329": "OI-329 RESPONSIBLE STATE (question ledger review, P126): identify the responsible State, and the launching State(s), for each proposed space activity (precursor greenhouse, crew stay, cargo), as the Outer Space Treaty Article VI requires; not covered by the standards register (OI-287) or the engagem"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-031"
+  },
+  {
+   "qid": "Q-0428",
+   "question": "Are numerical methods appropriate for the problem?",
+   "context": [
+    "SECTION 5 — MATHEMATICAL MODELS AND COMPUTATIONAL INTEGRITY"
+   ],
+   "answer": "No",
+   "basis": "Methods are recorded per experiment (linear programs E-032, daily stepping E-220, ODE solving E-084, BioSim time steps E-052), but their fitness and numerical settings are not documented.",
+   "evidence": [
+    "E-032",
+    "E-084",
+    "E-052"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-291",
+   "evidence_text": {
+    "E-032": "Experiments row: E-032 | System-cost objective for the crop LP: does P7 hold, does rice earn a place, what does the cautious-crew design cost? (OI-60) | inputs d0b77983be834f02...; prereg 16bff4e3fb76003b...; script 9bf6fa5d4b055f1b... | R1 P7 holds if S1 within 1% of P7 (same cost function); R2 rice earns a place if S2 uses rice and is >= 1% cheaper than S1; R3 S3 vs P7 and P5; R4 sites, target power, BVAD crew term, rice x0.75 | S1 (P8) -3.2% vs P7 (wheat 178, beans 36); S2 = S1 (no rice); S3 +10.1% vs P7, -13.4% vs P5; W3 (lighting) +31.6% | R1 fires: candidate P8 (decision for Christopher). R2 rice out of baseline. No flips in R4 | Linear costs; rice/strawberry levels [CL]; field crew we [...]",
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]",
+    "E-052": "Experiments row: E-052 | Couple the food system to BioSim's air and water loops (OI-86): shared atmosphere, condensate return, hourly O2/CO2 controller; rerun the five benchmarks live in Colab | prereg 923527bf3ba1c3b4...; v0.2.0 fda2faed42bc691d...; A1: amendment 787605cf7de03145..., v0.2.1 98eb099c137cc683..., notebook 902418c9c028811a...; A2: amendment 6687fbfb8049cb1a..., v0.2.2 5589a29f0818a094..., params 403fb9037e2d8d9d..., notebook 2fa7f78a2b394192...; A3: amendment d45a00fda86bbafd..., notebook c2e4d672f8cd727a... (package and params as A2) | K1 to K4 must hold (K5 reported either way). A1 adds K6 (potable never zero) and K7 (FoodStore reading). A2 adds K8 (CO2 store never empties)  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-291 | MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independent method, and the reason to trust it for that decision | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-77": "OI-77 Cooking at 56.5 kPa: water boils at about 84 C, so legumes, grains and rice need pressure cooking or longer times; vitamin C losses may differ from Earth data; include in ConOps and galley design Claude Open | UPDATED 2026-11-25: E-084: cabin boiling 84.5 C; pressure cooker at cabin plus 103 k",
+    "OI-280": "OI-280 LOW-LIGHT YIELD CURVE (E-220): measure yield against light down to 10% and crop survival over 0 to 4 days of darkness (extend TP-26), so the one-unit-left reserve range (157 to 206 days) can narrow Claude Open (E-220, 2026-12-01)",
+    "OI-281": "OI-281 MARS RESERVE BASIS (E-220): no crew or food flight comes during a 500-sol stay, and the record never set what the 2.0 t reserve must cover on Mars (until departure window, abort, or a set number of days); decide the basis Christopher (decision), then Claude Open (E-220, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-032"
+  },
+  {
+   "qid": "Q-1928",
+   "question": "What pressure differentials occur between compartments?",
+   "context": [
+    "4. Different habitat compartment pressure strategies.",
+    "5. Compartmentalized pressure zones with controlled isolation.",
+    "6. Mission-phase-specific atmospheric configurations, if feasible and justified."
+   ],
+   "answer": "No",
+   "basis": "Read as: can the project answer this for the items it applies to? [CL] Compartment pressure differences are worked for hatch equalization (E-084 R5) but not tabled for all compartments.",
+   "evidence": [
+    "E-084"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-290",
+   "evidence_text": {
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-290 | FLUID SYSTEMS SIZING (question ledger): flow rates, pressure losses, pump, valve and filter sizing, leak rates and isolation times, water hammer, cavitation, freezing, condensation and blockage, for coolant, nutrient, condensate and air loops | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-311": "OI-311 FIRE AND ESCAPE SCENARIOS (E-244): fire scenarios across every compartment, including places no crew member can reach; reignition; side effects of the water mist on people and life support and the water it needs under failure conditions; post-fire cleanup and recovery and keeping essential fu",
+    "OI-174": "OI-174 SAFETY (E-076, 14 design-fixable Catastrophic): arc-fault relays and current limiting on CB-ESB-07, -08, -17 and RT feeders; O2 trip margin with 2 of 3 voted analyzers; burner ratio control and box high-temperature cutoff in the millivolt circuit; separate O2 and methane revetments by distanc",
+    "OI-157": "OI-157 SAFETY: escape from a module or spine segment falling toward vacuum (no pressure garments or pressure-isolated route); time for each volume to reach a crew limit by hole size; second connector route still HOLD 64 (E-071 hazard reviewer round 2) Claude Open | UPDATED 2026-11-25: E-084: times t"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-033"
+  },
+  {
+   "qid": "Q-0663",
+   "question": "Are negative and inconclusive results retained?",
+   "context": [
+    "SECTION 17 — EXPERIMENTAL DESIGN AND PHYSICAL TEST PREPARATION"
+   ],
+   "answer": "Yes",
+   "basis": "Negative desk results are kept and published (frozen FAILs in E-212, E-216, E-219; E-084's four FAILs), and test common rule 2 extends this to tests.",
+   "evidence": [
+    "E-212",
+    "E-216",
+    "E-084"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-212": "Experiments row: E-212 | Claim-to-evidence dashboard: can each of the site's 20 headline design claims be traced to its experiment, drawing, maturity, holds, hazards, failure cases, test and reviewer? (R-03 C10, R-04 section 11) | prereg, claim extractor and its 20 frozen claims, ID universe, checker R1 to R6 and 4 decoys hashed in FROZEN_HASHES_E212.txt | Publish if all 20 entries pass R1 to R6, coverage exact and all 4 decoys caught; a claim that disagrees with its source is corrected on the site, not the source | Frozen checker FAILED (13 of 20; two decoys shared a key; rounding not allowed; and it wrongly accepted a struck 61%). Post hoc v2 (disclosed, 2 new decoys): 20 of 20, 6 of 6 dec [...]",
+    "E-216": "Experiments row: E-216 | Moon and Mars load-shed tiers with the P10 crop load (DR-87, DR-88; OI-262 step 3) | prereg, e216_run.py (E-200 tier function unchanged) and every input hashed in FROZEN_HASHES_E216.txt | v8 rules: R1 one out, robots on, reserve at least 201.2 d; R2 one left reported against 171.2 d (DR-52 flight); R3 light above zero at the 10 kW peak; R4 full load fits with four units | Moon one out 84.0% paused, 80.8 to 82.9% robots on (was 90.0, 86.5 to 88.8); two out 48.8% (was 52.6); one left 13.5%, 157 d against 171.2 (was 15.2%, 166 d); Mars within 0.2 points. R1 (at least 702 d), R3, R4 pass; R2 covered by DR-52. K1 as frozen FAILED: my target was a superseded v6 table row ( [...]",
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-317": "OI-317 COMPLETENESS AND DEPENDENCY RULES (after blind review P103): a test campaign, or a claim resting on one, passes only when every procedure it requires has a recorded run; and a model's results are marked stale automatically when a frozen input or source it uses changes, as ledger answers alrea",
+    "OI-148": "OI-148 Low-spore (sporeless) oyster mushroom strain for MUSH-C1, spore monitoring, respirator for block handling (E-070) Claude Open | UPDATED 2026-11-25: Sporeless strains exist (Baars et al.; SPOPPO, vendor claim). Proposed: specified sporeless strain, negative-pressure room with HEPA return, spor",
+    "OI-277": "OI-277 ATMOSPHERE DECISION CRITERIA (R-05 F33): publish the physiology for case A (56.5 kPa, 34% O2) and case B (66.2 kPa, 28.5% O2) and write, before any test, the measurable results that would choose one; specialist review Claude Open (R-05, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-034"
+  },
+  {
+   "qid": "Q-0407",
+   "question": "Are data ranges distinguished from single nominal values?",
+   "context": [
+    "SECTION 4 — TECHNICAL DATA, INPUTS AND SOURCE RELIABILITY"
+   ],
+   "answer": "Yes",
+   "basis": "Ranges are carried where sources give them (for example mushroom efficiency 15 to 26%, OI-85; darkness 2 days).",
+   "evidence": [
+    "OI-85",
+    "E-084"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "OI-85": "OpenItems row: OI-85 | Oyster mushroom biological efficiency on wheat straw and bran: P9 assumes 36% (SPX strain on ISS waste); wheat straw studies give 15 to 26%, at which straw supports only about 74 g/pp/d of the 80 g planned (C-257); find sources or add a demonstrator test | Claude | Open | UPDATED 2026-11-25: E-084: 80 g/pp/sol needs 25.8% biological efficiency from 4.65 kg dry substrate; straw-only literature 15 to 26%, straw plus 30% bran higher. Raise bran share if the demonstrator falls short.",
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-83": "OI-83 Crop tolerance to multi-day darkness during a power loss (lights shed first in the ConOps): find sources or define a demonstrator test Claude Open; E-050 uses BioSim's own constants (about 10 days of darkness with little loss, near-total loss by 21 days, C-260), which cite no plant data; a sou",
+    "OI-85": "OI-85 Oyster mushroom biological efficiency on wheat straw and bran: P9 assumes 36% (SPX strain on ISS waste); wheat straw studies give 15 to 26%, at which straw supports only about 74 g/pp/d of the 80 g planned (C-257); find sources or add a demonstrator test Claude Open | UPDATED 2026-11-25: E-084",
+    "OI-319": "OI-319 SYNTHETIC DATA MARKING (after blind review P106): every decoy, planted or example record carries a visible mark in the record itself (the decoy drawing D-450's title block and sheet, each planted ledger answer, any example dataset), not only a flag in its manifest or a separate file; D-450 re"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-035"
+  },
+  {
+   "qid": "Q-0456",
+   "question": "Are numerical uncertainties estimated?",
+   "context": [
+    "SECTION 6 — DIGITAL SIMULATION AND MODEL CREDIBILITY"
+   ],
+   "answer": "No",
+   "basis": "Numerical uncertainty is not estimated, although E-084 and E-052 are numerical and E-008 version 1 diverged.",
+   "evidence": [
+    "E-084",
+    "E-008"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MO"
+   ],
+   "fix": "OI-291",
+   "evidence_text": {
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]",
+    "E-008": "Experiments row: E-008 | Bottom-up (component and psychrometric) non-lighting power for the P5 chamber in the REQ-011 habitat, with heat-rejection electricity charged to the BVAD thermal factor; reconcile EDEN, LAM-GTD and Earth plant factories; check E-006/E-007 for double counting | inputs d66f2e079d2d2725...; prereg b412f85144d01195...; script v2 c5ff89db02c45e4c... (v1 10158347... diverged, kept) | R1 component totals; R2 nominal within 0.238 to 0.332 kW/m2 = consistent; R3 EDEN TCS double count >5% ESM = material; R4 carried design value; R5 Earth demonstrator vs PFAL range; R6 airflow sanity | Low 144 kW total (0.32 per kW light); nominal 353; high 906, dominated by full-airflow electr [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-291 | MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independent method, and the reason to trust it for that decision | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-324": "OI-324 SOFTWARE REGISTER (E-249): one register of every project-developed script and tool (experiment scripts, drawing build, checkers, ledger tools, site build) with its owner, purpose, version or hash, inputs and the decisions that rest on it Claude Open (2026-12-03)",
+    "OI-299": "OI-299 EARTH TWIN TIMELINES AND COMMUNITY SERVICE LIFE (DR-90): write the timeline each Earth-twin test campaign runs (Moon 513.75 days in three shifts, Mars 500 sols, or a shorter stated slice) and set the community version's service life in years Claude Open (DR-90, 2026-12-01)",
+    "OI-89": "OI-89 BioSim water vapour recovery: the Dehumidifier acts only above 52% vapour mole fraction (C-269). Ask the maintainers as a humble question (draft after E-052 A1, Christopher posts); meanwhile decide how the BioSim comparison represents crop transpiration and condensate Claude, then Christopher "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-036"
+  },
+  {
+   "qid": "Q-2230",
+   "question": "Have crop contamination scenarios been evaluated?",
+   "context": [
+    "All Unanswered No",
+    "Yes No Clear",
+    "B. Food and agriculture"
+   ],
+   "answer": "No",
+   "basis": "Contamination is evaluated in parts (hazard groups G037, G136, G145 and G173; produce microbiology test TP-07; potato glycoalkaloids and lettuce nitrate, E-084), not as a full set of crop contamination scenarios.",
+   "evidence": [
+    "G037",
+    "G136",
+    "TP-07",
+    "E-084"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-293",
+   "evidence_text": {
+    "G037": "Master_validation_register_v2_1.csv: G037 | Hazard | Dirty residue processes co-located with food areas | Critical | Register entry | no | no | Human reviewer | Controls drawn, blinded check, then human safety review (DR-25) | P1 | not assessed (Critical) | fixed by type / hazard_register_E079.csv: G037 | Dirty residue processes co-located with food areas | Critical | Pathogen, odour and H2S contamination of food areas. | The bioreactor, thermal step and mushroom room share C1 with food stores and galley. | E072 | 1 | not assessed (Critical)",
+    "G136": "Master_validation_register_v2_1.csv: G136 | Hazard | Regolith and perchlorate food contamination | Critical | Register entry | no | no | Human reviewer | Controls drawn, blinded check, then human safety review (DR-25) | P1 | not assessed (Critical) | fixed by type / hazard_register_E079.csv: G136 | Regolith and perchlorate food contamination | Critical | Food contaminated with perchlorate dust. | Dust tracked in by EVA crew. | E076 | 1 | not assessed (Critical)",
+    "TP-07": "Test procedure (TP-V7): TP-07 produce microbiology on recycled water, TP-10 harvest motors run to fault. TP-16's pass mark is the 97.1% the 7-day water reserve needs, not the 98% plan value. v2 adds batch 2: the tests behind the crew occupancy holds. TP-02 water mist, TP-03 flour dust, TP-04 battery cells, TP-06 methane, TP-08 dc arcs and aluminium joints. It also corrects the index: v1 missed six test holds. What this is. Christopher chose Earth-first (DR-83): before more desk work on the Moon and Mars, turn the design's untested claims into written tests that a lab or partner could run. Nothing here has been run, and nothing here costs money. Batch 1 covers the five tests that block the mo [...]",
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-293 | CROP SPECIFICATION AND BIOLOGY (question ledger): cultivars and strains for every crop, growth conditions per crop, batch variability, disease, pest and contamination plan, nutrient accumulation and depletion over the stay, and yield data taken at base pressure and oxygen (with TP-20) | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-14": "OI-14 Source per-crop intake ceilings beyond potato: lettuce nitrate (EFSA ADI, EU 2023/915), legume antinutrients after cooking, peanut aflatoxin and allergy, celiac prevalence, menu fatigue limits. Until then the 40% single-crop cap stays ASSUMED Claude Open | UPDATED 2026-11-25: E-084: lettuce ni",
+    "OI-311": "OI-311 FIRE AND ESCAPE SCENARIOS (E-244): fire scenarios across every compartment, including places no crew member can reach; reignition; side effects of the water mist on people and life support and the water it needs under failure conditions; post-fire cleanup and recovery and keeping essential fu",
+    "OI-169": "OI-169 SAFETY WP6 Water, food safety, food supply (14 groups) Claude Open | UPDATED 2026-11-25: E-084: potato and lettuce chemical acceptance tests added to D-611 (Rev AF). HACCP plan, PSR, mycotoxins still open."
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-037"
+  },
+  {
+   "qid": "Q-0716",
+   "question": "Are resource efficiencies compared against realistic alternatives?",
+   "context": [
+    "SECTION 21 — COST, PROCUREMENT AND RESOURCE EFFICIENCY"
+   ],
+   "answer": "Yes",
+   "basis": "Efficiencies are compared with alternatives (energy per kcal against South Pole chamber, E-084; Earth plant factories, E-008).",
+   "evidence": [
+    "E-084",
+    "E-008"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]",
+    "E-008": "Experiments row: E-008 | Bottom-up (component and psychrometric) non-lighting power for the P5 chamber in the REQ-011 habitat, with heat-rejection electricity charged to the BVAD thermal factor; reconcile EDEN, LAM-GTD and Earth plant factories; check E-006/E-007 for double counting | inputs d66f2e079d2d2725...; prereg b412f85144d01195...; script v2 c5ff89db02c45e4c... (v1 10158347... diverged, kept) | R1 component totals; R2 nominal within 0.238 to 0.332 kW/m2 = consistent; R3 EDEN TCS double count >5% ESM = material; R4 carried design value; R5 Earth demonstrator vs PFAL range; R6 airflow sanity | Low 144 kW total (0.32 per kW light); nominal 353; high 906, dominated by full-airflow electr [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-304": "OI-304 DECISION RECORDS AND GROW-VERSUS-SHIP (question ledger review, 2026-12-01): backfill rejected options and reasons for DR-01 to DR-27 and check each decision's description against its experiment; compare growing against shipping per resource (food, O2, water) in mass Claude Open (question ledg",
+    "OI-16": "OI-16 Site environment primary values: lunar south pole illumination and darkness, Diviner temperatures, LCROSS ice wt%, regolith and dust; Mars irradiance and dust-storm attenuation, pressure, Wamelink simulant growth, perchlorate remediation Claude Open",
+    "OI-75": "OI-75 Meal plan acceptability and realism: per-sol energy at band edges, lunches up to about 1,060 kcal, sweet potato about 700 g/sol, fiber 65 g, salmon twice on sol 6; smooth portions and check against the rules' template when provided Claude Open"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-038"
+  },
+  {
+   "qid": "Q-0736",
+   "question": "Are libraries, packages, plugins, and dependencies recorded?",
+   "context": [
+    "SECTION 23 — REPRODUCIBILITY, DIGITAL ASSET MANAGEMENT AND TOOLCHAIN CONTROL"
+   ],
+   "answer": "No",
+   "basis": "Some libraries are named (SciPy HiGHS in E-002 and E-003, IAPWS-97 in E-084), but dependencies are not recorded systematically.",
+   "evidence": [
+    "E-002",
+    "E-084"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-282",
+   "evidence_text": {
+    "E-002": "Experiments row: E-002 | Nutrient-constrained crop mix for the non-Earth half (linear program); hand mix vs optimized crops vs optimized crops plus capped SCP | inputs c96ca72cd5c28407...; prereg 3a032b7099066560...; script fd77a7e6ea57ae83...; SciPy 1.18.1 HiGHS | R1 optimized at least 15% below hand mix; R2 constraint is a cost driver if dropping it saves 5% or more; R3 robust if no share moves more than 10 points under wheat light x0.5 or x1.5; R4 report SCP difference | Hand mix 109 kW and fails the fat floor (15.6% vs 20%). O1 54.0 kW, 366 m2: sweet potato 40, white potato 35, peanut 25. O2 with SCP 42.9 kW, 287 m2. | R1 improvement (50.5% lower). R2 only the fat range is a cost driver  [...]",
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-317": "OI-317 COMPLETENESS AND DEPENDENCY RULES (after blind review P103): a test campaign, or a claim resting on one, passes only when every procedure it requires has a recorded run; and a model's results are marked stale automatically when a frozen input or source it uses changes, as ledger answers alrea",
+    "OI-165": "OI-165 SAFETY WP2 Safety layer and power (8 groups) Claude Open; integrity targets on D-610 (E-073); residuals: single K-HTR-Gn contactor, level 1 grading of some catastrophic-hazard functions, habitat O2 input as a common trip, items to carry into D-310 and D-600",
+    "OI-314": "OI-314 DRAWING BUILD INPUTS (AQ-0003, after blind review P102): the drawing build writes its own inputs next to each revision (options such as M2T_INK, the label-nudge file, the value registry, script and data hashes, software versions), so any revision can be rebuilt exactly; Rev DZ's nudge file wa"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-039"
+  },
+  {
+   "qid": "Q-0507",
+   "question": "Are leak rates and isolation times assessed?",
+   "context": [
+    "SECTION 8 — THERMAL, FLUID AND PRESSURE SYSTEMS"
+   ],
+   "answer": "No",
+   "basis": "Depressurization times are worked per module and spine segment (E-084 R4, restated on the DR-93 escape floor in E-299 and E-300) and drain-down times (E-196); leak rates and isolation times are not assessed systematically.",
+   "evidence": [
+    "E-084",
+    "E-196",
+    "E-300",
+    "DR-93"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-290",
+   "evidence_text": {
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]",
+    "E-196": "Experiments row: E-196 | Power-free freeze protection for the module coolant loops (HOLD 51) | prereg, inputs, script hashed in FROZEN_HASHES_E196.txt | R1 works with no power at all; R2 drain within half the room's 2 to 0 degC time (Mars 50 mm aerogel 24.8 min, Moon 371 min), slower of square-law and linear loop resistance; R3 no water in pipes below 0 degC. Options F1 gravity drain, F2 heaters (decoy), F3 insulation only, F4 gravity plus 50 kPa nitrogen push; prefer no stored gas | F1 fails on Mars (up to 158 min); passes on the Moon (up to 359 min). F2 fails R1 (decoy as predicted). F3 fails R3. F4 passes (12.2 min or less). Gas 0.32 kg N2 per half loop, 2.6 L bottle at 10 MPa; drain tank [...]",
+    "E-300": "Experiments row: E-300 | Restate the D-611 time-to-floor table on the DR-93 escape floor and draw the two-floor leak rule (Rev EC) | prereg_E300.md 6b9c46c2; e300_values.py 7bd1de90 with the E-299 instrument e299_blowdown.py ba9ac623 unchanged; draw_ec.py, d612_section_ec.py; check_e300d.py (E-245 checker, registry extended only with the new values); eval_e300.py ba379e23 (written after the build, before its output was read); package Rev EC 5bbeca35 | R1 restated cells and floor shown, old text gone; R2 design hole at least 24.0 min or masks-at-alarm rule drawn; R3 every other sheet equals Rev EB (control); R4 checker and frame check pass; R5 52 pages | 10 mm: module 170 to 390 min, system 8 [...]",
+    "DR-93": "Decision: AI safety gate not passed; human review required (DR-25). Basis: R-07 SC-1, E-299 (time to the low-oxygen floor, independently re-derived), E-300 (Rev EC). Decided by Christopher Blake Head on 2026-12-05 (approved the recommended option; options and recommendation by Claude [CL]). Decision: at the 0.5 kPa pressure-fall alarm (inspired O2 about 127 mmHg, the NASA-STD-3001 mild-hypoxia lower limit) crew put on EAN36 escape sets and leave; unmasked crew must be out before inspired O2 falls to 100 mmHg (about 10,000 ft air), the floor for time-to-floor estimates. Retired: E-084 R4's floor of 11.9 kPa oxygen partial pressure (C-354), which equals breathing plain air in the cabin and whi [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-290 | FLUID SYSTEMS SIZING (question ledger): flow rates, pressure losses, pump, valve and filter sizing, leak rates and isolation times, water hammer, cavitation, freezing, condensation and blockage, for coolant, nutrient, condensate and air loops | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-157": "OI-157 SAFETY: escape from a module or spine segment falling toward vacuum (no pressure garments or pressure-isolated route); time for each volume to reach a crew limit by hole size; second connector route still HOLD 64 (E-071 hazard reviewer round 2) Claude Open | UPDATED 2026-11-25: E-084: times t",
+    "OI-251": "OI-251 From E-149: timed tray carry and hatch trial for the Mars shared cell (walking speeds, hatch times, tote design, set-down rules) to replace the [CL] planning values; HOLD 125 on D-415 Claude Open",
+    "OI-285": "OI-285 RECOVERY TIMES (question ledger): for each major failure in E-199 and the load-shed plan, the time to detect, isolate, repair and return to service, with the spares and crew hours it needs Claude Open (question ledger, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-040"
+  },
+  {
+   "qid": "Q-1580",
+   "question": "Are conflicting sources retained and explained?",
+   "context": [
+    "SECTION 19 — RESEARCH INTEGRITY, AI, AND INDEPENDENT REVIEW"
+   ],
+   "answer": "Yes",
+   "basis": "Conflicting sources are kept and reconciled in experiments (E-007, E-008, E-084).",
+   "evidence": [
+    "E-007",
+    "E-008",
+    "E-084"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-007": "Experiments row: E-007 | Replace E-006's single 1999 non-lighting value with sourced alternatives (EDEN ISS measured, Earth plant factories) and the HPS lamp-mass stand-in with vendor LED fixture mass; do E-006 conclusions survive? | inputs 5aac3a05a00eed14...; prereg 203c44eedad41b64...; script df8791c7ba3a9497... | R1 site ranking under all 12 combinations; R2 dominant term; R3 power range; R4 EDEN vs BVAD within 20% = two independent space-analog sources agree; R5 PFAL totals below 75% of N1 = not a physical floor; R6 LED mass; R7 g/kWh | Space-analog models 302 to 315 kW; PFAL ratios 144 to 205 kW (hot climate 302). LED fixtures 3.3 t vs 14.4 t HPS stand-in. Best estimate (N1, LED): Moon [...]",
+    "E-008": "Experiments row: E-008 | Bottom-up (component and psychrometric) non-lighting power for the P5 chamber in the REQ-011 habitat, with heat-rejection electricity charged to the BVAD thermal factor; reconcile EDEN, LAM-GTD and Earth plant factories; check E-006/E-007 for double counting | inputs d66f2e079d2d2725...; prereg b412f85144d01195...; script v2 c5ff89db02c45e4c... (v1 10158347... diverged, kept) | R1 component totals; R2 nominal within 0.238 to 0.332 kW/m2 = consistent; R3 EDEN TCS double count >5% ESM = material; R4 carried design value; R5 Earth demonstrator vs PFAL range; R6 airflow sanity | Low 144 kW total (0.32 per kW light); nominal 353; high 906, dominated by full-airflow electr [...]",
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-279": "OI-279 TIMELINE SOURCES (R-05 F36): re-check any spaceflight timeline on the site against dated primary sources; label flown vs planned Claude Open (R-05, 2026-12-01)",
+    "OI-283": "OI-283 SOURCE QUALITY (question ledger): test every source link; mark each source primary or secondary; flag outdated sources and set a review date Claude Open (question ledger, 2026-12-01)",
+    "OI-17": "OI-17 Cargo cost per kg to lunar and Mars surfaces from paired primary sources (CLPS task orders and delivered mass); NTRS 20230013896 packaging ratios Claude Open"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-041"
+  },
+  {
+   "qid": "Q-1562",
+   "question": "Are model-form uncertainties considered?",
+   "context": [
+    "SECTION 18 — UNCERTAINTY AND SENSITIVITY"
+   ],
+   "answer": "No",
+   "basis": "Model form is compared in places (E-084 K4 incompressible against compressible; E-008 chamber models; E-193 against E-020), not systematically.",
+   "evidence": [
+    "E-084",
+    "E-008",
+    "E-193"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MO"
+   ],
+   "fix": "OI-291",
+   "evidence_text": {
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]",
+    "E-008": "Experiments row: E-008 | Bottom-up (component and psychrometric) non-lighting power for the P5 chamber in the REQ-011 habitat, with heat-rejection electricity charged to the BVAD thermal factor; reconcile EDEN, LAM-GTD and Earth plant factories; check E-006/E-007 for double counting | inputs d66f2e079d2d2725...; prereg b412f85144d01195...; script v2 c5ff89db02c45e4c... (v1 10158347... diverged, kept) | R1 component totals; R2 nominal within 0.238 to 0.332 kW/m2 = consistent; R3 EDEN TCS double count >5% ESM = material; R4 carried design value; R5 Earth demonstrator vs PFAL range; R6 airflow sanity | Low 144 kW total (0.32 per kW light); nominal 353; high 906, dominated by full-airflow electr [...]",
+    "E-193": "Experiments row: E-193 | Residue loop process route; daily O2 balance (groundwork for HOLDs 66, 67, 68, 70) | prereg, inputs, script hashed in FROZEN_HASHES_E193.txt | Routes A anaerobic (as drawn), B aerobic (KSC), C thermal only. R1 fuel gas held below 25% LFL within 300 m3/h extraction, R2 K return at least 80%, R3 N return at least 50%, R4 vessel atmosphere matches the biology. C2: daily O2 balance with residue oxidation, second look against E-020 | A passes (CH4 1.24 m3/d STP, 0.74 to 1.86; extraction 14 to 36 m3/h; 2.25 g VS/L/d fits 2.75 m3). B fails R4 (needs blanket removed). C fails R3 (N lost). C2: O2 balance -5.19 kg/d (coverage 0.74); E-020 nominal 0.88: both show a shortfall. C [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-291 | MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independent method, and the reason to trust it for that decision | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-306": "OI-306 RESUPPLY DELAY AND FAILURE CASES (question ledger review, 2026-12-01): model late or failed crew and food flights day by day (E-220 model), alone and combined with reactor or crop failures, including when the DR-52 extra flight must be called against its lead time (OI-199) Claude ~~Open (ques",
+    "OI-156": "OI-156 Crop-by-crop darkness and chilling tolerance for P9 crops by growth stage; BioSim 10-day rule is a model rule (E-070) Claude Open | UPDATED 2026-11-25: E-084: see OI-83; peanut 5 C chilling data and pepper and sweet potato thresholds support 15 C warm-crop setpoint; potato and kale unsourced.",
+    "OI-304": "OI-304 DECISION RECORDS AND GROW-VERSUS-SHIP (question ledger review, 2026-12-01): backfill rejected options and reasons for DR-01 to DR-27 and check each decision's description against its experiment; compare growing against shipping per resource (food, O2, water) in mass Claude Open (question ledg"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-042"
+  },
+  {
+   "qid": "Q-3168",
+   "question": "Does the sequence converge?",
+   "context": [
+    "G. Independent implementation",
+    "H. Regression testing",
+    "MeshResultCoarse12.4Medium11.8Fine11.6"
+   ],
+   "answer": "N/A",
+   "basis": "No model in the project uses a spatial mesh, so mesh refinement questions do not apply; time-step and solver checks are asked in Q-0455 and Q-2819 (both No).",
+   "evidence": [
+    "E-084"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-317": "OI-317 COMPLETENESS AND DEPENDENCY RULES (after blind review P103): a test campaign, or a claim resting on one, passes only when every procedure it requires has a recorded run; and a model's results are marked stale automatically when a frozen input or source it uses changes, as ledger answers alrea",
+    "OI-305": "OI-305 INSTALLATION AND DEPLOYMENT (question ledger review, 2026-12-01): build sequence, installation loads and checks, and deployment constraints per site, beyond transport (E-198), cable laying (E-136) and on-site bolting (DR-39) Claude Open (question ledger review, 2026-12-01)",
+    "OI-291": "OI-291 MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independen"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-043"
+  },
+  {
+   "qid": "Q-3169",
+   "question": "Is the observed convergence monotonic?",
+   "context": [
+    "G. Independent implementation",
+    "H. Regression testing",
+    "MeshResultCoarse12.4Medium11.8Fine11.6"
+   ],
+   "answer": "N/A",
+   "basis": "No model in the project uses a spatial mesh, so mesh refinement questions do not apply; time-step and solver checks are asked in Q-0455 and Q-2819 (both No).",
+   "evidence": [
+    "E-084"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-317": "OI-317 COMPLETENESS AND DEPENDENCY RULES (after blind review P103): a test campaign, or a claim resting on one, passes only when every procedure it requires has a recorded run; and a model's results are marked stale automatically when a frozen input or source it uses changes, as ledger answers alrea",
+    "OI-291": "OI-291 MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independen",
+    "OI-276": "OI-276 MANUAL CHECKS WHEN SENSORS FAIL (R-05 F35): portable checks of O2, CO2, pressure and water quality; isolating bad water in one room without stopping the rest; procedure and kit Claude Open (R-05, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-044"
+  },
+  {
+   "qid": "Q-3061",
+   "question": "Are leaks, purges and contaminant accumulation controlled?",
+   "context": [
+    "10. A record of acceptance or rejection.",
+    "G1 — Pressure integrity",
+    "G2 — Atmosphere and life support"
+   ],
+   "answer": "No",
+   "basis": "Purges and leaks are analysed in parts (dust lock purge E-137, mill purge loop E-189, spine leak isolation E-071, depressurization E-084, nitrogen purge C-358, drain-down nitrogen into the growth room E-242 and E-243); contaminant accumulation is not controlled by a full analysis, and the cabin's oxygen margin against such releases is open (OI-309, with the atmosphere criteria in OI-277).",
+   "evidence": [
+    "E-137",
+    "E-189",
+    "E-071",
+    "E-084",
+    "C-358",
+    "E-242",
+    "E-243",
+    "OI-309",
+    "OI-277",
+    "OI-312"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-312",
+   "evidence_text": {
+    "E-137": "Experiments row: E-137 | Moon at one-sixth gravity (structure, racks and every gravity-driven function) and the Moon dust lock (OI-224 remainder) | FROZEN_HASHES_E137.txt (prereg, inputs with search terms, script, builder); Rev BF package 48a15c4c...; disclosure: register items written into the frozen script by Claude, search confirms 9 of 10 in the drawings | R1 any function losing more than 10% on the Moon vs Mars gets a response or hold; R2 Mars structure stands if Moon static load is lower; R3 thermosiphon diameter factor; R4 dust lock routine purge 5 min to 0.3 mg/m3; control must reproduce Green 2022 67 min within 2 | Control 66.2 min (pass). 10 of 10 functions flagged (factors 0.44 or [...]",
+    "E-189": "Experiments row: E-189 | Growth room trace contaminant (ethylene) filter (HOLD 44); mill dust extraction flow and filter grade (HOLD 69) | prereg, inputs, script hashed in FROZEN_HASHES_E189.txt; post hoc disclosed | HOLD 44: A exchange only, B side-stream carbon and permanganate bed, C photocatalyst; K1 peak at most 10 ppb, K2 charge at most 50 kg, K3 change at least 180 d, K4 no partial-oxidation byproduct, K5 within allowance. HOLD 69: A once-through 300 m3/h outside, B closed loop purge outside, C closed loop purge to ECLSS-HAB; K6 loss at most 0.5 kg/d, K7 dust at door at most 0.5 mg/m3 in 10 min, K8 loop at most 25% of lean limit, K9 fan at most 0.25 kW, K10 CO2 to ECLSS-HAB at most 20 [...]",
+    "E-071": "Experiments row: E-071 | Safety resolutions from E-069 and E-070 (escape breathing, module refuge in the dark, galley at 34% O2, inside gas shutoff, spine leak isolation, heater ignition) and Rev T drawings with DR-19 sizing | prereg, sources_e071.json, e071_safety.py (FROZEN_HASHES_E071.txt); round 1 and round 2 sets, packets and keys hashed | R-A: adopted escape set margin at least 1.5 at 80 L/min (25 min control below 1.5). R-B: dark refuge at least 4 h, with kit at least 24 h. R-C: checker PASS and strict blinded drawing pass, one fix round. R-D: H21, H07, H16, H31, H13 MEET; decoys and seeded claim rejected | R-A PASS: 25 min control 0.52 (12.5 min at 80 L/min); 90 min filtering respira [...]",
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]",
+    "C-358": "Claims row: C-358 | Rev U draws room smoke detection (two of three), wet-pipe water mist with heat-released nozzles in every module and spine segment, heater airflow interlock, vessel and segment relief, mill explosion protection, bioreactor relief to outside, lockout isolators, battery enclosures, a nitrogen purge permit and four habitat interface requirements (new D-610, D-620); checker PASS | E-073 | revU2, chkU2_3.json, trace_u2.json | 2.0 | Concept level; several items in notes or tables, not yet on the one-lines",
+    "E-242": "Experiments row: E-242 | Drain-down nitrogen release (DR-92) as a hazard: whole room against NASA PIO2 limits, vent zone, register class (OI-303) | prereg_E242.md, e242_run.py (FROZEN_HASHES_E242.txt); E-196, E-239, DR-20 inputs; NASA-STD-3001 Vol 2 limits (SRC-172, SRC-173) | R1 whole room, both half loops, no air control, PIO2 >= 122 mmHg (also vs 127); R2 lowest starting O2 that passes; R3 vent-zone radii (half-sphere puff) for 127, 122, 79 mmHg; R4 Critical unless 79 mmHg zone < 0.1 m. C1 decoy 1 m3 must fail; C2 reproduce E-239 unrounded 33.866%; C3 sea-level 149.4 to 149.8 mmHg | VOID: C3 set with 20.95% O2 where NASA's example uses 21% (149.37). Post hoc numbers: room 128.1 to 127.6 m [...]",
+    "E-243": "Experiments row: E-243 | Independent blind recompute of E-242 (drain-down nitrogen) | prereg_E243.md, agent_prompt_E243.md (inputs and formulas only), compare_E243.py (FROZEN_HASHES_E243.txt) | R1 AGREE if every figure within 0.5% relative (room O2 within 0.005 point); C1 planted 5% radius error flagged; C2 analyst's sea-level check (21% O2) 149.7 within 0.1 | PASS (AGREE 17 of 17): room 127.60 mmHg; vent zone 0.83 / 1.67 / 2.95 m; C1 flagged; C2 149.73. Analyst noted the sealed-room reading (pressure +0.4%) gives 128.17 mmHg; held pressure kept as conservative | PASS | Checks arithmetic, not physics: model and 275 K gas temperature shared; zone size needs TP-13 | 2 | 2026-12-03",
+    "OI-309": "OpenItems row: OI-309 | CABIN OXYGEN MARGIN (E-242): the designed cabin (56.5 kPa, 34% O2; DR-20) gives inspired O2 128.1 mmHg, 1.1 mmHg above NASA-STD-3001's 127 mmHg mild-hypoxia lower limit (Rev B: 1 week accepted at publication; 2023 brief: exploration durations need a health monitoring and mitigation plan) and 6 mmHg above the 122 mmHg absolute floor. Count every food-system gas that lowers room O2 against it (drain-down N2, mill CO2 inerting, bioreactor N2 purge, night crop respiration) and agree the habitat's O2 control band and monitoring plan (interface) | Claude, then habitat team | Open (E-242, 2026-12-03) | LINK 2026-12-03: OI-277 (atmosphere decision criteria: publish case A and [...]",
+    "OI-277": "OpenItems row: OI-277 | ATMOSPHERE DECISION CRITERIA (R-05 F33): publish the physiology for case A (56.5 kPa, 34% O2) and case B (66.2 kPa, 28.5% O2) and write, before any test, the measurable results that would choose one; specialist review | Claude | Open (R-05, 2026-12-01)",
+    "OI-312": "OpenItems row: OI-312 | TRACE CONTAMINANTS AND GAS RELEASES (E-244, after blind review P098): one generation-and-removal balance for the food system's trace gases (crop volatiles such as ethylene, material off-gassing, residue gases H2S, NH3 and CH4, microbial volatiles, purge and inerting N2 and CO2) against SMAC limits, with the habitat's removal capacity as an interface (IR) and the room O2 margin (OI-309) | Claude, then habitat team | Open (E-244, 2026-12-03)"
+   },
+   "named_fix_text": "OpenItems row: OI-312 | TRACE CONTAMINANTS AND GAS RELEASES (E-244, after blind review P098): one generation-and-removal balance for the food system's trace gases (crop volatiles such as ethylene, material off-gassing, residue gases H2S, NH3 and CH4, microbial volatiles, purge and inerting N2 and CO2) against SMAC limits, with the habitat's removal capacity as an interface (IR) and the room O2 margin (OI-309) | Claude, then habitat team | Open (E-244, 2026-12-03)",
+   "closest_open_items": {
+    "OI-309": "OI-309 CABIN OXYGEN MARGIN (E-242): the designed cabin (56.5 kPa, 34% O2; DR-20) gives inspired O2 128.1 mmHg, 1.1 mmHg above NASA-STD-3001's 127 mmHg mild-hypoxia lower limit (Rev B: 1 week accepted at publication; 2023 brief: exploration durations need a health monitoring and mitigation plan) and ",
+    "OI-170": "OI-170 SAFETY WP7 Maintenance, human factors, environment (10 groups) Claude Open; lockout and cleanout permits on D-610; residual: nitrogen asphyxiation at purge, purge piping",
+    "OI-242": "OI-242 From E-137: Earth-twin throttling for gravity-driven tests (heater loop, drains) HOLD 110; Moon freeze-valve opening point against drain time HOLD 111; dust lock structure, hatch sizes and cart fit (with OI-226) HOLD 112; HEPA filter change interval and dust bagging HOLD 113 Claude Open"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-045"
+  },
+  {
+   "qid": "Q-2247",
+   "question": "Have pressure-control failures been evaluated?",
+   "context": [
+    "C. Power and thermal",
+    "Yes No Clear",
+    "D. Atmosphere, fire and structure"
+   ],
+   "answer": "No",
+   "basis": "Pressure-control failures are analysed in parts (depressurization E-084; venting and slow decompression G014, G015, G182; relief proof test P3); not across the system.",
+   "evidence": [
+    "E-084",
+    "G014",
+    "G015",
+    "G182"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-290",
+   "evidence_text": {
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]",
+    "G014": "hazard_register_status_rev_AE.csv: G014 | C1 cabin vented to outside through the mill extraction | E-079 register | DESIGN | E-081 (Rev AC) | confirmed by both | no | Mill extraction A-C1-03 to the outside vent passes isolation valve EIV-C1-01 (fails closed), restriction orifice RO-C1-02 and check valve CV-C1-03; C1 pressure low at PT-C1-409 alarms (SF-14) (D-500). / Master_validation_register_v2_1.csv: G014 | Hazard | C1 cabin vented to outside through the mill extraction | Catastrophic | Controls claimed, blinded AI check | no | no | Human reviewer | Controls drawn, blinded check, then human safety review (DR-25) | P0 | DESIGN | fixed by type / P0_review_packet_v1.csv: G014 | 3 Pressure lo [...]",
+    "G015": "hazard_register_status_rev_AE.csv: G015 | C1 cabin vents through fail-open thermal-step exhaust valve | E-079 register | CLOSED | E-081 (Rev AC) | confirmed by both | no | XV-C1-424 is now FC, flow limited by RO-C1-01 below C1 make-up, with check valve CV-C1-02 and shut on C1 pressure low at PT-C1-409 (D-500 note 7). / Master_validation_register_v2_1.csv: G015 | Hazard | C1 cabin vents through fail-open thermal-step exhaust valve | Catastrophic | Controls claimed, blinded AI check | no | no | Human reviewer | Controls drawn, blinded check, then human safety review (DR-25) | P3 | CLOSED | fixed by type / hazard_register_E079.csv: G015 | C1 cabin vents through fail-open thermal-step exhaust va [...]",
+    "G182": "hazard_register_status_rev_AE.csv: G182 | O2 percent rises past 36% unseen during a slow decompression | E-082 | new after E-079 | E-083 (Rev AE) | confirmed by both | no | O2 trips act on percent or ppO2, whichever comes first: case A 35.0% or 19.8 kPa, case B 30.5% or 20.2 kPa (D-610 set points, D-600 SF-01). / Master_validation_register_v2_1.csv: G182 | Hazard | O2 percent rises past 36% unseen during a slow decompression | Catastrophic | Controls claimed, blinded AI check | no | no | Human reviewer | Controls drawn, blinded check, then human safety review (DR-25) | P0 | new after E-079 | fixed by type / P0_review_packet_v1.csv: G182 | 2 Oxygen-rich fire | O2 percent rises past 36% unseen [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-290 | FLUID SYSTEMS SIZING (question ledger): flow rates, pressure losses, pump, valve and filter sizing, leak rates and isolation times, water hammer, cavitation, freezing, condensation and blockage, for coolant, nutrient, condensate and air loops | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-292": "OI-292 CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the",
+    "OI-278": "OI-278 INTERFACE CONTROL SHEETS (R-05 F34): one per by-others connection: physical, electrical, fluid, thermal, data, control, maintenance and verification Claude Open (R-05, 2026-12-01)",
+    "OI-93": "OI-93 O2 surplus and pressure: with humidity controlled the crops push O2 to 63% and pressure to 106 kPa (C-279). Check the ConOps for an O2 capture or vent path and pressure control, add one to the BioSim configuration, and add total pressure to any atmosphere prediction Claude Open | UPDATED 2026-"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-046"
+  },
+  {
+   "qid": "Q-0439",
+   "question": "Is there a defined process for recalibrating or replacing a model when evidence contradicts it?",
+   "context": [
+    "SECTION 5 — MATHEMATICAL MODELS AND COMPUTATIONAL INTEGRITY"
+   ],
+   "answer": "No",
+   "basis": "Models have been replaced when contradicted (E-084, E-008), but there is no written rule for when or how.",
+   "evidence": [
+    "E-084",
+    "E-008"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-291",
+   "evidence_text": {
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]",
+    "E-008": "Experiments row: E-008 | Bottom-up (component and psychrometric) non-lighting power for the P5 chamber in the REQ-011 habitat, with heat-rejection electricity charged to the BVAD thermal factor; reconcile EDEN, LAM-GTD and Earth plant factories; check E-006/E-007 for double counting | inputs d66f2e079d2d2725...; prereg b412f85144d01195...; script v2 c5ff89db02c45e4c... (v1 10158347... diverged, kept) | R1 component totals; R2 nominal within 0.238 to 0.332 kW/m2 = consistent; R3 EDEN TCS double count >5% ESM = material; R4 carried design value; R5 Earth demonstrator vs PFAL range; R6 airflow sanity | Low 144 kW total (0.32 per kW light); nominal 353; high 906, dominated by full-airflow electr [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-291 | MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independent method, and the reason to trust it for that decision | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-156": "OI-156 Crop-by-crop darkness and chilling tolerance for P9 crops by growth stage; BioSim 10-day rule is a model rule (E-070) Claude Open | UPDATED 2026-11-25: E-084: see OI-83; peanut 5 C chilling data and pepper and sweet potato thresholds support 15 C warm-crop setpoint; potato and kale unsourced.",
+    "OI-318": "OI-318 EVIDENCE INDEX CONTENT HASHES (after blind review P105): 379 evidence IDs (drawing sheets, holds, public claims, hazard groups, occupancy holds) carry the placeholder 'present' instead of a hash of their content, so a change to one never makes the answers citing it STALE; hash each from its s",
+    "OI-266": "OI-266 OCCUPANCY-HOLD REGISTER (R-05 F25): OH-01 to OH-06 each with required evidence, test, configuration, specialist discipline, independent reviewer, acceptance authority and closure record; rule: no software or AI result closes a hold Claude Open (R-05, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-047"
+  },
+  {
+   "qid": "Q-2750",
+   "question": "Are numerical approximations identified?",
+   "context": [
+    "Uncertainty quantification",
+    "Example: crop production",
+    "A. Mathematical verification"
+   ],
+   "answer": "No",
+   "basis": "Numerical approximations are not identified (E-084 and E-052 are numerical).",
+   "evidence": [
+    "E-084",
+    "E-052"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-291",
+   "evidence_text": {
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]",
+    "E-052": "Experiments row: E-052 | Couple the food system to BioSim's air and water loops (OI-86): shared atmosphere, condensate return, hourly O2/CO2 controller; rerun the five benchmarks live in Colab | prereg 923527bf3ba1c3b4...; v0.2.0 fda2faed42bc691d...; A1: amendment 787605cf7de03145..., v0.2.1 98eb099c137cc683..., notebook 902418c9c028811a...; A2: amendment 6687fbfb8049cb1a..., v0.2.2 5589a29f0818a094..., params 403fb9037e2d8d9d..., notebook 2fa7f78a2b394192...; A3: amendment d45a00fda86bbafd..., notebook c2e4d672f8cd727a... (package and params as A2) | K1 to K4 must hold (K5 reported either way). A1 adds K6 (potable never zero) and K7 (FoodStore reading). A2 adds K8 (CO2 store never empties)  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-291 | MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independent method, and the reason to trust it for that decision | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-89": "OI-89 BioSim water vapour recovery: the Dehumidifier acts only above 52% vapour mole fraction (C-269). Ask the maintainers as a humble question (draft after E-052 A1, Christopher posts); meanwhile decide how the BioSim comparison represents crop transpiration and condensate Claude, then Christopher ",
+    "OI-169": "OI-169 SAFETY WP6 Water, food safety, food supply (14 groups) Claude Open | UPDATED 2026-11-25: E-084: potato and lettuce chemical acceptance tests added to D-611 (Rev AF). HACCP plan, PSR, mycotoxins still open.",
+    "OI-151": "OI-151 Acoustic zoning: NC-50 work areas; quieter dining and night spine; fan and pump isolation (E-070) Claude Open | UPDATED 2026-11-25: NASA-STD-3001: NC-50 continuous, NC-40 sleep. Proposed allocation NC-50 growth modules and galley, NC-40 night commons zone (E-084)."
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-048"
+  },
+  {
+   "qid": "Q-0692",
+   "question": "Are models updated when physical test results reveal discrepancies?",
+   "context": [
+    "SECTION 19 — FACILITIES, PROTOTYPES AND DIGITAL TWINS"
+   ],
+   "answer": "No",
+   "basis": "No physical test result exists; models were updated from literature (E-084, E-008), which is not the case the question asks about.",
+   "evidence": [
+    "E-084"
+   ],
+   "facts": [
+    "FACT-01"
+   ],
+   "maturity": null,
+   "codes": [
+    "NT"
+   ],
+   "fix": "OI-293",
+   "evidence_text": {
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-293 | CROP SPECIFICATION AND BIOLOGY (question ledger): cultivars and strains for every crop, growth conditions per crop, batch variability, disease, pest and contamination plan, nutrient accumulation and depletion over the stay, and yield data taken at base pressure and oxygen (with TP-20) | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-278": "OI-278 INTERFACE CONTROL SHEETS (R-05 F34): one per by-others connection: physical, electrical, fluid, thermal, data, control, maintenance and verification Claude Open (R-05, 2026-12-01)",
+    "OI-272": "OI-272 SEPARATE PUBLIC LADDERS (R-05 F17, F18, F40): desk maturity, human review and hardware test shown as three scales; closure types administrative, analytical, physical; drawn vs calculated vs tested safeguards; menu calculation vs supply vs palatability; reconsider the word validated Claude Ope",
+    "OI-277": "OI-277 ATMOSPHERE DECISION CRITERIA (R-05 F33): publish the physiology for case A (56.5 kPa, 34% O2) and case B (66.2 kPa, 28.5% O2) and write, before any test, the measurable results that would choose one; specialist review Claude Open (R-05, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-049"
+  },
+  {
+   "qid": "Q-1434",
+   "question": "Are sensor errors and calibration drift considered?",
+   "context": [
+    "SECTION 10 — ELECTRICAL, POWER, AND CONTROL SYSTEMS"
+   ],
+   "answer": "No",
+   "basis": "Sensor error is set per alarm and trip on D-612, and P7 tests trips within one sensor error; drift is not considered.",
+   "evidence": [
+    "D-612"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-286",
+   "evidence_text": {
+    "D-612": "Sheet D-612 Alarm and trip set points: paramagnetic, 0.1 point / up to 34.7% / 34.8% / 35.0%: lights off (SF-01) / 36% (materials, DR-26) / paramagnetic, 0.1 point / down to 33.7% (night) / 33.6% / 33.1%: CO2 supply shut (SF-46) / PIO2 127 mmHg (33.7%) / paramagnetic, 0.1 point / down to 33.6% (long meal) / 33.4% / 32.9%: SF-46 / PIO2 127 mmHg (33.7%) / paramagnetic, 0.1 point / down to 33.8% / 33.7% / 33.2%: SF-46 / PIO2 127 mmHg (33.7%) / infrared, 30 ppm + 3% / up to 1,500 ppm / 2.00 mmHg / 2.50 mmHg: supply shut (SF-02) / 3 mmHg 1 h (crew) / infrared, 30 ppm + 3% / up to 5,241 ppm (long meal) / 2.35 mmHg / 2.85 mmHg: SF-45 / 3 mmHg 1 h (crew) / 0.5 K / up to 24 degC (day) / 24.5 degC / 2 [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-286 | TEST STAFF AND CALIBRATION (question ledger): name the qualifications for each test's operators and witnesses, and the calibration and accuracy each instrument needs, in the test procedures (with OI-268) | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-292": "OI-292 CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the",
+    "OI-295": "OI-295 HUMAN FACTORS AND OPERATIONS (question ledger review, 2026-12-01): crew skills and training for each role (REQ-001), fatigue and shift effects, a human-error analysis beyond the crew-error hazard groups, displays, alarms and controls, written operating, maintenance and repair procedures, emer",
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-050"
+  },
+  {
+   "qid": "Q-0922",
+   "question": "Are conflicting sources identified?",
+   "context": [
+    "SECTION 3 — EVIDENCE, PROVENANCE, AND SCIENTIFIC INTEGRITY"
+   ],
+   "answer": "Yes",
+   "basis": "Conflicts are identified and reconciled in experiments (E-007, E-008, E-084).",
+   "evidence": [
+    "E-007",
+    "E-008",
+    "E-084"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-007": "Experiments row: E-007 | Replace E-006's single 1999 non-lighting value with sourced alternatives (EDEN ISS measured, Earth plant factories) and the HPS lamp-mass stand-in with vendor LED fixture mass; do E-006 conclusions survive? | inputs 5aac3a05a00eed14...; prereg 203c44eedad41b64...; script df8791c7ba3a9497... | R1 site ranking under all 12 combinations; R2 dominant term; R3 power range; R4 EDEN vs BVAD within 20% = two independent space-analog sources agree; R5 PFAL totals below 75% of N1 = not a physical floor; R6 LED mass; R7 g/kWh | Space-analog models 302 to 315 kW; PFAL ratios 144 to 205 kW (hot climate 302). LED fixtures 3.3 t vs 14.4 t HPS stand-in. Best estimate (N1, LED): Moon [...]",
+    "E-008": "Experiments row: E-008 | Bottom-up (component and psychrometric) non-lighting power for the P5 chamber in the REQ-011 habitat, with heat-rejection electricity charged to the BVAD thermal factor; reconcile EDEN, LAM-GTD and Earth plant factories; check E-006/E-007 for double counting | inputs d66f2e079d2d2725...; prereg b412f85144d01195...; script v2 c5ff89db02c45e4c... (v1 10158347... diverged, kept) | R1 component totals; R2 nominal within 0.238 to 0.332 kW/m2 = consistent; R3 EDEN TCS double count >5% ESM = material; R4 carried design value; R5 Earth demonstrator vs PFAL range; R6 airflow sanity | Low 144 kW total (0.32 per kW light); nominal 353; high 906, dominated by full-airflow electr [...]",
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-279": "OI-279 TIMELINE SOURCES (R-05 F36): re-check any spaceflight timeline on the site against dated primary sources; label flown vs planned Claude Open (R-05, 2026-12-01)",
+    "OI-283": "OI-283 SOURCE QUALITY (question ledger): test every source link; mark each source primary or secondary; flag outdated sources and set a review date Claude Open (question ledger, 2026-12-01)",
+    "OI-17": "OI-17 Cargo cost per kg to lunar and Mars surfaces from paired primary sources (CLPS task orders and delivered mass); NTRS 20230013896 packaging ratios Claude Open"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-051"
+  },
+  {
+   "qid": "Q-0247",
+   "question": "Are infrastructure and logistics assumptions documented?",
+   "context": [
+    "SECTION 11 — EXTERNAL TARGETS, STANDARDS & DEPLOYMENT CLAIMS"
+   ],
+   "answer": "Yes",
+   "basis": "Logistics assumptions are documented: crew and food flights every 214.0 days carrying the Earth half for the gap plus a 30-day margin (DR-91), and an extra flight on need whose 72-day lead is the best documented case, not a confirmed service (DR-52; OI-199 re-check 2026-12-01 found no launch-on-need service).",
+   "evidence": [
+    "DR-52",
+    "DR-91",
+    "OI-199",
+    "question-ledger/projects/mars-to-table/evidence/Moon_load_shed_plan_v8.md"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "DR-52": "Decision: AI safety gate not passed; human review required (DR-25). Basis: OI-241, E-136, Moon load-shed plan v2, DR-36, DR-32. Decided by Christopher Blake Head on 2026-11-27 (answer to OI-241: \"Extra food flight (Recommended)\"). Option proposed by Claude [CL]. Plain-language summary If only one reactor (or none) is left on the Moon, an extra food flight is called up. The 2.0 t reserve would otherwise run out just as the next crew flight arrives, with no margin at all. Decision 1. An extra food flight on need is called up when one unit or none is left running. - [struck: DR-36: extra flight only if all four reactors fail.] - This restores the margin DR-32 had for the one-unit-left case. 2.  [...]",
+    "DR-91": "Decision: AI safety gate not passed; human review required (DR-25). Basis: E-228 and E-229 (late Moon resupply flights, OI-306). Decided by Christopher Blake Head on 2026-12-02 (chose the recommended option; options proposed by Claude [CL]). Decision: each Moon crew and food flight carries the Earth half of the diet for the 171.2-day gap plus 30 days, about 369 kg more per flight (30 days at 12.29 kg/d for 15 crew). Effect (E-229 R4, desk, maturity 1): a flight can be late by about 192 days at full power, 133 with one reactor out, 68 with two out and 29 with one left before the 2.0 t reserve runs out, against 162, 109, 50 and 15 with no margin. The margin rotates like the reserve (eaten as t [...]",
+    "OI-199": "OpenItems row: OI-199 | Moon reserve follow-ups (DR-32): confirm a launch-on-need lead time of 60 days or less for an extra food flight (assumed [CL]); plan the rotation of the 1.0 t reserve through the menu at each handover; confirm crops survive weeks at about 20% light | Claude to research; Christopher to confirm | Open | PROGRESS 2026-11-25 (E-099): [struck: 60-day lead time assumed] NOT SUPPORTED; reserve raised to about 2.0 t (DR-36). Rotation: reserve foods with at least 3-year shelf life, replace 20% per handover. 20% light: UNKNOWN for every crop; Earth twin test preregistered as E-101 (not run). Christopher to confirm PROGRESS 2026-12-01 (re-check under E-099 rule R1, SRC-160 to SR [...]",
+    "question-ledger/projects/mars-to-table/evidence/Moon_load_shed_plan_v8.md": "File question-ledger/projects/mars-to-table/evidence/Moon_load_shed_plan_v8.md (first lines): # Moon load-shed plan v8 (DR-31, DR-51, DR-54, E-156, E-157, E-162, E-173, E-177, DR-67, E-199, DR-78, E-200) Date 2026-11-29 (v8, about 10:50 PT). Replaces v7 (E-177), kept unchanged in E177/. AI safety gate not passed; human review required (DR-25). ## Plain-language summary - **What changed.** With one reactor out, the harvest robots now stay on (DR-78) instead of pausing for hand harvest. - **The cost.** Crop light drops from 90.0% to about 86.5 to 88.8% on the Moon (86.4 to 88.7% on Mars), with every conversion loss counted (E-200). - **The gain.** About 8.4 crew hours a day of hand harvest are [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-199": "OI-199 Moon reserve follow-ups (DR-32): confirm a launch-on-need lead time of 60 days or less for an extra food flight (assumed [CL]); plan the rotation of the 1.0 t reserve through the menu at each handover; confirm crops survive weeks at about 20% light Claude to research; Christopher to confirm O",
+    "OI-306": "OI-306 RESUPPLY DELAY AND FAILURE CASES (question ledger review, 2026-12-01): model late or failed crew and food flights day by day (E-220 model), alone and combined with reactor or crop failures, including when the DR-52 extra flight must be called against its lead time (OI-199) Claude ~~Open (ques",
+    "OI-307": "OI-307 DEGRADATION BASIS (question ledger review, 2026-12-01): set accelerated degradation assumptions per part class beyond E-066's pumps-and-fans case, with the source of each and how a test would check it Claude Open (question ledger review, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P143-052"
+  }
+ ]
+}

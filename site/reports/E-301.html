@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="index,follow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-301</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-301 report: commons oxygen through meals (OI-337)</h1>
+<p>AI safety gate not passed; human review required (DR-25). Written by Claude [CL], 2026-12-05. The preregistration and model were hashed before the run (prereg_E301.md c58aa663, e301_meal_o2.py 4fc084b9).</p>
+<p><strong>Verdict: OI-337 is real, and the fix is a meal-time exchange boost to 670 m3/h (option O2, chosen by the frozen rule).</strong> The drawing change goes into the next revision (Rev ED).</p>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>The worry.</strong> D-612 says long meals take the commons below the 127 mmHg oxygen floor.</li>
+<li><strong>What I measured with.</strong> A simple mixing model of the commons, fixed before running. It reproduces the earlier E-192 number exactly (0.254 point; control passed).</li>
+<li><strong>What I found.</strong></li>
+<li>Even with today's rule of at most 8 crew per sitting, the commons dips to <strong>126.7 mmHg</strong> during a 137-minute double sitting at the current 300 m3/h.</li>
+<li>The big contributors are the mushroom room's oxygen use, which was left out before, and the bottom of the habitat's oxygen band (33.8%).</li>
+<li>At the band bottom, the commons sits only just above 127 mmHg even between meals (about 127.04).</li>
+<li><strong>The fix (preregistered rule).</strong> Raise the habitat air supplied to the commons from 300 to <strong>670 m3/h during meals</strong>. With the spine trunk that is 837 m3/h, which fits the 1,164 m3/h spine duct with more than 20% margin. The room then stays at 127.0 mmHg or above.</li>
+<li><strong>Options not chosen:</strong></li>
+<li><strong>Oxygen injection:</strong> about 8.2 mol/h, 0.6 kg per meal. It needs a new oxygen line into the commons and creates a local enrichment zone, which is unanalysed (Q-1789).</li>
+<li><strong>Fewer people:</strong> at 300 m3/h only 2 people hold 127, so this does not work.</li>
+<li><strong>Interface change.</strong> The air comes from the habitat (IR-09, by others), so IR-09 changes from 300 m3/h to "300, raised to 670 during meals".</li>
+<li><strong>Full-crew meals (15) in the commons</strong> would need 950 m3/h (1,117 total, inside the duct but without the 20% margin). This supports D-610's rule that full-crew gatherings are held in the habitat.</li>
+</ul>
+<h2>Results (design case: 10 people for 137 min, 8 diners plus 2 cooks [CL]; habitat at 33.8%; mushrooms 3.41 mol/h)</h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Lowest inspired O2</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O1 as drawn, 300 m3/h</td>
+<td>126.68 mmHg (33.62%)</td>
+<td>fails the 127 floor</td>
+</tr>
+<tr>
+<td>O2 exchange boost</td>
+<td>127.0 mmHg at 670 m3/h</td>
+<td>duct total 837 of 1,164 m3/h; chosen</td>
+</tr>
+<tr>
+<td>O3 oxygen trim at 300 m3/h</td>
+<td>127.0 mmHg with 8.19 mol/h (0.60 kg per meal)</td>
+<td>new oxygen line; enrichment zone (Q-1789)</td>
+</tr>
+<tr>
+<td>O4 fewer people at 300 m3/h</td>
+<td>at most 2 people</td>
+<td>not workable</td>
+</tr>
+<tr>
+<td>Stress case: 15 crew</td>
+<td>126.45 mmHg at 300; needs 950 m3/h</td>
+<td>full-crew meals stay in the habitat (D-610)</td>
+</tr>
+</tbody>
+</table>
+<h2>Side observation, logged as OI-339 [CL]</h2>
+<ul>
+<li>On D-612, the low-oxygen trips (growth room 33.1%, commons 32.9%, spine 33.2%) sit below the "limit" printed in their own row: 127 mmHg, which is 33.7%.</li>
+<li>Note 1 says a trip plus one sensor error stays within its limit.</li>
+<li>Either the limit column for low O2 should name a different floor (for example DR-93's), or the trips need restating.</li>
+<li>Not changed here.</li>
+</ul>
+<h2>Maturity</h2>
+<ul>
+<li>Level 3 (recomputed, with the known-answer control).</li>
+<li>The 2 cooks, the mushroom respiration at RQ 1 and the habitat band are planning values [CL].</li>
+<li>Not independently re-derived.</li>
+</ul>
+<h2>Files</h2>
+<ul>
+<li>prereg_E301.md, e301_meal_o2.py, e301_results.json, FROZEN_HASHES_E301.txt.</li>
+</ul></body></html>
