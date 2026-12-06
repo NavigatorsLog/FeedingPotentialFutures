@@ -5,13 +5,13 @@ AI safety gate not passed; human review required (DR-25). Written by Claude [CL]
 **Verdict: the D-611 table is not supported on the floor the design names.**
 - On the 127 mmHg floor, the times are 30 to 75 times shorter than the sheet. For the 10 mm design hole: spine segment about 0.5 to 1.1 min (sheet: about 34); module about 6 to 14 min (sheet: about 440).
 - An independent re-derivation agrees within 1.1%.
-- The sheet's numbers fit only a much lower floor that the design never chose.
+- ~~The sheet's numbers fit only a much lower floor that the design never chose.~~ The sheet's numbers fit a much lower floor that the design did choose, in E-084 R4 (a 11.9 kPa oxygen partial pressure, C-354 [CL]), but never wrote on D-611. See the addendum.
 - Restating the table needs Christopher to choose a floor for escape planning. Options are below.
 
 ## Plain-language summary
 
 - **The question.** D-611 says how long a leak takes to bring a room down to the "low-oxygen floor". It never says what that floor is.
-- **Where the numbers came from.** E-074 put in the 25 mm and 100 mm rows with no recorded working. E-081 added the 10 mm row by scaling them. So the whole table is one unchecked number, scaled.
+- **Where the numbers came from.** E-074 put in the 25 mm and 100 mm rows with no recorded working. E-081 added the 10 mm row by scaling them. ~~So the whole table is one unchecked number, scaled.~~ E-084 R4 later checked them on a stated floor (see the addendum).
 - **What I measured with.** A standard leak model, set before running:
   - gas escaping at the speed of sound through a hole;
   - two cases, slow leaks where the walls keep the air warm and fast leaks where they do not;
@@ -83,6 +83,24 @@ Design levers that help under any floor:
 - Model numbers, and the claim that the table is not supported on 127 mmHg: level 4, independently re-derived.
 - Which floor to use: a design decision, not a finding.
 - No level is called validated.
+
+## Addendum (2026-12-05, after the report): E-084 R4 had a floor [CL]
+
+**How it was found.** Christopher asked for recommendations built from the question ledger. Questions Q-0507, Q-1792 and Q-2466 pointed to E-084 R4, which E-299's search missed: I searched only E-074, E-079 and E-081. This is a miss in my search, reported as found.
+
+**What E-084 R4 used.**
+- The floor is an oxygen partial pressure of 11.9 kPa, "planning impairment threshold from C-354 [CL]". At 34% O2 that is 35.0 kPa total, about 73 mmHg inspired.
+- Same model family: choked flow, isothermal and adiabatic bounds.
+- Pass rule: at least 24.0 min.
+- On that floor, holes up to 25 mm in modules and up to 10 mm in a spine segment pass. A 10 mm spine hole takes about 30 to 40 min, consistent with the sheet's "about 34".
+- 35.0 kPa lies inside E-299's R1 band (33.7 to 46.9 kPa). So the sheet's numbers are explained, not unexplained.
+
+**Why it still matters.** C-354 is the oxygen partial pressure of breathing plain air at 56.5 kPa: about 11.9 kPa, about 4,500 m. D-610 rejects plain-air escape sets for exactly that reason: air "gives an inspired O2 of 79.1 mmHg, about the 4,600 m altitude level". So the floor under the time-to-floor table is one the design itself calls unusable for escaping crew. The floor is a Claude planning choice that no human has approved, and it is not written on D-611.
+
+**What changes in this report.**
+- "Basis missing" becomes "basis exists in E-084 R4 but is not on the sheet, and is inconsistent with D-610".
+- The verdict that the table is not supported on the 127 mmHg floor stands.
+- R1 to R3 and all numbers stand.
 
 ## Files
 
