@@ -2,7 +2,7 @@
 
 **AI safety gate not yet passed; human review required (DR-25).** This is a concept, not for construction. Nothing in this archive has been tested on hardware: every result is a desk result, analytically addressed and physically unverified.
 
-This guide describes the archived copy of the Feeding Potential Futures repository deposited on Zenodo. It explains what the record holds, how it is organised, how to check that nothing has changed, and how far a reader can rerun the work from the archive alone. Written by Claude [CL] for Christopher Blake Head, 2026-12-06 (E-309).
+This guide describes the archived copy of the Feeding Potential Futures repository deposited on Zenodo. It explains what the record holds, how it is organised, how to check that nothing has changed, and how far a reader can rerun the work from the archive alone. Written by Claude [CL] for Christopher Blake Head, 2026-12-06 (E-309); counts updated for the first deposit, release 2026-12-06-RevEG-E-311.
 
 ## 1. What this is
 
@@ -12,8 +12,8 @@ The archive is the whole public repository at one release. It contains:
 
 - the public website as static pages (`site/`);
 - a 53-sheet drawing package (Rev EG) and every superseded package;
-- 309 numbered experiment records (E-001 to E-309; E-309 is this archive's own record), each reported pass, fail or partial;
-- 98 decision records (DR-01 to DR-98) and 343 open items (OI-1 to OI-343);
+- ~~309 numbered experiment records (E-001 to E-309; E-309 is this archive's own record), each reported pass, fail or partial;~~ 311 numbered experiment records (E-001 to E-311; E-309 is this archive's own record), each reported pass, fail, partial or census;
+- ~~98 decision records (DR-01 to DR-98) and 343 open items (OI-1 to OI-343);~~ 99 decision records (DR-01 to DR-99) and 403 catalogued open items (OI-1 to OI-403);
 - a question ledger of 3,155 validation questions, each answered Yes, No or N/A with its evidence, a named fix for every No, and a blind AI review of every answer;
 - the evidence folders, scripts, frozen inputs and hash files kept for the later experiments;
 - external review registers (R-01 to R-08), test procedures, and the scope statement.
