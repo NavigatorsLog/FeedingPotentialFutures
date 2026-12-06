@@ -5,7 +5,7 @@ Writes <site_dir>/assets/data/questions.json and <site_dir>/files/question_ledge
 
 Only the questions, the current answers and their review status leave the ledger. Planted decoy answers, review keys,
 verdict files and packets are never read here. Run it on every release, after check_ledger.py.
-AI safety gate not passed; human review required (DR-25)."""
+AI safety gate not yet passed; human review required (DR-25)."""
 import collections, csv, datetime, glob, json, os, sys
 
 proj, site = sys.argv[1], sys.argv[2]
@@ -78,7 +78,7 @@ data = {"release": release, "exported": datetime.date.today().isoformat(), "chec
 os.makedirs(os.path.join(site, "assets/data"), exist_ok=True); os.makedirs(os.path.join(site, "files"), exist_ok=True)
 json.dump(data, open(os.path.join(site, "assets/data/questions.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 with open(os.path.join(site, "files/question_ledger_questions_and_answers.csv"), "w", newline="", encoding="utf-8") as f:
-    w = csv.writer(f); w.writerow(["# AI safety gate not passed; human review required (DR-25). Release " + str(release) + ". Answers by Claude; reviews by independent AI reviewers only."])
+    w = csv.writer(f); w.writerow(["# AI safety gate not yet passed; human review required (DR-25). Release " + str(release) + ". Answers by Claude; reviews by independent AI reviewers only."])
     w.writerow(["id", "question", "source", "context", "answer", "basis", "codes", "fix", "maturity", "reopen_if", "evidence", "blind_review_packet", "releases_on_record", "added_from"])
     for r in rows:
         w.writerow([r["id"], r["q"], r["src"], r["h"], r.get("a", ""), r.get("b", ""), " ".join(r.get("c", [])), r.get("f", ""), r.get("m", ""), r.get("r", ""),

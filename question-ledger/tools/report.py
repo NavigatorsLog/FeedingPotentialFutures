@@ -12,7 +12,7 @@ facts = json.load(open(f"{P}/facts.json"))["facts"]
 frows = "".join(f"<tr><td>{f['id']}</td><td>{html.escape(f['statement'])}</td><td>{'holds' if S['facts'].get(f['id']) else 'NO LONGER HOLDS'}</td></tr>" for f in facts)
 page = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>Question ledger status</title><style>body{{font-family:sans-serif;max-width:1000px;margin:2em auto;line-height:1.5}}table{{border-collapse:collapse}}td,th{{border:1px solid #999;padding:4px 8px;vertical-align:top}}</style></head><body>
 <h1>Question ledger: every question, every release</h1>
-<p>Release {S['release']}. AI safety gate not passed; human review required (DR-25).</p>
+<p>Release {S['release']}. AI safety gate not yet passed; human review required (DR-25).</p>
 <p><b>{S['answered']} of {S['questions']}</b> questions answered for this release ({S['by_answer'].get('Yes',0)} Yes, {S['by_answer'].get('No',0)} No, {S['by_answer'].get('N/A',0)} not applicable). <b>{S['passing']}</b> pass every rule including an independent review. Verdict: <b>{S['verdict']}</b>. The check fails until every question is answered and reviewed; that is intended.</p>
 <p>Independent review so far (AI reviewer, blind): {agr} agreed, {dis} disagreed and were re-answered; planted wrong answers caught {dec_c} of {dec_n}. The checker's own planted decoys caught: {S['decoys']['caught']} of {S['decoys']['n']}.</p>
 <h2>What still fails</h2><table><tr><th>Rule</th><th>Answers</th></tr>{rows}</table>

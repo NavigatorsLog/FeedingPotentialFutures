@@ -11,7 +11,7 @@ What it does:
 
 A new question makes the ledger check fail (L1: not answered) until it is answered for the current release and has passed
 blind review. That is intended: the list grows only with questions that get answered.
-AI safety gate not passed; human review required (DR-25)."""
+AI safety gate not yet passed; human review required (DR-25)."""
 import argparse, datetime, json, re
 
 STOP = set("the a an of to and or is are be does do can was were for in on by with that this it its as at from which what whether any all each every than there their have has been not no".split())
