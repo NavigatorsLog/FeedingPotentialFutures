@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="index,follow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-306</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not yet passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-306 report: stock pressure cookers at cabin pressure (DR-96, OI-336 option A), Rev EG</h1>
+<p>AI safety gate not yet passed; human review required (DR-25). Written by Claude [CL], 2026-12-05. Preregistration hashed before any result was read (prereg_E306.md 58b9bdbc). The boiling-point script ran once before the preregistration was written; its output was not opened until the hashes were recorded (disclosed in the preregistration).</p>
+<p><strong>Verdict: PARTIAL.</strong> Five of eight preregistered rules passed. One failed on the physics (C2). Two failed because the evaluation script itself was badly written (R3, R5), and one failed as a knock-on from C2 (R2). The decoy behaved as it should. Rev EG is issued (53 sheets) and the drawing checker is clean.</p>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>The decision (DR-96, yours, from my OI-336 recommendation).</strong> The galley uses ordinary stock pressure cookers. A stock cooker holds its pressure relative to the room, so in the 56.5 kPa cabin it cooks at about 106 degC, not the 115 degC that D-510 assumed. Expect longer cooking times; the timed cooking trial (HOLD 123) measures them.</li>
+<li><strong>Bean safety rule.</strong> Beans must reach at least 100 degC for 10 minutes. FDA's Bad Bug Book says the bean toxin is destroyed when boiled for 10 minutes, and that heating to only 80 degC can make it about five times more toxic. Open water here boils at 84.5 degC, so beans are always pressure-cooked.</li>
+<li><strong>New buying rule.</strong> A stock cooker has to be rated at least 46 kPa gauge to reach 100 degC in this cabin. Some low-pressure electric cookers are rated about 40 kPa and would only reach about 98.6 degC, so that rule now sits on D-512. The rating of the reference unit (KRD EPC15A) is not confirmed.</li>
+<li><strong>What failed, honestly.</strong> One of my two methods put the minimum rating at 45.4 kPa, outside the band I set in advance (44.8 plus or minus 0.5), so C2 failed and I rounded the rule up to 46 kPa. Two other checks failed because of mistakes in my own evaluation script; disclosed checks run afterwards show the drawings themselves are right.</li>
+</ul>
+<h2>Instrument</h2>
+<p>e306_cooker.py computes the boiling temperature of water at a given absolute pressure by two independent methods: the IAPWS-IF97 saturation line and the Antoine equation (Dortmund constants, with separate sets below and above 100 degC). Calibration against known points: sea level 99.97 and 100.00 degC; the 56.5 kPa cabin 84.39 and 84.46 degC (the project's figure is 84.5 degC).</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Absolute pressure (kPa)</th>
+<th>IAPWS-IF97 (degC)</th>
+<th>Antoine (degC)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sea level</td>
+<td>101.3</td>
+<td>99.97</td>
+<td>100.00</td>
+</tr>
+<tr>
+<td>Cabin</td>
+<td>56.5</td>
+<td>84.39</td>
+<td>84.46</td>
+</tr>
+<tr>
+<td>Stock cooker, 70 kPa gauge</td>
+<td>126.5</td>
+<td>106.31</td>
+<td>106.27</td>
+</tr>
+<tr>
+<td>Low-pressure cooker, 40 kPa gauge</td>
+<td>96.5</td>
+<td>98.61</td>
+<td>98.64</td>
+</tr>
+<tr>
+<td>~~D-510 basis, 170 kPa absolute~~</td>
+<td>170.0</td>
+<td>115.15</td>
+<td>115.21</td>
+</tr>
+<tr>
+<td>Minimum gauge rating for 100 degC</td>
+<td></td>
+<td>44.92 kPa</td>
+<td>45.39 kPa</td>
+</tr>
+</tbody>
+</table>
+<h2>Rules</h2>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C0 calibration</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>C1 stock cooker at 70 kPa gauge reaches 105.5 to 107.0 degC, methods within 0.3</td>
+<td>PASS (106.31, 106.27)</td>
+</tr>
+<tr>
+<td>C2 minimum rating 44.8 +-0.5 kPa gauge by both methods</td>
+<td><strong>FAIL</strong> (Antoine 45.39). The two Antoine constant sets meet at 100 degC and give pressures 0.55 kPa apart there, so the result depends on which set is used. Action [CL]: take the higher value and round up, so the rule is "at least 46 kPa gauge".</td>
+</tr>
+<tr>
+<td>R1 D-510 states stock cookers near 106 degC and the bean rule; no "170 kPa" on D-510 or D-512</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>R2 D-512 states "45 kPa" gauge minimum and DR-96</td>
+<td><strong>FAIL as written</strong> (the drawing says 46 kPa, after C2). Disclosed check A3: 46 kPa and DR-96 are on D-512, PASS.</td>
+</tr>
+<tr>
+<td>R3 control: only D-001, D-006, D-510, D-512 change text</td>
+<td><strong>FAIL as written</strong>: my script compared whole pages, and every title block changes "REV EF" to "REV EG". Disclosed check A1, with the revision code masked: exactly D-001, D-006, D-510 and D-512 changed, PASS.</td>
+</tr>
+<tr>
+<td>R4 drawing checker clean</td>
+<td>PASS, after one disclosed checker amendment: the checker collected revision codes only from D-001 and D-004, so a standalone "EE" on D-006 was flagged (D12). D-006 has continued the revision history since Rev EE (OI-340), so it was added to that list.</td>
+</tr>
+<tr>
+<td>R5 53 sheets</td>
+<td><strong>FAIL as written</strong>: my script counted 54 sheet files, including D-450 (hatch detail), which is not a package sheet. Disclosed check A2: the merged package has 53 pages, PASS.</td>
+</tr>
+<tr>
+<td>Decoy: plant "170 kPa absolute" on D-510; R1 must fail</td>
+<td>Behaved as intended: R1 FAIL on the decoy.</td>
+</tr>
+</tbody>
+</table>
+<h2>What changed on the drawings</h2>
+<ul>
+<li>D-510 note 2: ~~"cook in PC-C1-1 and PC-C1-2 held at 170 kPa absolute, never just simmered"~~ now reads "cook in stock cookers PC-C1-1 and PC-C1-2, which hold their rating above the cabin, so food reaches about 106 degC (DR-96). Beans: at least 100 degC for 10 min, never just simmered."</li>
+<li>D-512: a new line under the equipment list gives the 46 kPa gauge buying rule and the 70 kPa gauge reference.</li>
+<li>D-006: revision row EG.</li>
+<li>Elsewhere, ~~170 kPa absolute~~ is struck and restated on the drawings page, the recipe process book v1.1 (equipment settings) and test procedures v7 (cooking steps). The E-148 food process model's cooker settings field is kept as published and superseded by DR-96.</li>
+</ul>
+<h2>Ledger</h2>
+<ul>
+<li>Q-1548 (commercial against custom parts): still No. The pressure cooker is the first part compared stock against custom (E-306), and no other part has been compared. Fix ~~OI-288~~ OI-294: blind reviewer opus in packet P153 pointed out that comparing commercial and custom parts is procurement work (OI-294), not a feasibility gate (OI-288); re-answered and sent to packet P154.</li>
+<li>Q-3086 (food toxins): still No. The bean lectin rule is added to the food toxins already covered; microbial hazards, allergens and storage losses stay open (OI-293).</li>
+</ul>
+<h2>Maturity</h2>
+<p>This is a decision put on the drawings, not a finding. Cooking times at about 106 degC, the reference cooker's actual rating and the bean rule in practice are all physically unverified (HOLD 123, OI-249).</p>
+<h2>Files</h2>
+<p>prereg_E306.md, e306_cooker.py, results_E306.json, eval_e306.py, eval_real.txt, eval_decoy.txt, posthoc_E306.py, posthoc_E306.txt, checker/check_e306d.py (amended), checker/registry_e306.json, checker/chk_revEG.json, FROZEN_HASHES_E306.txt.</p>
+<p>Source: FDA, Bad Bug Book, 2nd ed., Phytohaemagglutinin (kidney bean lectin).</p></body></html>
