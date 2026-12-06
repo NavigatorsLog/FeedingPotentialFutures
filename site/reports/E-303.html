@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="index,follow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-303</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not yet passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-303 report: revision history continued on D-006 (OI-340) and the low-oxygen trip basis (OI-339), Rev EE</h1>
+<p>AI safety gate not yet passed; human review required (DR-25). Written by Claude [CL], 2026-12-05. Preregistration hashed before the set-point run and the build (prereg_E303.md 6ae00dd1; e303_setpoints.py ac008d8a). eval_e303.py was written and hashed after the build but before its output was read.</p>
+<p><strong>Verdict: PASS, with one disclosed deviation.</strong>
+- The revision-order check (A1) failed as frozen because of two text-extraction artifacts: the layout text merged the BO and BP rows, and the "fl" ligature in "floor" hid the EC row.
+- A disclosed post-hoc check by word position finds all 132 revisions exactly once.
+- Every other rule passed. Rev EE is issued, now 53 sheets.</p>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>The revision history had run out of room.</strong> I added a continuation sheet, D-006, in the same format, as E-118 did when D-001 filled up. Every revision is still listed, none removed, nothing shrunk below the 6 pt minimum. D-004 keeps the first 131 (through Rev ED); D-006 starts at Rev EE and has room for about 130 more.</li>
+<li><strong>The low-oxygen trips now have a basis that holds together.</strong></li>
+<li>D-612 used to give their limit as 127 mmHg while the trips sat below it, which broke the sheet's own rule.</li>
+<li>Following DR-93, 127 mmHg is the point to act, so the alarms sit there, as close as a sensor error allows. 100 mmHg is the escape floor, so that is the limit the trips protect.</li>
+<li>Every trip is far above it: 33.1 to 33.2% against 26.5%.</li>
+<li><strong>A small safety gain from DR-94.</strong> Because meals no longer pull the commons below 33.7%, its low-O2 alarm and trip move up from 33.4/32.9% to 33.6/33.1%, the same as the growth rooms, so the commons now warns earlier. The rule was first checked against the growth room and spine, where it reproduced their existing settings exactly.</li>
+<li><strong>Your call (recommendation, not drawn).</strong> Should the low-oxygen alarm also mean "EAN36 on and leave", as the pressure-fall alarm does under DR-93? I recommend yes [CL]. Both alarms sit at about 127 mmHg, the point DR-93 says crew act, so one rule for both is simpler to learn and harder to get wrong (Q-1484 asks for unambiguous alarm meanings). The cost: more false-alarm set use, because these alarms sit one sensor error below normal running.</li>
+</ul>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1 every revision exactly once across D-004 and D-006</td>
+<td>FAIL as frozen (layout-text artifacts at BO/BP and EC); PASS on the disclosed post-hoc position check (132 of 132)</td>
+</tr>
+<tr>
+<td>A2 D-001 index lists D-006</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>A3 checker and frame check, 53 sheets</td>
+<td>PASS on the second build; the first build failed D12 once (a revision code inside D-006's heading), reworded</td>
+</tr>
+<tr>
+<td>Control: rule reproduces growth room 33.6/33.1 and spine 33.7/33.2</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>B1 commons alarm 33.6%, trip 33.1%</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>B2 every low-O2 trip minus one error above 26.54%</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>B3 limit column names the escape floor; note 1 says so; old "PIO2 127 mmHg (33.7%)" gone</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>R3 only D-001, D-004, D-006 and D-612 change (control)</td>
+<td>PASS: 49 other sheets equal Rev ED</td>
+</tr>
+<tr>
+<td>R5 53 pages</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<h2>Maturity</h2>
+<ul>
+<li>Arithmetic: level 3.</li>
+<li>The basis follows DR-93. The alarm-action rule is a recommendation awaiting Christopher.</li>
+</ul>
+<h2>Files</h2>
+<ul>
+<li><strong>Preregistration and set points:</strong> prereg_E303.md, e303_setpoints.py, e303_setpoints.json.</li>
+<li><strong>Evaluation:</strong> eval_e303.py, eval_e303.json, posthoc_A1_e303.py, posthoc_A1_e303.json.</li>
+<li><strong>Checker:</strong> checker/.</li>
+<li><strong>Hashes:</strong> FROZEN_HASHES_E303.txt.</li>
+<li><strong>Generator:</strong> draw_ee.py, d612_section_ee.py.</li>
+<li><strong>Package:</strong> Mars_to_Table_Drawing_Package_Inc2_RevEE.pdf.</li>
+</ul></body></html>

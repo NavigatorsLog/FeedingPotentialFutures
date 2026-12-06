@@ -1,0 +1,358 @@
+{
+ "packet": "P147",
+ "release": "2026-12-05-RevEE-E-303",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-0525",
+   "question": "Are sensors and actuators assigned measurable performance requirements?",
+   "context": [
+    "SECTION 9 — ELECTRICAL POWER, CONTROL AND INSTRUMENTATION"
+   ],
+   "answer": "No",
+   "basis": "Some sensors have set points: the growth-room O2 trip is at 35.0% with paramagnetic analyzers at 0.1 point (D-612, DR-75). Sensors and actuators do not have performance requirements as a set. [Corrected after blind review P115: the earlier basis quoted the superseded 35.5 to 36.5% trip.]",
+   "evidence": [
+    "D-612",
+    "DR-75"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-292",
+   "evidence_text": {
+    "D-612": "Sheet D-612 Alarm and trip set points: paramagnetic, 0.1 point / up to 34.7% / 34.8% / 35.0%: lights off (SF-01) / 36% (materials, DR-26) / paramagnetic, 0.1 point / down to 33.7% (night) / 33.6% / 33.1%: CO2 supply shut (SF-46) / escape floor 100 mmHg (26.5%, DR-93) / paramagnetic, 0.1 point / down to 33.7% (meals, 670 m3/h) / 33.6% / 33.1%: SF-46 / escape floor 100 mmHg (26.5%, DR-93) / paramagnetic, 0.1 point / down to 33.8% / 33.7% / 33.2%: SF-46 / escape floor 100 mmHg (26.5%, DR-93) / infrared, 30 ppm + 3% / up to 1,500 ppm / 2.00 mmHg / 2.50 mmHg: supply shut (SF-02) / 3 mmHg 1 h (crew) / infrared, 30 ppm + 3% / up to 3,883 ppm (meals, 670 m3/h) / 2.35 mmHg / 2.85 mmHg: SF-45 / 3 mmHg [...]",
+    "DR-75": "Decision: AI safety gate not passed; human review required (DR-25). Basis: E-192. Decided by Christopher Blake Head on 2026-11-28 (chose the recommended option). Options drafted by Claude [CL]. Plain-language summary: as first drawn, growth-room O2 could run up to 35.2% in normal operation, past the 35.0% lights-off trip. Paramagnetic analyzers (0.1 point) and doubled room exchange air (29 to 52 m3/h) keep rooms at most 34.7%, alarm 34.8%, trip unchanged at 35.0%. Options: paramagnetic with doubled air (chosen); electrochemical cells with five times the air (trip moves to 35.4%)."
+   },
+   "named_fix_text": "OpenItems row: OI-292 | CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the-loop tests | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local",
+    "OI-284": "OI-284 REQUIREMENTS VERIFICATION MATRIX (question ledger): for every REQ, the design element that meets it, the analysis behind it, the verification method (test, analysis, inspection, demonstration), its current status, and whether it can be verified now; flag requirements not written in measurable",
+    "OI-276": "OI-276 MANUAL CHECKS WHEN SENSORS FAIL (R-05 F35): portable checks of O2, CO2, pressure and water quality; isolating bad water in one room without stopping the rest; procedure and kit Claude Open (R-05, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P147-001"
+  },
+  {
+   "qid": "Q-2369",
+   "question": "Can the refuge support the entire crew for its declared duration?",
+   "context": [
+    "R2. Multiple refuge-capable compartments",
+    "R3. Compartmentalized habitat with relocation capability",
+    "Adversarial questions"
+   ],
+   "answer": "No",
+   "basis": "C1 is the 15-person refuge with a CO2 kit for 15 (OI-166), but its duration for the whole crew is not shown and C1 as refuge is not assessed (G121).",
+   "evidence": [
+    "OI-166",
+    "G121"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-165",
+   "evidence_text": {
+    "OI-166": "OpenItems row: OI-166 | SAFETY WP3 Pressure, hatches, egress, breathing (11 groups) | Claude | Open; EAN36 escape gas done (E-073); residuals: vessel design pressure above relief lift, relief isolation valves locked open, D-700 still credits the second connector, 15-person queue and C1 refuge time | UPDATED 2026-11-25: E-084: MPEV-Gn-01 bore was too small for its claim (2.3 kPa at 0.20 m); 0.25 m drawn on Rev AF (C-375).",
+    "G121": "Master_validation_register_v2_1.csv: G121 | Hazard | Commons C1 used as refuge despite highest hazards | Critical | Register entry | no | no | Human reviewer | Controls drawn, blinded check, then human safety review (DR-25) | P1 | not assessed (Critical) | fixed by type / hazard_register_E079.csv: G121 | Commons C1 used as refuge despite highest hazards | Critical | Refuge compromised by C1 process hazards. | The 15-person refuge CO2 kit is in C1 with the bioreactor, thermal step and mill. | E074 | 1 | not assessed (Critical)"
+   },
+   "named_fix_text": "OpenItems row: OI-165 | SAFETY WP2 Safety layer and power (8 groups) | Claude | Open; integrity targets on D-610 (E-073); residuals: single K-HTR-Gn contactor, level 1 grading of some catastrophic-hazard functions, habitat O2 input as a common trip, items to carry into D-310 and D-600",
+   "closest_open_items": {
+    "OI-311": "OI-311 FIRE AND ESCAPE SCENARIOS (E-244): fire scenarios across every compartment, including places no crew member can reach; reignition; side effects of the water mist on people and life support and the water it needs under failure conditions; post-fire cleanup and recovery and keeping essential fu",
+    "OI-330": "OI-330 LIFE SUPPORT WITH AGRICULTURE SHUT DOWN (question ledger review, P123): test in the Earth twin that life-support equipment holds O2, CO2 and water for the crew with crop lights and the growth-room O2 collector off, for a stated period, with a pass rule written first; E-292 shows it in the Bio",
+    "OI-328": "OI-328 PRECURSOR GREENHOUSE (DR-93): show the greenhouse can run unattended for 90 to 132 days before crew arrival (planting cohorts, lighting and climate, nutrient and water, harvest into storage, fault handling, power); today only a 14-day no-entry test (DV-188) and tray-harvest automation (DV-189"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P147-002"
+  },
+  {
+   "qid": "Q-1434",
+   "question": "Are sensor errors and calibration drift considered?",
+   "context": [
+    "SECTION 10 — ELECTRICAL, POWER, AND CONTROL SYSTEMS"
+   ],
+   "answer": "No",
+   "basis": "Sensor error is set per alarm and trip on D-612, and P7 tests trips within one sensor error; drift is not considered.",
+   "evidence": [
+    "D-612"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-286",
+   "evidence_text": {
+    "D-612": "Sheet D-612 Alarm and trip set points: paramagnetic, 0.1 point / up to 34.7% / 34.8% / 35.0%: lights off (SF-01) / 36% (materials, DR-26) / paramagnetic, 0.1 point / down to 33.7% (night) / 33.6% / 33.1%: CO2 supply shut (SF-46) / escape floor 100 mmHg (26.5%, DR-93) / paramagnetic, 0.1 point / down to 33.7% (meals, 670 m3/h) / 33.6% / 33.1%: SF-46 / escape floor 100 mmHg (26.5%, DR-93) / paramagnetic, 0.1 point / down to 33.8% / 33.7% / 33.2%: SF-46 / escape floor 100 mmHg (26.5%, DR-93) / infrared, 30 ppm + 3% / up to 1,500 ppm / 2.00 mmHg / 2.50 mmHg: supply shut (SF-02) / 3 mmHg 1 h (crew) / infrared, 30 ppm + 3% / up to 3,883 ppm (meals, 670 m3/h) / 2.35 mmHg / 2.85 mmHg: SF-45 / 3 mmHg [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-286 | TEST STAFF AND CALIBRATION (question ledger): name the qualifications for each test's operators and witnesses, and the calibration and accuracy each instrument needs, in the test procedures (with OI-268) | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-339": "OI-339 D-612 LOW-OXYGEN TRIP BASIS (E-301 side observation, Claude [CL]): the low-O2 trips (growth room 33.1%, commons 32.9%, spine 33.2%) sit below the limit printed in their own row (127 mmHg, 33.7%), against note 1 (a trip plus one sensor error stays within its limit). State which floor the low-O",
+    "OI-292": "OI-292 CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the",
+    "OI-295": "OI-295 HUMAN FACTORS AND OPERATIONS (question ledger review, 2026-12-01): crew skills and training for each role (REQ-001), fatigue and shift effects, a human-error analysis beyond the crew-error hazard groups, displays, alarms and controls, written operating, maintenance and repair procedures, emer"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P147-003"
+  },
+  {
+   "qid": "Q-1488",
+   "question": "Can an operator identify an unsafe state?",
+   "context": [
+    "SECTION 13 — HUMAN FACTORS AND OPERATIONS"
+   ],
+   "answer": "No",
+   "basis": "Alarms and trips for O2, CO2, temperature, smoke and pressure are listed (D-612); the operator's ability to identify an unsafe state is not evaluated.",
+   "evidence": [
+    "D-612"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-295",
+   "evidence_text": {
+    "D-612": "Sheet D-612 Alarm and trip set points: paramagnetic, 0.1 point / up to 34.7% / 34.8% / 35.0%: lights off (SF-01) / 36% (materials, DR-26) / paramagnetic, 0.1 point / down to 33.7% (night) / 33.6% / 33.1%: CO2 supply shut (SF-46) / escape floor 100 mmHg (26.5%, DR-93) / paramagnetic, 0.1 point / down to 33.7% (meals, 670 m3/h) / 33.6% / 33.1%: SF-46 / escape floor 100 mmHg (26.5%, DR-93) / paramagnetic, 0.1 point / down to 33.8% / 33.7% / 33.2%: SF-46 / escape floor 100 mmHg (26.5%, DR-93) / infrared, 30 ppm + 3% / up to 1,500 ppm / 2.00 mmHg / 2.50 mmHg: supply shut (SF-02) / 3 mmHg 1 h (crew) / infrared, 30 ppm + 3% / up to 3,883 ppm (meals, 670 m3/h) / 2.35 mmHg / 2.85 mmHg: SF-45 / 3 mmHg [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-295 | HUMAN FACTORS AND OPERATIONS (question ledger review, 2026-12-01): crew skills and training for each role (REQ-001), fatigue and shift effects, a human-error analysis beyond the crew-error hazard groups, displays, alarms and controls, written operating, maintenance and repair procedures, emergency task workload, safety of manual workarounds (S8 hand mode, hand harvest), and a crew-time rerun on the P10 crops (E-030 and E-033 are P7) | Claude | Open (question ledger, 2026- [...]",
+   "closest_open_items": {
+    "OI-329": "OI-329 RESPONSIBLE STATE (question ledger review, P126): identify the responsible State, and the launching State(s), for each proposed space activity (precursor greenhouse, crew stay, cargo), as the Outer Space Treaty Article VI requires; not covered by the standards register (OI-287) or the engagem",
+    "OI-339": "OI-339 D-612 LOW-OXYGEN TRIP BASIS (E-301 side observation, Claude [CL]): the low-O2 trips (growth room 33.1%, commons 32.9%, spine 33.2%) sit below the limit printed in their own row (127 mmHg, 33.7%), against note 1 (a trip plus one sensor error stays within its limit). State which floor the low-O",
+    "OI-292": "OI-292 CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P147-004"
+  },
+  {
+   "qid": "Q-1803",
+   "question": "Are sensor drift and calibration uncertainty included?",
+   "context": [
+    "Feeding Potential Futures — Complete Iterations 50–68 Export.txt",
+    "Required investigation",
+    "Challenge questions"
+   ],
+   "answer": "No",
+   "basis": "Sensor error is set for alarms and trips (D-612) and P7 checks trips within it; drift and calibration uncertainty are not included.",
+   "evidence": [
+    "D-612"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-286",
+   "evidence_text": {
+    "D-612": "Sheet D-612 Alarm and trip set points: paramagnetic, 0.1 point / up to 34.7% / 34.8% / 35.0%: lights off (SF-01) / 36% (materials, DR-26) / paramagnetic, 0.1 point / down to 33.7% (night) / 33.6% / 33.1%: CO2 supply shut (SF-46) / escape floor 100 mmHg (26.5%, DR-93) / paramagnetic, 0.1 point / down to 33.7% (meals, 670 m3/h) / 33.6% / 33.1%: SF-46 / escape floor 100 mmHg (26.5%, DR-93) / paramagnetic, 0.1 point / down to 33.8% / 33.7% / 33.2%: SF-46 / escape floor 100 mmHg (26.5%, DR-93) / infrared, 30 ppm + 3% / up to 1,500 ppm / 2.00 mmHg / 2.50 mmHg: supply shut (SF-02) / 3 mmHg 1 h (crew) / infrared, 30 ppm + 3% / up to 3,883 ppm (meals, 670 m3/h) / 2.35 mmHg / 2.85 mmHg: SF-45 / 3 mmHg [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-286 | TEST STAFF AND CALIBRATION (question ledger): name the qualifications for each test's operators and witnesses, and the calibration and accuracy each instrument needs, in the test procedures (with OI-268) | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-339": "OI-339 D-612 LOW-OXYGEN TRIP BASIS (E-301 side observation, Claude [CL]): the low-O2 trips (growth room 33.1%, commons 32.9%, spine 33.2%) sit below the limit printed in their own row (127 mmHg, 33.7%), against note 1 (a trip plus one sensor error stays within its limit). State which floor the low-O",
+    "OI-292": "OI-292 CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the",
+    "OI-291": "OI-291 MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independen"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P147-005"
+  },
+  {
+   "qid": "Q-1433",
+   "question": "Are control-system inputs and outputs documented?",
+   "context": [
+    "SECTION 10 — ELECTRICAL, POWER, AND CONTROL SYSTEMS"
+   ],
+   "answer": "No",
+   "basis": "Alarm and trip signals are listed with their sensors, errors and limits (D-612); process control inputs and outputs are not.",
+   "evidence": [
+    "D-612"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-292",
+   "evidence_text": {
+    "D-612": "Sheet D-612 Alarm and trip set points: paramagnetic, 0.1 point / up to 34.7% / 34.8% / 35.0%: lights off (SF-01) / 36% (materials, DR-26) / paramagnetic, 0.1 point / down to 33.7% (night) / 33.6% / 33.1%: CO2 supply shut (SF-46) / escape floor 100 mmHg (26.5%, DR-93) / paramagnetic, 0.1 point / down to 33.7% (meals, 670 m3/h) / 33.6% / 33.1%: SF-46 / escape floor 100 mmHg (26.5%, DR-93) / paramagnetic, 0.1 point / down to 33.8% / 33.7% / 33.2%: SF-46 / escape floor 100 mmHg (26.5%, DR-93) / infrared, 30 ppm + 3% / up to 1,500 ppm / 2.00 mmHg / 2.50 mmHg: supply shut (SF-02) / 3 mmHg 1 h (crew) / infrared, 30 ppm + 3% / up to 3,883 ppm (meals, 670 m3/h) / 2.35 mmHg / 2.85 mmHg: SF-45 / 3 mmHg [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-292 | CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the-loop tests | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-314": "OI-314 DRAWING BUILD INPUTS (AQ-0003, after blind review P102): the drawing build writes its own inputs next to each revision (options such as M2T_INK, the label-nudge file, the value registry, script and data hashes, software versions), so any revision can be rebuilt exactly; Rev DZ's nudge file wa",
+    "OI-339": "OI-339 D-612 LOW-OXYGEN TRIP BASIS (E-301 side observation, Claude [CL]): the low-O2 trips (growth room 33.1%, commons 32.9%, spine 33.2%) sit below the limit printed in their own row (127 mmHg, 33.7%), against note 1 (a trip plus one sensor error stays within its limit). State which floor the low-O",
+    "OI-177": "OI-177 SAFETY (E-078, design-closable Catastrophic): habitat O2-high signal and surplus control drawn; dc wet-room shock and arc protection that trips (not alarm only); gas bank stand-off and fragment shield set (HOLD 59); cooking power interlock while a fire channel is bypassed; SF-35 crew-clear de"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P147-006"
+  },
+  {
+   "qid": "Q-1855",
+   "question": "Are important terms undefined?",
+   "context": [
+    "Assumption discovery register",
+    "19. Known unresolved decisions.",
+    "20. Explicit prohibitions on construction and occupancy."
+   ],
+   "answer": "Yes",
+   "basis": "Some still are. The glossary (glossary.html, E-293) defines every record prefix and abbreviation used on the site with its source, D-001 defines the drawing abbreviations, and every page's footer defines the maturity scale (1 Asserted to 5 Stress-tested, with no level called validated). The terms that separate kinds of evidence and closure (drawn, specified, calculated and tested safeguards; administrative, analytical and physical closure) are not yet defined in one place (OI-272). [Re-answered after blind review P141 found the earlier text predated the glossary.]",
+   "evidence": [
+    "D-001",
+    "E-293",
+    "site/glossary.html",
+    "OI-272"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-272",
+   "evidence_text": {
+    "D-001": "Sheet D-001 Drawing index, general notes and abbreviations: Drawing index, general notes and abbreviations / EE / Concept / Symbols, line types and tag formats / EE / Concept / Hold and open item register / EE / Concept / Revision history (complete) / EE / Concept / Hold register continued and open items / EE / Concept / Revision history (continued) / EE / Concept / System block diagram and interfaces / EE / Concept / Electrical one-line diagram and load schedule / EE / Concept / Essential buses ESB-01 and ESB-02 one-line / EE / Concept / Moon power one-line (fission, lunar south pole) / EE / Concept / Earth twin power one-line (Fresno area) / EE / Concept / Mars power one-line (fission, nor [...]",
+    "E-293": "Experiments row: E-293 | Glossary (OI-332): does one site page define every record prefix and abbreviation used twice or more on the site, each with a source, or exclude it with a reason? | prereg_E293.md (= GLOSS/rule_GLOSS.md 4c4f9f99); check_gloss.py e6567b9f; glossary_page.py e4139218; gloss_data.py b9d62d0c; d001_abbr.json 5168e52c (D-001 Rev EA table, verbatim) | Yes if a fresh scan leaves no token used 2+ times outside: defined with source, prefix with record location, or excluded with reason; controls C1 planted ZQXV, C2 TRL row removed must be flagged | Run 1 FAIL (15 tokens the hand pass skipped); run 2: 67 prefixes and 538 tokens all covered; 375 abbreviation entries, 67 prefixes, [...]",
+    "site/glossary.html": "File site/glossary.html (first lines): <!DOCTYPE html> <html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"> <meta name=\"robots\" content=\"index,follow\"> <title>Glossary · Feeding Potential Futures</title> <meta name=\"description\" content=\"Every record prefix and abbreviation on the Feeding Potential Futures site, with where each comes from.\"> <meta name=\"theme-color\" content=\"#05070c\"> <link rel=\"icon\" href=\"data:image/svg+xml,<svg viewBox='0 0 32 32' aria-hidden='true'><polygon points='16,2 28,9 28,23 16,30 4,23 4,9' fill='none' stroke='%23c9d1da' stroke-width='1.6'/><path d='M16,2 V30 M4,9 L28,23 M28,9 L4,23' stroke='%23c9d1da' stro [...]",
+    "OI-272": "OpenItems row: OI-272 | SEPARATE PUBLIC LADDERS (R-05 F17, F18, F40): desk maturity, human review and hardware test shown as three scales; closure types administrative, analytical, physical; drawn vs calculated vs tested safeguards; menu calculation vs supply vs palatability; reconsider the word validated | Claude | Open (R-05, 2026-12-01)"
+   },
+   "named_fix_text": "OpenItems row: OI-272 | SEPARATE PUBLIC LADDERS (R-05 F17, F18, F40): desk maturity, human review and hardware test shown as three scales; closure types administrative, analytical, physical; drawn vs calculated vs tested safeguards; menu calculation vs supply vs palatability; reconsider the word validated | Claude | Open (R-05, 2026-12-01)",
+   "closest_open_items": {
+    "OI-266": "OI-266 OCCUPANCY-HOLD REGISTER (R-05 F25): OH-01 to OH-06 each with required evidence, test, configuration, specialist discipline, independent reviewer, acceptance authority and closure record; rule: no software or AI result closes a hold Claude Open (R-05, 2026-12-01)",
+    "OI-318": "OI-318 EVIDENCE INDEX CONTENT HASHES (after blind review P105): 379 evidence IDs (drawing sheets, holds, public claims, hazard groups, occupancy holds) carry the placeholder 'present' instead of a hash of their content, so a change to one never makes the answers citing it STALE; hash each from its s",
+    "OI-284": "OI-284 REQUIREMENTS VERIFICATION MATRIX (question ledger): for every REQ, the design element that meets it, the analysis behind it, the verification method (test, analysis, inspection, demonstration), its current status, and whether it can be verified now; flag requirements not written in measurable"
+   },
+   "polarity": "On this question Yes means a problem exists or is not ruled out; No means it is ruled out.",
+   "item": "P147-007"
+  },
+  {
+   "qid": "Q-1561",
+   "question": "Are measurement errors quantified?",
+   "context": [
+    "SECTION 18 — UNCERTAINTY AND SENSITIVITY"
+   ],
+   "answer": "No",
+   "basis": "Some sensor errors are set: the growth-room O2 analyzers are paramagnetic at 0.1 point, and each alarm and trip allows for its sensor's error (D-612, DR-75, E-192). Measurement errors are not quantified generally, for example for the test instruments. [Corrected after blind review P114: the earlier basis cited a superseded 0.5-point error on D-610.]",
+   "evidence": [
+    "D-612",
+    "DR-75",
+    "E-192"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-286",
+   "evidence_text": {
+    "D-612": "Sheet D-612 Alarm and trip set points: paramagnetic, 0.1 point / up to 34.7% / 34.8% / 35.0%: lights off (SF-01) / 36% (materials, DR-26) / paramagnetic, 0.1 point / down to 33.7% (night) / 33.6% / 33.1%: CO2 supply shut (SF-46) / escape floor 100 mmHg (26.5%, DR-93) / paramagnetic, 0.1 point / down to 33.7% (meals, 670 m3/h) / 33.6% / 33.1%: SF-46 / escape floor 100 mmHg (26.5%, DR-93) / paramagnetic, 0.1 point / down to 33.8% / 33.7% / 33.2%: SF-46 / escape floor 100 mmHg (26.5%, DR-93) / infrared, 30 ppm + 3% / up to 1,500 ppm / 2.00 mmHg / 2.50 mmHg: supply shut (SF-02) / 3 mmHg 1 h (crew) / infrared, 30 ppm + 3% / up to 3,883 ppm (meals, 670 m3/h) / 2.35 mmHg / 2.85 mmHg: SF-45 / 3 mmHg [...]",
+    "DR-75": "Decision: AI safety gate not passed; human review required (DR-25). Basis: E-192. Decided by Christopher Blake Head on 2026-11-28 (chose the recommended option). Options drafted by Claude [CL]. Plain-language summary: as first drawn, growth-room O2 could run up to 35.2% in normal operation, past the 35.0% lights-off trip. Paramagnetic analyzers (0.1 point) and doubled room exchange air (29 to 52 m3/h) keep rooms at most 34.7%, alarm 34.8%, trip unchanged at 35.0%. Options: paramagnetic with doubled air (chosen); electrochemical cells with five times the air (trip moves to 35.4%).",
+    "E-192": "Experiments row: E-192 | Alarm and trip set points (HOLD 43) | prereg, inputs, script hashed in FROZEN_HASHES_E192.txt | Per signal: R1 alarm beyond normal running by one sensor error, R2 trip plus error within the limit, R3 trip and alarm one error apart, R4 room O2 normal max at most 35.0%. O2 options A (cells, E-166 air), B (paramagnetic, E-166 air), C (paramagnetic, doubled air), D (cells, 5x air). C1 growth CO2 as drawn must pass; D1 option A must fail; D2 commons trip at the crew limit must fail | A fails (room O2 to 35.2%, past the 35.0% trip); B fails R4; C passes (34.7 / 34.8 / 35.0%); D passes (trip to 35.4%). Growth CO2 passes; commons CO2 as drawn fails, set 2.35 / 2.85 mmHg; tem [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-286 | TEST STAFF AND CALIBRATION (question ledger): name the qualifications for each test's operators and witnesses, and the calibration and accuracy each instrument needs, in the test procedures (with OI-268) | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-339": "OI-339 D-612 LOW-OXYGEN TRIP BASIS (E-301 side observation, Claude [CL]): the low-O2 trips (growth room 33.1%, commons 32.9%, spine 33.2%) sit below the limit printed in their own row (127 mmHg, 33.7%), against note 1 (a trip plus one sensor error stays within its limit). State which floor the low-O",
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local",
+    "OI-295": "OI-295 HUMAN FACTORS AND OPERATIONS (question ledger review, 2026-12-01): crew skills and training for each role (REQ-001), fatigue and shift effects, a human-error analysis beyond the crew-error hazard groups, displays, alarms and controls, written operating, maintenance and repair procedures, emer"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P147-008"
+  },
+  {
+   "qid": "Q-2139",
+   "question": "W-008 Sensors drift Does the system incorrectly report recovery?",
+   "context": [
+    "D1. Processing failure scenarios",
+    "D2. Resource-accounting challenge",
+    "ID Scenario Failure question"
+   ],
+   "answer": "Yes",
+   "basis": "Not ruled out: sensor error is set for trips (D-612) but drift in the residue loop's measurements is not analysed.",
+   "evidence": [
+    "D-612"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-286",
+   "evidence_text": {
+    "D-612": "Sheet D-612 Alarm and trip set points: paramagnetic, 0.1 point / up to 34.7% / 34.8% / 35.0%: lights off (SF-01) / 36% (materials, DR-26) / paramagnetic, 0.1 point / down to 33.7% (night) / 33.6% / 33.1%: CO2 supply shut (SF-46) / escape floor 100 mmHg (26.5%, DR-93) / paramagnetic, 0.1 point / down to 33.7% (meals, 670 m3/h) / 33.6% / 33.1%: SF-46 / escape floor 100 mmHg (26.5%, DR-93) / paramagnetic, 0.1 point / down to 33.8% / 33.7% / 33.2%: SF-46 / escape floor 100 mmHg (26.5%, DR-93) / infrared, 30 ppm + 3% / up to 1,500 ppm / 2.00 mmHg / 2.50 mmHg: supply shut (SF-02) / 3 mmHg 1 h (crew) / infrared, 30 ppm + 3% / up to 3,883 ppm (meals, 670 m3/h) / 2.35 mmHg / 2.85 mmHg: SF-45 / 3 mmHg [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-286 | TEST STAFF AND CALIBRATION (question ledger): name the qualifications for each test's operators and witnesses, and the calibration and accuracy each instrument needs, in the test procedures (with OI-268) | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-292": "OI-292 CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the",
+    "OI-339": "OI-339 D-612 LOW-OXYGEN TRIP BASIS (E-301 side observation, Claude [CL]): the low-O2 trips (growth room 33.1%, commons 32.9%, spine 33.2%) sit below the limit printed in their own row (127 mmHg, 33.7%), against note 1 (a trip plus one sensor error stays within its limit). State which floor the low-O",
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local"
+   },
+   "polarity": "On this question Yes means a problem exists or is not ruled out; No means it is ruled out.",
+   "item": "P147-009"
+  },
+  {
+   "qid": "Q-1484",
+   "question": "Are alarm priorities and meanings unambiguous?",
+   "context": [
+    "SECTION 13 — HUMAN FACTORS AND OPERATIONS"
+   ],
+   "answer": "No",
+   "basis": "Alarm and trip set points are defined (E-192, D-612, DR-75), and one expected operator response is drawn (pressure fall: EAN36 on and leave, DR-93); priorities and expected operator responses in general are not.",
+   "evidence": [
+    "E-192",
+    "D-612",
+    "DR-93"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-295",
+   "evidence_text": {
+    "E-192": "Experiments row: E-192 | Alarm and trip set points (HOLD 43) | prereg, inputs, script hashed in FROZEN_HASHES_E192.txt | Per signal: R1 alarm beyond normal running by one sensor error, R2 trip plus error within the limit, R3 trip and alarm one error apart, R4 room O2 normal max at most 35.0%. O2 options A (cells, E-166 air), B (paramagnetic, E-166 air), C (paramagnetic, doubled air), D (cells, 5x air). C1 growth CO2 as drawn must pass; D1 option A must fail; D2 commons trip at the crew limit must fail | A fails (room O2 to 35.2%, past the 35.0% trip); B fails R4; C passes (34.7 / 34.8 / 35.0%); D passes (trip to 35.4%). Growth CO2 passes; commons CO2 as drawn fails, set 2.35 / 2.85 mmHg; tem [...]",
+    "D-612": "Sheet D-612 Alarm and trip set points: paramagnetic, 0.1 point / up to 34.7% / 34.8% / 35.0%: lights off (SF-01) / 36% (materials, DR-26) / paramagnetic, 0.1 point / down to 33.7% (night) / 33.6% / 33.1%: CO2 supply shut (SF-46) / escape floor 100 mmHg (26.5%, DR-93) / paramagnetic, 0.1 point / down to 33.7% (meals, 670 m3/h) / 33.6% / 33.1%: SF-46 / escape floor 100 mmHg (26.5%, DR-93) / paramagnetic, 0.1 point / down to 33.8% / 33.7% / 33.2%: SF-46 / escape floor 100 mmHg (26.5%, DR-93) / infrared, 30 ppm + 3% / up to 1,500 ppm / 2.00 mmHg / 2.50 mmHg: supply shut (SF-02) / 3 mmHg 1 h (crew) / infrared, 30 ppm + 3% / up to 3,883 ppm (meals, 670 m3/h) / 2.35 mmHg / 2.85 mmHg: SF-45 / 3 mmHg [...]",
+    "DR-93": "Decision: AI safety gate not passed; human review required (DR-25). Basis: R-07 SC-1, E-299 (time to the low-oxygen floor, independently re-derived), E-300 (Rev EC). Decided by Christopher Blake Head on 2026-12-05 (approved the recommended option; options and recommendation by Claude [CL]). Decision: at the 0.5 kPa pressure-fall alarm (inspired O2 about 127 mmHg, the NASA-STD-3001 mild-hypoxia lower limit) crew put on EAN36 escape sets and leave; unmasked crew must be out before inspired O2 falls to 100 mmHg (about 10,000 ft air), the floor for time-to-floor estimates. Retired: E-084 R4's floor of 11.9 kPa oxygen partial pressure (C-354), which equals breathing plain air in the cabin and whi [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-295 | HUMAN FACTORS AND OPERATIONS (question ledger review, 2026-12-01): crew skills and training for each role (REQ-001), fatigue and shift effects, a human-error analysis beyond the crew-error hazard groups, displays, alarms and controls, written operating, maintenance and repair procedures, emergency task workload, safety of manual workarounds (S8 hand mode, hand harvest), and a crew-time rerun on the P10 crops (E-030 and E-033 are P7) | Claude | Open (question ledger, 2026- [...]",
+   "closest_open_items": {
+    "OI-339": "OI-339 D-612 LOW-OXYGEN TRIP BASIS (E-301 side observation, Claude [CL]): the low-O2 trips (growth room 33.1%, commons 32.9%, spine 33.2%) sit below the limit printed in their own row (127 mmHg, 33.7%), against note 1 (a trip plus one sensor error stays within its limit). State which floor the low-O",
+    "OI-292": "OI-292 CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the",
+    "OI-268": "OI-268 TEST PROCEDURES v8 (R-05 F29): every procedure fixes lower and upper test conditions; every reported value traces to raw instrument output, calibrated instrument, run, time, operator and witness; typed summaries count as unverified; failed runs stay visible Claude Open (R-05, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P147-010"
+  },
+  {
+   "qid": "Q-1465",
+   "question": "Are safety margins justified?",
+   "context": [
+    "SECTION 12 — SAFETY ENGINEERING AND HAZARD CONTROL"
+   ],
+   "answer": "No",
+   "basis": "Some margins are justified against data: the growth-room O2 trip at 35.0% sits below the 36% material basis with paramagnetic analysers at 0.1 point (D-612, DR-75); others, such as the 30-day reserve margin (E-216 R1), are not justified. [Corrected after blind review P145: the earlier text quoted the superseded 0.5-point analyser error.]",
+   "evidence": [
+    "D-610",
+    "E-216",
+    "D-612",
+    "DR-75"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-291",
+   "evidence_text": {
+    "D-610": "Sheet D-610 Safety requirements, set points and interfaces: 79.1 / 94.4 / 26.9 / 23.0 / 1.12 / 0.96 / 79.1 / 94.4 / 53.8 / 45.9 / 2.24 / 1.91 / 135.6 / 161.8 / 53.8 / 45.9 / 2.24 / 1.91 / 150.7 / 179.8 / 53.8 / 45.9 / 2.24 / 1.91 / integrity level 2 equivalent / 0.001 to 0.01 / 6 months / integrity level 1 equivalent / 0.01 to 0.1 / 12 months / type test plus function test / not applicable / 12 months / Habitat O2 removal at least 0.1 kg/h, the hourly surplus with the DR-82 light schedule plus margin (E-204); the habitat sends an O2-high signal to SIS-01 (new input) that cuts crop lights in every module / SA-056 / Second connector enters a habitat volume separate from the main connector and  [...]",
+    "E-216": "Experiments row: E-216 | Moon and Mars load-shed tiers with the P10 crop load (DR-87, DR-88; OI-262 step 3) | prereg, e216_run.py (E-200 tier function unchanged) and every input hashed in FROZEN_HASHES_E216.txt | v8 rules: R1 one out, robots on, reserve at least 201.2 d; R2 one left reported against 171.2 d (DR-52 flight); R3 light above zero at the 10 kW peak; R4 full load fits with four units | Moon one out 84.0% paused, 80.8 to 82.9% robots on (was 90.0, 86.5 to 88.8); two out 48.8% (was 52.6); one left 13.5%, 157 d against 171.2 (was 15.2%, 166 d); Mars within 0.2 points. R1 (at least 702 d), R3, R4 pass; R2 covered by DR-52. K1 as frozen FAILED: my target was a superseded v6 table row ( [...]",
+    "D-612": "Sheet D-612 Alarm and trip set points: paramagnetic, 0.1 point / up to 34.7% / 34.8% / 35.0%: lights off (SF-01) / 36% (materials, DR-26) / paramagnetic, 0.1 point / down to 33.7% (night) / 33.6% / 33.1%: CO2 supply shut (SF-46) / escape floor 100 mmHg (26.5%, DR-93) / paramagnetic, 0.1 point / down to 33.7% (meals, 670 m3/h) / 33.6% / 33.1%: SF-46 / escape floor 100 mmHg (26.5%, DR-93) / paramagnetic, 0.1 point / down to 33.8% / 33.7% / 33.2%: SF-46 / escape floor 100 mmHg (26.5%, DR-93) / infrared, 30 ppm + 3% / up to 1,500 ppm / 2.00 mmHg / 2.50 mmHg: supply shut (SF-02) / 3 mmHg 1 h (crew) / infrared, 30 ppm + 3% / up to 3,883 ppm (meals, 670 m3/h) / 2.35 mmHg / 2.85 mmHg: SF-45 / 3 mmHg [...]",
+    "DR-75": "Decision: AI safety gate not passed; human review required (DR-25). Basis: E-192. Decided by Christopher Blake Head on 2026-11-28 (chose the recommended option). Options drafted by Claude [CL]. Plain-language summary: as first drawn, growth-room O2 could run up to 35.2% in normal operation, past the 35.0% lights-off trip. Paramagnetic analyzers (0.1 point) and doubled room exchange air (29 to 52 m3/h) keep rooms at most 34.7%, alarm 34.8%, trip unchanged at 35.0%. Options: paramagnetic with doubled air (chosen); electrochemical cells with five times the air (trip moves to 35.4%)."
+   },
+   "named_fix_text": "OpenItems row: OI-291 | MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independent method, and the reason to trust it for that decision | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local",
+    "OI-339": "OI-339 D-612 LOW-OXYGEN TRIP BASIS (E-301 side observation, Claude [CL]): the low-O2 trips (growth room 33.1%, commons 32.9%, spine 33.2%) sit below the limit printed in their own row (127 mmHg, 33.7%), against note 1 (a trip plus one sensor error stays within its limit). State which floor the low-O",
+    "OI-341": "OI-341 SCOPE STATEMENT (question ledger, P145 review of Q-0023): one written list of what the food system covers and what it does not (items by others such as habitat structure, medical care and transit dose; topics excluded), cross-referenced to the D-100 boundary and the interface register Claude "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P147-011"
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "packet": "P149",
+ "release": "2026-12-05-RevEE-E-303",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-1434",
+   "question": "Are sensor errors and calibration drift considered?",
+   "context": [
+    "SECTION 10 — ELECTRICAL, POWER, AND CONTROL SYSTEMS"
+   ],
+   "answer": "No",
+   "basis": "Sensor error is set per alarm and trip on D-612, and the written (not yet run) procedure P7 would test trips within one sensor error. Analyser drift is ranked as a desk result (E-066) and drifted sensors are a hazard group (G009), but drift monitoring and calibration intervals are not defined. [Reworded after blind reviews P147 and P148; fix OI-292.]",
+   "evidence": [
+    "D-612",
+    "E-066",
+    "G009"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-292",
+   "evidence_text": {
+    "D-612": "Sheet D-612 Alarm and trip set points: paramagnetic, 0.1 point / up to 34.7% / 34.8% / 35.0%: lights off (SF-01) / 36% (materials, DR-26) / paramagnetic, 0.1 point / down to 33.7% (night) / 33.6% / 33.1%: CO2 supply shut (SF-46) / escape floor 100 mmHg (26.5%, DR-93) / paramagnetic, 0.1 point / down to 33.7% (meals, 670 m3/h) / 33.6% / 33.1%: SF-46 / escape floor 100 mmHg (26.5%, DR-93) / paramagnetic, 0.1 point / down to 33.8% / 33.7% / 33.2%: SF-46 / escape floor 100 mmHg (26.5%, DR-93) / infrared, 30 ppm + 3% / up to 1,500 ppm / 2.00 mmHg / 2.50 mmHg: supply shut (SF-02) / 3 mmHg 1 h (crew) / infrared, 30 ppm + 3% / up to 3,883 ppm (meals, 670 m3/h) / 2.35 mmHg / 2.85 mmHg: SF-45 / 3 mmHg [...]",
+    "E-066": "Experiments row: E-066 | Life cycle, spares, replacement impact, crop-cycle effect and degradation map for Rev P (Christopher request 2026-11-24 09:04 PT); Lifecycle and Maintenance Plan v1; Component Register v1 | prereg, register_e066 (58 lines), sources, degradation map, e066_life.py (FROZEN_HASHES_E066.txt) | R1 completeness; R2 POS >= 0.95 for survival lines at a stated per-line level; R3 no single replacement stops a survival function; R4 maintenance fits crew slack (17.4 h nominal, 1.6 h conservative); R5 outage crop loss <= 0.35 points expected, <= 0.7 at p99; R6 L x C >= 12 has prevention and warning lead >= repair. Controls K1 seeded errors, K2 single-bus design, K3 zero spares; in [...]",
+    "G009": "Master_validation_register_v2_1.csv: G009 | Hazard | Single SIS sensors defeat safety functions | Critical | Register entry | no | no | Human reviewer | Controls drawn, blinded check, then human safety review (DR-25) | P1 | not assessed (Critical) | fixed by type / hazard_register_E079.csv: G009 | Single SIS sensors defeat safety functions | Critical | A safety trip (O2, CO2, smoke, pressure) fails to act when needed. | SIS-01 trips rely on single sensors without diagnostics, so one drifted or failed sensor is an unrevealed fault that defeats the function. | E072 E074 E076 E077 | 6 | not assessed (Critical)"
+   },
+   "named_fix_text": "OpenItems row: OI-292 | CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the-loop tests | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-339": "OI-339 D-612 LOW-OXYGEN TRIP BASIS (E-301 side observation, Claude [CL]): the low-O2 trips (growth room 33.1%, commons 32.9%, spine 33.2%) sit below the limit printed in their own row (127 mmHg, 33.7%), against note 1 (a trip plus one sensor error stays within its limit). State which floor the low-O",
+    "OI-286": "OI-286 TEST STAFF AND CALIBRATION (question ledger): name the qualifications for each test's operators and witnesses, and the calibration and accuracy each instrument needs, in the test procedures (with OI-268) Claude Open (question ledger, 2026-12-01)",
+    "OI-132": "OI-132 Inspection intervals inside warning leads; automate condition monitoring (vibration, flow, current, connector temperature, coil approach, line DP) so maintenance fits crew slack (19.4 h/wk otherwise) (E-066 review) Claude Open; PARTLY 2026-11-24 (E-067, Rev Q): condition monitoring sensors dr"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P149-001"
+  },
+  {
+   "qid": "Q-1981",
+   "question": "Which tests require actual materials and production equipment?",
+   "context": [
+    "D. A partial-scale prototype for selected high-risk subsystems.",
+    "E. A software and hardware-in-the-loop test environment.",
+    "F. A combination of physical testing, simulation and independent verification."
+   ],
+   "answer": "No",
+   "basis": "Read as: can the project answer this for the items it applies to? [CL] Tests needing production materials and equipment are not identified.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-160",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-160 | Galley burn and cut guarding, hot-surface limits and protective equipment (E-071) | Claude | Open",
+   "closest_open_items": {
+    "OI-300": "OI-300 WASTE BEYOND CROP RESIDUE (question ledger review, 2026-12-01): storage, containment and alternate disposal for waste other than crop residue (packaging, spent media and filters, galley waste, failed equipment), and a disposal strategy for failed equipment Claude Open (question ledger review,",
+    "OI-289": "OI-289 STRUCTURES AND MATERIALS BEYOND CONCEPT (question ledger): load cases (static, dynamic, impact, vibration, fatigue), buckling, joints and welds, safety factors, stress concentrations, corrosion and compatibility, material properties over the temperature and oxygen range, inspection and replac",
+    "OI-273": "OI-273 HUMAN PACKET: CODE AND QUALIFICATION PATHS (R-05 F26, F27): pressure vessels and Earth chamber (code, jurisdiction, materials, welds, fatigue, buckling, supports, inspection, proof test and stored energy, authority); 160 V dc electrical qualification; process-safety review of residue loop, me"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P149-002"
+  },
+  {
+   "qid": "Q-1803",
+   "question": "Are sensor drift and calibration uncertainty included?",
+   "context": [
+    "Feeding Potential Futures — Complete Iterations 50–68 Export.txt",
+    "Required investigation",
+    "Challenge questions"
+   ],
+   "answer": "No",
+   "basis": "Sensor error is set for alarms and trips (D-612). Analyser drift is ranked as a desk result (E-066) and drifted sensors are a hazard group (G009), but calibration uncertainty and drift monitoring are not included in the set points. [Reworded after blind reviews P147 and P148; fix OI-292.]",
+   "evidence": [
+    "D-612",
+    "E-066",
+    "G009"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-292",
+   "evidence_text": {
+    "D-612": "Sheet D-612 Alarm and trip set points: paramagnetic, 0.1 point / up to 34.7% / 34.8% / 35.0%: lights off (SF-01) / 36% (materials, DR-26) / paramagnetic, 0.1 point / down to 33.7% (night) / 33.6% / 33.1%: CO2 supply shut (SF-46) / escape floor 100 mmHg (26.5%, DR-93) / paramagnetic, 0.1 point / down to 33.7% (meals, 670 m3/h) / 33.6% / 33.1%: SF-46 / escape floor 100 mmHg (26.5%, DR-93) / paramagnetic, 0.1 point / down to 33.8% / 33.7% / 33.2%: SF-46 / escape floor 100 mmHg (26.5%, DR-93) / infrared, 30 ppm + 3% / up to 1,500 ppm / 2.00 mmHg / 2.50 mmHg: supply shut (SF-02) / 3 mmHg 1 h (crew) / infrared, 30 ppm + 3% / up to 3,883 ppm (meals, 670 m3/h) / 2.35 mmHg / 2.85 mmHg: SF-45 / 3 mmHg [...]",
+    "E-066": "Experiments row: E-066 | Life cycle, spares, replacement impact, crop-cycle effect and degradation map for Rev P (Christopher request 2026-11-24 09:04 PT); Lifecycle and Maintenance Plan v1; Component Register v1 | prereg, register_e066 (58 lines), sources, degradation map, e066_life.py (FROZEN_HASHES_E066.txt) | R1 completeness; R2 POS >= 0.95 for survival lines at a stated per-line level; R3 no single replacement stops a survival function; R4 maintenance fits crew slack (17.4 h nominal, 1.6 h conservative); R5 outage crop loss <= 0.35 points expected, <= 0.7 at p99; R6 L x C >= 12 has prevention and warning lead >= repair. Controls K1 seeded errors, K2 single-bus design, K3 zero spares; in [...]",
+    "G009": "Master_validation_register_v2_1.csv: G009 | Hazard | Single SIS sensors defeat safety functions | Critical | Register entry | no | no | Human reviewer | Controls drawn, blinded check, then human safety review (DR-25) | P1 | not assessed (Critical) | fixed by type / hazard_register_E079.csv: G009 | Single SIS sensors defeat safety functions | Critical | A safety trip (O2, CO2, smoke, pressure) fails to act when needed. | SIS-01 trips rely on single sensors without diagnostics, so one drifted or failed sensor is an unrevealed fault that defeats the function. | E072 E074 E076 E077 | 6 | not assessed (Critical)"
+   },
+   "named_fix_text": "OpenItems row: OI-292 | CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the-loop tests | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-286": "OI-286 TEST STAFF AND CALIBRATION (question ledger): name the qualifications for each test's operators and witnesses, and the calibration and accuracy each instrument needs, in the test procedures (with OI-268) Claude Open (question ledger, 2026-12-01)",
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local",
+    "OI-339": "OI-339 D-612 LOW-OXYGEN TRIP BASIS (E-301 side observation, Claude [CL]): the low-O2 trips (growth room 33.1%, commons 32.9%, spine 33.2%) sit below the limit printed in their own row (127 mmHg, 33.7%), against note 1 (a trip plus one sensor error stays within its limit). State which floor the low-O"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P149-003"
+  }
+ ]
+}
