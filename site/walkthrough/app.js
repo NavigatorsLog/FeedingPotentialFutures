@@ -2,12 +2,21 @@
 // Heights per part type are for viewing only [CL]; the drawing gives plan positions.
 import * as THREE from "three";
 import { OrbitControls } from "./vendor/OrbitControls.js";
-import D from "./data/module1.js";
+const MOD = new URLSearchParams(location.search).get("m") === "2" ? "2" : "1";
+const D = (await import(`./data/module${MOD}.js`)).default;
 
-const COLOR = { W: 0x1f4e79, NS: 0x1e8449, CD: 0x3a8fd0, SOL: 0x7b3f00, WW: 0x6c3483, PC: 0x333333 };
-const NAME = { W: "Water", NS: "Nutrient solution", CD: "Condensate", SOL: "Solids (residue, bran)", WW: "Waste water", PC: "Instrument taps" };
+const COLOR = { W: 0x1f4e79, NS: 0x1e8449, CD: 0x3a8fd0, SOL: 0x7b3f00, WW: 0x6c3483, PC: 0x333333, A: 0x8a8f2a, CW: 0x117a8b, CO2: 0x9b2d30 };
+const NAME = { W: "Water", NS: "Nutrient solution", CD: "Condensate", SOL: "Solids (residue, bran)", WW: "Waste water", PC: "Instrument taps and room sensors", A: "Air", CW: "Coolant", CO2: "Carbon dioxide" };
 const STATUS = D.status;
-const X = x => x - 5.6, Z = y => -(y - 6.4);
+const XS = D.nodes.map(n => n.x), YS = D.nodes.map(n => n.y);
+const CX = (Math.min(...XS) + Math.max(...XS)) / 2, CY = (Math.min(...YS) + Math.max(...YS)) / 2;
+const X = x => x - CX, Z = y => -(y - CY);
+const SPAN = Math.max(Math.max(...XS) - Math.min(...XS), 8);
+document.querySelector("header h1").textContent = "Walkthrough, module " + MOD + ": " + (MOD === "1" ? "a growth module's water, nutrient and condensate loops" : "the same module's air loop, coil coolant and CO2 supply");
+document.getElementById("status").textContent = D.status;
+document.getElementById("lead").textContent = D.layout;
+document.getElementById("srcs").innerHTML = MOD === "1" ? 'Source drawing: <a href="../drawings.html">D-300</a>. How this was built: <a href="../reports/E-318.html">E-318</a>, <a href="../reports/E-319.html">E-319</a>. Data: <a href="data/module1.json">module1.json</a>.' : 'Source drawings: <a href="../drawings.html">D-310 (left) and D-320 (right)</a>. How this was built: <a href="../reports/E-320.html">E-320</a>, <a href="../reports/E-321.html">E-321</a>. Data: <a href="data/module2.json">module2.json</a>.';
+for (const a of document.querySelectorAll("#mods a")) a.setAttribute("aria-current", a.dataset.m === MOD ? "page" : "false");
 
 const view = document.getElementById("view");
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
@@ -15,13 +24,13 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 view.appendChild(renderer.domElement);
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0xeef2f4);
 const camera = new THREE.PerspectiveCamera(45, 1, 0.05, 200);
-camera.position.set(0.5, 7.5, 7.5);
+camera.position.set(0.5, SPAN * 0.5, SPAN * 0.55);
 const controls = new OrbitControls(camera, renderer.domElement); controls.target.set(0, 0, 0); controls.enableDamping = true;
 scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 2.2));
 const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(4, 10, 6); scene.add(sun);
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 9), new THREE.MeshStandardMaterial({ color: 0xdfe5e9 }));
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(SPAN + 4, 9), new THREE.MeshStandardMaterial({ color: 0xdfe5e9 }));
 floor.rotation.x = -Math.PI / 2; floor.position.y = -0.01; scene.add(floor);
-scene.add(new THREE.GridHelper(14, 28, 0xc4ccd2, 0xd3d9de));
+scene.add(new THREE.GridHelper(SPAN + 4, Math.round((SPAN + 4) * 2), 0xc4ccd2, 0xd3d9de));
 
 // parts
 const pick = [], nodeMesh = {}, H = 0.16;
@@ -55,7 +64,10 @@ function label(text, pos) {
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false }));
   sp.scale.set(c.width / c.height * 0.16, 0.16, 1); sp.position.copy(pos); sp.renderOrder = 2; return sp;
 }
-for (const n of D.nodes) if (n.kind !== "line point") { const m = nodeMesh[n.id]; scene.add(label(n.id, m.position.clone().add(new THREE.Vector3(0, 0.45, 0)))); }
+const labels = [];
+for (const n of D.nodes) if (n.kind !== "line point") { const m = nodeMesh[n.id]; const sp = label(n.id, m.position.clone().add(new THREE.Vector3(0, 0.45, 0))); scene.add(sp); labels.push(sp); }
+for (const s of (D.sheets || [])) { const xs = D.nodes.filter(n => n.sheet === s).map(n => n.x); const sp = label(s, new THREE.Vector3(X((Math.min(...xs) + Math.max(...xs)) / 2), 0.9, Z(Math.max(...YS)) - 0.4)); sp.scale.multiplyScalar(2); scene.add(sp); }
+document.getElementById("labels").onchange = e => { for (const sp of labels) sp.visible = e.target.checked; };
 
 // pipes follow the drawing's own lines
 const pipesByCls = {}, flows = [];
@@ -85,7 +97,7 @@ function showNode(id) {
   const html = `<b>${esc(id)}</b> <span style="color:var(--muted)">(${esc(n.kind)})</span>${n.note ? `<div>${esc(n.note)}</div>` : ""}
     ${oos ? `<div>Not connected here: ${esc(oos)}</div>` : ""}
     ${links.length ? `<div>Connections (${links.length}):</div><ul>${li}</ul>` : ""}
-    <div>Source: drawing D-300 Rev EG; connection records E-318.</div><div class="st">${esc(STATUS)}</div>`;
+    <div>Source: ${esc(MOD === "1" ? "drawing D-300 Rev EG; connection records E-318" : "drawing " + (n.sheet || "") + " Rev EG; connection records E-320")}.</div><div class="st">${esc(STATUS)}</div>`;
   panel.innerHTML = html; highlight(nodeMesh[id]); return panel.textContent;
 }
 function showPipe(pid) {
