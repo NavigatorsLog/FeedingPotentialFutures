@@ -1,0 +1,134 @@
+// E-319 walkthrough module 1. Every part and pipe comes from module1.js (built from E-318 records and the Rev EG drawing).
+// Heights per part type are for viewing only [CL]; the drawing gives plan positions.
+import * as THREE from "three";
+import { OrbitControls } from "./vendor/OrbitControls.js";
+import D from "./data/module1.js";
+
+const COLOR = { W: 0x1f4e79, NS: 0x1e8449, CD: 0x3a8fd0, SOL: 0x7b3f00, WW: 0x6c3483, PC: 0x333333 };
+const NAME = { W: "Water", NS: "Nutrient solution", CD: "Condensate", SOL: "Solids (residue, bran)", WW: "Waste water", PC: "Instrument taps" };
+const STATUS = D.status;
+const X = x => x - 5.6, Z = y => -(y - 6.4);
+
+const view = document.getElementById("view");
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+view.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xeef2f4);
+const camera = new THREE.PerspectiveCamera(45, 1, 0.05, 200);
+camera.position.set(0.5, 7.5, 7.5);
+const controls = new OrbitControls(camera, renderer.domElement); controls.target.set(0, 0, 0); controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 2.2));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(4, 10, 6); scene.add(sun);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 9), new THREE.MeshStandardMaterial({ color: 0xdfe5e9 }));
+floor.rotation.x = -Math.PI / 2; floor.position.y = -0.01; scene.add(floor);
+scene.add(new THREE.GridHelper(14, 28, 0xc4ccd2, 0xd3d9de));
+
+// parts
+const pick = [], nodeMesh = {}, H = 0.16;
+function shapeFor(n) {
+  const m = new THREE.MeshStandardMaterial({ color: 0xf7f9fa, roughness: 0.6 });
+  const w = Math.max(n.w || 0.2, 0.12), d = Math.max(n.h || 0.2, 0.12);
+  let g, y = H;
+  switch (n.kind) {
+    case "tank": g = new THREE.CylinderGeometry(Math.min(w, d) / 2, Math.min(w, d) / 2, 0.7, 32); y = 0.35; break;
+    case "stock": g = new THREE.CylinderGeometry(Math.min(w, d) / 2, Math.min(w, d) / 2, 0.5, 24); y = 0.25; break;
+    case "pump": g = new THREE.SphereGeometry(0.17, 24, 16); y = 0.17; break;
+    case "valve": case "check_valve": case "control_valve": case "fpv": case "bfp": g = new THREE.OctahedronGeometry(0.12); y = H; break;
+    case "filter": g = new THREE.OctahedronGeometry(0.16); y = H; break;
+    case "instrument": g = new THREE.CylinderGeometry(0.17, 0.17, 0.06, 24); y = 0.5; break;
+    case "offsheet": g = new THREE.ConeGeometry(0.14, 0.32, 16); g.rotateZ(-Math.PI / 2); y = H; m.color.set(0xffe9b3); break;
+    case "line point": g = new THREE.SphereGeometry(0.06, 12, 8); y = H; m.color.set(0x99a3ab); break;
+    default: g = new THREE.BoxGeometry(w, 0.3, d); y = 0.15;
+  }
+  const mesh = new THREE.Mesh(g, m); mesh.position.set(X(n.x), y, Z(n.y));
+  mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color: 0x445058 })));
+  mesh.userData = { type: "node", id: n.id }; return mesh;
+}
+for (const n of D.nodes) { const m = shapeFor(n); scene.add(m); pick.push(m); nodeMesh[n.id] = m; }
+
+// labels as sprites
+function label(text, pos) {
+  const c = document.createElement("canvas"), s = 3, ctx = c.getContext("2d"); ctx.font = `${12 * s}px system-ui, sans-serif`;
+  c.width = Math.ceil(ctx.measureText(text).width) + 12 * s; c.height = 18 * s;
+  const k = c.getContext("2d"); k.font = `${12 * s}px system-ui, sans-serif`; k.fillStyle = "rgba(255,255,255,0.85)"; k.fillRect(0, 0, c.width, c.height);
+  k.fillStyle = "#16202a"; k.textBaseline = "middle"; k.fillText(text, 6 * s, c.height / 2);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false }));
+  sp.scale.set(c.width / c.height * 0.16, 0.16, 1); sp.position.copy(pos); sp.renderOrder = 2; return sp;
+}
+for (const n of D.nodes) if (n.kind !== "line point") { const m = nodeMesh[n.id]; scene.add(label(n.id, m.position.clone().add(new THREE.Vector3(0, 0.45, 0)))); }
+
+// pipes follow the drawing's own lines
+const pipesByCls = {}, flows = [];
+for (const p of D.pipes) {
+  const pts = p.pts.map(([x, y]) => new THREE.Vector3(X(x), p.cls === "PC" ? 0.3 : 0.08, Z(y)));
+  const path = new THREE.CurvePath(); for (let i = 0; i < pts.length - 1; i++) path.add(new THREE.LineCurve3(pts[i], pts[i + 1]));
+  const r = p.cls === "PC" ? 0.012 : 0.035;
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(path, Math.max(8, pts.length * 8), r, 8, false), new THREE.MeshStandardMaterial({ color: COLOR[p.cls] }));
+  tube.userData = { type: "pipe", id: p.id }; scene.add(tube); pick.push(tube);
+  (pipesByCls[p.cls] ||= []).push(tube);
+  if (p.cls !== "PC") { const dot = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff })); scene.add(dot); flows.push({ dot, path, cls: p.cls, t: Math.random() }); }
+}
+
+// panel
+const panel = document.getElementById("panel"), byId = Object.fromEntries(D.nodes.map(n => [n.id, n])), pipeById = Object.fromEntries(D.pipes.map(p => [p.id, p]));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let selected = null;
+function highlight(mesh) {
+  if (selected) selected.material.emissive?.set(0x000000);
+  selected = mesh; if (mesh && mesh.material.emissive) mesh.material.emissive.set(0x996600);
+}
+function showNode(id) {
+  const n = byId[id]; if (!n) return "";
+  const links = D.links.filter(l => l.from === id || l.to === id);
+  const li = links.map(l => `<li>${l.from === id ? "to" : "from"} <b>${esc(l.from === id ? l.to : l.from)}</b> on ${esc(l.line)} (${esc(NAME[l.cls])})${l.note ? `: ${esc(l.note)}` : ""}</li>`).join("");
+  const oos = D.sources.out_of_scope[id];
+  const html = `<b>${esc(id)}</b> <span style="color:var(--muted)">(${esc(n.kind)})</span>${n.note ? `<div>${esc(n.note)}</div>` : ""}
+    ${oos ? `<div>Not connected here: ${esc(oos)}</div>` : ""}
+    ${links.length ? `<div>Connections (${links.length}):</div><ul>${li}</ul>` : ""}
+    <div>Source: drawing D-300 Rev EG; connection records E-318.</div><div class="st">${esc(STATUS)}</div>`;
+  panel.innerHTML = html; highlight(nodeMesh[id]); return panel.textContent;
+}
+function showPipe(pid) {
+  const p = pipeById[pid]; const links = D.links.filter(l => l.line === p.line || (l.line || "").split(", ").includes(p.line));
+  panel.innerHTML = `<b>${esc(p.line)}</b> <span style="color:var(--muted)">(${esc(NAME[p.cls])})</span>
+    <div>Follows ${esc(p.source)}.</div>${links.length ? `<div>Records on this line:</div><ul>${links.map(l => `<li>${esc(l.from)} to ${esc(l.to)}</li>`).join("")}</ul>` : ""}
+    <div class="st">${esc(STATUS)}</div>`;
+  return panel.textContent;
+}
+const sel = document.getElementById("pick");
+for (const n of [...D.nodes].sort((a, b) => a.id.localeCompare(b.id))) sel.add(new Option(n.id, n.id));
+sel.onchange = () => { if (sel.value) { showNode(sel.value); const m = nodeMesh[sel.value]; controls.target.copy(m.position); } };
+document.getElementById("oos").textContent = "Control signals, heat trace, and the parts below are outside this first module: " + Object.entries(D.sources.out_of_scope).map(([k, v]) => `${k} (${v})`).join("; ") + ".";
+
+// toggles
+const tg = document.getElementById("toggles");
+for (const c of Object.keys(pipesByCls)) {
+  const lab = document.createElement("label"); lab.innerHTML = `<input type="checkbox" checked data-c="${c}"> <span class="sw" style="background:#${COLOR[c].toString(16).padStart(6, "0")}"></span>${NAME[c]}`;
+  tg.appendChild(lab);
+  lab.querySelector("input").onchange = e => { for (const m of pipesByCls[c]) m.visible = e.target.checked; for (const f of flows) if (f.cls === c) f.dot.visible = e.target.checked && flowOn(); };
+}
+const flowBox = document.getElementById("flow"); const flowOn = () => flowBox.checked;
+flowBox.onchange = () => { for (const f of flows) f.dot.visible = flowOn() && pipesByCls[f.cls][0].visible; };
+
+// picking
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); let down = null;
+renderer.domElement.addEventListener("pointerdown", e => { down = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener("pointerup", e => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
+  const r = renderer.domElement.getBoundingClientRect(); mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(mouse, camera); const hit = ray.intersectObjects(pick.filter(m => m.visible), false)[0];
+  if (!hit) return; const u = hit.object.userData;
+  if (u.type === "node") { showNode(u.id); sel.value = u.id; } else { showPipe(u.id); highlight(hit.object); }
+});
+
+function resize() { const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+window.addEventListener("resize", resize); resize();
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const dt = clock.getDelta();
+  for (const f of flows) { if (!f.dot.visible) continue; f.t = (f.t + dt * 0.25) % 1; f.dot.position.copy(f.path.getPointAt(f.t)); }
+  controls.update(); renderer.render(scene, camera);
+});
+// test hook (E-319 acceptance checks)
+window.__wt = { ready: true, nodes: D.nodes.length, nodeMeshes: Object.keys(nodeMesh).length, pipes: D.pipes.length, links: D.links,
+  pipeSources: D.pipes.map(p => p.source + " | " + p.line), showNode, showPipe, status: STATUS };
