@@ -23,6 +23,7 @@ function rec(q){
   if(q.c&&q.c.length)h+='<dt>Gap</dt><dd>'+q.c.map(function(k){return '<b>'+esc(k)+'</b> '+esc(D.codes[k]||"")}).join(", ")+'</dd>';
   if(q.f)h+='<dt>Fix</dt><dd>'+(/^OI-/.test(q.f)?'<a href="library.html?q='+encodeURIComponent(q.f)+'">'+esc(q.f)+'</a> '+strike(D.oi[q.f]||""):esc(q.f))+'</dd>';
   if(q.e&&q.e.length)h+='<dt>Evidence</dt><dd>'+q.e.map(evLink).join(", ")+'</dd>';
+  if(q.fu){var u=q.fu;h+='<dt>Why still No</dt><dd>'+esc(u.k)+(u.w?': '+esc(u.w):'')+'</dd>';if(u.y)h+='<dt>Becomes Yes when</dt><dd>'+esc(u.y)+'</dd>';if(u.s)h+='<dt>Next step</dt><dd>'+esc(u.s)+(u.o?' (who: '+esc(u.o)+'; costs money: '+esc(u.$||'unknown')+')':'')+'</dd>';if(u.l&&u.l.length)h+='<dt>Linked</dt><dd>'+u.l.map(function(x){return '<a href="library.html?q='+encodeURIComponent(x)+'">'+esc(x)+'</a>'}).join(', ')+'</dd>';if(u.t)h+='<dt>Look again when</dt><dd>'+esc(u.t)+'</dd>'}
   h+='<dt>Review</dt><dd>'+(q.rv?'agreed by a blind AI reviewer, packet '+esc(q.rv.p)+' ('+esc(q.rv.d)+')':'not yet reviewed for this release')+'</dd>';
   if(q.add)h+='<dt>Added</dt><dd>'+esc(q.add.date)+' by '+esc(q.add.by)+', raised by '+evLink(q.add.origin)+'</dd>';
   h+='<dt>History</dt><dd>on record in '+esc(q.n||0)+' release'+(q.n==1?'':'s')+' (an unchanged answer is carried to each new release; changed evidence sends it back for a fresh answer and review)</dd></dl></details></div>';

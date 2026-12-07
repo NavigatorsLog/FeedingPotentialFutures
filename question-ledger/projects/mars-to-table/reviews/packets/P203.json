@@ -1,0 +1,69 @@
+{
+ "packet": "P203",
+ "release": "2026-12-06-RevEG-E-314",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-2276",
+   "question": "Have synthetic data provenance controls been tested?",
+   "context": [
+    "F. Crew and operations",
+    "Yes No Clear",
+    "G. Software and assurance"
+   ],
+   "answer": "No",
+   "basis": "Decoy answers sit in their own folder, review keys are kept outside the repository, and the public question export reads no decoys, but these controls have not been tested by planting synthetic records where they must not go, and they failed once: the decoy drawing D-450 reached the public folder unnoticed until a ledger review found it (E-223). Reviewers catching planted answers tests the reviewers, not these controls.",
+   "evidence": [
+    "E-223",
+    "OI-271",
+    "question-ledger/tools/export_site.py"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "NT"
+   ],
+   "fix": "OI-271",
+   "evidence_text": {
+    "E-223": "Experiments row: E-223 | Record faults found by ledger review packets P019 to P038: the Moon stay given as 500 days against DR-28's 500 sols, the drawings heading at Rev BB, a decoy drawing (D-450) in the public folder, DR-31, DR-36 and DR-51 old values unstruck, E-153's stale verdict, PC-01 maturity, release.json's DR-08 reference, REQ-034's blank tag, FACT-11 | check_e223.py (rules S28 to S30; record checks C7 to C16) with prereg_E223.md hashed in FROZEN_HASHES_E223.txt before any fix; two crash fixes before any result, disclosed | Pass if S28 to S30 each hit the pre-fix copy and C7 to C16 are false there, the fixed site has 0 hits and C7 to C16 true, E-222 v2 still clean, and the release  [...]",
+    "OI-271": "OpenItems row: OI-271 | CHECKER FAULT INJECTION (R-05 F30, F43): attack our release gate, drawing checker, claims check, hold checker and language checker with missing files, bad hashes, right hash on the wrong file, stale manifest, duplicate run as replicate, omitted value, failed-then-passed retest, unauthorized sign-off, unflagged dependency change; add mass, carbon, water and energy closure checks to model runs | Claude | Open (R-05, 2026-12-01) FINDING 2026-12-03 (E-245): the drawing checker's number test (D10) passed a planted wrong value (1.9 m for 1.7 m): it matches any of 3,676 registry values after rounding, so every one-decimal value 0.1 to 9.9 and 355 of the integers 1 to 999 pas [...]",
+    "question-ledger/tools/export_site.py": "File question-ledger/tools/export_site.py (first lines): \"\"\"Export every question with its current answer for the public quality-control page. Usage (run from question-ledger/): python3 tools/export_site.py projects/mars-to-table <site_dir> Writes <site_dir>/assets/data/questions.json and <site_dir>/files/question_ledger_questions_and_answers.csv. Only the questions, the current answers and their review status leave the ledger. Planted decoy answers, review keys, verdict files and packets are never read here. Run it on every release, after check_ledger.py. AI safety gate not yet passed; human review required (DR-25).\"\"\" import collections, csv, datetime, glob, json, os, sys proj, site = sys. [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-271 | CHECKER FAULT INJECTION (R-05 F30, F43): attack our release gate, drawing checker, claims check, hold checker and language checker with missing files, bad hashes, right hash on the wrong file, stale manifest, duplicate run as replicate, omitted value, failed-then-passed retest, unauthorized sign-off, unflagged dependency change; add mass, carbon, water and energy closure checks to model runs | Claude | Open (R-05, 2026-12-01) FINDING 2026-12-03 (E-245): the drawing checke [...]",
+   "closest_open_items": {
+    "OI-319": "OI-319 SYNTHETIC DATA MARKING (after blind review P106): every decoy, planted or example record carries a visible mark in the record itself (the decoy drawing D-450's title block and sheet, each planted ledger answer, any example dataset), not only a flag in its manifest or a separate file; D-450 re",
+    "OI-320": "OI-320 DECOY DESIGN AND REVIEWER BLINDNESS (E-246 night 0): (1) in every packet P001 to P110 the planted wrong answer sat beside the real answer to the same question, so the 454 of 455 catch record probably flatters the reviewers; fixed from E-246 on; still to do: carry the caveat wherever the old r",
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P203-001"
+  },
+  {
+   "qid": "Q-3030",
+   "question": "Are crew skill assumptions included in the mission model?",
+   "context": [
+    "Yes No Clear",
+    "Reset checklist",
+    "State Crew availability"
+   ],
+   "answer": "No",
+   "basis": "Crew skill assumptions are not in the mission model.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-306",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-306 | RESUPPLY DELAY AND FAILURE CASES (question ledger review, 2026-12-01): model late or failed crew and food flights day by day (E-220 model), alone and combined with reactor or crop failures, including when the DR-52 extra flight must be called against its lead time (OI-199) | Claude | [struck: Open (question ledger review, 2026-12-01). PROGRESS 2026-12-01 (E-228): Moon late-flight cases run on the E-220 model (tolerated delay 162, 116, 54, 17 and 7 days by reactor state; c [...]",
+   "closest_open_items": {
+    "OI-42": "OI-42 Mars mission dose exceeds the 600 mSv career limit in every case (C-151), driven by transit. Outside the food system's scope: flag for mission architecture (transit vehicle shielding and storm shelter, faster transit, mission timing in the solar cycle, NASA waiver path). Food-system consequenc",
+    "OI-349": "OI-349 MODEL VALIDATION AND RESULT CHECKS (E-311): Name the calibration and validation data each decision model will be checked against, write how a test result updates or rejects the model, test each critical result against a rival explanation, and label probabilistic results apart from determinist",
+    "OI-307": "OI-307 DEGRADATION BASIS (question ledger review, 2026-12-01): set accelerated degradation assumptions per part class beyond E-066's pumps-and-fans case, with the source of each and how a test would check it Claude Open (question ledger review, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P203-002"
+  }
+ ]
+}

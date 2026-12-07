@@ -52,6 +52,11 @@ for q in Q:
         rec.update({"a": h["answer"], "b": dash(h.get("basis", "")), "e": h.get("evidence", []), "n": len(hist)})
         if h["answer"] == "Yes": rec.update({"m": h.get("maturity", ""), "r": dash(h.get("reopen_if", ""))})
         else: rec.update({"c": h.get("codes", []), "f": h.get("fix", "")})
+        fu = h.get("follow_up")   # E-314 (DR-100): the follow-up branch on a No answer
+        if fu:
+            ns = fu.get("next_step") or {}; wn = fu.get("why_not") or {}
+            rec["fu"] = {"k": wn.get("kind", ""), "w": dash(wn.get("text", "")), "y": dash(fu.get("to_yes", "")), "s": dash(ns.get("action", "")), "o": dash(ns.get("who", "")),
+                         "$": ns.get("costs_money", ""), "l": [l.get("id") for l in fu.get("links", []) if l.get("id")], "t": dash(fu.get("recheck_when", ""))}
         rec["rv"] = {"p": rv.get("packet"), "d": rv.get("date")} if ok else None
     rows.append(rec)
 
@@ -79,8 +84,9 @@ os.makedirs(os.path.join(site, "assets/data"), exist_ok=True); os.makedirs(os.pa
 json.dump(data, open(os.path.join(site, "assets/data/questions.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 with open(os.path.join(site, "files/question_ledger_questions_and_answers.csv"), "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f); w.writerow(["# AI safety gate not yet passed; human review required (DR-25). Release " + str(release) + ". Answers by Claude; reviews by independent AI reviewers only."])
-    w.writerow(["id", "question", "source", "context", "answer", "basis", "codes", "fix", "maturity", "reopen_if", "evidence", "blind_review_packet", "releases_on_record", "added_from"])
+    w.writerow(["id", "question", "source", "context", "answer", "basis", "codes", "fix", "maturity", "reopen_if", "evidence", "blind_review_packet", "releases_on_record", "added_from", "why_still_no", "becomes_yes_when", "next_step", "look_again_when", "linked"])
     for r in rows:
         w.writerow([r["id"], r["q"], r["src"], r["h"], r.get("a", ""), r.get("b", ""), " ".join(r.get("c", [])), r.get("f", ""), r.get("m", ""), r.get("r", ""),
-                    " ".join(r.get("e", [])), (r.get("rv") or {}).get("p", ""), r.get("n", 0), (r.get("add") or {}).get("origin", "")])
+                    " ".join(r.get("e", [])), (r.get("rv") or {}).get("p", ""), r.get("n", 0), (r.get("add") or {}).get("origin", ""),
+                    (r.get("fu") or {}).get("w", ""), (r.get("fu") or {}).get("y", ""), (r.get("fu") or {}).get("s", ""), (r.get("fu") or {}).get("t", ""), " ".join((r.get("fu") or {}).get("l", []))])
 print("exported", len(rows), "questions;", data["counts"])
