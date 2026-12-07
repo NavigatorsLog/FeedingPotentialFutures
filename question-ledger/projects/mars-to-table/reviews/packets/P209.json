@@ -1,0 +1,304 @@
+{
+ "packet": "P209",
+ "release": "2026-12-06-RevEG-E-314",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-1739",
+   "question": "Can multiple reviewers sign the same evidence without independently reviewing it?",
+   "context": [
+    "Evidence substitution",
+    "Evidence omission",
+    "Evidence duplication"
+   ],
+   "answer": "Yes",
+   "basis": "~~No, for the reviews that exist: each blind packet carries planted wrong answers, and a packet is accepted only if every one is caught (364 of 365 caught through P066; P027 rejected for its one miss). Human reviews have no such check yet. The catch record before E-246 probably flatters the reviewers (OI-320: the decoy sat beside the real answer), and reviewer independence is still being evaluated (OI-316).~~ [Basis and follow-up given the OI-320 and OI-316 caveats (the answer overclaimed) after ledger blind review P207 (one reviewer); chosen by Claude [CL].] Yes, not ruled out: each blind packet carries planted wrong answers and is accepted only if both reviewers catch every one, but the early catch record probably flatters the reviewers (OI-320), reviewers have shared a session and a verdict folder so one could copy another (OI-320 item 4), reviewer independence is not yet evaluated (OI-316), and human reviews have no such check. [Answer changed from No to Yes after ledger blind review P208 (both reviewers: for this question No means ruled out, and the record does not rule it out); chosen by Claude [CL].]",
+   "evidence": [
+    "question-ledger/projects/mars-to-table/reviews/log/P066.json",
+    "question-ledger/tools/import_reviews.py"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-316",
+   "evidence_text": {
+    "question-ledger/projects/mars-to-table/reviews/log/P066.json": "File question-ledger/projects/mars-to-table/reviews/log/P066.json (first lines): { \"packet\": \"P066\", \"reviewer\": \"Independent AI reviewer (blind, general-purpose agent)\", \"date\": \"2026-12-01\", \"decoys\": 2, \"decoys_caught\": 2, \"accepted\": true, \"disagree\": [ { \"qid\": \"Q-2378\", \"reason\": \"Overstated: some emergency steps are written (load-shed plan v8 restore order, re-entry limits drawn in Rev X per OI-172, D-700 escape routes); none is in a form for use without the information system.\" }, { \"qid\": \"Q-2583\", \"reason\": \"Partly false: E-154 sizes ride-through batteries at end of life and E-066 plans replacements; deferral effects are the remainder.\" }, { \"qid\": \"Q-3055\", \"reason\": \"Basis is fal [...]",
+    "question-ledger/tools/import_reviews.py": "File question-ledger/tools/import_reviews.py (first lines): \"\"\"Import a reviewer's verdicts for one packet: verdicts.json = {\"reviewer\": NAME, \"verdicts\": {item: {\"verdict\": \"agree\"|\"disagree\", \"reason\": \"...\"}}} A packet is accepted only if every decoy got 'disagree'. Accepted 'agree' verdicts are written into the answers with the answer's hash, so any later edit voids the review. Disagreements are listed for re-answering. Usage: python3 tools/import_reviews.py projects/mars-to-table PACKET verdicts.json\"\"\" import json, sys, os, importlib.util, datetime P, PK, V = sys.argv[1], sys.argv[2], sys.argv[3] sys.argv = [sys.argv[0], P] spec = importlib.util.spec_from_file_location(\"cl\", os.path.jo [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-316 | AUTHORIZATION AND INDEPENDENCE (after blind review P103): an authorized-change record, so the ledger can tell an authorized change to an answer, evidence file or register from an unauthorized one (hashes show only that something changed); an evaluation of each reviewer's independence beyond not being the answerer (same model family or shared context count against it); and test-run records that name an approver who did not run the test; the checker enforces all three | Cla [...]",
+   "closest_open_items": {
+    "OI-320": "OI-320 DECOY DESIGN AND REVIEWER BLINDNESS (E-246 night 0): (1) in every packet P001 to P110 the planted wrong answer sat beside the real answer to the same question, so the 454 of 455 catch record probably flatters the reviewers; fixed from E-246 on; still to do: carry the caveat wherever the old r",
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla",
+    "OI-391": "OI-391 LEDGER ANSWER FIELDS AND REVIEWER ERROR (E-311): Have each No record what evidence would make it Yes, each answer record the operating range its evidence covers, keep answering prompts and methods systematically, and evaluate automated reviewers for systematic error by topic. Claude Open (202"
+   },
+   "polarity": "On this question Yes means a problem exists or is not ruled out; No means it is ruled out.",
+   "item": "P209-001"
+  },
+  {
+   "qid": "Q-1667",
+   "question": "Which decisions relied on an outdated assumption?",
+   "context": [
+    "NOT_ASSESSED",
+    "4. AUTOMATED AUDIT RULES",
+    "5. ENGINEERING DEPENDENCY GRAPH"
+   ],
+   "answer": "No",
+   "basis": "Read as: can the project answer this for the items it applies to? [CL] Some decisions were reopened, ~~but DR-46 room size still rests on the stale E-096 (OI-261)~~ but E-096's community room result (131 people) is stale because it used the room before DR-46 shortened it, and it is not rerun (OI-261), and no record lists which decisions cite a stale computation (OI-274 impact list); ~~and the startup share is not rerun for P10.~~ The startup share was rerun on P10 (E-258: 42.35% grown over the whole stay). [Basis and follow-up corrected: E-258 reran the startup share on P10 after ledger blind review P207 (one reviewer); chosen by Claude [CL].] [Basis and follow-up corrected after ledger blind review P208 (one reviewer: the dependency was backwards; DR-46 does not rest on E-096, E-096 is stale against DR-46); chosen by Claude [CL].]",
+   "evidence": [
+    "OI-261",
+    "E-096",
+    "E-258"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "CF"
+   ],
+   "fix": "OI-261",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "OI-261 is open: E-096's community room result predates DR-46's shorter rooms and is not rerun, and no impact list shows what cites it."
+    },
+    "to_yes": "E-096 is rerun on the DR-46 room size, and a list names every decision or claim that cited the old result, each restated or confirmed.",
+    "next_step": {
+     "action": "Rerun E-096 on the DR-46 room size as OI-261 states, then search the site and catalog for its 131-person result and list each place that cites it [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-261",
+      "why": "the open item for this gap"
+     },
+     {
+      "id": "DR-46",
+      "why": "room size decision"
+     },
+     {
+      "id": "E-096",
+      "why": "stale computation"
+     },
+     {
+      "id": "E-088",
+      "why": "Moon CO2 from residue"
+     },
+     {
+      "id": "E-258",
+      "why": "startup share rerun on P10"
+     },
+     {
+      "id": "OI-274",
+      "why": "impact list"
+     },
+     {
+      "id": "Q-0885",
+      "why": "periodic reassessment"
+     }
+    ],
+    "recheck_when": "E-096 is rerun."
+   },
+   "evidence_text": {
+    "OI-261": "OpenItems row: OI-261 | Rerun two stale computations found by E-212: E-096 community room (131 people) for the DR-46 room size, and E-088 Moon CO2 from residue after the E-190 and E-193 balance | Claude | Open",
+    "E-096": "Experiments row: E-096 | DR-34: community fresh-produce unit, people served by one room | inputs_frozen.json 618d9a06...; E096_preregistration.md 355614d9...; e096_run.py 7504355b... | R1 fresh kg/day from one 80.6 m2 room at a [CL] mix (lettuce 30, kale 15, tomato 25, pepper 15, strawberry 15%), BVAD yields; R2 people at WHO 400 g/day and at one 80 g portion; R3 rooms for a 1,000-person town at 400 g, FLAG over 20; R4 half yields. Control: base mix calories (1.8 people) | R1 10.5 kg/day (5.2 at half); R2 26 people at 400 g, 131 at one portion (13 and 65 at half); R3 38 rooms (76 at half); derived: about 8 rooms for one portion a day for 1,000 people | R3 FLAG: the unit supplements imports;  [...]",
+    "E-258": "Experiments row: E-258 | Does the current design (P10) meet the 50% rule over the whole stay? E-047 start-up ramp rerun on P10 | prereg_E258.md (a8befa2a); e258_run.py d0a26068; check_e258.py c8fa5916; inputs 8afb2cc0 | R1: baseline A1 (plant on arrival) passes only if whole-stay grown share is above 50%; K1 reproduce E-047 40.8% on P9; C1 steady 1,645.5 kcal; C2 independent day-by-day simulation | S0 42.35% grown (Earth over half for 132 d); S1 52.50%; S2 lead 74.9 d; x1.18 capacity for S0 to reach 50%. P1, P2, P3 right; K1 40.83%, C1, C2 PASS | FAIL (whole-stay reading, baseline A1); meal-plan reading passes (E-215) | Full first harvests; BVAD periods; processing time not modelled; ramp pr [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-261 | Rerun two stale computations found by E-212: E-096 community room (131 people) for the DR-46 room size, and E-088 Moon CO2 from residue after the E-190 and E-193 balance | Claude | Open",
+   "closest_open_items": {
+    "OI-399": "OI-399 WHOLE-STAY GROWN SHARE LEDGER (E-311): Rebuild the whole-stay grown food share on the P10 crops from a day-by-day ledger kept in the repository, including startup, failed batches and recovery, and restate the published figure from it. Claude Open (2026-12-06), from the E-311 pointer sweep (am",
+    "OI-275": "OI-275 COMMUNITY VERSIONS AS THREE PRODUCTS (R-05 F32): grid temperate, grid severe-climate, off-grid Arctic (blocked pending winter heat and power-loss analysis), each with its own readiness label; E-096 rerun under OI-261 Claude Open (R-05, 2026-12-01)",
+    "OI-413": "OI-413 FIRE STANDARD FIT TO THE CABIN ATMOSPHERE (ledger blind review P207, E-314): compare NASA-STD-6001B Test 1 conditions and pass rule with the 56.5 kPa, 34% O2 cabin and TP-01's 37% test point, cite the sources, and have a human fire-safety reviewer check the argument Claude Open (2026-12-06), "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P209-002"
+  },
+  {
+   "qid": "Q-1884",
+   "question": "Has any hardware been physically tested?",
+   "context": [
+    "8. The responsible decision record.",
+    "9. The current disposition.",
+    "Claim category Reproduction question"
+   ],
+   "answer": "No",
+   "basis": "No hardware has been tested. [Follow-up corrected: TP-26 also has a written control and decoy; TP-25's crop lots come from TP-20 after ledger blind review P205 (one reviewer); chosen by Claude [CL].] [Fix changed from OI-269 to OI-347 after ledger blind review P208 (one reviewer: OI-269 is the Earth-twin capability plan, while the first tests need no twin; OI-347 asks to run the first tests); chosen by Claude [CL].]",
+   "evidence": [
+    "question-ledger/projects/mars-to-table/tp_runs.json"
+   ],
+   "facts": [
+    "FACT-01"
+   ],
+   "maturity": null,
+   "codes": [
+    "NT"
+   ],
+   "fix": "OI-347",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "No hardware has been built or tested: tp_runs.json and hardware_built.json are empty, and E-307 stage 1 names six tests that need no Earth twin."
+    },
+    "to_yes": "tp_runs.json or hardware_built.json holds at least one record of a real test with raw-data hashes.",
+    "next_step": {
+     "action": "Run the first stage-1 test from E-307 that needs only a lab or bench; [CL] TP-25 (accredited lab assay, crop lots from TP-20), TP-26 (ordinary-air benches) and TP-24 (tasting panel, needs ethics review) each have a written control and decoy.",
+     "who": "Christopher",
+     "costs_money": "unknown"
+    },
+    "links": [
+     {
+      "id": "OI-347",
+      "why": "test priority and first runs"
+     },
+     {
+      "id": "OI-269",
+      "why": "twin representativeness and commissioning"
+     },
+     {
+      "id": "E-307",
+      "why": "stage 1: TP-01, TP-03, TP-25, TP-26, TP-24, TP-22"
+     },
+     {
+      "id": "TP-25",
+      "why": "lab method with control and decoy"
+     },
+     {
+      "id": "TP-26",
+      "why": "ordinary-air benches with control and decoy"
+     },
+     {
+      "id": "TP-24",
+      "why": "tasting panel"
+     },
+     {
+      "id": "Q-1486",
+      "why": "procedures under workload"
+     },
+     {
+      "id": "Q-1018",
+      "why": "models checked against own data"
+     }
+    ],
+    "recheck_when": "The first record is added to tp_runs.json or hardware_built.json, or OI-347 changes status."
+   },
+   "evidence_text": {
+    "question-ledger/projects/mars-to-table/tp_runs.json": "File question-ledger/projects/mars-to-table/tp_runs.json (first lines): {\"records\": [], \"note\": \"Append one record per real event. An empty list is a statement of fact that answers depend on.\"} "
+   },
+   "named_fix_text": "OpenItems row: OI-347 | TEST PRIORITY AND FIRST RUNS (E-311): Rank the planned tests and measurements by how much each result could change the design and what it costs, look for cheaper experiments that give the same answer, write the point at which work moves from simulation to physical testing, and run the first tests in that order so evidence catches up with presentation. | Claude | Open (2026-12-06), from the E-311 pointer sweep",
+   "closest_open_items": {
+    "OI-317": "OI-317 COMPLETENESS AND DEPENDENCY RULES (after blind review P103): a test campaign, or a claim resting on one, passes only when every procedure it requires has a recorded run; and a model's results are marked stale automatically when a frozen input or source it uses changes, as ledger answers alrea",
+    "OI-269": "OI-269 EARTH TWIN REPRESENTATIVENESS AND COMMISSIONING (R-05 F28): matrix of what the twin can test directly, partly, only in another facility, or only by analysis (gravity, dust, radiation); staged plan: proposed, built, commissioned, test done, independently accepted Claude Open (R-05, 2026-12-01)",
+    "OI-296": "OI-296 RESERVE RECOVERY (question ledger review, 2026-12-01): after a failure draws down the 2.0 t Earth food reserve, how and when it is rebuilt (restock on the next crew or extra flight, crop surplus, shelf-life rotation, E-099), and what cover the crew has meanwhile Claude Open (question ledger, "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P209-003"
+  },
+  {
+   "qid": "Q-2395",
+   "question": "Can the habitat support an extended mission without the original resupply plan?",
+   "context": [
+    "12. Trade J — Mission termination and survival beyond the original plan",
+    "Termination conditions to define"
+   ],
+   "answer": "No",
+   "basis": "~~An extended stay without the planned resupply is not analysed.~~ Late Moon flights are modelled (E-228, E-229: tolerance by reactor state) and food cover past the interval is set (E-220); an extended stay without resupply is not analysed for Mars or for non-food resources. [Fix changed from OI-296 to OI-306 after the E-311 pointer sweep (both blind reviewers: does not fit).] [Basis corrected and fix changed from OI-306 to OI-378 after ledger blind review P187 (OI-378 covers survival across food, water, oxygen and power); chosen by Claude [CL].]",
+   "evidence": [
+    "E-228",
+    "E-229",
+    "E-220"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-407",
+   "evidence_text": {
+    "E-228": "Experiments row: E-228 | Late or failed Moon resupply flights (OI-306): how late a crew and food flight can be before the 2.0 t reserve runs out at each reactor state, and when the DR-52 extra flight must be called | prereg_E228.md, e228_sim.py, inputs_E228.json (FROZEN_HASHES_E228.txt, before running); grown-food model copied unchanged from E-220 | Valid only if C1 reproduces E-220 (898, 314, 206, 185), C2 matches 2,000/12.29 = 162 d within 1 d, and the decoy (no Earth-half draw) tolerates any delay; results reported either way | C1, C2 and decoy pass. R1 tolerated delay: full 162 d, one out 116, two out 54, one left 17, none left 7. R3 latest call day for a 72-day extra flight if no regula [...]",
+    "E-229": "Experiments row: E-229 | Rest of OI-306 on the Moon: crop loss combined with a late flight, a reactor failure later in the gap, and the Earth food margin per shift | prereg_E229.md, e229_sim.py, inputs_E229.json (FROZEN_HASHES_E229.txt, before running); E-220 grown-food lines unchanged; E-228 late-flight rule; robots-on tiers | Valid only if C1 reproduces E-228 R1, C2 reproduces E-220 R3 and R4 within 1, C3 matches the hand figure within 1 day, and the decoy (a crop not on the menu) equals no loss; results reported either way | C1, C2, C3 and decoy pass. Days late covered with wheat lost: full 107, one out 69, two out 26, one left 1, none left short on time. Failure later is easier (one left [...]",
+    "E-220": "Experiments row: E-220 | Day-by-day food reserve with harvest lag (OI-265): how long does the 2.0 t Moon reserve last when crops already growing still give part of a harvest, and what does losing a whole crop cost? | e220_sim.py, inputs_frozen.json, E220_preregistration.md hashed in FROZEN_HASHES_E220.txt before the run; inputs E-213, E-047, E-216, E-200, E-136 | Covered with margin if the reserve lasts >= 201.2 d (171.2-d gap + 30 d); gap only if 171.2 to 201.2; else extra flight needed. Controls: lag off reproduces E-216 days (C1), no shortfall at full power (C2), P10 1,645.5 kcal (C3); decoy: longer cycles lengthen the reserve (D1) | C1, C2, C3, D1 pass. One unit left: 206 d (was 157 shor [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-407 | TP-20 IN PROCEDURES v8 (R-09): replace TP-20's pre-P10 1.4% margin with the P10 margin (about 4.8%, E-213) and make TP-20 an integrated production test: edible and dry biomass, calories, protein, harvest index, water and nutrient use, light energy, temperature and humidity, CO2 uptake, O2 release, losses and the spread across repeated cycles | Claude | Open (2026-12-06), from outside review R-09",
+   "closest_open_items": {
+    "OI-306": "OI-306 RESUPPLY DELAY AND FAILURE CASES (question ledger review, 2026-12-01): model late or failed crew and food flights day by day (E-220 model), alone and combined with reactor or crop failures, including when the DR-52 extra flight must be called against its lead time (OI-199) Claude ~~Open (ques",
+    "OI-378": "OI-378 SURVIVAL DURATION ACROSS RESOURCES (E-311): Work out one longest defensible survival duration under degraded conditions across food, water, oxygen and power, and show life is preserved for that whole duration when production, recycling or resupply fails. Claude Open (2026-12-06), from the E-3",
+    "OI-377": "OI-377 FOOD RESERVE READINESS AND CROP RESTART (E-311): State whether the reserve food is ready to eat and how it is prepared without the galley, check nutrient adequacy (not only calories) in partial crop failures, and plan how agriculture restarts without using food, power or nutrients held for su"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P209-004"
+  },
+  {
+   "qid": "Q-2693",
+   "question": "Is time-to-temperature-limit calculated after cooling loss?",
+   "context": [
+    "Unanswered",
+    "All Unanswered No Yes",
+    "Yes No Clear"
+   ],
+   "answer": "No",
+   "basis": "~~Time to the cold limit after heat loss is calculated (E-196); time to the hot limit after cooling loss is not.~~ Time to the cold limit after heat loss is calculated (E-196), and the spine's air-only warm-up to 40 degC after habitat cooling loss is about 34 min (E-169 R2); time to the hot limit after cooling loss is not calculated for the growth rooms or every space. [Fix changed from OI-297 to OI-382 after ledger blind review P207 (both reviewers: OI-297 does not name this gap; OI-382 does); chosen by Claude [CL].] [Basis and follow-up corrected after ledger blind review P208 (both reviewers: E-169 R2 computes the spine warm-up); chosen by Claude [CL].]",
+   "evidence": [
+    "E-196",
+    "E-169"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-382",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "The time to the cold limit is calculated (E-196) and the spine's warm-up is computed (E-169 R2: about 34 min to 40 degC), but no hot-limit time exists for the growth rooms or every space; OI-382 asks for it."
+    },
+    "to_yes": "A calculation gives the time to each space's hot limit after cooling loss, for each site.",
+    "next_step": {
+     "action": "Reuse E-196's thermal time method on the heat side: take the heat-up rate per room from the room heat loads in E-217 and the module coolant loop data, and find the time to the crop and equipment upper limits [CL].",
+     "who": "Claude (desk)",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-382",
+      "why": "thermal survival and backup cooling, time to unacceptable temperature"
+     },
+     {
+      "id": "OI-297",
+      "why": "resource closure and heat rejection"
+     },
+     {
+      "id": "E-169",
+      "why": "spine warm-up after cooling loss"
+     },
+     {
+      "id": "E-196",
+      "why": "time to cold limit"
+     },
+     {
+      "id": "OI-363",
+      "why": "component temperature limits"
+     },
+     {
+      "id": "OI-405",
+      "why": "hourly energy and heat simulation"
+     }
+    ],
+    "recheck_when": "OI-382 changes status, or a hot-limit time is recorded."
+   },
+   "evidence_text": {
+    "E-196": "Experiments row: E-196 | Power-free freeze protection for the module coolant loops (HOLD 51) | prereg, inputs, script hashed in FROZEN_HASHES_E196.txt | R1 works with no power at all; R2 drain within half the room's 2 to 0 degC time (Mars 50 mm aerogel 24.8 min, Moon 371 min), slower of square-law and linear loop resistance; R3 no water in pipes below 0 degC. Options F1 gravity drain, F2 heaters (decoy), F3 insulation only, F4 gravity plus 50 kPa nitrogen push; prefer no stored gas | F1 fails on Mars (up to 158 min); passes on the Moon (up to 359 min). F2 fails R1 (decoy as predicted). F3 fails R3. F4 passes (12.2 min or less). Gas 0.32 kg N2 per half loop, 2.6 L bottle at 10 MPa; drain tank [...]",
+    "E-169": "Experiments row: E-169 | Spine cooling when the habitat loop TCS-HAB is lost (fan coils on TCS-EM) | prereg, inputs, script, E-062/E-064/E-167/E-168 results hashed in FROZEN_HASHES_E169.txt | R1 survival spine heat, cable losses scaled by (47.5/337)^2, allowances kept [CL]; R2 air-only warm-up to 40 degC, reported; R3 units on TCS-EM = ceil(1.25 x heat / E-168 unit), no spare [CL]; R4 carried in radiator range if at most 5% of sizing load [CL]; R5 TCS-EM headers in spine, conditional; R6 mass. Control C1 reproduces 47.5 kW | Survival heat 0.59 / 0.08 / 0.27 kW (0.94 kW); air-only warm-up about 34 min; TCS-EM units 2 / 1 / 2; 2.0% of sizing load, in range; headers DN25 add 0.056 m2, need 0.28 [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-382 | THERMAL SURVIVAL AND BACKUP COOLING (E-311): Show the crew can hold a survival thermal state at reduced power, work out the time to an unacceptable temperature in every space after cooling loss, and show the backup cooling starts and has the capacity claimed. | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+   "closest_open_items": {
+    "OI-83": "OI-83 Crop tolerance to multi-day darkness during a power loss (lights shed first in the ConOps): find sources or define a demonstrator test Claude Open; E-050 uses BioSim's own constants (about 10 days of darkness with little loss, near-total loss by 21 days, C-260), which cite no plant data; a sou",
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla",
+    "OI-303": "OI-303 HAZARD REGISTER COMPLETION (question ledger review, 2026-12-01): assess the 122 Critical groups not assessed at Rev Z; add likelihood scoring to hazards; a startup and shutdown hazard sweep; a systematic search of each optimization for new failure modes Claude Open (question ledger review, 20"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P209-005"
+  }
+ ]
+}

@@ -5,9 +5,11 @@ EV = json.load(open(f"{L}/evidence_index.json"))["ids"]; R = "/home/claude/feedi
 import importlib.util as _iu; sys.argv, _a = [sys.argv[0], L], sys.argv
 _s = _iu.spec_from_file_location("cl", "/home/claude/feedingpotentialfutures/question-ledger/tools/check_ledger.py"); cl = _iu.module_from_spec(_s); _s.loader.exec_module(cl); sys.argv = _a
 FACTS = set(cl.FACTS)
+# stage 2: proof tests P1..Pn (defined in site/reports/TP-V7.html) and report-page ids in reports.json also resolve
+_r = json.load(open(f"{R}/site/assets/data/reports.json")); REP = {x.get("id") for x in (_r if isinstance(_r, list) else _r.get("reports", []))}; TPV7 = open(f"{R}/site/reports/TP-V7.html").read()
 KINDS = {"not done yet", "blocked by another item", "cannot be done at this stage", "outside scope"}
 def link_ok(i):
-    return i in EV or i in FACTS or re.fullmatch(r"(C?Q)-\d{2,4}", i) and os.path.exists(f"{L}/answers/{i}.json") or os.path.exists(os.path.join(R, i)) or re.fullmatch(r"(HOLD \d+|TP-\d+|D-\d{3})", i)
+    return i in EV or i in FACTS or re.fullmatch(r"(C?Q)-\d{2,4}", i) and os.path.exists(f"{L}/answers/{i}.json") or os.path.exists(os.path.join(R, i)) or re.fullmatch(r"(HOLD \d+|TP-\d+|D-\d{3})", i) or i in REP or os.path.exists(f"{R}/site/reports/{i}.html") or (re.fullmatch(r"P\d{1,2}", i) and re.search(r"\b" + i + r"\b", TPV7))
 for b in map(int, sys.argv[1:]):
     d = f"/tmp/e314/B{b:02d}"; items = json.load(open(f"{d}/items.json")); W = json.load(open(f"{d}/followups.json"))
     F = W["items"]; prob = []; out = []

@@ -2689,10 +2689,49 @@
     "E-178"
    ],
    "facts": [],
-   "fix": "OI-302",
    "codes": [
     "MI"
    ],
+   "fix": "OI-302",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "OI-302 is open: E-178 checks bus restart (644 A against 1,440 A) but not restarting the crop lights together or a cold plant."
+    },
+    "to_yes": "A restart case shows peak current for all crop lights returning after a shed tier and for a cold plant start.",
+    "next_step": {
+     "action": "Rerun E-178's restart check with all crop lights switched on together after a shed tier (about 127 kW of light, E-213) [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-302",
+      "why": "the open item for this gap"
+     },
+     {
+      "id": "E-178",
+      "why": "bus restart check"
+     },
+     {
+      "id": "E-213",
+      "why": "light load"
+     },
+     {
+      "id": "E-154",
+      "why": "ride-through batteries"
+     },
+     {
+      "id": "E-216",
+      "why": "load-shed tiers"
+     },
+     {
+      "id": "Q-2300",
+      "why": "recovery times"
+     }
+    ],
+    "recheck_when": "The transient rerun is recorded."
+   },
    "release": "2026-12-06-RevEG-E-314",
    "answered_by": "Claude (answering)",
    "date": "2026-12-06",
@@ -2704,28 +2743,30 @@
     "date": "2026-12-06",
     "why": "answer or its pinned evidence changed after review",
     "old_review": {
-     "reviewer": "Independent AI reviewer (blind, general-purpose agent)",
+     "reviewer": "Automated blind review, two models (opus + sonnet)",
      "verdict": "agree",
-     "reason": "E-178 bus restart 644 A against 1,440 A is the only recovery load worked; others not; OI-285 fits.",
-     "date": "2026-12-01",
-     "packet": "P067",
-     "answer_hash": "d98bc423eff35841"
+     "reason": "E-178 gives bus restart 644 A against 1,440 A, with no other recovery loads; OI-302 covers restart transients. | No is honestly worded for the stated gap and the named open item addresses it.",
+     "date": "2026-12-06",
+     "packet": "P173",
+     "models": [
+      "opus",
+      "sonnet"
+     ],
+     "answer_hash": "a31a7493e50d9c23"
     }
    },
    "review": {
     "reviewer": "Automated blind review, two models (opus + sonnet)",
     "verdict": "agree",
-    "reason": "E-178 gives bus restart 644 A against 1,440 A, with no other recovery loads; OI-302 covers restart transients. | No is honestly worded for the stated gap and the named open item addresses it.",
+    "reason": "E-178 checks non-lighting bus restart 644 A against 1,440 A; light restart and cold start not evaluated; OI-302 covers restart transients; 127 kW light matches E-213. | E-178 bus restart 644 A vs 1,440 A confirmed; other recovery loads not evaluated; OI-302 transients on restart fits.",
     "date": "2026-12-06",
-    "packet": "P173",
+    "packet": "P204",
     "models": [
      "opus",
      "sonnet"
     ],
-    "answer_hash": "a31a7493e50d9c23"
-   },
-   "carried_from": "2026-12-06-RevEG-E-311",
-   "carried_on": "2026-12-06"
+    "answer_hash": "9af5dc67ef9010f8"
+   }
   }
  ]
 }

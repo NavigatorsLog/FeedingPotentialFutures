@@ -1,0 +1,153 @@
+{
+ "packet": "P210",
+ "release": "2026-12-06-RevEG-E-314",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-2084",
+   "question": "Does it account for harvest and processing labor?",
+   "context": [
+    "F-019: A food-production interruption occurs immediately before harvest.",
+    "F-020: A failed harvest coincides with a missed resupply window.",
+    "A3. Adversarial questions"
+   ],
+   "answer": "No",
+   "basis": "Harvest and processing labour is counted for P7 (E-030), not P10.",
+   "evidence": [
+    "E-030"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "CF"
+   ],
+   "fix": "OI-294",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "OI-295 is open: E-030 counts harvest and processing labour for the P7 crops and no record repeats it for P10."
+    },
+    "to_yes": "The crew-time estimate is stated for the P10 crops with harvest and processing hours per crop and the total against 90 h and 45 h.",
+    "next_step": {
+     "action": "Rerun the E-030 per-crop labour method on the P10 crop mix from DR-87 and E-213 and report the total against REQ-007's two readings [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-295",
+      "why": "the open item for this gap"
+     },
+     {
+      "id": "E-030",
+      "why": "P7 labour rates to rerun"
+     },
+     {
+      "id": "E-033",
+      "why": "P7 crew-time roll-up"
+     },
+     {
+      "id": "DR-87",
+      "why": "sets the P10 crops"
+     },
+     {
+      "id": "REQ-007",
+      "why": "crew-time budget"
+     },
+     {
+      "id": "Q-1478",
+      "why": "maintenance hours belong in the same estimate"
+     },
+     {
+      "id": "Q-2426",
+      "why": "specialist cover uses the same hours"
+     }
+    ],
+    "recheck_when": "The P10 crew-time rerun is recorded."
+   },
+   "evidence_text": {
+    "E-030": "Experiments row: E-030 | Per-crop labor rates for the P7 crew-time estimate: P7/P5 plant-labor ratio with sourced labor per kg by crop; does S2 fit 90 h? (OI-58) | inputs 5e99baf09d4708fd...; prereg cab73e1cc88b849d...; script 5d85907efb579e3e... | R1 ratio and S2 per index (nominal, worst); R2 fits if worst S2 <= 90 under both indices; R3 mass estimate pessimistic if worst r < 1.463 under both; R4 rank agreement rho >= 0.7; page-image check if verdict depends on Index A alone | Index B r 1.01-1.13 (S2 72.7-76.7 h); Index A r 0.56-0.73 (S2 57.5-63.4 h); rho 0.9; controls C1 1.4631, C2 within 2% | R2 P7 fits 90 h. R3 labor-follows-kg estimate pessimistic. R4 indices agree. Page check not requ [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-294 | COST AND PROCUREMENT (question ledger): the design is costed only as equivalent system mass (ESM); add a money estimate tied to the configuration, its confidence, cost drivers, lead times, single-source and hard-to-replace parts, manufacturing, assembly, maintenance and life-cycle cost | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-398": "OI-398 FOOD MODEL FAILURE CASES (E-311): Extend the day-by-day food model to run crop losses by cause and growth stage, robot downtime, repeat failures, two staple crops underperforming, delayed and early harvest, the worst credible harvest interval, and spoiled, contaminated, unreachable or process",
+    "OI-408": "OI-408 P10 OXYGEN BALANCE (R-09): reconstruct the P10 oxygen balance term by term from the model (crop production, plant respiration, residue oxidation, processing, crew, habitat exchange, storage) and show the habitat make-up (about 4.70 kg/d) from unrounded inputs Claude Open (2026-12-06), from ou",
+    "OI-407": "OI-407 TP-20 IN PROCEDURES v8 (R-09): replace TP-20's pre-P10 1.4% margin with the P10 margin (about 4.8%, E-213) and make TP-20 an integrated production test: edible and dry biomass, calories, protein, harvest index, water and nutrient use, light energy, temperature and humidity, CO2 uptake, O2 rel"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P210-001"
+  },
+  {
+   "qid": "Q-2693",
+   "question": "Is time-to-temperature-limit calculated after cooling loss?",
+   "context": [
+    "Unanswered",
+    "All Unanswered No Yes",
+    "Yes No Clear"
+   ],
+   "answer": "No",
+   "basis": "~~Time to the cold limit after heat loss is calculated (E-196); time to the hot limit after cooling loss is not.~~ Time to the cold limit after heat loss is calculated (E-196), and the spine's air-only warm-up to 40 degC after habitat cooling loss is about 34 min (E-169 R2); time to the hot limit after cooling loss is not calculated for the growth rooms or every space. [Fix changed from OI-297 to OI-382 after ledger blind review P207 (both reviewers: OI-297 does not name this gap; OI-382 does); chosen by Claude [CL].] [Basis and follow-up corrected after ledger blind review P208 (both reviewers: E-169 R2 computes the spine warm-up); chosen by Claude [CL].] [Follow-up corrected after ledger blind review P209 (one reviewer: E-217 gives no heat loads); chosen by Claude [CL].]",
+   "evidence": [
+    "E-196",
+    "E-169"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-382",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "The time to the cold limit is calculated (E-196) and the spine's warm-up is computed (E-169 R2: about 34 min to 40 degC), but no hot-limit time exists for the growth rooms or every space; OI-382 asks for it."
+    },
+    "to_yes": "A calculation gives the time to each space's hot limit after cooling loss, for each site.",
+    "next_step": {
+     "action": "Reuse E-196's thermal time method on the heat side for each growth room: first find a record of each room's heat load (E-217 gives only gas, water and nutrient interfaces; no per-room heat load was found in the record [CL]), then find the time to the crop and equipment upper limits.",
+     "who": "Claude (desk)",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-382",
+      "why": "thermal survival and backup cooling, time to unacceptable temperature"
+     },
+     {
+      "id": "OI-297",
+      "why": "resource closure and heat rejection"
+     },
+     {
+      "id": "E-169",
+      "why": "spine warm-up after cooling loss"
+     },
+     {
+      "id": "E-196",
+      "why": "time to cold limit"
+     },
+     {
+      "id": "OI-363",
+      "why": "component temperature limits"
+     },
+     {
+      "id": "OI-405",
+      "why": "hourly energy and heat simulation"
+     }
+    ],
+    "recheck_when": "OI-382 changes status, or a hot-limit time is recorded."
+   },
+   "evidence_text": {
+    "E-196": "Experiments row: E-196 | Power-free freeze protection for the module coolant loops (HOLD 51) | prereg, inputs, script hashed in FROZEN_HASHES_E196.txt | R1 works with no power at all; R2 drain within half the room's 2 to 0 degC time (Mars 50 mm aerogel 24.8 min, Moon 371 min), slower of square-law and linear loop resistance; R3 no water in pipes below 0 degC. Options F1 gravity drain, F2 heaters (decoy), F3 insulation only, F4 gravity plus 50 kPa nitrogen push; prefer no stored gas | F1 fails on Mars (up to 158 min); passes on the Moon (up to 359 min). F2 fails R1 (decoy as predicted). F3 fails R3. F4 passes (12.2 min or less). Gas 0.32 kg N2 per half loop, 2.6 L bottle at 10 MPa; drain tank [...]",
+    "E-169": "Experiments row: E-169 | Spine cooling when the habitat loop TCS-HAB is lost (fan coils on TCS-EM) | prereg, inputs, script, E-062/E-064/E-167/E-168 results hashed in FROZEN_HASHES_E169.txt | R1 survival spine heat, cable losses scaled by (47.5/337)^2, allowances kept [CL]; R2 air-only warm-up to 40 degC, reported; R3 units on TCS-EM = ceil(1.25 x heat / E-168 unit), no spare [CL]; R4 carried in radiator range if at most 5% of sizing load [CL]; R5 TCS-EM headers in spine, conditional; R6 mass. Control C1 reproduces 47.5 kW | Survival heat 0.59 / 0.08 / 0.27 kW (0.94 kW); air-only warm-up about 34 min; TCS-EM units 2 / 1 / 2; 2.0% of sizing load, in range; headers DN25 add 0.056 m2, need 0.28 [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-382 | THERMAL SURVIVAL AND BACKUP COOLING (E-311): Show the crew can hold a survival thermal state at reduced power, work out the time to an unacceptable temperature in every space after cooling loss, and show the backup cooling starts and has the capacity claimed. | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+   "closest_open_items": {
+    "OI-83": "OI-83 Crop tolerance to multi-day darkness during a power loss (lights shed first in the ConOps): find sources or define a demonstrator test Claude Open; E-050 uses BioSim's own constants (about 10 days of darkness with little loss, near-total loss by 21 days, C-260), which cite no plant data; a sou",
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla",
+    "OI-303": "OI-303 HAZARD REGISTER COMPLETION (question ledger review, 2026-12-01): assess the 122 Critical groups not assessed at Rev Z; add likelihood scoring to hazards; a startup and shutdown hazard sweep; a systematic search of each optimization for new failure modes Claude Open (question ledger review, 20"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P210-002"
+  }
+ ]
+}
