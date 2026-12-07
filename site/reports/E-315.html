@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="index,follow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-315</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not yet passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-315 report: walkthrough phase 0, water-module inventory from the drawings</h1>
+<p>Date 2026-12-06. Desk experiment by Claude [CL]. Decision behind it: DR-101 (Christopher: build the 3D walkthrough). AI safety gate not yet passed; human review required (DR-25). Preregistration hashed before any output (prereg_E315.md 4deee455); instrument extract_E315.py 5c234feb, decoy generator 282fba32, Rev EG generator draw_eg.py 8e9e3f6f and lib_draw.py b7fa15b5.</p>
+<p>Verdict: FAIL (R2). The register cannot yet be used unchecked.</p>
+<h2>Plain-language summary</h2>
+<p>The walkthrough must show only what the drawings say, so the first step was to pull the water module's parts and pipes straight out of the program that draws the sheets. The parts came out completely: all 34 equipment tags on D-300 were found. A planted fault in a decoy copy (one part removed) was caught. But one of the three pipe runs that D-300's notes describe in words did not come out: the condensate return from the pump through the UV unit to the nutrient tank. The drawing ends that line at a text label, "to TK-NS-Gn", and starts it again at the tank. A person reads that as one pipe; a geometry rule sees two loose ends. So pipe connections cannot be taken from geometry alone.</p>
+<h2>Rules</h2>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1 every D-300 equipment tag extracted</td>
+<td>PASS: 34 of 34</td>
+</tr>
+<tr>
+<td>R2 three note-described runs reproduced</td>
+<td>FAIL: K2 (LCV-SP-208 to TK-W-RES) and K3 (P-W-RES through CV-W-RES to a water line) pass; K1 (P-CD-Gn, CV-CD-Gn, UV-CD-Gn to TK-NS-Gn on CD-Gn-02) fails</td>
+</tr>
+<tr>
+<td>R3 decoy (UV-CD-Gn removed) fails R1 and K1</td>
+<td>PASS: UV-CD-Gn reported missing; K1 fails</td>
+</tr>
+<tr>
+<td>R4 reported</td>
+<td>59 derived connections; 14 loose line ends</td>
+</tr>
+</tbody>
+</table>
+<h2>Post hoc finding (after the verdict, disclosed)</h2>
+<p>K1 breaks between VB-CD-Gn at about (3.55, 7.75) and the tank inlet stub at (2.32, 5.9): the generator draws no line there; a "to TK-NS-Gn" text carries the connection, and both pieces carry the line id CD-Gn-02. So at least some connections live in text and shared line ids, not geometry. The 14 loose ends are candidates for the same convention or for real gaps; they are not yet sorted.</p>
+<h2>What follows</h2>
+<p>E-316 (to be preregistered): instrument v2 joins segments that share a line id and reads "to X" continuation labels, tested on fresh connections from notes not used here (D-301, D-302 and other D-300 notes), with a decoy, and every loose end listed for a human or blind reviewer. Until then the water module's pipes are shown as "from drawing geometry, not reviewed" and the K1 run is entered from the note, marked as such.</p>
+<h2>Files</h2>
+<p>prereg_E315.md, extract_E315.py, decoy/draw_eg_decoy.py, run_real/register_D300.json, run_real/rules.json, run_decoy/rules.json, d300_crop.png, FROZEN_HASHES_E315.txt.</p></body></html>
