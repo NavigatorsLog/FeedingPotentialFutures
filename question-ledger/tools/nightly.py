@@ -78,6 +78,7 @@ def make_items(Q, real, pool, rng, F=None):
         q = Q[a["qid"]]
         it = {"qid": a["qid"], "question": q["q"], "context": q.get("headings", []), "answer": a["answer"], "basis": a.get("basis", ""), "evidence": a.get("evidence", []),
               "facts": a.get("facts", []), "maturity": a.get("maturity"), "codes": a.get("codes") or [], "fix": a.get("fix"), "_real": real_}
+        if a.get("follow_up"): it["follow_up"] = a["follow_up"]   # E-314 (DR-100): reviewers check the follow-up too
         return F.enrich(it, a, q["q"]) if F else it
     items = [base(a, True) for a in real]
     inside = {a["qid"] for a in real}
@@ -159,7 +160,7 @@ def cmd_combine(P, PK, VA, VB):
             continue
         if not (both and outcome == "agree"): continue
         f = f"{P}/answers/{it['qid']}.json"; d = json.load(open(f, encoding="utf-8")); wrote = False
-        same = lambda a: all((a.get(k) or None) == (it.get(k) or None) for k in ("answer", "basis", "evidence", "maturity", "fix"))
+        same = lambda a: all((a.get(k) or None) == (it.get(k) or None) for k in ("answer", "basis", "evidence", "maturity", "fix", "follow_up"))
         for a in d["history"]:
             if a["release"] == r or (a.get("carried_from") and a["release"] > r and same(a)):
                 if not same(a): log["skipped_changed"].append(it["qid"]); continue

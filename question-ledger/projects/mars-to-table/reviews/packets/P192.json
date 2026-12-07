@@ -1,0 +1,104 @@
+{
+ "packet": "P192",
+ "release": "2026-12-06-RevEG-E-313",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-1849",
+   "question": "Could a reasonable reader interpret it more broadly than intended?",
+   "context": [
+    "Guaranteed",
+    "Closed",
+    "Complete"
+   ],
+   "answer": "No",
+   "basis": "Read as: can the project answer this for the items it applies to? [CL] Broader readings are checked by phrase rules only (E-221, E-222); reviewers still found overstatements. [Fix changed from OI-274 to OI-372 after the E-311 pointer sweep (both blind reviewers: does not fit) (first choice was closed or partly done; re-routed under E-311 amendment 1, chosen by Claude [CL]).]",
+   "evidence": [
+    "E-222"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-373",
+   "evidence_text": {
+    "E-222": "Experiments row: E-222 | Stale values and overstatements found by ledger review packets P005 to P018: pre-P10 one-unit-out light on D-201 and D-203, pre-Rev DZ room size and mass on D-400, the test-procedure count, the adopt page headline and an unlabelled external date, a P9 claim card, the Moon page's one-left light without the reserve, TP-26's P9 treatments, REQ-028 and REQ-032, blank source statuses, and two ledger facts | check_language_e222.py (E-221 rules, S4 to the 35 count, plus S18 to S27) and check_records_e222.py (C1 to C6) with prereg_E222.md hashed in FROZEN_HASHES_E222.txt before any fix; POST HOC v2 of both after the frozen control failed (disclosed) | Pass if S18 to S27 each [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-373 | OUTSIDE FALSIFICATION REVIEW (E-311): Have an outside human reviewer name the evidence most likely to reverse a major decision, the most consequential hidden assumption, the worst configuration discrepancy and the ways the mission could fail with all modelled targets met, and hold or schedule an unknown-unknowns workshop. | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+   "closest_open_items": {
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla",
+    "OI-320": "OI-320 DECOY DESIGN AND REVIEWER BLINDNESS (E-246 night 0): (1) in every packet P001 to P110 the planted wrong answer sat beside the real answer to the same question, so the 454 of 455 catch record probably flatters the reviewers; fixed from E-246 on; still to do: carry the caveat wherever the old r",
+    "OI-372": "OI-372 CLAIM AND FIX VERIFICATION RULES (E-311): Cap every public claim's maturity at its cited evidence (not only the 20 headline claims), recompute it when the evidence changes, and require every adopted fix to pass the same preregistered checks as the original design (E-198 bolted halves and E-21"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P192-001"
+  },
+  {
+   "qid": "Q-1728",
+   "question": "Does the evaluator detect a changed file hash?",
+   "context": [
+    "A11 Test configuration differs from frozen configuration Reject",
+    "A12 Test temperature outside the authorized range Reject",
+    "Evidence substitution"
+   ],
+   "answer": "Yes",
+   "basis": "For pinned evidence the checker compares each cited file's hash, recorded when the answer was written, with its hash now, and marks the answer STALE when it differs (rule L7); ~~this fired on about 43 answers on 2026-12-01 (E-226).~~ the same rule covers cited records: on 2026-12-01 changes to DR and OI records made about 45 answers STALE (E-226). Registers under site/ and the ledger README are pinned to the release instead of hashed. [Basis corrected after ledger blind review P191: E-226 says about 45, and those were record changes, not file changes; chosen by Claude [CL].]",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py",
+    "E-226"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "question-ledger/tools/check_ledger.py": "File question-ledger/tools/check_ledger.py (first lines): \"\"\"Question ledger check. Run from question-ledger/: python3 tools/check_ledger.py projects/mars-to-table [--release ID] [--self-test] Fails (exit 1) unless every rule passes. Rules: L1 every question has an answer for the current release L2 answer is Yes, No or N/A; maturity E0..E7; No codes from the list; stage S0..S8 L3 a Yes states what makes it Yes, cites evidence, gives a maturity, and says what would make it No L4 a No gives at least one diagnostic code and a fix (an OI that exists) or 'accepted: <reason>' L5 an N/A gives a reason of at least 8 words L6 every cited ID or file exists in the evidence index or the repository L7 ev [...]",
+    "E-226": "Experiments row: E-226 | Records still giving the Moon stay in sols after DR-90 (DR-28, DR-29, OI-297, C-172, C-146) and superseded values left unstruck (DR-52 one-left figures, PC-02 two-down light), from ledger review packets P067 to P071 | prereg_E226.md, check_e226.py (FROZEN_HASHES_E226.txt, before control); control on the unchanged repository | PASS if R1 to R7 all false on control and all true after the fixes; PARTIAL if a control check is already true; FAIL if any post check is false | Control: R1 to R7 all false. Post: all true. Also fixed outside the instrument (disclosed): moon.html hard-day story (61%, 20%, 176 days) and earth.html E-101 test levels | PASS | OI-129 item text, haz [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-318": "OI-318 EVIDENCE INDEX CONTENT HASHES (after blind review P105): 379 evidence IDs (drawing sheets, holds, public claims, hazard groups, occupancy holds) carry the placeholder 'present' instead of a hash of their content, so a change to one never makes the answers citing it STALE; hash each from its s",
+    "OI-384": "OI-384 LEDGER HASH COVERAGE AND UNIQUE ID PREFIXES (E-311): Hash files under site/ cited by path and the ledger README so a change makes dependent answers STALE, and remove ID prefix collisions (P- for crop plans, procedure parts and predictions; G for hazard groups and growth rooms). Claude Open (2",
+    "OI-317": "OI-317 COMPLETENESS AND DEPENDENCY RULES (after blind review P103): a test campaign, or a claim resting on one, passes only when every procedure it requires has a recorded run; and a model's results are marked stale automatically when a frozen input or source it uses changes, as ledger answers alrea"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P192-002"
+  },
+  {
+   "qid": "Q-0751",
+   "question": "Are project files protected against accidental overwrite or loss?",
+   "context": [
+    "SECTION 23 — REPRODUCIBILITY, DIGITAL ASSET MANAGEMENT AND TOOLCHAIN CONTROL"
+   ],
+   "answer": "No",
+   "basis": "~~Nothing is overwritten silently: new output folders each time, superseded files renamed, strike-through, git history.~~ Overwrite is guarded (new output folders, superseded files renamed, strike-through, git history), but protection against loss is not shown: no backup and restore procedure has been written and tested (OI-354), and E-309 found hash-listed files missing from the archive. [Answer changed from Yes to No after ledger blind review P191 (loss protection is not shown); chosen by Claude [CL].]",
+   "evidence": [
+    "E-309",
+    "OI-354",
+    "question-ledger/README.md"
+   ],
+   "facts": [
+    "FACT-12"
+   ],
+   "maturity": null,
+   "codes": [
+    "NT"
+   ],
+   "fix": "OI-354",
+   "evidence_text": {
+    "E-309": "Experiments row: E-309 | Zenodo deposit package documented in depth (R-08 D3, Christopher 2026-12-06): .zenodo.json, CITATION.cff, archive guide, SHA-256 manifest, archive tool, reproducibility inventory; hash-file audit and clean reruns | prereg_E309.md dd0dcc77; e309_audit.py 592a9969 (hashaudit, rerun, manifest, verify) | Z1 Zenodo metadata complete; Z2 CITATION.cff valid; Z3 manifest covers every tracked file and verifies, decoy hash must be caught; Z4 at least 95% of present hash-listed files match; Z5 clean reruns E290 to E308, at least 50% reproduce; Z6 no email, no unreleased keys, no private keys; Z7 archive guide sections and gate line | Z4 PASS (296 of 296 present files match; 97  [...]",
+    "OI-354": "OpenItems row: OI-354 | DATA WORKFLOW AND BACKUP (E-311): Map how values move between catalog, Sheet, Drive, D: drive, GitHub and site, list each manual copy step as an error source, automate the steps where practical, and write and test a backup and restore procedure. | Claude | Open (2026-12-06), from the E-311 pointer sweep",
+    "question-ledger/README.md": "File question-ledger/README.md (first lines): # Question ledger Every project is held to every question. Each question gets one current answer per release, every answer cites evidence that lives in this repository, and every answer is reviewed by someone other than the person who wrote it. A check runs on every push and fails until all of that is true. AI safety gate not yet passed; human review required (DR-25). **Status (release [struck: 2026-12-05-RevEA-E-292] [struck: 2026-12-05-RevEA-E-293] [struck: 2026-12-05-RevEA-E-294] [struck: 2026-12-05-RevEA-E-295] [struck: 2026-12-05-RevEA-E-296] [struck: 2026-12-05-RevEA-E-297] [struck: 2026-12-05-RevEB-E-298] [struck: 2026-12-05-RevEB-E-299] [ [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-354 | DATA WORKFLOW AND BACKUP (E-311): Map how values move between catalog, Sheet, Drive, D: drive, GitHub and site, list each manual copy step as an error source, automate the steps where practical, and write and test a backup and restore procedure. | Claude | Open (2026-12-06), from the E-311 pointer sweep",
+   "closest_open_items": {
+    "OI-384": "OI-384 LEDGER HASH COVERAGE AND UNIQUE ID PREFIXES (E-311): Hash files under site/ cited by path and the ledger README so a change makes dependent answers STALE, and remove ID prefix collisions (P- for crop plans, procedure parts and predictions; G for hazard groups and growth rooms). Claude Open (2",
+    "OI-282": "OI-282 REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions Claude Open (quest",
+    "OI-298": "OI-298 QUESTION LEDGER PROCESS (question ledger review, 2026-12-01): a test-run record schema with raw-data hashes, the procedure hash, article and configuration IDs, expected data files, exclusions with reasons, and duplicate and reuse detection; an authorization record for human reviewers with sco"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P192-003"
+  }
+ ]
+}

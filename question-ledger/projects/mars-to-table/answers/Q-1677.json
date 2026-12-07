@@ -2981,26 +2981,94 @@
    "fix": "OI-298",
    "release": "2026-12-06-RevEG-E-313",
    "answered_by": "Claude (answering)",
-   "date": "2026-12-05",
+   "date": "2026-12-06",
    "evidence_hashes": {
-    "question-ledger/tools/check_ledger.py": "c02da7318c939275",
+    "question-ledger/tools/check_ledger.py": "2f157df9cf8bcf29",
     "question-ledger/tools/add_question.py": "f2de90aeb92d9770",
     "OI-298": "99e96cdefc46460c"
    },
    "fact_values": {},
+   "review_voided": {
+    "date": "2026-12-06",
+    "why": "answer or its pinned evidence changed after review",
+    "old_review": {
+     "reviewer": "Automated blind review, two models (opus + sonnet)",
+     "verdict": "agree",
+     "reason": "L11 catches duplicate and retired question IDs; current() lets a later record for the same qid and release silently replace the earlier one; OI-298's added scope fixes that. | Answer, basis and cited records are consistent; No answers carry a code and an open fix; scope is stated.",
+     "date": "2026-12-05",
+     "packet": "P145",
+     "models": [
+      "opus",
+      "sonnet"
+     ],
+     "answer_hash": "c02cb4630fd17216"
+    }
+   },
    "review": {
     "reviewer": "Automated blind review, two models (opus + sonnet)",
     "verdict": "agree",
-    "reason": "L11 catches duplicate and retired question IDs; current() lets a later record for the same qid and release silently replace the earlier one; OI-298's added scope fixes that. | Answer, basis and cited records are consistent; No answers carry a code and an open fix; scope is stated.",
-    "date": "2026-12-05",
-    "packet": "P145",
+    "reason": "L11 fails duplicate or retired question IDs, but current() does out[qid]=a so a second record for the same qid and release silently overwrites the first; OI-298's added scope flags exactly that. | L11 catches duplicate question IDs, while current() in check_ledger.py lets a later answer record replace an earlier one silently; OI-298 scope (added after P108) names flagging duplicate answer records.",
+    "date": "2026-12-06",
+    "packet": "P191",
     "models": [
      "opus",
      "sonnet"
     ],
-    "answer_hash": "c02cb4630fd17216"
+    "answer_hash": "8d32f7901a7360b2"
+   }
+  },
+  {
+   "qid": "Q-1677",
+   "answer": "No",
+   "basis": "Duplicate question IDs are detected (rule L11 fails on an ID used twice or a retired ID back in use; add_question.py numbers over every ID used), but duplicate answer records are not: a second record for the same question and release silently replaces the first (found by blind review P108).",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py",
+    "question-ledger/tools/add_question.py",
+    "OI-298"
+   ],
+   "facts": [],
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-298",
+   "release": "2026-12-06-RevEG-E-314",
+   "answered_by": "Claude (answering)",
+   "date": "2026-12-06",
+   "evidence_hashes": {
+    "question-ledger/tools/check_ledger.py": "2f157df9cf8bcf29",
+    "question-ledger/tools/add_question.py": "f2de90aeb92d9770",
+    "OI-298": "99e96cdefc46460c"
    },
-   "carried_from": "2026-12-05-RevED-E-302",
+   "fact_values": {},
+   "review_voided": {
+    "date": "2026-12-06",
+    "why": "answer or its pinned evidence changed after review",
+    "old_review": {
+     "reviewer": "Automated blind review, two models (opus + sonnet)",
+     "verdict": "agree",
+     "reason": "L11 catches duplicate and retired question IDs; current() lets a later record for the same qid and release silently replace the earlier one; OI-298's added scope fixes that. | Answer, basis and cited records are consistent; No answers carry a code and an open fix; scope is stated.",
+     "date": "2026-12-05",
+     "packet": "P145",
+     "models": [
+      "opus",
+      "sonnet"
+     ],
+     "answer_hash": "c02cb4630fd17216"
+    }
+   },
+   "review": {
+    "reviewer": "Automated blind review, two models (opus + sonnet)",
+    "verdict": "agree",
+    "reason": "L11 fails duplicate or retired question IDs, but current() does out[qid]=a so a second record for the same qid and release silently overwrites the first; OI-298's added scope flags exactly that. | L11 catches duplicate question IDs, while current() in check_ledger.py lets a later answer record replace an earlier one silently; OI-298 scope (added after P108) names flagging duplicate answer records.",
+    "date": "2026-12-06",
+    "packet": "P191",
+    "models": [
+     "opus",
+     "sonnet"
+    ],
+    "answer_hash": "8d32f7901a7360b2"
+   },
+   "carried_from": "2026-12-06-RevEG-E-313",
    "carried_on": "2026-12-06"
   }
  ]

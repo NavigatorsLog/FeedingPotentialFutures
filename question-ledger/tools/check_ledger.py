@@ -121,7 +121,10 @@ def check_answer(a, qids):
     return e
 def _canon(k, v):   # standing facts were renamed SF-nn -> FACT-nn on 2026-12-01 (SF- is also the drawings' safety-function prefix); hash the canonical name
     return [re.sub(r"^FACT-(\d+)$", r"SF-\1", x) for x in v] if k == "facts" and v else v   # hash in the original SF- form so earlier reviews stay valid
-def answer_hash(a): return H(json.dumps({k: _canon(k, a.get(k)) for k in ("qid", "release", "answer", "basis", "evidence", "facts", "maturity", "codes", "stage", "fix", "reopen_if")}, sort_keys=True, ensure_ascii=False))
+def answer_hash(a):   # E-314: the follow_up block (DR-100) is hashed only when present, so earlier answers keep their hashes and reviews
+    d = {k: _canon(k, a.get(k)) for k in ("qid", "release", "answer", "basis", "evidence", "facts", "maturity", "codes", "stage", "fix", "reopen_if")}
+    if a.get("follow_up"): d["follow_up"] = a["follow_up"]
+    return H(json.dumps(d, sort_keys=True, ensure_ascii=False))
 MALFORMED = []
 def current(files):
     out = {}
@@ -164,6 +167,12 @@ def main():
     if len(caught) < len(dec): res["failing"].setdefault("L10 decoy not caught", []).extend(res["decoys"]["missed"])
     for k, f in FV.items():
         if not f[0]: res["failing"].setdefault("L7 standing fact false", []).append(k)
+    # E-314 (DR-100): count No answers that carry a follow-up branch; becomes failure L4b once cfg["require_follow_up"] is true
+    _no = [a for a in A.values() if a.get("answer") == "No"]; _fu = [a for a in _no if a.get("follow_up")]
+    res["follow_up"] = {"no_answers": len(_no), "with_follow_up": len(_fu)}
+    if cfg.get("require_follow_up"):
+        for a in _no:
+            if not a.get("follow_up"): res["failing"].setdefault("L4b No needs a follow-up (DR-100)", []).append(a["qid"])
     res["verdict"] = "PASS" if not res["failing"] else "FAIL"
     out = {k: (v if k != "failing" else {kk: {"n": len(vv), "first": vv[:10]} for kk, vv in v.items()}) for k, v in res.items()}
     json.dump(out, open(f"{P}/ledger_status.json", "w"), indent=1)
