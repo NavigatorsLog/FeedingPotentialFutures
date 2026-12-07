@@ -83,6 +83,9 @@ def make_items(Q, real, pool, rng, F=None):
     items = [base(a, True) for a in real]
     inside = {a["qid"] for a in real}
     outside = [a for a in pool if a["qid"] not in inside]; rng.shuffle(outside)
+    _fu = [bool(a.get("follow_up")) for a in real]   # E-314: decoys must look like the real items (all with a follow-up, or all without)
+    if _fu and all(_fu): outside = [a for a in outside if a.get("follow_up")]
+    elif _fu and not any(_fu): outside = [a for a in outside if not a.get("follow_up")]
     want = max(1, len(real) // 10); kinds = ["K1", "K2", "K3"]; got = 0; k = 0
     for a in outside:
         if got >= want: break
