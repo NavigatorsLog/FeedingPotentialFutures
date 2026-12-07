@@ -4,6 +4,8 @@ A crop and food system concept for 15 crew and 500 sols, planned for the Moon, M
 
 **AI safety gate not yet passed; human review required.** Every review of these designs so far was done by artificial intelligence. People must review the designs and the process before any use. This is a concept, not for construction.
 
+**Archived on Zenodo:** [doi.org/10.5281/zenodo.24902672](https://doi.org/10.5281/zenodo.24902672) (all versions; this release is [10.5281/zenodo.24902673](https://doi.org/10.5281/zenodo.24902673)).
+
 ## What is here
 - `site/`: the static website: home, why grow food, the Moon, Mars and Earth (story, design, drawings, open problems), three restaurant-style menus, every drawing explained, safety and status, questions, library and reports.
 - `netlify.toml`: Netlify publishes `site/` on every push to `main`. There is no build step.

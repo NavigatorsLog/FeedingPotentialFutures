@@ -102,7 +102,7 @@ A rerun by the same AI is an internal repetition, not an independent reproductio
 - Scripts, generators, checkers and tools: Apache License 2.0 (`LICENSE`, `NOTICE`).
 - No patents are claimed (DR-08, DR-13, DR-97).
 
-Cite the Zenodo record (its DOI is shown on the record page), or use `CITATION.cff` at the repository root. Suggested credit: "Feeding Potential Futures, Christopher Blake Head, Navigator's Log R&D (CC BY 4.0)".
+Cite the Zenodo record ~~(its DOI is shown on the record page)~~: concept DOI https://doi.org/10.5281/zenodo.24902672 (always the newest version); this version, release 2026-12-06-RevEG-E-312, is https://doi.org/10.5281/zenodo.24902673. Or use `CITATION.cff` at the repository root. Suggested credit: "Feeding Potential Futures, Christopher Blake Head, Navigator's Log R&D (CC BY 4.0)".
 
 ## 10. Versions
 
