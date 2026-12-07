@@ -1,0 +1,1 @@
+P189: sonnet's whole-folder grep printed lines from evidence/E312 verdict files (which discuss these four answers); not opened by its report. evidence/E312 removed from the reviewer copy before the opus review. Disclosed in E-312.
