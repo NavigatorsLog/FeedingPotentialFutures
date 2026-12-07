@@ -1,0 +1,2857 @@
+{
+ "packet": "P211",
+ "release": "2026-12-07-RevEG-E-321",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-1049",
+   "question": "Are resource requirements evaluated under minimum and maximum demand?",
+   "context": [
+    "SECTION 7 — SYSTEM MASS, ENERGY, WATER, AND RESOURCE ACCOUNTING"
+   ],
+   "answer": "No",
+   "basis": "Peaks are evaluated for power (E-200) and O2 (hourly, E-204), and water has a bound (373.4 kg/d, E-217); other resources are not.",
+   "evidence": [
+    "E-204",
+    "E-217"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-297",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Peaks are set for power (E-200), oxygen by the hour (E-204) and water (E-217 bound 373.4 kg/d); other resources have no minimum and maximum, and OI-297 is open."
+    },
+    "to_yes": "A table gives minimum and maximum demand for each resource (power, O2, CO2, water, heat, nutrients, crew hours), each with its source record.",
+    "next_step": {
+     "action": "Build the table from records that already hold a peak: power E-200, O2 E-204 (IR-01 0.1 kg/h, IR-10 0.49 kg/h hourly), CO2 delivery E-190 (at least 2.53 kg/h), water E-217, nutrients E-217 (378 to 757 kg per rotation), then mark heat and the rest not in the record [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-297",
+      "why": "resource closure, heat and units"
+     },
+     {
+      "id": "OI-405",
+      "why": "hourly energy and heat simulation"
+     },
+     {
+      "id": "E-200",
+      "why": "power peak"
+     },
+     {
+      "id": "E-204",
+      "why": "hourly O2"
+     },
+     {
+      "id": "E-190",
+      "why": "CO2 delivery"
+     },
+     {
+      "id": "E-217",
+      "why": "water and nutrient interface values"
+     },
+     {
+      "id": "Q-0131",
+      "why": "same open item: full-duration balances"
+     }
+    ],
+    "recheck_when": "OI-297's closed account or OI-405's hourly simulation is published."
+   },
+   "evidence_text": {
+    "E-204": "Experiments row: E-204 | Hour-by-hour O2 balance and the growth-room light schedule (R-03 C5) | prereg, inputs, script hashed in FROZEN_HASHES_E204.txt; run 2 correction note, inputs and script frozen before run 2; post hoc swing labelled | Hourly net = crops - crew - residue; crop dark respiration 0.2 of light rate [CL]; crew sleep 0.7 [CL]; schedules SA all together, SB pairs 12 h apart, SC rolling 6 h; IR-01 = chosen peak plus 50%; choose lowest peak removal, ties lowest supply; not SA goes to Christopher; control: hourly sums equal -5.19 kg/d; decoy: daily average shows no removal | Run 1 (16 h photoperiod everywhere, wrong): SA 0.32 / 1.10, SB 0.32 / 0.51, SC 0.04 / 0.61 kg/h removal /  [...]",
+    "E-217": "Experiments row: E-217 | Habitat interfaces with the P10 crops (DR-87, DR-88; OI-262 step 4) | prereg, e217_run.py (E-049 fill and rates; E-211 case() unchanged) and inputs hashed in FROZEN_HASHES_E217.txt | R1 worst room loss at most 10.0 kg/d O2 (DR-78); R2 IR-01 peak at most 0.1 kg/h; R3 new values reported | O2 makeup 5.19 to 4.70 kg/d; worst room loss 9.74 (G3) to 9.42 (G4) kg/d, E-199 basis; IR-01 peak 0.036 kg/h; CO2 store 300 kg; water 172.5 (bound 373.4) kg/d; vapour 64.1 kg/d; nutrients 378 to 757 kg per rotation; phase 1 within 1 to 16%. K1, K2 pass; K3 (E-211 room loss 7.73 vs E-199 9.74) disclosed, change added to E-199. R1, R2 pass. P1 right, P2 and P3 wrong | New interface val [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-297 | RESOURCE CLOSURE, HEAT AND UNITS (question ledger review, 2026-12-01): one closed account on the P10 crops for water, O2, CO2, nitrogen, phosphorus and trace nutrients, heat and stored inventory over the full stay ([struck: 500 days and 500 sols] [struck: 500 sols on the Moon and on Mars, DR-28] 500 sols on Mars and the same 513.75 days on the Moon, DR-90), with accumulation, losses, startup, maintenance and shutdown needs, minimum and maximum demand, heat paths and worst [...]",
+   "closest_open_items": {
+    "OI-405": "OI-405 HOURLY ENERGY AND HEAT (R-09): one hour-by-hour power and heat simulation across lighting on and off, cooking and robot peaks, pump and cooling failures, one and two reactors out, and emergency heat rejection, with water recovery taken as a range rather than a fixed 98%; daily averages cannot",
+    "OI-352": "OI-352 REQUIREMENTS CLASSIFICATION (E-311): Class every requirement as mandatory or preference and as safety-critical or performance, list objectives that conflict, add inspection, repair and replacement requirements, and write a rule that cost or mass savings may not weaken safety-critical or verif",
+    "OI-368": "OI-368 REQUIREMENTS AND FUNCTIONAL BASELINE (E-311): Give every requirement a type (functional, performance, safety, interface, environmental, operational, regulatory), an owner, a rationale, a necessity check and a trace to an approved source and a stakeholder need; move design baselines out of the"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-001"
+  },
+  {
+   "qid": "Q-1874",
+   "question": "Food share Can the denominator and calculation be reproduced?",
+   "context": [
+    "8. The responsible decision record.",
+    "9. The current disposition.",
+    "Claim category Reproduction question"
+   ],
+   "answer": "No",
+   "basis": "The denominator is stated (menu with EVA days, 1,645.5 kcal, DR-87, E-213), but the calculation cannot be rerun from the repository.",
+   "evidence": [
+    "DR-87",
+    "E-213"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "The denominator is stated (1,645.5 kcal, DR-87, E-213) but E-213's script is not in the repository; only E-220 reproduces the 1,645.5 figure there (its control C3)."
+    },
+    "to_yes": "A fresh copy of the repository runs a script that prints 1,645.5 kcal per person-day, 52.5% grown share and 355.3 m2, matching E-213.",
+    "next_step": {
+     "action": "Copy e213_run.py and the E-045 to E-047 inputs named in FROZEN_HASHES_E213.txt from Drive and D: into an evidence folder with a RUN.md and rerun; compare with E-220's C3 result.",
+     "who": "Christopher supplies the files; Claude reruns",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-282",
+      "why": "reproducibility in the repository"
+     },
+     {
+      "id": "OI-399",
+      "why": "whole-stay grown share ledger in the repository"
+     },
+     {
+      "id": "E-213",
+      "why": "grown-food margin calculation"
+     },
+     {
+      "id": "E-220",
+      "why": "control C3 reproduces 1,645.5"
+     },
+     {
+      "id": "DR-87",
+      "why": "P10 baseline"
+     },
+     {
+      "id": "FACT-11",
+      "why": "scripts kept off the repository"
+     }
+    ],
+    "recheck_when": "E-213's script is in the repository, or OI-399's ledger is built."
+   },
+   "evidence_text": {
+    "DR-87": "Decision: AI safety gate not passed; human review required (DR-25). Basis: E-213, DR-86. Decided by Christopher Blake Head (chose the recommended option, O1). Crops sized to grow 52.5% of the menu with EVA days counted (1,645.5 kcal per person per day, from 1,585.5): about 15 m2 more growing area (355 m2), 9 kW more crop light, 16 kW more design power, 4 to 5% more total mass. Harvest can fall about 5% short and still meet REQ-003. DR-06's 52.5% now counts EVA days. Drawings stay at P9 until the follow-on work (OI-262): area placement, menu re-solve, load-shed rerun, interface recompute.",
+    "E-213": "Experiments row: E-213 | What does it cost to restore DR-06's grown-food margin once EVA days are counted? (DR-86) | prereg, e213_run.py, upstream E-045, E-046, E-047 hashed in FROZEN_HASHES_E213.txt | Recommend the least-cost option with at least a 4.5% yield margin; also put the middle option forward if total ESM rises over 5% | O1 (52.5% of the 3,134 kcal menu): 355.3 m2 (+4.5%), 127.1 kW light (+7.5%), 283.4 kW design (+5.8%), growth ESM +5.0%, total ESM +4.1 to 4.6%, margin 4.8%. O2 (51.5%): +2.2% area, +1.9 to 2.1% ESM, margin 2.9%. K1 reproduced E-046 Part A exactly; K2 decoy pass. Predictions P1, P2, P3 all wrong | O1 recommended; Christopher chose O1 (DR-87): crop baseline P10; foll [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-355": "OI-355 CODE REVIEW AND SOFTWARE CHECKS (E-311): Have a person review project scripts and AI-written code changes, check each major calculation's code against an independent hand calculation, add input range checks to the scripts, and record the technical reason each software tool was chosen. Claude ",
+    "OI-272": "OI-272 SEPARATE PUBLIC LADDERS (R-05 F17, F18, F40): desk maturity, human review and hardware test shown as three scales; closure types administrative, analytical, physical; drawn vs calculated vs tested safeguards; menu calculation vs supply vs palatability; reconsider the word validated Claude Ope",
+    "OI-399": "OI-399 WHOLE-STAY GROWN SHARE LEDGER (E-311): Rebuild the whole-stay grown food share on the P10 crops from a day-by-day ledger kept in the repository, including startup, failed batches and recovery, and restate the published figure from it. Claude Open (2026-12-06), from the E-311 pointer sweep (am"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-002"
+  },
+  {
+   "qid": "Q-2116",
+   "question": "A-005 Carbon dioxide removal capacity declines Is there sufficient independent monitoring?",
+   "context": [
+    "F-028: Smoke or combustion products contaminate the atmosphere.",
+    "F-029: Fire detection is delayed by a failed sensor.",
+    "ID Scenario Primary challenge"
+   ],
+   "answer": "No",
+   "basis": "Independent CO2 monitoring is planned only as manual checks (OI-276). [Fix changed from OI-276 to OI-267 after the E-311 pointer sweep (both blind reviewers: does not fit).]",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-267",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Independent CO2 monitoring is planned only as manual checks (OI-276); OI-267's common-cause review lists independent CO2 and O2 monitoring and is open."
+    },
+    "to_yes": "A record names the instrument that would show CO2 removal capacity declining and a second instrument that shares no sensor, power or logic with it.",
+    "next_step": {
+     "action": "State which signal would show declining CO2 removal today (the commons CO2 alarm 2.35 mmHg and trip 2.85 mmHg set in E-192) and whether a second independent instrument is drawn; the second is not in the record [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-267",
+      "why": "common-cause review incl. independent CO2 and O2 monitoring"
+     },
+     {
+      "id": "OI-276",
+      "why": "manual checks when sensors fail"
+     },
+     {
+      "id": "E-192",
+      "why": "CO2 alarm and trip set points"
+     },
+     {
+      "id": "D-612",
+      "why": "alarm and trip table"
+     },
+     {
+      "id": "Q-2564",
+      "why": "same gap: independent atmosphere monitoring"
+     }
+    ],
+    "recheck_when": "OI-276's portable checks are written or a second CO2 instrument is drawn."
+   },
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-267 | COMMON-CAUSE REVIEW (R-05 F24): for each catastrophic group, check the two safeguards for shared power, logic, sensors, final element, location and environment, maintenance, operator and supplier; G058 first; include independent CO2 and O2 monitoring (C-330). Gemini's G058 redesign is unverified input | Claude | Open (R-05, 2026-12-01)",
+   "closest_open_items": {
+    "OI-276": "OI-276 MANUAL CHECKS WHEN SENSORS FAIL (R-05 F35): portable checks of O2, CO2, pressure and water quality; isolating bad water in one room without stopping the rest; procedure and kit Claude Open (R-05, 2026-12-01)",
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla",
+    "OI-356": "OI-356 HUMAN REVIEW FRAMEWORK (E-311): Write the qualifications each review discipline needs, the independent review each test needs, who other than Christopher approves a test plan before it runs, and set up a controlled evidence package that outside reviewers can access. Claude Open (2026-12-06), "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-003"
+  },
+  {
+   "qid": "Q-0592",
+   "question": "Are common-cause and common-mode failures identified?",
+   "context": [
+    "SECTION 13 — SAFETY, HAZARDS AND RISK REDUCTION"
+   ],
+   "answer": "No",
+   "basis": "Common-cause failures are not identified systematically.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "SF"
+   ],
+   "fix": "OI-267",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Common-cause failures are not listed systematically; OI-267 will check shared power, logic, sensors, location and others per catastrophic group."
+    },
+    "to_yes": "A table lists, for each catastrophic hazard group, the shared causes that could defeat its safeguards, with each cause marked designed out or open.",
+    "next_step": {
+     "action": "Use the 15 catastrophic groups flagged in the hazard register status tab (OI-185: G001, G021, G033, G058 and others) as the rows and add one common-cause column set [CL].",
+     "who": "Claude drafts; human safety reviewer checks",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-267",
+      "why": "common-cause review"
+     },
+     {
+      "id": "OI-185",
+      "why": "15 catastrophic hazard groups flagged"
+     },
+     {
+      "id": "OI-376",
+      "why": "formal FMEA and single-point failures"
+     },
+     {
+      "id": "OI-303",
+      "why": "hazard register completion"
+     },
+     {
+      "id": "Q-1463",
+      "why": "same open item"
+     },
+     {
+      "id": "Q-0599",
+      "why": "same open item"
+     }
+    ],
+    "recheck_when": "OI-267 or OI-376 is done."
+   },
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-267 | COMMON-CAUSE REVIEW (R-05 F24): for each catastrophic group, check the two safeguards for shared power, logic, sensors, final element, location and environment, maintenance, operator and supplier; G058 first; include independent CO2 and O2 monitoring (C-330). Gemini's G058 redesign is unverified input | Claude | Open (R-05, 2026-12-01)",
+   "closest_open_items": {
+    "OI-380": "OI-380 ATMOSPHERE AND PRESSURE IN FAILURES (E-311): Show O2, CO2 and pressure stay within limits with a compartment isolated, in single and double failures and after a pressure regulator failure, and table the pressure differences between all compartments. Claude Open (2026-12-06), from the E-311 po",
+    "OI-107": "OI-107 Hazard rule amendment for the next run: a Catastrophic hazard needs at least one control that prevents the cause, not only consequence controls; plus a human safety review when a qualified reviewer is available Claude, Christopher ~~Open~~ APPLIED 2026-11-23 in E-059 (cause-acting control req",
+    "OI-398": "OI-398 FOOD MODEL FAILURE CASES (E-311): Extend the day-by-day food model to run crop losses by cause and growth stage, robot downtime, repeat failures, two staple crops underperforming, delayed and early harvest, the worst credible harvest interval, and spoiled, contaminated, unreachable or process"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-004"
+  },
+  {
+   "qid": "Q-1844",
+   "question": "What exactly is being described?",
+   "context": [
+    "Guaranteed",
+    "Closed",
+    "Complete"
+   ],
+   "answer": "No",
+   "basis": "Read as: can the project answer this for the items it applies to? [CL] Claim words such as closed, complete or verified are not defined in one place.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-272",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "The glossary defines maturity levels but not claim words such as closed, complete or verified, and OI-272 is open."
+    },
+    "to_yes": "One place (the glossary) defines each claim word the site uses (closed, complete, verified, validated, tested) and a check flags a use that breaks the definition.",
+    "next_step": {
+     "action": "Count where the site uses closed, complete and verified, then add one glossary entry each, reusing the closure types OI-272 names (administrative, analytical, physical); the E-225 check is a model for the language check.",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-272",
+      "why": "separate public ladders and closure types"
+     },
+     {
+      "id": "E-225",
+      "why": "check that removed 'validated' for levels 4 and 5"
+     },
+     {
+      "id": "Q-0036",
+      "why": "same open item: the word validated"
+     },
+     {
+      "id": "Q-1597",
+      "why": "same gap: claims worded beyond evidence"
+     }
+    ],
+    "recheck_when": "The glossary gains the claim-word entries, or OI-272 is closed."
+   },
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-272 | SEPARATE PUBLIC LADDERS (R-05 F17, F18, F40): desk maturity, human review and hardware test shown as three scales; closure types administrative, analytical, physical; drawn vs calculated vs tested safeguards; menu calculation vs supply vs palatability; reconsider the word validated | Claude | Open (R-05, 2026-12-01)",
+   "closest_open_items": {
+    "OI-343": "OI-343 INBOUND LICENCES (E-308, blind review P160): record the licence, usage restrictions, cost and availability of every tool, dataset and source the project uses (for example BioSim, BVAD, the standards cited, and software libraries such as iapws); the project's own outbound licence is set by DR-",
+    "OI-316": "OI-316 AUTHORIZATION AND INDEPENDENCE (after blind review P103): an authorized-change record, so the ledger can tell an authorized change to an answer, evidence file or register from an unauthorized one (hashes show only that something changed); an evaluation of each reviewer's independence beyond n",
+    "OI-284": "OI-284 REQUIREMENTS VERIFICATION MATRIX (question ledger): for every REQ, the design element that meets it, the analysis behind it, the verification method (test, analysis, inspection, demonstration), its current status, and whether it can be verified now; flag requirements not written in measurable"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-005"
+  },
+  {
+   "qid": "Q-0417",
+   "question": "Are data from different environments combined only when scientifically justified?",
+   "context": [
+    "SECTION 4 — TECHNICAL DATA, INPUTS AND SOURCE RELIABILITY"
+   ],
+   "answer": "No",
+   "basis": "Mixed environments are flagged (EDEN versus BVAD scale E-012; Earth-pressure yields applied at base pressure) but not justified; TP-20 is planned.",
+   "evidence": [
+    "E-012",
+    "TP-20"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "NT"
+   ],
+   "fix": "OI-293",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Earth-pressure yields and EDEN versus BVAD scale are used at base pressure and scale with only a flag (E-012, E-007); TP-20 would measure the difference but is not run."
+    },
+    "to_yes": "Each model input from a different environment carries a stated reason or a measured correction, and TP-20's base-pressure result is compared with its ordinary-air comparison.",
+    "next_step": {
+     "action": "Mark every yield and scale value in the models as Earth-pressure, base-pressure or other-scale and state the tolerance the design tolerates, using the 5% yield margin from DR-87 as the bound; E-307's stage 2 adds the ordinary-air comparison room [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-293",
+      "why": "yield data at base pressure and oxygen with TP-20"
+     },
+     {
+      "id": "TP-20",
+      "why": "crop grow-out at base pressure"
+     },
+     {
+      "id": "E-307",
+      "why": "stage 2 base-pressure room with ordinary-air room"
+     },
+     {
+      "id": "E-012",
+      "why": "at-scale cross-check"
+     },
+     {
+      "id": "E-007",
+      "why": "BVAD versus EDEN"
+     },
+     {
+      "id": "DR-87",
+      "why": "5% yield margin"
+     },
+     {
+      "id": "Q-0919",
+      "why": "same gap: source conditions"
+     }
+    ],
+    "recheck_when": "TP-20 is run or OI-293 is closed."
+   },
+   "evidence_text": {
+    "E-012": "Experiments row: E-012 | At-scale cross-checks of P5 mass, non-lighting power and volume against the DLR lunar Greenhouse Module design (658 m2) and EDEN; peanut height sourcing; and a shielded vs unshielded greenhouse volume sensitivity | inputs f5e456c2df65de77...; prereg 1cb38b287538143b...; script daf36720f23988c5... | R1 growth-hardware kg/m2 within +/-50% of GHM = consistent; R2 GHM non-lighting kW/m2 below E-009 best = supports below N1; R3 volume m3/m2 within +/-25% of GHM petals = consistent; R4 unshielded reduction >= 25% at Moon fission = first-order; R5 effect on best estimate | Mass 57.4 vs 39.9 kg/m2 (1.44x); GHM non-lighting 0.253 per kW light (P5 136 to 158 kW); volume 3.59 v [...]",
+    "TP-20": "Test procedure (TP-V7): TP-20 and TP-21 pass marks reset for P10; 35 written) Plain-language summary v7 resets two pass marks for the bigger crop plan P10 (DR-87, DR-88). TP-20's yield mark falls from 98.6% to 95.0% of the model, a 5% margin, which is what DR-87 bought. TP-21's oxygen mark falls from 97.45% to 94.65% , because the worst room loss now needs 9.42 kg/d of the habitat's 10 kg/d supply (E-217). Both are worked out by tp20_p10_numbers.py, which first reproduces E-210's 1,588.3 kcal for P9. v6 adds batch 6 (OI-260, from E-212): tests for the site's headline claims that had none. TP-20 crop grow-out yield at base pressure, TP-21 crop oxygen output, TP-22 Moon dust lock, TP-23 timed  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-293 | CROP SPECIFICATION AND BIOLOGY (question ledger): cultivars and strains for every crop, growth conditions per crop, batch variability, disease, pest and contamination plan, nutrient accumulation and depletion over the stay, and yield data taken at base pressure and oxygen (with TP-20) | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-348": "OI-348 TEST PROCEDURE DESIGN RULES (E-311): Add to every test procedure a justified sample size and repeat count tied to the decision it serves, a written rule for when a test is repeated, a check that the test matrix has no unneeded combinations, and a safety risk assessment before the test runs. C",
+    "OI-380": "OI-380 ATMOSPHERE AND PRESSURE IN FAILURES (E-311): Show O2, CO2 and pressure stay within limits with a compartment isolated, in single and double failures and after a pressure regulator failure, and table the pressure differences between all compartments. Claude Open (2026-12-06), from the E-311 po",
+    "OI-385": "OI-385 CATALOG DATA QUALITY (E-311): Tag every DataValue's kind (fix the 14 untagged and 6 mixed), attach conditions such as temperature, pressure, gravity and composition to each source datum, screen data for outliers, missing values and units, check each source supports the exact claim it is cited"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-006"
+  },
+  {
+   "qid": "Q-1985",
+   "question": "How will biological variability be represented?",
+   "context": [
+    "D. A partial-scale prototype for selected high-risk subsystems.",
+    "E. A software and hardware-in-the-loop test environment.",
+    "F. A combination of physical testing, simulation and independent verification."
+   ],
+   "answer": "No",
+   "basis": "Read as: can the project answer this for the items it applies to? [CL] Biological variability is planned through repeats in some tests (TP-20, TP-26), not set out generally.",
+   "evidence": [
+    "TP-20",
+    "TP-26"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-293",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Variability is planned through repeats in TP-20 and TP-26 but no general rule says how it is represented in the models; OI-293 lists batch variability and is open."
+    },
+    "to_yes": "A rule states how crop variability is carried (interval, range or distribution) into the yield and margin figures, and TP-20 and TP-26 report it that way.",
+    "next_step": {
+     "action": "Copy the interval rule TP-16 already uses (resample the independent units, 95% lower bound, one fixed extension) into TP-20 and TP-26 so variability between crop cycles and between batches is reported as an interval [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-293",
+      "why": "crop specification incl. batch variability"
+     },
+     {
+      "id": "TP-20",
+      "why": "3 cycles per crop per room"
+     },
+     {
+      "id": "TP-26",
+      "why": "low-light survival and yield"
+     },
+     {
+      "id": "TP-16",
+      "why": "interval rule on independent units"
+     },
+     {
+      "id": "DR-87",
+      "why": "5% margin the interval must fit"
+     },
+     {
+      "id": "Q-2921",
+      "why": "same gap: repeat counts"
+     }
+    ],
+    "recheck_when": "Procedures v8 is issued or OI-293 is closed."
+   },
+   "evidence_text": {
+    "TP-20": "Test procedure (TP-V7): TP-20 and TP-21 pass marks reset for P10; 35 written) Plain-language summary v7 resets two pass marks for the bigger crop plan P10 (DR-87, DR-88). TP-20's yield mark falls from 98.6% to 95.0% of the model, a 5% margin, which is what DR-87 bought. TP-21's oxygen mark falls from 97.45% to 94.65% , because the worst room loss now needs 9.42 kg/d of the habitat's 10 kg/d supply (E-217). Both are worked out by tp20_p10_numbers.py, which first reproduces E-210's 1,588.3 kcal for P9. v6 adds batch 6 (OI-260, from E-212): tests for the site's headline claims that had none. TP-20 crop grow-out yield at base pressure, TP-21 crop oxygen output, TP-22 Moon dust lock, TP-23 timed  [...]",
+    "TP-26": "Test procedure (TP-V7): TP-26 Moon low-light crops, TP-27 Earth standby generator, TP-28 Earth chamber outside-pressure proof. TP-20 found the headline claim's real margin: to keep Earth food at most half the menu (REQ-003) once EVA days are counted, the crops must reach 98.6% of the model's yield, a margin of about 1.4%, not the 2.5 points DR-06 set against the 3,020 kcal base. Still not written: the human-factors trial named on the Earth page (a study design, not a pass-fail test; OI-260 keeps it open). v5 adds batch 5 and completes the set: P2 power-free burner at Moon and Mars outside pressure, P3 vessel proof test and relief valves, P4 radiation on the power switches, P5 the Mars radiat [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-293 | CROP SPECIFICATION AND BIOLOGY (question ledger): cultivars and strains for every crop, growth conditions per crop, batch variability, disease, pest and contamination plan, nutrient accumulation and depletion over the stay, and yield data taken at base pressure and oxygen (with TP-20) | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-85": "OI-85 Oyster mushroom biological efficiency on wheat straw and bran: P9 assumes 36% (SPX strain on ISS waste); wheat straw studies give 15 to 26%, at which straw supports only about 74 g/pp/d of the 80 g planned (C-257); find sources or add a demonstrator test Claude Open | UPDATED 2026-11-25: E-084",
+    "OI-360": "OI-360 TOLERANCES AND MATERIAL CONTROL (E-311): Run a manufacturing and transport tolerance stack for the 0.15 m clearance and other tight fits, include material variability in the analyses, and set a process that controls material substitutions. Claude Open (2026-12-06), from the E-311 pointer swee",
+    "OI-347": "OI-347 TEST PRIORITY AND FIRST RUNS (E-311): Rank the planned tests and measurements by how much each result could change the design and what it costs, look for cheaper experiments that give the same answer, write the point at which work moves from simulation to physical testing, and run the first t"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-007"
+  },
+  {
+   "qid": "Q-2738",
+   "question": "Is its mathematical formulation available?",
+   "context": [
+    "Iteration 76 should therefore establish a formal Model Credibility and Evidence Qualification Framework.",
+    "Proposed model classes"
+   ],
+   "answer": "No",
+   "basis": "Formulas are written out for some models (catalog decision rules, such as E-204 hourly net and E-206 silver balance; E-220's script is in the repository), not for each model.",
+   "evidence": [
+    "E-204",
+    "E-206",
+    "E-220"
+   ],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-291",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Formulas are written out for some models (E-204 hourly net, E-206 silver balance, E-220's script) but not for each model; OI-291 is open."
+    },
+    "to_yes": "Each decision model has its formulation written out with symbols, units and inputs, in one place a reader can find from the experiment record.",
+    "next_step": {
+     "action": "Write the formulation page for E-204 and E-206 (their decision rules already state the formulas) and for E-220 from e220_sim.py, as three first entries in a model formulation list [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-291",
+      "why": "model credibility files incl. governing equations"
+     },
+     {
+      "id": "E-204",
+      "why": "hourly net formula"
+     },
+     {
+      "id": "E-206",
+      "why": "silver balance formula"
+     },
+     {
+      "id": "E-220",
+      "why": "script in repository"
+     },
+     {
+      "id": "Q-0424",
+      "why": "same gap: governing equations"
+     },
+     {
+      "id": "Q-2734",
+      "why": "same open item: model register"
+     }
+    ],
+    "recheck_when": "OI-291 gains its first model file."
+   },
+   "evidence_text": {
+    "E-204": "Experiments row: E-204 | Hour-by-hour O2 balance and the growth-room light schedule (R-03 C5) | prereg, inputs, script hashed in FROZEN_HASHES_E204.txt; run 2 correction note, inputs and script frozen before run 2; post hoc swing labelled | Hourly net = crops - crew - residue; crop dark respiration 0.2 of light rate [CL]; crew sleep 0.7 [CL]; schedules SA all together, SB pairs 12 h apart, SC rolling 6 h; IR-01 = chosen peak plus 50%; choose lowest peak removal, ties lowest supply; not SA goes to Christopher; control: hourly sums equal -5.19 kg/d; decoy: daily average shows no removal | Run 1 (16 h photoperiod everywhere, wrong): SA 0.32 / 1.10, SB 0.32 / 0.51, SC 0.04 / 0.61 kg/h removal /  [...]",
+    "E-206": "Experiments row: E-206 | Water and nutrient interfaces: quantity, biocide quality, resupply mass (R-03 G4) | prereg, inputs, script hashed in FROZEN_HASHES_E206.txt | Quantities from E-185, E-187, E-201, DR-81; root-zone silver = make-up silver x make-up x 30 d / solution (3 L/m2 [CL], sensitivity 6); R1 at most 10 ug/L [CL] (a third of 31 ug/L lettuce effect, Spencer 2024); options Q0 potable (decoy), Q1 habitat biocide-free, Q2 removal on our side; prefer not depending on the habitat; nutrients from E-186 per 171.2 d rotation, no residue credit (HOLD 146) | Water from habitat 169 kg/d (bound 356), back 99 L/d. Q0 478 to 958 ug/L in 30 d (fails, as the decoy should); Q2 1.2 to 2.4 ug/L; Q1  [...]",
+    "E-220": "Experiments row: E-220 | Day-by-day food reserve with harvest lag (OI-265): how long does the 2.0 t Moon reserve last when crops already growing still give part of a harvest, and what does losing a whole crop cost? | e220_sim.py, inputs_frozen.json, E220_preregistration.md hashed in FROZEN_HASHES_E220.txt before the run; inputs E-213, E-047, E-216, E-200, E-136 | Covered with margin if the reserve lasts >= 201.2 d (171.2-d gap + 30 d); gap only if 171.2 to 201.2; else extra flight needed. Controls: lag off reproduces E-216 days (C1), no shortfall at full power (C2), P10 1,645.5 kcal (C3); decoy: longer cycles lengthen the reserve (D1) | C1, C2, C3, D1 pass. One unit left: 206 d (was 157 shor [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-291 | MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independent method, and the reason to trust it for that decision | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-280": "OI-280 LOW-LIGHT YIELD CURVE (E-220): measure yield against light down to 10% and crop survival over 0 to 4 days of darkness (extend TP-26), so the one-unit-left reserve range (157 to 206 days) can narrow Claude Open (E-220, 2026-12-01)",
+    "OI-353": "OI-353 WORK MANAGEMENT RULES (E-311): Give open items target dates and a priority that weighs available time and resources, give decisions a review date or expiry trigger, and look for common causes when the same kind of failure recurs (such as stale values in E-212, E-219, E-221). Claude Open (2026",
+    "OI-386": "OI-386 MODEL AND EXPERIMENT INVENTORY (E-311): Screen the physical processes for which ones need a model or simulation, and find duplicated calculations, redundant models and overlapping experiments. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-008"
+  },
+  {
+   "qid": "Q-1597",
+   "question": "Are claims and evidence synchronized with the release?",
+   "context": [
+    "SECTION 20 — RELEASE, DECISION GATES, AND PROJECT GOVERNANCE"
+   ],
+   "answer": "No",
+   "basis": "Headline claims are synchronized by the claims check; other claims are not. [Fix changed from OI-274 to OI-372 during E-314 stage 3 writing: OI-274 does not name this gap; the writer's flag was checked against the open item texts; chosen by Claude [CL].]",
+   "evidence": [
+    "site/assets/data/claims_dashboard.json"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "CF"
+   ],
+   "fix": "OI-372",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "The 20 headline claims are synchronized by the claims check (FACT-09, E-212); the other claims are not, and OI-372 is open."
+    },
+    "to_yes": "A check ties every public claim's maturity to its cited evidence at each release and fails when they differ.",
+    "next_step": {
+     "action": "Extend the E-212 checker from the 20 headline claims to the rest of the Claims table (280 rows) and report how many fail on a first run, as a count for OI-372 [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-372",
+      "why": "the open item for this gap"
+     },
+     {
+      "id": "OI-274",
+      "why": "release reconciliation (earlier pointer)"
+     },
+     {
+      "id": "E-212",
+      "why": "checker for the 20 headline claims"
+     },
+     {
+      "id": "FACT-09",
+      "why": "headline claims checked each push"
+     },
+     {
+      "id": "site/assets/data/claims_dashboard.json",
+      "why": "dashboard of the 20"
+     },
+     {
+      "id": "Q-0069",
+      "why": "same gap: claims after design changes"
+     }
+    ],
+    "recheck_when": "The checker covers more than the 20 headline claims, or OI-372 is closed."
+   },
+   "evidence_text": {
+    "site/assets/data/claims_dashboard.json": "File site/assets/data/claims_dashboard.json (first lines): { \"summary\": { \"n\": 20, \"date\": \"2026-12-01\", \"rev\": \"DZ\", \"corrected\": 10, \"no_test\": 3, \"no_test_e212\": 9, \"partial\": 4, \"levels\": \"2 at level 1, 6 at level 2, 12 at level 3 (E-223; was 1 at level 1, 6 at level 2, 13 at level 3)\", \"checker\": \"E-212 v2 post hoc PASS (frozen v1 FAIL, disclosed); rerun after test procedures v6: PASS; after E-219 language fixes: see E-219 v3 claims check\", \"status\": \"AI safety gate not passed; human review required (DR-25)\" }, \"claims\": [ [ { \"page\": \"moon.html\", \"topic\": \"Air for the crops\", \"text\": \"No atmosphere, so about 89% of each day's crop waste is oxidized to supply the 9 kg of CO2 the crops n [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-372 | CLAIM AND FIX VERIFICATION RULES (E-311): Cap every public claim's maturity at its cited evidence (not only the 20 headline claims), recompute it when the evidence changes, and require every adopted fix to pass the same preregistered checks as the original design (E-198 bolted halves and E-218 included). | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+   "closest_open_items": {
+    "OI-318": "OI-318 EVIDENCE INDEX CONTENT HASHES (after blind review P105): 379 evidence IDs (drawing sheets, holds, public claims, hazard groups, occupancy holds) carry the placeholder 'present' instead of a hash of their content, so a change to one never makes the answers citing it STALE; hash each from its s",
+    "OI-422": "OI-422 DESIGN GAP CHECK AGAINST THE STANDARDS (E-314 stage 3): for each standard in the OI-287 register, check the design against its requirements and list the gaps; OI-287 lists the standards but does not check the design against them Claude Open (2026-12-07), from E-314 stage 3 writers",
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-009"
+  },
+  {
+   "qid": "Q-3215",
+   "question": "Are connectors keyed to prevent incorrect installation?",
+   "context": [
+    "A=\\\\frac{MTBF}{MTBF+MTTR}",
+    "11. Fault Detection, Isolation, and Recovery (FDIR)",
+    "12. Maintainability and repairability"
+   ],
+   "answer": "No",
+   "basis": "Connector keying is not specified. [Fix changed from OI-295 to OI-361 after the E-311 pointer sweep (both blind reviewers: does not fit) (reviewers did not agree on the better item; chosen by Claude [CL]).]",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-361",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "No record specifies connector keying or other mistake-proofing for installation and swaps (OI-361)."
+    },
+    "to_yes": "A list names every crew-swappable connector and coupling, says how each is keyed or made one-way, and the Earth twin demonstrates a wrong fit is refused.",
+    "next_step": {
+     "action": "From the E-066 component register list the connectors and couplings that a crew member swaps, mark pairs that look alike (coolant half loops A and B, E-195), and specify keying for those pairs first [CL].",
+     "who": "Claude drafts; Earth twin demonstration later",
+     "costs_money": "unknown"
+    },
+    "links": [
+     {
+      "id": "OI-361",
+      "why": "maintainability and error-proofing"
+     },
+     {
+      "id": "E-066",
+      "why": "component register"
+     },
+     {
+      "id": "E-195",
+      "why": "half loop A and B coolant"
+     },
+     {
+      "id": "OI-392",
+      "why": "spares and tool access"
+     },
+     {
+      "id": "OI-295",
+      "why": "human error analysis"
+     }
+    ],
+    "recheck_when": "OI-361 specifies keying, or a connector is demonstrated in the Earth twin."
+   },
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-361 | MAINTAINABILITY AND ERROR-PROOFING (E-311): Specify connector keying and other mistake-proofing for installation and swaps, and demonstrate repair or replacement of each critical component in the Earth twin. | Claude | Open (2026-12-06), from the E-311 pointer sweep",
+   "closest_open_items": {
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla",
+    "OI-305": "OI-305 INSTALLATION AND DEPLOYMENT (question ledger review, 2026-12-01): build sequence, installation loads and checks, and deployment constraints per site, beyond transport (E-198), cable laying (E-136) and on-site bolting (DR-39) Claude Open (question ledger review, 2026-12-01)",
+    "OI-369": "OI-369 HUMAN REVIEWERS AND THEIR AUTHORITY (E-311): Find and name qualified human reviewers, including the safety reviewer DR-25 requires, to independently review safety decisions, model outputs, test results and recovery claims, and write their rights to challenge acceptance criteria, reject a test"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-010"
+  },
+  {
+   "qid": "Q-1665",
+   "question": "Which subsystems become invalid if this interface changes?",
+   "context": [
+    "NOT_ASSESSED",
+    "4. AUTOMATED AUDIT RULES",
+    "5. ENGINEERING DEPENDENCY GRAPH"
+   ],
+   "answer": "No",
+   "basis": "Read as: can the project answer this for the items it applies to? [CL] Only the P10 change has a traced knock-on list (OI-262); there is no general interface impact list.",
+   "evidence": [
+    "OI-262"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-274",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Only the P10 change has a traced list of what it touched (OI-262); there is no general interface impact list, and OI-274 is open."
+    },
+    "to_yes": "For each interface (IR-nn), a table lists the subsystems, drawings and tests that become invalid if its value changes, and it matches a re-trace of one past change.",
+    "next_step": {
+     "action": "Use OI-262's traced P10 list (menu, load-shed tiers, IR-01, IR-10, IR-13, IR-14, TP-20) as the template and write the same list for the interfaces on E-217, then re-trace one past change (DR-87) to check it finds the same items [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-274",
+      "why": "release reconciliation with impact list"
+     },
+     {
+      "id": "OI-262",
+      "why": "P10 follow-on list already traced"
+     },
+     {
+      "id": "OI-278",
+      "why": "interface control sheets"
+     },
+     {
+      "id": "OI-379",
+      "why": "configuration links and change propagation"
+     },
+     {
+      "id": "CQ-05",
+      "why": "same gap: what a changed number touches"
+     },
+     {
+      "id": "E-217",
+      "why": "interface values on P10"
+     }
+    ],
+    "recheck_when": "An impact list is generated for any interface, or OI-278's sheets are issued."
+   },
+   "evidence_text": {
+    "OI-262": "OpenItems row: OI-262 | P10 FOLLOW-ON (DR-87): place about 15 m2 more lit area in the four rooms (D-310, D-400); re-solve the menu and nutrition on the P10 harvest incl. the potato toxin margin (REQ-038, TP-25); rerun the Moon and Mars load-shed tiers with 16 kW more load; recompute transpiration, IR-01, IR-10, IR-13, IR-14 and E-211's phase-1 values; reset TP-20's pass mark | Claude | Open | steps 1 to 5 done (E-214 to E-217, test procedures v7); Rev DZ drawn 2026-12-01 (E-218); re-size holds 151 to 159 and Earth chamber HOLD 160 remain"
+   },
+   "named_fix_text": "OpenItems row: OI-274 | RELEASE RECONCILIATION (R-05 F15, F31, F38, F41): written counting rule for every public count; generated diff between releases; impact list when an assumption changes (check 50.7% and 40.8% food shares against P10); manifest adds crop model, area, mission basis, mass and power basis, tests written vs run, reviewers, known mismatches; also (question ledger review, P129): list every included document in the release (about 290 report pages, recipe book, meal plans, register [...]",
+   "closest_open_items": {
+    "OI-409": "OI-409 P10 RESIZE PRIORITY AND ADDITIONS (R-09): both outside reviewers rate the P9 basis still on D-100, D-200, D-202, D-300, D-310, D-320 and D-402 critical, so OI-262's resize is the recommended next engineering release. Add to it: D-501 on the P10 residue basis (HOLD 158), an equipment-by-equipm",
+    "OI-379": "OI-379 CONFIGURATION LINKS AND CHANGE PROPAGATION (E-311): Tie every calculation to the drawing revision and crop plan it uses, route each test result to the engineering records it changes, assign who revalidates after a change, and check whether switching the atmosphere case invalidates earlier qua",
+    "OI-317": "OI-317 COMPLETENESS AND DEPENDENCY RULES (after blind review P103): a test campaign, or a claim resting on one, passes only when every procedure it requires has a recorded run; and a model's results are marked stale automatically when a frozen input or source it uses changes, as ledger answers alrea"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-011"
+  },
+  {
+   "qid": "Q-1648",
+   "question": "Could an independent team identify every unresolved requirement?",
+   "context": [
+    "PART IX — FINAL ENGINEERING REVIEW",
+    "15. Questions that challenge the entire project"
+   ],
+   "answer": "No",
+   "basis": "Unresolved requirements are not listed; requirements lack verification methods.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-284",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "The catalog's 38 requirement rows have no verification method or status column, and OI-284 is open."
+    },
+    "to_yes": "Each requirement row shows its verification method and status, and a generated list of unresolved rows matches a reviewer's own count.",
+    "next_step": {
+     "action": "Add a verification-method and status field to the Requirements table, filled first for rows that already have a written pass rule (REQ-003 by TP-20, REQ-038 by TP-25) [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-284",
+      "why": "requirements verification matrix"
+     },
+     {
+      "id": "REQ-003",
+      "why": "has TP-20"
+     },
+     {
+      "id": "REQ-038",
+      "why": "has TP-25"
+     },
+     {
+      "id": "TP-20",
+      "why": "verifies REQ-003"
+     },
+     {
+      "id": "Q-0879",
+      "why": "same open item: units and methods per requirement"
+     },
+     {
+      "id": "Q-1102",
+      "why": "same open item: verification method"
+     }
+    ],
+    "recheck_when": "OI-284's matrix is published."
+   },
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-284 | REQUIREMENTS VERIFICATION MATRIX (question ledger): for every REQ, the design element that meets it, the analysis behind it, the verification method (test, analysis, inspection, demonstration), its current status, and whether it can be verified now; flag requirements not written in measurable terms | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-352": "OI-352 REQUIREMENTS CLASSIFICATION (E-311): Class every requirement as mandatory or preference and as safety-critical or performance, list objectives that conflict, add inspection, repair and replacement requirements, and write a rule that cost or mass savings may not weaken safety-critical or verif",
+    "OI-368": "OI-368 REQUIREMENTS AND FUNCTIONAL BASELINE (E-311): Give every requirement a type (functional, performance, safety, interface, environmental, operational, regulatory), an owner, a rationale, a necessity check and a trace to an approved source and a stakeholder need; move design baselines out of the",
+    "OI-350": "OI-350 ASSUMPTION AND PROVISIONAL VALUE REGISTER (E-311): Keep one list of every provisional value and unresolved assumption (holds, planning values, outside-provider assumptions such as vehicle fit and flight lead time), rank them by impact on feasibility, and give each outside-provider assumption "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-012"
+  },
+  {
+   "qid": "Q-2750",
+   "question": "Are numerical approximations identified?",
+   "context": [
+    "Uncertainty quantification",
+    "Example: crop production",
+    "A. Mathematical verification"
+   ],
+   "answer": "No",
+   "basis": "Numerical approximations are not identified (E-084 and E-052 are numerical).",
+   "evidence": [
+    "E-084",
+    "E-052"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-291",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Approximations sit in each experiment's limits column (for example E-084's incompressible versus compressible check, which differed by 4.6%) but are not listed in one place; OI-291 is open."
+    },
+    "to_yes": "A table lists, per model, each numerical approximation and its size (discretization, solver tolerance, simplified physics) with where it is checked.",
+    "next_step": {
+     "action": "Build the table for E-084 and E-052 first from their own limits columns: E-084's compressible versus incompressible check (4.6%), Cd 0.85, free-air volumes, 11.9 kPa threshold; E-052's patched BioSim and time steps; mark sizes not in the record [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-291",
+      "why": "model credibility files incl. numerical settings"
+     },
+     {
+      "id": "OI-349",
+      "why": "model validation and result checks"
+     },
+     {
+      "id": "E-084",
+      "why": "numerical ODE and root finding"
+     },
+     {
+      "id": "E-052",
+      "why": "BioSim coupling"
+     },
+     {
+      "id": "Q-0428",
+      "why": "same gap: numerical methods"
+     },
+     {
+      "id": "Q-0424",
+      "why": "same open item: governing equations"
+     }
+    ],
+    "recheck_when": "OI-291 gains a credibility file for any model."
+   },
+   "evidence_text": {
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]",
+    "E-052": "Experiments row: E-052 | Couple the food system to BioSim's air and water loops (OI-86): shared atmosphere, condensate return, hourly O2/CO2 controller; rerun the five benchmarks live in Colab | prereg 923527bf3ba1c3b4...; v0.2.0 fda2faed42bc691d...; A1: amendment 787605cf7de03145..., v0.2.1 98eb099c137cc683..., notebook 902418c9c028811a...; A2: amendment 6687fbfb8049cb1a..., v0.2.2 5589a29f0818a094..., params 403fb9037e2d8d9d..., notebook 2fa7f78a2b394192...; A3: amendment d45a00fda86bbafd..., notebook c2e4d672f8cd727a... (package and params as A2) | K1 to K4 must hold (K5 reported either way). A1 adds K6 (potable never zero) and K7 (FoodStore reading). A2 adds K8 (CO2 store never empties)  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-291 | MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independent method, and the reason to trust it for that decision | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-387": "OI-387 SOFTWARE TESTS AND TOOL LIMITS (E-311): Add unit tests for mathematical functions, integration tests across connected scripts and set numerical tolerances in every comparison, and document each outside tool's limits and known incompatibilities with a periodic reassessment for obsolescence or ",
+    "OI-89": "OI-89 BioSim water vapour recovery: the Dehumidifier acts only above 52% vapour mole fraction (C-269). Ask the maintainers as a humble question (draft after E-052 A1, Christopher posts); meanwhile decide how the BioSim comparison represents crop transpiration and condensate Claude, then Christopher ",
+    "OI-169": "OI-169 SAFETY WP6 Water, food safety, food supply (14 groups) Claude Open | UPDATED 2026-11-25: E-084: potato and lettuce chemical acceptance tests added to D-611 (Rev AF). HACCP plan, PSR, mycotoxins still open."
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-013"
+  },
+  {
+   "qid": "Q-1365",
+   "question": "Is the complete system mass budget documented?",
+   "context": [
+    "SECTION 7 — MASS, ENERGY, WATER, AND RESOURCE CLOSURE"
+   ],
+   "answer": "No",
+   "basis": "The mass register gives every line its boundary, source, maturity, uncertainty basis, owner and subsystem (E-232 to E-237), the drain tanks are open and vented (DR-92, E-239) and the chain slips are fixed (E-240, E-241), but the budget is not complete: spares are still E-066's Rev P count and the drain tanks, CO2 tank and dryer are bracketed from Earth catalogue items rather than flight sizing (E-238, E-239).",
+   "evidence": [
+    "E-066",
+    "E-238",
+    "E-239",
+    "E-241"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-270",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "The mass register is complete line by line but spares still use E-066's Rev P count and the drain tanks, CO2 tank and dryer are bracketed from catalogue items; OI-270 is open."
+    },
+    "to_yes": "Every mass line, including spares and the three bracketed items, has a flight-sized or current-design basis and the totals are restated on it.",
+    "next_step": {
+     "action": "Re-count spares for the current design revision (OI-392) and replace the three bracketed lines (E-238, E-239) with sized values, then rerun the mass register check used in E-232 to E-241.",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-270",
+      "why": "P10 mass roll-up"
+     },
+     {
+      "id": "OI-392",
+      "why": "spares and intervals for the current design"
+     },
+     {
+      "id": "E-066",
+      "why": "spares count on Rev P"
+     },
+     {
+      "id": "E-238",
+      "why": "bracketed lines"
+     },
+     {
+      "id": "E-239",
+      "why": "drain tanks vented"
+     },
+     {
+      "id": "E-241",
+      "why": "chain slips fixed"
+     }
+    ],
+    "recheck_when": "OI-270 is closed or the mass register is reissued with spares restated."
+   },
+   "evidence_text": {
+    "E-066": "Experiments row: E-066 | Life cycle, spares, replacement impact, crop-cycle effect and degradation map for Rev P (Christopher request 2026-11-24 09:04 PT); Lifecycle and Maintenance Plan v1; Component Register v1 | prereg, register_e066 (58 lines), sources, degradation map, e066_life.py (FROZEN_HASHES_E066.txt) | R1 completeness; R2 POS >= 0.95 for survival lines at a stated per-line level; R3 no single replacement stops a survival function; R4 maintenance fits crew slack (17.4 h nominal, 1.6 h conservative); R5 outage crop loss <= 0.35 points expected, <= 0.7 at p99; R6 L x C >= 12 has prevention and warning lead >= repair. Controls K1 seeded errors, K2 single-bus design, K3 zero spares; in [...]",
+    "E-238": "Experiments row: E-238 | Replace E-233's judgment brackets for the CO2 tank, N2 bottles, drain tanks and dryer with catalogue data (OI-270) | prereg_E238.md, vendor_data_E238.json (SRC-163 to SRC-171, read before the prereg), e238_run.py, E-233 inputs and results (FROZEN_HASHES_E238.txt, before running) | R1 report new range; R2 update the published range only if either end moves more than 0.5 t; C1 E-233 brackets reproduce E-233 within 0.001 t | Added after E-181: Moon 1.95 to 4.52 t (was 2.00 to 4.04), Mars 1.95 to 4.54 t; shift -0.05 / +0.48 t, under 0.5 t, so the published range stands (Moon 206.8 to 208.8 t, Mars 215.5 to 217.5 t); E-238 range 206.7 to 209.3 / 215.4 to 218.0 t recorded  [...]",
+    "E-239": "Experiments row: E-239 | Vented drain tanks (DR-92): growth-room air check and freeze-protection mass with open tanks | prereg_E239.md, e239_run.py (assumptions fixed in advance; FROZEN_HASHES_E239.txt) | R1 room O2 stays at or above 33.0% and pressure rises under 1% with both half loops of the smallest room draining; R2 new M-13 range; R3 update published range only if a shift exceeds 0.5 t. C1 decoy release into 1 m3 must fail R1; C2 E-238's pressure-vessel factor reproduces its M-13 high end | PASS. Smallest room about 251 m3: O2 34.0% to 33.87%, pressure +0.40%. M-13 with open tanks 353 to 584 kg (was up to 1,515). Added after E-181 Moon 1.95 to 3.59 t, Mars 1.95 to 3.61 t; shift vs E-23 [...]",
+    "E-241": "Experiments row: E-241 | Trace the last OI-308 slip (commons power) and restate | prereg_E241.md, e241_run.py, E-021 and E-240 results (FROZEN_HASHES_E241.txt); sign and rough size known while tracing (disclosed) | R1 replace E-240's item 2 with the traced correction (known errors fixed whatever their size). C1 loop line charged power recomputed from E-021 = 2.187 kW; C2 old bracket returns E-240's range (arithmetic consistency only) | PASS. Commons 4.92 kW = galley 3.27 (charged in kitchen line) + residue loop 1.29 (charged in loop line, which charges 2.19 kW) + mushroom 0.36 (not found). Loop line's other 0.90 kW still charged after the fixed fleet: -0.07 t Moon, -0.08 Mars; mushroom 0 to  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-270 | P10 MASS ROLL-UP (R-05 F23): every mass line with boundary, source sheet or calculation, maturity, uncertainty basis, owner and change links; 121 t stays history. Gemini's 153.6 to 160.4 t is unverified input | Claude | Open (R-05, 2026-12-01) [struck: PENDING 2026-12-02: add DR-91's 30-day Earth food margin (about 369 kg per Moon crew flight) to the roll-up.] DR-91's 30-day Earth food margin (about 369 kg per Moon crew flight) is food carried, outside the ESM boundary; i [...]",
+   "closest_open_items": {
+    "OI-88": "OI-88 Design: does the Mars to Table growing system hold standing nutrient solution, and how much? BioSim assumes 50 L/m2 (about 17 t of water over 340 m2, C-268). Check the ConOps water mass budget against typical hold-up volumes for the chosen hydroponic method and add sources Claude Open",
+    "OI-244": "OI-244 From E-140: short slim route (vessels cut to 8.4 m for NASA lander cargo): the six pumps and the tanks do not fit under the floor of a short vessel; design a shared water plant (in the commons, spine or a dedicated vessel) or move tanks into the heads (D-800 HOLD 97). Only needed if a partner",
+    "OI-138": "OI-138 H25 residual (E-067 hazard reviewer): freeze protection for lines and tanks that works with no power at all (insulation and thermal mass with a proven hold time, or freeze-tolerant drain-down) Claude Open; PARTLY 2026-11-24 (E-068, Rev R): passive 100 h hold not reachable on Mars (needs 0.6 t"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-014"
+  },
+  {
+   "qid": "Q-1248",
+   "question": "Are resource constraints considered when prioritizing corrective work?",
+   "context": [
+    "SECTION 18 — CONTINUOUS IMPROVEMENT AND CORRECTIVE ACTION"
+   ],
+   "answer": "No",
+   "basis": "Resource limits are not used formally in prioritizing corrective work. [Fix changed from OI-288 to OI-353 after the E-311 pointer sweep (both blind reviewers: does not fit) (reviewers did not agree on the better item; chosen by Claude [CL]).]",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-353",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Open items name an owner but no record weighs corrective work by the time, money or outside party it needs, and OI-353 is open."
+    },
+    "to_yes": "The open items list is sorted by a stated rule that includes available time and resources, and shows who or what each item waits on.",
+    "next_step": {
+     "action": "Group the open items by the existing Owner column (Claude, Christopher, specialists) and by whether the step needs money, an outside reviewer or hardware, then rank the desk-only ones by the number of ledger answers each would help [CL].",
+     "who": "Claude (desk work); Christopher sets the weights",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-353",
+      "why": "work management rules"
+     },
+     {
+      "id": "OI-347",
+      "why": "rank tests by value and cost"
+     },
+     {
+      "id": "OI-313",
+      "why": "fix coverage audit"
+     },
+     {
+      "id": "OI-409",
+      "why": "next engineering release named"
+     },
+     {
+      "id": "Q-1242",
+      "why": "same open item: target dates"
+     }
+    ],
+    "recheck_when": "OI-353 adds a resource-weighted priority rule."
+   },
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-353 | WORK MANAGEMENT RULES (E-311): Give open items target dates and a priority that weighs available time and resources, give decisions a review date or expiry trigger, and look for common causes when the same kind of failure recurs (such as stale values in E-212, E-219, E-221). | Claude | Open (2026-12-06), from the E-311 pointer sweep",
+   "closest_open_items": {
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla",
+    "OI-392": "OI-392 SPARES, INTERVALS AND DEFERRED WORK (E-311): Redo spares and replacement intervals for the current design, track deferred tasks as resource debt, and check tool access after a compartment is isolated. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+    "OI-387": "OI-387 SOFTWARE TESTS AND TOOL LIMITS (E-311): Add unit tests for mathematical functions, integration tests across connected scripts and set numerical tolerances in every comparison, and document each outside tool's limits and known incompatibilities with a periodic reassessment for obsolescence or "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-015"
+  },
+  {
+   "qid": "Q-2656",
+   "question": "Which uncertainties are independent?",
+   "context": [
+    "Resupply delayed beyond planned",
+    "RE-",
+    "Required uncertainty analysis"
+   ],
+   "answer": "No",
+   "basis": "Read as: can the project answer this for the items it applies to? [CL] Independent uncertainties are not identified.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MO"
+   ],
+   "fix": "OI-291",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Independent uncertainties are not identified: several inputs share one source (for example BVAD crop tables), so errors may move together."
+    },
+    "to_yes": "A table groups the model inputs by source and marks which uncertainties are independent and which move together.",
+    "next_step": {
+     "action": "Group the 201 catalog DataValues by their Source column and mark values from the same table (BVAD Tables 4-111 to 4-113 are used by E-284) as one correlated group [CL].",
+     "who": "Claude (desk work)",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-291",
+      "why": "input uncertainty propagation"
+     },
+     {
+      "id": "E-284",
+      "why": "BioSim crop parameters from BVAD tables"
+     },
+     {
+      "id": "OI-385",
+      "why": "catalog data quality, conditions per datum"
+     },
+     {
+      "id": "OI-350",
+      "why": "assumption and provisional value register"
+     },
+     {
+      "id": "Q-2791",
+      "why": "same open item"
+     },
+     {
+      "id": "Q-1574",
+      "why": "same open item"
+     }
+    ],
+    "recheck_when": "OI-291 groups inputs by source."
+   },
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-291 | MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independent method, and the reason to trust it for that decision | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-356": "OI-356 HUMAN REVIEW FRAMEWORK (E-311): Write the qualifications each review discipline needs, the independent review each test needs, who other than Christopher approves a test plan before it runs, and set up a controlled evidence package that outside reviewers can access. Claude Open (2026-12-06), ",
+    "OI-355": "OI-355 CODE REVIEW AND SOFTWARE CHECKS (E-311): Have a person review project scripts and AI-written code changes, check each major calculation's code against an independent hand calculation, add input range checks to the scripts, and record the technical reason each software tool was chosen. Claude ",
+    "OI-343": "OI-343 INBOUND LICENCES (E-308, blind review P160): record the licence, usage restrictions, cost and availability of every tool, dataset and source the project uses (for example BioSim, BVAD, the standards cited, and software libraries such as iapws); the project's own outbound licence is set by DR-"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-016"
+  },
+  {
+   "qid": "Q-2734",
+   "question": "Is every model registered?",
+   "context": [
+    "Iteration 76 should therefore establish a formal Model Credibility and Evidence Qualification Framework.",
+    "Proposed model classes"
+   ],
+   "answer": "No",
+   "basis": "Experiments are registered (E-numbers), but the models they use are not registered as models. [Fix changed from OI-291 to OI-386 during E-314 stage 3 writing: OI-291 does not name this gap; the writer's flag was checked against the open item texts; chosen by Claude [CL].]",
+   "evidence": [
+    "site/assets/data/catalog.json"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-386",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Experiments are registered (E-numbers) but the models behind them (crop LP, daily stepping, ODE, BioSim surrogate, load-shed tiers) have no register of their own; OI-386 and OI-386 are open."
+    },
+    "to_yes": "A model register lists each model with an ID, owner, script, version and the experiments that use it, and the checker fails an experiment that cites an unregistered model.",
+    "next_step": {
+     "action": "Write the first register page from the models OI-291 names (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate), with the experiments that use each (E-032, E-200, E-216, E-220, E-052) [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-386",
+      "why": "the open item for this gap"
+     },
+     {
+      "id": "OI-291",
+      "why": "model credibility files"
+     },
+     {
+      "id": "E-032",
+      "why": "crop LP"
+     },
+     {
+      "id": "E-200",
+      "why": "load-shed tiers"
+     },
+     {
+      "id": "E-220",
+      "why": "reserve model"
+     },
+     {
+      "id": "E-052",
+      "why": "BioSim coupling"
+     },
+     {
+      "id": "Q-2840",
+      "why": "same open item: model use"
+     }
+    ],
+    "recheck_when": "A model register is published."
+   },
+   "evidence_text": {
+    "site/assets/data/catalog.json": "File site/assets/data/catalog.json (first lines): { \"Experiments\": { \"cols\": [ \"ID\", \"Question\", \"Frozen instrument (hashes)\", \"Decision rules (preregistered)\", \"Result\", \"Verdict\", \"Sensitivities and limits\", \"Maturity\", \"Date\" ], \"rows\": [ [ \"E-001\", \"Baseline sizing of the non-Earth calorie half: crops only vs crops plus capped SCP\", \"inputs 27278160cb680871...; prereg 63dd4246a3549316...; script 32ff06b7d10c65f1...\", \"R1 lighting > 100 kWe means power-dominated; R2 SCP included if >=10% lower energy at nominal and lower across range; R3 SCP intake vs EFSA-assessed intake\", \"Arm A 451 m2, 109 kW avg lighting. Arm B 334 m2, 82 kW (-25%). SCP supplies 13% of total calories at the nuc"
+   },
+   "named_fix_text": "OpenItems row: OI-386 | MODEL AND EXPERIMENT INVENTORY (E-311): Screen the physical processes for which ones need a model or simulation, and find duplicated calculations, redundant models and overlapping experiments. | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+   "closest_open_items": {
+    "OI-422": "OI-422 DESIGN GAP CHECK AGAINST THE STANDARDS (E-314 stage 3): for each standard in the OI-287 register, check the design against its requirements and list the gaps; OI-287 lists the standards but does not check the design against them Claude Open (2026-12-07), from E-314 stage 3 writers",
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla",
+    "OI-291": "OI-291 MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independen"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-017"
+  },
+  {
+   "qid": "Q-2459",
+   "question": "Are reserve inventories usable and accessible?",
+   "context": [
+    "B. Operating modes and transitions",
+    "Yes No Clear",
+    "C. Food and water survival"
+   ],
+   "answer": "No",
+   "basis": "Reserve foods have at least a 3-year shelf life with 20% rotated each handover (DR-36, E-099); access to the store in C1 is not assessed (G130).",
+   "evidence": [
+    "DR-36",
+    "E-099",
+    "G130"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-301",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Shelf life and rotation are set (DR-36, E-099) but access to the store when C1 is isolated is not assessed: G130 (galley and stores all in C1) is a Critical group not assessed at Rev Z."
+    },
+    "to_yes": "A record shows how crew reach the reserve food with C1 isolated (second store, route or a split of the reserve) and G130 has an assessed status.",
+    "next_step": {
+     "action": "Assess G130 as one of the first Critical groups in OI-303 and state where the 2.0 t reserve sits against the C1 isolation cases drawn in E-061; whether any reserve is stored outside C1 is not in the record [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-301",
+      "why": "stores incl. access when C1 stores are isolated"
+     },
+     {
+      "id": "OI-303",
+      "why": "assesses the 122 Critical groups incl. G130"
+     },
+     {
+      "id": "DR-36",
+      "why": "2.0 t reserve, 3-year shelf life"
+     },
+     {
+      "id": "E-099",
+      "why": "rotation 20% per handover"
+     },
+     {
+      "id": "E-061",
+      "why": "C1 isolation and refuge cases"
+     },
+     {
+      "id": "Q-2444",
+      "why": "same gap: reserve protection"
+     }
+    ],
+    "recheck_when": "G130 is assessed or the store layout changes."
+   },
+   "evidence_text": {
+    "DR-36": "Decision: AI safety gate not passed; human review required. Decided by Christopher Blake Head (answer to OI-205: \"Reserve about 2.0 t (Recommended)\"). Decision: the Moon base carries about 2.0 t of Earth food in reserve. [struck: DR-32: 1.0 t reserve plus an extra food flight on need for three or four units out.] The 1.0 t of DR-32 is superseded; [struck: the extra food flight is now needed only if all four reactors fail.] [Superseded, E-223: DR-52 calls the extra food flight at one unit left.] Basis: E-099 R1 (no service backs a 60-day extra flight; best documented case 72 days with an existing vehicle; no lunar launch-on-need service) and E-093 shortfall rates. What 2.0 t covers (E-093 rat [...]",
+    "E-099": "Experiments row: E-099 | Moon reserve follow-ups (OI-199): launch-on-need lead time, reserve rotation, crops at 20% light | prereg b2e26fbe... (before search); e099_calc.py hashed before running | R1 SUPPORTED if a documented uncrewed response launched within 60 days; FLAG if no lunar launch-on-need service; R2 smallest rotation share within shelf life; R3 PASS per crop with a documented minimum, else UNKNOWN | Soyuz MS-23 72 days (existing vehicle); CLPS average 44 months to launch; shelf life 1 to 3 yr: 3 yr items rotate 20% per handover; light: no crop sources | R1 NOT SUPPORTED + FLAG; R2 workable with 3-year foods; R3 UNKNOWN all crops | One search pass per question | 1.0 | 2026-11-25 0 [...]",
+    "G130": "Master_validation_register_v2_1.csv: G130 | Hazard | Galley and food stores single point of failure in C1 | Critical | Register entry | no | no | Human reviewer | Controls drawn, blinded check, then human safety review (DR-25) | P1 | not assessed (Critical) | fixed by type / hazard_register_E079.csv: G130 | Galley and food stores single point of failure in C1 | Critical | Loss of food preparation and stores. | Galley, mill and stores are all in C1. | E072 E078 | 2 | not assessed (Critical)"
+   },
+   "named_fix_text": "OpenItems row: OI-301 | STORES AND CONSUMABLES (question ledger review, 2026-12-01): nutritional sufficiency of the 2.0 t reserve; access to food if the C1 stores are isolated (G130); shelf life and storage conditions of spares and consumables; what stops when a consumable runs out; storage nutrient losses for the Earth half (C-105) | Claude | Open (question ledger review, 2026-12-01)",
+   "closest_open_items": {
+    "OI-199": "OI-199 Moon reserve follow-ups (DR-32): confirm a launch-on-need lead time of 60 days or less for an extra food flight (assumed [CL]); plan the rotation of the 1.0 t reserve through the menu at each handover; confirm crops survive weeks at about 20% light Claude to research; Christopher to confirm O",
+    "OI-296": "OI-296 RESERVE RECOVERY (question ledger review, 2026-12-01): after a failure draws down the 2.0 t Earth food reserve, how and when it is rebuilt (restock on the next crew or extra flight, crop surplus, shelf-life rotation, E-099), and what cover the crew has meanwhile Claude Open (question ledger, ",
+    "OI-420": "OI-420 RESERVE DRAW-DOWN GUARD (E-314 stage 3): a rule that stops routine use from drawing down the 2.0 t Earth food reserve (a floor, who may release it, and how use is logged); OI-296 covers rebuilding the reserve after a failure, not routine draw-down Claude Open (2026-12-07), from E-314 stage 3 "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-018"
+  },
+  {
+   "qid": "Q-0301",
+   "question": "Can an independent reviewer reconstruct the state of the project at the time of release?",
+   "context": [
+    "SECTION 15 — RELEASE READINESS & INDEPENDENT AUDITABILITY"
+   ],
+   "answer": "No",
+   "basis": "The repository keeps every release of the site, but the experiment files behind it are not in the repository.",
+   "evidence": [],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "The repository keeps every site release and 296 evidence files match their hashes, but 97 hash-listed files in 37 folders are absent and most scripts before about E-232 live off the repository."
+    },
+    "to_yes": "From a checkout of one release alone, an outsider can rebuild the site and rerun the evidence behind it, and the hash audit finds no absent listed file.",
+    "next_step": {
+     "action": "Copy the 97 listed-but-absent files (docs/archive inventory, 37 folders) from the Drive or D: copies into the repository or record each as unrecoverable, then rerun E-309's hash audit [CL]. The BioSim program is a separate gap.",
+     "who": "Claude with Christopher's drive access",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-282",
+      "why": "reproducibility in the repository"
+     },
+     {
+      "id": "E-309",
+      "why": "archive inventory and hash audit"
+     },
+     {
+      "id": "OI-314",
+      "why": "drawing build inputs lost for Rev DZ"
+     },
+     {
+      "id": "OI-354",
+      "why": "data workflow and backup"
+     },
+     {
+      "id": "E-295",
+      "why": "release document list with hashes"
+     },
+     {
+      "id": "Q-1695",
+      "why": "same gap: reproduce from the archive"
+     },
+     {
+      "id": "Q-0629",
+      "why": "same gap: source code in version control"
+     }
+    ],
+    "recheck_when": "The absent listed files are added, or the hash audit shows no absent file."
+   },
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-324": "OI-324 SOFTWARE REGISTER (E-249): one register of every project-developed script and tool (experiment scripts, drawing build, checkers, ledger tools, site build) with its owner, purpose, version or hash, inputs and the decisions that rest on it Claude Open (2026-12-03)",
+    "OI-399": "OI-399 WHOLE-STAY GROWN SHARE LEDGER (E-311): Rebuild the whole-stay grown food share on the P10 crops from a day-by-day ledger kept in the repository, including startup, failed batches and recovery, and restate the published figure from it. Claude Open (2026-12-06), from the E-311 pointer sweep (am"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-019"
+  },
+  {
+   "qid": "Q-2247",
+   "question": "Have pressure-control failures been evaluated?",
+   "context": [
+    "C. Power and thermal",
+    "Yes No Clear",
+    "D. Atmosphere, fire and structure"
+   ],
+   "answer": "No",
+   "basis": "Pressure-control failures are analysed in parts (depressurization E-084; venting and slow decompression G014, G015, G182; relief proof test P3); not across the system. [Fix changed from OI-290 to OI-380 during E-314 stage 3 writing: OI-290 does not name this gap; the writer's flag was checked against the open item texts; chosen by Claude [CL].]",
+   "evidence": [
+    "E-084",
+    "G014",
+    "G015",
+    "G182"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-380",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Pressure-control failures are analysed in parts (depressurization E-084, venting and slow decompression G014, G015, G182, relief test P3) but not across the system; OI-380 is open."
+    },
+    "to_yes": "One table lists each pressure-control failure (regulator, valve fails open, slow leak, relief lifts) with its effect and safeguard in every compartment.",
+    "next_step": {
+     "action": "Combine the parts already analysed into one table by failure type and mark the cases with no analysis, taking E-084's R4 times, G014, G015 and G182's drawn controls and P3's relief flow; then add OI-401's slow-leak detection time.",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-380",
+      "why": "the open item for this gap"
+     },
+     {
+      "id": "OI-401",
+      "why": "slow leak detection time"
+     },
+     {
+      "id": "OI-290",
+      "why": "fluid systems sizing (earlier pointer)"
+     },
+     {
+      "id": "E-084",
+      "why": "depressurization times"
+     },
+     {
+      "id": "P3",
+      "why": "vessel proof test and relief"
+     },
+     {
+      "id": "question-ledger/projects/mars-to-table/evidence/hazard_register_E079.csv",
+      "why": "G014, G015, G182 rows"
+     }
+    ],
+    "recheck_when": "OI-380's analysis is published."
+   },
+   "evidence_text": {
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]",
+    "G014": "hazard_register_status_rev_AE.csv: G014 | C1 cabin vented to outside through the mill extraction | E-079 register | DESIGN | E-081 (Rev AC) | confirmed by both | no | Mill extraction A-C1-03 to the outside vent passes isolation valve EIV-C1-01 (fails closed), restriction orifice RO-C1-02 and check valve CV-C1-03; C1 pressure low at PT-C1-409 alarms (SF-14) (D-500). / Master_validation_register_v2_1.csv: G014 | Hazard | C1 cabin vented to outside through the mill extraction | Catastrophic | Controls claimed, blinded AI check | no | no | Human reviewer | Controls drawn, blinded check, then human safety review (DR-25) | P0 | DESIGN | fixed by type / P0_review_packet_v1.csv: G014 | 3 Pressure lo [...]",
+    "G015": "hazard_register_status_rev_AE.csv: G015 | C1 cabin vents through fail-open thermal-step exhaust valve | E-079 register | CLOSED | E-081 (Rev AC) | confirmed by both | no | XV-C1-424 is now FC, flow limited by RO-C1-01 below C1 make-up, with check valve CV-C1-02 and shut on C1 pressure low at PT-C1-409 (D-500 note 7). / Master_validation_register_v2_1.csv: G015 | Hazard | C1 cabin vents through fail-open thermal-step exhaust valve | Catastrophic | Controls claimed, blinded AI check | no | no | Human reviewer | Controls drawn, blinded check, then human safety review (DR-25) | P3 | CLOSED | fixed by type / hazard_register_E079.csv: G015 | C1 cabin vents through fail-open thermal-step exhaust va [...]",
+    "G182": "hazard_register_status_rev_AE.csv: G182 | O2 percent rises past 36% unseen during a slow decompression | E-082 | new after E-079 | E-083 (Rev AE) | confirmed by both | no | O2 trips act on percent or ppO2, whichever comes first: case A 35.0% or 19.8 kPa, case B 30.5% or 20.2 kPa (D-610 set points, D-600 SF-01). / Master_validation_register_v2_1.csv: G182 | Hazard | O2 percent rises past 36% unseen during a slow decompression | Catastrophic | Controls claimed, blinded AI check | no | no | Human reviewer | Controls drawn, blinded check, then human safety review (DR-25) | P0 | new after E-079 | fixed by type / P0_review_packet_v1.csv: G182 | 2 Oxygen-rich fire | O2 percent rises past 36% unseen [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-380 | ATMOSPHERE AND PRESSURE IN FAILURES (E-311): Show O2, CO2 and pressure stay within limits with a compartment isolated, in single and double failures and after a pressure regulator failure, and table the pressure differences between all compartments. | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+   "closest_open_items": {
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla",
+    "OI-422": "OI-422 DESIGN GAP CHECK AGAINST THE STANDARDS (E-314 stage 3): for each standard in the OI-287 register, check the design against its requirements and list the gaps; OI-287 lists the standards but does not check the design against them Claude Open (2026-12-07), from E-314 stage 3 writers",
+    "OI-401": "OI-401 SLOW LEAK DETECTION TIME (E-311): Work out how long a slow leak takes to be detected by the module pressure sensing and alarms, and compare that with the time to an unsafe state. Claude Open (2026-12-06), from the E-311 pointer sweep (amendment 1 re-route)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-020"
+  },
+  {
+   "qid": "Q-0424",
+   "question": "Are governing equations identified?",
+   "context": [
+    "SECTION 5 — MATHEMATICAL MODELS AND COMPUTATIONAL INTEGRITY"
+   ],
+   "answer": "No",
+   "basis": "Equations are in scripts and some reports but not written out per model.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-291",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Equations sit inside scripts and some reports (E-204's hourly net, E-206's silver balance, e220_sim.py) but are not written out per model; OI-291 is open."
+    },
+    "to_yes": "Each decision model has a page that writes out its governing equations with symbols and units and points to the script lines that implement them.",
+    "next_step": {
+     "action": "Write the equations page for E-220 first: its script, frozen inputs and hash file are in the repository, so every equation can be checked against e220_sim.py line by line.",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-291",
+      "why": "model credibility files"
+     },
+     {
+      "id": "E-220",
+      "why": "script in repository"
+     },
+     {
+      "id": "E-204",
+      "why": "hourly net formula"
+     },
+     {
+      "id": "E-206",
+      "why": "silver balance formula"
+     },
+     {
+      "id": "Q-2738",
+      "why": "same gap: formulation available"
+     },
+     {
+      "id": "Q-0428",
+      "why": "same gap: numerical methods"
+     }
+    ],
+    "recheck_when": "OI-291 gains its first model file."
+   },
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-291 | MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independent method, and the reason to trust it for that decision | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-355": "OI-355 CODE REVIEW AND SOFTWARE CHECKS (E-311): Have a person review project scripts and AI-written code changes, check each major calculation's code against an independent hand calculation, add input range checks to the scripts, and record the technical reason each software tool was chosen. Claude ",
+    "OI-165": "OI-165 SAFETY WP2 Safety layer and power (8 groups) Claude Open; integrity targets on D-610 (E-073); residuals: single K-HTR-Gn contactor, level 1 grading of some catastrophic-hazard functions, habitat O2 input as a common trip, items to carry into D-310 and D-600"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-021"
+  },
+  {
+   "qid": "Q-2090",
+   "question": "F-001 One crop fails completely Can the remaining crops provide adequate nutrition?",
+   "context": [
+    "A3. Adversarial questions",
+    "A4. Required recovery analysis",
+    "ID Adversarial scenario Primary question"
+   ],
+   "answer": "No",
+   "basis": "Calories and reserve mass after a crop loss are tracked (E-199, E-201, E-220), but whether the remaining crops meet nutrient needs is not. [Fix changed from OI-293 to OI-265 after the E-311 pointer sweep (both blind reviewers: does not fit) (reviewers did not agree on the better item; chosen by Claude [CL]).] [Fix changed from OI-265 to OI-377 under E-311 amendment 1 (OI-265 is partly); chosen by Claude [CL].]",
+   "evidence": [
+    "E-199",
+    "E-220"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-377",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Calories and reserve mass after a crop loss are tracked (E-199, E-201, E-220) but nutrients are not; the E-046 menu check already found shortfalls in calcium, iron, folate, choline and sodium, and OI-377 is open."
+    },
+    "to_yes": "For the worst single-crop loss, a table gives each nutrient from the remaining crops plus the reserve against the need and flags shortfalls.",
+    "next_step": {
+     "action": "Remove the worst single crop (wheat, with mushrooms, in E-220) from the P10 menu's nutrient table and recompute from the rest plus the 2.0 t reserve; start with the five nutrients E-046 found short.",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-377",
+      "why": "nutrient adequacy in partial crop failures"
+     },
+     {
+      "id": "OI-265",
+      "why": "day-by-day model, partly covers"
+     },
+     {
+      "id": "E-220",
+      "why": "worst single-crop loss"
+     },
+     {
+      "id": "E-199",
+      "why": "one room lost cases"
+     },
+     {
+      "id": "E-046",
+      "why": "menu check short on five nutrients"
+     },
+     {
+      "id": "Q-2233",
+      "why": "same gap: nutrition when degraded"
+     }
+    ],
+    "recheck_when": "OI-377 reports nutrient checks."
+   },
+   "evidence_text": {
+    "E-199": "Experiments row: E-199 | Failure-injection campaign: single failures and what is kept; Earth-twin failure test plan v1 (R-02 1b, DR-76) | prereg, inputs, script hashed in FROZEN_HASHES_E199.txt; post hoc R4 and robots-on arithmetic hashed after | R1 reserve draw at most 2.0 t minus 30 d of grown food (1,575 kg); R2 habitat O2 makeup at most 1.5 x 5.19 kg/d; R3 crop CO2 at least 14 d; R4 added crew time at most 2 h/d. Cases: lose each room, one reactor out, digester down 30 d, no CO2 return 30 d, half loop lost 14 d; control none; decoy all rooms lost | Food passes in every single failure (worst G1: 548 kg over 146 d). O2 fails for room loss G2 to G4 (8.5 to 9.7 kg/d) and no CO2 return (13.0  [...]",
+    "E-220": "Experiments row: E-220 | Day-by-day food reserve with harvest lag (OI-265): how long does the 2.0 t Moon reserve last when crops already growing still give part of a harvest, and what does losing a whole crop cost? | e220_sim.py, inputs_frozen.json, E220_preregistration.md hashed in FROZEN_HASHES_E220.txt before the run; inputs E-213, E-047, E-216, E-200, E-136 | Covered with margin if the reserve lasts >= 201.2 d (171.2-d gap + 30 d); gap only if 171.2 to 201.2; else extra flight needed. Controls: lag off reproduces E-216 days (C1), no shortfall at full power (C2), P10 1,645.5 kcal (C3); decoy: longer cycles lengthen the reserve (D1) | C1, C2, C3, D1 pass. One unit left: 206 d (was 157 shor [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-377 | FOOD RESERVE READINESS AND CROP RESTART (E-311): State whether the reserve food is ready to eat and how it is prepared without the galley, check nutrient adequacy (not only calories) in partial crop failures, and plan how agriculture restarts without using food, power or nutrients held for survival. | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+   "closest_open_items": {
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla",
+    "OI-88": "OI-88 Design: does the Mars to Table growing system hold standing nutrient solution, and how much? BioSim assumes 50 L/m2 (about 17 t of water over 340 m2, C-268). Check the ConOps water mass budget against typical hold-up volumes for the chosen hydroponic method and add sources Claude Open",
+    "OI-316": "OI-316 AUTHORIZATION AND INDEPENDENCE (after blind review P103): an authorized-change record, so the ledger can tell an authorized change to an answer, evidence file or register from an unauthorized one (hashes show only that something changed); an evaluation of each reviewer's independence beyond n"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-022"
+  },
+  {
+   "qid": "Q-2508",
+   "question": "Are external deliveries counted only when their timing and availability are defined?",
+   "context": [
+    "Mission duration 500 sols, equivalent to 513.75 Earth days",
+    "Configuration Exact released configuration and revision",
+    "Questions that must be answered"
+   ],
+   "answer": "No",
+   "basis": "The extra food flight is counted as a plan although E-099 found no launch-on-need service.",
+   "evidence": [
+    "DR-52",
+    "E-099"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-199",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "E-099 found no launch-on-need service, so the extra food flight's lead time is assumed, not defined, and the plan still counts on it (DR-52)."
+    },
+    "to_yes": "A document names a vehicle and provider with a documented order-to-launch time that is no longer than the call-by days in E-228, or the plan stops counting the flight.",
+    "next_step": {
+     "action": "Re-read the CLPS and heavy-lift sources (SRC-160 to SRC-162, as OI-199 did 2026-12-01) for any order-to-launch time, and if none is found mark DR-52's extra flight as an unconfirmed assumption wherever it counts as cover [CL].",
+     "who": "Claude (desk research)",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-199",
+      "why": "launch-on-need lead time"
+     },
+     {
+      "id": "E-099",
+      "why": "lead time not supported"
+     },
+     {
+      "id": "E-228",
+      "why": "call-by days for the extra flight"
+     },
+     {
+      "id": "DR-52",
+      "why": "extra flight called at one unit left"
+     },
+     {
+      "id": "DR-36",
+      "why": "reserve about 2.0 t"
+     },
+     {
+      "id": "OI-350",
+      "why": "outside-provider assumptions register"
+     },
+     {
+      "id": "Q-1781",
+      "why": "same gap: second contingency"
+     }
+    ],
+    "recheck_when": "A provider states a launch-on-need lead time, or OI-199 closes."
+   },
+   "evidence_text": {
+    "DR-52": "Decision: AI safety gate not passed; human review required (DR-25). Basis: OI-241, E-136, Moon load-shed plan v2, DR-36, DR-32. Decided by Christopher Blake Head on 2026-11-27 (answer to OI-241: \"Extra food flight (Recommended)\"). Option proposed by Claude [CL]. Plain-language summary If only one reactor (or none) is left on the Moon, an extra food flight is called up. The 2.0 t reserve would otherwise run out just as the next crew flight arrives, with no margin at all. Decision 1. An extra food flight on need is called up when one unit or none is left running. - [struck: DR-36: extra flight only if all four reactors fail.] - This restores the margin DR-32 had for the one-unit-left case. 2.  [...]",
+    "E-099": "Experiments row: E-099 | Moon reserve follow-ups (OI-199): launch-on-need lead time, reserve rotation, crops at 20% light | prereg b2e26fbe... (before search); e099_calc.py hashed before running | R1 SUPPORTED if a documented uncrewed response launched within 60 days; FLAG if no lunar launch-on-need service; R2 smallest rotation share within shelf life; R3 PASS per crop with a documented minimum, else UNKNOWN | Soyuz MS-23 72 days (existing vehicle); CLPS average 44 months to launch; shelf life 1 to 3 yr: 3 yr items rotate 20% per handover; light: no crop sources | R1 NOT SUPPORTED + FLAG; R2 workable with 3-year foods; R3 UNKNOWN all crops | One search pass per question | 1.0 | 2026-11-25 0 [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-199 | Moon reserve follow-ups (DR-32): confirm a launch-on-need lead time of 60 days or less for an extra food flight (assumed [CL]); plan the rotation of the 1.0 t reserve through the menu at each handover; confirm crops survive weeks at about 20% light | Claude to research; Christopher to confirm | Open | PROGRESS 2026-11-25 (E-099): [struck: 60-day lead time assumed] NOT SUPPORTED; reserve raised to about 2.0 t (DR-36). Rotation: reserve foods with at least 3-year shelf life [...]",
+   "closest_open_items": {
+    "OI-296": "OI-296 RESERVE RECOVERY (question ledger review, 2026-12-01): after a failure draws down the 2.0 t Earth food reserve, how and when it is rebuilt (restock on the next crew or extra flight, crop surplus, shelf-life rotation, E-099), and what cover the crew has meanwhile Claude Open (question ledger, ",
+    "OI-306": "OI-306 RESUPPLY DELAY AND FAILURE CASES (question ledger review, 2026-12-01): model late or failed crew and food flights day by day (E-220 model), alone and combined with reactor or crop failures, including when the DR-52 extra flight must be called against its lead time (OI-199) Claude ~~Open (ques",
+    "OI-287": "OI-287 STANDARDS REGISTER (question ledger): list the external standards the design relies on (NASA-STD-3001, pressure vessel and electrical codes, food safety), their current editions, and which design choices are required by a standard versus voluntary Claude Open (question ledger, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-023"
+  },
+  {
+   "qid": "Q-1997",
+   "question": "Start-stage determination: where does a failed trade require redesign?",
+   "context": [
+    "8. Report cases where a decision depends on an unsupported assumption.",
+    "Pareto analysis",
+    "13. Decision reversal conditions"
+   ],
+   "answer": "No",
+   "basis": "Start-stage for redesign after a failed trade is not set.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-288",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "OI-288 names the minimum configuration and stop criteria, and E-307 set a staged test plan, but no record says which design stage a failed trade sends work back to."
+    },
+    "to_yes": "A table lists each kind of failed trade or test and the earlier design stage it returns to, with at least one past case worked through it.",
+    "next_step": {
+     "action": "Define the stages as desk concept, drawn, analysed, tested, then route the past failures E-197 (Starship fit) to E-198 (bolted halves) and E-299 to E-300 (time to floor) through them as examples; E-307's stage 1 and stage 2 give the test stages [CL].",
+     "who": "Claude (desk work); Christopher approves the rule",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-288",
+      "why": "feasibility gates and stop criteria"
+     },
+     {
+      "id": "E-307",
+      "why": "staged minimum test set"
+     },
+     {
+      "id": "E-197",
+      "why": "a failed fit that forced redesign"
+     },
+     {
+      "id": "E-198",
+      "why": "the redesign (bolted halves)"
+     },
+     {
+      "id": "OI-351",
+      "why": "trade study standard"
+     },
+     {
+      "id": "OI-347",
+      "why": "test priority and first runs"
+     },
+     {
+      "id": "Q-2011",
+      "why": "same open item: simpler options"
+     }
+    ],
+    "recheck_when": "OI-288 writes the stop and send-back criteria."
+   },
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-288 | FEASIBILITY GATES (question ledger): name the minimum viable configuration and the essential versus optional functions; write the criteria at which development of a concept stops, is modified, or is abandoned, and when a problem sends work back to an earlier design stage | Claude | Open (question ledger, 2026-12-01); E-307 (2026-12-06): staged minimum test set named (six tests without a twin, then one base-pressure room with an ordinary-air control); stop and abandon crit [...]",
+   "closest_open_items": {
+    "OI-351": "OI-351 TRADE STUDY STANDARD (E-311): Set one rule for design trades: at least three credible options including the current baseline and incremental improvement of an existing system, all scored by the same method and criteria (including reliability and mission-suitability evidence), covering materia",
+    "OI-267": "OI-267 COMMON-CAUSE REVIEW (R-05 F24): for each catastrophic group, check the two safeguards for shared power, logic, sensors, final element, location and environment, maintenance, operator and supplier; G058 first; include independent CO2 and O2 monitoring (C-330). Gemini's G058 redesign is unverif",
+    "OI-300": "OI-300 WASTE BEYOND CROP RESIDUE (question ledger review, 2026-12-01): storage, containment and alternate disposal for waste other than crop residue (packaging, spent media and filters, galley waste, failed equipment), and a disposal strategy for failed equipment Claude Open (question ledger review,"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-024"
+  },
+  {
+   "qid": "Q-2701",
+   "question": "Are task durations and skill requirements accounted for?",
+   "context": [
+    "Unanswered",
+    "All Unanswered No Yes",
+    "Yes No Clear"
+   ],
+   "answer": "No",
+   "basis": "Task durations are counted (E-030, E-066); skill requirements are not.",
+   "evidence": [
+    "E-030"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-295",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Task hours are counted (E-030, E-066) but no task is tied to a skill or a trained person; OI-295 is open."
+    },
+    "to_yes": "Each counted task carries the skill it needs and the crew roles trained for it, and the crew-time budget shows hours per skill.",
+    "next_step": {
+     "action": "Add a skill column to the E-030 and E-066 task lists, filled with REQ-001's two specialist roles where a task falls to them and marked not in the record elsewhere [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-295",
+      "why": "crew skills and training per role"
+     },
+     {
+      "id": "E-030",
+      "why": "labour per kg by crop"
+     },
+     {
+      "id": "E-066",
+      "why": "repair tasks and hours"
+     },
+     {
+      "id": "REQ-001",
+      "why": "crew roles"
+     },
+     {
+      "id": "REQ-007",
+      "why": "specialists' hours"
+     },
+     {
+      "id": "Q-3023",
+      "why": "same gap: trained backups"
+     }
+    ],
+    "recheck_when": "OI-295's skills table is published."
+   },
+   "evidence_text": {
+    "E-030": "Experiments row: E-030 | Per-crop labor rates for the P7 crew-time estimate: P7/P5 plant-labor ratio with sourced labor per kg by crop; does S2 fit 90 h? (OI-58) | inputs 5e99baf09d4708fd...; prereg cab73e1cc88b849d...; script 5d85907efb579e3e... | R1 ratio and S2 per index (nominal, worst); R2 fits if worst S2 <= 90 under both indices; R3 mass estimate pessimistic if worst r < 1.463 under both; R4 rank agreement rho >= 0.7; page-image check if verdict depends on Index A alone | Index B r 1.01-1.13 (S2 72.7-76.7 h); Index A r 0.56-0.73 (S2 57.5-63.4 h); rho 0.9; controls C1 1.4631, C2 within 2% | R2 P7 fits 90 h. R3 labor-follows-kg estimate pessimistic. R4 indices agree. Page check not requ [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-295 | HUMAN FACTORS AND OPERATIONS (question ledger review, 2026-12-01): crew skills and training for each role (REQ-001), fatigue and shift effects, a human-error analysis beyond the crew-error hazard groups, displays, alarms and controls, written operating, maintenance and repair procedures, emergency task workload, safety of manual workarounds (S8 hand mode, hand harvest), and a crew-time rerun on the P10 crops (E-030 and E-033 are P7) | Claude | Open (question ledger, 2026- [...]",
+   "closest_open_items": {
+    "OI-352": "OI-352 REQUIREMENTS CLASSIFICATION (E-311): Class every requirement as mandatory or preference and as safety-critical or performance, list objectives that conflict, add inspection, repair and replacement requirements, and write a rule that cost or mass savings may not weaken safety-critical or verif",
+    "OI-368": "OI-368 REQUIREMENTS AND FUNCTIONAL BASELINE (E-311): Give every requirement a type (functional, performance, safety, interface, environmental, operational, regulatory), an owner, a rationale, a necessity check and a trace to an approved source and a stakeholder need; move design baselines out of the",
+    "OI-284": "OI-284 REQUIREMENTS VERIFICATION MATRIX (question ledger): for every REQ, the design element that meets it, the analysis behind it, the verification method (test, analysis, inspection, demonstration), its current status, and whether it can be verified now; flag requirements not written in measurable"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-025"
+  },
+  {
+   "qid": "Q-0428",
+   "question": "Are numerical methods appropriate for the problem?",
+   "context": [
+    "SECTION 5 — MATHEMATICAL MODELS AND COMPUTATIONAL INTEGRITY"
+   ],
+   "answer": "No",
+   "basis": "Methods are recorded per experiment (linear programs E-032, daily stepping E-220, ODE solving E-084, BioSim time steps E-052), but their fitness and numerical settings are not documented.",
+   "evidence": [
+    "E-032",
+    "E-084",
+    "E-052"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-291",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Methods are recorded per experiment (LP in E-032, daily stepping in E-220, ODE in E-084, BioSim steps in E-052) but fitness for purpose and numerical settings are not documented; OI-291 is open."
+    },
+    "to_yes": "Each decision model has a line naming its method, step size or tolerance, and a check that halving the step or tightening the tolerance leaves the result inside a stated band.",
+    "next_step": {
+     "action": "Run E-220 once with the daily step halved (its script and frozen inputs are in the repository) and record the change in the one-unit-left reserve days (206 d); then add a settings line to each RUN.md [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-291",
+      "why": "model credibility files incl. numerical settings"
+     },
+     {
+      "id": "OI-387",
+      "why": "software tests and tolerances"
+     },
+     {
+      "id": "E-220",
+      "why": "script in repository, daily stepping"
+     },
+     {
+      "id": "E-032",
+      "why": "linear programs"
+     },
+     {
+      "id": "E-084",
+      "why": "ODE solving"
+     },
+     {
+      "id": "E-052",
+      "why": "BioSim time steps"
+     },
+     {
+      "id": "Q-2750",
+      "why": "same gap: numerical approximations"
+     }
+    ],
+    "recheck_when": "A step-size or tolerance check is recorded for any model."
+   },
+   "evidence_text": {
+    "E-032": "Experiments row: E-032 | System-cost objective for the crop LP: does P7 hold, does rice earn a place, what does the cautious-crew design cost? (OI-60) | inputs d0b77983be834f02...; prereg 16bff4e3fb76003b...; script 9bf6fa5d4b055f1b... | R1 P7 holds if S1 within 1% of P7 (same cost function); R2 rice earns a place if S2 uses rice and is >= 1% cheaper than S1; R3 S3 vs P7 and P5; R4 sites, target power, BVAD crew term, rice x0.75 | S1 (P8) -3.2% vs P7 (wheat 178, beans 36); S2 = S1 (no rice); S3 +10.1% vs P7, -13.4% vs P5; W3 (lighting) +31.6% | R1 fires: candidate P8 (decision for Christopher). R2 rice out of baseline. No flips in R4 | Linear costs; rice/strawberry levels [CL]; field crew we [...]",
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]",
+    "E-052": "Experiments row: E-052 | Couple the food system to BioSim's air and water loops (OI-86): shared atmosphere, condensate return, hourly O2/CO2 controller; rerun the five benchmarks live in Colab | prereg 923527bf3ba1c3b4...; v0.2.0 fda2faed42bc691d...; A1: amendment 787605cf7de03145..., v0.2.1 98eb099c137cc683..., notebook 902418c9c028811a...; A2: amendment 6687fbfb8049cb1a..., v0.2.2 5589a29f0818a094..., params 403fb9037e2d8d9d..., notebook 2fa7f78a2b394192...; A3: amendment d45a00fda86bbafd..., notebook c2e4d672f8cd727a... (package and params as A2) | K1 to K4 must hold (K5 reported either way). A1 adds K6 (potable never zero) and K7 (FoodStore reading). A2 adds K8 (CO2 store never empties)  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-291 | MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independent method, and the reason to trust it for that decision | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-391": "OI-391 LEDGER ANSWER FIELDS AND REVIEWER ERROR (E-311): Have each No record what evidence would make it Yes, each answer record the operating range its evidence covers, keep answering prompts and methods systematically, and evaluate automated reviewers for systematic error by topic. Claude Open (202",
+    "OI-387": "OI-387 SOFTWARE TESTS AND TOOL LIMITS (E-311): Add unit tests for mathematical functions, integration tests across connected scripts and set numerical tolerances in every comparison, and document each outside tool's limits and known incompatibilities with a periodic reassessment for obsolescence or ",
+    "OI-77": "OI-77 Cooking at 56.5 kPa: water boils at about 84 C, so legumes, grains and rice need pressure cooking or longer times; vitamin C losses may differ from Earth data; include in ConOps and galley design Claude Open | UPDATED 2026-11-25: E-084: cabin boiling 84.5 C; pressure cooker at cabin plus 103 k"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-026"
+  },
+  {
+   "qid": "Q-3105",
+   "question": "Futures—and what evidence would each authority require before allowing it to be built, tested, occupied or deployed?",
+   "context": [
+    "Iteration 81 — Regulatory, Standards, Certification and Independent Authority Mapping",
+    "Proposed work program Not executed"
+   ],
+   "answer": "No",
+   "basis": "The authorities and the evidence each would require are not identified. [Fix changed from OI-287 to OI-310 after the E-311 pointer sweep (both blind reviewers: does not fit).]",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "RC"
+   ],
+   "fix": "OI-310",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "No record names the authority for each future (build, test, occupy, deploy) or the evidence it would need; OI-310 lists permissions per phase but is a plan, and several authorities are open."
+    },
+    "to_yes": "A table lists, for the Earth twin, the Moon and Mars, each stage with the authority that permits it and the evidence it requires.",
+    "next_step": {
+     "action": "Draft the table with what exists: permits for the twin need a parcel and authority (OI-358), the responsible State is not identified (OI-329), the operator is not named (OI-359), and the safety reviewer DR-25 requires is not named (OI-369); fill authority cells only where a record names one. Not legal advice [CL].",
+     "who": "Christopher (lawyer) per OI-329; Claude drafts",
+     "costs_money": "unknown"
+    },
+    "links": [
+     {
+      "id": "OI-310",
+      "why": "safety case with separate permissions"
+     },
+     {
+      "id": "OI-329",
+      "why": "responsible State"
+     },
+     {
+      "id": "OI-359",
+      "why": "mission operators"
+     },
+     {
+      "id": "OI-358",
+      "why": "Earth twin site and permitting authority"
+     },
+     {
+      "id": "OI-369",
+      "why": "human reviewers and their authority"
+     },
+     {
+      "id": "OI-231",
+      "why": "legal review of engagement rule"
+     },
+     {
+      "id": "DR-25",
+      "why": "human review required"
+     }
+    ],
+    "recheck_when": "OI-310 or OI-329 names an authority."
+   },
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-310 | SAFETY CASE (E-244): write a safety-basis document for each site: its boundary, the operation and population it covers, mission duration, risk acceptance criteria set before risk decisions, residual risk and a named owner for every hazard group, a verification method, record and planned test for every safety-critical safeguard, temporary or procedural controls marked as such, and separate permissions for construction, testing, occupancy and operation | Claude drafts; huma [...]",
+   "closest_open_items": {
+    "OI-372": "OI-372 CLAIM AND FIX VERIFICATION RULES (E-311): Cap every public claim's maturity at its cited evidence (not only the 20 headline claims), recompute it when the evidence changes, and require every adopted fix to pass the same preregistered checks as the original design (E-198 bolted halves and E-21",
+    "OI-369": "OI-369 HUMAN REVIEWERS AND THEIR AUTHORITY (E-311): Find and name qualified human reviewers, including the safety reviewer DR-25 requires, to independently review safety decisions, model outputs, test results and recovery claims, and write their rights to challenge acceptance criteria, reject a test",
+    "OI-391": "OI-391 LEDGER ANSWER FIELDS AND REVIEWER ERROR (E-311): Have each No record what evidence would make it Yes, each answer record the operating range its evidence covers, keep answering prompts and methods systematically, and evaluate automated reviewers for systematic error by topic. Claude Open (202"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-027"
+  },
+  {
+   "qid": "Q-0492",
+   "question": "Have material substitutions been evaluated for secondary consequences?",
+   "context": [
+    "SECTION 7 — MATERIALS, STRUCTURES AND MECHANICAL DESIGN"
+   ],
+   "answer": "No",
+   "basis": "No material substitution has been evaluated for its side effects.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-289",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Substitutions made so far (PFPE grease, ETFE cable and sealed contactors in E-142 and OI-237, aluminium lugs in TP-08) were chosen for one property; side effects are not listed, and OI-289 is open."
+    },
+    "to_yes": "For each material substitution in the record, a table lists the side effects checked (compatibility, fire, wear, corrosion, mass) and the result.",
+    "next_step": {
+     "action": "List the substitutions the record already names and, for each, write what changed besides the target property, taking answers from TP-08, TP-10 and TP-11 where they test it and writing not in the record elsewhere [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-289",
+      "why": "structures and materials incl. corrosion and compatibility"
+     },
+     {
+      "id": "OI-360",
+      "why": "process that controls material substitutions"
+     },
+     {
+      "id": "E-142",
+      "why": "oxygen-compatible materials chosen"
+     },
+     {
+      "id": "OI-237",
+      "why": "harvest cell materials"
+     },
+     {
+      "id": "TP-08",
+      "why": "aluminium joints in cabin air"
+     },
+     {
+      "id": "TP-11",
+      "why": "moving-machine nonmetals"
+     },
+     {
+      "id": "Q-1353",
+      "why": "same gap: material compatibility"
+     }
+    ],
+    "recheck_when": "OI-289 or OI-360 is closed, or a substitution is made in a new drawing revision."
+   },
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-289 | STRUCTURES AND MATERIALS BEYOND CONCEPT (question ledger): load cases (static, dynamic, impact, vibration, fatigue), buckling, joints and welds, safety factors, stress concentrations, corrosion and compatibility, material properties over the temperature and oxygen range, inspection and replacement; with the human packet (OI-273) | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-360": "OI-360 TOLERANCES AND MATERIAL CONTROL (E-311): Run a manufacturing and transport tolerance stack for the 0.15 m clearance and other tight fits, include material variability in the analyses, and set a process that controls material substitutions. Claude Open (2026-12-06), from the E-311 pointer swee",
+    "OI-393": "OI-393 FIRE TEST MATERIALS DATA (E-311): List every cabin material, document its flammability, smoke, toxicity and off-gassing data, and show the fire tests (TP-01, TP-02, TP-17) represent all materials and assemblies of the design. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+    "OI-283": "OI-283 SOURCE QUALITY (question ledger): test every source link; mark each source primary or secondary; flag outdated sources and set a review date Claude Open (question ledger, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-028"
+  },
+  {
+   "qid": "Q-3128",
+   "question": "Are protection coordination and fault interruption demonstrated?",
+   "context": [
+    "B. Oxygen-enriched atmosphere",
+    "C. Flour dust and biomass",
+    "D. Electrical architecture"
+   ],
+   "answer": "No",
+   "basis": "Protection coordination is analysed and passes after correction (E-154 corrected E-153; DR-59 grading stands); nothing is demonstrated by test. [Fix changed from OI-292 to OI-273 after the E-311 pointer sweep (both blind reviewers: does not fit).] [Fix changed from OI-273 to OI-388 during E-314 stage 3 writing: OI-273 does not name this gap; the writer's flag was checked against the open item texts; chosen by Claude [CL].]",
+   "evidence": [
+    "E-153",
+    "E-154",
+    "DR-59"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "NT"
+   ],
+   "fix": "OI-388",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Protection coordination is analysed and passes after correction (E-154), but no test has run it, and no written test procedure covers it."
+    },
+    "to_yes": "A test record shows fault currents injected on the breaker and relay settings of DR-59, with the nearest breaker tripping first, matching E-154.",
+    "next_step": {
+     "action": "Write a procedure for the DR-59 trip ladder (feeders at once, bus 0.1 s, main 0.2 s, converter 0.4 s) using E-154's 5.5 to 8.5 kA fault range and a pass rule written first, so a licensed lab could run it [CL].",
+     "who": "Claude drafts; licensed electrical engineer or lab runs",
+     "costs_money": "unknown"
+    },
+    "links": [
+     {
+      "id": "OI-388",
+      "why": "the open item for this gap"
+     },
+     {
+      "id": "OI-273",
+      "why": "160 V dc electrical qualification"
+     },
+     {
+      "id": "E-154",
+      "why": "corrected protection analysis"
+     },
+     {
+      "id": "E-153",
+      "why": "earlier analysis, corrected"
+     },
+     {
+      "id": "DR-59",
+      "why": "protection relays and time ladder"
+     },
+     {
+      "id": "TP-04",
+      "why": "battery thermal runaway test"
+     }
+    ],
+    "recheck_when": "OI-388 or OI-388 produces a test procedure, or a test is run."
+   },
+   "evidence_text": {
+    "E-153": "Experiments row: E-153 | How much current flows in a short circuit at 160 V dc, can each breaker break it, does it trip fast, and does only the nearest breaker trip? (OI-98, part) | prereg, inputs, as-drawn runs and script hashed in FROZEN_HASHES_E153.txt (input values searched before freezing, disclosed) | R1 breaking capacity at least the maximum fault; R2 minimum far-end fault at least 1.2 times the highest magnetic pick-up; R3 a setting window for selectivity; R4 every cable has overload protection. Controls: C1 hand check 6,400 A; C2 10 kA decoy on an essential bus must fail R1 | [struck: Max fault 30.4 kA (batteries on the buses), min 3,387 A (one reactor out); R1 pass (NW N only 87% u [...]",
+    "E-154": "Experiments row: E-154 | How big must each ride-through battery be, for which duty, and how should it connect? (OI-128) | prereg, inputs, script and E-153 results hashed in FROZEN_HASHES_E154.txt (frozen before running) | R1 power for the 149.5 kW pre-shed load; R2 energy for the duration at end of life; R3 straight-on-bus fault (upper bound) at most 80% of 85 kA, else converter required; R4 report mass and volume. Controls: C1 one string 6,400 A; C2 single-string decoy refused | Power sets the size up to 1 h: high-rate cells 8 strings, 84.5 kWh, about 1,053 kg per unit (standard cells 11 strings, 1,532 kg); 4 h needs 28 strings, about 3,685 kg. Straight on the bus up to about 59 kA. DR-60 c [...]",
+    "DR-59": "Decision: AI safety gate not passed; human review required (DR-25). Basis: E-153, E-152, DR-58, DR-16. Decided by Christopher Blake Head on 2026-11-27 (chose the recommended option). Options drafted by Claude [CL]. Plain-language summary: the MasterPact NW dc breakers on the main board trip only on large sudden currents, with no overload protection and no time delay. Relays with dc current sensors trip them through their shunt trips, adding overload protection and a time ladder: feeder breakers at once, bus and backup feeders after 0.1 s, main after 0.2 s (with a bus undervoltage check), converter station after 0.4 s. Use the 85 kA H version for the main and bus breakers; order the 500 A and [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-388 | ELECTRICAL PROTECTION AND BATTERY TESTS (E-311): Close relay setting holds 129 to 131, verify protection coordination by test, and run the battery thermal runaway test TP-04. | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+   "closest_open_items": {
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla",
+    "OI-422": "OI-422 DESIGN GAP CHECK AGAINST THE STANDARDS (E-314 stage 3): for each standard in the OI-287 register, check the design against its requirements and list the gaps; OI-287 lists the standards but does not check the design against them Claude Open (2026-12-07), from E-314 stage 3 writers",
+    "OI-273": "OI-273 HUMAN PACKET: CODE AND QUALIFICATION PATHS (R-05 F26, F27): pressure vessels and Earth chamber (code, jurisdiction, materials, welds, fatigue, buckling, supports, inspection, proof test and stored energy, authority); 160 V dc electrical qualification; process-safety review of residue loop, me"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-029"
+  },
+  {
+   "qid": "Q-0131",
+   "question": "Are resource balances checked over the full intended operating duration?",
+   "context": [
+    "SECTION 6 — TECHNICAL CALCULATIONS & SYSTEM INTEGRATION"
+   ],
+   "answer": "No",
+   "basis": "Food runs day by day on P10 over the stay (E-220) and CO2 with a 500-day import (E-190); water, O2 and nutrients are not closed over the full duration.",
+   "evidence": [
+    "E-220",
+    "E-190"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-297",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Food runs day by day over the stay (E-220) and CO2 with a 500-day import (E-190); water, O2 and nutrients have no full-duration balance, and OI-297 is open."
+    },
+    "to_yes": "A day-by-day run over the full stay carries water, O2, CO2 and nutrients together and ends within a stated tolerance of closure.",
+    "next_step": {
+     "action": "Extend E-220's daily script (in the repository with frozen inputs) with water and O2 columns using E-217's P10 interface values, and see on which day each store would run out under the one-unit-left case.",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-297",
+      "why": "closed account over the full stay"
+     },
+     {
+      "id": "OI-405",
+      "why": "hourly energy and heat simulation"
+     },
+     {
+      "id": "E-220",
+      "why": "daily food run"
+     },
+     {
+      "id": "E-190",
+      "why": "CO2 500-day import"
+     },
+     {
+      "id": "E-217",
+      "why": "P10 interface values"
+     },
+     {
+      "id": "OI-398",
+      "why": "food model failure cases"
+     }
+    ],
+    "recheck_when": "OI-297's account is published or E-220 is extended."
+   },
+   "evidence_text": {
+    "E-220": "Experiments row: E-220 | Day-by-day food reserve with harvest lag (OI-265): how long does the 2.0 t Moon reserve last when crops already growing still give part of a harvest, and what does losing a whole crop cost? | e220_sim.py, inputs_frozen.json, E220_preregistration.md hashed in FROZEN_HASHES_E220.txt before the run; inputs E-213, E-047, E-216, E-200, E-136 | Covered with margin if the reserve lasts >= 201.2 d (171.2-d gap + 30 d); gap only if 171.2 to 201.2; else extra flight needed. Controls: lag off reproduces E-216 days (C1), no shortfall at full power (C2), P10 1,645.5 kcal (C3); decoy: longer cycles lengthen the reserve (D1) | C1, C2, C3, D1 pass. One unit left: 206 d (was 157 shor [...]",
+    "E-190": "Experiments row: E-190 | Food system CO2 balance and storage need (HOLD 2) | prereg, inputs, script hashed in FROZEN_HASHES_E190.txt | Scenarios: S1 habitat vents all, S2 returns crew CO2 only (BioSim-like), S3 returns all. K1 carbon closure within 15% (C1), K2 net need and 500 d import, K3 store at least light-hours carryover plus 14 d, K4 delivery at least 2.53 kg/h; maturity gate S2 within 25% of C-276; D1 closure without residue must fail | C1 0.6% (pass); D1 -52% (failed as expected). Uptake 20.3 kg/d, crew 17.0, residue 9.0. Net: S1 20.3 kg/d (10.1 t), S2 3.3 (1.7 t), S3 surplus 5.7 (3.7 to 7.5). Store 287 kg usable, about 420 L. Gate: 3.3 vs 9 kg/d, disagree | DR-74: habitat returns a [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-297 | RESOURCE CLOSURE, HEAT AND UNITS (question ledger review, 2026-12-01): one closed account on the P10 crops for water, O2, CO2, nitrogen, phosphorus and trace nutrients, heat and stored inventory over the full stay ([struck: 500 days and 500 sols] [struck: 500 sols on the Moon and on Mars, DR-28] 500 sols on Mars and the same 513.75 days on the Moon, DR-90), with accumulation, losses, startup, maintenance and shutdown needs, minimum and maximum demand, heat paths and worst [...]",
+   "closest_open_items": {
+    "OI-378": "OI-378 SURVIVAL DURATION ACROSS RESOURCES (E-311): Work out one longest defensible survival duration under degraded conditions across food, water, oxygen and power, and show life is preserved for that whole duration when production, recycling or resupply fails. Claude Open (2026-12-06), from the E-3",
+    "OI-399": "OI-399 WHOLE-STAY GROWN SHARE LEDGER (E-311): Rebuild the whole-stay grown food share on the P10 crops from a day-by-day ledger kept in the repository, including startup, failed batches and recovery, and restate the published figure from it. Claude Open (2026-12-06), from the E-311 pointer sweep (am",
+    "OI-328": "OI-328 PRECURSOR GREENHOUSE (DR-93): show the greenhouse can run unattended for 90 to 132 days before crew arrival (planting cohorts, lighting and climate, nutrient and water, harvest into storage, fault handling, power); today only a 14-day no-entry test (DV-188) and tray-harvest automation (DV-189"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-030"
+  },
+  {
+   "qid": "Q-2837",
+   "question": "Are configuration changes propagated?",
+   "context": [
+    "MODEL_CREDIBILITY_REPORT Independent assessment and remaining limitations",
+    "All No Yes Unanswered",
+    "Yes No Clear"
+   ],
+   "answer": "No",
+   "basis": "Configuration changes are propagated for large changes (OI-262), not generally.",
+   "evidence": [
+    "OI-262"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "CF"
+   ],
+   "fix": "OI-274",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Large changes (P10) were propagated by hand through OI-262; there is no generated list of what a change touches, and OI-274's release diff and impact list are still open."
+    },
+    "to_yes": "A generated diff between two releases lists the documents changed, and an impact list names the dependants of any changed assumption.",
+    "next_step": {
+     "action": "Use release.json (442 documents with sha256, E-295) to produce the diff between the last two releases, then trace one assumption, such as the P10 crop plan, to its dependants by the evidence IDs each document cites [CL].",
+     "who": "Claude (desk work)",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-274",
+      "why": "release reconciliation, diff and impact list"
+     },
+     {
+      "id": "OI-379",
+      "why": "calculation to drawing revision links"
+     },
+     {
+      "id": "OI-262",
+      "why": "P10 follow-on done by hand"
+     },
+     {
+      "id": "E-295",
+      "why": "release document list with hashes"
+     },
+     {
+      "id": "E-297",
+      "why": "counting rule"
+     },
+     {
+      "id": "Q-1071",
+      "why": "same gap: change evaluated against all subsystems"
+     }
+    ],
+    "recheck_when": "OI-274 adds the release diff and impact list."
+   },
+   "evidence_text": {
+    "OI-262": "OpenItems row: OI-262 | P10 FOLLOW-ON (DR-87): place about 15 m2 more lit area in the four rooms (D-310, D-400); re-solve the menu and nutrition on the P10 harvest incl. the potato toxin margin (REQ-038, TP-25); rerun the Moon and Mars load-shed tiers with 16 kW more load; recompute transpiration, IR-01, IR-10, IR-13, IR-14 and E-211's phase-1 values; reset TP-20's pass mark | Claude | Open | steps 1 to 5 done (E-214 to E-217, test procedures v7); Rev DZ drawn 2026-12-01 (E-218); re-size holds 151 to 159 and Earth chamber HOLD 160 remain"
+   },
+   "named_fix_text": "OpenItems row: OI-274 | RELEASE RECONCILIATION (R-05 F15, F31, F38, F41): written counting rule for every public count; generated diff between releases; impact list when an assumption changes (check 50.7% and 40.8% food shares against P10); manifest adds crop model, area, mission basis, mass and power basis, tests written vs run, reviewers, known mismatches; also (question ledger review, P129): list every included document in the release (about 290 report pages, recipe book, meal plans, register [...]",
+   "closest_open_items": {
+    "OI-379": "OI-379 CONFIGURATION LINKS AND CHANGE PROPAGATION (E-311): Tie every calculation to the drawing revision and crop plan it uses, route each test result to the engineering records it changes, assign who revalidates after a change, and check whether switching the atmosphere case invalidates earlier qua",
+    "OI-317": "OI-317 COMPLETENESS AND DEPENDENCY RULES (after blind review P103): a test campaign, or a claim resting on one, passes only when every procedure it requires has a recorded run; and a model's results are marked stale automatically when a frozen input or source it uses changes, as ledger answers alrea",
+    "OI-372": "OI-372 CLAIM AND FIX VERIFICATION RULES (E-311): Cap every public claim's maturity at its cited evidence (not only the 20 headline claims), recompute it when the evidence changes, and require every adopted fix to pass the same preregistered checks as the original design (E-198 bolted halves and E-21"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-031"
+  },
+  {
+   "qid": "Q-0918",
+   "question": "Is every major technical claim linked to identifiable evidence?",
+   "context": [
+    "SECTION 3 — EVIDENCE, PROVENANCE, AND SCIENTIFIC INTEGRITY"
+   ],
+   "answer": "No",
+   "basis": "The 20 headline claims are linked and checked; other page claims are not checked systematically (E-221 found unlinked stale ones). [Fix changed from OI-274 to OI-372 during E-314 stage 3 writing: OI-274 does not name this gap; the writer's flag was checked against the open item texts; chosen by Claude [CL].]",
+   "evidence": [
+    "site/assets/data/claims_dashboard.json",
+    "E-221"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-372",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "The 20 headline claims are linked and checked (claims_dashboard.json), but other page claims are not, and E-221 found unlinked stale ones."
+    },
+    "to_yes": "Each numbered claim on every site page links to an evidence record, and a gate lists any that do not.",
+    "next_step": {
+     "action": "Scan the pages for numeric statements with no E-, DR-, OI- or C- ID in the same paragraph and list them by page as a first count [CL]. Number of such statements: not in the record.",
+     "who": "Claude (desk work)",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-372",
+      "why": "the open item for this gap"
+     },
+     {
+      "id": "OI-274",
+      "why": "release reconciliation"
+     },
+     {
+      "id": "E-221",
+      "why": "unlinked stale claims found"
+     },
+     {
+      "id": "E-212",
+      "why": "claim to evidence dashboard"
+     },
+     {
+      "id": "OI-414",
+      "why": "claims citing sheets changed in Rev EG"
+     },
+     {
+      "id": "Q-0264",
+      "why": "same gap"
+     }
+    ],
+    "recheck_when": "OI-372 is done, or the scan list is closed."
+   },
+   "evidence_text": {
+    "site/assets/data/claims_dashboard.json": "File site/assets/data/claims_dashboard.json (first lines): { \"summary\": { \"n\": 20, \"date\": \"2026-12-01\", \"rev\": \"DZ\", \"corrected\": 10, \"no_test\": 3, \"no_test_e212\": 9, \"partial\": 4, \"levels\": \"2 at level 1, 6 at level 2, 12 at level 3 (E-223; was 1 at level 1, 6 at level 2, 13 at level 3)\", \"checker\": \"E-212 v2 post hoc PASS (frozen v1 FAIL, disclosed); rerun after test procedures v6: PASS; after E-219 language fixes: see E-219 v3 claims check\", \"status\": \"AI safety gate not passed; human review required (DR-25)\" }, \"claims\": [ [ { \"page\": \"moon.html\", \"topic\": \"Air for the crops\", \"text\": \"No atmosphere, so about 89% of each day's crop waste is oxidized to supply the 9 kg of CO2 the crops n [...]",
+    "E-221": "Experiments row: E-221 | Stale values found by the question ledger's first blind review: P9 menu and startup shares, a reversed daily O2 surplus, the old one-unit-left light level, D-100 module table values without their basis, and decision records DR-01 to DR-27 with no decider | check_language_e221.py (E-219 v2 rules S1 to S12 plus S13 to S17) and prereg_E221.md hashed in FROZEN_HASHES_E221.txt before any fix; control = pre-fix site copy | Pass if S13 to S17 each hit the pre-fix site, 0 hits on S1 to S17 after the fixes, and the release gate passes | Control: S13 to S17 all hit (9 hits). After fixes: 0 hits on S1 to S17; release gate passed. DR-01 to DR-27: decided_by and decider_evidence  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-372 | CLAIM AND FIX VERIFICATION RULES (E-311): Cap every public claim's maturity at its cited evidence (not only the 20 headline claims), recompute it when the evidence changes, and require every adopted fix to pass the same preregistered checks as the original design (E-198 bolted halves and E-218 included). | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+   "closest_open_items": {
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla",
+    "OI-318": "OI-318 EVIDENCE INDEX CONTENT HASHES (after blind review P105): 379 evidence IDs (drawing sheets, holds, public claims, hazard groups, occupancy holds) carry the placeholder 'present' instead of a hash of their content, so a change to one never makes the answers citing it STALE; hash each from its s",
+    "OI-422": "OI-422 DESIGN GAP CHECK AGAINST THE STANDARDS (E-314 stage 3): for each standard in the OI-287 register, check the design against its requirements and list the gaps; OI-287 lists the standards but does not check the design against them Claude Open (2026-12-07), from E-314 stage 3 writers"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-032"
+  },
+  {
+   "qid": "Q-1481",
+   "question": "Are visibility and lighting requirements evaluated?",
+   "context": [
+    "SECTION 13 — HUMAN FACTORS AND OPERATIONS"
+   ],
+   "answer": "No",
+   "basis": "Task light is kept in the galley and at alarm panels (E-084 research) and crew light modes are set (OI-147); visibility for all crew tasks is not evaluated.",
+   "evidence": [
+    "OI-147"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-295",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Task light is set for the galley and alarm panels and crew light modes are chosen, but no record states the light needed for each crew task or checks it."
+    },
+    "to_yes": "A table gives for each crew task its location, the light level needed and the light level provided, with any shortfall.",
+    "next_step": {
+     "action": "List the tasks in ConOps v1.1 section 5 and the harvest, cooking and alarm tasks, add a column for the lit level needed, and compare with OI-147's three-mode plan; the required level is not in the record and needs a cited habitability source [CL].",
+     "who": "Claude (desk work)",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-295",
+      "why": "displays, alarms and controls"
+     },
+     {
+      "id": "OI-147",
+      "why": "sol lighting modes and task light"
+     },
+     {
+      "id": "E-084",
+      "why": "task light at galley and alarm panels"
+     },
+     {
+      "id": "OI-402",
+      "why": "limited mobility access"
+     },
+     {
+      "id": "Q-2089",
+      "why": "same open item: undocumented knowledge"
+     }
+    ],
+    "recheck_when": "OI-295 or OI-147 adds task light levels."
+   },
+   "evidence_text": {
+    "OI-147": "OpenItems row: OI-147 | Sol lighting for spine, commons and galley on the ISS three-mode pattern (6500 K wake, 4500 K day, 2700 K at 50 lux or less before sleep); fixtures, controls, power (E-070) | Claude | Open | UPDATED 2026-11-25: Research 2026-11-25: SSLA melatonin and colour-vision results. Proposed: adopt three-mode light, keep general-vision task light in the galley and at alarm panels (E-084)."
+   },
+   "named_fix_text": "OpenItems row: OI-295 | HUMAN FACTORS AND OPERATIONS (question ledger review, 2026-12-01): crew skills and training for each role (REQ-001), fatigue and shift effects, a human-error analysis beyond the crew-error hazard groups, displays, alarms and controls, written operating, maintenance and repair procedures, emergency task workload, safety of manual workarounds (S8 hand mode, hand harvest), and a crew-time rerun on the P10 crops (E-030 and E-033 are P7) | Claude | Open (question ledger, 2026- [...]",
+   "closest_open_items": {
+    "OI-147": "OI-147 Sol lighting for spine, commons and galley on the ISS three-mode pattern (6500 K wake, 4500 K day, 2700 K at 50 lux or less before sleep); fixtures, controls, power (E-070) Claude Open | UPDATED 2026-11-25: Research 2026-11-25: SSLA melatonin and colour-vision results. Proposed: adopt three-m",
+    "OI-152": "OI-152 Herb rail in the galley outside the P9 baseline: area, light, VOC load, menu (E-070) Claude Open",
+    "OI-146": "OI-146 Crew-visit light mode in growth modules: a white or green channel in LED-Gn so crop rooms are seen in natural colour while tended; spectrum, power, crop effect (E-070) Claude Open | UPDATED 2026-11-29 (DR-82): now needed, not optional: with the rooms lit in two pairs 12 h apart, G2 and G4 (or"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-033"
+  },
+  {
+   "qid": "Q-2785",
+   "question": "Can the project detect the problem?",
+   "context": [
+    "Time-dependent performance within tested",
+    "Unobserved failure conditions",
+    "Red-team challenge"
+   ],
+   "answer": "No",
+   "basis": "Whether the project could detect a hidden model defect is not shown; checkers catch only known phrases and values.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-271",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Only the drawing checker's number test has been attacked with planted faults (E-245, E-247); the claims, hold, release and language checkers have not, and OI-271 is open."
+    },
+    "to_yes": "A fault-injection report lists the planted faults for each checker, shows each was caught or missed, and every missed class has a fix.",
+    "next_step": {
+     "action": "Run the OI-271 fault list on the claims check first (missing file, bad hash, right hash on the wrong file, stale manifest, omitted value) using the same planting method as E-247, and report misses as E-247 did [CL].",
+     "who": "Claude (desk work)",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-271",
+      "why": "checker fault injection"
+     },
+     {
+      "id": "E-245",
+      "why": "drawing checker passed a planted wrong value"
+     },
+     {
+      "id": "E-247",
+      "why": "source-tied number test, failed"
+     },
+     {
+      "id": "E-212",
+      "why": "claims dashboard checker"
+     },
+     {
+      "id": "OI-318",
+      "why": "evidence ID content hashes"
+     },
+     {
+      "id": "Q-2820",
+      "why": "same open item: input validation tests"
+     }
+    ],
+    "recheck_when": "OI-271 reports fault-injection results for a second checker."
+   },
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-271 | CHECKER FAULT INJECTION (R-05 F30, F43): attack our release gate, drawing checker, claims check, hold checker and language checker with missing files, bad hashes, right hash on the wrong file, stale manifest, duplicate run as replicate, omitted value, failed-then-passed retest, unauthorized sign-off, unflagged dependency change; add mass, carbon, water and energy closure checks to model runs | Claude | Open (R-05, 2026-12-01) FINDING 2026-12-03 (E-245): the drawing checke [...]",
+   "closest_open_items": {
+    "OI-389": "OI-389 PROOF TESTING OF LATENT SAFEGUARDS (E-311): For every backup and emergency path, analyse the proof-test interval and coverage that detect a hidden failure before demand, and whether each can be tested on line without disturbing normal operation. Claude Open (2026-12-06), from the E-311 pointe",
+    "OI-285": "OI-285 RECOVERY TIMES (question ledger): for each major failure in E-199 and the load-shed plan, the time to detect, isolate, repair and return to service, with the spares and crew hours it needs Claude Open (question ledger, 2026-12-01)",
+    "OI-324": "OI-324 SOFTWARE REGISTER (E-249): one register of every project-developed script and tool (experiment scripts, drawing build, checkers, ledger tools, site build) with its owner, purpose, version or hash, inputs and the decisions that rest on it Claude Open (2026-12-03)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-034"
+  },
+  {
+   "qid": "Q-0122",
+   "question": "Are relevant system inputs and outputs accounted for?",
+   "context": [
+    "SECTION 6 — TECHNICAL CALCULATIONS & SYSTEM INTEGRATION"
+   ],
+   "answer": "No",
+   "basis": "Inputs and outputs are accounted per subsystem (food, O2, CO2, water, nutrients: E-217) but not in one closed whole-base balance.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-297",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Inputs and outputs are accounted per subsystem (E-217) but not summed into one closed whole-base balance over the stay, which OI-297 asks for."
+    },
+    "to_yes": "One balance lists every input and output of the base (food, water, O2, CO2, nitrogen, phosphorus, trace nutrients, heat) over the stay and closes to within a stated tolerance.",
+    "next_step": {
+     "action": "Put E-217's P10 interface values (O2 make-up 4.70 kg/d, water 172.5 kg/d, vapour 64.1 kg/d, CO2 store 300 kg, nutrients 378 to 757 kg per rotation) in one table as inputs, and the BioSim ledgers of E-279 and E-292 as the outputs, then list the residual per resource [CL].",
+     "who": "Claude (desk work)",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-297",
+      "why": "closed resource and heat account"
+     },
+     {
+      "id": "E-217",
+      "why": "P10 interface values"
+     },
+     {
+      "id": "E-279",
+      "why": "hourly BioSim water ledger"
+     },
+     {
+      "id": "E-292",
+      "why": "BioSim 60 days without agriculture"
+     },
+     {
+      "id": "OI-408",
+      "why": "P10 oxygen balance term by term"
+     },
+     {
+      "id": "OI-405",
+      "why": "hourly energy and heat"
+     },
+     {
+      "id": "Q-2020",
+      "why": "same open item: heat account"
+     }
+    ],
+    "recheck_when": "OI-297 or OI-408 produces a closed balance."
+   },
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-297 | RESOURCE CLOSURE, HEAT AND UNITS (question ledger review, 2026-12-01): one closed account on the P10 crops for water, O2, CO2, nitrogen, phosphorus and trace nutrients, heat and stored inventory over the full stay ([struck: 500 days and 500 sols] [struck: 500 sols on the Moon and on Mars, DR-28] 500 sols on Mars and the same 513.75 days on the Moon, DR-90), with accumulation, losses, startup, maintenance and shutdown needs, minimum and maximum demand, heat paths and worst [...]",
+   "closest_open_items": {
+    "OI-314": "OI-314 DRAWING BUILD INPUTS (AQ-0003, after blind review P102): the drawing build writes its own inputs next to each revision (options such as M2T_INK, the label-nudge file, the value registry, script and data hashes, software versions), so any revision can be rebuilt exactly; Rev DZ's nudge file wa",
+    "OI-408": "OI-408 P10 OXYGEN BALANCE (R-09): reconstruct the P10 oxygen balance term by term from the model (crop production, plant respiration, residue oxidation, processing, crew, habitat exchange, storage) and show the habitat make-up (about 4.70 kg/d) from unrounded inputs Claude Open (2026-12-06), from ou",
+    "OI-390": "OI-390 HAZARD REGISTER SWEEPS AND SUBSYSTEM LINKS (E-311): Sweep maintenance and servicing operations as a hazard category, and map each subsystem to the hazards and safeguards it affects so a change shows what to recheck. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-035"
+  },
+  {
+   "qid": "Q-1663",
+   "question": "Which public statements depend on this simulation?",
+   "context": [
+    "NOT_ASSESSED",
+    "4. AUTOMATED AUDIT RULES",
+    "5. ENGINEERING DEPENDENCY GRAPH"
+   ],
+   "answer": "No",
+   "basis": "Read as: does the project have a documented answer for any item? [CL] Only for headline statements through the claims dashboard. [Fix changed from OI-274 to OI-372 during E-314 stage 3 writing: OI-274 does not name this gap; the writer's flag was checked against the open item texts; chosen by Claude [CL].]",
+   "evidence": [
+    "site/assets/data/claims_dashboard.json"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-372",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "The claims dashboard lists experiments per headline claim but no index runs the other way, from a simulation to every public statement that depends on it."
+    },
+    "to_yes": "For each simulation or model, a list names every public statement resting on it, generated from the claims data.",
+    "next_step": {
+     "action": "Invert claims_dashboard.json: for each experiment ID, list the PC claims that cite it, and run it first for the BioSim runs (E-281 to E-292) and the crop model (E-213, E-258) [CL].",
+     "who": "Claude (desk work)",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-372",
+      "why": "the open item for this gap"
+     },
+     {
+      "id": "OI-274",
+      "why": "impact list"
+     },
+     {
+      "id": "E-212",
+      "why": "claim to evidence dashboard"
+     },
+     {
+      "id": "PC-01",
+      "why": "example claim citing E-088"
+     },
+     {
+      "id": "OI-386",
+      "why": "model and experiment inventory"
+     },
+     {
+      "id": "Q-1666",
+      "why": "same gap: value to document"
+     }
+    ],
+    "recheck_when": "OI-372 or OI-372 adds a model-to-claims list."
+   },
+   "evidence_text": {
+    "site/assets/data/claims_dashboard.json": "File site/assets/data/claims_dashboard.json (first lines): { \"summary\": { \"n\": 20, \"date\": \"2026-12-01\", \"rev\": \"DZ\", \"corrected\": 10, \"no_test\": 3, \"no_test_e212\": 9, \"partial\": 4, \"levels\": \"2 at level 1, 6 at level 2, 12 at level 3 (E-223; was 1 at level 1, 6 at level 2, 13 at level 3)\", \"checker\": \"E-212 v2 post hoc PASS (frozen v1 FAIL, disclosed); rerun after test procedures v6: PASS; after E-219 language fixes: see E-219 v3 claims check\", \"status\": \"AI safety gate not passed; human review required (DR-25)\" }, \"claims\": [ [ { \"page\": \"moon.html\", \"topic\": \"Air for the crops\", \"text\": \"No atmosphere, so about 89% of each day's crop waste is oxidized to supply the 9 kg of CO2 the crops n [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-372 | CLAIM AND FIX VERIFICATION RULES (E-311): Cap every public claim's maturity at its cited evidence (not only the 20 headline claims), recompute it when the evidence changes, and require every adopted fix to pass the same preregistered checks as the original design (E-198 bolted halves and E-218 included). | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+   "closest_open_items": {
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla",
+    "OI-422": "OI-422 DESIGN GAP CHECK AGAINST THE STANDARDS (E-314 stage 3): for each standard in the OI-287 register, check the design against its requirements and list the gaps; OI-287 lists the standards but does not check the design against them Claude Open (2026-12-07), from E-314 stage 3 writers",
+    "OI-421": "OI-421 CROP ENVIRONMENT LIMITS (E-314 stage 3): acceptable humidity and CO2 ranges for each P10 crop, from sourced data, with what happens outside them; light survival is partly OI-280 and component temperatures OI-363, but humidity and CO2 limits have no item Claude Open (2026-12-07), from E-314 st"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-036"
+  },
+  {
+   "qid": "Q-2495",
+   "question": "Are recovery resource requirements quantified?",
+   "context": [
+    "F. Crew and medical survival",
+    "Yes No Clear",
+    "G. Recovery and termination"
+   ],
+   "answer": "No",
+   "basis": "Recovery resource needs are not quantified.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-285",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Crew hours are costed for some failures (E-199) and spares are listed per part (Plan v1.1, OI-133), but detect, isolate and repair times and the resources they need are not set; OI-285 is open."
+    },
+    "to_yes": "For each failure in E-199, a table gives detect, isolate, repair and restore times with the spares and crew hours needed.",
+    "next_step": {
+     "action": "Make the table for E-199's five failure cases, taking crew hours from E-199 R4, spares from Plan v1.1 per part number (OI-133) and marking times not in the record, which is most of them [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-285",
+      "why": "recovery times per major failure"
+     },
+     {
+      "id": "OI-133",
+      "why": "spares per part number"
+     },
+     {
+      "id": "E-199",
+      "why": "failure cases and crew hours"
+     },
+     {
+      "id": "E-066",
+      "why": "component register and repair hours"
+     },
+     {
+      "id": "OI-134",
+      "why": "recovery procedures written"
+     },
+     {
+      "id": "Q-1479",
+      "why": "same gap: emergency workload"
+     }
+    ],
+    "recheck_when": "OI-285 gives recovery times, or Plan v1.1 is reissued."
+   },
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-285 | RECOVERY TIMES (question ledger): for each major failure in E-199 and the load-shed plan, the time to detect, isolate, repair and return to service, with the spares and crew hours it needs | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-304": "OI-304 DECISION RECORDS AND GROW-VERSUS-SHIP (question ledger review, 2026-12-01): backfill rejected options and reasons for DR-01 to DR-27 and check each decision's description against its experiment; compare growing against shipping per resource (food, O2, water) in mass Claude Open (question ledg",
+    "OI-352": "OI-352 REQUIREMENTS CLASSIFICATION (E-311): Class every requirement as mandatory or preference and as safety-critical or performance, list objectives that conflict, add inspection, repair and replacement requirements, and write a rule that cost or mass savings may not weaken safety-critical or verif",
+    "OI-392": "OI-392 SPARES, INTERVALS AND DEFERRED WORK (E-311): Redo spares and replacement intervals for the current design, track deferred tasks as resource debt, and check tool access after a compartment is isolated. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-037"
+  },
+  {
+   "qid": "Q-1403",
+   "question": "Are life-support performance claims supported by integrated testing?",
+   "context": [
+    "SECTION 8 — BIOLOGICAL, AGRICULTURAL, AND LIFE-SUPPORT SYSTEMS"
+   ],
+   "answer": "No",
+   "basis": "No life-support claim is supported by integrated testing; none has been run.",
+   "evidence": [],
+   "facts": [
+    "FACT-01"
+   ],
+   "maturity": null,
+   "codes": [
+    "NT"
+   ],
+   "fix": "OI-269",
+   "follow_up": {
+    "why_not": {
+     "kind": "cannot be done at this stage",
+     "text": "No test has been run and no hardware exists (FACT-01, FACT-03); the first integrated stage in E-307 is one base-pressure room with an ordinary-air comparison room."
+    },
+    "to_yes": "A recorded test run (tp_runs.json) covers at least one life-support claim (oxygen output, water recovery or CO2) in an integrated room, and the claim cites it.",
+    "next_step": {
+     "action": "List which life-support claims E-307's stage 2 (TP-28, TP-20, TP-21) would cover (crop oxygen output by TP-21; water recovery by TP-16 in the growth rooms) and which have no integrated test, so the build decision is made against a named claim list [CL].",
+     "who": "Claude lists; Christopher decides whether to build",
+     "costs_money": "unknown"
+    },
+    "links": [
+     {
+      "id": "OI-269",
+      "why": "Earth twin representativeness and staged plan"
+     },
+     {
+      "id": "E-307",
+      "why": "two-stage test path, integrated stage missing"
+     },
+     {
+      "id": "TP-21",
+      "why": "crop oxygen output at base pressure"
+     },
+     {
+      "id": "TP-16",
+      "why": "condensate recovery"
+     },
+     {
+      "id": "TP-20",
+      "why": "crop grow-out yield"
+     },
+     {
+      "id": "FACT-01",
+      "why": "no test run"
+     },
+     {
+      "id": "OI-378",
+      "why": "survival duration across resources"
+     }
+    ],
+    "recheck_when": "An Earth twin room is built or the first integrated test run is recorded."
+   },
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-269 | EARTH TWIN REPRESENTATIVENESS AND COMMISSIONING (R-05 F28): matrix of what the twin can test directly, partly, only in another facility, or only by analysis (gravity, dust, radiation); staged plan: proposed, built, commissioned, test done, independently accepted | Claude | Open (R-05, 2026-12-01)",
+   "closest_open_items": {
+    "OI-330": "OI-330 LIFE SUPPORT WITH AGRICULTURE SHUT DOWN (question ledger review, P123): test in the Earth twin that life-support equipment holds O2, CO2 and water for the crew with crop lights and the growth-room O2 collector off, for a stated period, with a pass rule written first; E-292 shows it in the Bio",
+    "OI-236": "OI-236 Concept art suit errors (found by Christopher 2026-11-26): MO-03 shows bare hands and no life-support packs; MO-04 and MO-05 show no life-support pack or umbilical. Redraw under a full suit rule (helmet sealed, gloves, boots, life-support pack or umbilical) and add that rule to the E-087 pict",
+    "OI-344": "OI-344 ARCHITECTURE COMPARISON (E-310): compare modular and integrated architectures for the crop and food system (beyond room count and section choices), with the criteria and the result Claude Open (2026-12-06)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-038"
+  },
+  {
+   "qid": "Q-1988",
+   "question": "What is the actual benefit of producing each resource locally?",
+   "context": [
+    "D. Prepositioned supplies and equipment.",
+    "E. Reduced system complexity with larger consumable reserves.",
+    "F. Different mission duration or crew-size assumptions."
+   ],
+   "answer": "No",
+   "basis": "Read as: can the project answer this for the items it applies to? [CL] The grown share is costed against Earth food in ESM (E-032, E-213), but local production is not compared with shipping per resource, and O2 and water benefits are not costed.",
+   "evidence": [
+    "E-032",
+    "E-213"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-304",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Growing is costed against Earth food in ESM only for food, and no record puts grown O2 or water against shipped O2 or water; OI-304 asks for the comparison and is open."
+    },
+    "to_yes": "A table gives, for food, O2 and water, the equivalent mass of producing it on site and the mass of shipping the same amount over the 513.75-day stay, with the difference.",
+    "next_step": {
+     "action": "Build the food row first from E-213 (O1 baseline, +4.1 to 4.6% total ESM) and the Earth half in DR-91 (12.29 kg/d for 15 crew); then use E-217's O2 make-up (4.70 kg/d) and water (172.5 kg/d) as the quantities for the O2 and water rows [CL]. Resupply mass per kg for those two: not in the record.",
+     "who": "Claude (desk work)",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-304",
+      "why": "grow versus ship per resource"
+     },
+     {
+      "id": "E-213",
+      "why": "grown food cost against Earth food"
+     },
+     {
+      "id": "E-032",
+      "why": "system-cost objective for the crop mix"
+     },
+     {
+      "id": "E-217",
+      "why": "O2 and water interface values on P10"
+     },
+     {
+      "id": "OI-375",
+      "why": "whole-system alternatives such as all stored food"
+     },
+     {
+      "id": "OI-17",
+      "why": "cargo cost per kg, still open"
+     }
+    ],
+    "recheck_when": "OI-304 adds a per-resource grow versus ship table, or OI-17 sources a cargo cost per kg."
+   },
+   "evidence_text": {
+    "E-032": "Experiments row: E-032 | System-cost objective for the crop LP: does P7 hold, does rice earn a place, what does the cautious-crew design cost? (OI-60) | inputs d0b77983be834f02...; prereg 16bff4e3fb76003b...; script 9bf6fa5d4b055f1b... | R1 P7 holds if S1 within 1% of P7 (same cost function); R2 rice earns a place if S2 uses rice and is >= 1% cheaper than S1; R3 S3 vs P7 and P5; R4 sites, target power, BVAD crew term, rice x0.75 | S1 (P8) -3.2% vs P7 (wheat 178, beans 36); S2 = S1 (no rice); S3 +10.1% vs P7, -13.4% vs P5; W3 (lighting) +31.6% | R1 fires: candidate P8 (decision for Christopher). R2 rice out of baseline. No flips in R4 | Linear costs; rice/strawberry levels [CL]; field crew we [...]",
+    "E-213": "Experiments row: E-213 | What does it cost to restore DR-06's grown-food margin once EVA days are counted? (DR-86) | prereg, e213_run.py, upstream E-045, E-046, E-047 hashed in FROZEN_HASHES_E213.txt | Recommend the least-cost option with at least a 4.5% yield margin; also put the middle option forward if total ESM rises over 5% | O1 (52.5% of the 3,134 kcal menu): 355.3 m2 (+4.5%), 127.1 kW light (+7.5%), 283.4 kW design (+5.8%), growth ESM +5.0%, total ESM +4.1 to 4.6%, margin 4.8%. O2 (51.5%): +2.2% area, +1.9 to 2.1% ESM, margin 2.9%. K1 reproduced E-046 Part A exactly; K2 decoy pass. Predictions P1, P2, P3 all wrong | O1 recommended; Christopher chose O1 (DR-87): crop baseline P10; foll [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-304 | DECISION RECORDS AND GROW-VERSUS-SHIP (question ledger review, 2026-12-01): backfill rejected options and reasons for DR-01 to DR-27 and check each decision's description against its experiment; compare growing against shipping per resource (food, O2, water) in mass | Claude | Open (question ledger review, 2026-12-01)",
+   "closest_open_items": {
+    "OI-399": "OI-399 WHOLE-STAY GROWN SHARE LEDGER (E-311): Rebuild the whole-stay grown food share on the P10 crops from a day-by-day ledger kept in the repository, including startup, failed batches and recovery, and restate the published figure from it. Claude Open (2026-12-06), from the E-311 pointer sweep (am",
+    "OI-294": "OI-294 COST AND PROCUREMENT (question ledger): the design is costed only as equivalent system mass (ESM); add a money estimate tied to the configuration, its confidence, cost drivers, lead times, single-source and hard-to-replace parts, manufacturing, assembly, maintenance and life-cycle cost Claude",
+    "OI-407": "OI-407 TP-20 IN PROCEDURES v8 (R-09): replace TP-20's pre-P10 1.4% margin with the P10 margin (about 4.8%, E-213) and make TP-20 an integrated production test: edible and dry biomass, calories, protein, harvest index, water and nutrient use, light energy, temperature and humidity, CO2 uptake, O2 rel"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-039"
+  },
+  {
+   "qid": "Q-2084",
+   "question": "Does it account for harvest and processing labor?",
+   "context": [
+    "F-019: A food-production interruption occurs immediately before harvest.",
+    "F-020: A failed harvest coincides with a missed resupply window.",
+    "A3. Adversarial questions"
+   ],
+   "answer": "No",
+   "basis": "Harvest and processing labour is counted for P7 (E-030), not P10.",
+   "evidence": [
+    "E-030"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "CF"
+   ],
+   "fix": "OI-286",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "OI-295 is open: E-030 counts harvest and processing labour for the P7 crops and no record repeats it for P10."
+    },
+    "to_yes": "The crew-time estimate is stated for the P10 crops with harvest and processing hours per crop and the total against 90 h and 45 h.",
+    "next_step": {
+     "action": "Rerun the E-030 per-crop labour method on the P10 crop mix from DR-87 and E-213 and report the total against REQ-007's two readings [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-295",
+      "why": "the open item for this gap"
+     },
+     {
+      "id": "E-030",
+      "why": "P7 labour rates to rerun"
+     },
+     {
+      "id": "E-033",
+      "why": "P7 crew-time roll-up"
+     },
+     {
+      "id": "DR-87",
+      "why": "sets the P10 crops"
+     },
+     {
+      "id": "REQ-007",
+      "why": "crew-time budget"
+     },
+     {
+      "id": "Q-1478",
+      "why": "maintenance hours belong in the same estimate"
+     },
+     {
+      "id": "Q-2426",
+      "why": "specialist cover uses the same hours"
+     }
+    ],
+    "recheck_when": "The P10 crew-time rerun is recorded."
+   },
+   "evidence_text": {
+    "E-030": "Experiments row: E-030 | Per-crop labor rates for the P7 crew-time estimate: P7/P5 plant-labor ratio with sourced labor per kg by crop; does S2 fit 90 h? (OI-58) | inputs 5e99baf09d4708fd...; prereg cab73e1cc88b849d...; script 5d85907efb579e3e... | R1 ratio and S2 per index (nominal, worst); R2 fits if worst S2 <= 90 under both indices; R3 mass estimate pessimistic if worst r < 1.463 under both; R4 rank agreement rho >= 0.7; page-image check if verdict depends on Index A alone | Index B r 1.01-1.13 (S2 72.7-76.7 h); Index A r 0.56-0.73 (S2 57.5-63.4 h); rho 0.9; controls C1 1.4631, C2 within 2% | R2 P7 fits 90 h. R3 labor-follows-kg estimate pessimistic. R4 indices agree. Page check not requ [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-286 | TEST STAFF AND CALIBRATION (question ledger): name the qualifications for each test's operators and witnesses, and the calibration and accuracy each instrument needs, in the test procedures (with OI-268) | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-398": "OI-398 FOOD MODEL FAILURE CASES (E-311): Extend the day-by-day food model to run crop losses by cause and growth stage, robot downtime, repeat failures, two staple crops underperforming, delayed and early harvest, the worst credible harvest interval, and spoiled, contaminated, unreachable or process",
+    "OI-408": "OI-408 P10 OXYGEN BALANCE (R-09): reconstruct the P10 oxygen balance term by term from the model (crop production, plant respiration, residue oxidation, processing, crew, habitat exchange, storage) and show the habitat make-up (about 4.70 kg/d) from unrounded inputs Claude Open (2026-12-06), from ou",
+    "OI-407": "OI-407 TP-20 IN PROCEDURES v8 (R-09): replace TP-20's pre-P10 1.4% margin with the P10 margin (about 4.8%, E-213) and make TP-20 an integrated production test: edible and dry biomass, calories, protein, harvest index, water and nutrient use, light energy, temperature and humidity, CO2 uptake, O2 rel"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-040"
+  },
+  {
+   "qid": "Q-0264",
+   "question": "Are research conclusions limited to what the data support?",
+   "context": [
+    "SECTION 12 — DATA, EXPERIMENTS & RESEARCH INTEGRITY"
+   ],
+   "answer": "No",
+   "basis": "The claims check holds the 20 headline claims to their evidence; other conclusions are not checked, and E-221 had to withdraw a reversed O2 surplus. [Fix changed from OI-274 to OI-372 during E-314 stage 3 writing: OI-274 does not name this gap; the writer's flag was checked against the open item texts; chosen by Claude [CL].]",
+   "evidence": [
+    "E-212",
+    "E-221"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-372",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "The claims check holds only the 20 headline claims to their evidence; other conclusions are not checked, and E-221 had to withdraw a reversed O2 surplus."
+    },
+    "to_yes": "Every public conclusion on the site names its evidence record and maturity, and a check fails a page whose conclusion exceeds that evidence.",
+    "next_step": {
+     "action": "Extend the E-212 claims check to the safety and questions pages first (where E-221 found stale claims), listing each conclusion sentence with its cited evidence ID and flagging those without one [CL].",
+     "who": "Claude (desk work)",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-372",
+      "why": "the open item for this gap"
+     },
+     {
+      "id": "OI-274",
+      "why": "release reconciliation"
+     },
+     {
+      "id": "E-221",
+      "why": "stale and reversed values found"
+     },
+     {
+      "id": "E-212",
+      "why": "headline claims checker"
+     },
+     {
+      "id": "OI-396",
+      "why": "full consistency audit"
+     },
+     {
+      "id": "Q-0918",
+      "why": "same gap: claims linked to evidence"
+     }
+    ],
+    "recheck_when": "OI-372 extends the claims check beyond the 20 headline claims."
+   },
+   "evidence_text": {
+    "E-212": "Experiments row: E-212 | Claim-to-evidence dashboard: can each of the site's 20 headline design claims be traced to its experiment, drawing, maturity, holds, hazards, failure cases, test and reviewer? (R-03 C10, R-04 section 11) | prereg, claim extractor and its 20 frozen claims, ID universe, checker R1 to R6 and 4 decoys hashed in FROZEN_HASHES_E212.txt | Publish if all 20 entries pass R1 to R6, coverage exact and all 4 decoys caught; a claim that disagrees with its source is corrected on the site, not the source | Frozen checker FAILED (13 of 20; two decoys shared a key; rounding not allowed; and it wrongly accepted a struck 61%). Post hoc v2 (disclosed, 2 new decoys): 20 of 20, 6 of 6 dec [...]",
+    "E-221": "Experiments row: E-221 | Stale values found by the question ledger's first blind review: P9 menu and startup shares, a reversed daily O2 surplus, the old one-unit-left light level, D-100 module table values without their basis, and decision records DR-01 to DR-27 with no decider | check_language_e221.py (E-219 v2 rules S1 to S12 plus S13 to S17) and prereg_E221.md hashed in FROZEN_HASHES_E221.txt before any fix; control = pre-fix site copy | Pass if S13 to S17 each hit the pre-fix site, 0 hits on S1 to S17 after the fixes, and the release gate passes | Control: S13 to S17 all hit (9 hits). After fixes: 0 hits on S1 to S17; release gate passed. DR-01 to DR-27: decided_by and decider_evidence  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-372 | CLAIM AND FIX VERIFICATION RULES (E-311): Cap every public claim's maturity at its cited evidence (not only the 20 headline claims), recompute it when the evidence changes, and require every adopted fix to pass the same preregistered checks as the original design (E-198 bolted halves and E-218 included). | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+   "closest_open_items": {
+    "OI-369": "OI-369 HUMAN REVIEWERS AND THEIR AUTHORITY (E-311): Find and name qualified human reviewers, including the safety reviewer DR-25 requires, to independently review safety decisions, model outputs, test results and recovery claims, and write their rights to challenge acceptance criteria, reject a test",
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla",
+    "OI-422": "OI-422 DESIGN GAP CHECK AGAINST THE STANDARDS (E-314 stage 3): for each standard in the OI-287 register, check the design against its requirements and list the gaps; OI-287 lists the standards but does not check the design against them Claude Open (2026-12-07), from E-314 stage 3 writers"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P211-041"
+  }
+ ]
+}

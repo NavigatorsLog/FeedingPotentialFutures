@@ -12,7 +12,9 @@ const XS = D.nodes.map(n => n.x), YS = D.nodes.map(n => n.y);
 const CX = (Math.min(...XS) + Math.max(...XS)) / 2, CY = (Math.min(...YS) + Math.max(...YS)) / 2;
 const X = x => x - CX, Z = y => -(y - CY);
 const SPAN = Math.max(Math.max(...XS) - Math.min(...XS), 8);
-document.querySelector("header h1").textContent = "Walkthrough, module " + MOD + ": " + (MOD === "1" ? "a growth module's water, nutrient and condensate loops" : "the same module's air loop, coil coolant and CO2 supply");
+const MODNAME = MOD === "1" ? "a growth module's water, nutrient and condensate loops" : "the same module's air loop, coil coolant and CO2 supply";
+document.querySelector("header h1").textContent = "Walkthrough, module " + MOD + ": " + MODNAME;
+document.title = "Walkthrough module " + MOD + ": " + (MOD === "1" ? "water side (D-300)" : "air and heat (D-310, D-320)");
 document.getElementById("status").textContent = D.status;
 document.getElementById("lead").textContent = D.layout;
 document.getElementById("srcs").innerHTML = MOD === "1" ? 'Source drawing: <a href="../drawings.html">D-300</a>. How this was built: <a href="../reports/E-318.html">E-318</a>, <a href="../reports/E-319.html">E-319</a>. Data: <a href="data/module1.json">module1.json</a>.' : 'Source drawings: <a href="../drawings.html">D-310 (left) and D-320 (right)</a>. How this was built: <a href="../reports/E-320.html">E-320</a>, <a href="../reports/E-321.html">E-321</a>. Data: <a href="data/module2.json">module2.json</a>.';
@@ -21,6 +23,8 @@ for (const a of document.querySelectorAll("#mods a")) a.setAttribute("aria-curre
 const view = document.getElementById("view");
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.domElement.setAttribute("role", "img");
+renderer.domElement.setAttribute("aria-label", "3D schematic of walkthrough module " + MOD + "; use the part list and the connections table for the same information as text");
 view.appendChild(renderer.domElement);
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0xeef2f4);
 const camera = new THREE.PerspectiveCamera(45, 1, 0.05, 200);
@@ -54,6 +58,9 @@ function shapeFor(n) {
   mesh.userData = { type: "node", id: n.id }; return mesh;
 }
 for (const n of D.nodes) { const m = shapeFor(n); scene.add(m); pick.push(m); nodeMesh[n.id] = m; }
+const EXC = {}; for (const e of (D.exceptions || [])) for (const p of e.parts) (EXC[p] ||= []).push(e);
+const marked = [];
+for (const id of Object.keys(EXC)) { const m = nodeMesh[id]; if (!m) continue; const ring = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.025, 8, 32), new THREE.MeshBasicMaterial({ color: 0xc0392b })); ring.rotation.x = Math.PI / 2; ring.position.copy(m.position).setY(0.03); scene.add(ring); marked.push(id); }
 
 // labels as sprites
 function label(text, pos) {
@@ -94,10 +101,13 @@ function showNode(id) {
   const links = D.links.filter(l => l.from === id || l.to === id);
   const li = links.map(l => `<li>${l.from === id ? "to" : "from"} <b>${esc(l.from === id ? l.to : l.from)}</b> on ${esc(l.line)} (${esc(NAME[l.cls])})${l.note ? `: ${esc(l.note)}` : ""}</li>`).join("");
   const oos = D.sources.out_of_scope[id];
+  const ex = (EXC[id] || []).map(e => `<div class="ex"><b>Open drawing question</b> (${esc(e.item)}): ${esc(e.text)} <a href="${esc(e.link)}">${esc(e.oi)} in the library</a></div>`).join("");
+  const xr = (D.xref || {})[id]; const xl = xr ? `<div><a class="xref" href="?m=${xr[0]}&sel=${encodeURIComponent(xr[1])}">Follow this line: open ${esc(xr[1])}${xr[0] !== MOD ? " in module " + xr[0] : ""}</a></div>` : "";
+  const spec = (n.kind === "offsheet" || n.kind === "line point") ? "" : "<div>Ratings, size and material: not established in the reviewed records.</div>";
   const html = `<b>${esc(id)}</b> <span style="color:var(--muted)">(${esc(n.kind)})</span>${n.note ? `<div>${esc(n.note)}</div>` : ""}
-    ${oos ? `<div>Not connected here: ${esc(oos)}</div>` : ""}
+    ${ex}${xl}${oos ? `<div>Not connected here: ${esc(oos)}</div>` : ""}
     ${links.length ? `<div>Connections (${links.length}):</div><ul>${li}</ul>` : ""}
-    <div>Source: ${esc(MOD === "1" ? "drawing D-300 Rev EG; connection records E-318" : "drawing " + (n.sheet || "") + " Rev EG; connection records E-320")}.</div><div class="st">${esc(STATUS)}</div>`;
+    ${spec}<div>Source: ${esc(MOD === "1" ? "drawing D-300 Rev EG; connection records E-318" : "drawing " + (n.sheet || "") + " Rev EG; connection records E-320")}.</div><div class="st">${esc(STATUS)}</div>`;
   panel.innerHTML = html; highlight(nodeMesh[id]); return panel.textContent;
 }
 function showPipe(pid) {
@@ -110,7 +120,7 @@ function showPipe(pid) {
 const sel = document.getElementById("pick");
 for (const n of [...D.nodes].sort((a, b) => a.id.localeCompare(b.id))) sel.add(new Option(n.id, n.id));
 sel.onchange = () => { if (sel.value) { showNode(sel.value); const m = nodeMesh[sel.value]; controls.target.copy(m.position); } };
-document.getElementById("oos").textContent = "Control signals, heat trace, and the parts below are outside this first module: " + Object.entries(D.sources.out_of_scope).map(([k, v]) => `${k} (${v})`).join("; ") + ".";
+document.getElementById("oos").textContent = "Control signals, power, heat trace, and the parts below are outside module " + MOD + ": " + Object.entries(D.sources.out_of_scope).map(([k, v]) => `${k} (${v})`).join("; ") + ".";
 
 // toggles
 const tg = document.getElementById("toggles");
@@ -141,6 +151,15 @@ renderer.setAnimationLoop(() => {
   for (const f of flows) { if (!f.dot.visible) continue; f.t = (f.t + dt * 0.25) % 1; f.dot.position.copy(f.path.getPointAt(f.t)); }
   controls.update(); renderer.render(scene, camera);
 });
+// open drawing questions list, connections table, and ?sel= (E-322)
+const ql = document.getElementById("questions");
+ql.innerHTML = (D.exceptions || []).length ? (D.exceptions || []).map(e => `<li><button type="button" data-p="${esc(e.parts[0])}">${esc(e.item)}</button>: ${esc(e.text)} <span style="color:var(--muted)">Parts: ${esc(e.parts.join(", "))}</span></li>`).join("") : "<li>None recorded for this module.</li>";
+for (const b of ql.querySelectorAll("button")) b.onclick = () => { showNode(b.dataset.p); sel.value = b.dataset.p; controls.target.copy(nodeMesh[b.dataset.p].position); };
+const tb = document.getElementById("ctable");
+tb.innerHTML = "<tr><th>From</th><th>To</th><th>Line</th><th>Kind</th><th>Note</th></tr>" + D.links.map(l => `<tr><td>${esc(l.from)}</td><td>${esc(l.to)}</td><td>${esc(l.line)}</td><td>${esc(NAME[l.cls] || l.cls)}</td><td>${esc(l.note || "")}</td></tr>`).join("");
+document.getElementById("ccount").textContent = D.links.length;
+const want = new URLSearchParams(location.search).get("sel");
+if (want && nodeMesh[want]) { showNode(want); sel.value = want; controls.target.copy(nodeMesh[want].position); }
 // test hook (E-319 acceptance checks)
-window.__wt = { ready: true, nodes: D.nodes.length, nodeMeshes: Object.keys(nodeMesh).length, pipes: D.pipes.length, links: D.links,
+window.__wt = { ready: true, exceptions: D.exceptions || [], marked, xref: D.xref || {}, parts: D.nodes.filter(n => n.kind !== "offsheet" && n.kind !== "line point").map(n => n.id), selected: () => sel.value, nodes: D.nodes.length, nodeMeshes: Object.keys(nodeMesh).length, pipes: D.pipes.length, links: D.links,
   pipeSources: D.pipes.map(p => p.source + " | " + p.line), showNode, showPipe, status: STATUS };
