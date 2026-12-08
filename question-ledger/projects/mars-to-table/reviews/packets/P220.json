@@ -1,0 +1,159 @@
+{
+ "packet": "P220",
+ "release": "2026-12-08-RevEG-E-324",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-2850",
+   "question": "Are model results reproducible from frozen inputs?",
+   "context": [
+    "MODEL_CREDIBILITY_REPORT Independent assessment and remaining limitations",
+    "All No Yes Unanswered",
+    "Yes No Clear"
+   ],
+   "answer": "No",
+   "basis": "~~Only E-220 can be reproduced from the repository (its script, frozen inputs and hashes are in evidence/E220); other results need the off-repository scripts.~~ ~~Scripts with frozen inputs are in the repository for some experiments (E-220, E-228 to E-231, E-258, among others), and E-309 reran two archived experiments cleanly; most other results still need off-repository scripts. FACT-11, which names only E-220, is out of date (OI-419).~~ Scripts with frozen inputs are in the repository for 89 experiments from E-220 on, and E-309 reran two archived experiments cleanly; earlier results still need off-repository scripts, and 3 of E-309's 10 need the BioSim program. [Basis corrected during E-314 stage 3 writing: the writer's flag was checked against the record; the answer holds; chosen by Claude [CL].] [Follow-up corrected after ledger blind review P212 (one reviewer: E-290 to E-292 need the fix10 BioSim build, v0.6.5, not E-052's version); checked against the record; chosen by Claude [CL].] [Basis corrected under OI-419: FACT-11 had said scripts are off the repository except E-220's, but 89 experiments from E-220 to E-322 keep scripts and frozen inputs in it; the answer word is unchanged; chosen by Claude [CL].] [Re-recorded 2026-12-08: cited OI-419 is now Done (FACT-11 corrected); the answer is unchanged; chosen by Claude [CL].] [Follow-up next step corrected after ledger blind review P219 (one reviewer: E-307's arguments are already recorded in evidence/E307/RUN.md); checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "E-220",
+    "E-228",
+    "E-258",
+    "E-309",
+    "OI-419"
+   ],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Most results still depend on scripts or tools not archived: E-309 found 3 of 10 recent scripts need the BioSim program and 2 need arguments never recorded; OI-282 is open."
+    },
+    "to_yes": "A fresh copy of the repository reproduces, from frozen inputs and hashes, the published numbers of each experiment in a stated list, and the list covers all decision models.",
+    "next_step": {
+     "action": "Record the missing arguments for E-294 (classify_e294.py) in a RUN.md (E-307's are already in evidence/E307/RUN.md), archive the BioSim build E-290 to E-292 used (fix10, v0.6.5, E-292 preregistration), and rerun the E-309 audit to see the count rise above 2 of 10.",
+     "who": "Claude; Christopher supplies the BioSim files from D:",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-282",
+      "why": "reproducibility in the repository"
+     },
+     {
+      "id": "E-309",
+      "why": "reran 2 of 10 scripts"
+     },
+     {
+      "id": "E-306",
+      "why": "cooker script reproduced"
+     },
+     {
+      "id": "E-307",
+      "why": "rank script reproduced"
+     },
+     {
+      "id": "E-220",
+      "why": "script, inputs and hashes in repository"
+     },
+     {
+      "id": "FACT-11",
+      "why": "where scripts are kept"
+     },
+     {
+      "id": "Q-1607",
+      "why": "same open item"
+     }
+    ],
+    "recheck_when": "The E-309 audit is rerun or OI-282 is closed."
+   },
+   "evidence_text": {
+    "E-220": "Experiments row: E-220 | Day-by-day food reserve with harvest lag (OI-265): how long does the 2.0 t Moon reserve last when crops already growing still give part of a harvest, and what does losing a whole crop cost? | e220_sim.py, inputs_frozen.json, E220_preregistration.md hashed in FROZEN_HASHES_E220.txt before the run; inputs E-213, E-047, E-216, E-200, E-136 | Covered with margin if the reserve lasts >= 201.2 d (171.2-d gap + 30 d); gap only if 171.2 to 201.2; else extra flight needed. Controls: lag off reproduces E-216 days (C1), no shortfall at full power (C2), P10 1,645.5 kcal (C3); decoy: longer cycles lengthen the reserve (D1) | C1, C2, C3, D1 pass. One unit left: 206 d (was 157 shor [...]",
+    "E-228": "Experiments row: E-228 | Late or failed Moon resupply flights (OI-306): how late a crew and food flight can be before the 2.0 t reserve runs out at each reactor state, and when the DR-52 extra flight must be called | prereg_E228.md, e228_sim.py, inputs_E228.json (FROZEN_HASHES_E228.txt, before running); grown-food model copied unchanged from E-220 | Valid only if C1 reproduces E-220 (898, 314, 206, 185), C2 matches 2,000/12.29 = 162 d within 1 d, and the decoy (no Earth-half draw) tolerates any delay; results reported either way | C1, C2 and decoy pass. R1 tolerated delay: full 162 d, one out 116, two out 54, one left 17, none left 7. R3 latest call day for a 72-day extra flight if no regula [...]",
+    "E-258": "Experiments row: E-258 | Does the current design (P10) meet the 50% rule over the whole stay? E-047 start-up ramp rerun on P10 | prereg_E258.md (a8befa2a); e258_run.py d0a26068; check_e258.py c8fa5916; inputs 8afb2cc0 | R1: baseline A1 (plant on arrival) passes only if whole-stay grown share is above 50%; K1 reproduce E-047 40.8% on P9; C1 steady 1,645.5 kcal; C2 independent day-by-day simulation | S0 42.35% grown (Earth over half for 132 d); S1 52.50%; S2 lead 74.9 d; x1.18 capacity for S0 to reach 50%. P1, P2, P3 right; K1 40.83%, C1, C2 PASS | FAIL (whole-stay reading, baseline A1); meal-plan reading passes (E-215) | Full first harvests; BVAD periods; processing time not modelled; ramp pr [...]",
+    "E-309": "Experiments row: E-309 | Zenodo deposit package documented in depth (R-08 D3, Christopher 2026-12-06): .zenodo.json, CITATION.cff, archive guide, SHA-256 manifest, archive tool, reproducibility inventory; hash-file audit and clean reruns | prereg_E309.md dd0dcc77; e309_audit.py 592a9969 (hashaudit, rerun, manifest, verify) | Z1 Zenodo metadata complete; Z2 CITATION.cff valid; Z3 manifest covers every tracked file and verifies, decoy hash must be caught; Z4 at least 95% of present hash-listed files match; Z5 clean reruns E290 to E308, at least 50% reproduce; Z6 no email, no unreleased keys, no private keys; Z7 archive guide sections and gate line | Z4 PASS (296 of 296 present files match; 97  [...]",
+    "OI-419": "OpenItems row: OI-419 | FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that cite it | Claude | [struck: Open (2026-12-07), from E-314 stage 3 writers] Done (2026-12-08): FACT-11 corrected with a check that tests it; 47 citing answers re-read, 32 reworded, Q-1274 and Q-1342 changed from Yes to No (OI-282) after blind review; all passed review P218. The 53 in the original count was wrong; 47 answers cite FACT-11."
+   },
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local",
+    "OI-355": "OI-355 CODE REVIEW AND SOFTWARE CHECKS (E-311): Have a person review project scripts and AI-written code changes, check each major calculation's code against an independent hand calculation, add input range checks to the scripts, and record the technical reason each software tool was chosen. Claude ",
+    "OI-314": "OI-314 DRAWING BUILD INPUTS (AQ-0003, after blind review P102): the drawing build writes its own inputs next to each revision (options such as M2T_INK, the label-nudge file, the value registry, script and data hashes, software versions), so any revision can be rebuilt exactly; Rev DZ's nudge file wa"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P220-001"
+  },
+  {
+   "qid": "Q-2789",
+   "question": "What experimental evidence supports them?",
+   "context": [
+    "Unobserved failure conditions",
+    "Red-team challenge",
+    "Required traceability properties"
+   ],
+   "answer": "No",
+   "basis": "Read as: can the project answer this for the items it applies to? [CL] No experimental evidence from this project supports any value; MEAS values are from literature. [Fix changed from oi-293 to oi-347; follow-up corrected after ledger blind review of E-314 stage 1 (Reviewer is right: the gap is that no project test has run for any input value (FACT-01); OI-293 covers crop data only, while OI-347 asks to run the first tests so evidence catches up, which the next step already serves [CL]. Fix moved OI-293 to OI-347); chosen by Claude [CL].]",
+   "evidence": [],
+   "facts": [
+    "FACT-01"
+   ],
+   "maturity": null,
+   "codes": [
+    "NT"
+   ],
+   "fix": "OI-372",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "No test has run (FACT-01), so every measured value in the catalog comes from literature."
+    },
+    "to_yes": "tp_runs.json holds at least one project run whose measured value is entered beside the literature value it checks.",
+    "next_step": {
+     "action": "Pick one of E-307's stage 1 tests that needs no twin, such as TP-26 (low-light crops on ordinary-air benches), and ask a grower or lab what running it would take.",
+     "who": "Christopher, with an outside lab or partner",
+     "costs_money": "unknown"
+    },
+    "links": [
+     {
+      "id": "OI-347",
+      "why": "first runs"
+     },
+     {
+      "id": "OI-293",
+      "why": "yield data at base pressure"
+     },
+     {
+      "id": "FACT-01",
+      "why": "no procedure has been run"
+     },
+     {
+      "id": "E-307",
+      "why": "stage 1 tests"
+     },
+     {
+      "id": "TP-26",
+      "why": "low-light crop test"
+     },
+     {
+      "id": "Q-2784",
+      "why": "same gap: no observations"
+     }
+    ],
+    "recheck_when": "A run is recorded in tp_runs.json."
+   },
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-372 | CLAIM AND FIX VERIFICATION RULES (E-311): Cap every public claim's maturity at its cited evidence (not only the 20 headline claims), recompute it when the evidence changes, and require every adopted fix to pass the same preregistered checks as the original design (E-198 bolted halves and E-218 included). | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+   "closest_open_items": {
+    "OI-347": "OI-347 TEST PRIORITY AND FIRST RUNS (E-311): Rank the planned tests and measurements by how much each result could change the design and what it costs, look for cheaper experiments that give the same answer, write the point at which work moves from simulation to physical testing, and run the first t",
+    "OI-391": "OI-391 LEDGER ANSWER FIELDS AND REVIEWER ERROR (E-311): Have each No record what evidence would make it Yes, each answer record the operating range its evidence covers, keep answering prompts and methods systematically, and evaluate automated reviewers for systematic error by topic. Claude Open (202",
+    "OI-343": "OI-343 INBOUND LICENCES (E-308, blind review P160): record the licence, usage restrictions, cost and availability of every tool, dataset and source the project uses (for example BioSim, BVAD, the standards cited, and software libraries such as iapws); the project's own outbound licence is set by DR-"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P220-002"
+  }
+ ]
+}

@@ -1,0 +1,1285 @@
+{
+ "packet": "P218",
+ "release": "2026-12-07-RevEG-E-322",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-1851",
+   "question": "Can an independent team, using only the released materials, arrive at the same technical understanding and reproduce the same results?",
+   "context": [
+    "Iteration 70 — Independent Reproducibility and External Falsification Campaign",
+    "The central test"
+   ],
+   "answer": "No",
+   "basis": "~~An independent team could not reproduce results from the released materials alone; scripts are off the repository.~~ ~~An independent team could not reproduce most results from the released materials alone: some scripts are in the repository (E-220, E-228 to E-231, E-258), but most are off it, and E-309's clean reruns were made in the project's own workspace, not by an outside team (FACT-11 is out of date, OI-419).~~ An independent team could not reproduce most results from the released materials alone: 89 experiments from E-220 on keep scripts and frozen inputs in the repository, but earlier ones do not, the BioSim program is not archived, and E-309's clean reruns (2 of 10) were made in the project's own workspace, not by an outside team. [Basis corrected during E-314 stage 3 writing: the writer's flag was checked against the record; the answer holds; chosen by Claude [CL].] [Basis corrected under OI-419: FACT-11 had said scripts are off the repository except E-220's, but 89 experiments from E-220 to E-322 keep scripts and frozen inputs in it; the answer word is unchanged; chosen by Claude [CL].]",
+   "evidence": [
+    "E-228",
+    "E-258",
+    "E-309",
+    "OI-419"
+   ],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "No outside team has tried to reproduce anything; internal reruns reproduced 2 of 10 recent scripts (E-309) and OI-282 is open."
+    },
+    "to_yes": "An independent team, given only the released materials, reproduces a stated set of results and a log of the attempt is published.",
+    "next_step": {
+     "action": "Choose the two experiments already reproduced byte for byte (E-306 cooker, E-307 rank) and invite one outside reader to run them from the archive guide, then record what failed in their attempt.",
+     "who": "Christopher invites a reader; Claude tracks the log",
+     "costs_money": "unknown"
+    },
+    "links": [
+     {
+      "id": "OI-282",
+      "why": "reproducibility in the repository"
+     },
+     {
+      "id": "E-309",
+      "why": "archive guide and rerun audit"
+     },
+     {
+      "id": "E-306",
+      "why": "reproduced byte for byte"
+     },
+     {
+      "id": "E-307",
+      "why": "reproduced byte for byte"
+     },
+     {
+      "id": "OI-373",
+      "why": "outside falsification review"
+     },
+     {
+      "id": "Q-1607",
+      "why": "same gap: external reviewers"
+     },
+     {
+      "id": "Q-0753",
+      "why": "same gap: independent reconstruction"
+     }
+    ],
+    "recheck_when": "An outside reader attempts a rerun."
+   },
+   "evidence_text": {
+    "E-228": "Experiments row: E-228 | Late or failed Moon resupply flights (OI-306): how late a crew and food flight can be before the 2.0 t reserve runs out at each reactor state, and when the DR-52 extra flight must be called | prereg_E228.md, e228_sim.py, inputs_E228.json (FROZEN_HASHES_E228.txt, before running); grown-food model copied unchanged from E-220 | Valid only if C1 reproduces E-220 (898, 314, 206, 185), C2 matches 2,000/12.29 = 162 d within 1 d, and the decoy (no Earth-half draw) tolerates any delay; results reported either way | C1, C2 and decoy pass. R1 tolerated delay: full 162 d, one out 116, two out 54, one left 17, none left 7. R3 latest call day for a 72-day extra flight if no regula [...]",
+    "E-258": "Experiments row: E-258 | Does the current design (P10) meet the 50% rule over the whole stay? E-047 start-up ramp rerun on P10 | prereg_E258.md (a8befa2a); e258_run.py d0a26068; check_e258.py c8fa5916; inputs 8afb2cc0 | R1: baseline A1 (plant on arrival) passes only if whole-stay grown share is above 50%; K1 reproduce E-047 40.8% on P9; C1 steady 1,645.5 kcal; C2 independent day-by-day simulation | S0 42.35% grown (Earth over half for 132 d); S1 52.50%; S2 lead 74.9 d; x1.18 capacity for S0 to reach 50%. P1, P2, P3 right; K1 40.83%, C1, C2 PASS | FAIL (whole-stay reading, baseline A1); meal-plan reading passes (E-215) | Full first harvests; BVAD periods; processing time not modelled; ramp pr [...]",
+    "E-309": "Experiments row: E-309 | Zenodo deposit package documented in depth (R-08 D3, Christopher 2026-12-06): .zenodo.json, CITATION.cff, archive guide, SHA-256 manifest, archive tool, reproducibility inventory; hash-file audit and clean reruns | prereg_E309.md dd0dcc77; e309_audit.py 592a9969 (hashaudit, rerun, manifest, verify) | Z1 Zenodo metadata complete; Z2 CITATION.cff valid; Z3 manifest covers every tracked file and verifies, decoy hash must be caught; Z4 at least 95% of present hash-listed files match; Z5 clean reruns E290 to E308, at least 50% reproduce; Z6 no email, no unreleased keys, no private keys; Z7 archive guide sections and gate line | Z4 PASS (296 of 296 present files match; 97  [...]",
+    "OI-419": "OpenItems row: OI-419 | FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that cite it | Claude | Open (2026-12-07), from E-314 stage 3 writers"
+   },
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-258": "OI-258 OPERATING STATES (R-04): define the food system's operating states (nominal, single failure, double failure, beyond design basis) and the conditions that end crop work, or the stay, with the habitat team; the safety page lists E-199 and E-201 results by state, but no evacuation or mission-end",
+    "OI-355": "OI-355 CODE REVIEW AND SOFTWARE CHECKS (E-311): Have a person review project scripts and AI-written code changes, check each major calculation's code against an independent hand calculation, add input range checks to the scripts, and record the technical reason each software tool was chosen. Claude "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-001"
+  },
+  {
+   "qid": "Q-0256",
+   "question": "Are calculations reproducible from retained inputs?",
+   "context": [
+    "SECTION 12 — DATA, EXPERIMENTS & RESEARCH INTEGRITY"
+   ],
+   "answer": "No",
+   "basis": "~~Calculations are reproducible from retained inputs on Drive and D:, but the scripts use local paths and are not in the repository, so an outsider cannot rerun them.~~ Not for an outsider in general: scripts and frozen inputs for experiments before E-220 are off the repository (Drive and D: only), while 89 experiments from E-220 on keep them in it, but several use local paths or arguments never recorded, the BioSim program is not archived, and internal reruns reproduced 2 of 10 recent scripts (E-309). [Basis corrected under OI-419: FACT-11 had said scripts are off the repository except E-220's, but 89 experiments from E-220 to E-322 keep scripts and frozen inputs in it; the answer word is unchanged; chosen by Claude [CL].]",
+   "evidence": [],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local",
+    "OI-314": "OI-314 DRAWING BUILD INPUTS (AQ-0003, after blind review P102): the drawing build writes its own inputs next to each revision (options such as M2T_INK, the label-nudge file, the value registry, script and data hashes, software versions), so any revision can be rebuilt exactly; Rev DZ's nudge file wa"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-002"
+  },
+  {
+   "qid": "Q-0463",
+   "question": "Are model changes reviewed and version-controlled?",
+   "context": [
+    "SECTION 6 — DIGITAL SIMULATION AND MODEL CREDIBILITY"
+   ],
+   "answer": "No",
+   "basis": "~~Changes are hashed and post hoc changes disclosed, but nobody besides the AI that made them reviews them, and scripts are not under the repository's version control.~~ Changes are hashed and post hoc changes disclosed, and scripts from E-220 on are under the repository's version control (89 experiments), but nobody besides the AI that made them reviews them, and earlier scripts are not under version control. [Basis corrected under OI-419: FACT-11 had said scripts are off the repository except E-220's, but 89 experiments from E-220 to E-322 keep scripts and frozen inputs in it; the answer word is unchanged; chosen by Claude [CL].]",
+   "evidence": [
+    "E-212"
+   ],
+   "facts": [
+    "FACT-02",
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "evidence_text": {
+    "E-212": "Experiments row: E-212 | Claim-to-evidence dashboard: can each of the site's 20 headline design claims be traced to its experiment, drawing, maturity, holds, hazards, failure cases, test and reviewer? (R-03 C10, R-04 section 11) | prereg, claim extractor and its 20 frozen claims, ID universe, checker R1 to R6 and 4 decoys hashed in FROZEN_HASHES_E212.txt | Publish if all 20 entries pass R1 to R6, coverage exact and all 4 decoys caught; a claim that disagrees with its source is corrected on the site, not the source | Frozen checker FAILED (13 of 20; two decoys shared a key; rounding not allowed; and it wrongly accepted a struck 61%). Post hoc v2 (disclosed, 2 new decoys): 20 of 20, 6 of 6 dec [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-355": "OI-355 CODE REVIEW AND SOFTWARE CHECKS (E-311): Have a person review project scripts and AI-written code changes, check each major calculation's code against an independent hand calculation, add input range checks to the scripts, and record the technical reason each software tool was chosen. Claude ",
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-003"
+  },
+  {
+   "qid": "Q-3089",
+   "question": "Is the evidence authentic?",
+   "context": [
+    "Evidence type What it can support What it cannot establish by itself",
+    "Concept drawing Proposed architecture and interfaces Physical performance",
+    "Evidence challenges"
+   ],
+   "answer": "No",
+   "basis": "~~Hashes are recorded before results (FROZEN_HASHES files) and git history, but the hashed scripts and inputs are off the repository except E-220, so authenticity cannot be checked here.~~ Partly checkable: from E-220 on the hashed scripts and inputs are in the repository and can be checked here (E-309 found 296 evidence files matching their hashes and 97 absent), but for earlier experiments the hashed files are off the repository, so their authenticity cannot be checked here. [Basis corrected under OI-419: FACT-11 had said scripts are off the repository except E-220's, but 89 experiments from E-220 to E-322 keep scripts and frozen inputs in it; the answer word is unchanged; chosen by Claude [CL].]",
+   "evidence": [
+    "E-220"
+   ],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "evidence_text": {
+    "E-220": "Experiments row: E-220 | Day-by-day food reserve with harvest lag (OI-265): how long does the 2.0 t Moon reserve last when crops already growing still give part of a harvest, and what does losing a whole crop cost? | e220_sim.py, inputs_frozen.json, E220_preregistration.md hashed in FROZEN_HASHES_E220.txt before the run; inputs E-213, E-047, E-216, E-200, E-136 | Covered with margin if the reserve lasts >= 201.2 d (171.2-d gap + 30 d); gap only if 171.2 to 201.2; else extra flight needed. Controls: lag off reproduces E-216 days (C1), no shortfall at full power (C2), P10 1,645.5 kcal (C3); decoy: longer cycles lengthen the reserve (D1) | C1, C2, C3, D1 pass. One unit left: 206 d (was 157 shor [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-314": "OI-314 DRAWING BUILD INPUTS (AQ-0003, after blind review P102): the drawing build writes its own inputs next to each revision (options such as M2T_INK, the label-nudge file, the value registry, script and data hashes, software versions), so any revision can be rebuilt exactly; Rev DZ's nudge file wa",
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-004"
+  },
+  {
+   "qid": "Q-0392",
+   "question": "Is there a reproducible method for reconstructing a released configuration?",
+   "context": [
+    "SECTION 3 — CONFIGURATION, BASELINES AND CHANGE PROPAGATION"
+   ],
+   "answer": "No",
+   "basis": "~~The site and package are reconstructable from git and hashes; experiments are not in the repository.~~ The site and drawing package can be rebuilt from git and hashes, but experiments cannot in general: scripts and frozen inputs for experiments before E-220 are off the repository (Drive and D: only), while 89 experiments from E-220 on keep them in it, and the BioSim program is not archived. [Basis corrected under OI-419: FACT-11 had said scripts are off the repository except E-220's, but 89 experiments from E-220 to E-322 keep scripts and frozen inputs in it; the answer word is unchanged; chosen by Claude [CL].]",
+   "evidence": [],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-314": "OI-314 DRAWING BUILD INPUTS (AQ-0003, after blind review P102): the drawing build writes its own inputs next to each revision (options such as M2T_INK, the label-nudge file, the value registry, script and data hashes, software versions), so any revision can be rebuilt exactly; Rev DZ's nudge file wa",
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-005"
+  },
+  {
+   "qid": "Q-0743",
+   "question": "Can every important digital result be regenerated from retained inputs?",
+   "context": [
+    "SECTION 23 — REPRODUCIBILITY, DIGITAL ASSET MANAGEMENT AND TOOLCHAIN CONTROL"
+   ],
+   "answer": "No",
+   "basis": "~~Results can be regenerated from retained inputs on Drive and D:, but only by someone with those files and local paths.~~ Not every important result: scripts and frozen inputs for experiments before E-220 are off the repository (Drive and D: only), while 89 experiments from E-220 on keep them in it; earlier results need those files and local paths, and internal reruns reproduced 2 of 10 recent scripts (E-309). [Basis corrected under OI-419: FACT-11 had said scripts are off the repository except E-220's, but 89 experiments from E-220 to E-322 keep scripts and frozen inputs in it; the answer word is unchanged; chosen by Claude [CL].]",
+   "evidence": [],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-314": "OI-314 DRAWING BUILD INPUTS (AQ-0003, after blind review P102): the drawing build writes its own inputs next to each revision (options such as M2T_INK, the label-nudge file, the value registry, script and data hashes, software versions), so any revision can be rebuilt exactly; Rev DZ's nudge file wa",
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-006"
+  },
+  {
+   "qid": "Q-1274",
+   "question": "Are all important input and output artifacts retained?",
+   "context": [
+    "DT-004",
+    "DT-005",
+    "Toolchain completeness questions"
+   ],
+   "answer": "No",
+   "basis": "~~Inputs and outputs are kept with hashes for every experiment (Drive and D:).~~ ~~Inputs and outputs are kept with hashes for every experiment: in the repository from E-220 on (89 experiments) and on Drive and D: before that.~~ Not all: inputs and outputs are kept with hashes for most experiments, in the repository from E-220 on (89 experiments) and on Drive and D: before that, but E-309 found 97 hash-listed files absent from the archive, some experiments hash no script (E-047, E-049, E-050), and the BioSim program is not archived. [Basis corrected under OI-419: FACT-11 had said scripts are off the repository except E-220's, but 89 experiments from E-220 to E-322 keep scripts and frozen inputs in it; the answer word is unchanged; chosen by Claude [CL].] [Answer changed from Yes to No after ledger blind review P217 (both reviewers: 'every experiment' overclaims; E-309 found 97 hash-listed files absent and the BioSim program not archived); chosen by Claude [CL].]",
+   "evidence": [
+    "E-220"
+   ],
+   "facts": [
+    "FACT-07",
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "evidence_text": {
+    "E-220": "Experiments row: E-220 | Day-by-day food reserve with harvest lag (OI-265): how long does the 2.0 t Moon reserve last when crops already growing still give part of a harvest, and what does losing a whole crop cost? | e220_sim.py, inputs_frozen.json, E220_preregistration.md hashed in FROZEN_HASHES_E220.txt before the run; inputs E-213, E-047, E-216, E-200, E-136 | Covered with margin if the reserve lasts >= 201.2 d (171.2-d gap + 30 d); gap only if 171.2 to 201.2; else extra flight needed. Controls: lag off reproduces E-216 days (C1), no shortfall at full power (C2), P10 1,645.5 kcal (C3); decoy: longer cycles lengthen the reserve (D1) | C1, C2, C3, D1 pass. One unit left: 206 d (was 157 shor [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-324": "OI-324 SOFTWARE REGISTER (E-249): one register of every project-developed script and tool (experiment scripts, drawing build, checkers, ledger tools, site build) with its owner, purpose, version or hash, inputs and the decisions that rest on it Claude Open (2026-12-03)",
+    "OI-314": "OI-314 DRAWING BUILD INPUTS (AQ-0003, after blind review P102): the drawing build writes its own inputs next to each revision (options such as M2T_INK, the label-nudge file, the value registry, script and data hashes, software versions), so any revision can be rebuilt exactly; Rev DZ's nudge file wa"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-007"
+  },
+  {
+   "qid": "Q-1343",
+   "question": "Can an earlier model version be reproduced?",
+   "context": [
+    "SECTION 5 — COMPUTATIONAL MODEL QUALITY"
+   ],
+   "answer": "No",
+   "basis": "~~Earlier versions are archived but not reproducible from the repository without the off-repository scripts.~~ Not in general: earlier versions are archived, but scripts and frozen inputs for experiments before E-220 are off the repository (Drive and D: only), while 89 experiments from E-220 on keep them in it, and the BioSim program is not archived. [Basis corrected under OI-419: FACT-11 had said scripts are off the repository except E-220's, but 89 experiments from E-220 to E-322 keep scripts and frozen inputs in it; the answer word is unchanged; chosen by Claude [CL].]",
+   "evidence": [],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local",
+    "OI-281": "OI-281 MARS RESERVE BASIS (E-220): no crew or food flight comes during a 500-sol stay, and the record never set what the 2.0 t reserve must cover on Mars (until departure window, abort, or a set number of days); decide the basis Christopher (decision), then Claude Open (E-220, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-008"
+  },
+  {
+   "qid": "Q-2739",
+   "question": "Is its software implementation version-controlled?",
+   "context": [
+    "Iteration 76 should therefore establish a formal Model Credibility and Evidence Qualification Framework.",
+    "Proposed model classes"
+   ],
+   "answer": "No",
+   "basis": "~~Scripts are hashed but not under the repository's version control.~~ Partly: scripts from E-220 on are under the repository's version control (89 experiments), but earlier scripts and the BioSim program are only hashed, not version-controlled here. [Basis corrected under OI-419: FACT-11 had said scripts are off the repository except E-220's, but 89 experiments from E-220 to E-322 keep scripts and frozen inputs in it; the answer word is unchanged; chosen by Claude [CL].]",
+   "evidence": [],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-324": "OI-324 SOFTWARE REGISTER (E-249): one register of every project-developed script and tool (experiment scripts, drawing build, checkers, ledger tools, site build) with its owner, purpose, version or hash, inputs and the decisions that rest on it Claude Open (2026-12-03)",
+    "OI-355": "OI-355 CODE REVIEW AND SOFTWARE CHECKS (E-311): Have a person review project scripts and AI-written code changes, check each major calculation's code against an independent hand calculation, add input range checks to the scripts, and record the technical reason each software tool was chosen. Claude "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-009"
+  },
+  {
+   "qid": "Q-1342",
+   "question": "Are model versions archived?",
+   "context": [
+    "SECTION 5 — COMPUTATIONAL MODEL QUALITY"
+   ],
+   "answer": "No",
+   "basis": "~~Model scripts and outputs are archived with hashes per experiment on Drive and D:.~~ ~~Model scripts and outputs are archived with hashes per experiment: in the repository from E-220 on (89 experiments) and on Drive and D: before that.~~ Not all: model scripts and outputs are archived with hashes for most experiments, in the repository from E-220 on (89 experiments) and on Drive and D: before that, but the BioSim program, the main life-support model, is not archived (E-309), and 97 hash-listed files are absent. [Basis corrected under OI-419: FACT-11 had said scripts are off the repository except E-220's, but 89 experiments from E-220 to E-322 keep scripts and frozen inputs in it; the answer word is unchanged; chosen by Claude [CL].] [Answer changed from Yes to No after ledger blind review P217 (both reviewers: 'every experiment' overclaims; E-309 found 97 hash-listed files absent and the BioSim program not archived); chosen by Claude [CL].]",
+   "evidence": [
+    "E-220"
+   ],
+   "facts": [
+    "FACT-07",
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "evidence_text": {
+    "E-220": "Experiments row: E-220 | Day-by-day food reserve with harvest lag (OI-265): how long does the 2.0 t Moon reserve last when crops already growing still give part of a harvest, and what does losing a whole crop cost? | e220_sim.py, inputs_frozen.json, E220_preregistration.md hashed in FROZEN_HASHES_E220.txt before the run; inputs E-213, E-047, E-216, E-200, E-136 | Covered with margin if the reserve lasts >= 201.2 d (171.2-d gap + 30 d); gap only if 171.2 to 201.2; else extra flight needed. Controls: lag off reproduces E-216 days (C1), no shortfall at full power (C2), P10 1,645.5 kcal (C3); decoy: longer cycles lengthen the reserve (D1) | C1, C2, C3, D1 pass. One unit left: 206 d (was 157 shor [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-386": "OI-386 MODEL AND EXPERIMENT INVENTORY (E-311): Screen the physical processes for which ones need a model or simulation, and find duplicated calculations, redundant models and overlapping experiments. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+    "OI-324": "OI-324 SOFTWARE REGISTER (E-249): one register of every project-developed script and tool (experiment scripts, drawing build, checkers, ledger tools, site build) with its owner, purpose, version or hash, inputs and the decisions that rest on it Claude Open (2026-12-03)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-010"
+  },
+  {
+   "qid": "Q-1592",
+   "question": "Can an external investigator audit the reasoning from source to conclusion?",
+   "context": [
+    "SECTION 19 — RESEARCH INTEGRITY, AI, AND INDEPENDENT REVIEW"
+   ],
+   "answer": "No",
+   "basis": "~~Reasoning can be followed through reports and decision records, but scripts are off the repository.~~ Reasoning can be followed through reports and decision records, but not every calculation: scripts and frozen inputs for experiments before E-220 are off the repository (Drive and D: only), while 89 experiments from E-220 on keep them in it. [Basis corrected under OI-419: FACT-11 had said scripts are off the repository except E-220's, but 89 experiments from E-220 to E-322 keep scripts and frozen inputs in it; the answer word is unchanged; chosen by Claude [CL].]",
+   "evidence": [],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local",
+    "OI-355": "OI-355 CODE REVIEW AND SOFTWARE CHECKS (E-311): Have a person review project scripts and AI-written code changes, check each major calculation's code against an independent hand calculation, add input range checks to the scripts, and record the technical reason each software tool was chosen. Claude "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-011"
+  },
+  {
+   "qid": "Q-2174",
+   "question": "How many days remain before food becomes inadequate?",
+   "context": [
+    "4. Crew workload increases as production is repaired.",
+    "5. The repair delays other maintenance tasks.",
+    "6. A second subsystem begins to degrade because maintenance was deferred."
+   ],
+   "answer": "Yes",
+   "basis": "Read as: can the project answer this for the items it applies to? [CL] Yes for the modelled cases: with one reactor left the reserve lasts about 196 days (157 to 206 in E-220); with none left 136 days.",
+   "evidence": [
+    "E-220"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-220": "Experiments row: E-220 | Day-by-day food reserve with harvest lag (OI-265): how long does the 2.0 t Moon reserve last when crops already growing still give part of a harvest, and what does losing a whole crop cost? | e220_sim.py, inputs_frozen.json, E220_preregistration.md hashed in FROZEN_HASHES_E220.txt before the run; inputs E-213, E-047, E-216, E-200, E-136 | Covered with margin if the reserve lasts >= 201.2 d (171.2-d gap + 30 d); gap only if 171.2 to 201.2; else extra flight needed. Controls: lag off reproduces E-216 days (C1), no shortfall at full power (C2), P10 1,645.5 kcal (C3); decoy: longer cycles lengthen the reserve (D1) | C1, C2, C3, D1 pass. One unit left: 206 d (was 157 shor [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-280": "OI-280 LOW-LIGHT YIELD CURVE (E-220): measure yield against light down to 10% and crop survival over 0 to 4 days of darkness (extend TP-26), so the one-unit-left reserve range (157 to 206 days) can narrow Claude Open (E-220, 2026-12-01)",
+    "OI-281": "OI-281 MARS RESERVE BASIS (E-220): no crew or food flight comes during a 500-sol stay, and the record never set what the 2.0 t reserve must cover on Mars (until departure window, abort, or a set number of days); decide the basis Christopher (decision), then Claude Open (E-220, 2026-12-01)",
+    "OI-306": "OI-306 RESUPPLY DELAY AND FAILURE CASES (question ledger review, 2026-12-01): model late or failed crew and food flights day by day (E-220 model), alone and combined with reactor or crop failures, including when the DR-52 extra flight must be called against its lead time (OI-199) Claude ~~Open (ques"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-012"
+  },
+  {
+   "qid": "Q-0958",
+   "question": "Is the source code or calculation logic retained?",
+   "context": [
+    "SECTION 4 — DIGITAL ENGINEERING TOOLCHAIN AND REPRODUCIBILITY"
+   ],
+   "answer": "No",
+   "basis": "~~Calculation logic is kept as hashed scripts for most experiments on Drive and D:, but some hash no script (E-047, E-049, E-050) and most are off the repository.~~ Calculation logic is kept as hashed scripts for most experiments, in the repository from E-220 on (89 experiments) and on Drive and D: before that, but some hash no script (E-047, E-049, E-050). [Basis corrected under OI-419: FACT-11 had said scripts are off the repository except E-220's, but 89 experiments from E-220 to E-322 keep scripts and frozen inputs in it; the answer word is unchanged; chosen by Claude [CL].]",
+   "evidence": [
+    "E-047"
+   ],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "evidence_text": {
+    "E-047": "Experiments row: E-047 | Startup and shutdown ramp of the final P9 grown half over the 500-sol stay; pre-planting lead for a 50% mission average (ConOps input, REQ-013) | inputs 77c7dd279a128271...; prereg f361feee00bb8f06... | S0 plant on arrival; S1 132 d pre-planting; S2 lead for 50%; ramp profiles for lighting and transpiration | S0 40.8% grown over the mission, Earth over half for 132 days, +0.50 t Earth food; S1 50.6%; S2 lead 107 d | P1 and P2 wrong; C1 PASS; independent simulation PASS | BVAD nominal growth periods; full first harvests assumed; processing time after harvest not modeled | Maturity 2 | 2026-11-23 00:00:00"
+   },
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-355": "OI-355 CODE REVIEW AND SOFTWARE CHECKS (E-311): Have a person review project scripts and AI-written code changes, check each major calculation's code against an independent hand calculation, add input range checks to the scripts, and record the technical reason each software tool was chosen. Claude ",
+    "OI-324": "OI-324 SOFTWARE REGISTER (E-249): one register of every project-developed script and tool (experiment scripts, drawing build, checkers, ledger tools, site build) with its owner, purpose, version or hash, inputs and the decisions that rest on it Claude Open (2026-12-03)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-013"
+  },
+  {
+   "qid": "Q-0744",
+   "question": "Are scripts and model files stored with their results?",
+   "context": [
+    "SECTION 23 — REPRODUCIBILITY, DIGITAL ASSET MANAGEMENT AND TOOLCHAIN CONTROL"
+   ],
+   "answer": "No",
+   "basis": "~~Scripts and inputs sit with their results for most experiments on Drive and D:, which cannot be checked from the repository; some (E-047, E-049, E-050) hash no script.~~ Not for all: scripts and frozen inputs for experiments before E-220 are off the repository (Drive and D: only), while 89 experiments from E-220 on keep them in it; earlier ones sit with their results on Drive and D:, which cannot be checked from the repository, and some (E-047, E-049, E-050) hash no script. [Basis corrected under OI-419: FACT-11 had said scripts are off the repository except E-220's, but 89 experiments from E-220 to E-322 keep scripts and frozen inputs in it; the answer word is unchanged; chosen by Claude [CL].]",
+   "evidence": [],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-324": "OI-324 SOFTWARE REGISTER (E-249): one register of every project-developed script and tool (experiment scripts, drawing build, checkers, ledger tools, site build) with its owner, purpose, version or hash, inputs and the decisions that rest on it Claude Open (2026-12-03)",
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-014"
+  },
+  {
+   "qid": "Q-1279",
+   "question": "Can the complete computational workflow be duplicated?",
+   "context": [
+    "DT-004",
+    "DT-005",
+    "Toolchain completeness questions"
+   ],
+   "answer": "No",
+   "basis": "~~Not from the repository alone, because scripts are off-repository.~~ Not completely: scripts and frozen inputs for experiments before E-220 are off the repository (Drive and D: only), while 89 experiments from E-220 on keep them in it, but the BioSim program and some run arguments are missing (E-309). [Basis corrected under OI-419: FACT-11 had said scripts are off the repository except E-220's, but 89 experiments from E-220 to E-322 keep scripts and frozen inputs in it; the answer word is unchanged; chosen by Claude [CL].]",
+   "evidence": [],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local",
+    "OI-281": "OI-281 MARS RESERVE BASIS (E-220): no crew or food flight comes during a 500-sol stay, and the record never set what the 2.0 t reserve must cover on Mars (until departure window, abort, or a set number of days); decide the basis Christopher (decision), then Claude Open (E-220, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-015"
+  },
+  {
+   "qid": "Q-0301",
+   "question": "Can an independent reviewer reconstruct the state of the project at the time of release?",
+   "context": [
+    "SECTION 15 — RELEASE READINESS & INDEPENDENT AUDITABILITY"
+   ],
+   "answer": "No",
+   "basis": "~~The repository keeps every release of the site, but the experiment files behind it are not in the repository.~~ The repository keeps every release of the site, but not every experiment file behind it: scripts and frozen inputs for experiments before E-220 are off the repository (Drive and D: only), while 89 experiments from E-220 on keep them in it, and 97 hash-listed files are absent (E-309). [Basis corrected under OI-419: FACT-11 had said scripts are off the repository except E-220's, but 89 experiments from E-220 to E-322 keep scripts and frozen inputs in it; the answer word is unchanged; chosen by Claude [CL].]",
+   "evidence": [],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "The repository keeps every site release and 296 evidence files match their hashes, but 97 hash-listed files in 37 folders are absent and most scripts before about E-232 live off the repository."
+    },
+    "to_yes": "From a checkout of one release alone, an outsider can rebuild the site and rerun the evidence behind it, and the hash audit finds no absent listed file.",
+    "next_step": {
+     "action": "Copy the 97 listed-but-absent files (docs/archive inventory, 37 folders) from the Drive or D: copies into the repository or record each as unrecoverable, then rerun E-309's hash audit [CL]. The BioSim program is a separate gap.",
+     "who": "Claude with Christopher's drive access",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-282",
+      "why": "reproducibility in the repository"
+     },
+     {
+      "id": "E-309",
+      "why": "archive inventory and hash audit"
+     },
+     {
+      "id": "OI-314",
+      "why": "drawing build inputs lost for Rev DZ"
+     },
+     {
+      "id": "OI-354",
+      "why": "data workflow and backup"
+     },
+     {
+      "id": "E-295",
+      "why": "release document list with hashes"
+     },
+     {
+      "id": "Q-1695",
+      "why": "same gap: reproduce from the archive"
+     },
+     {
+      "id": "Q-0629",
+      "why": "same gap: source code in version control"
+     }
+    ],
+    "recheck_when": "The absent listed files are added, or the hash audit shows no absent file."
+   },
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local",
+    "OI-324": "OI-324 SOFTWARE REGISTER (E-249): one register of every project-developed script and tool (experiment scripts, drawing build, checkers, ledger tools, site build) with its owner, purpose, version or hash, inputs and the decisions that rest on it Claude Open (2026-12-03)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-016"
+  },
+  {
+   "qid": "Q-0900",
+   "question": "Can the project reconstruct the configuration that produced a particular result?",
+   "context": [
+    "SECTION 2 — CONFIGURATION, BASELINES, AND DESIGN HISTORY"
+   ],
+   "answer": "No",
+   "basis": "~~Only with the author's files (hashes identify inputs; the files are off the repository).~~ Only partly: hashes identify inputs, and scripts and frozen inputs for experiments before E-220 are off the repository (Drive and D: only), while 89 experiments from E-220 on keep them in it; the BioSim program is not archived. [Basis corrected under OI-419: FACT-11 had said scripts are off the repository except E-220's, but 89 experiments from E-220 to E-322 keep scripts and frozen inputs in it; the answer word is unchanged; chosen by Claude [CL].]",
+   "evidence": [],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-314": "OI-314 DRAWING BUILD INPUTS (AQ-0003, after blind review P102): the drawing build writes its own inputs next to each revision (options such as M2T_INK, the label-nudge file, the value registry, script and data hashes, software versions), so any revision can be rebuilt exactly; Rev DZ's nudge file wa",
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-017"
+  },
+  {
+   "qid": "Q-0023",
+   "question": "Are activities outside the project's current scope explicitly identified?",
+   "context": [
+    "SECTION 1 — PROJECT IDENTITY, PURPOSE & SCOPE"
+   ],
+   "answer": "Yes",
+   "basis": "Out-of-scope items are defined in one list, Scope statement v1 (E-304, OI-341): it separates what the food system covers, what others provide (habitat systems including the power plant, medical care, the safe haven, cargo, crew and food flights, transit dose), what the design does not use (parts made on site, meshed models) and what applies only once hardware exists; each line cites its record and a checker confirmed every citation exists. This was shown in a recorded test.",
+   "evidence": [
+    "question-ledger/projects/mars-to-table/evidence/E304/Scope_statement_v1.md",
+    "E-304",
+    "D-001",
+    "D-100",
+    "OI-42"
+   ],
+   "facts": [],
+   "maturity": "E4",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "question-ledger/projects/mars-to-table/evidence/E304/Scope_statement_v1.md": "File question-ledger/projects/mars-to-table/evidence/E304/Scope_statement_v1.md (first lines): # Scope statement v1: what the Mars to Table food system covers, and what it does not AI safety gate not yet passed; human review required (DR-25). Written by Claude [CL] on 2026-12-05 from the existing records (E-304, OI-341). It sets no new boundary: every line points to the drawing, decision or answer that already set it. Where this list and a drawing disagree, the drawing governs until this list is corrected. ## Plain-language summary - **The food system:** the four growth modules, the commons (galley, dining, stores, mushroom room, residue loop), the spine that joins them, their power distribu [...]",
+    "E-304": "Experiments row: E-304 | Scope statement v1 (OI-341) and a sheet-card title check in the release gate | prereg_E304.md 0248f429; scope_check_e304.py 77af0014 (every bullet cites an existing record; every scope-type N/A answer cited; section 4 cites DR-25); release_gate.py T1 | Publish the statement only if all three checks pass and both controls (made-up E-999; removed Q-2627) are caught; T1 must fail on a copy of drawings.html with the D-006 title removed and pass on the current build | 18 bullets all sourced; 14 of 14 scope-type N/A answers cited (115 others are not-yet); both controls caught; T1 fails on the known-bad page and passes on all current pages | PASS | Statement sets no new bou [...]",
+    "D-001": "Sheet D-001 Drawing index, general notes and abbreviations: Drawing index, general notes and abbreviations / EG / Concept / Symbols, line types and tag formats / EG / Concept / Hold and open item register / EG / Concept / Revision history (complete) / EG / Concept / Hold register continued and open items / EG / Concept / Revision history (continued) / EG / Concept / System block diagram and interfaces / EG / Concept / Electrical one-line diagram and load schedule / EG / Concept / Essential buses ESB-01 and ESB-02 one-line / EG / Concept / Moon power one-line (fission, lunar south pole) / EG / Concept / Earth twin power one-line (Fresno area) / EG / Concept / Mars power one-line (fission, nor [...]",
+    "D-100": "Sheet D-100 System block diagram and interfaces: HOLD 1 / HOLD 3 / 85.6 / 12.6 / 25.1 / 34.6 / 47.1 / 315 / 2.53 / 88.5 / 12.7 / 23.4 / 32.9 / 43.6 / 245 / 3.34 / 88.5 / 45.1 / 56.5 / 97.6 / 108.9 / 864 / 4.55 / 77.5 / 47.7 / 57.3 / 102.7 / 112.3 / 913 / 4.34 / 339.9 / 118.2 / 162.3 / 267.8 / 311.8 / 2,337 / 14.76 / / / / 4.92 / 4.92 / / / / / / 272.7 / 316.7 / / / E-G1-01, E-G1-02, E-G1-03 / W-G1-01 / A-G1-03 / A-G1-04 / CW-G1-03 / CW-G1-04 / CO2-G1-01 / E-G2-01, E-G2-02, E-G2-03 / W-G2-01 / A-G2-03 / A-G2-04 / CW-G2-03 / CW-G2-04 / CO2-G2-01 / E-G3-01, E-G3-02, E-G3-03 / W-G3-01 / A-G3-03 / A-G3-04 / CW-G3-03 / CW-G3-04 / CO2-G3-01 / E-G4-01, E-G4-02, E-G4-03 / W-G4-01 / A-G4-03 / A-G4-04  [...]",
+    "OI-42": "OpenItems row: OI-42 | Mars mission dose exceeds the 600 mSv career limit in every case (C-151), driven by transit. Outside the food system's scope: flag for mission architecture (transit vehicle shielding and storm shelter, faster transit, mission timing in the solar cycle, NASA waiver path). Food-system consequence to track: crew-time and specialist assignments if dose budgets force fewer people or shorter surface time | Claude (flag); mission architecture | Open (flag) | UPDATED 2026-11-25: Confirmed by RAD (Hassler et al. 2014): 1.84 mSv/d cruise, 662 mSv for 2 x 180 d. Flag stays with mission architecture."
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-397": "OI-397 SCOPE CHANGE CONTROL (E-311): Write a rule for adding scope (such as the twin and community versions) that names who approves it, what it must show, and how it is recorded against the scope statement. Claude Open (2026-12-06), from the E-311 pointer sweep (amendment 1 re-route)",
+    "OI-42": "OI-42 Mars mission dose exceeds the 600 mSv career limit in every case (C-151), driven by transit. Outside the food system's scope: flag for mission architecture (transit vehicle shielding and storm shelter, faster transit, mission timing in the solar cycle, NASA waiver path). Food-system consequenc",
+    "OI-271": "OI-271 CHECKER FAULT INJECTION (R-05 F30, F43): attack our release gate, drawing checker, claims check, hold checker and language checker with missing files, bad hashes, right hash on the wrong file, stale manifest, duplicate run as replicate, omitted value, failed-then-passed retest, unauthorized s"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-018"
+  },
+  {
+   "qid": "Q-2821",
+   "question": "Can an independent reviewer reproduce critical calculations?",
+   "context": [
+    "MODEL_CREDIBILITY_REPORT Independent assessment and remaining limitations",
+    "All No Yes Unanswered",
+    "Yes No Clear"
+   ],
+   "answer": "No",
+   "basis": "~~Only E-220 can be reproduced by others from the repository (script, frozen inputs and hashes in evidence/E220); other critical calculations cannot.~~ Only a few: experiments from E-220 on keep scripts and frozen inputs in the repository (89), and internal reruns reproduced E-306 and E-307 byte for byte (E-309), but most critical calculations rest on earlier off-repository scripts or the BioSim program, which is not archived. [Basis corrected under OI-419: FACT-11 had said scripts are off the repository except E-220's, but 89 experiments from E-220 to E-322 keep scripts and frozen inputs in it; the answer word is unchanged; chosen by Claude [CL].]",
+   "evidence": [
+    "E-220"
+   ],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "evidence_text": {
+    "E-220": "Experiments row: E-220 | Day-by-day food reserve with harvest lag (OI-265): how long does the 2.0 t Moon reserve last when crops already growing still give part of a harvest, and what does losing a whole crop cost? | e220_sim.py, inputs_frozen.json, E220_preregistration.md hashed in FROZEN_HASHES_E220.txt before the run; inputs E-213, E-047, E-216, E-200, E-136 | Covered with margin if the reserve lasts >= 201.2 d (171.2-d gap + 30 d); gap only if 171.2 to 201.2; else extra flight needed. Controls: lag off reproduces E-216 days (C1), no shortfall at full power (C2), P10 1,645.5 kcal (C3); decoy: longer cycles lengthen the reserve (D1) | C1, C2, C3, D1 pass. One unit left: 206 d (was 157 shor [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local",
+    "OI-314": "OI-314 DRAWING BUILD INPUTS (AQ-0003, after blind review P102): the drawing build writes its own inputs next to each revision (options such as M2T_INK, the label-nudge file, the value registry, script and data hashes, software versions), so any revision can be rebuilt exactly; Rev DZ's nudge file wa"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-019"
+  },
+  {
+   "qid": "Q-1222",
+   "question": "Are AI-assisted data transformations reproducible?",
+   "context": [
+    "SECTION 16 — AI, AUTOMATION, AND COMPUTATIONAL ASSISTANCE"
+   ],
+   "answer": "No",
+   "basis": "~~AI-assisted transformations are scripted but not reproducible from the repository.~~ Not in general: the transformations are scripted, and scripts and frozen inputs for experiments before E-220 are off the repository (Drive and D: only), while 89 experiments from E-220 on keep them in it, but only 2 of 10 recent scripts reran cleanly (E-309). [Basis corrected under OI-419: FACT-11 had said scripts are off the repository except E-220's, but 89 experiments from E-220 to E-322 keep scripts and frozen inputs in it; the answer word is unchanged; chosen by Claude [CL].]",
+   "evidence": [],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local",
+    "OI-281": "OI-281 MARS RESERVE BASIS (E-220): no crew or food flight comes during a 500-sol stay, and the record never set what the 2.0 t reserve must cover on Mars (until departure window, abort, or a set number of days); decide the basis Christopher (decision), then Claude Open (E-220, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-020"
+  },
+  {
+   "qid": "Q-0426",
+   "question": "Are equations dimensionally consistent?",
+   "context": [
+    "SECTION 5 — MATHEMATICAL MODELS AND COMPUTATIONAL INTEGRITY"
+   ],
+   "answer": "No",
+   "basis": "~~Dimensional consistency is not shown: equations are not written out and scripts are off the repository.~~ Dimensional consistency is not shown: equations are not written out for each model, scripts and frozen inputs for experiments before E-220 are off the repository (Drive and D: only), while 89 experiments from E-220 on keep them in it, and no script carries unit checks. [Basis corrected under OI-419: FACT-11 had said scripts are off the repository except E-220's, but 89 experiments from E-220 to E-322 keep scripts and frozen inputs in it; the answer word is unchanged; chosen by Claude [CL].]",
+   "evidence": [],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-291",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-291 | MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independent method, and the reason to trust it for that decision | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-282": "OI-282 REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions Claude Open (quest",
+    "OI-355": "OI-355 CODE REVIEW AND SOFTWARE CHECKS (E-311): Have a person review project scripts and AI-written code changes, check each major calculation's code against an independent hand calculation, add input range checks to the scripts, and record the technical reason each software tool was chosen. Claude "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-021"
+  },
+  {
+   "qid": "Q-0464",
+   "question": "Can another reviewer reproduce the simulation?",
+   "context": [
+    "SECTION 6 — DIGITAL SIMULATION AND MODEL CREDIBILITY"
+   ],
+   "answer": "No",
+   "basis": "~~Not by an outside reviewer: code and inputs are not in the repository.~~ Not by an outside reviewer: scripts and frozen inputs for experiments before E-220 are off the repository (Drive and D: only), while 89 experiments from E-220 on keep them in it, but the simulations rely on the BioSim program, which is not archived (E-309: its three reruns failed). [Basis corrected under OI-419: FACT-11 had said scripts are off the repository except E-220's, but 89 experiments from E-220 to E-322 keep scripts and frozen inputs in it; the answer word is unchanged; chosen by Claude [CL].]",
+   "evidence": [],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local",
+    "OI-355": "OI-355 CODE REVIEW AND SOFTWARE CHECKS (E-311): Have a person review project scripts and AI-written code changes, check each major calculation's code against an independent hand calculation, add input range checks to the scripts, and record the technical reason each software tool was chosen. Claude "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-022"
+  },
+  {
+   "qid": "Q-0002",
+   "question": "If an independent engineering team received this project today, what would prevent them from reproducing its results, trusting its conclusions, or safely beginning the Earth demonstrator?",
+   "context": [
+    "Feeding Potential Futures — Iteration 7",
+    "A frozen-baseline review while development is paused"
+   ],
+   "answer": "No",
+   "basis": "~~Three things would stop an outside team today: the experiment scripts and inputs are not in the repository (Drive and D: only); no person other than Christopher has reviewed the design (DR-25); and no test has run, so nothing physical backs the numbers.~~ Three things would stop an outside team today: scripts and frozen inputs for experiments before E-220 are off the repository (Drive and D: only), while 89 experiments from E-220 on keep them in it, but the BioSim program is not archived and internal reruns reproduced only 2 of 10 recent scripts (E-309); no person other than Christopher has reviewed the design (DR-25); and no test has run, so nothing physical backs the numbers. [Basis corrected under OI-419: FACT-11 had said scripts are off the repository except E-220's, but 89 experiments from E-220 to E-322 keep scripts and frozen inputs in it; the answer word is unchanged; chosen by Claude [CL].]",
+   "evidence": [
+    "question-ledger/README.md"
+   ],
+   "facts": [
+    "FACT-01",
+    "FACT-02",
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME",
+    "NT"
+   ],
+   "fix": "OI-282",
+   "evidence_text": {
+    "question-ledger/README.md": "File question-ledger/README.md (first lines): # Question ledger Every project is held to every question. Each question gets one current answer per release, every answer cites evidence that lives in this repository, and every answer is reviewed by someone other than the person who wrote it. A check runs on every push and fails until all of that is true. AI safety gate not yet passed; human review required (DR-25). **Status (release [struck: 2026-12-05-RevEA-E-292] [struck: 2026-12-05-RevEA-E-293] [struck: 2026-12-05-RevEA-E-294] [struck: 2026-12-05-RevEA-E-295] [struck: 2026-12-05-RevEA-E-296] [struck: 2026-12-05-RevEA-E-297] [struck: 2026-12-05-RevEB-E-298] [struck: 2026-12-05-RevEB-E-299] [ [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-355": "OI-355 CODE REVIEW AND SOFTWARE CHECKS (E-311): Have a person review project scripts and AI-written code changes, check each major calculation's code against an independent hand calculation, add input range checks to the scripts, and record the technical reason each software tool was chosen. Claude ",
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-023"
+  },
+  {
+   "qid": "Q-1236",
+   "question": "Can the project be duplicated without undocumented knowledge from its original author?",
+   "context": [
+    "SECTION 17 — PROJECT RELEASE AND INDEPENDENT REPRODUCTION"
+   ],
+   "answer": "No",
+   "basis": "~~Not yet: the scripts and environment are not in the repository (OI-282).~~ Not yet: scripts and frozen inputs for experiments before E-220 are off the repository (Drive and D: only), while 89 experiments from E-220 on keep them in it, but the BioSim program and some run arguments are not recorded (E-309; OI-282). [Basis corrected under OI-419: FACT-11 had said scripts are off the repository except E-220's, but 89 experiments from E-220 to E-322 keep scripts and frozen inputs in it; the answer word is unchanged; chosen by Claude [CL].]",
+   "evidence": [],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local",
+    "OI-281": "OI-281 MARS RESERVE BASIS (E-220): no crew or food flight comes during a 500-sol stay, and the record never set what the 2.0 t reserve must cover on Mars (until departure window, abort, or a set number of days); decide the basis Christopher (decision), then Claude Open (E-220, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-024"
+  },
+  {
+   "qid": "Q-0749",
+   "question": "Are generated reports and plots reproducible?",
+   "context": [
+    "SECTION 23 — REPRODUCIBILITY, DIGITAL ASSET MANAGEMENT AND TOOLCHAIN CONTROL"
+   ],
+   "answer": "No",
+   "basis": "~~Reports and drawings are built by scripts, but those scripts are off the repository, so others cannot regenerate them.~~ Partly: the drawing packages are built by generators in the repository (E-298 to E-305) and the site by its release tools (tools/site_pages/fpf.py), but report pages were made from markdown by one-off commands that were not kept, and plots from experiments before E-220 need off-repository scripts. [Basis corrected under OI-419: FACT-11 had said scripts are off the repository except E-220's, but 89 experiments from E-220 to E-322 keep scripts and frozen inputs in it; the answer word is unchanged; chosen by Claude [CL].]",
+   "evidence": [],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local",
+    "OI-324": "OI-324 SOFTWARE REGISTER (E-249): one register of every project-developed script and tool (experiment scripts, drawing build, checkers, ledger tools, site build) with its owner, purpose, version or hash, inputs and the decisions that rest on it Claude Open (2026-12-03)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-025"
+  },
+  {
+   "qid": "Q-0965",
+   "question": "Can another person reproduce the result without relying on the original author's undocumented knowledge?",
+   "context": [
+    "SECTION 4 — DIGITAL ENGINEERING TOOLCHAIN AND REPRODUCIBILITY"
+   ],
+   "answer": "No",
+   "basis": "~~Not yet: scripts use local paths and live off the repository.~~ Not yet: scripts and frozen inputs for experiments before E-220 are off the repository (Drive and D: only), while 89 experiments from E-220 on keep them in it, but some use local paths or unrecorded arguments, and only 2 of 10 recent scripts reran cleanly (E-309). [Basis corrected under OI-419: FACT-11 had said scripts are off the repository except E-220's, but 89 experiments from E-220 to E-322 keep scripts and frozen inputs in it; the answer word is unchanged; chosen by Claude [CL].]",
+   "evidence": [],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local",
+    "OI-355": "OI-355 CODE REVIEW AND SOFTWARE CHECKS (E-311): Have a person review project scripts and AI-written code changes, check each major calculation's code against an independent hand calculation, add input range checks to the scripts, and record the technical reason each software tool was chosen. Claude "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-026"
+  },
+  {
+   "qid": "Q-0925",
+   "question": "Can a reviewer reproduce the result using the cited source and recorded method?",
+   "context": [
+    "SECTION 3 — EVIDENCE, PROVENANCE, AND SCIENTIFIC INTEGRITY"
+   ],
+   "answer": "No",
+   "basis": "~~Not from the repository alone: methods are in reports, scripts are off the repository.~~ Not from the repository alone in general: methods are in reports and scripts and frozen inputs for experiments before E-220 are off the repository (Drive and D: only), while 89 experiments from E-220 on keep them in it, but internal reruns reproduced 2 of 10 recent scripts (E-309). [Basis corrected under OI-419: FACT-11 had said scripts are off the repository except E-220's, but 89 experiments from E-220 to E-322 keep scripts and frozen inputs in it; the answer word is unchanged; chosen by Claude [CL].]",
+   "evidence": [],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "E-309 reran 10 recent scripts from the archive and 2 reproduced: 3 need the BioSim program, which is not archived, and 2 need arguments never recorded."
+    },
+    "to_yes": "E-309's clean rerun test (Z5) passes: at least half the scripts tried reproduce from the repository alone, using each folder's RUN.md.",
+    "next_step": {
+     "action": "Recover the three arguments classify_e294.py needs and record them in a RUN.md for E-294, then repeat E-309's rerun on that folder.",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-282",
+      "why": "reproducibility in the repository"
+     },
+     {
+      "id": "E-309",
+      "why": "2 of 10 reran"
+     },
+     {
+      "id": "E-294",
+      "why": "script needs unrecorded arguments"
+     },
+     {
+      "id": "OI-346",
+      "why": "alternative tools"
+     },
+     {
+      "id": "Q-2740",
+      "why": "same open item"
+     },
+     {
+      "id": "Q-1861",
+      "why": "same open item"
+     }
+    ],
+    "recheck_when": "E-309's rerun test is repeated."
+   },
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local",
+    "OI-355": "OI-355 CODE REVIEW AND SOFTWARE CHECKS (E-311): Have a person review project scripts and AI-written code changes, check each major calculation's code against an independent hand calculation, add input range checks to the scripts, and record the technical reason each software tool was chosen. Claude "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-027"
+  },
+  {
+   "qid": "Q-1231",
+   "question": "Can an independent reviewer identify the source of every critical input?",
+   "context": [
+    "SECTION 17 — PROJECT RELEASE AND INDEPENDENT REPRODUCTION"
+   ],
+   "answer": "No",
+   "basis": "~~Critical inputs trace to DataValues and sources, but frozen inputs are off the repository, some inputs are [CL] or ASSUMED, and 24 sources are NOT YET CHECKED.~~ Critical inputs trace to DataValues and sources, but scripts and frozen inputs for experiments before E-220 are off the repository (Drive and D: only), while 89 experiments from E-220 on keep them in it, some inputs are [CL] or ASSUMED, and 24 sources are NOT YET CHECKED. [Basis corrected under OI-419: FACT-11 had said scripts are off the repository except E-220's, but 89 experiments from E-220 to E-322 keep scripts and frozen inputs in it; the answer word is unchanged; chosen by Claude [CL].]",
+   "evidence": [
+    "site/assets/data/catalog.json"
+   ],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "evidence_text": {
+    "site/assets/data/catalog.json": "File site/assets/data/catalog.json (first lines): { \"Experiments\": { \"cols\": [ \"ID\", \"Question\", \"Frozen instrument (hashes)\", \"Decision rules (preregistered)\", \"Result\", \"Verdict\", \"Sensitivities and limits\", \"Maturity\", \"Date\" ], \"rows\": [ [ \"E-001\", \"Baseline sizing of the non-Earth calorie half: crops only vs crops plus capped SCP\", \"inputs 27278160cb680871...; prereg 63dd4246a3549316...; script 32ff06b7d10c65f1...\", \"R1 lighting > 100 kWe means power-dominated; R2 SCP included if >=10% lower energy at nominal and lower across range; R3 SCP intake vs EFSA-assessed intake\", \"Arm A 451 m2, 109 kW avg lighting. Arm B 334 m2, 82 kW (-25%). SCP supplies 13% of total calories at the nuc"
+   },
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-314": "OI-314 DRAWING BUILD INPUTS (AQ-0003, after blind review P102): the drawing build writes its own inputs next to each revision (options such as M2T_INK, the label-nudge file, the value registry, script and data hashes, software versions), so any revision can be rebuilt exactly; Rev DZ's nudge file wa",
+    "OI-324": "OI-324 SOFTWARE REGISTER (E-249): one register of every project-developed script and tool (experiment scripts, drawing build, checkers, ledger tools, site build) with its owner, purpose, version or hash, inputs and the decisions that rest on it Claude Open (2026-12-03)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-028"
+  },
+  {
+   "qid": "Q-3103",
+   "question": "Are habitat interfaces assigned to responsible parties?",
+   "context": [
+    "Unanswered",
+    "A. Safety-case scope and governance 0/8",
+    "Yes No"
+   ],
+   "answer": "No",
+   "basis": "Habitat interfaces are listed (interface register) but not formally assigned to responsible parties.",
+   "evidence": [
+    "E-217"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "IF"
+   ],
+   "fix": "OI-177",
+   "evidence_text": {
+    "E-217": "Experiments row: E-217 | Habitat interfaces with the P10 crops (DR-87, DR-88; OI-262 step 4) | prereg, e217_run.py (E-049 fill and rates; E-211 case() unchanged) and inputs hashed in FROZEN_HASHES_E217.txt | R1 worst room loss at most 10.0 kg/d O2 (DR-78); R2 IR-01 peak at most 0.1 kg/h; R3 new values reported | O2 makeup 5.19 to 4.70 kg/d; worst room loss 9.74 (G3) to 9.42 (G4) kg/d, E-199 basis; IR-01 peak 0.036 kg/h; CO2 store 300 kg; water 172.5 (bound 373.4) kg/d; vapour 64.1 kg/d; nutrients 378 to 757 kg per rotation; phase 1 within 1 to 16%. K1, K2 pass; K3 (E-211 room loss 7.73 vs E-199 9.74) disclosed, change added to E-199. R1, R2 pass. P1 right, P2 and P3 wrong | New interface val [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-177 | SAFETY (E-078, design-closable Catastrophic): habitat O2-high signal and surplus control drawn; dc wet-room shock and arc protection that trips (not alarm only); gas bank stand-off and fragment shield set (HOLD 59); cooking power interlock while a fire channel is bypassed; SF-35 crew-clear delay and override limits; mill extraction orifice and fail-closed isolation; mill opening only after purge to air proven, room CO2 trip; second acting control for every Catastrophic fu [...]",
+   "closest_open_items": {
+    "OI-329": "OI-329 RESPONSIBLE STATE (question ledger review, P126): identify the responsible State, and the launching State(s), for each proposed space activity (precursor greenhouse, crew stay, cargo), as the Outer Space Treaty Article VI requires; not covered by the standards register (OI-287) or the engagem",
+    "OI-359": "OI-359 MISSION OPERATORS (E-311): Name the assumed operator for the Moon base and the Mars base (and the precursor greenhouse), alongside the responsible State work in OI-329. Claude Open (2026-12-06), from the E-311 pointer sweep",
+    "OI-84": "OI-84 Condensate recovery fraction (98% assumed in E-048) and make-up water source: set during ECLSS integration (REQ-022) Claude Open | UPDATED 2026-11-25: Research 2026-11-25: ISS 93 to 94% before the Brine Processor, 98% after. Proposed 98% as the habitat interface target (REQ-022); make-up sourc"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-029"
+  },
+  {
+   "qid": "Q-2850",
+   "question": "Are model results reproducible from frozen inputs?",
+   "context": [
+    "MODEL_CREDIBILITY_REPORT Independent assessment and remaining limitations",
+    "All No Yes Unanswered",
+    "Yes No Clear"
+   ],
+   "answer": "No",
+   "basis": "~~Only E-220 can be reproduced from the repository (its script, frozen inputs and hashes are in evidence/E220); other results need the off-repository scripts.~~ ~~Scripts with frozen inputs are in the repository for some experiments (E-220, E-228 to E-231, E-258, among others), and E-309 reran two archived experiments cleanly; most other results still need off-repository scripts. FACT-11, which names only E-220, is out of date (OI-419).~~ Scripts with frozen inputs are in the repository for 89 experiments from E-220 on, and E-309 reran two archived experiments cleanly; earlier results still need off-repository scripts, and 3 of E-309's 10 need the BioSim program. [Basis corrected during E-314 stage 3 writing: the writer's flag was checked against the record; the answer holds; chosen by Claude [CL].] [Follow-up corrected after ledger blind review P212 (one reviewer: E-290 to E-292 need the fix10 BioSim build, v0.6.5, not E-052's version); checked against the record; chosen by Claude [CL].] [Basis corrected under OI-419: FACT-11 had said scripts are off the repository except E-220's, but 89 experiments from E-220 to E-322 keep scripts and frozen inputs in it; the answer word is unchanged; chosen by Claude [CL].]",
+   "evidence": [
+    "E-220",
+    "E-228",
+    "E-258",
+    "E-309",
+    "OI-419"
+   ],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Most results still depend on scripts or tools not archived: E-309 found 3 of 10 recent scripts need the BioSim program and 2 need arguments never recorded; OI-282 is open."
+    },
+    "to_yes": "A fresh copy of the repository reproduces, from frozen inputs and hashes, the published numbers of each experiment in a stated list, and the list covers all decision models.",
+    "next_step": {
+     "action": "Record the missing arguments for E-294 (classify_e294.py) and E-307's features script in RUN.md files, archive the BioSim build E-290 to E-292 used (fix10, v0.6.5, E-292 preregistration), and rerun the E-309 audit to see the count rise above 2 of 10.",
+     "who": "Claude; Christopher supplies the BioSim files from D:",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-282",
+      "why": "reproducibility in the repository"
+     },
+     {
+      "id": "E-309",
+      "why": "reran 2 of 10 scripts"
+     },
+     {
+      "id": "E-306",
+      "why": "cooker script reproduced"
+     },
+     {
+      "id": "E-307",
+      "why": "rank script reproduced"
+     },
+     {
+      "id": "E-220",
+      "why": "script, inputs and hashes in repository"
+     },
+     {
+      "id": "FACT-11",
+      "why": "where scripts are kept"
+     },
+     {
+      "id": "Q-1607",
+      "why": "same open item"
+     }
+    ],
+    "recheck_when": "The E-309 audit is rerun or OI-282 is closed."
+   },
+   "evidence_text": {
+    "E-220": "Experiments row: E-220 | Day-by-day food reserve with harvest lag (OI-265): how long does the 2.0 t Moon reserve last when crops already growing still give part of a harvest, and what does losing a whole crop cost? | e220_sim.py, inputs_frozen.json, E220_preregistration.md hashed in FROZEN_HASHES_E220.txt before the run; inputs E-213, E-047, E-216, E-200, E-136 | Covered with margin if the reserve lasts >= 201.2 d (171.2-d gap + 30 d); gap only if 171.2 to 201.2; else extra flight needed. Controls: lag off reproduces E-216 days (C1), no shortfall at full power (C2), P10 1,645.5 kcal (C3); decoy: longer cycles lengthen the reserve (D1) | C1, C2, C3, D1 pass. One unit left: 206 d (was 157 shor [...]",
+    "E-228": "Experiments row: E-228 | Late or failed Moon resupply flights (OI-306): how late a crew and food flight can be before the 2.0 t reserve runs out at each reactor state, and when the DR-52 extra flight must be called | prereg_E228.md, e228_sim.py, inputs_E228.json (FROZEN_HASHES_E228.txt, before running); grown-food model copied unchanged from E-220 | Valid only if C1 reproduces E-220 (898, 314, 206, 185), C2 matches 2,000/12.29 = 162 d within 1 d, and the decoy (no Earth-half draw) tolerates any delay; results reported either way | C1, C2 and decoy pass. R1 tolerated delay: full 162 d, one out 116, two out 54, one left 17, none left 7. R3 latest call day for a 72-day extra flight if no regula [...]",
+    "E-258": "Experiments row: E-258 | Does the current design (P10) meet the 50% rule over the whole stay? E-047 start-up ramp rerun on P10 | prereg_E258.md (a8befa2a); e258_run.py d0a26068; check_e258.py c8fa5916; inputs 8afb2cc0 | R1: baseline A1 (plant on arrival) passes only if whole-stay grown share is above 50%; K1 reproduce E-047 40.8% on P9; C1 steady 1,645.5 kcal; C2 independent day-by-day simulation | S0 42.35% grown (Earth over half for 132 d); S1 52.50%; S2 lead 74.9 d; x1.18 capacity for S0 to reach 50%. P1, P2, P3 right; K1 40.83%, C1, C2 PASS | FAIL (whole-stay reading, baseline A1); meal-plan reading passes (E-215) | Full first harvests; BVAD periods; processing time not modelled; ramp pr [...]",
+    "E-309": "Experiments row: E-309 | Zenodo deposit package documented in depth (R-08 D3, Christopher 2026-12-06): .zenodo.json, CITATION.cff, archive guide, SHA-256 manifest, archive tool, reproducibility inventory; hash-file audit and clean reruns | prereg_E309.md dd0dcc77; e309_audit.py 592a9969 (hashaudit, rerun, manifest, verify) | Z1 Zenodo metadata complete; Z2 CITATION.cff valid; Z3 manifest covers every tracked file and verifies, decoy hash must be caught; Z4 at least 95% of present hash-listed files match; Z5 clean reruns E290 to E308, at least 50% reproduce; Z6 no email, no unreleased keys, no private keys; Z7 archive guide sections and gate line | Z4 PASS (296 of 296 present files match; 97  [...]",
+    "OI-419": "OpenItems row: OI-419 | FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that cite it | Claude | Open (2026-12-07), from E-314 stage 3 writers"
+   },
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local",
+    "OI-314": "OI-314 DRAWING BUILD INPUTS (AQ-0003, after blind review P102): the drawing build writes its own inputs next to each revision (options such as M2T_INK, the label-nudge file, the value registry, script and data hashes, software versions), so any revision can be rebuilt exactly; Rev DZ's nudge file wa"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-030"
+  },
+  {
+   "qid": "Q-0255",
+   "question": "Are raw data retained where practical?",
+   "context": [
+    "SECTION 12 — DATA, EXPERIMENTS & RESEARCH INTEGRITY"
+   ],
+   "answer": "No",
+   "basis": "~~Inputs and results are kept for most experiments on Drive and D:, but this cannot be checked from the repository.~~ Inputs and results are kept for most experiments; scripts and frozen inputs for experiments before E-220 are off the repository (Drive and D: only), while 89 experiments from E-220 on keep them in it, so retention can be checked from the repository only for those later experiments. [Basis corrected under OI-419: FACT-11 had said scripts are off the repository except E-220's, but 89 experiments from E-220 to E-322 keep scripts and frozen inputs in it; the answer word is unchanged; chosen by Claude [CL].]",
+   "evidence": [],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-314": "OI-314 DRAWING BUILD INPUTS (AQ-0003, after blind review P102): the drawing build writes its own inputs next to each revision (options such as M2T_INK, the label-nudge file, the value registry, script and data hashes, software versions), so any revision can be rebuilt exactly; Rev DZ's nudge file wa",
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-031"
+  },
+  {
+   "qid": "Q-1607",
+   "question": "Are external reviewers given sufficient information to reproduce key findings?",
+   "context": [
+    "SECTION 20 — RELEASE, DECISION GATES, AND PROJECT GOVERNANCE"
+   ],
+   "answer": "No",
+   "basis": "External reviewers cannot reproduce key findings from the repository alone. [Follow-up corrected under OI-419: it cited FACT-11's old wording that most scripts are off the repository; chosen by Claude [CL].]",
+   "evidence": [],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Scripts and frozen inputs for experiments before E-220 and the BioSim program are off the repository (89 later experiments keep theirs in it, FACT-11 as corrected); E-309 reran only 2 of 10 recent scripts cleanly, and OI-282 is open."
+    },
+    "to_yes": "A person outside the project follows a RUN.md from a fresh copy of the repository and gets the published number for a named key finding, and the attempt is logged.",
+    "next_step": {
+     "action": "Copy script, frozen inputs, hash file and a RUN.md for the experiments behind the headline food-share and area claims into evidence folders (E-220 is the model), then rerun each from a clean folder as E-309 did; E-213 is not in the repository.",
+     "who": "Christopher moves the files from Drive and D:; Claude writes RUN.md and reruns",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-282",
+      "why": "reproducibility in the repository"
+     },
+     {
+      "id": "E-309",
+      "why": "clean rerun result 2 of 10"
+     },
+     {
+      "id": "E-220",
+      "why": "script, inputs and hashes already in repository"
+     },
+     {
+      "id": "E-213",
+      "why": "food share script not in repository"
+     },
+     {
+      "id": "FACT-11",
+      "why": "where scripts are kept"
+     },
+     {
+      "id": "Q-1851",
+      "why": "same gap: independent team"
+     },
+     {
+      "id": "Q-0753",
+      "why": "same gap: independent reconstruction"
+     }
+    ],
+    "recheck_when": "An outside reader attempts a rerun, or OI-282 is closed."
+   },
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local",
+    "OI-320": "OI-320 DECOY DESIGN AND REVIEWER BLINDNESS (E-246 night 0): (1) in every packet P001 to P110 the planted wrong answer sat beside the real answer to the same question, so the 454 of 455 catch record probably flatters the reviewers; fixed from E-246 on; still to do: carry the caveat wherever the old r"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-032"
+  },
+  {
+   "qid": "Q-1312",
+   "question": "Can the complete system be reconstructed from its configuration records?",
+   "context": [
+    "SECTION 3 — SYSTEM ARCHITECTURE AND CONFIGURATION"
+   ],
+   "answer": "No",
+   "basis": "~~The configuration records do not yet allow a full reconstruction because scripts and some inputs live off the repository.~~ The configuration records do not yet allow a full reconstruction: scripts and frozen inputs for experiments before E-220 are off the repository (Drive and D: only), while 89 experiments from E-220 on keep them in it, and the BioSim program is not archived. [Basis corrected under OI-419: FACT-11 had said scripts are off the repository except E-220's, but 89 experiments from E-220 to E-322 keep scripts and frozen inputs in it; the answer word is unchanged; chosen by Claude [CL].]",
+   "evidence": [],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local",
+    "OI-281": "OI-281 MARS RESERVE BASIS (E-220): no crew or food flight comes during a 500-sol stay, and the record never set what the 2.0 t reserve must cover on Mars (until departure window, abort, or a set number of days); decide the basis Christopher (decision), then Claude Open (E-220, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-033"
+  },
+  {
+   "qid": "Q-0750",
+   "question": "Are digital assets backed up?",
+   "context": [
+    "SECTION 23 — REPRODUCIBILITY, DIGITAL ASSET MANAGEMENT AND TOOLCHAIN CONTROL"
+   ],
+   "answer": "No",
+   "basis": "~~Files are kept on Google Drive and the D: drive and the reports in GitHub, but no backup or restore procedure is written and scripts are not in GitHub. [Fix changed from OI-282 to OI-354 after the E-311 pointer sweep (both blind reviewers: does not fit) (reviewers did not agree on the better item; chosen by Claude [CL]).]~~ Files are kept on Google Drive and the D: drive and the reports, and scripts from E-220 on, in GitHub, but no backup or restore procedure is written and scripts before E-220 are not in GitHub. [Basis corrected under OI-419: FACT-11 had said scripts are off the repository except E-220's, but 89 experiments from E-220 to E-322 keep scripts and frozen inputs in it; the answer word is unchanged; chosen by Claude [CL].]",
+   "evidence": [],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-354",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "OI-354 (map the data workflow and write and test a backup and restore procedure) is open."
+    },
+    "to_yes": "A written backup and restore procedure covers Drive, the D: drive and GitHub, and one restore has been tested and recorded.",
+    "next_step": {
+     "action": "Write the procedure and test one restore of an experiment folder, verifying it against E-309's SHA-256 manifest [CL].",
+     "who": "Claude, with Christopher (Drive and D:)",
+     "costs_money": "unknown"
+    },
+    "links": [
+     {
+      "id": "OI-354",
+      "why": "data workflow and backup"
+     },
+     {
+      "id": "E-309",
+      "why": "SHA-256 manifest"
+     },
+     {
+      "id": "OI-282",
+      "why": "scripts not in the repository"
+     },
+     {
+      "id": "Q-1456",
+      "why": "same gap: backup tested"
+     }
+    ],
+    "recheck_when": "OI-354 records a tested restore."
+   },
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-354 | DATA WORKFLOW AND BACKUP (E-311): Map how values move between catalog, Sheet, Drive, D: drive, GitHub and site, list each manual copy step as an error source, automate the steps where practical, and write and test a backup and restore procedure. | Claude | Open (2026-12-06), from the E-311 pointer sweep",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-282": "OI-282 REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions Claude Open (quest",
+    "OI-355": "OI-355 CODE REVIEW AND SOFTWARE CHECKS (E-311): Have a person review project scripts and AI-written code changes, check each major calculation's code against an independent hand calculation, add input range checks to the scripts, and record the technical reason each software tool was chosen. Claude "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-034"
+  },
+  {
+   "qid": "Q-0115",
+   "question": "Are equations, methods, or computational approaches documented?",
+   "context": [
+    "SECTION 6 — TECHNICAL CALCULATIONS & SYSTEM INTEGRATION"
+   ],
+   "answer": "No",
+   "basis": "~~Methods are in scripts and reports for most experiments, but 45 have no report in the repository and the scripts are off the repository.~~ Methods are in scripts and reports for most experiments, but 45 (E-056, E-087 to E-130) have no report in the repository, and scripts and frozen inputs for experiments before E-220 are off the repository (Drive and D: only), while 89 experiments from E-220 on keep them in it. [Basis corrected under OI-419: FACT-11 had said scripts are off the repository except E-220's, but 89 experiments from E-220 to E-322 keep scripts and frozen inputs in it; the answer word is unchanged; chosen by Claude [CL].]",
+   "evidence": [
+    "site/assets/data/catalog.json"
+   ],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "evidence_text": {
+    "site/assets/data/catalog.json": "File site/assets/data/catalog.json (first lines): { \"Experiments\": { \"cols\": [ \"ID\", \"Question\", \"Frozen instrument (hashes)\", \"Decision rules (preregistered)\", \"Result\", \"Verdict\", \"Sensitivities and limits\", \"Maturity\", \"Date\" ], \"rows\": [ [ \"E-001\", \"Baseline sizing of the non-Earth calorie half: crops only vs crops plus capped SCP\", \"inputs 27278160cb680871...; prereg 63dd4246a3549316...; script 32ff06b7d10c65f1...\", \"R1 lighting > 100 kWe means power-dominated; R2 SCP included if >=10% lower energy at nominal and lower across range; R3 SCP intake vs EFSA-assessed intake\", \"Arm A 451 m2, 109 kW avg lighting. Arm B 334 m2, 82 kW (-25%). SCP supplies 13% of total calories at the nuc"
+   },
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-419": "OI-419 FACT-11 IS OUT OF DATE (E-314 stage 3): it says experiment scripts are kept off the repository except E-220's, but evidence/E228 to E231 and the top-level evidence/E258 hold scripts and frozen inputs. Correct FACT-11 (old text struck through) and re-record and re-review the 53 answers that ci",
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local",
+    "OI-355": "OI-355 CODE REVIEW AND SOFTWARE CHECKS (E-311): Have a person review project scripts and AI-written code changes, check each major calculation's code against an independent hand calculation, add input range checks to the scripts, and record the technical reason each software tool was chosen. Claude "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P218-035"
+  }
+ ]
+}
