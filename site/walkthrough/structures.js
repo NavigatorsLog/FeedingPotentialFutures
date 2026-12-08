@@ -2,7 +2,12 @@
 // Colours, the ground and camera views are for viewing only [CL]; status labels say what each placement rests on.
 import * as THREE from "three";
 import { OrbitControls } from "./vendor/OrbitControls.js";
-const D = (await import("./data/structures_mars.js")).default;
+const SITE = new URLSearchParams(location.search).get("site") === "earth" ? "earth" : "mars";
+const D = (await import(`./data/structures_${SITE}.js`)).default;
+if (D.title) { document.querySelector("header h1").textContent = "Walkthrough: " + D.title; document.title = "Walkthrough: " + D.title + (SITE === "earth" ? " (D-402, D-407 to D-409)" : " (D-400, D-403)"); }
+if (D.intro) document.getElementById("intro").innerHTML = D.intro.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])) + ' Every object comes from a reviewed record of the drawings; click one to see the record and how sure it is. How this was built: <a href="../reports/E-325.html">E-325</a>, <a href="../reports/E-326.html">E-326</a>. Data: <a href="data/structures_earth.json">structures_earth.json</a>. Uses three.js (<a href="vendor/three-LICENSE.txt">MIT licence</a>).';
+for (const a of document.querySelectorAll("#sites a")) a.setAttribute("aria-current", a.dataset.s === SITE ? "page" : "false");
+if (D.inside_label) document.getElementById("vInside").textContent = D.inside_label;
 
 const PLAIN = {
   "dimensioned": "Size printed on the drawing; drawn at that size.",
@@ -49,7 +54,7 @@ function make(o) {
     case "head": { const r = o.d / 2; m = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), mat(o.status, { transparent: true, opacity: 0.45 })); m.scale.set(1, o.depth / r, 1); m.rotation.z = -Math.PI / 2; m.position.set(...o.pos); break; }
     case "hatch": { m = new THREE.Mesh(new THREE.CylinderGeometry(o.d / 2, o.d / 2, 0.12, 24), new THREE.MeshStandardMaterial({ color: 0x2c5d8a })); ROT[o.axis](m); m.position.set(...o.pos); break; }
     case "placement": { m = new THREE.Mesh(new THREE.PlaneGeometry(o.w, o.l), new THREE.MeshBasicMaterial({ color: 0x6f7f8c, transparent: true, opacity: 0.18 })); m.rotation.x = -Math.PI / 2; m.position.set(...o.pos); m.userData.measure = { w: o.w, l: o.l }; break; }
-    case "floor": { m = new THREE.Mesh(new THREE.BoxGeometry(o.w, 0.08, o.l), mat(o.status, { color: 0x9aa5ad })); m.position.set(...o.pos); m.userData.measure = { w: o.w }; break; }
+    case "floor": { m = new THREE.Mesh(o.axis === "x" ? new THREE.BoxGeometry(o.l, 0.08, o.w) : new THREE.BoxGeometry(o.w, 0.08, o.l), mat(o.status, { color: 0x9aa5ad })); m.position.set(...o.pos); m.userData.measure = { w: o.w }; break; }
     case "rack": { m = new THREE.Mesh(new THREE.BoxGeometry(o.w, o.h, o.l), new THREE.MeshStandardMaterial({ color: o.tier ? 0x58a06a : 0x2e7d4f })); m.position.set(...o.pos); break; }
     case "box": { m = new THREE.Mesh(new THREE.BoxGeometry(o.w, o.h, o.l), mat(o.status)); m.position.set(...o.pos); break; }
     case "partner": { m = new THREE.Mesh(new THREE.BoxGeometry(o.w, o.h, o.l), mat(o.status, { transparent: true, opacity: 0.22, depthWrite: false })); const e = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), new THREE.LineDashedMaterial({ color: 0x4b3f8f, dashSize: 1, gapSize: 0.6 })); e.computeLineDistances(); m.add(e); m.position.set(...o.pos); break; }
@@ -58,6 +63,13 @@ function make(o) {
     case "route": { m = new THREE.Line(new THREE.BufferGeometry().setFromPoints(o.pts.map(p => new THREE.Vector3(...p))), new THREE.LineDashedMaterial({ color: 0xb03a2e, dashSize: 1.5, gapSize: 1 })); m.computeLineDistances(); break; }
     case "reactor": { m = new THREE.Mesh(new THREE.CylinderGeometry(4, 4, 8, 24), mat(o.status)); m.position.set(o.pos[0], 4, o.pos[2]); break; }
     case "pad": { m = new THREE.Mesh(new THREE.CylinderGeometry(o.d / 2, o.d / 2, 0.3, 48), mat(o.status)); m.position.set(...o.pos); break; }
+    case "chamber": { const g = new THREE.Group(); const mo = mat(o.status, { transparent: true, opacity: 0.35, side: THREE.DoubleSide, depthWrite: false });
+      const outer = new THREE.Mesh(new THREE.CylinderGeometry(o.d_in / 2 + 0.0103, o.d_in / 2 + 0.0103, o.len, 48, 1, true), mo); g.add(outer); ROT[o.axis](g); g.position.set(...o.pos); g.userData.measure = { d_in: o.d_in, d_out: o.d_out, len: o.len }; shells.push(outer); m = g; break; }
+    case "ring": { m = new THREE.Mesh(new THREE.CylinderGeometry(o.d / 2, o.d / 2, 0.1, 48, 1, true), new THREE.MeshStandardMaterial({ color: 0x6f7c86, side: THREE.DoubleSide })); ROT[o.axis](m); m.position.set(...o.pos); shells.push(m); break; }
+    case "liner": { m = new THREE.Mesh(new THREE.CylinderGeometry(o.d / 2, o.d / 2, o.len, 48, 1, true), mat(o.status, { transparent: true, opacity: 0.15, side: THREE.DoubleSide, depthWrite: false })); ROT[o.axis](m); m.position.set(...o.pos); m.userData.measure = { d: o.d }; shells.push(m); break; }
+    case "endoutline": { const pts = []; for (let i = 0; i <= 64; i++) { const a = i / 64 * Math.PI * 2; pts.push(new THREE.Vector3(0, Math.cos(a) * o.d / 2, Math.sin(a) * o.d / 2)); } m = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({ color: 0xb03a2e, dashSize: 0.4, gapSize: 0.25 })); m.computeLineDistances(); m.position.set(...o.pos); break; }
+    case "outlinebox": { m = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(o.w, o.h, o.l)), new THREE.LineDashedMaterial({ color: 0xb03a2e, dashSize: 1, gapSize: 0.6 })); m.computeLineDistances(); m.position.set(...o.pos); break; }
+    case "viewport": { m = new THREE.Mesh(new THREE.CircleGeometry(o.d / 2, 24), new THREE.MeshStandardMaterial({ color: 0x9fc9e8, side: THREE.DoubleSide })); m.position.set(...o.pos); break; }
     case "psv": case "marker": default: { m = new THREE.Mesh(new THREE.OctahedronGeometry(o.kind === "psv" ? 0.25 : 0.6), mat(o.status)); m.position.set(...o.pos); }
   }
   m.userData.obj = o; return m;
@@ -70,14 +82,15 @@ function label(text, pos, big) {
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, sizeAttenuation: false }));
   const h = big ? 0.05 : 0.035; sp.scale.set(c.width / c.height * h, h, 1); sp.position.copy(pos); sp.renderOrder = 3; return sp;
 }
-const LABEL_KINDS = new Set(["vessel", "partner", "reactor", "pad", "box", "partnerflat", "panel", "outline", "route", "head"]);
+const LABEL_KINDS = new Set(["vessel", "partner", "reactor", "pad", "box", "partnerflat", "panel", "outline", "route", "head", "chamber", "outlinebox"]);
 for (const o of D.objects) {
   const m = make(o); scene.add(m); objs.push(m); (byRec[o.rec] ||= []).push(m);
-  const major = o.kind === "vessel" || o.kind === "partner" || o.kind === "reactor" || o.kind === "pad" || (o.kind === "cyl" && o.rec !== "S08");
+  if (o.kind === "ring" || o.kind === "rack" || o.kind === "endoutline" && o.pos[0] !== Math.min(...D.objects.filter(x => x.kind === "endoutline").map(x => x.pos[0]))) continue;
+  const major = o.kind === "vessel" || o.kind === "partner" || o.kind === "reactor" || o.kind === "pad" || o.kind === "chamber" || o.kind === "outlinebox" || (o.kind === "cyl" && o.rec !== "S08");
   const named = major || LABEL_KINDS.has(o.kind) || o.kind === "marker" || (o.kind === "hatch" && o.name.startsWith("HT-SP")) || o.rec === "S08";
   if (named && o.kind !== "rack") {
-    const p = o.kind === "route" ? new THREE.Vector3(...o.pts[1]) : new THREE.Vector3(...o.pos).add(new THREE.Vector3(0, (o.d || o.h || 1) / 2 + 1.2, 0));
-    const short = o.kind === "vessel" ? o.name : o.name.length > 46 ? o.name.slice(0, 44) + "..." : o.name;
+    const p = o.kind === "route" ? new THREE.Vector3(...o.pts[1]) : new THREE.Vector3(...o.pos).add(new THREE.Vector3(0, (o.d_out || o.d || o.h || 1) / 2 + 1.2, 0));
+    const short = o.kind === "vessel" ? o.name.split(" ")[0] : o.name.length > 46 ? o.name.slice(0, 44) + "..." : o.name;
     if (o.kind === "reactor" && !o.name.startsWith("FSP-MA-01")) continue;
     const txt = o.kind === "reactor" ? "FSP-MA-01 to -04 fission units, 3.06 km (direction illustrative)" : short;
     const sp = label(txt, p, major); sp.visible = major; sp.userData.site = ["reactor", "pad"].includes(o.kind) || o.rec === "S15"; scene.add(sp); (major ? labels : detail).push(sp);
@@ -95,7 +108,7 @@ function show(o) {
     (/^G\d/.test(o.name) && o.kind === "vessel" ? `<p style="font-size:13px">Inside a growth room: <a href="./?m=1">water loops</a>, <a href="./?m=2">air and heat</a>.</p>` : "");
   panel.dataset.rec = o.rec; panel.dataset.status = o.status;
 }
-const names = [...new Set(D.objects.filter(o => o.kind !== "rack" && o.kind !== "placement" && o.kind !== "floor" && o.kind !== "psv").map(o => o.name))];
+const names = [...new Set(D.objects.filter(o => !["rack", "placement", "floor", "psv", "ring"].includes(o.kind)).map(o => o.name))];
 for (const n of names) { const op = document.createElement("option"); op.value = n; op.textContent = n; sel.appendChild(op); }
 sel.onchange = () => { const m = objs.find(x => x.userData.obj.name === sel.value); if (m) { show(m.userData.obj); const p = new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3()); controls.target.copy(p); } };
 const lg = document.getElementById("legend");
@@ -107,7 +120,7 @@ document.getElementById("detail").onchange = e => { for (const s of detail) s.vi
 
 // views
 const C = D.base_centre;
-const VIEWS = { base: [[C[0] + 38, 30, 40], [C[0], 3, 0]], inside: [[13.05, 4.2, 9], [13.05, 3.6, 14]], site: [[C[0] - 400, 9000, 1400], [C[0] - 400, 0, -300]] };
+const VIEWS = D.views || { base: [[C[0] + 38, 30, 40], [C[0], 3, 0]], inside: [[13.05, 4.2, 9], [13.05, 3.6, 14]], site: [[C[0] - 400, 9000, 1400], [C[0] - 400, 0, -300]] };
 let mode = "base";
 function syncLabels() { const on = document.getElementById("labels").checked; for (const s of labels) s.visible = on && (mode !== "site" || s.userData.site); }
 function go(v) { mode = v; camera.position.set(...VIEWS[v][0]); controls.target.set(...VIEWS[v][1]); controls.update(); syncLabels(); }
@@ -129,4 +142,4 @@ renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, came
 
 // test hook (E-324 checks)
 window.__st = { ready: true, objects: objs.map(m => ({ rec: m.userData.obj.rec, kind: m.userData.obj.kind, name: m.userData.obj.name, status: m.userData.obj.status, children: m.userData.obj.kind === "partner" ? m.children.filter(c => c.isMesh).length : 0, measure: m.userData.measure || null, pos: m.userData.obj.pos || null })),
-  records: Object.keys(D.records), base_centre: C, show: name => { const m = objs.find(x => x.userData.obj.name === name); if (m) show(m.userData.obj); return { rec: panel.dataset.rec, status: panel.dataset.status, text: panel.textContent }; }, go };
+  site: SITE, solid: m => !["outlinebox", "endoutline", "marker", "route", "outline"].includes(m), records: Object.keys(D.records), base_centre: C, show: name => { const m = objs.find(x => x.userData.obj.name === name); if (m) show(m.userData.obj); return { rec: panel.dataset.rec, status: panel.dataset.status, text: panel.textContent }; }, go };
