@@ -91,12 +91,17 @@ for (const o of D.objects) {
   if (named && o.kind !== "rack") {
     const p = o.kind === "route" ? new THREE.Vector3(...o.pts[1]) : new THREE.Vector3(...o.pos).add(new THREE.Vector3(0, (o.d_out || o.d || o.h || 1) / 2 + 1.2, 0));
     const short = o.kind === "vessel" ? o.name.split(" ")[0] : o.name.length > 46 ? o.name.slice(0, 44) + "..." : o.name;
-    if (o.kind === "reactor" && !o.name.startsWith("FSP-MA-01")) continue;
-    const txt = o.kind === "reactor" ? "FSP-MA-01 to -04 fission units, 3.06 km (direction illustrative)" : short;
-    const sp = label(txt, p, major); sp.visible = major; sp.userData.site = ["reactor", "pad"].includes(o.kind) || o.rec === "S15"; scene.add(sp); (major ? labels : detail).push(sp);
+    if (o.kind === "reactor" && !/-01 /.test(o.name)) continue;
+    const txt = o.kind === "reactor" ? o.name.split(" ")[0] + " to -04 fission units, " + o.dist_km + " km (direction illustrative)" : short;
+    const sp = label(txt, p, major); sp.visible = major; sp.userData.site = ["reactor", "pad", "partner"].includes(o.kind); if (o.kind === "reactor" || o.kind === "pad") sp.center.set(0.5, -0.5); scene.add(sp); (major ? labels : detail).push(sp);
   }
 }
 
+// site-scale markers (OI-423): reactors and pads keep a fixed screen size so they can be seen from the whole-site view
+function dot(color) { const c = document.createElement("canvas"); c.width = c.height = 64; const k = c.getContext("2d"); k.fillStyle = color; k.beginPath(); k.arc(32, 32, 26, 0, Math.PI * 2); k.fill(); k.lineWidth = 6; k.strokeStyle = "#ffffff"; k.stroke();
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, sizeAttenuation: false })); sp.scale.set(0.022, 0.022, 1); sp.renderOrder = 4; return sp; }
+const siteDots = [];
+for (const m of objs) { const o = m.userData.obj; if (o.kind === "reactor" || o.kind === "pad") { const d = dot(o.kind === "reactor" ? "#b03a2e" : "#1f5f99"); d.position.set(o.pos[0], 12, o.pos[2]); d.userData.obj = o; scene.add(d); siteDots.push(d); } }
 // side panel
 const panel = document.getElementById("panel"), sel = document.getElementById("pick");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -133,7 +138,7 @@ renderer.domElement.addEventListener("pointerdown", e => { down = [e.clientX, e.
 renderer.domElement.addEventListener("pointerup", e => {
   if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
   const r = renderer.domElement.getBoundingClientRect(); mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
-  ray.setFromCamera(mouse, camera); const hit = ray.intersectObjects(objs.filter(m => m.visible), true).find(h => h.object.visible);
+  ray.setFromCamera(mouse, camera); const hit = ray.intersectObjects(objs.filter(m => m.visible).concat(siteDots), true).find(h => h.object.visible);
   if (!hit) return; let t = hit.object; while (t && !t.userData.obj) t = t.parent; if (t) { show(t.userData.obj); sel.value = t.userData.obj.name; }
 });
 function resize() { const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
