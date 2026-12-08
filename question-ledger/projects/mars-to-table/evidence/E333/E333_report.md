@@ -46,6 +46,7 @@ Each revision added clauses, and each clause was a new claim that could be wrong
 - D-201 and D-204 print the 272.7 kW food-system load from before DR-87 (OI-434).
 - D-700 cites DR-15 for the second connector's 48 m, but DR-15 gives no length (OI-435).
 - The decoy sheet D-450 (not in the set) numbers its own hold next after the register; it moves with every new hold and is harmless.
+- Found after release, while updating the catalog Sheet: the same off-by-one runs through every open item written from E-135 to E-138. OI-239 says HOLD 102 to 106 for register 103 to 107, OI-240 HOLD 107 to 109 for 108 to 110, OI-242 HOLD 110 to 113 for 111 to 114, as OI-243 did. Register entry 102 (a resolved gantry-rail hold) was added after those items were written. The drawings are right because they number from the register; only catalog text drifted. To be fixed with strike-through at the next release as OI-436, so the site and the Sheet stay in step until then.
 
 ## Decision for Christopher (HOLD 164)
 

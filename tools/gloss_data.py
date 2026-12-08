@@ -39,7 +39,8 @@ PREFIX = {  # identifier prefixes: meaning, where the records live
  "EF":  [("drawing revision EF (superseded by EG, 2026-12-05)", "drawings.html")],
  "EG":  [("drawing revision EG (superseded by EH, 2026-12-08)", "drawings.html")],
  "EH":  [("drawing revision EH (superseded by EI, 2026-12-08)", "drawings.html")],
- "EI":  [("drawing revision EI (current, E-333 to E-336)", "drawings.html")],
+ "EI":  [("drawing revision EI (superseded by EJ, 2026-12-08)", "drawings.html")],
+ "EJ":  [("drawing revision EJ (current, E-337, DR-105)", "drawings.html")],
  "MS":  [("Scenario ID in the CG-EVAL1 review checklist (MS-001 complete agricultural shutdown)", "questions.json; R05_external_question_bank_v1.json"), ("magnetic separator", "D-001")],
  "SW":  [("Scenario ID in the CG-EVAL1 review checklist (software and data cases)", "questions.json")],
  "REL": [("Scenario ID in the general audit list (reliability cases, REL-002 loss of cooling)", "audit.html")],
@@ -245,7 +246,7 @@ DEF = {
 
 # Exclusions, each with its class
 WORD = "ordinary English word written in capitals (heading, status word or emphasis)"
-REVL = "drawing revision letter (Rev CU to Rev EI, after D-001's table ends)"
+REVL = "drawing revision letter (Rev CU to Rev EJ, after D-001's table ends)"
 MODEL = "maker's product model code"
 LOCAL = "label local to one page and explained there"
 ROMAN = "Roman numeral (Artemis II, BIOS phase III)"
