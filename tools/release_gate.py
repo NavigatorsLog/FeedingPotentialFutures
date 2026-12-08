@@ -3,7 +3,7 @@
 Writes site/release.json from the built site, the drawing package PDF, the research catalog and the drawing
 manifests, then checks that every page agrees with it. Returns a list of failures; fpf.py refuses to finish
 (exit 1) if the list is not empty, so a mismatched site is never copied to the repo.
-AI safety gate not passed; human review required (DR-25).
+AI safety gate not yet passed; human review required (DR-25).
 """
 import glob, hashlib, html, json, os, re, sys, datetime
 from pypdf import PdfReader
@@ -62,6 +62,10 @@ def _hold_refs(rev, data_json):
                         out.append(f"drawings_explained {sid}: HOLD {n} is not labelled on {sid} or on a sheet the text names")
     return out
 
+def card_titles(name, raw):
+    """E-304 T1: every sheet card (data-title="D-nnn ...") has a non-empty title. The Rev EE deploy check found an untitled D-006 card the gate had let through."""
+    return [f"T1: {name}: sheet card {sid} has no title" for sid, title in re.findall(r'data-title="(D-\d{3})\s*([^"]*)"', raw) if not title.strip()]
+
 def build_and_check(site):
     fails = []
     pk = sorted(glob.glob(os.path.join(site, "files", "Mars_to_Table_Drawing_Package_*.pdf")))
@@ -87,7 +91,7 @@ def build_and_check(site):
         "experiment_records": len(ex),
         "experiment_counting_rule": f"one per catalog row, {ex[0]} to {ex[-1]}; numbers skipped: {gaps or 'none'}; corrected and withdrawn results stay in the count",
         "holds": holds,
-        "safety_status": "AI safety gate not passed; human review required (DR-25)",
+        "safety_status": "AI safety gate not yet passed; human review required (DR-25)",
         "approval": "not approved; concept, not for construction (DR-25: human review required before any use; reference corrected in E-223)",
     }
     import release_docs as RD   # E-295 (OI-274, Q-1225): every included document listed (D1) and reachable (D2)
@@ -119,6 +123,7 @@ def build_and_check(site):
         for m in re.findall(r'href="files/(Mars_to_Table_Drawing_Package_[^"]+\.pdf)"', raw):
             if m != man["package_pdf"]: fails.append(f"{name}: links {m}, not {man['package_pdf']}")
         if re.search(r"current Rev [A-Z]{1,2} \(superseded\)", t): fails.append(f"{name}: confusing 'current Rev .. (superseded)' wording")
+        fails += card_titles(name, raw)   # E-304 T1
     home, _ = _text(os.path.join(site, "index.html"))
     if not re.search(rf"\b{len(ex)}\b numbered experiments", home): fails.append("index.html: experiment count does not match the catalog")
     if holds:

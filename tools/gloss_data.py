@@ -1,4 +1,4 @@
-# Glossary data for OI-332. Claude [CL], 2026-12-05. AI safety gate not passed; human review required (DR-25).
+# Glossary data for OI-332. Claude [CL], 2026-12-05. AI safety gate not yet passed; human review required (DR-25).
 # DEF: token -> list of (meaning, source). Source "D-001" means D-001 Rev EA abbreviation table (draw_ea.py ABBR).
 # "std" means a standard name used outside this project. "[CL inferred]" marks an expansion Claude inferred
 # because the cited source gives only the letters.
@@ -6,9 +6,10 @@
 PREFIX = {  # identifier prefixes: meaning, where the records live
  "E":   [("Experiment record", "catalog Experiments table; reports/E-nnn.html"), ("electrical service code inside equipment tags (E-HAB-01)", "D-001")],
  "Q":   [("Question in the question ledger", "assets/data/questions.json; quality.html")],
- "D":   [("Drawing sheet in the drawing package", "drawings.html; Mars_to_Table_Drawing_Package_Inc2_RevEA.pdf")],
+ "D":   [("Drawing sheet in the drawing package", "drawings.html; Mars_to_Table_Drawing_Package_Inc2_RevEB.pdf")],
  "DR":  [("Decision record", "assets/data/decisions.json")],
  "OI":  [("Open item", "catalog OpenItems table")],
+ "XO":  [("Crossover tunnel between neighbouring vessels (XO-01 to XO-03)", "D-400")],
  "TP":  [("Test procedure for the Earth twin", "Earth twin test procedures v1 to v7; reports/TP-V5.html, TP-V7.html")],
  "R":   [("External review round and its register (R-01 to R-05)", "reports/R-01.html to R-05.html")],
  "C":   [("Claim", "catalog Claims table"), ("controller function inside equipment tags", "D-001")],
@@ -27,7 +28,14 @@ PREFIX = {  # identifier prefixes: meaning, where the records live
  "MDP": [("Main distribution panel", "D-001")],
  "EM":  [("Emergency (TCS-EM loop; emergency radiator)", "D-001")],
  "SIS": [("Safety instrumented system (safety layer)", "D-001")],
- "EB":  [("Battery bay (EB-01, EB-02)", "E-160")],
+ "FMEA": [("Failure modes and effects analysis: a structured list of how each part can fail and what follows", "OI-376")],
+ "OCR": [("Optical character recognition: reading typed text out of page images", "R-10")],
+ "EB":  [("Battery bay (EB-01, EB-02)", "E-160"), ("drawing revision EB (superseded by EC, 2026-12-05)", "drawings.html")],
+ "EC":  [("drawing revision EC (superseded by ED, 2026-12-05)", "drawings.html")],
+ "ED":  [("drawing revision ED (superseded by EE, 2026-12-05)", "drawings.html")],
+ "EE":  [("drawing revision EE (superseded by EF, 2026-12-05)", "drawings.html")],
+ "EF":  [("drawing revision EF (superseded by EG, 2026-12-05)", "drawings.html")],
+ "EG":  [("drawing revision EG (current, E-306)", "drawings.html")],
  "MS":  [("Scenario ID in the CG-EVAL1 review checklist (MS-001 complete agricultural shutdown)", "questions.json; R05_external_question_bank_v1.json"), ("magnetic separator", "D-001")],
  "SW":  [("Scenario ID in the CG-EVAL1 review checklist (software and data cases)", "questions.json")],
  "REL": [("Scenario ID in the general audit list (reliability cases, REL-002 loss of cooling)", "audit.html")],
@@ -45,7 +53,7 @@ PREFIX = {  # identifier prefixes: meaning, where the records live
  "DS":  [("Drawing standard (DS-001)", "D-001; E-058")],
  "LB":  [("Concept-art image ID (AI-generated, marked not a photograph)", "moon.html, earth.html, mars.html")],
  "MO":  [("Concept-art image ID for the Moon page", "moon.html")],
- "EA":  [("Concept-art image ID for the Earth page (EA-01)", "catalog Experiments, image review row"), ("drawing revision EA (current)", "drawings.html")],
+ "EA":  [("Concept-art image ID for the Earth page (EA-01)", "catalog Experiments, image review row"), ("drawing revision EA (superseded by EB, 2026-12-05)", "drawings.html")],
  "ECR": [("Labels from an external AI reviewer's own files, not project records", "R-05")],
  "GEM": [("External reviewer file label (GEM-50-68, Gemini iterations 50 to 68)", "R-05")],
  "HFE": [("Hydrofluoroether coolant (HFE-7200)", "D-001")],
@@ -73,6 +81,9 @@ PREFIX = {  # identifier prefixes: meaning, where the records live
  "SB":  [("USDA publication number (SB-346)", "SRC-125")],
  "MVR": [("Master validation register report page (MVR-1 v1; MVR-2 spot-check and v2)", "reports/MVR-1.html, MVR-2.html")],
  "ZQXV":[("not a record prefix: the fake token planted by E-293's control, named in its report", "E-293")],
+ "SC":[("side check numbered in a review register (SC-1 in R-07)", "reports/R-07.html")],
+ "SCOPE":[("scope statement report page (SCOPE-1: what the food system covers and what it does not, E-304)", "reports/SCOPE-1.html")],
+ "S":  [("not a record prefix here: S-95 is quoted from the DeepSeek audit and is not in this design", "reports/R-07.html")],
 }
 
 DEF = {
@@ -230,7 +241,7 @@ DEF = {
 
 # Exclusions, each with its class
 WORD = "ordinary English word written in capitals (heading, status word or emphasis)"
-REVL = "drawing revision letter (Rev CU to Rev EA, after D-001's table ends)"
+REVL = "drawing revision letter (Rev CU to Rev EG, after D-001's table ends)"
 MODEL = "maker's product model code"
 LOCAL = "label local to one page and explained there"
 ROMAN = "Roman numeral (Artemis II, BIOS phase III)"
@@ -243,5 +254,12 @@ for w in """PASS FAIL HOLD PARTIAL CONCEPT PROJECT MATCH MISSING PARTLY HOW WRON
 for r in "CU CX CZ DA DB DD DE DF DG DI DJ DL DM DP DQ DT DY DZ".split(): EXCL[r]=REVL
 for m in "EXC10EL ELGD PAW SB3 NW40NDC EZA11K SPYDR ST".split(): EXCL[m]=MODEL
 for l in "SP1 SP2 SP3 WP1 WP2 WP3 WP4 WP5 WP7 G1G2 ZQXV".split(): EXCL[l]=LOCAL  # ZQXV: E-293 planted test token, named in its report (added E-294)
+AUDIT = "quoted from an outside AI audit (R-07); not a tag or term in this design"
+for q in "UPPA BCR HTC WC WB HOL H2O".split(): EXCL[q]=AUDIT  # added R-07
 for n in "II III IV".split(): EXCL[n]=ROMAN
+STEAM = "steam-table method name: IAPWS-IF97 is the international standard for water properties (used in E-306)"
+for t in "IAPWS IF97".split(): EXCL[t]=STEAM  # added E-306
+FILES = "repository file name: LICENSE holds the Apache-2.0 code licence and NOTICE the copyright notice (DR-97, E-308)"
+for t in "LICENSE NOTICE".split(): EXCL[t]=FILES  # added E-308
+
 for a in "LW".split(): EXCL[a]=AUTH

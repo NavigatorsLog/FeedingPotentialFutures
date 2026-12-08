@@ -1,5 +1,5 @@
 """E-131 and E-132 pages: Adopt it (partner variants) and Robot harvest. [CL] marks Claude choices.
-AI safety gate not passed; human review required (DR-25)."""
+AI safety gate not yet passed; human review required (DR-25)."""
 import json, os
 from build import shell, E, ROOT
 R131 = json.load(open("/home/claude/m2t_research/E131/results_E131.json"))
@@ -65,7 +65,7 @@ def page_adopt():
 <div class="facet" style="margin-top:14px"><p class="alu"><b>What is on offer today, and its status</b> (added 2026-12-03 after an outside review). This is an invitation to work on the next steps together, independent review, testing and development, not an offer of a proven habitat.</p>
 <div class="tbl"><table><thead><tr><th>Part of the offer</th><th>Status</th></tr></thead><tbody>
 <tr><td>Concept architecture</td><td>Documented</td></tr>
-<tr><td>Engineering drawings (52 sheets)</td><td>Documented, preliminary; concept, not for construction</td></tr>
+<tr><td>Engineering drawings ({len([f for f in os.listdir(os.path.join(ROOT, "site", "drawings")) if f.endswith(".pdf")])} sheets)</td><td>Documented, preliminary; concept, not for construction</td></tr>
 <tr><td>Experiment and calculation record</td><td>Documented; every result is a desk result</td></tr>
 <tr><td>Operating and test procedures</td><td>Written; none has been run</td></tr>
 <tr><td>Physical prototype</td><td>None built</td></tr>

@@ -2,10 +2,10 @@
 // Colours, the ground and camera views are for viewing only [CL]; status labels say what each placement rests on.
 import * as THREE from "three";
 import { OrbitControls } from "./vendor/OrbitControls.js";
-const SITE = new URLSearchParams(location.search).get("site") === "earth" ? "earth" : "mars";
+const SITE = ["earth", "moon"].includes(new URLSearchParams(location.search).get("site")) ? new URLSearchParams(location.search).get("site") : "mars";
 const D = (await import(`./data/structures_${SITE}.js`)).default;
-if (D.title) { document.querySelector("header h1").textContent = "Walkthrough: " + D.title; document.title = "Walkthrough: " + D.title + (SITE === "earth" ? " (D-402, D-407 to D-409)" : " (D-400, D-403)"); }
-if (D.intro) document.getElementById("intro").innerHTML = D.intro.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])) + ' Every object comes from a reviewed record of the drawings; click one to see the record and how sure it is. How this was built: <a href="../reports/E-325.html">E-325</a>, <a href="../reports/E-326.html">E-326</a>. Data: <a href="data/structures_earth.json">structures_earth.json</a>. Uses three.js (<a href="vendor/three-LICENSE.txt">MIT licence</a>).';
+if (D.title) { document.querySelector("header h1").textContent = "Walkthrough: " + D.title; document.title = "Walkthrough: " + D.title + ({ earth: " (D-402, D-407 to D-409)", moon: " (D-401, D-406)" }[SITE] || " (D-400, D-403)"); }
+if (D.intro) document.getElementById("intro").innerHTML = D.intro.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])) + ' Every object comes from a reviewed record of the drawings; click one to see the record and how sure it is. How this was built: ' + (D.reports || ["E-325", "E-326"]).map(r => `<a href="../reports/${r}.html">${r}</a>`).join(", ") + `. Data: <a href="data/${D.data || "structures_earth.json"}">${D.data || "structures_earth.json"}</a>.` + ' Uses three.js (<a href="vendor/three-LICENSE.txt">MIT licence</a>).';
 for (const a of document.querySelectorAll("#sites a")) a.setAttribute("aria-current", a.dataset.s === SITE ? "page" : "false");
 if (D.inside_label) document.getElementById("vInside").textContent = D.inside_label;
 

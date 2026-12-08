@@ -4586,6 +4586,62 @@
    },
    "carried_from": "2026-12-06-RevEG-E-313",
    "carried_on": "2026-12-08"
+  },
+  {
+   "qid": "Q-2171",
+   "answer": "No",
+   "basis": "When the hash of cited evidence changes, dependent answers go STALE (rule L7) and lose their passing status. Since E-248 that covers every cited record ID, including drawing sheets, holds, hazard groups, public claims and occupancy holds (379 IDs that carried a placeholder before). Files under site/ cited by path, and the ledger README, are still never hashed, so a superseded result in one of them does not invalidate what depends on it. [Fix changed from OI-318 to OI-384 after the E-311 pointer sweep (both blind reviewers: does not fit) (reviewers did not agree on the better item; chosen by Claude [CL]).]",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py",
+    "question-ledger/tools/build_evidence_index.py",
+    "OI-318",
+    "evidence/E248/prereg_E248.md"
+   ],
+   "facts": [],
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-384",
+   "release": "2026-12-08-RevEG-E-328",
+   "answered_by": "Claude (answering)",
+   "date": "2026-12-06",
+   "evidence_hashes": {
+    "question-ledger/tools/check_ledger.py": "2f157df9cf8bcf29",
+    "question-ledger/tools/build_evidence_index.py": "ca684af3993e8b14",
+    "OI-318": "591ad87c45d324c3",
+    "evidence/E248/prereg_E248.md": "1184bdfbefa3c2eb"
+   },
+   "fact_values": {},
+   "review_voided": {
+    "date": "2026-12-06",
+    "why": "answer or its pinned evidence changed after review",
+    "old_review": {
+     "reviewer": "Automated blind review, two models (opus + sonnet)",
+     "verdict": "agree",
+     "reason": "check_ledger.py skips living_prefixes (site/, README) for STALE, and E-248's prereg pins site/ files to the release while hashing records. OI-384 hashes those files. | check_ledger.py and config.json skip site/ files in staleness hashing, as the basis says; OI-384 hashes site/ files and the README.",
+     "date": "2026-12-06",
+     "packet": "P187",
+     "models": [
+      "opus",
+      "sonnet"
+     ],
+     "answer_hash": "013cdd7aa382e81d"
+    }
+   },
+   "review": {
+    "reviewer": "Automated blind review, two models (opus + sonnet)",
+    "verdict": "agree",
+    "reason": "A superseded catalog/decision record changes its row hash and makes citing answers STALE, but living-prefix files (site/, README) are skipped by L7; OI-384 targets that remaining gap. | Record IDs are hashed (E-248) so dependents go STALE, but site/ files and README are pinned by living_prefixes; OI-384 targets exactly that hash coverage.",
+    "date": "2026-12-06",
+    "packet": "P191",
+    "models": [
+     "opus",
+     "sonnet"
+    ],
+    "answer_hash": "2ec0b6fdf1d40c5d"
+   },
+   "carried_from": "2026-12-06-RevEG-E-313",
+   "carried_on": "2026-12-08"
   }
  ]
 }

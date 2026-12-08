@@ -46,12 +46,20 @@ def page_sitemap():
     if sheets: sec.append(f'<h2>Every drawing sheet ({len(sheets)}, Rev {E(B.BASE["revision"])})</h2><p class="alu">Each opens on the drawings page. The full package is one PDF in the files list below.</p><ul class="alu smap cols">{"".join(sheets)}</ul>')
     reps = json.load(open(os.path.join(S, "assets/data/reports.json")))
     rl = "".join(f'<li><a href="reports/{E(r["id"])}.html">{E(r["id"])}</a> {E(re.sub(r"^" + re.escape(r["id"]) + r"[:. ]*", "", r["title"]).strip())}</li>' for r in reps)
-    sec.append(f'<h2>Every report ({len(reps)})</h2><p class="alu">Experiment reports (E-), decision records (DR-), review registers (R-), test procedure versions (TP-V) and registers, each as kept.</p><ul class="alu smap cols">{rl}</ul>')
+    # E-295 (OI-274, Q-1225): report pages not in reports.json (decision records, registers, test procedure versions) were linked nowhere
+    known = {r["id"] for r in reps}; other = []
+    for f in sorted(glob.glob(os.path.join(S, "reports", "*.html"))):
+        n = os.path.basename(f)[:-5]
+        if n in known: continue
+        ti = re.search(r"<title>(.*?)</title>", open(f, encoding="utf-8").read(), re.S)
+        other.append(f'<li><a href="reports/{E(n)}.html">{E(n)}</a> {E(html.unescape(ti.group(1)).strip() if ti else "")}</li>')
+    sec.append(f'<h2>Every report ({len(reps)})</h2><p class="alu"><s>Experiment reports (E-), decision records (DR-), review registers (R-), test procedure versions (TP-V) and registers, each as kept.</s> Experiment reports (E-), each as kept; the other report pages are listed in the next section (E-295).</p><ul class="alu smap cols">{rl}</ul>')
+    if other: sec.append(f'<h2>Other reports and registers ({len(other)})</h2><p class="alu">Decision records, review registers, test procedure versions and safety packets kept as report pages.</p><ul class="alu smap cols">{"".join(other)}</ul>')
     fl = []
     for f in sorted(glob.glob(os.path.join(S, "files", "*"))):
         if os.path.isdir(f): continue
         fl.append(f'<li><a href="files/{E(os.path.basename(f))}">{E(os.path.basename(f))}</a> <span class="mute">({size(f)})</span></li>')
-    sec.append(f'<h2>Files to download ({len(fl)})</h2><ul class="alu smap">{"".join(fl)}</ul><p class="alu">Superseded files are kept in <a href="files/superseded/">files/superseded</a>, never deleted.</p>')
+    sec.append(f'<h2>Files to download ({len(fl)})</h2><ul class="alu smap">{"".join(fl)}</ul><p class="alu">Superseded files are kept in <a href="files/superseded/index.html">files/superseded</a> (every superseded file listed there), never deleted.</p>')
     dl = []
     for f in sorted(glob.glob(os.path.join(S, "assets", "data", "*.json"))):
         dl.append(f'<li><a href="assets/data/{E(os.path.basename(f))}">{E(os.path.basename(f))}</a> <span class="mute">({size(f)})</span></li>')

@@ -2,7 +2,7 @@
 """E-130: Feeding Potential Futures site. Story-first rebuild requested by Christopher (2026-11-26 17:32):
 clear purpose, the Moon, Mars and Earth clearly separated, drawings explained, restaurant menus per location,
 open problems shown plainly. Reuses helpers and the Safety, Library, Questions and report pages from build.py.
-[CL] marks Claude-originated choices. AI safety gate not passed; human review required."""
+[CL] marks Claude-originated choices. AI safety gate not yet passed; human review required."""
 import json, os, glob
 import build as B
 import qc_page as QC
@@ -41,7 +41,7 @@ STATUS = {"work": ("Being worked", "warm"), "draw": ("Known, not yet drawn", "ic
 OPEN = {
  "shared": [
   ("none", "Fire and materials at 36% oxygen", "Materials behave differently in oxygen-rich air at 56.5 kPa, and no public test data exist at this condition. The tests are written (D-611); the answer is unknown until they run.", "D-611, OH-01"),
-  ("people", "Human safety review", "Every review so far was done by AI, and the AI safety gate was not passed. A human safety engineer, a flight surgeon and fire specialists must review the design.", "DR-25"),
+  ("people", "Human safety review", "Every review so far was done by AI, and the AI safety gate has not yet been passed. A human safety engineer, a flight surgeon and fire specialists must review the design.", "DR-25"),
   ("work", "Harvest robots for the staple crops", "A plants-to-machine harvest cell is now drawn for every growth room (D-410) with a full parts list, wiring, safety stops and routine (D-411 to D-414), and screened (E-132, E-133): trays come to a fixed robot, so it never searches crowded rows. Robots that pick inside rows still succeed only about 6 times in 10 at best, and no harvest robot has flown. Reliability stays unproven until the Earth bench test runs.", "D-410 to D-414, E-132, E-133, DV-196"),
   ("work", "Tray elevators for the upper tier", "Each room's crown holds a second rack level (DR-46). The elevators that bring those trays down still need their mass, power, reliability and tray cycle.", "OI-110"),
   ("done", "Time to leave a holed room and its corridor", "Recomputed: with the hatch valve open against a 100 mm hole, the corridor reaches the oxygen limit in about 3.8 minutes (was about 5, for the old larger rooms).", "E-134, D-400"),
@@ -73,18 +73,36 @@ def open_list(keys):
             rows.append(f'<li class="op"><span class="chip {cls}">{lab}</span><h4>{E(t)}</h4><p>{E(d)}</p>{chips(ref) if ref else ""}</li>')
     return f'<ul class="oplist">{"".join(rows)}</ul>'
 
+WT3D = {   # 2026-12-08 (Christopher): make the walkthroughs easy to find from the drawings
+    "D-300": ("walkthrough/?m=1", "Explore this sheet's water loops in 3D"), "D-310": ("walkthrough/?m=2", "Explore this sheet's air loop in 3D"),
+    "D-320": ("walkthrough/?m=2", "Explore this sheet's coolant loop in 3D"), "D-400": ("walkthrough/structures.html", "Walk round the Mars base in 3D"),
+    "D-403": ("walkthrough/structures.html", "Walk round the Mars site in 3D"), "D-402": ("walkthrough/structures.html?site=earth", "Walk round the Earth twin in 3D"),
+    "D-407": ("walkthrough/structures.html?site=earth", "See the vacuum chamber in 3D"), "D-408": ("walkthrough/structures.html?site=earth", "See the crew lock in 3D"),
+    "D-409": ("walkthrough/structures.html?site=earth", "See the Earth twin's cooling plant in 3D"),
+    "D-401": ("walkthrough/structures.html?site=moon", "Walk round the Moon base in 3D"), "D-406": ("walkthrough/structures.html?site=moon", "See the Moon dust lock in 3D")}
+WT_BLOCK = """<div class="facet" id="walkthroughs"><span class="kicker">EXPLORE IN 3D</span><h2 style="margin-top:4px">Walk through the drawings</h2>
+<p class="alu">Every object in these 3D views comes from a reviewed record of the sheets below, and says how sure it is: printed on the drawing, only drawn, an illustrative position, or not yet decided. Parts of a habitat that someone else designs are empty labelled boxes.</p>
+<div class="grid g2">
+<a class="facet plan" href="walkthrough/structures.html"><h3>The Mars base</h3><p class="alu">Growth rooms, commons, spine, Lookout, and the reactors, pad and radiators outside (D-400, D-403).</p></a>
+<a class="facet plan" href="walkthrough/structures.html?site=earth"><h3>The Earth twin</h3><p class="alu">The normal-air rooms in their building and the true-pressure room in its steel vacuum chamber (D-402, D-407 to D-409).</p></a>
+<a class="facet plan" href="walkthrough/structures.html?site=moon"><h3>The Moon base</h3><p class="alu">The same vessels under regolith, the Lookout toward Earth, the dust lock, and the reactors and pad outside (D-401, D-406).</p></a>
+<a class="facet plan" href="walkthrough/?m=1"><h3>Inside a growth room: water</h3><p class="alu">Water, nutrient and condensate loops, part by part and pipe by pipe (D-300).</p></a>
+<a class="facet plan" href="walkthrough/?m=2"><h3>Inside a growth room: air and heat</h3><p class="alu">Air loop, coil coolant and CO2 supply (D-310, D-320).</p></a>
+</div><p class="alu" style="font-size:13px">Design only, reviewed by AI, not by a human; nothing is built or measured (DR-25).</p></div>"""
+
 def sheet_card(sid, full=True):
     d = SHEETS[sid]
     f = glob.glob(os.path.join(S, "drawings", f"{sid}_*_full.webp"))[0]; b = os.path.basename(f); stem = b[:-len("_full.webp")]
     where = " ".join(f'<span class="chip loc-{w}">{ {"moon": "Moon", "mars": "Mars", "earth": "Earth"}[w] }</span>' for w in d["where"])
     head = (f'<a class="sheet" href="drawings/{stem}.pdf" data-full="drawings/{b}" data-pdf="drawings/{stem}.pdf" data-title="{sid} {E(B.SHEET_NOTE.get(sid, ""))}">'
-            f'<img loading="lazy" src="drawings/{stem}_thumb.webp" alt="Sheet {sid}: {E(B.SHEET_NOTE.get(sid, ""))}" width="900" height="582"><div class="cap"><b>{sid} · Rev EA</b>{E(B.SHEET_NOTE.get(sid, ""))}</div></a>')
+            f'<img loading="lazy" src="drawings/{stem}_thumb.webp" alt="Sheet {sid}: {E(B.SHEET_NOTE.get(sid, ""))}" width="900" height="582"><div class="cap"><b>{sid} · Rev {B.BASE["revision"]}</b>{E(B.SHEET_NOTE.get(sid, ""))}</div></a>')
     if not full:
         return f'<div class="dx small" id="{sid}">{head}<p class="alu">{E(d["what"])}</p></div>'
     shows = "".join(f"<li>{E(x)}</li>" for x in d["shows"])
     return (f'<article class="dx" id="{sid}">{head}<div class="dxt"><div>{where}</div><h3>{sid}: {E(B.SHEET_NOTE.get(sid, ""))}</h3>'
             f'<p><b>What it is.</b> {E(d["what"])}</p><p><b>How to read it.</b> {E(d["read"])}</p>'
-            f'<p><b>What it shows.</b></p><ul>{shows}</ul><p class="still"><b>Still open.</b> {E(d["open"])}</p></div></article>')
+            f'<p><b>What it shows.</b></p><ul>{shows}</ul><p class="still"><b>Still open.</b> {E(d["open"])}</p>'
+            + (f'<p><a class="btn ghost" href="{WT3D[sid][0]}">{WT3D[sid][1]}</a></p>' if sid in WT3D else "") + '</div></article>')
 
 VIEWER = '<dialog class="viewer" aria-label="Drawing viewer"><div class="vbar"><span class="ttl"></span><span><a class="btn ghost dl" href="#" download>PDF</a> <button class="close" type="button">Close</button></span></div><div class="pane"><img alt=""></div></dialog>'
 
@@ -112,7 +130,19 @@ def page_home():
 <div class="facet"><div class="stat"><s>340</s> 355 m&sup2;<small>of growing area in four rooms, about half the crew's calories</small></div></div>
 <div class="facet"><div class="stat">{B.BASE["experiments"]}<small>numbered experiments behind the numbers, each reported pass or fail. Counting: one per catalog row, {B.CAT["Experiments"]["rows"][0][0]} to {B.CAT["Experiments"]["rows"][-1][0]}, no number skipped or reused; corrected and withdrawn results stay in the count</small></div></div>
 </div>
-<p class="alu" style="margin-top:20px">Everything is open and free to use with credit: no patents (DR-08, DR-13). The design is a concept, not for construction, and every review so far was done by AI; people must review it before any use (<a href="safety.html">safety and status</a>).</p></div></section>
+<p class="alu" style="margin-top:20px">Everything is open and free to use with credit: no patents (DR-08, DR-13). Drawings, data and full history are also in the <a href="https://github.com/NavigatorsLog/FeedingPotentialFutures">public repository</a>. Licence: documents and drawings under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> (DR-97). The whole record is archived on Zenodo: <a href="https://doi.org/10.5281/zenodo.24902672">doi.org/10.5281/zenodo.24902672</a> (all versions; first archived release 2026-12-06-RevEG-E-312). The design is a concept, not for construction, and every review so far was done by AI; people must review it before any use (<a href="safety.html">safety and status</a>).</p></div></section>
+
+<section id="start" class="band"><div class="wrap">
+<span class="kicker">WHERE TO START · BY WHO YOU ARE</span><h2>Help <em>prove</em> it</h2>
+<p class="lede">The design is on paper. What it needs next is people to check it and tests to measure it (R-08, E-307). Pick the door that fits you.</p>
+<div class="grid">
+<div class="facet"><b>If you are a reviewer</b> (engineering, fire, life support, food safety): start with <a href="safety.html">Safety and status</a>, the <a href="claims.html">claims and evidence</a> and the <a href="ledger.html">question ledger</a>. Every finding you send is logged, answered and kept, including the ones that prove us wrong.</div>
+<div class="facet"><b>If you are a researcher</b> with a lab: the <a href="reports/E-307.html">staged test plan</a> names six tests that need no Earth twin, and the <a href="reports/TP-V7.html">written test procedures</a> give each one's method and pass rule.</div>
+<div class="facet"><b>If you are a sponsor</b>: stage 1 of the <a href="reports/E-307.html">staged test plan</a> is outside-lab work; <a href="readiness.html">readiness</a> shows what is measured and what is not.</div>
+<div class="facet"><b>If you want to adopt it</b>: <a href="adopt.html">Adopt it</a> shows how it fits other landers and habitats; the <a href="drawings.html">drawings</a> and the full package are free to use with credit (DR-97).</div>
+</div>
+<p style="margin-top:14px">Get in touch (DR-98): open an issue on the <a href="https://github.com/NavigatorsLog/FeedingPotentialFutures/issues">public repository</a>, or see <a href="https://chnavigator.netlify.app/">Christopher's site</a>. <b>AI safety gate not yet passed; human review required.</b></p>
+</div></section>
 
 <section class="band"><div class="wrap">
 <span class="kicker">THREE PLACES · ONE FOOD SYSTEM</span><h2>Choose where you <em>wake up</em></h2>
@@ -208,7 +238,7 @@ LOC = {
           "Outside, a dust storm has been building for a week. It does not matter to the crops: they live under half a metre of regolith on their own lights, and if the power ever failed completely a burner outside each room, running on stored methane and oxygen, would keep them above freezing for a hundred hours.",
           "At 18:30 all fifteen of you sit down to shepherd's pie. Earth is the evening star, low in the west. Somebody asks what is for breakfast. Sweet potato porridge. Somebody groans. Somebody else says they grew the sweet potatoes, so be nice."],
    photos=["LB-02", "LB-03", "LB-09", "LB-04"],
-   design=[("Atmosphere", "56.5 kPa at 34% oxygen: the same oxygen pressure a person breathes at sea level, at a lower total pressure that eases suits and structure (DR-20)."),
+   design=[("Atmosphere", "56.5 kPa at 34% oxygen: <s>the same oxygen pressure a person breathes at sea level</s> NASA's proposed exploration atmosphere (8.2 psia, 34%), at a lower total pressure that eases suits and structure (DR-20). Each breath carries about 128 mmHg of oxygen against about 149 at sea level, a mild hypoxia the crew adapts to; corrected after outside review R-09."),
            ("The rooms", "Four 7.7 m pressure vessels, <s>13.5 m</s> 13.7 m long (DR-88), with six rack rows and an upper tier in the crown (DR-46); <s>340 m2</s> 355 m2 of growing area (P10, DR-87)."),
            ("Water", Raw("The crops transpire about 2,340 kg of water a day; <s>each room recovers 98% as condensate</s> each room is planned to recover 98% as condensate (a planning value until test TP-16) and reuses it in its own nutrient tank (D-300, D-301, DR-71). Corrected by E-212.")),
            ("Heat with no power", "Methane and oxygen burners outside each room hold the crops above 10 degC for 100 hours of repair time, by design calculation, not yet tested (DR-18, DR-19)."),
@@ -229,7 +259,7 @@ LOC = {
            ("Community version", "One room of fresh produce gives about 131 people a portion a day for remote northern towns (E-096, worked on the earlier room geometry; rerun open, OI-261).")],
    sheets=["D-202", "D-402", "D-407", "D-408", "D-409", "D-405"], open="earth", menu="menu-earth.html", venue="The Proving Kitchen"),
 }
-SHARED = ["D-001", "D-002", "D-003", "D-004", "D-005", "D-100", "D-200", "D-205", "D-206", "D-207", "D-210", "D-300", "D-301", "D-302", "D-310", "D-311", "D-320", "D-321", "D-330", "D-331", "D-340", "D-400", "D-500", "D-501", "D-510", "D-511", "D-512", "D-600", "D-610", "D-611", "D-612", "D-620", "D-700", "D-410", "D-411", "D-412", "D-413", "D-414", "D-800"]
+SHARED = ["D-001", "D-002", "D-003", "D-004", "D-005", "D-006", "D-100", "D-200", "D-205", "D-206", "D-207", "D-210", "D-300", "D-301", "D-302", "D-310", "D-311", "D-320", "D-321", "D-330", "D-331", "D-340", "D-400", "D-500", "D-501", "D-510", "D-511", "D-512", "D-600", "D-610", "D-611", "D-612", "D-620", "D-700", "D-410", "D-411", "D-412", "D-413", "D-414", "D-800"]
 
 def page_loc(key):
     L = LOC[key]
@@ -251,7 +281,7 @@ def page_loc(key):
 <p class="alu">These are the sheets that matter most for {E(L["name"])}. The sheets below them are shared by all three bases, because inside, the bases are the same. Click any sheet to open it full size.</p>
 {own}
 <h3 style="margin-top:36px">Shared by all three bases</h3><div class="grid g3 dxs">{shared}</div>
-<p><a class="btn ghost" href="drawings.html">Every sheet with its full explanation</a> <a class="btn ghost" href="files/Mars_to_Table_Drawing_Package_Inc2_RevEA.pdf" download>Download the package (PDF)</a></p></div></section>
+<p>{('<a class="btn" href="walkthrough/structures.html' + {"earth.html": "?site=earth", "moon.html": "?site=moon"}.get(L["slug"], "") + '">Walk round this base in 3D</a> ')}<a class="btn ghost" href="drawings.html">Every sheet with its full explanation</a> <a class="btn ghost" href="files/Mars_to_Table_Drawing_Package_Inc2_RevEG.pdf" download>Download the package (PDF)</a></p></div></section>
 <section class="band"><div class="wrap grid g2"><div><span class="kicker">THE MENU</span><h2>{E(L["venue"])}</h2><p class="alu">The same nutrition-checked 14-sol menu as the other two bases, served the way {E(L["name"])} would serve it.</p><p><a class="btn" href="{L["menu"]}">See the menu</a></p></div>
 <div><a href="{L["menu"]}">{photo("LB-05", cls="art photo")}</a></div></div></section>
 <section class="band" id="open"><div class="wrap"><span class="kicker">OPEN PROBLEMS</span><h2>What is not solved <em>yet</em></h2>
@@ -274,7 +304,7 @@ def page_drawings():
     body = f'''<section class="band"><div class="wrap narrow"><span class="kicker">DRAWINGS · REV {B.BASE["revision"]}</span><h1 style="font-size:clamp(42px,6vw,76px)">Every sheet, <em>explained</em>.</h1>
 <p class="lede">{B.BASE["sheets"]} engineering sheets: what each one is, how to read it, what it shows and what is still open on it. Sheets tagged Moon, Mars or Earth apply there; most apply to all three, because inside, the bases are the same.</p>
 <div class="facet"><p class="alu"><b>New to engineering drawings?</b> Start with D-100 (the whole system on one page), then D-400 (the building), then the sheet for your base: D-401 Moon, D-402 Earth. P&amp;ID means piping and instrument diagram: a map of pipes, pumps, valves and sensors, not a floor plan. A red HOLD means a value not yet decided; D-003 lists them all.</p></div>
-<p><a class="btn" href="files/Mars_to_Table_Drawing_Package_Inc2_RevEA.pdf" download>Download the full package (PDF)</a></p></div></section>
+<p><a class="btn" href="files/Mars_to_Table_Drawing_Package_Inc2_RevEG.pdf" download>Download the full package (PDF)</a> <a class="btn ghost" href="#walkthroughs">Explore in 3D</a></p>{WT_BLOCK}</div></section>
 <section class="band" style="padding-top:0"><div class="wrap">{"".join(groups)}</div></section>{VIEWER}'''
     return shell("drawings.html", "Drawings", "All 29 engineering drawings of the Feeding Potential Futures food system, each explained in plain language.", body)
 
@@ -332,11 +362,13 @@ if __name__ == "__main__":
     for k, v in REDIRECTS.items():
         open(os.path.join(S, k), "w", encoding="utf-8").write(redirect(v))
     n = B.reports()
+    import superseded_page as SUP; open(os.path.join(S, "files", "superseded", "index.html"), "w", encoding="utf-8").write(SUP.page_superseded())   # 2026-12-05: E-295
     import glossary_page as GL; open(os.path.join(S, "glossary.html"), "w", encoding="utf-8").write(GL.page_glossary())   # 2026-12-05: OI-332 glossary
     import sitemap_page as SM; open(os.path.join(S, "sitemap.html"), "w", encoding="utf-8").write(SM.page_sitemap())   # 2026-12-03: human site map, built last
     nsm = B.open_to_search(S)  # 2026-12-03: robots.txt, headers and sitemap (whole site indexable)
     print("pages", len(pages), "redirects", len(REDIRECTS), "reports", n, "sitemap", nsm)
     import sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools"))
+    import sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools")); import gate_wording; print("gate wording", gate_wording.run(S))   # 2026-12-05: "not yet passed" (Christopher)
     import release_gate  # R-04: refuse to finish if pages, package and manifest disagree
     _fails = release_gate.build_and_check(S)
     if _fails:

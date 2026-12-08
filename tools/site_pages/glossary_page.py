@@ -7,6 +7,7 @@ import build as B
 E = B.E
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools"))
 import gloss_data as G
+import counting_rules as CR
 D001 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools", "d001_abbr.json")))
 REV = re.compile(r"^revision after ")
 
@@ -30,12 +31,14 @@ def page_glossary():
     revrow = f'<tr data-tok="{E(" ".join(revs))}" data-kind="excluded"><td>drawing revision letters in D-001 (A to CV)</td><td>{E(", ".join(revs))}</td></tr>'
     body = f'''<section class="band"><div class="wrap narrow"><span class="kicker">GLOSSARY · OI-332</span><h1 style="font-size:clamp(40px,5.5vw,68px)">What the letters mean</h1>
 <p class="lede">Every record prefix and abbreviation this site uses, with where it comes from. Where one set of letters has two meanings, both are listed.</p>
-<p class="alu">How it was made. Drawing abbreviations come from the abbreviation table on drawing D-001 (Rev EA). Record prefixes name the table or page where those records live. Other abbreviations are either standard names (marked std) or traced to a project record. [CL inferred] marks an expansion Claude worked out because the cited source gives only the letters. A scan of every page checks this list against the site (tools/check_gloss.py); anything the scan finds that is not here is listed under Not yet traced. Prepared by Claude [CL]; AI safety gate not passed; human review required (DR-25).</p>
+<p class="alu">How it was made. Drawing abbreviations come from the abbreviation table on drawing D-001 (Rev EA). Record prefixes name the table or page where those records live. Other abbreviations are either standard names (marked std) or traced to a project record. [CL inferred] marks an expansion Claude worked out because the cited source gives only the letters. A scan of every page checks this list against the site (tools/check_gloss.py); anything the scan finds that is not here is listed under Not yet traced. Prepared by Claude [CL]; AI safety gate not yet passed; human review required (DR-25).</p>
 <h2>Record and tag prefixes</h2><p class="alu">Written as the letters, a hyphen and a number: E-292, DR-87, Q-0284.</p>
 <table class="t"><thead><tr><th>Prefix</th><th>Meaning (where the records live)</th></tr></thead><tbody>{pre}</tbody></table>
 <h2>Abbreviations</h2><table class="t"><thead><tr><th>Letters</th><th>Meaning (source)</th></tr></thead><tbody>{ab}</tbody></table>
 <h2>Left out on purpose</h2><p class="alu">Capital letters that are not abbreviations.</p>
 <table class="t"><thead><tr><th>Why</th><th>Letters</th></tr></thead><tbody>{exr}{revrow}</tbody></table>
+<h2 id="counts">How counts are made</h2><p class="alu">Every count this site states follows one of these rules (E-297). The release record (release.json) carries the same rules with the values for each release, and a check lists any stated count that differs. {E(CR.DESIGN)}</p>
+<table class="t"><thead><tr><th>Count</th><th>This release</th><th>Rule</th></tr></thead><tbody>{"".join(f"<tr><td>{E(c['count'])}</td><td>{('see release.json' if c['count']=='documents' else format(c['value'], ','))}</td><td>{E(c['rule'])}</td></tr>" if isinstance(c['value'], int) else "" for c in CR.compute(B.S))}</tbody></table>
 <h2>Not yet traced</h2><p class="alu" id="untraced">{E(", ".join(G.UNTRACED)) if getattr(G, "UNTRACED", None) else "None."}</p>
 </div></section>'''
     return B.shell("glossary.html", "Glossary", "Every record prefix and abbreviation on the Feeding Potential Futures site, with where each comes from.", body)

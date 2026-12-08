@@ -11,7 +11,7 @@ CAT = json.load(open(os.path.join(S, "assets/data/catalog.json")))
 MENU = json.load(open(os.path.join(S, "assets/data/menu.json")))
 DEC = json.load(open(os.path.join(S, "assets/data/decisions.json")))
 E = lambda t: html.escape(t).replace("&lt;s&gt;", "<s>").replace("&lt;/s&gt;", "</s><span class=\"sup\"> (superseded)</span>")  # E-122: allow strike-through in text; R-03: say "superseded" in words so text-only readers do not take struck text as current
-LABEL = "AI safety gate not passed; human review required"
+LABEL = "AI safety gate not yet passed; human review required"
 UPDATED = max(r[-1] for r in CAT["Experiments"]["rows"] if isinstance(r[-1], str) and r[-1][:4] == "2026")  # R-03: date follows the latest experiment, not a hand-set value
 # Baseline manifest (2026-11-28, external review R-01 finding: one source of truth for site numbers [CL])
 import glob as _g, re as _re
@@ -25,7 +25,7 @@ BASE = {"revision": _re.search(r"Rev([A-Z]+)\.pdf", _pk[0]).group(1), "sheets": 
 json.dump(BASE, open(os.path.join(S, "assets/data/baseline.json"), "w"), indent=1)
 
 NAV = [("index.html", "Home"), ("why.html", "Why grow food"), ("moon.html", "The Moon"), ("mars.html", "Mars"), ("earth.html", "Earth"), ("menus.html", "Menus"), ("harvest.html", "Robot harvest"),
-       ("drawings.html", "Drawings"), ("adopt.html", "Adopt it"), ("safety.html", "Safety and status"), ("claims.html", "Claims and evidence"), ("quality.html", "Quality control"), ("answers.html", "Questions"), ("library.html", "Library"), ("sitemap.html", "Site map")]
+       ("drawings.html", "Drawings"), ("walkthrough/structures.html", "3D walkthrough"), ("adopt.html", "Adopt it"), ("safety.html", "Safety and status"), ("claims.html", "Claims and evidence"), ("quality.html", "Quality control"), ("answers.html", "Questions"), ("library.html", "Library"), ("sitemap.html", "Site map")]
 
 LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 28,9 28,23 16,30 4,23 4,9" fill="none" stroke="#c9d1da" stroke-width="1.6"/>'
         '<path d="M16,2 V30 M4,9 L28,23 M28,9 L4,23" stroke="#c9d1da" stroke-opacity=".45" stroke-width="1"/><circle cx="16" cy="16" r="4.2" fill="#f3c98f"/></svg>')
@@ -49,7 +49,7 @@ def shell(slug, title, desc, body, extra_head=""):
 </main>
 <footer class="site"><div class="wrap">
 <div><b>Feeding Potential Futures</b><br>A proposed crop and food system for crews of 15 <s>on the Moon and Mars for 500 days, proven first in an Earth twin.</s> <s>for 500 days on the Moon and 500 sols (513.75 days) on Mars</s> for 500 sols (513.75 days) on Mars, the NASA challenge length, and the same 513.75 days on the Moon in three crew shifts (DR-28, DR-90), designed to be tested first in an Earth twin (E-219). Offered for adoption by any space agency, organization or company (DR-08). Begun as the Mars to Table project. Navigator's Log R&amp;D, Fresno, California. Lead: Christopher Blake Head (<a href="https://orcid.org/0009-0004-2308-6051">ORCID</a>).</div>
-<div><b>Status</b><br>Concept, not for construction. Drawings Rev {BASE["revision"]} ({BASE["sheets"]} sheets), {UPDATED}. {LABEL}. Shared openly with credit (DR-08, DR-13); no patents.</div>
+<div><b>Status</b><br>Concept, not for construction. Drawings Rev {BASE["revision"]} ({BASE["sheets"]} sheets), {UPDATED}. {LABEL}. Shared openly with credit (DR-08, DR-13); no patents. Licence: documents and drawings <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> (DR-97).<br><b>Contact</b> (DR-98): <a href="https://github.com/NavigatorsLog/FeedingPotentialFutures/issues">repository issues</a> · <a href="https://chnavigator.netlify.app/">Christopher's site</a></div>
 <div><b>Find anything</b><br><a href="sitemap.html">Site map</a>: every page, drawing sheet, report and file in one list. <a href="glossary.html">Glossary</a>: what every record prefix and abbreviation means.</div>
 <div><b>How to read this site</b><br>[CL] marks a choice that came from Claude, the AI working with Christopher, not from him. Struck-through text was superseded and is kept, never deleted. Maturity runs 1 Asserted, 2 Sourced, 3 Recomputed, 4 Independently re-derived, 5 Stress-tested; <s>only 4 and 5 may be called validated.</s> No level is called validated: that word is kept for a result checked against measured data (E-225, OI-272). Nothing here has been tested on hardware yet: every result is a desk result, analytically addressed and physically unverified.</div>
 </div></footer>
@@ -202,7 +202,7 @@ def page_moon():
 <a class="art" href="drawings.html#D-201"><img loading="lazy" src="drawings/D-201_Moon_power_one_line_thumb.webp" alt="Sheet D-201: Moon power one-line with four fission units, cables and the converter station" width="900" height="582"><div class="cap" style="padding:10px 0"><b>D-201 · Moon power one-line</b><br>Four 100 kW units, their cables and the converter station that feeds the same main bus as Mars, with the dimmed light levels for bad days.</div></a>
 <a class="art" href="drawings.html#D-401"><img loading="lazy" src="drawings/D-401_Moon_site_plan_thumb.webp" alt="Sheet D-401: Moon site plan with the base, Earth-facing Lookout, reactors, radiator, landing pad and CO2 tank" width="900" height="582"><div class="cap" style="padding:10px 0"><b>D-401 · Moon site plan</b><br>The base, the Lookout turned to face Earth, reactors 3.06 km out, the emergency radiator, the landing pad 2 km out and the CO2 tank.</div></a>
 </div>
-<p class="src">Concept drawings, not for construction. AI safety gate not passed; human review required. Holds 77 to 82 mark what is still undecided, including the load-shed set points (HOLD 78).</p></div></section>
+<p class="src">Concept drawings, not for construction. AI safety gate not yet passed; human review required. Holds 77 to 82 mark what is still undecided, including the load-shed set points (HOLD 78).</p></div></section>
 
 <section class="band"><div class="wrap grid g2" style="align-items:start">
 <div>{photo("MO-02")}{photo_note("MO-02")}</div>
@@ -281,7 +281,7 @@ def page_earth():
 <a class="art" href="drawings.html#D-202"><img loading="lazy" src="drawings/D-202_Earth_power_one_line_thumb.webp" alt="Sheet D-202: Earth twin power one-line with utility service, optional solar field and standby generator" width="900" height="582"><div class="cap" style="padding:10px 0"><b>D-202 · Earth twin power one-line</b><br>Utility in, optional solar, standby generator for the survival loads.</div></a>
 <a class="art" href="drawings.html#D-402"><img loading="lazy" src="drawings/D-402_Earth_twin_site_plan_thumb.webp" alt="Sheet D-402: Earth twin site plan with the building, true-pressure chamber, crew lock, vacuum pumps, dry coolers and generator" width="900" height="582"><div class="cap" style="padding:10px 0"><b>D-402 · Earth twin site plan</b><br>The normal-air twin in a building, the true-pressure chamber beside it, dry coolers and generator.</div></a>
 </div>
-<p class="src">Concept drawings, not for construction. AI safety gate not passed; human review required. Holds 83 to 87 mark what is still undecided; the chamber needs a licensed engineer (OI-203).</p></div></section>
+<p class="src">Concept drawings, not for construction. AI safety gate not yet passed; human review required. Holds 83 to 87 mark what is still undecided; the chamber needs a licensed engineer (OI-203).</p></div></section>
 
 <section class="band"><div class="wrap">
 <span class="kicker">THE COMMUNITY UNIT · FRESH FOOD FOR THE NORTH</span><h2>Portions, not <em>calories</em></h2>
@@ -486,7 +486,7 @@ def page_safety():
 <div class="facet"><div class="stat">6<small>occupancy holds: tests or habitat interfaces that must pass before anyone lives here</small></div></div>
 </div></section>
 <section class="band"><div class="wrap grid g2">
-<div><h2>Why the gate was not passed</h2><p class="alu">The stop rule asked whether fresh reviewers had stopped finding new kinds of Catastrophic hazard. They had not: after two rounds at 0.33 new themes per reviewer, the next rounds found 1.33 and 1.67 (C-371). Fixing each round's findings closes them, but each fresh reviewer reaches new ground (C-367). That is the strongest reason a human review is needed.</p>
+<div><h2>Why the gate has not passed yet</h2><p class="alu">The stop rule asked whether fresh reviewers had stopped finding new kinds of Catastrophic hazard. They had not: after two rounds at 0.33 new themes per reviewer, the next rounds found 1.33 and 1.67 (C-371). Fixing each round's findings closes them, but each fresh reviewer reaches new ground (C-367). That is the strongest reason a human review is needed.</p>
 <p class="alu">Known gaps: running out of water and a solar storm each have one engineered safeguard, not two; the fire escape route for spine segment 1 relies on the habitat connector (OH-04).</p>
 <p><a class="btn ghost" href="files/hazard_register_status_rev_AE.csv" download>Download the hazard register (CSV)</a></p>{chips("DR-22, DR-24, DR-25, E-083, C-372")}</div>
 <div><h2>Occupancy holds</h2><div class="tbl"><table><thead><tr><th>Hold</th><th>What must be shown</th><th>Lifted by</th></tr></thead><tbody>{holds}</tbody></table></div></div>
@@ -528,10 +528,10 @@ def page_safety():
 <section class="band"><div class="wrap"><h2>Human review list</h2><p class="alu">The {rc["flag"]} hazard groups to put in front of a human reviewer first, and what the two blinded AI checkers concluded.</p>
 <div class="tbl"><table><thead><tr><th>Group</th><th>Hazard</th><th>AI checkers</th><th>Hold</th></tr></thead><tbody>{rev}</tbody></table></div>
 <p class="src" style="margin-top:12px">"Rejected by both" on G058 means the checkers did not accept that every Catastrophic hazard has two independent engineered safeguards. The drawings say the same thing openly.</p></div></section>'''
-    return shell("safety.html", "Safety status", "Safety status of Feeding Potential Futures: AI safety gate not passed; human review required.", body)
+    return shell("safety.html", "Safety status", "Safety status of Feeding Potential Futures: AI safety gate not yet passed; human review required.", body)
 
 # ---------------------------------------------------------------- drawings
-SHEET_NOTE = {"D-410": "Robotic harvest work cell", "D-411": "Harvest cell parts list", "D-412": "Harvest power and control one-line", "D-413": "Harvest safety and sequence", "D-415": "Mars shared harvest cell and tray carry routes", "D-414": "Harvest cell details", "D-800": "Adoption variants and partner interfaces", "D-001": "Index, notes, abbreviations", "D-002": "Symbols, line types, tags", "D-003": "Holds and open items", "D-004": "Revision history (complete)", "D-005": "Hold register continued and open items",
+SHEET_NOTE = {"D-410": "Robotic harvest work cell", "D-411": "Harvest cell parts list", "D-412": "Harvest power and control one-line", "D-413": "Harvest safety and sequence", "D-415": "Mars shared harvest cell and tray carry routes", "D-414": "Harvest cell details", "D-800": "Adoption variants and partner interfaces", "D-001": "Index, notes, abbreviations", "D-002": "Symbols, line types, tags", "D-003": "Holds and open items", "D-004": "Revision history (complete)", "D-006": "Revision history (continued)", "D-005": "Hold register continued and open items",
               "D-100": "System block diagram", "D-200": "Electrical one-line", "D-201": "Moon power one-line", "D-202": "Earth twin power one-line", "D-203": "Mars power one-line", "D-204": "Power chain and converter station", "D-205": "Feeder, breaker and main bus schedule", "D-206": "Main board and essential bus locations", "D-207": "Protection, fault currents and coordination", "D-210": "Essential buses", "D-300": "Water, nutrient, condensate P&ID",
               "D-301": "Water-side sizes, set points and tank fittings", "D-302": "Nutrient dosing and residue transfer", "D-310": "Air, CO2, O2 and heat P&ID", "D-311": "Growth room air and LED cold plates", "D-320": "Heat rejection P&ID", "D-330": "Emergency heat sink P&ID", "D-331": "Emergency loop outside P&ID", "D-340": "Power-free heater P&ID",
               "D-400": "Pressure vessel arrangement, with the Lookout room", "D-401": "Moon site plan", "D-402": "Earth twin site plan", "D-403": "Mars site plan", "D-405": "Gravity register", "D-406": "Moon dust lock", "D-407": "Earth chamber and saddles", "D-408": "Earth crew lock", "D-409": "Earth cooling", "D-500": "Commons process P&ID", "D-510": "Galley plan and cooking-line elevation", "D-511": "Galley crop-to-plate flow", "D-512": "Galley equipment list and power", "D-600": "Safety functions", "D-610": "Safety requirements",
@@ -553,7 +553,7 @@ def page_drawings():
                      f'<img loading="lazy" src="drawings/{stem}_thumb.webp" alt="Sheet {sid}: {E(title)}" width="900" height="582"><div class="cap"><b>{sid} · Rev AZ</b>{E(title)}</div></a>')
     body = f'''<section class="band"><div class="wrap"><span class="kicker">DRAWINGS · REV AL · 2026-11-25</span><h1 style="font-size:clamp(42px,6vw,76px)">Every sheet, <em>open</em>.</h1>
 <p class="lede">Twenty-two sheets. For Mars: block diagram, electrical one-lines, P&amp;IDs for water, air, heat and the power-free heater, the pressure vessel arrangement, the commons process, safety functions and requirements, the test plan, fire protection, and alarms and egress. For the Moon: the power one-line (D-201) and the site plan at the lunar south pole (D-401). For the Earth twin: the power one-line (D-202) and the Fresno site plan (D-402). Concept drawings, not for construction. {LABEL}.</p>
-<p><a class="btn" href="files/Mars_to_Table_Drawing_Package_Inc2_RevEA.pdf" download>Download the full package (PDF)</a></p></div></section>
+<p><a class="btn" href="files/Mars_to_Table_Drawing_Package_Inc2_RevEG.pdf" download>Download the full package (PDF)</a></p></div></section>
 <section class="band" style="padding-top:0"><div class="wrap"><div class="sheets">{"".join(cards)}</div>
 <p class="src" style="margin-top:18px">Click a sheet to open it; click the drawing to zoom. Each sheet also opens as its own PDF. Holds on the sheets mark undecided items: do not assume them.</p></div></section>
 <dialog class="viewer" aria-label="Drawing viewer"><div class="vbar"><span class="ttl"></span><span><a class="btn ghost dl" href="#" download>PDF</a> <button class="close" type="button">Close</button></span></div><div class="pane"><img alt=""></div></dialog>'''
@@ -575,7 +575,7 @@ QA = [
   ("What atmosphere is it designed for?", "56.5 kPa with 34% oxygen (designed to 36%, screened at 40%), plus a lower-oxygen variant at 66.2 kPa and 28.5%. Escape breathing gas must be oxygen-enriched at cabin pressure.", "DR-20, C-360, REQ-036, C-356"),
   ("What happens if all power is lost?", "Sealed methane and oxygen burners outside each growth room, with millivolt gas valves that need no power, keep crops above 10 °C for about 100 h of repair time. Self-acting freeze valves drain lines. The crew shelter in the habitat.", "DR-18, DR-19, D-340, C-336")]),
  ("Safety", [
-  ("Has it been safety reviewed?", "Only by AI. The AI safety gate was not passed. Two blinded checkers confirm safeguards are drawn for 62 of 63 Catastrophic hazard groups; 15 groups are flagged for human review. Human review of the designs and process is required before any use.", "DR-25, C-372, C-371"),
+  ("Has it been safety reviewed?", "Only by AI. The AI safety gate has not yet been passed. Two blinded checkers confirm safeguards are drawn for 62 of 63 Catastrophic hazard groups; 15 groups are flagged for human review. Human review of the designs and process is required before any use.", "DR-25, C-372, C-371"),
   ("Fire at 34% oxygen?", "No open flame inside the base. Room smoke detection two of three, water mist in every module and spine segment, cooking on qualified appliances, mill inerted with CO2. Material fire behaviour at this oxygen level is an occupancy hold until tested.", "C-358, C-349, OH-01, OH-02, OH-05, D-620"),
   ("Can crew get out?", "<s>Every room has two ways back to the habitat.</s> Every room has two ways back once the habitat builds its second connector (IR-02); until then a fire in the first spine segment leaves C1, G1 and G3 one route (corrected by E-212). With any one spine segment on fire every module has a route within 16 minutes nominal, 30 conservative; 60-minute supplied-gas sets last about 54 minutes at cabin pressure.", "DR-15, C-337, C-357, D-700"),
   ("Is the grown food itself safe?", "Two natural chemicals set limits. Potatoes make glycoalkaloids: at 469 g a day the margin regulators want is held only if tubers stay at or below about 15 mg/kg as eaten, so every harvest is tested, potatoes are grown and stored dark and peeled, with less white potato as the fallback. Lettuce nitrate is held at or below 2,400 mg/kg. Both are requirements (REQ-038, DR-26).", "E-084, C-373, C-374, DR-26, REQ-038"),
@@ -619,7 +619,7 @@ def page_library():
 <p class="lede">The research catalog, all decisions and every experiment report, as kept. Search by word or ID (C-245, DR-19, D-340).</p>
 <label class="mute" for="lq">Search</label><input class="search" id="lq" type="search" placeholder="Search experiments, claims, decisions, open items, sources" autocomplete="off">
 <div class="tabs" role="group" aria-label="Filter by record type"></div><p class="count" aria-live="polite"></p><div class="results"></div>
-<p class="src" style="margin-top:20px">Downloads: <a href="files/hazard_register_status_rev_AE.csv" download>hazard register (CSV)</a> · <a href="files/Mars_to_Table_Drawing_Package_Inc2_RevEA.pdf" download>drawing package (PDF)</a> · <a href="assets/data/catalog.json" download>research catalog (JSON)</a> · <a href="assets/data/menu.json" download>14-sol menu (JSON)</a></p></div></section>'''
+<p class="src" style="margin-top:20px">Downloads: <a href="files/hazard_register_status_rev_AE.csv" download>hazard register (CSV)</a> · <a href="files/Mars_to_Table_Drawing_Package_Inc2_RevEG.pdf" download>drawing package (PDF)</a> · <a href="assets/data/catalog.json" download>research catalog (JSON)</a> · <a href="assets/data/menu.json" download>14-sol menu (JSON)</a></p></div></section>'''
     return shell("library.html", "Library", "Search the full Mars to Table research record: experiments, claims, decisions, open items, sources and reports.", body)
 
 # ---------------------------------------------------------------- reports
