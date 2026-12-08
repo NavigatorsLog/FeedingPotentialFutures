@@ -230,6 +230,9 @@ def cmd_review_tree(DEST):
         s = open(ap, encoding="utf-8").read()
         s = _re.sub(r"\((Yes|No|N/A)\)", "(answer withheld for review)", s)
         s = _re.sub(r"(Answer:\s*(?:<[^>]+>\s*)*)(Yes|No|N/A)\b", r"\1[withheld]", s)
+        # 2026-12-08 fix 10 (reviewer of P237): the answer word was withheld but the basis text after it was not; withhold the whole answer
+        s = _re.sub(r'(<span class="mute">Answer:).*?(</span>)', r'\1 <b>[withheld]</b> (answer text withheld for review)\2', s, flags=_re.S)
+        if len(_re.findall(r"Answer:\s*(?:<[^>]+>\s*)*\[withheld\](?:<[^>]+>\s*)*\.\s*\w", s)) > 3: sys.exit("audit page still shows answer text; refusing")
         open(ap, "w", encoding="utf-8").write(s)
     LEAK = _re.compile(r"\b(?:Q-\d{4}|CQ-\d+)\b[^<>]{0,400}?\((?:Yes|No|N/A)\)|\b(?:Q-\d{4}|CQ-\d+)\b.{0,300}?Answer: (?:Yes|No|N/A)")
     bad = []
@@ -249,7 +252,7 @@ def cmd_review_tree(DEST):
         for n in fn:
             if not n.endswith(".json") or "review_packets" in dp: continue
             f = os.path.join(dp, n); t = open(f, encoding="utf-8", errors="ignore").read()
-            if len(set(QID.findall(t))) >= 5 and FLD.search(t): os.remove(f); dropped.append(os.path.relpath(f, DEST))
+            if (len(set(QID.findall(t))) >= 5 and FLD.search(t)) or (_re.search(r"key", n, _re.I) and "/evidence/" in f.replace(os.sep, "/")): os.remove(f); dropped.append(os.path.relpath(f, DEST))   # fix 11 (reviewer of P237): released answer keys too
     print(json.dumps({"dropped_answer_like_files": sorted(dropped)}))
     print(json.dumps({"review_tree": DEST, "excluded": list(REVIEW_EXCLUDE)}))
 

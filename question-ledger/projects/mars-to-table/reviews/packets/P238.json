@@ -1,0 +1,334 @@
+{
+ "packet": "P238",
+ "release": "2026-12-08-RevEH-E-331",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-2776",
+   "question": "Were validation data kept separate?",
+   "context": [
+    "Important distinction",
+    "Validation evidence hierarchy",
+    "Proposed calibration controls"
+   ],
+   "answer": "No",
+   "basis": "E-050 calibrated BioSim crop-stress constants to E-047 and then benchmarked, but whether validation data were kept separate is not recorded. [Fix changed from OI-291 to OI-349 in a sweep after blind review P237 found the same mix-up on Q-1017: this question asks about validation data or how a model is updated when results contradict it, which OI-349 names; OI-291 (model credibility files, valid domain) stays the fix for the range and extrapolation questions; checked against the open item texts; chosen by Claude [CL].]",
+   "evidence": [
+    "E-050",
+    "OI-349"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MO"
+   ],
+   "fix": "OI-349",
+   "evidence_text": {
+    "E-050": "Experiments row: E-050 | BioSim-compatible Python model of P9 (REQ-015) and the four benchmarks (power outage, water interruption, crew size change, metabolic load) | inputs a311fff03128423c...; prereg d8fd4e2630835f8e... | BioSim schema validation; REST contract against a mock; hourly surrogate with BioSim's crop-stress constants calibrated to E-047 | All configs valid; contract PASS; calibration 40.9 vs 40.8%; 22 benchmark runs; C-259 to C-263 | P1 to P6 confirmed; controls PASS; independent check PASS | Live BioSim run not made (permission check, OI-06); crop darkness constants unsourced in BioSim (OI-83); end-of-mission timing artifact | Maturity 1 | 2026-11-23 00:00:00",
+    "OI-349": "OpenItems row: OI-349 | MODEL VALIDATION AND RESULT CHECKS (E-311): Name the calibration and validation data each decision model will be checked against, write how a test result updates or rejects the model, test each critical result against a rival explanation, and label probabilistic results apart from deterministic ones. | Claude | Open (2026-12-06), from the E-311 pointer sweep"
+   },
+   "named_fix_text": "OpenItems row: OI-349 | MODEL VALIDATION AND RESULT CHECKS (E-311): Name the calibration and validation data each decision model will be checked against, write how a test result updates or rejects the model, test each critical result against a rival explanation, and label probabilistic results apart from deterministic ones. | Claude | Open (2026-12-06), from the E-311 pointer sweep",
+   "closest_open_items": {
+    "OI-291": "OI-291 MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independen",
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla",
+    "OI-83": "OI-83 Crop tolerance to multi-day darkness during a power loss (lights shed first in the ConOps): find sources or define a demonstrator test Claude Open; E-050 uses BioSim's own constants (about 10 days of darkness with little loss, near-total loss by 21 days, C-260), which cite no plant data; a sou"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P238-001"
+  },
+  {
+   "qid": "Q-2766",
+   "question": "Does each model have validation evidence?",
+   "context": [
+    "C. Numerical verification",
+    "Important distinction",
+    "Validation evidence hierarchy"
+   ],
+   "answer": "No",
+   "basis": "Some models are compared with measured analog data (E-007 EDEN ISS, E-011 airflow, E-037 facility power), but no model has validation evidence at Moon or Mars conditions. [Fix changed from OI-291 to OI-349 in a sweep after blind review P237 found the same mix-up on Q-1017: this question asks about validation data or how a model is updated when results contradict it, which OI-349 names; OI-291 (model credibility files, valid domain) stays the fix for the range and extrapolation questions; checked against the open item texts; chosen by Claude [CL].]",
+   "evidence": [
+    "E-007",
+    "E-011",
+    "E-037",
+    "OI-349"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "NT"
+   ],
+   "fix": "OI-349",
+   "evidence_text": {
+    "E-007": "Experiments row: E-007 | Replace E-006's single 1999 non-lighting value with sourced alternatives (EDEN ISS measured, Earth plant factories) and the HPS lamp-mass stand-in with vendor LED fixture mass; do E-006 conclusions survive? | inputs 5aac3a05a00eed14...; prereg 203c44eedad41b64...; script df8791c7ba3a9497... | R1 site ranking under all 12 combinations; R2 dominant term; R3 power range; R4 EDEN vs BVAD within 20% = two independent space-analog sources agree; R5 PFAL totals below 75% of N1 = not a physical floor; R6 LED mass; R7 g/kWh | Space-analog models 302 to 315 kW; PFAL ratios 144 to 205 kW (hot climate 302). LED fixtures 3.3 t vs 14.4 t HPS stand-in. Best estimate (N1, LED): Moon [...]",
+    "E-011": "Experiments row: E-011 | E-010 volume with updated crop heights (dry bean sourced, potato partly), room-height sweep, service volume allowance from EDEN, an independent airflow test of E-008 against EDEN measured AMS flow, and a mass sanity check | inputs 61c944d3c3b1f22d...; prereg 08a31393ce0d1bc5...; script 319f9063470c40ae... | R1 growth volume; R2 taller room >= 10% gain = lever; R3 total volume incl. service, ESM, ranking; R4 EDEN-scaled airflow within +/-30% of E-008 nominal = consistent; R5 EDEN mass vs BVAD (descriptive) | Growth 704 / 1,099 / 1,889 m3; taller room at most -5.9%; total incl. service 880 / 1,648 / 3,778 m3; ESM nominal at 310.8 kW 328 / 390 / 396 t (Moon fission / Mo [...]",
+    "E-037": "Experiments row: E-037 | Measured non-lighting electricity in sole-source LED facilities vs P8 target and design power (OI-33, DV-109 evidence) | inputs 278c31b8b51499e9...; prereg 78fd5d2590a98c62...; script 5d63c934aa33a26d... | R1 non-lighting power per kW light (N_tot) from measured LED facilities vs P8 design 1.40; R2 N_ex (excluding cooling plant) vs target 0.27 to 0.36 | N_tot 0.35 to 1.89, median 1.04; only EDEN ISS (1.50) separates fans from cooling; no large LED facility breakdown found | Design value CORROBORATED with lumped sources; N_ex UNRESOLVED; DV-109 still required | Frozen files uploaded to Drive together with results (disclosed) | Maturity 2 | 2026-11-22 00:00:00",
+    "OI-349": "OpenItems row: OI-349 | MODEL VALIDATION AND RESULT CHECKS (E-311): Name the calibration and validation data each decision model will be checked against, write how a test result updates or rejects the model, test each critical result against a rival explanation, and label probabilistic results apart from deterministic ones. | Claude | Open (2026-12-06), from the E-311 pointer sweep"
+   },
+   "named_fix_text": "OpenItems row: OI-349 | MODEL VALIDATION AND RESULT CHECKS (E-311): Name the calibration and validation data each decision model will be checked against, write how a test result updates or rejects the model, test each critical result against a rival explanation, and label probabilistic results apart from deterministic ones. | Claude | Open (2026-12-06), from the E-311 pointer sweep",
+   "closest_open_items": {
+    "OI-291": "OI-291 MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independen",
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla",
+    "OI-386": "OI-386 MODEL AND EXPERIMENT INVENTORY (E-311): Screen the physical processes for which ones need a model or simulation, and find duplicated calculations, redundant models and overlapping experiments. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P238-002"
+  },
+  {
+   "qid": "Q-0527",
+   "question": "Are control loops checked for stability?",
+   "context": [
+    "SECTION 9 — ELECTRICAL POWER, CONTROL AND INSTRUMENTATION"
+   ],
+   "answer": "No",
+   "basis": "No control loop stability analysis.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-292",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-292 | CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the-loop tests | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-278": "OI-278 INTERFACE CONTROL SHEETS (R-05 F34): one per by-others connection: physical, electrical, fluid, thermal, data, control, maintenance and verification Claude Open (R-05, 2026-12-01)",
+    "OI-107": "OI-107 Hazard rule amendment for the next run: a Catastrophic hazard needs at least one control that prevents the cause, not only consequence controls; plus a human safety review when a qualified reviewer is available Claude, Christopher ~~Open~~ APPLIED 2026-11-23 in E-059 (cause-acting control req",
+    "OI-284": "OI-284 REQUIREMENTS VERIFICATION MATRIX (question ledger): for every REQ, the design element that meets it, the analysis behind it, the verification method (test, analysis, inspection, demonstration), its current status, and whether it can be verified now; flag requirements not written in measurable"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P238-003"
+  },
+  {
+   "qid": "Q-2823",
+   "question": "Are independent validation datasets preserved?",
+   "context": [
+    "MODEL_CREDIBILITY_REPORT Independent assessment and remaining limitations",
+    "All No Yes Unanswered",
+    "Yes No Clear"
+   ],
+   "answer": "No",
+   "basis": "No calibration or validation data exist because no test has run. [Fix changed from OI-291 to OI-349 in a sweep after blind review P237 found the same mix-up on Q-1017: this question asks about validation data or how a model is updated when results contradict it, which OI-349 names; OI-291 (model credibility files, valid domain) stays the fix for the range and extrapolation questions; checked against the open item texts; chosen by Claude [CL].]",
+   "evidence": [
+    "OI-349"
+   ],
+   "facts": [
+    "FACT-01"
+   ],
+   "maturity": null,
+   "codes": [
+    "NT"
+   ],
+   "fix": "OI-349",
+   "evidence_text": {
+    "OI-349": "OpenItems row: OI-349 | MODEL VALIDATION AND RESULT CHECKS (E-311): Name the calibration and validation data each decision model will be checked against, write how a test result updates or rejects the model, test each critical result against a rival explanation, and label probabilistic results apart from deterministic ones. | Claude | Open (2026-12-06), from the E-311 pointer sweep"
+   },
+   "named_fix_text": "OpenItems row: OI-349 | MODEL VALIDATION AND RESULT CHECKS (E-311): Name the calibration and validation data each decision model will be checked against, write how a test result updates or rejects the model, test each critical result against a rival explanation, and label probabilistic results apart from deterministic ones. | Claude | Open (2026-12-06), from the E-311 pointer sweep",
+   "closest_open_items": {
+    "OI-291": "OI-291 MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independen",
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla",
+    "OI-286": "OI-286 TEST STAFF AND CALIBRATION (question ledger): name the qualifications for each test's operators and witnesses, and the calibration and accuracy each instrument needs, in the test procedures (with OI-268) Claude Open (question ledger, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P238-004"
+  },
+  {
+   "qid": "Q-1017",
+   "question": "Are calibration and validation datasets distinguished?",
+   "context": [
+    "SECTION 5 — MATHEMATICAL MODELS, SIMULATIONS, AND DIGITAL EXPERIMENTS"
+   ],
+   "answer": "No",
+   "basis": "E-050 calibrated the BioSim surrogate to E-047 and checked it against the same output, so calibration and validation sets were not kept apart. [Fix changed from OI-291 to OI-349 after blind review P237 (both reviewers: OI-349 names the calibration and validation data each model is checked against; OI-291 is model credibility files); checked against the open item texts; chosen by Claude [CL].]",
+   "evidence": [
+    "E-050",
+    "OI-349"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-349",
+   "evidence_text": {
+    "E-050": "Experiments row: E-050 | BioSim-compatible Python model of P9 (REQ-015) and the four benchmarks (power outage, water interruption, crew size change, metabolic load) | inputs a311fff03128423c...; prereg d8fd4e2630835f8e... | BioSim schema validation; REST contract against a mock; hourly surrogate with BioSim's crop-stress constants calibrated to E-047 | All configs valid; contract PASS; calibration 40.9 vs 40.8%; 22 benchmark runs; C-259 to C-263 | P1 to P6 confirmed; controls PASS; independent check PASS | Live BioSim run not made (permission check, OI-06); crop darkness constants unsourced in BioSim (OI-83); end-of-mission timing artifact | Maturity 1 | 2026-11-23 00:00:00",
+    "OI-349": "OpenItems row: OI-349 | MODEL VALIDATION AND RESULT CHECKS (E-311): Name the calibration and validation data each decision model will be checked against, write how a test result updates or rejects the model, test each critical result against a rival explanation, and label probabilistic results apart from deterministic ones. | Claude | Open (2026-12-06), from the E-311 pointer sweep"
+   },
+   "named_fix_text": "OpenItems row: OI-349 | MODEL VALIDATION AND RESULT CHECKS (E-311): Name the calibration and validation data each decision model will be checked against, write how a test result updates or rejects the model, test each critical result against a rival explanation, and label probabilistic results apart from deterministic ones. | Claude | Open (2026-12-06), from the E-311 pointer sweep",
+   "closest_open_items": {
+    "OI-286": "OI-286 TEST STAFF AND CALIBRATION (question ledger): name the qualifications for each test's operators and witnesses, and the calibration and accuracy each instrument needs, in the test procedures (with OI-268) Claude Open (question ledger, 2026-12-01)",
+    "OI-291": "OI-291 MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independen",
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P238-005"
+  },
+  {
+   "qid": "Q-1443",
+   "question": "Are software requirements traceable?",
+   "context": [
+    "SECTION 11 — SOFTWARE, DATA, AND CYBERSECURITY"
+   ],
+   "answer": "No",
+   "basis": "Control logic exists in design (safety trips, load shed, galley power manager), but no software requirements are written or traced.",
+   "evidence": [
+    "question-ledger/projects/mars-to-table/evidence/Moon_load_shed_plan_v8.md"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-298",
+   "evidence_text": {
+    "question-ledger/projects/mars-to-table/evidence/Moon_load_shed_plan_v8.md": "File question-ledger/projects/mars-to-table/evidence/Moon_load_shed_plan_v8.md (first lines): # Moon load-shed plan v8 (DR-31, DR-51, DR-54, E-156, E-157, E-162, E-173, E-177, DR-67, E-199, DR-78, E-200) Date 2026-11-29 (v8, about 10:50 PT). Replaces v7 (E-177), kept unchanged in E177/. AI safety gate not passed; human review required (DR-25). ## Plain-language summary - **What changed.** With one reactor out, the harvest robots now stay on (DR-78) instead of pausing for hand harvest. - **The cost.** Crop light drops from 90.0% to about 86.5 to 88.8% on the Moon (86.4 to 88.7% on Mars), with every conversion loss counted (E-200). - **The gain.** About 8.4 crew hours a day of hand harvest are [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-298 | QUESTION LEDGER PROCESS (question ledger review, 2026-12-01): a test-run record schema with raw-data hashes, the procedure hash, article and configuration IDs, expected data files, exclusions with reasons, and duplicate and reuse detection; an authorization record for human reviewers with scope and expiry; a Not Assessed state separate from No; and a classification for each reviewer disagreement (source revision, assumption, requirement reading, acceptance criterion, miss [...]",
+   "closest_open_items": {
+    "OI-352": "OI-352 REQUIREMENTS CLASSIFICATION (E-311): Class every requirement as mandatory or preference and as safety-critical or performance, list objectives that conflict, add inspection, repair and replacement requirements, and write a rule that cost or mass savings may not weaken safety-critical or verif",
+    "OI-368": "OI-368 REQUIREMENTS AND FUNCTIONAL BASELINE (E-311): Give every requirement a type (functional, performance, safety, interface, environmental, operational, regulatory), an owner, a rationale, a necessity check and a trace to an approved source and a stakeholder need; move design baselines out of the",
+    "OI-292": "OI-292 CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P238-006"
+  },
+  {
+   "qid": "Q-0484",
+   "question": "Are manufacturing defects and inspection limitations considered?",
+   "context": [
+    "SECTION 7 — MATERIALS, STRUCTURES AND MECHANICAL DESIGN"
+   ],
+   "answer": "No",
+   "basis": "Defects and inspection limits not considered.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-289",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-289 | STRUCTURES AND MATERIALS BEYOND CONCEPT (question ledger): load cases (static, dynamic, impact, vibration, fatigue), buckling, joints and welds, safety factors, stress concentrations, corrosion and compatibility, material properties over the temperature and oxygen range, inspection and replacement; with the human packet (OI-273) | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-363": "OI-363 COMPONENT TEMPERATURE LIMITS (E-311): Set temperature limits for every critical component, not only crops, and check that each degraded operating mode keeps them within those limits. Claude Open (2026-12-06), from the E-311 pointer sweep",
+    "OI-284": "OI-284 REQUIREMENTS VERIFICATION MATRIX (question ledger): for every REQ, the design element that meets it, the analysis behind it, the verification method (test, analysis, inspection, demonstration), its current status, and whether it can be verified now; flag requirements not written in measurable",
+    "OI-352": "OI-352 REQUIREMENTS CLASSIFICATION (E-311): Class every requirement as mandatory or preference and as safety-critical or performance, list objectives that conflict, add inspection, repair and replacement requirements, and write a rule that cost or mass savings may not weaken safety-critical or verif"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P238-007"
+  },
+  {
+   "qid": "Q-2121",
+   "question": "A-010 Multiple atmosphere sensors share a common failure Is the apparent redundancy misleading?",
+   "context": [
+    "F-028: Smoke or combustion products contaminate the atmosphere.",
+    "F-029: Fire detection is delayed by a failed sensor.",
+    "ID Scenario Primary challenge"
+   ],
+   "answer": "Yes",
+   "basis": "Not ruled out: common-cause sensor failure is not analysed.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "SF"
+   ],
+   "fix": "OI-267",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-267 | COMMON-CAUSE REVIEW (R-05 F24): for each catastrophic group, check the two safeguards for shared power, logic, sensors, final element, location and environment, maintenance, operator and supplier; G058 first; include independent CO2 and O2 monitoring (C-330). Gemini's G058 redesign is unverified input | Claude | Open (R-05, 2026-12-01)",
+   "closest_open_items": {
+    "OI-381": "OI-381 REFUGE INDEPENDENT UTILITIES (E-311): Analyse refuge power, air handling and heat rejection on a main bus failure and give the refuge utilities that do not share the essential buses or the common emergency loop, or state the limit. Claude Open (2026-12-06), from the E-311 pointer sweep (stage",
+    "OI-292": "OI-292 CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the",
+    "OI-353": "OI-353 WORK MANAGEMENT RULES (E-311): Give open items target dates and a priority that weighs available time and resources, give decisions a review date or expiry trigger, and look for common causes when the same kind of failure recurs (such as stale values in E-212, E-219, E-221). Claude Open (2026"
+   },
+   "polarity": "On this question Yes means a problem exists or is not ruled out; No means it is ruled out.",
+   "item": "P238-008"
+  },
+  {
+   "qid": "Q-0439",
+   "question": "Is there a defined process for recalibrating or replacing a model when evidence contradicts it?",
+   "context": [
+    "SECTION 5 — MATHEMATICAL MODELS AND COMPUTATIONAL INTEGRITY"
+   ],
+   "answer": "No",
+   "basis": "Models have been replaced when contradicted (E-084, E-008), but there is no written rule for when or how. [Fix changed from OI-291 to OI-349 in a sweep after blind review P237 found the same mix-up on Q-1017: this question asks about validation data or how a model is updated when results contradict it, which OI-349 names; OI-291 (model credibility files, valid domain) stays the fix for the range and extrapolation questions; checked against the open item texts; chosen by Claude [CL].]",
+   "evidence": [
+    "E-084",
+    "E-008",
+    "OI-349"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-349",
+   "evidence_text": {
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]",
+    "E-008": "Experiments row: E-008 | Bottom-up (component and psychrometric) non-lighting power for the P5 chamber in the REQ-011 habitat, with heat-rejection electricity charged to the BVAD thermal factor; reconcile EDEN, LAM-GTD and Earth plant factories; check E-006/E-007 for double counting | inputs d66f2e079d2d2725...; prereg b412f85144d01195...; script v2 c5ff89db02c45e4c... (v1 10158347... diverged, kept) | R1 component totals; R2 nominal within 0.238 to 0.332 kW/m2 = consistent; R3 EDEN TCS double count >5% ESM = material; R4 carried design value; R5 Earth demonstrator vs PFAL range; R6 airflow sanity | Low 144 kW total (0.32 per kW light); nominal 353; high 906, dominated by full-airflow electr [...]",
+    "OI-349": "OpenItems row: OI-349 | MODEL VALIDATION AND RESULT CHECKS (E-311): Name the calibration and validation data each decision model will be checked against, write how a test result updates or rejects the model, test each critical result against a rival explanation, and label probabilistic results apart from deterministic ones. | Claude | Open (2026-12-06), from the E-311 pointer sweep"
+   },
+   "named_fix_text": "OpenItems row: OI-349 | MODEL VALIDATION AND RESULT CHECKS (E-311): Name the calibration and validation data each decision model will be checked against, write how a test result updates or rejects the model, test each critical result against a rival explanation, and label probabilistic results apart from deterministic ones. | Claude | Open (2026-12-06), from the E-311 pointer sweep",
+   "closest_open_items": {
+    "OI-291": "OI-291 MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independen",
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla",
+    "OI-386": "OI-386 MODEL AND EXPERIMENT INVENTORY (E-311): Screen the physical processes for which ones need a model or simulation, and find duplicated calculations, redundant models and overlapping experiments. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P238-009"
+  },
+  {
+   "qid": "Q-2760",
+   "question": "Are overflow and underflow conditions considered?",
+   "context": [
+    "Example: crop production",
+    "A. Mathematical verification",
+    "B. Software verification"
+   ],
+   "answer": "No",
+   "basis": "Overflow and underflow are not considered.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-291",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-291 | MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independent method, and the reason to trust it for that decision | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-400": "OI-400 PEAK DEHUMIDIFICATION LOAD (E-311): Model the P10 air handling and dehumidification load at peak moisture conditions per room and check the equipment against it. Claude Open (2026-12-06), from the E-311 pointer sweep (amendment 1 re-route)",
+    "OI-293": "OI-293 CROP SPECIFICATION AND BIOLOGY (question ledger): cultivars and strains for every crop, growth conditions per crop, batch variability, disease, pest and contamination plan, nutrient accumulation and depletion over the stay, and yield data taken at base pressure and oxygen (with TP-20) Claude ",
+    "OI-268": "OI-268 TEST PROCEDURES v8 (R-05 F29): every procedure fixes lower and upper test conditions; every reported value traces to raw instrument output, calibrated instrument, run, time, operator and witness; typed summaries count as unverified; failed runs stay visible Claude Open (R-05, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P238-010"
+  },
+  {
+   "qid": "Q-2153",
+   "question": "A procedure is misunderstood Can the error be detected before harm?",
+   "context": [
+    "F3. Required tests",
+    "ID Scenario Question",
+    "H-"
+   ],
+   "answer": "No",
+   "basis": "Procedures are not written, so error detection in them is not designed.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-295",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-295 | HUMAN FACTORS AND OPERATIONS (question ledger review, 2026-12-01): crew skills and training for each role (REQ-001), fatigue and shift effects, a human-error analysis beyond the crew-error hazard groups, displays, alarms and controls, written operating, maintenance and repair procedures, emergency task workload, safety of manual workarounds (S8 hand mode, hand harvest), and a crew-time rerun on the P10 crops (E-030 and E-033 are P7) | Claude | Open (question ledger, 2026- [...]",
+   "closest_open_items": {
+    "OI-391": "OI-391 LEDGER ANSWER FIELDS AND REVIEWER ERROR (E-311): Have each No record what evidence would make it Yes, each answer record the operating range its evidence covers, keep answering prompts and methods systematically, and evaluate automated reviewers for systematic error by topic. Claude Open (202",
+    "OI-322": "OI-322 PROCEDURE DRILLS (blind reviews P113, after OI-134): run each emergency and recovery procedure as a timed drill in the Earth twin (power loss, fire, decompression response, refuge entry, restart and recovery), each with a pass rule written before the drill, so a procedure counts as tested onl",
+    "OI-354": "OI-354 DATA WORKFLOW AND BACKUP (E-311): Map how values move between catalog, Sheet, Drive, D: drive, GitHub and site, list each manual copy step as an error source, automate the steps where practical, and write and test a backup and restore procedure. Claude Open (2026-12-06), from the E-311 pointe"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P238-011"
+  }
+ ]
+}

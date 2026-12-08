@@ -4,7 +4,7 @@ AI safety gate not yet passed; human review required (DR-25).
 
 Decided by Christopher Blake Head on 2026-12-08 (DR-103): one long list of questions that every drawing must answer before, while and after it is drawn: schematics, P&IDs, plans, site plans, one-lines, 3D walkthroughs and AI concept images alike. The questions were written by Claude [CL]; every reference in them was checked against its record before use (eleven were corrected).
 
-**Status.** Tested once (E-330, WIN at screen maturity): on 20 drawing defects found by earlier outside reviews that the bank does not cite, it would have caught 18; a generic checklist caught 1. The next look is to use it on real sheets.
+**Status.** Tested twice at screen maturity: on paper (E-330, WIN: it would have caught 18 of 20 drawing defects from earlier outside reviews, a generic checklist 1) and in use (E-332, useful in use: used on D-400, the Mars walkthrough and concept image EA-03, it turned up five real problems no record held).
 
 ## Plain-language summary
 
