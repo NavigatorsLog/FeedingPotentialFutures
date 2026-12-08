@@ -1,0 +1,72 @@
+{
+ "packet": "P221",
+ "release": "2026-12-08-RevEG-E-324",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "CQ-02",
+   "question": "Is every public count generated from the catalog and backed by a written counting rule?",
+   "context": [
+    "R-05 core questions",
+    "A. Which design are we talking about?"
+   ],
+   "answer": "Yes",
+   "basis": "Public counts are generated from the catalog and data files, and since E-297 every counted thing (experiments, claims, open items, sources, requirements, data values, decisions, questions, answers, drawing sheets, holds, documents) has a written rule, carried in release.json (counting_rules) and on the glossary page (How counts are made). The release gate fails if a page states one of these counts and it differs from its rule, apart from stated counts listed in tools/count_dispositions.json, each a part or dated history with its reason. Limit: the check finds counts written as a number before the counted word; design figures (crew of 15, 500 sols, 36 dishes) are design choices, not counts. [Changed from No after E-297; re-recorded after the dispositions list gained one dated-history entry.] [Re-recorded 2026-12-08: count_dispositions.json now also lists the subset count '89 experiments' from E-220 to E-322 that keep scripts in the repository (OI-419), and the glossary adds the XO prefix (E-324); the answer is unchanged; chosen by Claude [CL].]",
+   "evidence": [
+    "E-297",
+    "site/release.json",
+    "tools/counting_rules.py",
+    "tools/check_counts.py",
+    "tools/count_dispositions.json",
+    "site/glossary.html"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-297": "Experiments row: E-297 | Counting rule (OI-274 part; ledger CQ-02, Q-1717): does every count the site states rest on a written rule, and does each equal what its rule gives? | prereg_E297.md 5363bfd5; check_counts.py c2d79f96 | Yes if rules are written (release.json, glossary), the control (296 changed to 290 experiments in a copy) is listed, and after fixes every listed count is a true subset/part or dated history | 12 rules written; control listed; 11 stated counts differ from totals: 10 true subsets or parts, 1 stale (ledger Q-2721 said 245 experiments; re-recorded without a fixed number); gate now fails on any unlisted mismatch (beyond the prereg) | PASS | Pattern-based (number before a  [...]",
+    "site/release.json": "File site/release.json (first lines): { \"project\": \"Feeding Potential Futures (Mars to Table), Navigator's Log R&D\", \"release\": \"2026-12-08-RevEG-E-324\", \"built_utc\": \"2026-12-08T15:08:57Z\", \"drawing_revision\": \"EG\", \"drawing_sheets\": 53, \"package_pdf\": \"Mars_to_Table_Drawing_Package_Inc2_RevEG.pdf\", \"package_sha256\": \"a0d3be783ea345fddecd6fd8e0839c9cc112855e23e5a7c71244583b8321c239\", \"catalog_sha256\": \"0d7956aa8d7f8db8da5383d424eb3869db2dedbbd7939c87c8bf819b1bd2547c\", \"latest_experiment\": \"E-324\", \"experiment_records\": 324, \"experiment_counting_rule\": \"one per catalog row, E-001 to E-324; numbers skipped: none; corrected and withdrawn results stay in the count\", \"holds\": { \"numbered\": 161,  [...]",
+    "tools/counting_rules.py": "File tools/counting_rules.py (first lines): \"\"\"E-297 (OI-274; CQ-02): the written counting rule for every public count. Used by the release gate (release.json counting_rules) and the glossary page. tools/check_counts.py recomputes the same counts independently and checks the pages.\"\"\" import json, os RULES = [ (\"experiments\", \"rows in the catalog Experiments table, E-001 to the latest; none skipped; corrected and withdrawn results stay in the count\", lambda d: len(d[\"cat\"][\"Experiments\"][\"rows\"])), (\"claims\", \"rows in the catalog Claims table, struck claims included (the 20 public claims on claims.html are a separate set, PC-01 to PC-20)\", lambda d: len(d[\"cat\"][\"Claims\"][\"rows\"])), (\"open i [...]",
+    "tools/check_counts.py": "File tools/check_counts.py (first lines): \"\"\"E-297 (OI-274 counting rule; ledger CQ-02, Q-1717). Computes each registry count from the data files and lists every stated count on top-level pages that differs. Rule: m2t_research/E297/prereg_E297.md. Usage: check_counts.py SITE [--json OUT]\"\"\" import re, glob, html, json, os, sys S = sys.argv[1] def J(p): return json.load(open(os.path.join(S, p), encoding=\"utf-8\")) cat = J(\"assets/data/catalog.json\"); q = J(\"assets/data/questions.json\"); qq = q[\"questions\"] if isinstance(q, dict) and \"questions\" in q else q rel = J(\"release.json\") TOT = { \"experiment\": len(cat[\"Experiments\"][\"rows\"]), \"claim\": len(cat[\"Claims\"][\"rows\"]), \"open item\": len(cat[\"O [...]",
+    "tools/count_dispositions.json": "File tools/count_dispositions.json (first lines): { \"note\": \"E-297: stated counts that are not the total, each true as a subset or part. The release gate fails on any stated count that differs from its counting rule and is not listed here. Key: page|number|noun.\", \"allowed\": { \"audit.html|0|question\": \"(a) none unplaced: 'Not yet placed: 0 questions'\", \"audit.html|45|experiment\": \"(a) subset: 45 experiments (E-056, E-087 to E-130) have no report page; checked 2026-12-05, still 45\", \"claims.html|10|claim\": \"(a) subset of the 20 public claims (PC-01 to PC-20) on claims.html\", \"claims.html|3|claim\": \"(a) subset of the 20 public claims\", \"claims.html|0|claim\": \"(a) none of the 20 public claims r [...]",
+    "site/glossary.html": "File site/glossary.html (first lines): <!DOCTYPE html> <html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"> <meta name=\"robots\" content=\"index,follow\"> <title>Glossary · Feeding Potential Futures</title> <meta name=\"description\" content=\"Every record prefix and abbreviation on the Feeding Potential Futures site, with where each comes from.\"> <meta name=\"theme-color\" content=\"#05070c\"> <link rel=\"icon\" href=\"data:image/svg+xml,<svg viewBox='0 0 32 32' aria-hidden='true'><polygon points='16,2 28,9 28,23 16,30 4,23 4,9' fill='none' stroke='%23c9d1da' stroke-width='1.6'/><path d='M16,2 V30 M4,9 L28,23 M28,9 L4,23' stroke='%23c9d1da' stro [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-322": "OI-322 PROCEDURE DRILLS (blind reviews P113, after OI-134): run each emergency and recovery procedure as a timed drill in the Earth twin (power loss, fire, decompression response, refuge entry, restart and recovery), each with a pass rule written before the drill, so a procedure counts as tested onl",
+    "OI-298": "OI-298 QUESTION LEDGER PROCESS (question ledger review, 2026-12-01): a test-run record schema with raw-data hashes, the procedure hash, article and configuration IDs, expected data files, exclusions with reasons, and duplicate and reuse detection; an authorization record for human reviewers with sco",
+    "OI-348": "OI-348 TEST PROCEDURE DESIGN RULES (E-311): Add to every test procedure a justified sample size and repeat count tied to the decision it serves, a written rule for when a test is repeated, a check that the test matrix has no unneeded combinations, and a safety risk assessment before the test runs. C"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P221-001"
+  },
+  {
+   "qid": "Q-2633",
+   "question": "Are simultaneous emergency tasks included?",
+   "context": [
+    "Nutrient closure",
+    "New metric: resource debt",
+    "Required accounting"
+   ],
+   "answer": "No",
+   "basis": "Simultaneous emergency tasks are not included.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-147",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-147 | Sol lighting for spine, commons and galley on the ISS three-mode pattern (6500 K wake, 4500 K day, 2700 K at 50 lux or less before sleep); fixtures, controls, power (E-070) | Claude | Open | UPDATED 2026-11-25: Research 2026-11-25: SSLA melatonin and colour-vision results. Proposed: adopt three-mode light, keep general-vision task light in the galley and at alarm panels (E-084).",
+   "closest_open_items": {
+    "OI-364": "OI-364 REFUGE SUPPLIES AND HABITAT RECOVERY (E-311): Plan what crew carry or find in a refuge (medical supplies included) and write how the whole habitat atmosphere is recovered after an event without exposing crew to unsafe air. Claude Open (2026-12-06), from the E-311 pointer sweep",
+    "OI-383": "OI-383 EMERGENCY WATER SUPPLY, ACCESS AND CONTAMINATION (E-311): Provide or show an independent water supply when recovery is down, check that emergency and stored water can be reached when a compartment is isolated, and map water contamination pathways across the whole system. Claude Open (2026-12-",
+    "OI-372": "OI-372 CLAIM AND FIX VERIFICATION RULES (E-311): Cap every public claim's maturity at its cited evidence (not only the 20 headline claims), recompute it when the evidence changes, and require every adopted fix to pass the same preregistered checks as the original design (E-198 bolted halves and E-21"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P221-002"
+  }
+ ]
+}
