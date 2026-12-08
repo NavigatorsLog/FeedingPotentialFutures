@@ -4148,6 +4148,87 @@
    },
    "carried_from": "2026-12-06-RevEG-E-314",
    "carried_on": "2026-12-08"
+  },
+  {
+   "qid": "Q-1677",
+   "answer": "No",
+   "basis": "Duplicate question IDs are detected (rule L11 fails on an ID used twice or a retired ID back in use; add_question.py numbers over every ID used), but duplicate answer records are not: a second record for the same question and release silently replaces the first (found by blind review P108).",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py",
+    "question-ledger/tools/add_question.py",
+    "OI-298"
+   ],
+   "facts": [],
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-298",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "check_ledger.py keeps the last record for each question and release (out[a['qid']] = a), so a second record silently replaces the first; OI-298's duplicate check is not built."
+    },
+    "to_yes": "check_ledger.py fails a named rule when two answer records share a question and release, and its self-test includes a planted duplicate that the rule catches.",
+    "next_step": {
+     "action": "Add that rule to the record loop in check_ledger.py, with a planted duplicate decoy added to the L10 self-test.",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-298",
+      "why": "duplicate answer detection"
+     },
+     {
+      "id": "OI-271",
+      "why": "checker fault injection"
+     },
+     {
+      "id": "Q-1896",
+      "why": "same open item"
+     }
+    ],
+    "recheck_when": "The next ledger tool release."
+   },
+   "release": "2026-12-08-RevEI-E-336",
+   "answered_by": "Claude (answering)",
+   "date": "2026-12-06",
+   "evidence_hashes": {
+    "question-ledger/tools/check_ledger.py": "2f157df9cf8bcf29",
+    "question-ledger/tools/add_question.py": "f2de90aeb92d9770",
+    "OI-298": "99e96cdefc46460c"
+   },
+   "fact_values": {},
+   "review_voided": {
+    "date": "2026-12-06",
+    "why": "answer or its pinned evidence changed after review",
+    "old_review": {
+     "reviewer": "Automated blind review, two models (opus + sonnet)",
+     "verdict": "agree",
+     "reason": "L11 fails duplicate or retired question IDs, but current() does out[qid]=a so a second record for the same qid and release silently overwrites the first; OI-298's added scope flags exactly that. | L11 catches duplicate question IDs, while current() in check_ledger.py lets a later answer record replace an earlier one silently; OI-298 scope (added after P108) names flagging duplicate answer records.",
+     "date": "2026-12-06",
+     "packet": "P191",
+     "models": [
+      "opus",
+      "sonnet"
+     ],
+     "answer_hash": "8d32f7901a7360b2"
+    }
+   },
+   "review": {
+    "reviewer": "Automated blind review, two models (opus + sonnet)",
+    "verdict": "agree",
+    "reason": "check_ledger.py L11 catches duplicate/retired question IDs and add_question.py numbers over all used IDs, but line 138 (out[a['qid']] = a) lets a second answer record silently replace the first; OI-298's P108 scope addition names exactly this. | check_ledger.py L11 catches duplicate question IDs but line 138 keeps the last answer record per qid (silent replace); OI-298 scope covers duplicate detection and is still open.",
+    "date": "2026-12-06",
+    "packet": "P199",
+    "models": [
+     "opus",
+     "sonnet"
+    ],
+    "answer_hash": "c94dbe728119024a"
+   },
+   "carried_from": "2026-12-06-RevEG-E-314",
+   "carried_on": "2026-12-08"
   }
  ]
 }
