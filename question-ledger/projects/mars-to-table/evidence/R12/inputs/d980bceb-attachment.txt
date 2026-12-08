@@ -1,0 +1,562 @@
+# **Evaluation: Feeding Potential Futures — Structures Walkthrough**
+
+Page reviewed: December 8, 2026 · [Structures walkthrough](https://feeding-potential-futures.netlify.app/walkthrough/structures?utm_source=chatgpt.com)
+
+
+
+Promising technical presentation
+
+Engineering verification still required
+
+
+
+**My initial assessment: This is a meaningful step toward making Feeding Potential Futures understandable as an engineered system rather than simply a conceptual Mars agriculture proposal.**
+
+The most important feature is that the walkthrough attempts to connect a three-dimensional representation to actual engineering documentation.
+
+That is the right direction.
+
+The page describes:
+
+- Four growth rooms.
+- A central commons.
+- A structural spine.
+- Pressure-vessel shells.
+- External Mars infrastructure.
+- Individual objects linked to drawing records D-400 and D-403.
+- Supporting engineering records E-323 through E-328.
+- Separate walkthroughs for water, air, and heat systems.
+
+There is also an important design decision worth preserving: the crew habitat is explicitly represented as an externally designed element, rather than implying that its engineering has been completed by this project.
+
+That distinction is important for engineering credibility.
+
+However, I would distinguish three different levels of success:
+
+1. **Visualization:** Does the model communicate the proposed structure?
+2. **Traceability:** Can every modeled object be traced to a specific drawing, dimension, revision, and engineering decision?
+3. **Verification:** Does the physical design actually satisfy structural, pressure, thermal, safety, and operational requirements?
+
+The page establishes an intention to address all three. The existence of a visualization does not, by itself, establish the second or third.
+
+## **1. Engineering traceability — strong design decision**
+
+Good architecture
+
+The most important technical decision is the use of a separate structured data file:
+
+`walkthrough/data/structures_mars.json`
+
+Rather than having Claude independently invent the geometry in JavaScript, the model is built from records that identify:
+
+- The object.
+- Its originating drawing.
+- Its dimensions or stated location.
+- Its evidence status.
+- Its placement in the model.
+
+The JSON contains 25 source records and the walkthrough experiment reports 135 modeled objects.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://feeding-potential-futures.netlify.app\&sz=32)
+
+feeding-potential-futures.netlify.app+1
+
+
+
+This is an excellent foundation for an engineering visualization pipeline.
+
+It also creates a useful separation:
+
+| Layer                | Responsibility                          |
+| -------------------- | --------------------------------------- |
+| Engineering drawings | Authoritative design information        |
+| Structured JSON      | Transcribed design information          |
+| Three.js             | Geometric representation                |
+| Object inspector     | Evidence and uncertainty                |
+| Experiment reports   | Verification of the translation process |
+
+I would retain this architecture.
+
+**However, there is an important issue to address.**
+
+The data file must distinguish between a dimension that is specified by the engineering drawing and a dimension that Claude needed to supply to make a visible object.
+
+For example, the records identify hatch dimensions as unspecified, but the rendered objects have geometric dimensions. That is acceptable for visualization, provided the geometry is explicitly identified as illustrative.
+
+The same principle needs to apply to rack heights, shell thicknesses, fittings, supports, connectors, and every other modeled component.
+
+A model must never silently convert an unknown engineering dimension into an apparent engineering specification.
+
+## **2. The E-323 and E-324 verification process**
+
+This is one of the most interesting aspects of the entire implementation.
+
+I examined both reports.
+
+**E-323 — Source-record verification**
+
+Failed initial coverage check
+
+- The initial coverage check was performed after blind review rather than before it.
+- Three undecided items and one item outside the shell were missing.
+- Reviewers identified incorrect evidence classifications.
+- The records were corrected in subsequent rounds.
+
+**E-324 — 3D implementation verification**
+
+Passed on attempt 2
+
+- 135 modeled objects.
+- 25 source records.
+- Dimensional checks.
+- Reactor and landing-pad positioning checks.
+- Object-to-record correspondence.
+- Rejection of deliberately corrupted geometry.
+- Desktop and narrow-screen browser checks.
+
+Sources:&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://feeding-potential-futures.netlify.app\&sz=32)
+
+feeding-potential-futures.netlify.app+1
+
+
+
+I particularly like that the first implementation failed.
+
+The initial growth vessel was modeled four centimetres too long because rounded dimensions were added together rather than using the printed overall dimension.
+
+That is exactly the kind of subtle error a verification process should catch.
+
+The subsequent implementation passed its declared checks.
+
+But there is a qualification:
+
+**This verifies the translation of drawing information into a visualization, not the engineering validity of the drawings themselves.**
+
+Both reports explicitly identify AI review and the absence of physical testing or maker data.
+
+That distinction should remain visible throughout the website.
+
+## **3. Structural engineering assessment**
+
+This is where I would concentrate the next iteration.
+
+The drawings describe a fairly substantial architecture:
+
+[Design and Simulation-Based Product Development in Lightweight Engineering -  Fraunhofer IPA](https://images.openai.com/static-rsc-4/MXouMLoNSpKOgBo7VVzMBUjnqikxn2vKIm1rnj5r8-tm_GembiKkLTZN6VA3Vn06ProxuRANSyCtoLulEZzYak2Yf4sPFG1I6E-his_tSFhgWUB4tlIGvtyWKuA5xsvN6zygIqmwPPRDsUEQfOJi1NICPb9wUCPx6Qg6w24qJvo?purpose=inline)
+
+[(PDF) An alternative way to support horizontal pressure vessels subject to thermal loading](https://images.openai.com/static-rsc-4/ogkag3UJPk4O6EdV8U8tafWM_mY5_9R8BuFC1ZsbX4pslqB2fj9i2sV5RSaYZ26MavcYzIZ1qpuVcB-v2hKRqwfTZOwkeH4-RVRddN2MqsaSDs1Wu7Jny_Cr9-tVYq2XYtBV0TGb3dgIk3bOFPoMyVbDt6QXWeNKE7WPo8P1428?purpose=inline)
+
+[Interstellares Generationen-Raumschiff – Science-Fiction oder realistische Zukunft? | News | 08.09.2025 | Institut für Raumfahrtsysteme | Universität Stuttgart](https://images.openai.com/static-rsc-4/wvjgvYGcZuLAY4P2U_pbMa7-pxyvDcPQFuVQt63tcQoEi95heUqscZZxL-NoVPLN5JPNUpKJIKr5sB4APzdCMR_-HZXw3tuYuMMyxd3USIABst1ap9y4La7dIZpUY34v8GJvMgmYfxojwsRtN88ONwYFZYBHFknCbepNjuCZihA?purpose=inline)
+
+[Fuel Cells in Road Vehicles](https://images.openai.com/static-rsc-4/pxHZOs7cicMTxhcbifsXXkpvLxz3IaILE8znN9_pjgprnbzq8Lh7Rz76X-tVQkyAOJ9jxHe-pzjdBE18jZ2dU-OheGwaNec08eTvMmN0w-cwyf-Y2P_HGKXz1vvP_X3DzXv55I_b4cqtVuz3bwXGi2deuENIC476WQGDMg_ZZE0?purpose=inline)
+
+[Habitat Module - Atomic Rockets](https://images.openai.com/static-rsc-4/8uaI4-IGWHx36eKs8XBq9WL2S72l8k82SlIAA7LLPJad3DeZzB1t_BykmSkgEN5fr3BSlQ8DqXzDIxCW7c7w2JgD0jm6PhU1rkcnynKIxh2_d0LRwILu9ibgakkAbuXEehZj4UNEIyKNDqFe14_TMveXgXyREomtGoyxH47VlnQ?purpose=inline)
+
+[ГОСТ Р 71632-2024 Сосуды и аппараты. Опоры горизонтальных сосудов и аппаратов. Общие технические требования](https://images.openai.com/static-rsc-4/OfIy3NVdllO4n9OiWSmmh14xZCj0j7u0WfqGvj440aE0pGpfo0mCzMPfSNIiASkH4kFZwG97Bwe2udE8ZOtZTCDgt4ifs3Nq3DKjOdo59EBk9rItM5LskVoDIN9RrfTJPRk-mR-hdl0HCAJlxfTmjInuWMNBX-Cbwzx3fCGgs5k?purpose=inline)
+
+[Figure 4 - from Lessons from TransHAB: An Architect's](https://images.openai.com/static-rsc-4/T5nqiVJrSFq9q4YCk008BixSJWCLHWFyLJFC956BQQCVBk5Gh6jQtB5igMd7xJLd_0fh30B64XFn3-mCscp4g288Vh4qoWICyqVn3oaMJgrvAGF_UL9-D9BC77gYdOL0fpBpEEStZyBSD1YeIRPa04iz_1jjJNVsNVSSJXCIMN0?purpose=inline)
+
+[PresseBox](https://images.openai.com/static-rsc-4/PTW0nPj-LYeS2OR3MYvb4mbZ_Uxop7NAbOBVbWN7n1_IdY-bcPM8HA_c9hSy8aRGxSN89t__E00L3sTS3yLnppkSVILboBv0kwEbPK5LsL4rXM6zg8jaCTPbEcYtk8MH9D50ymp8zgQMhfVVwpl1FGEElX3B9QcKKMkcTDwYQ3o?purpose=inline)
+
+[A horizontal cylindrical tank with the elliptical end caps according to... | Download Scientific Diagram](https://images.openai.com/static-rsc-4/IbWf7_MygsqtAB3vIMXSgLjTz2PWoSIsu1NlLbhfqbpY2UL0reaZEu2aGJguqF3gq6bOhQfJyzbRgo4p3A4sIE9V5xg8Og44fkZQs_XfmmpyqAh9HFFD531MwzGCWMxEq6EG1T6sdahC2OzIj1BzYaaPWsd06kCEQIfC4EhVFYU?purpose=inline)
+
+[Interior of the Olympus B-2100 habitat as supplied by Bigelow. : r/space](https://images.openai.com/static-rsc-4/oC_9umbJWTkLC3tenSam_ZLCdqHX97JqRaTN2LgjuF8Z_uCrhqtlDxLCwBU7MGUgfKIwxXrSNJTyDUKKjFAmXUNIcD9LomaqJLvXgynpT0bMinOLI9C2dZBICS3io7QjEkp5Dar6O89mSTOjQjB2Ndxg68mR4gb14Ri1111tL6g?purpose=inline)
+
+[Saddle Support With Fixed And Sliding Base Plate Structural Drawing](https://images.openai.com/static-rsc-4/X5n9T9nNAEC24bLK8bIxmb9FFG59_3oZn-b8twJjd35gDF5dHqCHxH9A1R2OmJtOeqz1EJok6DijtMWwiUHmMIKIOP9QKTvKvcby4klzDqojX-xcapb7Mnh9ykVrdfwSYW35pPomoyuViLX7rFDiN3juZyYyr1jGfIfYiy_F1v8?purpose=inline)
+
+[NASA Seeks to Develop Deep Space Habitat Prototypes - Softpedia](https://images.openai.com/static-rsc-4/CAahJZ8DlYKazhqsAVy9KMFXs4yKfHus5Hb_jJ892Lk7ZLqHX3HOWeQNfQNj59vtiVxKJAUJOWFNs47FZ3FI70Uaes6CPOATM-gRRfzWVQycHu6BJw7tBUAR4TMNkg5kKV4M7QMf9VP6kEOv6f4vTUsza_XGlX9XR_hCjoyuU9Q?purpose=inline)
+
+[Liquid hydrogen storage tank system, horizontal mounted with double... | Download Scientific Diagram](https://images.openai.com/static-rsc-4/ubz5Kw-hSciGwiF36_-tLV7TIXMyBqYawrR3eJ1zzagSmH_1C0gv6rbgPKyleak5mi2R9T9kjj1yXOlLif-AYn_kZ0ikREY1WyZVR-XZGpGi82XTEYyAj9cE0mj9H8TNz7Q8U3Fcgy36SuEVmbzzIWBxnXhDB8MB2GZUo0eSTyw?purpose=inline)
+
+- Four growth vessels, each 7.70 m in diameter.
+- Approximately 17.52 m overall length per growth vessel.
+- A 7.70 m diameter commons vessel.
+- A 3.44 m diameter central spine.
+- Crossovers connecting selected vessels.
+- Upper growing racks and lower service spaces.
+- Regolith protection.
+- External thermal and power infrastructure.
+
+These dimensions are represented in the drawing register and structured model.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://feeding-potential-futures.netlify.app\&sz=32)
+
+Feeding Potential Futures+1
+
+
+
+There are several major engineering questions that the 3D walkthrough should help expose.
+
+### **A. Pressure-vessel integrity**
+
+Unresolved engineering requirement
+
+The D-400 record explicitly leaves vessel pressure margin, test pressure, and relief design open under HOLD 65.
+
+The walkthrough should make that impossible to overlook.
+
+Required future documentation:
+
+1. Design pressure and operating pressure.
+2. Maximum allowable working pressure.
+3. External pressure and vacuum load cases.
+4. Shell material properties and manufacturing condition.
+5. Head geometry and thickness.
+6. Weld efficiency and joint qualification.
+7. Fatigue and cyclic pressure analysis.
+8. Stress concentration analysis around penetrations.
+9. Relief-device sizing and discharge routing.
+10. Proof-pressure and qualification testing.
+
+The material designation Al-Li 2195 is identified, but material selection alone does not establish vessel suitability.
+
+### **B. Structural support and anchoring**
+
+Unresolved engineering requirement
+
+HOLD 60 identifies rack anchoring loads, ring frames, and floor structure as unresolved.
+
+This is particularly important because the vessels are not empty pressure containers.
+
+They contain:
+
+- Growing racks.
+- Water tanks.
+- Nutrient systems.
+- Mechanical equipment.
+- Upper-tier structures.
+- Personnel and maintenance loads.
+
+The model should eventually display the structural load paths.
+
+For example:
+
+**Recommended structural load-path visualization**
+
+Rack assemblies and equipment loads
+
+Floor beams and supporting structure
+
+Ring frames and vessel shell
+
+Saddles, anchors and foundation
+
+Conceptual load-path sequence, not a verified structural calculation.
+
+I would make this a selectable visualization layer.
+
+### **C. Connections between pressure vessels**
+
+HOLD 61 and HOLD 64 are especially important.
+
+The vessels are separated by gaps and connected through crossovers and habitat connectors.
+
+These interfaces need their own engineering treatment:
+
+- Differential movement.
+- Thermal expansion.
+- Pressure isolation.
+- Structural restraint.
+- Seal integrity.
+- Penetration reinforcement.
+- Emergency separation.
+- Maintenance access.
+- Failure propagation between modules.
+
+A crossover should not merely appear as a tunnel between two vessels. Its mechanical and pressure-boundary behavior must be documented.
+
+### **D. Regolith protection**
+
+The walkthrough identifies regolith cover, but the Mars structure record does not establish its thickness.
+
+That means the 3D representation must not suggest a completed shielding design.
+
+Future engineering layers should show:
+
+- Cover thickness and density.
+- Structural loading from cover.
+- Settlement.
+- Localized loading.
+- Thermal effects.
+- Excavation tolerances.
+- Access and maintenance clearances.
+- Shielding performance calculations.
+
+These are not cosmetic details. They influence the structural design.
+
+[image](https://www.google.com/s2/favicons?domain=https://feeding-potential-futures.netlify.app\&sz=32)
+
+feeding-potential-futures.netlify.app+1
+
+## **4. What I would change in the actual walkthrough**
+
+The current interface has three viewing modes:
+
+- The base.
+- Inside a growth room.
+- The whole site.
+
+It also provides shell visibility, labels, detail labels, and object selection.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://feeding-potential-futures.netlify.app\&sz=32)
+
+feeding-potential-futures.netlify.app+1
+
+
+
+That is a good starting point.
+
+I would expand the interface into an engineering investigation environment.
+
+### **Recommended visualization layers**
+
+**1. Structural layer**
+
+Highest priority
+
+[SE-CAD SEG | SEG](https://images.openai.com/static-rsc-4/EeVtCOq0by35mc33sL_kGKuYq5S80GG_aKrQuSb8qYgmq-3QgvZV8GxEQev3Xt9vE1cyKZ2sfswh2Gk_61Qx4e_gYS34fxSCadyySbLNmLhPf3KSVrKgSFBQ5hwfifDst8NqLH2YbFwnle95RzJRCWKkSjpdz8aLcq8rNyyP2CA?purpose=inline)
+
+[secadsolutions.com](https://secadsolutions.com/segpage?utm_source=chatgpt.com)
+
+Show:
+
+- Shell sections.
+- Ring frames.
+- Floor supports.
+- Rack anchoring.
+- Saddles and foundations.
+- Load paths.
+
+**2. Pressure-boundary layer**
+
+[Pressure Vessel Manufacturer in India | Industrial Pressure Vessel by WTE](https://images.openai.com/static-rsc-4/szN7BXGUV7O99bNTAejIGCi9aIBc_7o8oo1BlBG9rqX4CoRtm1QAg1PIWSJdctJ-5RB55zY7i0DirZ5mE0-Z1v8-TWncj4UsjEt9NOIpJiqgZMSxnWArje-mkRJ7zMSG799IHg-uR0udjC0BIqX_Ip8fYbtymy26wAyfX15TRtU?purpose=inline)
+
+[wteinfra.com](https://wteinfra.com/pressure-vessel/?utm_source=chatgpt.com)
+
+Show:
+
+- Primary pressure boundary.
+- Secondary containment.
+- Hatches.
+- Penetrations.
+- Relief valves.
+- Isolation boundaries.
+
+**3. Installation and assembly layer**
+
+[Measurement | May 2026 | Quality](https://images.openai.com/static-rsc-4/pR-TnADzmkhsfNgy3SbM9Dw7L22ergxWen1to-U-TC_yV7y3TFCeK3KSh3czKQpnyGRkBfnO8adQHQlKoyfUewSR6UMTlYD7rZPDN7hDqiYRsojekuLDn6lzNT-7PNzmIiPyQNbgUCRUYRti0G0oxUIrphAPRLehyRHcbeF_riM?purpose=inline)
+
+[digitaledition.qualitymag.com](https://digitaledition.qualitymag.com/may-2026/measurement/?utm_source=chatgpt.com)
+
+Show:
+
+- Transportation sections.
+- Assembly sequence.
+- Bolted connections.
+- Welding requirements.
+- Installation tolerances.
+- Maintenance access.
+
+**4. Failure and safety layer**
+
+[FEA – ASME Pressure Vessel Example - Innovex Engineering Corp. – Precision Engineering and Mechanical Services, Kamloops](https://images.openai.com/static-rsc-4/_wK94Opt5HNVale_iIj7cTrpBfUUm3Mi5JREAUEfg94GAxl0NPfqpPFLVV5cYe8ZBFLdQw4xMq8WvVzn9MgBpHcVg6FgQ4XxF2m1zLSk5xQggJpCCMqJ5e_FYwvaqOND99adHcoULPD1mxhzK-F76BY-oWxVd1_4LFdoII39eDU?purpose=inline)
+
+[innovexeng.com](https://www.innovexeng.com/area-of-expertise/fea-asme-pressure-vessel-example?utm_source=chatgpt.com)
+
+Show:
+
+- Stress concentrations.
+- Pressure-loss scenarios.
+- Structural failure scenarios.
+- Isolation zones.
+- Emergency egress.
+- Redundant systems.
+
+These images are examples of the kinds of engineering views I recommend, not representations of verified Feeding Potential Futures components.
+
+## **5. Specific technical issues to correct**
+
+I found one particularly important data-integrity issue while examining the underlying JSON.
+
+**Rack dimensions and evidence classification need another audit.**
+
+Record S11 says the rack height is not printed, but the modeled rack objects contain a height of 2.25 m and are classified as dimensioned.
+
+That creates an inconsistency between the source record and the geometric implementation.
+
+The height might be a reasonable modeling assumption, but it must not inherit a dimensioned status.
+
+Similarly, the hatch objects have geometric diameters despite their records correctly identifying the hatch sizes as unspecified.
+
+These are precisely the situations that the evidence-status system is intended to prevent.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://feeding-potential-futures.netlify.app\&sz=32)
+
+feeding-potential-futures.netlify.app
+
+
+
+I would introduce a formal distinction between:
+
+| Property             | Meaning                                              |
+| -------------------- | ---------------------------------------------------- |
+| Source dimension     | Directly specified by drawing                        |
+| Derived dimension    | Calculated from specified geometry                   |
+| Modeling assumption  | Added to make the visualization work                 |
+| Placeholder geometry | Represents an unresolved component                   |
+| Verified dimension   | Independently checked against authoritative evidence |
+
+This should be enforced programmatically rather than relying on the author to remember it.
+
+## **6. Software engineering recommendations**
+
+The current use of Three.js is appropriate for this kind of interactive model.
+
+However, I would establish the following requirements before expanding it.
+
+| Area             | Recommended implementation                              |
+| ---------------- | ------------------------------------------------------- |
+| Rendering        | Three.js with WebGL capability detection                |
+| Geometry         | Parametric geometry generated from structured data      |
+| Data validation  | JSON Schema with strict validation                      |
+| Units            | SI internally, explicit unit metadata                   |
+| Precision        | Preserve source precision; avoid premature rounding     |
+| Object identity  | Immutable IDs linked to drawing records                 |
+| Revision control | Git commits and immutable release hashes                |
+| Testing          | Unit, integration, geometry and visual regression tests |
+| Performance      | Instancing, frustum culling and level of detail         |
+| Mobile           | Adaptive rendering and touch controls                   |
+| Error handling   | Graceful fallback for missing geometry and records      |
+| Accessibility    | Keyboard navigation and textual object inspection       |
+
+### **Particularly important: automated validation**
+
+I would require these checks on every build:
+
+1. Every visible engineering object has a unique identity.
+2. Every engineering object references an existing source record.
+3. Every source record has an explicit evidence classification.
+4. Unknown dimensions cannot inherit verified status.
+5. Derived dimensions include their calculation provenance.
+6. No object is positioned outside its declared spatial constraints without an explicit exception.
+7. All vessel dimensions agree with the authoritative drawing revision.
+8. The model and drawing package identify the same revision.
+9. No missing record silently defaults to a fabricated dimension.
+10. Every unresolved HOLD remains visible to the reviewer.
+
+The build should fail if a critical check fails.
+
+I would also introduce a versioned data contract so that changes to the JSON structure cannot silently break the renderer.
+
+## **7. What is missing from the current experience?**
+
+The following features would substantially increase its usefulness.
+
+| Feature                        | Priority | Reason                                   |
+| ------------------------------ | -------- | ---------------------------------------- |
+| Exploded structural view       | Critical | Shows assembly and connections           |
+| Section-plane controls         | Critical | Exposes internal construction            |
+| Load-path visualization        | Critical | Explains structural behavior             |
+| Pressure-boundary highlighting | Critical | Shows containment architecture           |
+| Dimension inspection           | High     | Makes geometry independently inspectable |
+| HOLD overlay                   | High     | Shows unresolved engineering             |
+| Drawing revision comparison    | High     | Reveals design changes                   |
+| Assembly sequencing            | High     | Explains construction                    |
+| Maintenance access simulation  | High     | Identifies operational conflicts         |
+| Failure-mode visualization     | High     | Explains safety considerations           |
+| Downloadable object reports    | Medium   | Supports independent review              |
+
+One feature I particularly recommend is a **drawing-to-model comparison mode**.
+
+A reviewer should be able to select a vessel, see its corresponding drawing, compare the geometry, inspect the dimensions and identify any discrepancy without leaving the walkthrough.
+
+That would turn the visualization into a genuine engineering review tool.
+
+## **8. Overall evaluation**
+
+My qualitative assessment of the implementation, not a certification or independent engineering approval.
+
+| Category                            | Assessment      |
+| ----------------------------------- | --------------- |
+| Conceptual presentation             | 9/10            |
+| Data architecture                   | 9/10            |
+| Drawing traceability                | 8/10            |
+| Evidence classification             | 7/10            |
+| Geometry verification process       | 8/10            |
+| Structural engineering verification | Not established |
+| Physical validation                 | Not established |
+| User accessibility                  | 6/10            |
+| Expansion potential                 | 9/10            |
+
+These scores assess the documented approach and implementation process, not the accuracy of every rendered object. I could inspect the page's published records and implementation reports, but not independently manipulate the live WebGL scene in this review.
+
+## **9. My recommended next iteration**
+
+I would not immediately expand the walkthrough to include more decorative objects or additional exterior scenery.
+
+I would make the next iteration an engineering-focused upgrade.
+
+## **Structures Walkthrough — Iteration 2**
+
+Recommended next milestone
+
+**Objective:** Transform the existing visualization into a traceable structural engineering review environment.
+
+**Phase 1 — Data integrity**
+
+- Audit every geometry parameter against its source record.
+- Correct the rack-height classification.
+- Distinguish modeled assumptions from drawing dimensions.
+- Add schema validation.
+- Enforce drawing revision consistency.
+
+**Phase 2 — Structural representation**
+
+- Add shell construction layers.
+- Add structural supports and ring frames when defined.
+- Add floor and rack support interfaces.
+- Add hatch and crossover connection details.
+- Add regolith loading representation when defined.
+
+**Phase 3 — Engineering inspection**
+
+- Add section cuts.
+- Add exploded views.
+- Add dimension inspection.
+- Add pressure-boundary highlighting.
+- Add structural load-path views.
+
+**Phase 4 — Verification**
+
+- Automated drawing-to-model comparisons.
+- Geometry regression tests.
+- Independent human engineering review.
+- Actual-device browser testing.
+- Accessibility testing.
+- Documented unresolved engineering requirements.
+
+## **Final verdict**
+
+I think this is one of the more consequential additions to the Feeding Potential Futures project.
+
+The reason isn't simply that it has a 3D Mars base.
+
+It is that the project is beginning to establish a relationship between:
+
+**Engineering documentation → structured data → modeled geometry → verification records → public explanation.**
+
+That is a valuable technical architecture.
+
+The E-323 failure and E-324 correction are particularly encouraging because they demonstrate that the development process is beginning to test its own assumptions rather than merely producing increasingly elaborate representations.
+
+But there is a distinction I would protect very carefully:
+
+A convincing 3D model is not necessarily a structurally sound building.
+
+The next stage should make it easier for an independent engineer to identify exactly what is specified, what is calculated, what is assumed, what remains unresolved, and what evidence would be necessary to approve the design.
+
+**My recommendation: Keep the existing walkthrough, correct the evidence-to-geometry inconsistencies, and build the structural inspection capabilities on top of it. Do not restart it or replace its underlying architecture.**
+
+The next logical deliverable would be a complete structural walkthrough specification that Claude can implement, including the data schema, Three.js architecture, validation rules, interface requirements, and acceptance tests.

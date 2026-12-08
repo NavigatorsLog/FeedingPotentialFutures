@@ -4,6 +4,8 @@ import * as THREE from "three";
 import { OrbitControls } from "./vendor/OrbitControls.js";
 const SITE = ["earth", "moon"].includes(new URLSearchParams(location.search).get("site")) ? new URLSearchParams(location.search).get("site") : "mars";
 const D = (await import(`./data/structures_${SITE}.js`)).default;
+const SCHEMA = "structures/2";   // E-329: the page refuses data written for another schema
+if (D.schema !== SCHEMA) { document.getElementById("view").innerHTML = `<p style="padding:20px;color:#8e1f13">This data file is schema ${D.schema || "(none)"}, the page expects ${SCHEMA}. Nothing is drawn.</p>`; window.__st = { ready: true, refused: true, objects: [] }; throw new Error("schema mismatch"); }
 if (D.title) { document.querySelector("header h1").textContent = "Walkthrough: " + D.title; document.title = "Walkthrough: " + D.title + ({ earth: " (D-402, D-407 to D-409)", moon: " (D-401, D-406)" }[SITE] || " (D-400, D-403)"); }
 if (D.intro) document.getElementById("intro").innerHTML = D.intro.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])) + ' Every object comes from a reviewed record of the drawings; click one to see the record and how sure it is. How this was built: ' + (D.reports || ["E-325", "E-326"]).map(r => `<a href="../reports/${r}.html">${r}</a>`).join(", ") + `. Data: <a href="data/${D.data || "structures_earth.json"}">${D.data || "structures_earth.json"}</a>.` + ' Uses three.js (<a href="vendor/three-LICENSE.txt">MIT licence</a>).';
 for (const a of document.querySelectorAll("#sites a")) a.setAttribute("aria-current", a.dataset.s === SITE ? "page" : "false");
@@ -61,7 +63,7 @@ function make(o) {
     case "partnerflat": case "panel": { m = new THREE.Mesh(new THREE.PlaneGeometry(o.w, o.l), mat(o.status, { transparent: o.kind === "partnerflat", opacity: 0.5, side: THREE.DoubleSide })); m.rotation.x = -Math.PI / 2; m.position.set(...o.pos); break; }
     case "outline": { const g = new THREE.EdgesGeometry(new THREE.BoxGeometry(o.w, 0.01, o.l)); m = new THREE.LineSegments(g, new THREE.LineDashedMaterial({ color: 0xb03a2e, dashSize: 2, gapSize: 1.2 })); m.computeLineDistances(); m.position.set(...o.pos); break; }
     case "route": { m = new THREE.Line(new THREE.BufferGeometry().setFromPoints(o.pts.map(p => new THREE.Vector3(...p))), new THREE.LineDashedMaterial({ color: 0xb03a2e, dashSize: 1.5, gapSize: 1 })); m.computeLineDistances(); break; }
-    case "reactor": { m = new THREE.Mesh(new THREE.CylinderGeometry(4, 4, 8, 24), mat(o.status)); m.position.set(o.pos[0], 4, o.pos[2]); break; }
+    case "reactor": { m = new THREE.Mesh(new THREE.CylinderGeometry(o.d / 2, o.d / 2, o.h, 24), mat(o.status)); m.position.set(o.pos[0], o.h / 2, o.pos[2]); break; }
     case "pad": { m = new THREE.Mesh(new THREE.CylinderGeometry(o.d / 2, o.d / 2, 0.3, 48), mat(o.status)); m.position.set(...o.pos); break; }
     case "chamber": { const g = new THREE.Group(); const mo = mat(o.status, { transparent: true, opacity: 0.35, side: THREE.DoubleSide, depthWrite: false });
       const outer = new THREE.Mesh(new THREE.CylinderGeometry(o.d_in / 2 + 0.0103, o.d_in / 2 + 0.0103, o.len, 48, 1, true), mo); g.add(outer); ROT[o.axis](g); g.position.set(...o.pos); g.userData.measure = { d_in: o.d_in, d_out: o.d_out, len: o.len }; shells.push(outer); m = g; break; }
@@ -102,6 +104,17 @@ function dot(color) { const c = document.createElement("canvas"); c.width = c.he
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, sizeAttenuation: false })); sp.scale.set(0.022, 0.022, 1); sp.renderOrder = 4; return sp; }
 const siteDots = [];
 for (const m of objs) { const o = m.userData.obj; if (o.kind === "reactor" || o.kind === "pad") { const d = dot(o.kind === "reactor" ? "#b03a2e" : "#1f5f99"); d.position.set(o.pos[0], 12, o.pos[2]); d.userData.obj = o; scene.add(d); siteDots.push(d); } }
+// E-329: every drawn size with where it comes from
+const WORD = { d: "diameter", w: "width", h: "height", l: "length", len: "length", d_in: "inside diameter", d_out: "outside diameter", depth: "head depth", cyl: "straight length", head: "head depth" };
+const TAGW = { source: "printed", derived: "worked out", assumption: "modelling choice [CL]", placeholder: "placeholder" };
+function sizesHtml(o) {
+  if (o.symbol) return `<p style="font-size:13px;color:var(--muted)">Drawn as a symbol; its size means nothing.</p>`;
+  if (!o.geo) return "";
+  const rows = Object.entries(o.geo).map(([k, g]) => `<li>${esc(WORD[k] || k)} ${(+g.v).toFixed(3).replace(/\.?0+$/, "")} m: <b>${esc(TAGW[g.tag])}</b>${g.tag === "source" ? " (" + esc(g.ref) + ")" : g.tag === "derived" ? ", " + esc(g.why) : ", " + esc(g.why.replace(" [CL]", ""))}</li>`).join("");
+  const weak = Object.values(o.geo).some(g => g.tag === "assumption" || g.tag === "placeholder");
+  return `<p style="font-size:13px;margin:8px 0 2px"><b>Sizes in this view</b></p><ul style="font-size:13px">${rows}</ul>` +
+    (weak && o.status === "dimensioned" ? `<p class="st">The record's values are printed, but some sizes drawn here are not: see the list above.</p>` : "");
+}
 // side panel
 const panel = document.getElementById("panel"), sel = document.getElementById("pick");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -109,7 +122,7 @@ function show(o) {
   const r = D.records[o.rec];
   panel.innerHTML = `<b>${esc(o.name)}</b><br><span style="color:var(--muted)">Record ${o.rec}: ${esc(r.item)}</span>` +
     `<p>${esc(r.stated)}</p><p style="font-size:13px">Drawing <a href="../drawings.html">${esc(r.sheet)}</a>: ${esc(r.printed.replace(/ \[Round \d.*?\[CL\]\.?\]/g, ""))}</p>` +
-    `<div class="st"><b>How sure:</b> ${esc(o.status)}. ${esc(PLAIN[o.status] || "")}</div>` +
+    `<div class="st"><b>How sure:</b> ${esc(o.status)}. ${esc(o.status === "dimensioned" && o.geo && Object.values(o.geo).some(g => g.tag === "assumption" || g.tag === "placeholder") ? "The record's values are printed on the drawing, but not every size drawn here is." : (PLAIN[o.status] || ""))}</div>` + sizesHtml(o) +
     (/^G\d/.test(o.name) && o.kind === "vessel" ? `<p style="font-size:13px">Inside a growth room: <a href="./?m=1">water loops</a>, <a href="./?m=2">air and heat</a>.</p>` : "");
   panel.dataset.rec = o.rec; panel.dataset.status = o.status;
 }
@@ -118,6 +131,7 @@ for (const n of names) { const op = document.createElement("option"); op.value =
 sel.onchange = () => { const m = objs.find(x => x.userData.obj.name === sel.value); if (m) { show(m.userData.obj); const p = new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3()); controls.target.copy(p); } };
 const lg = document.getElementById("legend");
 for (const [st, txt] of Object.entries(PLAIN)) { const li = document.createElement("li"); li.innerHTML = `<span class="sw" style="background:#${STCOL[st].toString(16).padStart(6, "0")}"></span><b>${esc(st)}</b>: ${esc(txt)}`; lg.appendChild(li); }
+document.getElementById("holds").innerHTML = (D.holds || []).map(h => `<li>${esc(h.hold)}: ${h.records.map(r => esc(D.records[r].item)).join(", ")}</li>`).join("") || "<li>None on these sheets.</li>";
 document.getElementById("oos").textContent = D.out_of_scope.map(x => `${x.item}: ${x.reason}.`).join(" ") + " Underfloor tanks and pumps, pipes and panels are in the systems walkthrough. Ground height of the vessels and the base layout's facing are illustrative.";
 document.getElementById("shells").onchange = e => { for (const s of shells) s.visible = e.target.checked; };
 document.getElementById("labels").onchange = () => syncLabels();
@@ -146,5 +160,5 @@ window.addEventListener("resize", resize); resize();
 renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
 
 // test hook (E-324 checks)
-window.__st = { ready: true, objects: objs.map(m => ({ rec: m.userData.obj.rec, kind: m.userData.obj.kind, name: m.userData.obj.name, status: m.userData.obj.status, children: m.userData.obj.kind === "partner" ? m.children.filter(c => c.isMesh).length : 0, measure: m.userData.measure || null, pos: m.userData.obj.pos || null })),
-  site: SITE, solid: m => !["outlinebox", "endoutline", "marker", "route", "outline"].includes(m), records: Object.keys(D.records), base_centre: C, show: name => { const m = objs.find(x => x.userData.obj.name === name); if (m) show(m.userData.obj); return { rec: panel.dataset.rec, status: panel.dataset.status, text: panel.textContent }; }, go };
+window.__st = { ready: true, objects: objs.map(m => ({ geo: m.userData.obj.geo || null, symbol: !!m.userData.obj.symbol, rec: m.userData.obj.rec, kind: m.userData.obj.kind, name: m.userData.obj.name, status: m.userData.obj.status, children: m.userData.obj.kind === "partner" ? m.children.filter(c => c.isMesh).length : 0, measure: m.userData.measure || null, pos: m.userData.obj.pos || null })),
+  schema: D.schema, holds: (D.holds || []).map(h => h.hold), site: SITE, solid: m => !["outlinebox", "endoutline", "marker", "route", "outline"].includes(m), records: Object.keys(D.records), base_centre: C, show: name => { const m = objs.find(x => x.userData.obj.name === name); if (m) show(m.userData.obj); return { rec: panel.dataset.rec, status: panel.dataset.status, text: panel.textContent }; }, go };
