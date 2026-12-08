@@ -60,7 +60,7 @@ OPEN = {
  ],
  "earth": [
   ("people", "Entering the true-pressure room", "Stepping from sea-level air into 56.5 kPa risks decompression sickness. Nobody enters until a lock procedure with oxygen prebreathe is set with a specialist physician.", "G198, G205"),
-  ("work", "Chamber and building details", "Drawn: a 13.6 m steel chamber <s>that now holds a whole growth room</s> that must grow slightly to hold the growth room, now 0.13 m longer (DR-88, HOLD 160), on two saddles (D-407); the crew lock with oxygen masks that exhale overboard so the lock never turns oxygen-rich (D-408); chillers and dry coolers (D-409). Code design and stamping are still for licensed engineers.", "E-138, HOLD 115 to 120"),
+  ("work", "Chamber and building details", "Drawn: a <s>13.6 m</s> 13.7 m steel chamber <s>that now holds a whole growth room</s> <s>that must grow slightly to hold the growth room, now 0.13 m longer (DR-88, HOLD 160)</s> that holds the longer growth room (DR-88; HOLD 160 resolved, E-331), on two saddles (D-407); the crew lock with oxygen masks that exhale overboard so the lock never turns oxygen-rich (D-408); chillers and dry coolers (D-409). Code design and stamping are still for licensed engineers.", "E-138, HOLD 115 to 120"),
   ("work", "Solar size and grid connection", "How much of the twin's energy comes from its own solar field.", "HOLD 83, HOLD 84"),
   ("work", "The community version", "A smaller fresh-produce version for remote northern towns, based on the twin.", "E-096"),
  ]}
@@ -80,6 +80,9 @@ WT3D = {   # 2026-12-08 (Christopher): make the walkthroughs easy to find from t
     "D-407": ("walkthrough/structures.html?site=earth", "See the vacuum chamber in 3D"), "D-408": ("walkthrough/structures.html?site=earth", "See the crew lock in 3D"),
     "D-409": ("walkthrough/structures.html?site=earth", "See the Earth twin's cooling plant in 3D"),
     "D-401": ("walkthrough/structures.html?site=moon", "Walk round the Moon base in 3D"), "D-406": ("walkthrough/structures.html?site=moon", "See the Moon dust lock in 3D")}
+DQ_BLOCK = """<div class="facet" id="drawing-questions"><span class="kicker">DR-103</span><h2 style="margin-top:4px">Questions every drawing must answer</h2>
+<p class="alu">93 questions asked before, while and after drawing anything here: sheets, P&amp;ID sheets, site plans, 3D walkthroughs and concept images (DR-103). Any value not yet known must be a placeholder that says what is needed, why, its likely range, who decides it and which open item settles it. Tested once against defects found by earlier outside reviews (E-330): it would have caught 18 of 20; a generic checklist caught 1. Not yet used on a sheet.</p>
+<p><a class="btn ghost" href="reports/DQ.html">Read the questions</a> <a class="btn ghost" href="reports/E-330.html">How they were tested</a></p></div>"""
 WT_BLOCK = """<div class="facet" id="walkthroughs"><span class="kicker">EXPLORE IN 3D</span><h2 style="margin-top:4px">Walk through the drawings</h2>
 <p class="alu">Every object in these 3D views comes from a reviewed record of the sheets below, and says how sure it is: printed on the drawing, only drawn, an illustrative position, or not yet decided. Parts of a habitat that someone else designs are empty labelled boxes.</p>
 <div class="grid g2">
@@ -281,7 +284,7 @@ def page_loc(key):
 <p class="alu">These are the sheets that matter most for {E(L["name"])}. The sheets below them are shared by all three bases, because inside, the bases are the same. Click any sheet to open it full size.</p>
 {own}
 <h3 style="margin-top:36px">Shared by all three bases</h3><div class="grid g3 dxs">{shared}</div>
-<p>{('<a class="btn" href="walkthrough/structures.html' + {"earth.html": "?site=earth", "moon.html": "?site=moon"}.get(L["slug"], "") + '">Walk round this base in 3D</a> ')}<a class="btn ghost" href="drawings.html">Every sheet with its full explanation</a> <a class="btn ghost" href="files/Mars_to_Table_Drawing_Package_Inc2_RevEG.pdf" download>Download the package (PDF)</a></p></div></section>
+<p>{('<a class="btn" href="walkthrough/structures.html' + {"earth.html": "?site=earth", "moon.html": "?site=moon"}.get(L["slug"], "") + '">Walk round this base in 3D</a> ')}<a class="btn ghost" href="drawings.html">Every sheet with its full explanation</a> <a class="btn ghost" href="files/Mars_to_Table_Drawing_Package_Inc2_RevEH.pdf" download>Download the package (PDF)</a></p></div></section>
 <section class="band"><div class="wrap grid g2"><div><span class="kicker">THE MENU</span><h2>{E(L["venue"])}</h2><p class="alu">The same nutrition-checked 14-sol menu as the other two bases, served the way {E(L["name"])} would serve it.</p><p><a class="btn" href="{L["menu"]}">See the menu</a></p></div>
 <div><a href="{L["menu"]}">{photo("LB-05", cls="art photo")}</a></div></div></section>
 <section class="band" id="open"><div class="wrap"><span class="kicker">OPEN PROBLEMS</span><h2>What is not solved <em>yet</em></h2>
@@ -304,7 +307,7 @@ def page_drawings():
     body = f'''<section class="band"><div class="wrap narrow"><span class="kicker">DRAWINGS · REV {B.BASE["revision"]}</span><h1 style="font-size:clamp(42px,6vw,76px)">Every sheet, <em>explained</em>.</h1>
 <p class="lede">{B.BASE["sheets"]} engineering sheets: what each one is, how to read it, what it shows and what is still open on it. Sheets tagged Moon, Mars or Earth apply there; most apply to all three, because inside, the bases are the same.</p>
 <div class="facet"><p class="alu"><b>New to engineering drawings?</b> Start with D-100 (the whole system on one page), then D-400 (the building), then the sheet for your base: D-401 Moon, D-402 Earth. P&amp;ID means piping and instrument diagram: a map of pipes, pumps, valves and sensors, not a floor plan. A red HOLD means a value not yet decided; D-003 lists them all.</p></div>
-<p><a class="btn" href="files/Mars_to_Table_Drawing_Package_Inc2_RevEG.pdf" download>Download the full package (PDF)</a> <a class="btn ghost" href="#walkthroughs">Explore in 3D</a></p>{WT_BLOCK}</div></section>
+<p><a class="btn" href="files/Mars_to_Table_Drawing_Package_Inc2_RevEH.pdf" download>Download the full package (PDF)</a> <a class="btn ghost" href="#walkthroughs">Explore in 3D</a> <a class="btn ghost" href="reports/DQ.html">Questions every drawing must answer</a></p>{WT_BLOCK}{DQ_BLOCK}</div></section>
 <section class="band" style="padding-top:0"><div class="wrap">{"".join(groups)}</div></section>{VIEWER}'''
     return shell("drawings.html", "Drawings", "All 29 engineering drawings of the Feeding Potential Futures food system, each explained in plain language.", body)
 

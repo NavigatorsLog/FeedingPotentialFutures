@@ -10,6 +10,8 @@ PREFIX = {  # identifier prefixes: meaning, where the records live
  "DR":  [("Decision record", "assets/data/decisions.json")],
  "OI":  [("Open item", "catalog OpenItems table")],
  "XO":  [("Crossover tunnel between neighbouring vessels (XO-01 to XO-03)", "D-400")],
+ "DQ":  [("Drawing question: one of the questions every drawing must answer (DQ-001 to DQ-093)", "DR-103")],
+ "GB":  [("Generic baseline drawing check used for comparison in E-330 (GB-01 to GB-30)", "E-330")],
  "TP":  [("Test procedure for the Earth twin", "Earth twin test procedures v1 to v7; reports/TP-V5.html, TP-V7.html")],
  "R":   [("External review round and its register (R-01 to R-05)", "reports/R-01.html to R-05.html")],
  "C":   [("Claim", "catalog Claims table"), ("controller function inside equipment tags", "D-001")],
@@ -35,7 +37,8 @@ PREFIX = {  # identifier prefixes: meaning, where the records live
  "ED":  [("drawing revision ED (superseded by EE, 2026-12-05)", "drawings.html")],
  "EE":  [("drawing revision EE (superseded by EF, 2026-12-05)", "drawings.html")],
  "EF":  [("drawing revision EF (superseded by EG, 2026-12-05)", "drawings.html")],
- "EG":  [("drawing revision EG (current, E-306)", "drawings.html")],
+ "EG":  [("drawing revision EG (superseded by EH, 2026-12-08)", "drawings.html")],
+ "EH":  [("drawing revision EH (current, E-331)", "drawings.html")],
  "MS":  [("Scenario ID in the CG-EVAL1 review checklist (MS-001 complete agricultural shutdown)", "questions.json; R05_external_question_bank_v1.json"), ("magnetic separator", "D-001")],
  "SW":  [("Scenario ID in the CG-EVAL1 review checklist (software and data cases)", "questions.json")],
  "REL": [("Scenario ID in the general audit list (reliability cases, REL-002 loss of cooling)", "audit.html")],
@@ -241,7 +244,7 @@ DEF = {
 
 # Exclusions, each with its class
 WORD = "ordinary English word written in capitals (heading, status word or emphasis)"
-REVL = "drawing revision letter (Rev CU to Rev EG, after D-001's table ends)"
+REVL = "drawing revision letter (Rev CU to Rev EH, after D-001's table ends)"
 MODEL = "maker's product model code"
 LOCAL = "label local to one page and explained there"
 ROMAN = "Roman numeral (Artemis II, BIOS phase III)"

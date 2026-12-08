@@ -14,6 +14,7 @@ RULES = [
  ("drawing sheets", "sheets in the current drawing package", lambda d: d["rel"].get("drawing_sheets")),
  ("holds", "numbered holds, HOLD 1 to the last, resolved ones included; 'open' and 'resolved' are separate figures", lambda d: d["rel"].get("holds", {}).get("numbered")),
  ("documents", "files listed in release.json documents (every file served except machine files and page assets, E-295)", lambda d: len(d["rel"].get("documents", []))),
+ ("drawing questions", "entries in files/drawing_questions.json, the drawing question bank (DR-103), DQ-001 to the last; a separate set from the question ledger's questions, so pages name it as drawing questions or the drawing question bank (2026-12-08)", lambda d: len(d["dq"]["questions"]) if d.get("dq") else None),
 ]
 DESIGN = "Design figures (crew of 15, 500 sols or 513.75 days on Mars, 36 dishes, a 14-sol menu) are design choices, not counts of records."
 def compute(site, rel=None):
@@ -21,5 +22,6 @@ def compute(site, rel=None):
     q = J("assets/data/questions.json"); q = q["questions"] if isinstance(q, dict) and "questions" in q else q
     if rel is None:
         rel = J("release.json") if os.path.exists(os.path.join(site, "release.json")) else {}
-    d = dict(cat=J("assets/data/catalog.json"), dec=J("assets/data/decisions.json"), q=q, rel=rel)
+    d = dict(cat=J("assets/data/catalog.json"), dec=J("assets/data/decisions.json"), q=q, rel=rel,
+             dq=J("files/drawing_questions.json") if os.path.exists(os.path.join(site, "files/drawing_questions.json")) else None)
     return [dict(count=n, rule=r, value=f(d)) for n, r, f in RULES]

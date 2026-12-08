@@ -204,7 +204,7 @@ REVIEW_EXCLUDE = (".git", "question-ledger/decoys", "question-ledger/projects/ma
                   "question-ledger/tools/nightly.py", "question-ledger/tools/review_packets.py", "question-ledger/tools/review_format.py", "question-ledger/tools/reviewer_prompt.md",
                   "question-ledger/tools/nightly_task_prompt.md", "question-ledger/tools/import_reviews.py", "question-ledger/tools/__pycache__",
                   "question-ledger/AUTOMATION.md", "evidence/E246", "evidence/E249", "tools/site_pages",
-                  "question-ledger/projects/mars-to-table/evidence/E311/keys", "question-ledger/projects/mars-to-table/evidence/E311/verdicts", "question-ledger/projects/mars-to-table/evidence/E312/verdicts_opus.json", "question-ledger/projects/mars-to-table/evidence/E312/verdicts_sonnet.json", "question-ledger/projects/mars-to-table/evidence/E312/key_E312.json", "question-ledger/projects/mars-to-table/evidence/E318/E318_key.json", "question-ledger/projects/mars-to-table/evidence/E318/E318_key_round2.json", "question-ledger/projects/mars-to-table/evidence/E320/E320_key.json", "question-ledger/projects/mars-to-table/evidence/E320/E320_key_round2.json", "question-ledger/projects/mars-to-table/evidence/E323/keys", "question-ledger/projects/mars-to-table/evidence/E325/keys", "question-ledger/projects/mars-to-table/evidence/E327/keys")   # 2026-12-07 (E-314 stage 3): walkthrough record keys kept out; they had to be removed by hand from review tree S19   # E-314: archived sweep keys and verdicts kept out (reviewers kept tripping over them)   # fix 6 (after P113): the decoy method and key location stay out of reach
+                  "question-ledger/projects/mars-to-table/evidence/E311/keys", "question-ledger/projects/mars-to-table/evidence/E311/verdicts", "question-ledger/projects/mars-to-table/evidence/E312/verdicts_opus.json", "question-ledger/projects/mars-to-table/evidence/E312/verdicts_sonnet.json", "question-ledger/projects/mars-to-table/evidence/E312/key_E312.json", "question-ledger/projects/mars-to-table/evidence/E318/E318_key.json", "question-ledger/projects/mars-to-table/evidence/E318/E318_key_round2.json", "question-ledger/projects/mars-to-table/evidence/E320/E320_key.json", "question-ledger/projects/mars-to-table/evidence/E320/E320_key_round2.json", "question-ledger/projects/mars-to-table/evidence/E323/keys", "question-ledger/projects/mars-to-table/evidence/E325/keys", "question-ledger/projects/mars-to-table/evidence/E327/keys", "question-ledger/projects/mars-to-table/evidence/E330/keys", "question-ledger/projects/mars-to-table/evidence/E330/verdicts")   # 2026-12-07 (E-314 stage 3): walkthrough record keys kept out; they had to be removed by hand from review tree S19   # E-314: archived sweep keys and verdicts kept out (reviewers kept tripping over them)   # fix 6 (after P113): the decoy method and key location stay out of reach
                   # fix 7 (after P114 to P116): the other tools stay in, because answers cite them (check_ledger.py, build_evidence_index.py)
 def cmd_review_tree(DEST):
     # E-246 dry-run fix 5 (after blind review P112): reviewers read a copy of the repository without the published answers
@@ -221,6 +221,36 @@ def cmd_review_tree(DEST):
     os.makedirs(f"{DEST}/review_packets", exist_ok=True)
     left = [x for x in REVIEW_EXCLUDE if os.path.exists(os.path.join(DEST, x))]
     if left: sys.exit(f"review tree still holds {left}; refusing")
+    # 2026-12-08 fix 8 (found by blind reviewer P226): since E-253 (2026-12-03) the audit page printed every ledger answer,
+    # e.g. "Q-0049 ... (No)", so a reviewer could look up the published answer instead of reading the record.
+    # Redact answers in the review copy of the audit page, then refuse any tree that still shows ledger answers in bulk.
+    import re as _re, html as _html
+    ap = os.path.join(DEST, "site", "audit.html")
+    if os.path.exists(ap):
+        s = open(ap, encoding="utf-8").read()
+        s = _re.sub(r"\((Yes|No|N/A)\)", "(answer withheld for review)", s)
+        s = _re.sub(r"(Answer:\s*(?:<[^>]+>\s*)*)(Yes|No|N/A)\b", r"\1[withheld]", s)
+        open(ap, "w", encoding="utf-8").write(s)
+    LEAK = _re.compile(r"\b(?:Q-\d{4}|CQ-\d+)\b[^<>]{0,400}?\((?:Yes|No|N/A)\)|\b(?:Q-\d{4}|CQ-\d+)\b.{0,300}?Answer: (?:Yes|No|N/A)")
+    bad = []
+    for dp, dn, fn in os.walk(DEST):
+        for n in fn:
+            if not n.endswith((".html", ".json", ".csv", ".md", ".txt", ".js")): continue
+            f = os.path.join(dp, n)
+            t = _html.unescape(_re.sub(r"<[^>]+>", " ", open(f, encoding="utf-8", errors="ignore").read()))
+            k = len(LEAK.findall(t))
+            if k > 3: bad.append((os.path.relpath(f, DEST), k))
+    if bad: sys.exit(f"review tree shows ledger answers in bulk {bad}; refusing")
+    # 2026-12-08 fix 9 (reviewers of P230 to P235 reported old adjudication, follow-up and verdict files in the review copy): leave out any JSON file
+    # that pairs five or more question IDs with answer, fix, basis or verdict fields, since a fix swapped by a K1 decoy could be looked up there.
+    QID = _re.compile(r'"(?:Q-\d{4}|CQ-\d+)"'); FLD = _re.compile(r'"(?:answer|fix|current_fix|basis|verdict|follow_up|why_not)"\s*:|"(?:Q-\d{4}|CQ-\d+)"\s*:\s*"OI-')
+    dropped = []
+    for dp, dn, fn in os.walk(DEST):
+        for n in fn:
+            if not n.endswith(".json") or "review_packets" in dp: continue
+            f = os.path.join(dp, n); t = open(f, encoding="utf-8", errors="ignore").read()
+            if len(set(QID.findall(t))) >= 5 and FLD.search(t): os.remove(f); dropped.append(os.path.relpath(f, DEST))
+    print(json.dumps({"dropped_answer_like_files": sorted(dropped)}))
     print(json.dumps({"review_tree": DEST, "excluded": list(REVIEW_EXCLUDE)}))
 
 if __name__ == "__main__":
