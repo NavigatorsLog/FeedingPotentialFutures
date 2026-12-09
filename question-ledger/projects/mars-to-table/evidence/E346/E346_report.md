@@ -26,7 +26,7 @@ prereg_E346.md (hash in FROZEN_HASHES_E346.txt), frozen before the item-by-item 
 | Run-conditional, N/A stands | 52 |
 | Practice now, re-answered | 15 (13 No, 2 Yes at E2) |
 
-Re-answered: Q-2990 (No, OI-268), Q-2996 (No, OI-370), Q-2997 (Yes), Q-3001 (No, OI-379), Q-3006 (Yes), Q-3011 (No, OI-268), Q-2771 (No, OI-349), Q-2870 (No, OI-370), Q-2942 (No, OI-379), Q-2943 to Q-2945 and Q-2947 to Q-2949 (No, OI-274).
+Re-answered: Q-2990 (No, OI-268), Q-2996 (No, OI-370), Q-2997 (Yes), Q-3001 (No, OI-379), Q-3006 (Yes), Q-3011 (No, OI-268), Q-2771 (No, OI-349), Q-2870 (No, OI-370), Q-2942 (No, ~~OI-379~~ OI-274 after P261), Q-2943 to Q-2945 and Q-2947 to Q-2949 (No, OI-274).
 
 ## Seven unclear calls (decided by sibling) [CL]
 Q-2990 (sibling Q-2989), Q-2768 to Q-2770 (Q-2767, N/A stands), Q-2771 (Q-2826), Q-2870 (Q-2982), Q-2942 to Q-2949 (Q-2946).
