@@ -3784,6 +3784,17 @@
     "The error was mine, from reading E-150's converters_kW as the drawn converter rating; found by checking the drawing before building on the claim",
     "1",
     "2026-12-09"
+   ],
+   [
+    "E-344",
+    "Rerun the HOLD 155 chain on the bigger crop plan: room equipment loads (E-178), diode ORs and panel converters (E-179, DR-68), G1 and G2 heater feeders (E-180, DR-69), ride-through batteries (E-154, E-161, DR-63)",
+    "prereg_E344.md 6e3cf3bb, amendment 1 (E-179's commons feeder from E-150, after its mapping control failed); the original scripts run unchanged on mapped inputs; DR-69 rows and feeders rebuilt by rule (post hoc, before seeing their output)",
+    "R: each script reproduces its published result; M: each mapping rebuilds the frozen earlier-plan inputs (decoy: all motors as section motors must fail); values that pass their own checks replace the earlier ones on D-205; a failing check is held; HOLD 155 resolves only if every value it covers is replaced and the mass roll-up re-totalled",
+    "R controls 5 of 5 PASS. M controls: E-178 and E-180 PASS, decoy fails as required, E-179 FAIL on the commons feeder (amendment 1, then PASS). DR-69 rows rebuild exact on the earlier plan; raised-feeder rebuild FAIL on G2 by route-length rounding (13.8/19.1 vs E-151's 13.83/19.05 m; diagnosed, E-151 lengths used). Bigger plan: room running loads up 3 to 8%; E-178 checks pass, and its direct-on-line start decoy now fails (1,490 A vs 1,440 A); E-179 only B passes as before, section converters 513.2 kW (was 488.5); E-180 raises G1 and G2 again (24.9, 24.88 kW); diode ORs 207, 208, 371, 398 A; G1, G2 heater feeders 164 A on 250 A, 500 kcmil; as-drawn worst path 1.83%. Ride-through: 9 strings at 156.4 kW carry 121.9 A per string, 92.4% of the cell rating against the 90% margin (cold 95.6%): FAIL, held (OI-446)",
+    "Rev EO: D-205 converter table, diode ORs and G1, G2 heater feeders on the bigger plan; D1 to D20 PASS, frame 0, stricter source check 19 numbers 0 fails, decoy rejected. HOLD 155 stays open, narrowed to the ride-through decision and the mass roll-up",
+    "E-179's own C1 control is tied to E-150's commons value (fails with E-177's, reported as a sensitivity); freeze-hold, survival loads, plant one-out capacity and relay limits kept as they were; the scripted decoy swap in the source check did not apply and was rerun directly",
+    "1",
+    "2026-12-09"
    ]
   ]
  },
@@ -8716,6 +8727,12 @@
     "NO-TEST N/A ANSWERS OUT OF CONTEXT (E-341, blind reviews P249 and P255): 67 N/A answers say no test has been run; some sit in question blocks that are not about test runs (8 under Superseded, 9 under Interfaces, 21 under All No Yes Unanswered), where the question applies now. Q-2946 was one (now No); Q-1117 is in the reopen queue. Re-read each against its block",
     "Claude",
     "Open (2026-12-09), from E-341"
+   ],
+   [
+    "OI-446",
+    "RIDE-THROUGH ON THE BIGGER CROP PLAN (E-344, decision for Christopher): the drawn ride-through (DR-63, 9 strings of 66 Ah LFP per bus) carries 121.9 A per string at the 156.4 kW essential bus, 92.4% of the cell's continuous rating against the 90% margin E-161 set (95.6% with cold cells); it was 88.3% on the earlier plan. Options: (A) keep 9 strings and accept 92 to 96% of the rating (no mass change); (B) 10 strings, 83 to 86% (about +0.35 t for two units, bay recheck); (C) keep the bus at or below 152.4 kW before shed (shed about 4 kW sooner, D-210 shed list)",
+    "Christopher",
+    "Open (2026-12-09), from E-344"
    ]
   ]
  },

@@ -560,7 +560,7 @@ def page_drawings():
                      f'<img loading="lazy" src="drawings/{stem}_thumb.webp" alt="Sheet {sid}: {E(title)}" width="900" height="582"><div class="cap"><b>{sid} · Rev AZ</b>{E(title)}</div></a>')
     body = f'''<section class="band"><div class="wrap"><span class="kicker">DRAWINGS · REV AL · 2026-11-25</span><h1 style="font-size:clamp(42px,6vw,76px)">Every sheet, <em>open</em>.</h1>
 <p class="lede">Twenty-two sheets. For Mars: block diagram, electrical one-lines, P&amp;IDs for water, air, heat and the power-free heater, the pressure vessel arrangement, the commons process, safety functions and requirements, the test plan, fire protection, and alarms and egress. For the Moon: the power one-line (D-201) and the site plan at the lunar south pole (D-401). For the Earth twin: the power one-line (D-202) and the Fresno site plan (D-402). Concept drawings, not for construction. {LABEL}.</p>
-<p><a class="btn" href="files/Mars_to_Table_Drawing_Package_Inc2_RevEN.pdf" download>Download the full package (PDF)</a></p></div></section>
+<p><a class="btn" href="files/Mars_to_Table_Drawing_Package_Inc2_RevEO.pdf" download>Download the full package (PDF)</a></p></div></section>
 <section class="band" style="padding-top:0"><div class="wrap"><div class="sheets">{"".join(cards)}</div>
 <p class="src" style="margin-top:18px">Click a sheet to open it; click the drawing to zoom. Each sheet also opens as its own PDF. Holds on the sheets mark undecided items: do not assume them.</p></div></section>
 <dialog class="viewer" aria-label="Drawing viewer"><div class="vbar"><span class="ttl"></span><span><a class="btn ghost dl" href="#" download>PDF</a> <button class="close" type="button">Close</button></span></div><div class="pane"><img alt=""></div></dialog>'''
@@ -626,7 +626,7 @@ def page_library():
 <p class="lede">The research catalog, all decisions and every experiment report, as kept. Search by word or ID (C-245, DR-19, D-340).</p>
 <label class="mute" for="lq">Search</label><input class="search" id="lq" type="search" placeholder="Search experiments, claims, decisions, open items, sources" autocomplete="off">
 <div class="tabs" role="group" aria-label="Filter by record type"></div><p class="count" aria-live="polite"></p><div class="results"></div>
-<p class="src" style="margin-top:20px">Downloads: <a href="files/hazard_register_status_rev_AE.csv" download>hazard register (CSV)</a> · <a href="files/Mars_to_Table_Drawing_Package_Inc2_RevEN.pdf" download>drawing package (PDF)</a> · <a href="assets/data/catalog.json" download>research catalog (JSON)</a> · <a href="assets/data/menu.json" download>14-sol menu (JSON)</a></p></div></section>'''
+<p class="src" style="margin-top:20px">Downloads: <a href="files/hazard_register_status_rev_AE.csv" download>hazard register (CSV)</a> · <a href="files/Mars_to_Table_Drawing_Package_Inc2_RevEO.pdf" download>drawing package (PDF)</a> · <a href="assets/data/catalog.json" download>research catalog (JSON)</a> · <a href="assets/data/menu.json" download>14-sol menu (JSON)</a></p></div></section>'''
     return shell("library.html", "Library", "Search the full Mars to Table research record: experiments, claims, decisions, open items, sources and reports.", body)
 
 # ---------------------------------------------------------------- reports

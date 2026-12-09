@@ -284,7 +284,7 @@ def page_loc(key):
 <p class="alu">These are the sheets that matter most for {E(L["name"])}. The sheets below them are shared by all three bases, because inside, the bases are the same. Click any sheet to open it full size.</p>
 {own}
 <h3 style="margin-top:36px">Shared by all three bases</h3><div class="grid g3 dxs">{shared}</div>
-<p>{('<a class="btn" href="walkthrough/structures.html' + {"earth.html": "?site=earth", "moon.html": "?site=moon"}.get(L["slug"], "") + '">Walk round this base in 3D</a> ')}<a class="btn ghost" href="drawings.html">Every sheet with its full explanation</a> <a class="btn ghost" href="files/Mars_to_Table_Drawing_Package_Inc2_RevEN.pdf" download>Download the package (PDF)</a></p></div></section>
+<p>{('<a class="btn" href="walkthrough/structures.html' + {"earth.html": "?site=earth", "moon.html": "?site=moon"}.get(L["slug"], "") + '">Walk round this base in 3D</a> ')}<a class="btn ghost" href="drawings.html">Every sheet with its full explanation</a> <a class="btn ghost" href="files/Mars_to_Table_Drawing_Package_Inc2_RevEO.pdf" download>Download the package (PDF)</a></p></div></section>
 <section class="band"><div class="wrap grid g2"><div><span class="kicker">THE MENU</span><h2>{E(L["venue"])}</h2><p class="alu">The same nutrition-checked 14-sol menu as the other two bases, served the way {E(L["name"])} would serve it.</p><p><a class="btn" href="{L["menu"]}">See the menu</a></p></div>
 <div><a href="{L["menu"]}">{photo("LB-05", cls="art photo")}</a></div></div></section>
 <section class="band" id="open"><div class="wrap"><span class="kicker">OPEN PROBLEMS</span><h2>What is not solved <em>yet</em></h2>
@@ -307,7 +307,7 @@ def page_drawings():
     body = f'''<section class="band"><div class="wrap narrow"><span class="kicker">DRAWINGS · REV {B.BASE["revision"]}</span><h1 style="font-size:clamp(42px,6vw,76px)">Every sheet, <em>explained</em>.</h1>
 <p class="lede">{B.BASE["sheets"]} engineering sheets: what each one is, how to read it, what it shows and what is still open on it. Sheets tagged Moon, Mars or Earth apply there; most apply to all three, because inside, the bases are the same.</p>
 <div class="facet"><p class="alu"><b>New to engineering drawings?</b> Start with D-100 (the whole system on one page), then D-400 (the building), then the sheet for your base: D-401 Moon, D-402 Earth. P&amp;ID means piping and instrument diagram: a map of pipes, pumps, valves and sensors, not a floor plan. A red HOLD means a value not yet decided; D-003 lists them all.</p></div>
-<p><a class="btn" href="files/Mars_to_Table_Drawing_Package_Inc2_RevEN.pdf" download>Download the full package (PDF)</a> <a class="btn ghost" href="#walkthroughs">Explore in 3D</a> <a class="btn ghost" href="reports/DQ.html">Questions every drawing must answer</a></p>{WT_BLOCK}{DQ_BLOCK}</div></section>
+<p><a class="btn" href="files/Mars_to_Table_Drawing_Package_Inc2_RevEO.pdf" download>Download the full package (PDF)</a> <a class="btn ghost" href="#walkthroughs">Explore in 3D</a> <a class="btn ghost" href="reports/DQ.html">Questions every drawing must answer</a></p>{WT_BLOCK}{DQ_BLOCK}</div></section>
 <section class="band" style="padding-top:0"><div class="wrap">{"".join(groups)}</div></section>{VIEWER}'''
     return shell("drawings.html", "Drawings", "All 29 engineering drawings of the Feeding Potential Futures food system, each explained in plain language.", body)
 

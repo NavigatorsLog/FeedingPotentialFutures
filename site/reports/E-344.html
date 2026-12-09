@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="index,follow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-344</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not yet passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-344 report: the HOLD 155 chain on the bigger crop plan</h1>
+<p>AI safety gate not yet passed; human review required (DR-25).</p>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>I reran the rest of HOLD 155 on the bigger crop plan.</strong> That covers the room equipment loads, the diode ORs, the panel converters, the G1 and G2 heater feeders and the ride-through batteries. Each script first reproduced its own published result.</li>
+<li><strong>Every part except the ride-through batteries passes, and Rev EO draws it.</strong></li>
+<li>The equipment loads grow 3 to 8% (more lit area, more transpiration).</li>
+<li>G1 and G2 still need their raised heater sections (24.9 kW).</li>
+<li>The diode ORs rise to 207, 208, 371 and 398 A.</li>
+<li>The heater feeders keep their cable and breaker.</li>
+<li><strong>The ride-through battery is held: it now runs its cells harder than its own rule allows.</strong> At the larger essential bus (156.4 kW), each of the 9 strings carries 92.4% of the cell rating, against a 90% margin; it was 88.3%. That needs your decision (OI-446).</li>
+<li><strong>Margins are shrinking.</strong> A direct-on-line motor start, which used to fit, would now trip the bus relay overload. The soft-start design still passes.</li>
+</ul>
+<h2>Instrument and controls</h2>
+<ul>
+<li><strong>Scripts:</strong> E-178, E-179, E-180, E-154 and E-161 ran byte for byte, with only their inputs swapped.</li>
+<li><strong>Input mappings:</strong> fixed in the preregistration. Each was tested by rebuilding the earlier plan's frozen inputs from the earlier plan's results.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R: each script reproduces its published result (5)</td>
+<td>5 PASS</td>
+</tr>
+<tr>
+<td>M: E-178 inputs from E-049 and E-062</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>M: E-180 inputs from E-178</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>M decoy: all motors as section motors</td>
+<td>FAILS, as required</td>
+</tr>
+<tr>
+<td>M: E-179 inputs from E-178 and E-150</td>
+<td><strong>FAIL</strong> on the commons feeder (17.51 vs the frozen 15.2 kW); amendment 1 maps it to E-150's value, then PASS</td>
+</tr>
+<tr>
+<td>DR-69 table rows rebuilt by rule (post hoc, written before seeing output)</td>
+<td>exact on the earlier plan</td>
+</tr>
+<tr>
+<td>DR-69 raised feeders rebuilt with E-151</td>
+<td><strong>FAIL</strong> on G2 by rounding (DR-69 used 13.8 and 19.1 m; E-151 gives 13.83 and 19.05 m; 0.1 kg, 0.002 points of voltage drop, same size and breaker); E-151 lengths used</td>
+</tr>
+</tbody>
+</table>
+<h2>Results on the bigger crop plan</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Earlier plan</th>
+<th>Bigger plan</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Room running loads G1 to G4 (kW)</td>
+<td>15.08, 14.40, 23.35, 22.83</td>
+<td>15.59, 14.84, 24.75, 24.77</td>
+<td>E-178 checks pass</td>
+</tr>
+<tr>
+<td>Soft-start drive (kW)</td>
+<td>97.9</td>
+<td>103.4</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>Direct-on-line start decoy</td>
+<td>1,412 A (fit under 1,440 A)</td>
+<td>1,490 A (does not fit)</td>
+<td>the decoy now fails, as a decoy should</td>
+</tr>
+<tr>
+<td>Section converters, total (kW)</td>
+<td>488.5</td>
+<td>513.2</td>
+<td>only arrangement B passes, as before</td>
+</tr>
+<tr>
+<td>G1, G2 freeze-case sections (kW)</td>
+<td>24.53, 24.52</td>
+<td>24.90, 24.88</td>
+<td>raised, as DR-69</td>
+</tr>
+<tr>
+<td>Diode ORs G1 to G4 (A)</td>
+<td>205, 207, 350, 377</td>
+<td>207, 208, 371, 398</td>
+<td></td>
+</tr>
+<tr>
+<td>G1, G2 heater feeders</td>
+<td>161 A, 250 A, 500 kcmil</td>
+<td>164 A, 250 A, 500 kcmil</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>As-drawn worst voltage-drop path</td>
+<td>1.94%</td>
+<td>1.83%</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>Ride-through, 9 strings, 3.0 V</td>
+<td>116.6 A, 88.3%</td>
+<td>121.9 A, 92.4%</td>
+<td><strong>FAIL (90% margin), held</strong></td>
+</tr>
+<tr>
+<td>Ride-through, 9 strings, 2.9 V cold</td>
+<td>120.6 A, 91.4%</td>
+<td>126.2 A, 95.6%</td>
+<td>fail (it already failed on the earlier plan)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sensitivity:</strong> E-179 with E-177's commons feeder (17.59 kW) instead of E-150's. Its own C1 control fails, because that control compares against E-150's converter value, and the converter total rises 2.3 kW (4 kg). It is reported, not used.</p>
+<h2>The ride-through decision (OI-446)</h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Cell current</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A: keep 9 strings</td>
+<td>92 to 96% of the continuous rating (under the 2C limit, over the 90% margin)</td>
+<td>none</td>
+</tr>
+<tr>
+<td>B: 10 strings</td>
+<td>83 to 86%</td>
+<td>about +0.35 t for two units; the DR-63 bay (sized for 9) needs a recheck</td>
+</tr>
+<tr>
+<td>C: keep the bus at or below 152.4 kW before shedding</td>
+<td>90%</td>
+<td>shed about 4 kW sooner; changes the D-210 shed list</td>
+</tr>
+</tbody>
+</table>
+<p>These figures come from E-161's own current formula, which reproduces the run (121.9 A). I'd lean toward B [CL]: it restores the margin the design was chosen on, for the mass of one string per bus. A trades margin for mass, and C changes the shed list.</p>
+<h2>Drawings: Rev EO</h2>
+<ul>
+<li><strong>D-205:</strong> panel converter table, diode ORs, G1 and G2 heater feeders, as-drawn runs and the note.</li>
+<li><strong>D-005:</strong> HOLD 155 narrowed.</li>
+<li><strong>D-001, D-006:</strong> revision entries.</li>
+<li><strong>Checks:</strong> D1 to D20 PASS, frame 0, other sheets unchanged.</li>
+<li><strong>Stricter source check:</strong> 19 numbers, 0 fails. The decoy (399 A) is rejected. The scripted decoy swap did not apply the first time, so I ran it directly (disclosed).</li>
+</ul>
+<h2>Kept as they were, named</h2>
+<ul>
+<li>The freeze-hold heat (E-069 room geometry).</li>
+<li>The survival loads (C-253).</li>
+<li>The plant one-out capacity and relay limits.</li>
+<li>The cell data.</li>
+<li>The electrical mass roll-up (DR-69 converter and cable masses).</li>
+<li>The ride-through strings, until you decide OI-446.</li>
+</ul>
+<p><strong>HOLD 155</strong> stays open, narrowed to the ride-through decision and the mass roll-up.</p>
+<h2>Ledger</h2>
+<ul>
+<li>All 3,155 answers carried forward. None cites anything E-344 changed.</li>
+<li>Because carry-forward only follows citations, I also searched the 27 answers that discuss the ride-through, diode ORs or DR-69. None claims the 90% current margin holds. The Yes answers say the ride-through is documented, quantified, or sized at end of life and checked cold, and E-161's energy check is unchanged on the bigger plan. None changed.</li>
+</ul>
+<h2>Maturity</h2>
+<p>One look (maturity 1). These are desk results.</p></body></html>
