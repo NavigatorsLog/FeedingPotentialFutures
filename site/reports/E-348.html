@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="index,follow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-348</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not yet passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><hr />
+<p>title: "E-348: ten ride-through strings on the bigger crop plan (OI-446, DR-106)"
+date: 2026-12-09
+author: Christopher Blake Head, Navigator's Log R&amp;D (drafted by Claude [CL]; option B chosen by Christopher, DR-106)
+status: AI safety gate not yet passed; human review required (DR-25)</p>
+<hr />
+<h1>E-348: ten ride-through strings (OI-446, DR-106)</h1>
+<p>AI safety gate not yet passed; human review required (DR-25).</p>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>The problem (E-344).</strong> The bigger crop plan raised the load the ride-through batteries carry in the minute before load shedding to 156.4 kW. With 9 strings each cell would run at 92% of its continuous rating, or 96% with cold cells, over the 90% margin.</li>
+<li><strong>Christopher chose option B: ten strings (DR-106).</strong></li>
+<li><strong>E-348 checked B with the original scripts, unchanged.</strong> Ten strings pass every rule fixed in advance: cells at 83% of their rating (86% cold), the modules fit the existing bay, the heater and temperature are unchanged in effect, and the stored energy covers the survival hour with room to spare.</li>
+<li><strong>What it costs:</strong> about 173 kg more per unit, 0.35 t for the two. The bays stay the same size but are now full: the 2 spare module slots are used.</li>
+<li><strong>Drawn on Rev EP</strong> (D-205 mass table, D-210 battery note and bay table). OI-446 is resolved. HOLD 155 stays open for the mass roll-up only.</li>
+</ul>
+<h2>Instruments (prereg_E348.md, hashed before any 10-string run)</h2>
+<ul>
+<li>Current per string: E-161's formula, on E-344's bigger-plan inputs (156.4 kW, 95%, 50 cells in series, 3.0 V and 2.9 V cold).</li>
+<li>Bay: the E-160 script unchanged (sha256 fe09bb7b), DR-63 rerun inputs with only the string count, pack mass (1,385 x 10/8 kg, the E-159 factor DR-63 used) and the pre-shed load changed. Rack kept 5 x 4.</li>
+<li>Energy: E-161's R3 rule.</li>
+</ul>
+<h2>Controls and decoys</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Expected</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E-160 script on the DR-63 inputs reproduces its published bay results</td>
+<td>exact</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Formula reproduces 121.9 A (9 strings, 3.0 V)</td>
+<td>121.9</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Decoy: 11 strings must fail the slot rule (22 modules, 20 slots)</td>
+<td>fail</td>
+<td>fails, as required</td>
+</tr>
+<tr>
+<td>Decoy: 9 strings must fail the current rule</td>
+<td>fail</td>
+<td>fails (92.4%), as required</td>
+</tr>
+</tbody>
+</table>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th>Rule (fixed first)</th>
+<th>9 strings</th>
+<th>10 strings</th>
+<th>11 strings (decoy)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Current at most 118.8 A, 3.0 V</td>
+<td>121.9 A, fail</td>
+<td>109.8 A (83.1%), pass</td>
+<td>99.8 A</td>
+</tr>
+<tr>
+<td>1. Current at most 118.8 A, 2.9 V cold</td>
+<td>126.2 A, fail</td>
+<td>113.5 A (86.0%), pass</td>
+<td>103.2 A</td>
+</tr>
+<tr>
+<td>2. Modules within 20 slots</td>
+<td>18, 2 spare</td>
+<td>20, 0 spare, pass</td>
+<td>22, fail</td>
+</tr>
+<tr>
+<td>3. Heater at most 1 kW (Mars / Moon)</td>
+<td>281 / 18 W</td>
+<td>281 / 18 W, pass</td>
+<td>281 / 18 W</td>
+</tr>
+<tr>
+<td>4. Cells at most 45 degC after the worst event</td>
+<td>32.9 degC</td>
+<td>32.4 degC (+2.4 K), pass</td>
+<td>32.0 degC</td>
+</tr>
+<tr>
+<td>5. Usable energy at least 43.25 kWh</td>
+<td>57.8 kWh</td>
+<td>64.2 of 105.6 kWh, pass</td>
+<td>70.6 kWh</td>
+</tr>
+</tbody>
+</table>
+<p>Mass: pack 1,731 kg each (+173 kg), +0.35 t for both; bay shell and insulation unchanged (276 kg Mars, 192 kg Moon each). D-205's Moon electrical hardware total moves from 15,166 to 15,512 kg.</p>
+<h2>Drawings (Rev EP)</h2>
+<ul>
+<li>D-210: note 3 reads 10 strings, 105.6 kWh, about 1,731 kg (DR-60, DR-106); the bay table uses the ten-string E-160 run.</li>
+<li>D-205: battery packs row "ten strings, DR-106"; total hardware 15,512 kg (15.5 t in the ESM table).</li>
+<li>Checks: D1 to D20 PASS; frame 0 outside; the stricter source check passed all 8 changed numbers after one finding: it flagged "15.5" on D-205, which is the hardware total in tonnes by the generator's own arithmetic. That value was derived and registered (register_ep_step2.py), not read back from the drawing. Decoy 1,558 (the old pack mass) rejected.</li>
+<li>Two first-build faults fixed before publishing: an unregistered-value failure (values then registered from the result files) and a D-210 text overflow (the note and table header were shortened to name DR-106 rather than DR-63 and DR-106).</li>
+</ul>
+<h2>Disclosures</h2>
+<ul>
+<li>The results field <code>bay_shell_change_vs_DR63: true</code> is misnamed: it is true when the shell mass is the <strong>same</strong> as DR-63, which it is. The frozen script was not edited.</li>
+<li>Losing the 2 spare slots means a failed module has no empty slot to go to during a swap. That is reported, not judged; a sixth rack column would restore spares at a bay size change [CL].</li>
+<li>Twelve ledger answers cite the battery work (E-154, E-161). None is made wrong: their statements describe E-161's checks, which remain true and conservative. They are not re-answered.</li>
+<li>One look (desk study). The cell rating and the 90% margin are the same sources and choices as E-161.</li>
+</ul>
+<h2>Maturity</h2>
+<p>Option B passes one preregistered check with the original instruments. Nothing here is tested hardware; TP-04 (cells) is still unrun.</p></body></html>
