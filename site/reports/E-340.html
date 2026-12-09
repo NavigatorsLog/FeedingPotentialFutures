@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="index,follow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-340</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not yet passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-340 report: the power chain on the bigger crop plan (HOLD 151, HOLD 155, OI-263)</h1>
+<p>AI safety gate not yet passed; human review required (DR-25).</p>
+<h2>Plain-language summary</h2>
+<ul>
+<li>I reran every script in the power chain, unchanged, on the bigger crop plan (DR-87). Each one first had to reproduce its own published result. All seven did.</li>
+<li><strong>Every feeder still passes its sizing rule.</strong> Two feeders step up:</li>
+<li>G4 normal: from a 600 A to a 700 A breaker, on 3 x 500 kcmil aluminium.</li>
+<li>G3 essential A and B: from 500 A to 600 A breakers, on 3 x 350 kcmil.</li>
+<li><strong>The main board load rises from 337.0 to 354.7 kW</strong> (2,333 A). The 4,000 A main breaker still holds.</li>
+<li><strong>The staggered light-schedule peak rises from 297.5 to 314.4 kW.</strong> The all-lights-on peak rises from 316.8 to 334.4 kW.</li>
+<li><strong>One table now lists every power total side by side (OI-263, partly addressed).</strong> Each row says what the total is and what it sizes.</li>
+<li><strong>Rev EM puts the new numbers on the power sheets.</strong> D-100, D-200, D-205 and D-310's module table now use the bigger plan. HOLD 151 is resolved. HOLD 155 stays open for the parts not rerun.</li>
+</ul>
+<h2>Instrument and controls</h2>
+<p>The original scripts were run byte for byte, with only their input files swapped. Every script and input file is hashed in FROZEN_HASHES_E340.txt.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Script</th>
+<th>Control (original inputs)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1 room split</td>
+<td>E-049 (guard lines removed, amendment 1)</td>
+<td>identical except the script hash</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>S2 room peaks</td>
+<td>E-058 rule (s2_peaks.py)</td>
+<td>peaks_e058.json within 3.6e-15 kW</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>S3 allowance split</td>
+<td>E-062 Part A</td>
+<td>identical</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>S4 light schedule</td>
+<td>E-205</td>
+<td>identical</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>S5 feeders, main bus</td>
+<td>E-150 on rebuilt aluminium inputs (amendment 2)</td>
+<td>identical to sens_al160.json</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>S6 as-drawn layout</td>
+<td>E-151 layout C</td>
+<td>identical to asdrawn_C.json</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>S7 commons feeders</td>
+<td>E-177</td>
+<td>identical</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>Decoy</td>
+<td>S1 with every crop area doubled</td>
+<td>must not pass quietly</td>
+<td>pass: stops at E-049's volume check (off by 100%)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Deviations, disclosed:</strong>
+- The decoy ran after S2 to S7, not with S1.
+- Copying the 8.9 GB drawing folder for a one-file swap nearly filled the disk. I stopped that run. S5 to S7 then ran in a small workspace holding only the script and the files it opens; the script hash was checked before each run.
+- The aluminium inputs behind the drawn feeder schedule had never been saved, because E-150's sensitivity script rewrote its inputs in place. I rebuilt them from NEC Table 310.16 (resistivity 3.45e-8 ohm m [CL]). They reproduce the saved result exactly, and 3.44e-8 and 3.46e-8 both fail. Amendment 2 was frozen before the bigger-plan run.</p>
+<h2>Results on the bigger crop plan</h2>
+<table>
+<thead>
+<tr>
+<th>Feeder</th>
+<th>Load (kW)</th>
+<th>Current (A)</th>
+<th>Breaker (A)</th>
+<th>Conductor</th>
+<th>Passes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1-01 normal</td>
+<td>28.5</td>
+<td>188</td>
+<td>300</td>
+<td>2 x 4/0</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>G1-02/03 essential</td>
+<td>22.4</td>
+<td>147</td>
+<td>225</td>
+<td>1 x 400</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>G2-01 normal</td>
+<td>26.7</td>
+<td>176</td>
+<td>250</td>
+<td>1 x 500</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>G2-02/03 essential</td>
+<td>20.6</td>
+<td>135</td>
+<td>200</td>
+<td>1 x 350</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>G3-01 normal</td>
+<td>63.1</td>
+<td>415</td>
+<td>600</td>
+<td>3 x 350</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>G3-02/03 essential</td>
+<td>55.3</td>
+<td>364</td>
+<td>600 (was 500)</td>
+<td>3 x 350 (was 2 x 500)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>G4-01 normal</td>
+<td>64.8</td>
+<td>426</td>
+<td>700 (was 600)</td>
+<td>3 x 500 (was 3 x 350)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>G4-02/03 essential</td>
+<td>58.1</td>
+<td>382</td>
+<td>600</td>
+<td>3 x 350</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>C1-01 commons (E-177)</td>
+<td>17.6</td>
+<td>116</td>
+<td>175</td>
+<td>1 x 300</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Main board MDP-01:</strong> 354.7 kW, 2,333 A, needs 3,292 A, 4,000 A breaker.</li>
+<li><strong>Panel converters:</strong> G1 50.9, G2 47.2, G3 118.3, G4 122.9, C1 15.3 kW.</li>
+<li><strong>As-drawn layout (E-151 C):</strong></li>
+<li>Worst voltage-drop path 1.94% (limit 3%).</li>
+<li>No room lost on a single fault.</li>
+<li>Aluminium mass 1,227.7 kg (was 1,176.7).</li>
+<li>Cabinet-fit check still fails for MDP-01. That failure is the same one already open on the old plan, not new.</li>
+<li><strong>Each essential bus:</strong> 156.4 kW (was 149.5).</li>
+<li><strong>Two built-in script checks read false on the bigger plan, as expected.</strong> E-150 C1 is pinned to the old G4 currents (358 A and 702 A), and E-151 C3 is pinned to the old mass (715.5 kg). They check calibration against the old plan, not sizing.</li>
+</ul>
+<h2>OI-263 roll-up (same code for both plans; self-checks pass)</h2>
+<table>
+<thead>
+<tr>
+<th>Total</th>
+<th>What it is</th>
+<th>P9 (kW)</th>
+<th>P10 (kW)</th>
+<th>Change</th>
+<th>What it sizes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Average design load, four growth rooms</td>
+<td>Daily average at design draw</td>
+<td>267.8</td>
+<td>283.4</td>
+<td>+15.7</td>
+<td>Energy per sol, plant sizing, heat rejection average</td>
+</tr>
+<tr>
+<td>Average target load</td>
+<td>Daily average at target draw (E-062)</td>
+<td>147.4</td>
+<td>157.6</td>
+<td>+10.2</td>
+<td>Floor the plant must always cover</td>
+</tr>
+<tr>
+<td>Commons allowance</td>
+<td>E-049 R3</td>
+<td>4.9</td>
+<td>5.0</td>
+<td>+0.1</td>
+<td>Commons feeder base</td>
+</tr>
+<tr>
+<td>Average connected load</td>
+<td>Design plus commons</td>
+<td>272.7</td>
+<td>288.4</td>
+<td>+15.7</td>
+<td>Energy budget (equals E-205 average)</td>
+</tr>
+<tr>
+<td>Peak design load</td>
+<td>Every light in each room on at once (E-058)</td>
+<td>311.8</td>
+<td>329.4</td>
+<td>+17.6</td>
+<td>Room converters and panels</td>
+</tr>
+<tr>
+<td>Peak connected load</td>
+<td>Peak design plus commons</td>
+<td>316.8</td>
+<td>334.4</td>
+<td>+17.7</td>
+<td>Worst case unstaggered (D-100, D-200)</td>
+</tr>
+<tr>
+<td>Light-schedule peak, unstaggered</td>
+<td>E-205 SA</td>
+<td>316.8</td>
+<td>334.5</td>
+<td>+17.7</td>
+<td>Check on the line above</td>
+</tr>
+<tr>
+<td>Light-schedule peak, staggered</td>
+<td>E-205 with DR-82 starts</td>
+<td>297.5</td>
+<td>314.4</td>
+<td>+16.9</td>
+<td>Generation and storage at the adopted schedule</td>
+</tr>
+<tr>
+<td>Main board MDP-01</td>
+<td>Peak lights, non-lighting, harvest peaks, galley at cap (E-150)</td>
+<td>337.0</td>
+<td>354.7</td>
+<td>+17.7</td>
+<td>Main bus and breaker</td>
+</tr>
+<tr>
+<td>Each essential bus</td>
+<td>Four essential A feeders (E-151)</td>
+<td>149.5</td>
+<td>156.4</td>
+<td>+6.9</td>
+<td>ATS and backup feeders</td>
+</tr>
+<tr>
+<td>Commons feeder E-C1-01</td>
+<td>E-177 R2</td>
+<td>17.5</td>
+<td>17.6</td>
+<td>+0.1</td>
+<td>That feeder</td>
+</tr>
+</tbody>
+</table>
+<h2>Findings</h2>
+<ol>
+<li><strong>New open item: D-205's rows add up to more than its printed main board total.</strong> D-205 prints MDP-01 from E-150, which counts the commons feeder at 15.2 kW. The commons row underneath comes from E-177, at 17.5 kW. So the rows exceed the total by about 2.3 kW, on the old plan and the new one. Adding it in, the main breaker still holds (about 3,310 A needed against 4,000 A). Not fixed by hand.</li>
+<li><strong>E-151's inputs use resistivity 3.44e-8 while E-150's aluminium run needs 3.45e-8</strong> (0.3%). Left as published.</li>
+<li><strong>E-150's sensitivity inputs were never saved.</strong> Now rebuilt, checked and kept (inputs_al160_reconstructed.json).</li>
+</ol>
+<h2>Drawings: Rev EM</h2>
+<p><strong>Bigger-plan values</strong> (generator draw_em.py, built by the kept script patch_em.py from Rev EL by exact, counted replacements):
+- <strong>D-100 and D-200:</strong> module table, peaks and load schedule; the habitat heat interface is 314.4 kW at the staggered schedule (334.4 kW all lights on).
+- <strong>D-310:</strong> the heat and gas table.
+- <strong>D-205:</strong> every feeder from the E-340 results, the main bus, each essential bus, and the commons feeders.
+- <strong>D-206:</strong> the aluminium cross-reference.
+- <strong>D-201:</strong> the HOLD 151 marker is resolved.</p>
+<p><strong>Kept on the earlier plan, named here:</strong>
+- G1 and G2 essential feeders: they keep their DR-69 heater ratings (24.5 kW). Those are above the bigger-plan non-lighting loads (22.4 and 20.6 kW), so they stay on the safe side. E-180's DR-69 result has no rerunnable script.
+- Panel converters (E-179, E-180).
+- Ride-through units: sized for a 149.5 kW bus, which is now 156.4 kW (E-154, E-159, DR-63).
+- The electrical mass roll-up; only its aluminium line moved, up 51.0 kg.
+- The D-100 radiator area: still the earlier estimate, and the note says so.
+- All thermal, air, water, harvest and galley sheets, under HOLDs 152 to 154 and 156 to 159.</p>
+<p><strong>Hold decisions:</strong>
+- HOLD 151 is resolved: every value it covers is replaced.
+- HOLD 155 stays open, narrowed to the items listed above.</p>
+<p><strong>Checks:</strong>
+- D1 to D20 pass, the frame check passes, and 53 sheets were built.
+- The sheets that should not change have text identical to Rev EL: D-202 to D-204, D-207, D-210, all of D-300 to D-340, D-400 to D-415, D-450, D-500 to D-512, D-600 to D-700, and D-800.
+- <strong>New numbers were registered from the E-340 result files only, never read back from the drawings</strong> (546 values, registry_added_E340.json).
+- <strong>Stricter source check (OI-271).</strong> Every number in changed text had to match an E-340 value, or the Rev EL value at the same place: 165 numbers, 0 fails. A planted wrong main-bus value (355.7 kW) is rejected.
+- A control on the registry arithmetic: recomputing the Rev EL aluminium total from its own sources gives 1,214.6 kg, exactly what Rev EL printed.
+- I fixed two layout faults found by the checker before publishing (a long resolved note on D-005, and the D-310 table title). Four D-200 labels lost their spacing nudges, because nudges are keyed to the label text and the numbers changed; the nudges were carried across under the new text.</p>
+<h2>Maturity</h2>
+<p>Maturity 1. One run of each original method on the new inputs, with controls. The feeder and main bus results are desk results; nothing is measured.</p>
+<h2>Open</h2>
+<ul>
+<li>OI-439 (the D-205 total gap).</li>
+<li>HOLD 155 (narrowed).</li>
+<li>HOLDs 152 to 154 and 156 to 159.</li>
+<li>OI-270 (the mass roll-up).</li>
+<li>OI-271 (checker strength).</li>
+<li>OI-440 (the ledger's stale check does not follow fix targets).</li>
+</ul>
+<h2>Correction after blind review P249</h2>
+<ul>
+<li>~~OI-263 addressed~~ <strong>OI-263 is partly addressed.</strong> The roll-up gives each total's definition, operating state and what it sizes. It does not give the equipment-level breakdown, transient peaks or conversion losses that OI-263 also asks for.</li>
+<li>In the same review, both reviewers flagged Q-0117 as still naming OI-263 as its fix. Looking into that showed 13 answers that name OI-263 as their fix without citing it, so the ledger's stale check could not see the change. That is now OI-440.</li>
+</ul></body></html>

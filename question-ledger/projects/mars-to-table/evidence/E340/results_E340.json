@@ -1,0 +1,187 @@
+{
+ "experiment": "E-340",
+ "date": "2026-12-08",
+ "gate": "AI safety gate not yet passed; human review required (DR-25)",
+ "controls": {
+  "S1": "identical to E049_results.json except script_hash (guard lines removed, amendment 1)",
+  "S2": "peaks_e058 reproduced, max diff 3.6e-15 kW",
+  "S3": "e062 partA identical",
+  "S4": "results_E205 identical",
+  "S5": "rebuilt aluminium inputs reproduce sens_al160.json exactly (amendment 2); 3.44e-8 and 3.46e-8 fail",
+  "S6": "asdrawn_C.json identical",
+  "S7": "results_E177.json identical",
+  "decoy": "doubled crop areas stop E-049 at its volume check (vol_check 1.0); ran after S2 to S7, disclosed"
+ },
+ "P10": {
+  "MDP01": {
+   "kW": 354.7,
+   "A": 2333,
+   "main_breaker_A": 4000,
+   "need_A": 3292
+  },
+  "converters_kW": {
+   "G1": 50.9,
+   "G2": 47.2,
+   "G3": 118.3,
+   "G4": 122.9,
+   "C1": 15.3
+  },
+  "al_feeder_kg_E150": 772.4,
+  "all_feeders_pass": true,
+  "asdrawn_R1": {
+   "pass_": true,
+   "runs_size": true,
+   "worst_path": [
+    "ESB-02 via MDP G1",
+    1.935
+   ]
+  },
+  "asdrawn_R2": true,
+  "asdrawn_R3": false,
+  "asdrawn_R4_kg": 1227.7,
+  "E-C1-01_E177": {
+   "kW": 17.59,
+   "A": 116,
+   "breaker_A": 175,
+   "L_m": 8.61,
+   "sets": 1,
+   "size": "300",
+   "vd_pct": 0.282,
+   "kg": 8.8
+  }
+ },
+ "script_internal_anchor_checks": {
+  "E150_C1": "false on P10: pinned to P9 G4 currents 358 A and 702 A (expected once loads change; not a sizing rule)",
+  "E151_C3": "false on P10: pinned to P9 mass 715.5 kg (same reason)"
+ },
+ "findings": [
+  "E-151 inputs use aluminium resistivity 3.44e-8 while E-150 al160 needs 3.45e-8 (0.3 percent); left as published",
+  "D-205 prints MDP-01 from E-150 (commons 15.2 kW) above an E-C1-01 row from E-177 (17.5 kW): rows exceed the printed total by about 2.3 kW on P9 and P10; main breaker 4,000 A still holds (about 3,310 A needed on P10)",
+  "E-150's sensitivity inputs were not kept; rebuilt and verified (amendment 2)"
+ ],
+ "rollup_OI263": [
+  {
+   "key": "avg_design",
+   "name": "Average design load, four growth rooms",
+   "definition": "Daily average, every room at its design (nominal) draw",
+   "sizes": "Energy per sol, solar or fission sizing, heat rejection average",
+   "P9_kW": 267.78,
+   "P10_kW": 283.44,
+   "change_kW": 15.66
+  },
+  {
+   "key": "avg_target",
+   "name": "Average target load, four growth rooms",
+   "definition": "Daily average at the lower target draw (E-062)",
+   "sizes": "The floor the power plant must always cover",
+   "P9_kW": 147.41,
+   "P10_kW": 157.62,
+   "change_kW": 10.21
+  },
+  {
+   "key": "commons",
+   "name": "Commons allowance",
+   "definition": "Constant share for the commons module (E-049 R3)",
+   "sizes": "Commons feeder E-C1-01 base",
+   "P9_kW": 4.92,
+   "P10_kW": 5.0,
+   "change_kW": 0.08
+  },
+  {
+   "key": "avg_connected",
+   "name": "Average connected load",
+   "definition": "Average design plus commons",
+   "sizes": "Energy budget; matches E-205 average",
+   "P9_kW": 272.7,
+   "P10_kW": 288.44,
+   "change_kW": 15.74
+  },
+  {
+   "key": "peak_design",
+   "name": "Peak design load, four growth rooms",
+   "definition": "Every light in each room on at once (E-058 rule)",
+   "sizes": "Room converters and room panels",
+   "P9_kW": 311.83,
+   "P10_kW": 329.42,
+   "change_kW": 17.59
+  },
+  {
+   "key": "peak_connected",
+   "name": "Peak connected load",
+   "definition": "Peak design plus commons",
+   "sizes": "Worst case if light schedules are not staggered (D-100, D-200)",
+   "P9_kW": 316.75,
+   "P10_kW": 334.42,
+   "change_kW": 17.67
+  },
+  {
+   "key": "sched_unstaggered",
+   "name": "Light-schedule peak, unstaggered",
+   "definition": "Hour-by-hour schedule, all rooms start together (E-205 SA)",
+   "sizes": "Check on the peak connected figure",
+   "P9_kW": 316.8,
+   "P10_kW": 334.5,
+   "change_kW": 17.7
+  },
+  {
+   "key": "sched_staggered",
+   "name": "Light-schedule peak, staggered (DR-82)",
+   "definition": "Hour-by-hour with the DR-82 staggered starts",
+   "sizes": "Generation and storage sizing at the adopted schedule",
+   "P9_kW": 297.5,
+   "P10_kW": 314.4,
+   "change_kW": 16.9
+  },
+  {
+   "key": "mdp01",
+   "name": "Main board MDP-01 load",
+   "definition": "Peak lights, all non-lighting, harvest peaks (2.5 kW per room), galley at cap (E-150)",
+   "sizes": "Main bus, main breaker and feeder to MDP-01",
+   "P9_kW": 337.0,
+   "P10_kW": 354.7,
+   "change_kW": 17.7
+  },
+  {
+   "key": "essential_bus",
+   "name": "Each essential bus (ESB)",
+   "definition": "Sum of the four essential A feeders (E-151)",
+   "sizes": "ATS, essential bus breakers, backup feeders",
+   "P9_kW": 149.5,
+   "P10_kW": 156.4,
+   "change_kW": 6.9
+  },
+  {
+   "key": "commons_feeder",
+   "name": "Commons feeder E-C1-01",
+   "definition": "Commons allowance, galley at cap, added commons lights and fans (E-177 R2)",
+   "sizes": "E-C1-01 breaker and cable",
+   "P9_kW": 17.51,
+   "P10_kW": 17.59,
+   "change_kW": 0.08
+  }
+ ],
+ "hashes": {
+  "E049_results_P10.json": "02be6c46da3329bfb36a752c92a1f9d415e0521cf19b8a2b8ed02adb3436a296",
+  "asdrawn_C_P10.json": "c1ccf3ce7a3020bbec055f82b8e3f1e326dec88b30b6e0521a0eaac8f655802e",
+  "decoy_result_E340.json": "f5087de60988e475698e1110c3f5f755b857579cdfe744d654f9711540585ab8",
+  "e062_out_P10.json": "0a4d1ad0824a17e27d7e17c84f6da29f1d867378a75242d1c24fdfd9bdaf7c7f",
+  "e151_inputs_P10.json": "72b647b8d892f6dfea9646e3b92c36037464cee8ffbfc28a401c250e2dea2488",
+  "e177_inputs_P10.json": "deabf966b38393e1a5e3cbff5f4c00ad43cbc5ec088c65769f84c4af6e75acb7",
+  "e205_inputs_P10.json": "afc50cad588c1bdffc4b8914e0fd601f81dd9a6bfabaeb38636c4d7fc337d0d6",
+  "inputs_al160_reconstructed.json": "bab97e1e030479baf16321560c43e7e712e0c3a88c56be925533218864d3e072",
+  "peaks_P10.json": "84450ec0b6985f9824108458f39b11d9844816928dbf8059f0cb6727e0b7f4af",
+  "results_E150_P10_al.json": "5401404c3f38254d9e888f505ed4e1eb85ebde099334465a927c7e4afbb445c9",
+  "results_E177_P10.json": "8a5705663d76b685978f66e17b26664806e140e63612d08bcb0b4d9543f6d60d",
+  "results_E205_P10.json": "1312f4f17dc2429691a4d88d9cd00484377d6e81b48dcfaaa7dcc50d1f92b53e",
+  "rollup_OI263.json": "2eb5571a2816727bb2fb96bf93809a853120c22ea84d31926459938c7541662e",
+  "e049_run_noguard.py": "15cb0487097c4493b6f1319d3a2e17b58d01e95ad6105ca4f16562e56e158875",
+  "mini.py": "cb9350f7561796500e06c7c7117221aba70d20db5168f82fe50221147fb93217",
+  "rollup_oi263.py": "1592db399e4f1e9e091694230973d4ff0694a46070d30eae996a3ee6cafc9407",
+  "s2_peaks.py": "2ca6d1d2eaea9a64ef229738861cb8384b747d16448675327646af688607a2bd",
+  "sandbox.py": "a0ab5ebd4a523e50611958aeeb35326ff2bafe2cec101654fda07550c38fed64",
+  "amendment_1_E340.md": "b53bf15848fe754de4d8f05611bb037f33abf0572c0fea8e68035b6d8deaefce",
+  "amendment_2_E340.md": "5cddcf03fcea41221a895e727c993c1be26a7107e4427195f9a637aae4521e52",
+  "prereg_E340.md": "7759a6be04e0761693471c86f8da404fbd4bb16b50ab5300a78ce73ca3657d38",
+  "rollup_OI263_table.md": "5afc08c638df82d8786b58f1b7f1cf0f4a661c35ad5243c02e36ac5f5e46b462"
+ }
+}

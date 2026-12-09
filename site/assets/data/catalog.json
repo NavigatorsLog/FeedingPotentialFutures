@@ -3740,6 +3740,17 @@
     "Harvest load held at E-134's 7.72 kW (HOLD 156); chiller selection HOLD 119 and coolant temperature HOLD 120 unchanged; panel loads not re-sized (HOLD 151); amendments 1 and 2 added after the P10 run, disclosed",
     "1",
     "2026-12-08"
+   ],
+   [
+    "E-340",
+    "Is the power chain (room split, peaks, allowance split, light schedule, feeders, main bus, as-drawn layout, commons feeders) still sound on the bigger crop plan (DR-87), and what do all the reported power totals mean side by side (HOLD 151, HOLD 155, OI-263)?",
+    "prereg_E340.md 7759a6be; FROZEN_HASHES_E340.txt; the original scripts E-049, E-058 rule, E-062, E-205, E-150, E-151 (layout C), E-177 run byte for byte with only inputs swapped; amendment 1 (E-049 hash guard removed) and amendment 2 (rebuilt aluminium inputs, sha bab97e1e) both before the runs they cover",
+    "Each script must first reproduce its published output on its original inputs; decoy: doubled crop areas must not pass silently; if all pass, P10 outputs replace the old ones on D-100, D-200, D-205 and D-310's module table, HOLD 151 and HOLD 155 resolve only if every value they cover is replaced; a feeder failing its sizing rule is held, not resized by hand; thermal, air, water and harvest sheets keep their values under HOLDs 152 to 154 and 156",
+    "S1 to S7 controls pass (S5 on rebuilt aluminium inputs, which reproduce sens_al160 exactly; resistivity 3.44e-8 and 3.46e-8 fail); decoy stops at E-049's volume check. P10: every feeder passes; G4 normal 700 A on 3 x 500 kcmil, G3 essential 600 A; MDP-01 354.7 kW, 2,333 A on the 4,000 A frame; staggered light peak 314.4 kW, unstaggered 334.5, peak connected 334.4; each essential bus 156.4 kW; aluminium 1,227.7 kg as drawn (layout C), 1,265.6 kg on D-205; commons feeder 17.59 kW, same breaker. OI-263 roll-up of 11 totals, P9 and P10, self-checks pass",
+    "HOLD 151 resolved in Rev EM (D-100, D-200, D-310 on P10; D-201 marker resolved); HOLD 155 stays open, narrowed to the DR-69 G1 and G2 heater feeders, panel converters, ride-through units and the mass roll-up; Rev EM D1 to D20 and frame check pass, thermal, air and water sheets unchanged; stricter source check 165 numbers, 0 fails, decoy rejected; ~~OI-263 addressed~~ OI-263 partly addressed (equipment breakdown, transients and losses still open); new OI-439 and OI-440",
+    "Decoy ran after S2 to S7 (disclosed); the first sandbox copy nearly filled the disk and was stopped; E-150's built-in check C1 and E-151's C3 read false on P10 because they are pinned to P9 numbers; E-151 inputs use resistivity 3.44e-8 against 3.45e-8 for E-150 (0.3%, left); radiator area on D-100 still the earlier estimate; drawing checker D10 is weak (OI-271), hence the stricter check",
+    "1",
+    "2026-12-08"
    ]
   ]
  },
@@ -7573,13 +7584,13 @@
     "OI-262",
     "P10 FOLLOW-ON (DR-87): place about 15 m2 more lit area in the four rooms (D-310, D-400); re-solve the menu and nutrition on the P10 harvest incl. the potato toxin margin (REQ-038, TP-25); rerun the Moon and Mars load-shed tiers with 16 kW more load; recompute transpiration, IR-01, IR-10, IR-13, IR-14 and E-211's phase-1 values; reset TP-20's pass mark",
     "Claude",
-    "Open | steps 1 to 5 done (E-214 to E-217, test procedures v7); Rev DZ drawn 2026-12-01 (E-218); re-size holds 151 to 159 and Earth chamber HOLD 160 remain"
+    "Open | steps 1 to 5 done (E-214 to E-217, test procedures v7); Rev DZ drawn 2026-12-01 (E-218); ~~re-size holds 151 to 159 and Earth chamber HOLD 160 remain~~ HOLD 151 resolved (E-340, Rev EM); HOLD 160 and HOLD 164 resolved earlier; holds 152 to 159 remain, HOLD 155 narrowed"
    ],
    [
     "OI-263",
     "POWER ROLL-UP (R-05 F07, F22): one load reconciliation for every reported total (317 kW P9 connected peak, 337 kW D-205 main bus, 316.7 kW Rev DY block diagram, 283.4 kW P10 design E-213): equipment, operating state, continuous, peak and transient, losses, and what each figure sizes. Gemini's 335.5 kW is unverified input",
     "Claude",
-    "Open (R-05, 2026-12-01); P10 loads on one basis in E-339 (design 283.4, connected 288.4, peak connected 334.4 kW, methods reproduced on P9 first); reconciliation with the 337 kW main bus and the block diagram still open (2026-12-08)"
+    "Open (R-05, 2026-12-01); P10 loads on one basis in E-339 (design 283.4, connected 288.4, peak connected 334.4 kW, methods reproduced on P9 first); reconciliation with the 337 kW main bus and the block diagram still open (2026-12-08) ~~ADDRESSED 2026-12-08 (E-340):~~ PARTLY ADDRESSED 2026-12-08 (E-340): all 11 reported totals in one table for P9 and P10 by the same code (definition, state, what each sizes); the 337 kW main bus is E-150's peak lights, all non-lighting, harvest peaks and galley at cap; the 316.7 kW block diagram figure is the all-lights-on peak connected; one gap found and opened as OI-439; corrected the same day after blind review P249: still open are the equipment-level breakdown, transient peaks (checked separately in E-178, not in the table) and conversion losses for each total"
    ],
    [
     "OI-264",
@@ -8630,6 +8641,24 @@
     "TRADE-STUDY WEIGHTS (blind review P244, Q-1557): justify the weights used in each design trade. Today the ESM factors act as weights and rest only on the NASA source; E-032 runs weight variants but no record says why one set of weights is right for this mission. OI-351 sets the trade method but does not name the weights",
     "Claude",
     "Open (2026-12-08), from blind review P244"
+   ],
+   [
+    "OI-439",
+    "D-205 TOTAL GAP (E-340): D-205 prints the MDP-01 main bus load from E-150, which counts the commons feeder at 15.2 kW (15.3 on P10), above an E-C1-01 row from E-177 at 17.5 kW (17.6 on P10); the rows exceed the printed total by about 2.3 kW on both plans. Re-total MDP-01 with the E-177 commons feeder and recheck the main breaker (about 3,310 A needed on P10 against the 4,000 A frame)",
+    "Claude",
+    "Open (2026-12-08), from E-340"
+   ],
+   [
+    "OI-440",
+    "LEDGER FIX-TARGET STALENESS (found 2026-12-08 in blind review P249 after E-340): the ledger's stale check (L7) follows only cited evidence and facts, not the open item named as the fix. When OI-263 changed, 13 answers that name it as their fix without citing it (Q-0042, Q-0117, Q-0285, Q-0316, Q-0359, Q-0515, Q-0555, Q-1061, Q-1372, Q-1876, Q-2019, Q-2637, CQ-24) were not flagged. Pin the fix target's hash like evidence, then re-answer those 13",
+    "Claude",
+    "Open (2026-12-08), from E-340 and P249"
+   ],
+   [
+    "OI-441",
+    "REVIEW TREE LEAK (found 2026-12-08, blind review P251, disclosed by the reviewer): nightly.py review_tree copies question-ledger/projects/mars-to-table/evidence/E310/e310_verdicts_sonnet.json and e310_verdicts_opus.json into the reviewer tree, while it excludes the matching E-312 verdict files. A reviewer's search printed lines from them; they belong to the closed E-310 study, not to any current packet. Add evidence/*/*verdicts* to the exclusions and check the tree for any other verdict or key file",
+    "Claude",
+    "Open (2026-12-08), from E-340 review round P251"
    ]
   ]
  },

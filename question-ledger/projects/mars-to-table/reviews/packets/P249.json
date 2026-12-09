@@ -1,0 +1,227 @@
+{
+ "packet": "P249",
+ "release": "2026-12-08-RevEM-E-340",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-0117",
+   "question": "Are boundary conditions identified?",
+   "context": [
+    "SECTION 6 — TECHNICAL CALCULATIONS & SYSTEM INTEGRATION"
+   ],
+   "answer": "No",
+   "basis": "Boundary conditions are stated for many models but not for the power and mass roll-ups (OI-263, OI-270).",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-263",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-263 | POWER ROLL-UP (R-05 F07, F22): one load reconciliation for every reported total (317 kW P9 connected peak, 337 kW D-205 main bus, 316.7 kW Rev DY block diagram, 283.4 kW P10 design E-213): equipment, operating state, continuous, peak and transient, losses, and what each figure sizes. Gemini's 335.5 kW is unverified input | Claude | Open (R-05, 2026-12-01); P10 loads on one basis in E-339 (design 283.4, connected 288.4, peak connected 334.4 kW, methods reproduced on P9 fir [...]",
+   "closest_open_items": {
+    "OI-424": "OI-424 STRUCTURAL LAYERS FOR THE WALKTHROUGH (outside review R-12): structural layer (shell, ring frames, floor supports, rack anchoring, saddles, load paths), pressure-boundary layer (boundary, hatches, penetrations, relief valves, isolation), assembly and failure layers, section cuts, exploded vie",
+    "OI-270": "OI-270 P10 MASS ROLL-UP (R-05 F23): every mass line with boundary, source sheet or calculation, maturity, uncertainty basis, owner and change links; 121 t stays history. Gemini's 153.6 to 160.4 t is unverified input Claude Open (R-05, 2026-12-01) ~~PENDING 2026-12-02: add DR-91's 30-day Earth food m",
+    "OI-406": "OI-406 GALLEY WATER (R-09): D-301 note 5 uses 109 kg/d for the galley while D-511 note 1 uses 148 L per sol after E-187; state one figure and its boundary (soaking, washing, cooking, cleaning, dishwasher, water in food) on both sheets and in the water balance Claude Open (2026-12-06), from outside r"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P249-001"
+  },
+  {
+   "qid": "Q-0090",
+   "question": "Are critical single points of failure documented?",
+   "context": [
+    "SECTION 4 — REQUIREMENTS, TRACEABILITY & DEPENDENCIES"
+   ],
+   "answer": "No",
+   "basis": "Single points of failure were sought in the safety rounds (E-072 to E-083) but no complete single-point-of-failure list exists.",
+   "evidence": [
+    "question-ledger/projects/mars-to-table/evidence/hazard_register_E079.csv"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-267",
+   "evidence_text": {
+    "question-ledger/projects/mars-to-table/evidence/hazard_register_E079.csv": "File question-ledger/projects/mars-to-table/evidence/hazard_register_E079.csv (first lines): Group,Title,Severity,Hazard,Cause,Rounds,Findings,Status on Rev Z (blinded),Evidence,Rev AA change G001,O2 surplus from crops raises habitat O2,Catastrophic,Base-wide oxygen concentration rises toward the fire-risk range.,\"Crops produce about 1.36 kg/d more O2 than the crew uses, and habitat O2 removal capacity and the O2-high interface signal are undecided or undrawn.\",E072 E074 E076 E077 E078,10,HOLD:OH-03,\"IR-01 on D-610 now requires habitat O2 removal sized for peak surplus plus 50% and a habitat O2-high signal to SIS-01, but removal capacity is HOLD 3 and the signal is not yet drawn on the D-310 [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-267 | COMMON-CAUSE REVIEW (R-05 F24): for each catastrophic group, check the two safeguards for shared power, logic, sensors, final element, location and environment, maintenance, operator and supplier; G058 first; include independent CO2 and O2 monitoring (C-330). Gemini's G058 redesign is unverified input | Claude | Open (R-05, 2026-12-01)",
+   "closest_open_items": {
+    "OI-376": "OI-376 FORMAL FMEA AND SYSTEM RELIABILITY (E-311): Run a formal failure modes and effects analysis on the current design with a complete single-point-failure list, redo component criticality from Rev P, show whether each failure type is contained in its room, and estimate system reliability over the",
+    "OI-258": "OI-258 OPERATING STATES (R-04): define the food system's operating states (nominal, single failure, double failure, beyond design basis) and the conditions that end crop work, or the stay, with the habitat team; the safety page lists E-199 and E-201 results by state, but no evacuation or mission-end",
+    "OI-380": "OI-380 ATMOSPHERE AND PRESSURE IN FAILURES (E-311): Show O2, CO2 and pressure stay within limits with a compartment isolated, in single and double failures and after a pressure regulator failure, and table the pressure differences between all compartments. Claude Open (2026-12-06), from the E-311 po"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P249-002"
+  },
+  {
+   "qid": "Q-1693",
+   "question": "Can invalidated evidence be identified?",
+   "context": [
+    "A. Data integrity",
+    "B. Answer integrity",
+    "C. Evidence integrity"
+   ],
+   "answer": "No",
+   "basis": "Changed evidence shows as STALE answers (rule L7) when a hashed file or record changes. Since E-248 every cited record ID is hashed from its own record, including drawing sheets, holds, hazard groups, public claims and occupancy holds, which until then (379 IDs) carried a placeholder. Files under site/ cited by path, and the ledger README, are still never hashed, so a change to one of them never makes an answer stale; answers must cite the record ID instead. [Fix changed from OI-318 to OI-384 after the E-311 pointer sweep (both blind reviewers: does not fit) (reviewers did not agree on the better item; chosen by Claude [CL]).]",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py",
+    "question-ledger/tools/build_evidence_index.py",
+    "OI-318",
+    "evidence/E248/prereg_E248.md"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-391",
+   "evidence_text": {
+    "question-ledger/tools/check_ledger.py": "File question-ledger/tools/check_ledger.py (first lines): \"\"\"Question ledger check. Run from question-ledger/: python3 tools/check_ledger.py projects/mars-to-table [--release ID] [--self-test] Fails (exit 1) unless every rule passes. Rules: L1 every question has an answer for the current release L2 answer is Yes, No or N/A; maturity E0..E7; No codes from the list; stage S0..S8 L3 a Yes states what makes it Yes, cites evidence, gives a maturity, and says what would make it No L4 a No gives at least one diagnostic code and a fix (an OI that exists) or 'accepted: <reason>' L5 an N/A gives a reason of at least 8 words L6 every cited ID or file exists in the evidence index or the repository L7 ev [...]",
+    "question-ledger/tools/build_evidence_index.py": "File question-ledger/tools/build_evidence_index.py (first lines): \"\"\"Build projects/<p>/evidence_index.json: every ID an answer may cite, with a hash of its current content. Evidence must live in this repository so the check can be rerun by anyone (and by GitHub Actions). Usage: python3 tools/build_evidence_index.py projects/mars-to-table\"\"\" import json, hashlib, re, sys, os, glob P = sys.argv[1]; cfg = json.load(open(f\"{P}/config.json\")); R = cfg[\"repo_root\"] H = lambda s: hashlib.sha256(s.encode(\"utf-8\")).hexdigest()[:16] idx = {} cat = json.load(open(os.path.join(R, cfg[\"catalog\"]))) for table, v in cat.items(): for row in v[\"rows\"]: if row and isinstance(row[0], str) and re.match(r\"^[A-Z [...]",
+    "OI-318": "OpenItems row: OI-318 | EVIDENCE INDEX CONTENT HASHES (after blind review P105): 379 evidence IDs (drawing sheets, holds, public claims, hazard groups, occupancy holds) carry the placeholder 'present' instead of a hash of their content, so a change to one never makes the answers citing it STALE; hash each from its source (manifest, register row or claims record), then re-answer whatever goes STALE | Claude | Open (2026-12-03) SCOPE ADDED 2026-12-03 (after blind review P107): also decide, and record why, whether registers under site/ and the ledger README stay pinned to the release or are hashed like other evidence; carry_forward.py skips them too.",
+    "evidence/E248/prereg_E248.md": "File evidence/E248/prereg_E248.md (first lines): # E-248 preregistration: hash the 379 placeholder evidence IDs (OI-318) AI safety gate not passed; human review required (DR-25). Written by Claude [CL] on 2026-12-03, before the new index was built on the repository. Plain-language summary: the question ledger marks an answer STALE when the evidence it cites changes. For 379 IDs (drawing sheets, holds, hazard groups, public claims and occupancy holds), the index only records that the ID exists. So if one of them changes, the answers citing it never go stale, and 154 answers cite at least one. The new index hashes each one from its own record: - sheets and holds from the drawing records, now k [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-391 | LEDGER ANSWER FIELDS AND REVIEWER ERROR (E-311): Have each No record what evidence would make it Yes, each answer record the operating range its evidence covers, keep answering prompts and methods systematically, and evaluate automated reviewers for systematic error by topic. | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+   "closest_open_items": {
+    "OI-318": "OI-318 EVIDENCE INDEX CONTENT HASHES (after blind review P105): 379 evidence IDs (drawing sheets, holds, public claims, hazard groups, occupancy holds) carry the placeholder 'present' instead of a hash of their content, so a change to one never makes the answers citing it STALE; hash each from its s",
+    "OI-384": "OI-384 LEDGER HASH COVERAGE AND UNIQUE ID PREFIXES (E-311): Hash files under site/ cited by path and the ledger README so a change makes dependent answers STALE, and remove ID prefix collisions (P- for crop plans, procedure parts and predictions; G for hazard groups and growth rooms). Claude Open (2",
+    "OI-316": "OI-316 AUTHORIZATION AND INDEPENDENCE (after blind review P103): an authorized-change record, so the ledger can tell an authorized change to an answer, evidence file or register from an unauthorized one (hashes show only that something changed); an evaluation of each reviewer's independence beyond n"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P249-003"
+  },
+  {
+   "qid": "Q-1721",
+   "question": "Does the change affect an engineering decision?",
+   "context": [
+    "2. Work package 69.1 — Release reconciliation"
+   ],
+   "answer": "No",
+   "basis": "~~Each change is checked for decision impact through the change trace (OI-262). [Re-recorded for release 2026-12-08-RevEM-E-340: OI-262 now records HOLD 151 resolved by E-340 (Rev EM), with holds 152 to 159 still open, so the answer is unchanged; checked against the record; chosen by Claude [CL].]~~ No: only the P10 change has a traced follow-on list (OI-262, still open); there is no standing step that checks each change for its effect on engineering decisions, and the impact list for a changed assumption is still open (OI-274). [Re-answered for release 2026-12-08-RevEM-E-340 after blind review P248: both reviewers disagreed with the Yes as an overclaim from one open trace; agreed; chosen by Claude [CL].]",
+   "evidence": [
+    "OI-262",
+    "OI-274"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-274",
+   "evidence_text": {
+    "OI-262": "OpenItems row: OI-262 | P10 FOLLOW-ON (DR-87): place about 15 m2 more lit area in the four rooms (D-310, D-400); re-solve the menu and nutrition on the P10 harvest incl. the potato toxin margin (REQ-038, TP-25); rerun the Moon and Mars load-shed tiers with 16 kW more load; recompute transpiration, IR-01, IR-10, IR-13, IR-14 and E-211's phase-1 values; reset TP-20's pass mark | Claude | Open | steps 1 to 5 done (E-214 to E-217, test procedures v7); Rev DZ drawn 2026-12-01 (E-218); [struck: re-size holds 151 to 159 and Earth chamber HOLD 160 remain] HOLD 151 resolved (E-340, Rev EM); HOLD 160 and HOLD 164 resolved earlier; holds 152 to 159 remain, HOLD 155 narrowed",
+    "OI-274": "OpenItems row: OI-274 | RELEASE RECONCILIATION (R-05 F15, F31, F38, F41): written counting rule for every public count; generated diff between releases; impact list when an assumption changes (check 50.7% and 40.8% food shares against P10); manifest adds crop model, area, mission basis, mass and power basis, tests written vs run, reviewers, known mismatches; also (question ledger review, P129): list every included document in the release (about 290 report pages, recipe book, meal plans, registers) and link the report pages the library does not index (MVR-1, MVR-2, HZ-A1, P0-REVIEW-1, TP-V1 to V5, R-05-loop) | Claude | Open (R-05, 2026-12-01) DOCUMENT LIST DONE 2026-12-05 (E-295): release.jso [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-274 | RELEASE RECONCILIATION (R-05 F15, F31, F38, F41): written counting rule for every public count; generated diff between releases; impact list when an assumption changes (check 50.7% and 40.8% food shares against P10); manifest adds crop model, area, mission basis, mass and power basis, tests written vs run, reviewers, known mismatches; also (question ledger review, P129): list every included document in the release (about 290 report pages, recipe book, meal plans, register [...]",
+   "closest_open_items": {
+    "OI-409": "OI-409 P10 RESIZE PRIORITY AND ADDITIONS (R-09): both outside reviewers rate the P9 basis still on D-100, D-200, D-202, D-300, D-310, D-320 and D-402 critical, so OI-262's resize is the recommended next engineering release. Add to it: D-501 on the P10 residue basis (HOLD 158), an equipment-by-equipm",
+    "OI-379": "OI-379 CONFIGURATION LINKS AND CHANGE PROPAGATION (E-311): Tie every calculation to the drawing revision and crop plan it uses, route each test result to the engineering records it changes, assign who revalidates after a change, and check whether switching the atmosphere case invalidates earlier qua",
+    "OI-88": "OI-88 Design: does the Mars to Table growing system hold standing nutrient solution, and how much? BioSim assumes 50 L/m2 (about 17 t of water over 340 m2, C-268). Check the ConOps water mass budget against typical hold-up volumes for the chosen hydroponic method and add sources Claude Open"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P249-004"
+  },
+  {
+   "qid": "Q-1645",
+   "question": "Are the project’s most important numbers consistent across every publication?",
+   "context": [
+    "PART IX — FINAL ENGINEERING REVIEW",
+    "15. Questions that challenge the entire project"
+   ],
+   "answer": "No",
+   "basis": "Important numbers were not consistent: E-222 fixed more stale values after E-221, and ~~the drawings heading and DR-51 and DR-31 still carry old values (E-223 fixes them).~~ E-223 fixed the drawings heading and the old values in DR-31, DR-36 and DR-51, ~~but four power totals still disagree (317, 337, 316.7 and 283.4 kW) and are not reconciled (OI-263).~~ and the four power totals (317, 337, 316.7 and 283.4 kW) are now shown to be different quantities in one table (E-340, OI-263 addressed), but D-205's feeder rows still exceed its main bus total by about 2.3 kW (OI-439). [Basis corrected during E-314 stage 2 writing: the writer's flag was checked against the record; the No holds; chosen by Claude [CL].] [Re-recorded for release 2026-12-08-RevEL-E-339: OI-263 now notes E-339's P10 loads on one basis (design 283.4, connected 288.4, peak connected 334.4 kW), but the reconciliation with the 337 kW main bus and the block diagram is still open, so the answer is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-08-RevEM-E-340: OI-263 is now addressed by E-340: all 11 reported power totals are in one table for both crop plans, each with its definition, operating state and what it sizes, and one gap was opened as OI-439; the four totals are now explained as different quantities, but D-205 still disagrees with itself (OI-439), so the No holds; checked against the record; chosen by Claude [CL].] [Fix changed from OI-274 to OI-439 after blind review P248: the remaining gap the basis names is D-205 disagreeing with itself, which OI-439 owns; chosen by Claude [CL].]",
+   "evidence": [
+    "E-222",
+    "E-223",
+    "OI-263",
+    "E-340",
+    "OI-439"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "CF"
+   ],
+   "fix": "OI-439",
+   "evidence_text": {
+    "E-222": "Experiments row: E-222 | Stale values and overstatements found by ledger review packets P005 to P018: pre-P10 one-unit-out light on D-201 and D-203, pre-Rev DZ room size and mass on D-400, the test-procedure count, the adopt page headline and an unlabelled external date, a P9 claim card, the Moon page's one-left light without the reserve, TP-26's P9 treatments, REQ-028 and REQ-032, blank source statuses, and two ledger facts | check_language_e222.py (E-221 rules, S4 to the 35 count, plus S18 to S27) and check_records_e222.py (C1 to C6) with prereg_E222.md hashed in FROZEN_HASHES_E222.txt before any fix; POST HOC v2 of both after the frozen control failed (disclosed) | Pass if S18 to S27 each [...]",
+    "E-223": "Experiments row: E-223 | Record faults found by ledger review packets P019 to P038: the Moon stay given as 500 days against DR-28's 500 sols, the drawings heading at Rev BB, a decoy drawing (D-450) in the public folder, DR-31, DR-36 and DR-51 old values unstruck, E-153's stale verdict, PC-01 maturity, release.json's DR-08 reference, REQ-034's blank tag, FACT-11 | check_e223.py (rules S28 to S30; record checks C7 to C16) with prereg_E223.md hashed in FROZEN_HASHES_E223.txt before any fix; two crash fixes before any result, disclosed | Pass if S28 to S30 each hit the pre-fix copy and C7 to C16 are false there, the fixed site has 0 hits and C7 to C16 true, E-222 v2 still clean, and the release  [...]",
+    "OI-263": "OpenItems row: OI-263 | POWER ROLL-UP (R-05 F07, F22): one load reconciliation for every reported total (317 kW P9 connected peak, 337 kW D-205 main bus, 316.7 kW Rev DY block diagram, 283.4 kW P10 design E-213): equipment, operating state, continuous, peak and transient, losses, and what each figure sizes. Gemini's 335.5 kW is unverified input | Claude | Open (R-05, 2026-12-01); P10 loads on one basis in E-339 (design 283.4, connected 288.4, peak connected 334.4 kW, methods reproduced on P9 first); reconciliation with the 337 kW main bus and the block diagram still open (2026-12-08) ADDRESSED 2026-12-08 (E-340): all 11 reported totals in one table for P9 and P10 by the same code (definition [...]",
+    "E-340": "Experiments row: E-340 | Is the power chain (room split, peaks, allowance split, light schedule, feeders, main bus, as-drawn layout, commons feeders) still sound on the bigger crop plan (DR-87), and what do all the reported power totals mean side by side (HOLD 151, HOLD 155, OI-263)? | prereg_E340.md 7759a6be; FROZEN_HASHES_E340.txt; the original scripts E-049, E-058 rule, E-062, E-205, E-150, E-151 (layout C), E-177 run byte for byte with only inputs swapped; amendment 1 (E-049 hash guard removed) and amendment 2 (rebuilt aluminium inputs, sha bab97e1e) both before the runs they cover | Each script must first reproduce its published output on its original inputs; decoy: doubled crop areas m [...]",
+    "OI-439": "OpenItems row: OI-439 | D-205 TOTAL GAP (E-340): D-205 prints the MDP-01 main bus load from E-150, which counts the commons feeder at 15.2 kW (15.3 on P10), above an E-C1-01 row from E-177 at 17.5 kW (17.6 on P10); the rows exceed the printed total by about 2.3 kW on both plans. Re-total MDP-01 with the E-177 commons feeder and recheck the main breaker (about 3,310 A needed on P10 against the 4,000 A frame) | Claude | Open (2026-12-08), from E-340"
+   },
+   "named_fix_text": "OpenItems row: OI-439 | D-205 TOTAL GAP (E-340): D-205 prints the MDP-01 main bus load from E-150, which counts the commons feeder at 15.2 kW (15.3 on P10), above an E-C1-01 row from E-177 at 17.5 kW (17.6 on P10); the rows exceed the printed total by about 2.3 kW on both plans. Re-total MDP-01 with the E-177 commons feeder and recheck the main breaker (about 3,310 A needed on P10 against the 4,000 A frame) | Claude | Open (2026-12-08), from E-340",
+   "closest_open_items": {
+    "OI-263": "OI-263 POWER ROLL-UP (R-05 F07, F22): one load reconciliation for every reported total (317 kW P9 connected peak, 337 kW D-205 main bus, 316.7 kW Rev DY block diagram, 283.4 kW P10 design E-213): equipment, operating state, continuous, peak and transient, losses, and what each figure sizes. Gemini's",
+    "OI-88": "OI-88 Design: does the Mars to Table growing system hold standing nutrient solution, and how much? BioSim assumes 50 L/m2 (about 17 t of water over 340 m2, C-268). Check the ConOps water mass budget against typical hold-up volumes for the chosen hydroponic method and add sources Claude Open",
+    "OI-319": "OI-319 SYNTHETIC DATA MARKING (after blind review P106): every decoy, planted or example record carries a visible mark in the record itself (the decoy drawing D-450's title block and sheet, each planted ledger answer, any example dataset), not only a flag in its manifest or a separate file; D-450 re"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P249-005"
+  },
+  {
+   "qid": "Q-2946",
+   "question": "Does it create a new dependency?",
+   "context": [
+    "Invalid Evidence unusable for intended claim",
+    "Superseded",
+    "Required change propagation"
+   ],
+   "answer": "N/A",
+   "basis": "No test has been run, so there is no test article, run, measurement, deviation or anomaly for this question to examine; it applies when the first procedure runs.",
+   "evidence": [
+    "question-ledger/projects/mars-to-table/tp_runs.json"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "question-ledger/projects/mars-to-table/tp_runs.json": "File question-ledger/projects/mars-to-table/tp_runs.json (first lines): {\"records\": [], \"note\": \"Append one record per real event. An empty list is a statement of fact that answers depend on.\"} "
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-348": "OI-348 TEST PROCEDURE DESIGN RULES (E-311): Add to every test procedure a justified sample size and repeat count tied to the decision it serves, a written rule for when a test is repeated, a check that the test matrix has no unneeded combinations, and a safety risk assessment before the test runs. C",
+    "OI-317": "OI-317 COMPLETENESS AND DEPENDENCY RULES (after blind review P103): a test campaign, or a claim resting on one, passes only when every procedure it requires has a recorded run; and a model's results are marked stale automatically when a frozen input or source it uses changes, as ledger answers alrea",
+    "OI-370": "OI-370 TEST PROCEDURE SAFETY AND MEASUREMENT DETAILS (E-311): Add to each test procedure its stop conditions, emergency response arrangements and a check that protective equipment is available, plus sensor placement, transient capture, test interfaces, representativeness of samples and articles (man"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P249-006"
+  },
+  {
+   "qid": "Q-1631",
+   "question": "Are withdrawn claims excluded from current summaries?",
+   "context": [
+    "Archived releases",
+    "Persistent research identifiers",
+    "Suggested automated checks"
+   ],
+   "answer": "Yes",
+   "basis": "Withdrawn claims are struck and excluded from current summaries (claims dashboard).",
+   "evidence": [
+    "site/assets/data/claims_dashboard.json"
+   ],
+   "facts": [
+    "FACT-12"
+   ],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "site/assets/data/claims_dashboard.json": "File site/assets/data/claims_dashboard.json (first lines): { \"summary\": { \"n\": 20, \"date\": \"2026-12-01\", \"rev\": \"DZ\", \"corrected\": 10, \"no_test\": 3, \"no_test_e212\": 9, \"partial\": 4, \"levels\": \"2 at level 1, 6 at level 2, 12 at level 3 (E-223; was 1 at level 1, 6 at level 2, 13 at level 3)\", \"checker\": \"E-212 v2 post hoc PASS (frozen v1 FAIL, disclosed); rerun after test procedures v6: PASS; after E-219 language fixes: see E-219 v3 claims check\", \"status\": \"AI safety gate not passed; human review required (DR-25)\" }, \"claims\": [ [ { \"page\": \"moon.html\", \"topic\": \"Air for the crops\", \"text\": \"No atmosphere, so about 89% of each day's crop waste is oxidized to supply the 9 kg of CO2 the crops n [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-414": "OI-414 CLAIM DRAWING RECHECK (R-10): nine public claims cite sheets that changed in Rev EG and say 'Recheck needed' (D-611; D-310; D-301; D-610 and D-700; D-409; D-100 and D-310; D-510; D-100 and D-610, twice): check each claim against the Rev EG sheet and restate its drawing reference, old text str",
+    "OI-318": "OI-318 EVIDENCE INDEX CONTENT HASHES (after blind review P105): 379 evidence IDs (drawing sheets, holds, public claims, hazard groups, occupancy holds) carry the placeholder 'present' instead of a hash of their content, so a change to one never makes the answers citing it STALE; hash each from its s",
+    "OI-395": "OI-395 STAPLE-CROP AUTOMATION EVIDENCE (E-311): Find or produce measured performance for automated harvest and handling of wheat, tubers and peanuts, or mark the robot claims as undemonstrated beyond lettuce. Claude Open (2026-12-06), from the E-311 pointer sweep (amendment 1 re-route)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P249-007"
+  }
+ ]
+}
