@@ -1,0 +1,7 @@
+6c6
+< import json, sys, os, datetime, importlib.util
+---
+> import json, sys, os, re, datetime, importlib.util
+17a18,19
+>     if re.fullmatch(r"OI-\d+", a.get("fix") or "") and a["fix"] not in a["evidence_hashes"]:   # E-341 (OI-440): pin the fix target too, so a change to it marks the answer stale
+>         a["evidence_hashes"][a["fix"]] = cl.ev_hash(a["fix"])

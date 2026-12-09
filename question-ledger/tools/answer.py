@@ -3,7 +3,7 @@
 The tool stamps release, date, answerer, and the hash of every cited evidence item and fact,
 so a later change to that evidence marks the answer STALE. Earlier answers are kept in history.
 Usage: python3 tools/answer.py projects/mars-to-table batch.jsonl [--answered-by NAME]"""
-import json, sys, os, datetime, importlib.util
+import json, sys, os, re, datetime, importlib.util
 P, B = sys.argv[1], sys.argv[2]
 who = sys.argv[sys.argv.index("--answered-by") + 1] if "--answered-by" in sys.argv else "Claude (answering)"
 sys.argv = [sys.argv[0], P]
@@ -15,6 +15,8 @@ for line in open(B, encoding="utf-8"):
     a = json.loads(line)
     a.update({"release": cl.rel, "answered_by": who, "date": datetime.date.today().isoformat()})
     a["evidence_hashes"] = {r: cl.ev_hash(r) for r in a.get("evidence", []) if not any(r.startswith(p) for p in cl.cfg.get("living_prefixes", []))}
+    if re.fullmatch(r"OI-\d+", a.get("fix") or "") and a["fix"] not in a["evidence_hashes"]:   # E-341 (OI-440): pin the fix target too, so a change to it marks the answer stale
+        a["evidence_hashes"][a["fix"]] = cl.ev_hash(a["fix"])
     a["fact_values"] = {f: cl.FV[f][1] for f in a.get("facts", []) if f in cl.FV}
     f = f"{P}/answers/{a['qid']}.json"
     d = json.load(open(f)) if os.path.exists(f) else {"qid": a["qid"], "history": []}

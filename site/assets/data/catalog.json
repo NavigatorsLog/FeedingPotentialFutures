@@ -3751,6 +3751,17 @@
     "Decoy ran after S2 to S7 (disclosed); the first sandbox copy nearly filled the disk and was stopped; E-150's built-in check C1 and E-151's C3 read false on P10 because they are pinned to P9 numbers; E-151 inputs use resistivity 3.44e-8 against 3.45e-8 for E-150 (0.3%, left); radiator area on D-100 still the earlier estimate; drawing checker D10 is weak (OI-271), hence the stricter check",
     "1",
     "2026-12-08"
+   ],
+   [
+    "E-341",
+    "Can the answer ledger catch a change to an answer's named fix (OI-440), can the reviewers' copy be kept free of verdict and key files (OI-441), and which answers did the first hole hide?",
+    "prereg_E341.md f84cf5c0; scan_tree.py; check_ledger.py L7, answer.py, carry_forward.py, nightly.py review_tree; backfill_fix_pins.py; two scratch copies of the ledger (old tools, new tools)",
+    "Part A wins if the scanner finds the E-310 files in the old tree (A1), a planted verdict decoy is absent from the new tree (A2) and nothing but verdict or key material is dropped (A3). Part B wins if a status change to a fix target flags exactly its fix-only answers with the new tools and none with the old (B1), an untouched item flags nothing (B2), carry-forward does not carry them (B3) and the backfill alone changes nothing (B4). Part C re-answers the OI-263 fix group, a seed-341 sample of 30 from the 124 No answers whose fix status contains a closed or done word (cap 60), and the reopen queue; every first look to two blind reviewers",
+    "A1 PASS (scanner finds the E-310 files, and 33 more: 35 verdict or key files in all); A2 PASS (planted decoy dropped); A3 PASS (only verdict or key files dropped); scan of the new tree 0. B1 PASS (OI-295 edit flags its 136 fix-only answers plus Q-2375 with new tools, only Q-2375 with old); B2 PASS; B3 PASS (0 of 136 carried, old tools carried all); B4 as run FAIL, confounded (the new copy also had the edited answer.py, which Q-1690 cites); clean B4 added after diagnosis PASS; B4 on the real ledger PASS (2,160 pins). C: OI-263 group 14 (3 answers changed, 7 fixes changed, 4 stood); seed-341 sample 30 of 124 (1 answer changed, 1 fix changed, 28 stood); queue 6 (2 answers changed, 3 fixes changed, Q-0117 in the OI-263 group); Q-1690 Yes to No. Ledger PASS (Yes 857, No 2,171, N/A 127)",
+    "OI-441 and OI-440 fixed (one look each); the fix-target hole hid real drift (10 of 14 OI-263 answers changed answer or fix); the sample suggests a lower rate elsewhere (2 of 30), the other 94 listed as OI-444; four rounds of blind review (P252 to P255) sent back 5 first looks, all re-answered and then agreed; every decoy caught",
+    "OI-441's scope was 35 files, not 2 (corrected); OI-318's row was stale (E-248 had hashed all placeholders), found by a reviewer and corrected; Q-1061, Q-0117 and Q-1690 first re-answers overclaimed and were sent back; 67 'no test run' N/A answers include some outside the test-run blocks (OI-445); clean B4 added after a confounded run, disclosed",
+    "1",
+    "2026-12-09"
    ]
   ]
  },
@@ -7920,7 +7931,7 @@
     "OI-318",
     "EVIDENCE INDEX CONTENT HASHES (after blind review P105): 379 evidence IDs (drawing sheets, holds, public claims, hazard groups, occupancy holds) carry the placeholder 'present' instead of a hash of their content, so a change to one never makes the answers citing it STALE; hash each from its source (manifest, register row or claims record), then re-answer whatever goes STALE",
     "Claude",
-    "Open (2026-12-03) SCOPE ADDED 2026-12-03 (after blind review P107): also decide, and record why, whether registers under site/ and the ledger README stay pinned to the release or are hashed like other evidence; carry_forward.py skips them too."
+    "~~Open (2026-12-03)~~ Placeholders hashed 2026-12-03 (E-248: 0 placeholders left); confirmed 2026-12-09 in E-341 after blind review P254 that all 2,074 evidence IDs carry content hashes. Still open: SCOPE ADDED 2026-12-03 (after blind review P107): also decide, and record why, whether registers under site/ and the ledger README stay pinned to the release or are hashed like other evidence; carry_forward.py skips them too."
    ],
    [
     "OI-319",
@@ -8652,13 +8663,37 @@
     "OI-440",
     "LEDGER FIX-TARGET STALENESS (found 2026-12-08 in blind review P249 after E-340): the ledger's stale check (L7) follows only cited evidence and facts, not the open item named as the fix. When OI-263 changed, 13 answers that name it as their fix without citing it (Q-0042, Q-0117, Q-0285, Q-0316, Q-0359, Q-0515, Q-0555, Q-1061, Q-1372, Q-1876, Q-2019, Q-2637, CQ-24) were not flagged. Pin the fix target's hash like evidence, then re-answer those 13",
     "Claude",
-    "Open (2026-12-08), from E-340 and P249"
+    "~~Open (2026-12-08), from E-340 and P249~~ FIXED 2026-12-09 (E-341, one look): answer.py now pins the item an answer names as its fix beside its cited evidence, so L7 and carry-forward treat a change to it like changed evidence; 2,160 existing answers backfilled (the backfill alone changes nothing, B4); on a scratch ledger a status edit to OI-295 flagged exactly its 136 fix-only answers with the new tools and none with the old, an untouched item flagged nothing, and carry-forward stopped them. The 14 OI-263 answers were re-answered: 3 changed answer, 7 changed fix, 4 stood"
    ],
    [
     "OI-441",
     "REVIEW TREE LEAK (found 2026-12-08, blind review P251, disclosed by the reviewer): nightly.py review_tree copies question-ledger/projects/mars-to-table/evidence/E310/e310_verdicts_sonnet.json and e310_verdicts_opus.json into the reviewer tree, while it excludes the matching E-312 verdict files. A reviewer's search printed lines from them; they belong to the closed E-310 study, not to any current packet. Add evidence/*/*verdicts* to the exclusions and check the tree for any other verdict or key file",
     "Claude",
-    "Open (2026-12-08), from E-340 review round P251"
+    "Open (2026-12-08), from E-340 review round P251 SCOPE CORRECTED 2026-12-09 (E-341): ~~two old E-310 verdict files~~ 35 files under evidence folders: verdicts from E-250, E-256, E-310, E-311 and the E-332 to E-336 hold reviews, an E-311 adjudication file and 16 experiment verdict printouts; none pairs question IDs with answers. FIXED 2026-12-09 (E-341, one look): review_tree now leaves out files named for verdicts, adjudications or keys and JSON with a top-level verdicts or keys object; a planted decoy that the old rule missed is left out; nothing else is dropped; a scan of the new tree finds 0"
+   ],
+   [
+    "OI-442",
+    "UNITS, CONDITIONS AND CONTEXT SWEEP (E-341): check every number and table on the published pages for its unit, the operating condition or boundary it holds for, and the crop plan or revision it belongs to. The power totals now have these (E-340); no sweep has checked the rest",
+    "Claude",
+    "Open (2026-12-09), from E-341"
+   ],
+   [
+    "OI-443",
+    "WITHDRAWN CLAIM STATUS (E-341, after blind review P249): the claims dashboard has no withdrawn or superseded status; struck text is kept inline beside the current text. Give each claim a status (current, superseded, withdrawn), keep withdrawn claims out of current summaries and counts, and show them in a separate list",
+    "Claude",
+    "Open (2026-12-09), from E-341"
+   ],
+   [
+    "OI-444",
+    "FIX-TARGET DRIFT, REST OF THE SWEEP (E-341): 124 No answers name a fix whose status contains a closed, done or fixed word; E-341 re-answered a seed-341 sample of 30 (1 answer changed, 1 fix changed). Check the other 94, starting with those whose fix is OI-274 (80 in all)",
+    "Claude",
+    "Open (2026-12-09), from E-341"
+   ],
+   [
+    "OI-445",
+    "NO-TEST N/A ANSWERS OUT OF CONTEXT (E-341, blind reviews P249 and P255): 67 N/A answers say no test has been run; some sit in question blocks that are not about test runs (8 under Superseded, 9 under Interfaces, 21 under All No Yes Unanswered), where the question applies now. Q-2946 was one (now No); Q-1117 is in the reopen queue. Re-read each against its block",
+    "Claude",
+    "Open (2026-12-09), from E-341"
    ]
   ]
  },

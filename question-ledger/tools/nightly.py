@@ -248,6 +248,17 @@ def cmd_review_tree(DEST):
     # that pairs five or more question IDs with answer, fix, basis or verdict fields, since a fix swapped by a K1 decoy could be looked up there.
     QID = _re.compile(r'"(?:Q-\d{4}|CQ-\d+)"'); FLD = _re.compile(r'"(?:answer|fix|current_fix|basis|verdict|follow_up|why_not)"\s*:|"(?:Q-\d{4}|CQ-\d+)"\s*:\s*"OI-')
     dropped = []
+    # E-341 (OI-441): under any evidence folder, leave out files named for verdicts, adjudications or keys, and JSON whose top level holds a
+    # "verdicts" or "keys" object; the content rule below missed verdict files that use item IDs (R01 ...) instead of question IDs.
+    _VK = _re.compile(r"verdict|adjudicat|key", _re.I)
+    for dp, dn, fn in os.walk(DEST):
+        if "/evidence" not in dp.replace(os.sep, "/") or "review_packets" in dp: continue
+        for n in fn:
+            f = os.path.join(dp, n); hit = bool(_VK.search(n))
+            if not hit and n.endswith(".json"):
+                try: _d = json.load(open(f, encoding="utf-8")); hit = isinstance(_d, dict) and any(isinstance(_d.get(k), dict) for k in ("verdicts", "keys"))
+                except Exception: pass
+            if hit: os.remove(f); dropped.append(os.path.relpath(f, DEST))
     for dp, dn, fn in os.walk(DEST):
         for n in fn:
             if not n.endswith(".json") or "review_packets" in dp: continue

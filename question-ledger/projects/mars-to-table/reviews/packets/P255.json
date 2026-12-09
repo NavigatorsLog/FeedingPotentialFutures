@@ -1,0 +1,271 @@
+{
+ "packet": "P255",
+ "release": "2026-12-09-RevEM-E-341",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-1117",
+   "question": "Are physical test results used to update digital models?",
+   "context": [
+    "SECTION 10 — PHYSICAL TESTING AND EXPERIMENTAL PROGRAM"
+   ],
+   "answer": "N/A",
+   "basis": "No physical test result exists yet to update a model with; whether procedures say what changes is asked in Q-0666 (No).",
+   "evidence": [
+    "question-ledger/projects/mars-to-table/tp_runs.json"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "question-ledger/projects/mars-to-table/tp_runs.json": "File question-ledger/projects/mars-to-table/tp_runs.json (first lines): {\"records\": [], \"note\": \"Append one record per real event. An empty list is a statement of fact that answers depend on.\"} "
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-386": "OI-386 MODEL AND EXPERIMENT INVENTORY (E-311): Screen the physical processes for which ones need a model or simulation, and find duplicated calculations, redundant models and overlapping experiments. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+    "OI-349": "OI-349 MODEL VALIDATION AND RESULT CHECKS (E-311): Name the calibration and validation data each decision model will be checked against, write how a test result updates or rejects the model, test each critical result against a rival explanation, and label probabilistic results apart from determinist",
+    "OI-347": "OI-347 TEST PRIORITY AND FIRST RUNS (E-311): Rank the planned tests and measurements by how much each result could change the design and what it costs, look for cheaper experiments that give the same answer, write the point at which work moves from simulation to physical testing, and run the first t"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P255-001"
+  },
+  {
+   "qid": "Q-1697",
+   "question": "Are configuration mismatches detected?",
+   "context": [
+    "B. Answer integrity",
+    "C. Evidence integrity",
+    "D. Engineering logic"
+   ],
+   "answer": "No",
+   "basis": "The release gate catches known stale values but passed with the drawings heading at Rev BB and thirty-seven sheets, and E-221 and E-222 found values it missed. [Re-recorded for release 2026-12-08-RevEH-E-331 (drawings Rev EH, E-331: HOLD 160 resolved, Earth chamber 13.7 m); next step names the current revision rather than Rev EG ; the answer is unchanged; chosen by Claude [CL].]",
+   "evidence": [
+    "site/release.json",
+    "E-222"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-271",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "OI-271's fault injection is open; the gate missed the Rev BB heading (E-223) and E-245 found the drawing checker's number test passes a planted wrong value."
+    },
+    "to_yes": "The checkers pass OI-271's planted faults (stale manifest, wrong hash, wrong number, decoy in the public folder) by failing each one, and the result is recorded.",
+    "next_step": {
+     "action": "Change the D10 number test to match each drawn number only against registry values from its cited sources, then rerun on the current revision with the planted 1.9 m, as OI-271 already specifies.",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-271",
+      "why": "checker fault injection"
+     },
+     {
+      "id": "E-245",
+      "why": "checker passed a planted wrong value"
+     },
+     {
+      "id": "E-223",
+      "why": "Rev BB heading missed by the gate"
+     },
+     {
+      "id": "FACT-05",
+      "why": "release record checked by the gate"
+     },
+     {
+      "id": "CQ-10",
+      "why": "same gap: checkers fail closed"
+     },
+     {
+      "id": "Q-2166",
+      "why": "same gap: stale manifest"
+     }
+    ],
+    "recheck_when": "OI-271 records a fault-injection run, or the drawing checker is changed."
+   },
+   "evidence_text": {
+    "site/release.json": "File site/release.json (first lines): { \"project\": \"Feeding Potential Futures (Mars to Table), Navigator's Log R&D\", \"release\": \"2026-12-09-RevEM-E-341\", \"built_utc\": \"2026-12-09T14:35:19Z\", \"drawing_revision\": \"EM\", \"drawing_sheets\": 53, \"package_pdf\": \"Mars_to_Table_Drawing_Package_Inc2_RevEM.pdf\", \"package_sha256\": \"7e28f1977907a02a1fb75f15089b1896eac8902edf19de872482de738d046a46\", \"catalog_sha256\": \"6edd5e7f2480b8852c27407caa2d823aa04941d64fc0e8d209b5231d77266863\", \"latest_experiment\": \"E-341\", \"experiment_records\": 341, \"experiment_counting_rule\": \"one per catalog row, E-001 to E-341; numbers skipped: none; corrected and withdrawn results stay in the count\", \"holds\": { \"numbered\": 164,  [...]",
+    "E-222": "Experiments row: E-222 | Stale values and overstatements found by ledger review packets P005 to P018: pre-P10 one-unit-out light on D-201 and D-203, pre-Rev DZ room size and mass on D-400, the test-procedure count, the adopt page headline and an unlabelled external date, a P9 claim card, the Moon page's one-left light without the reserve, TP-26's P9 treatments, REQ-028 and REQ-032, blank source statuses, and two ledger facts | check_language_e222.py (E-221 rules, S4 to the 35 count, plus S18 to S27) and check_records_e222.py (C1 to C6) with prereg_E222.md hashed in FROZEN_HASHES_E222.txt before any fix; POST HOC v2 of both after the frozen control failed (disclosed) | Pass if S18 to S27 each [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-271 | CHECKER FAULT INJECTION (R-05 F30, F43): attack our release gate, drawing checker, claims check, hold checker and language checker with missing files, bad hashes, right hash on the wrong file, stale manifest, duplicate run as replicate, omitted value, failed-then-passed retest, unauthorized sign-off, unflagged dependency change; add mass, carbon, water and energy closure checks to model runs | Claude | Open (R-05, 2026-12-01) FINDING 2026-12-03 (E-245): the drawing checke [...]",
+   "closest_open_items": {
+    "OI-254": "OI-254 DRAWINGS (Rev DU): the D-004 revision history is nearly full. Rows were tightened to 0.125 in at 6 pt to fit Rev DU (capacity about 129 rows, 122 used). Before it overflows, add a second revision-history sheet (index and checker sheet count updated) rather than shrinking the text again Claude",
+    "OI-325": "OI-325 GENERAL AUDIT LINKS (E-253): the section-heading area rule files any heading with \"required\" under Requirements (181 questions, left unplaced); fix and retest the rule, place the 618 unplaced questions, and have an outside reviewer check a blind sample of the 285 hand-linked parents. E-254: h",
+    "OI-333": "OI-333 DISCREPANCY REGISTER (question ledger review, P130): give every known discrepancy an explanation or an open item, starting with R-05 F37 (the robot page describes the earlier architecture; carried, not checked, with no open item) and the 385 Rev EA drawing-number mismatches E-247 left unclass"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P255-002"
+  },
+  {
+   "qid": "Q-1690",
+   "question": "Are evidence files hashed?",
+   "context": [
+    "A. Data integrity",
+    "B. Answer integrity",
+    "C. Evidence integrity"
+   ],
+   "answer": "No",
+   "basis": "~~Evidence files are hashed when an answer cites them. Evidence files are hashed when an answer cites them, and since E-341 the open item an answer names as its fix is hashed too, so a change to either marks the answer stale. [Re-answered for release 2026-12-09-RevEM-E-341 in E-341 (fix-target drift sweep after OI-440): answer.py changed in E-341 and now also pins each answer's named fix; chosen by Claude [CL].]~~ No: evidence files are hashed when an answer cites them, and since E-341 so is the item an answer names as its fix, but files under site/ are pinned to the release instead of hashed, ~~and 379 evidence IDs (drawing sheets, holds, claims, hazard groups) carry the placeholder 'present' instead of a hash (OI-318).~~ and that is the only gap: since E-248 all 2,074 evidence IDs carry content hashes, none a placeholder (checked in E-341), so what is left is hashing files under site/ cited by path and the ledger README (OI-384). [Re-answered for release 2026-12-09-RevEM-E-341 after blind review P253 (split): the reviewer was right: files under site/ are pinned to the release, not hashed, and 379 evidence IDs carry a placeholder instead of a hash; chosen by Claude [CL].] [Re-answered for release 2026-12-09-RevEM-E-341 after blind review P254 (split): the reviewer was right that the placeholder claim was stale (E-248); fix moved from OI-318 to OI-384, which names the site/ hashing gap and matches Q-2171 and Q-1693; chosen by Claude [CL].]",
+   "evidence": [
+    "question-ledger/tools/answer.py",
+    "E-248",
+    "OI-384"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-384",
+   "evidence_text": {
+    "question-ledger/tools/answer.py": "File question-ledger/tools/answer.py (first lines): \"\"\"Record answers. Input: a JSONL batch, one answer per line: {\"qid\",\"answer\",\"basis\",\"evidence\":[...],\"facts\":[...],\"maturity\",\"codes\":[...],\"stage\",\"fix\",\"reopen_if\"} The tool stamps release, date, answerer, and the hash of every cited evidence item and fact, so a later change to that evidence marks the answer STALE. Earlier answers are kept in history. Usage: python3 tools/answer.py projects/mars-to-table batch.jsonl [--answered-by NAME]\"\"\" import json, sys, os, re, datetime, importlib.util P, B = sys.argv[1], sys.argv[2] who = sys.argv[sys.argv.index(\"--answered-by\") + 1] if \"--answered-by\" in sys.argv else \"Claude (answering)\" sys.argv [...]",
+    "E-248": "Experiments row: E-248 | Hash the 379 placeholder evidence IDs (OI-318): sheets and holds from drawing content records now in the repository, hazard groups and occupancy holds from register rows, public claims from the claims record | prereg_E248.md (1184bdfb); build_evidence_index.py v1 c62b1b6e, v2 ca684af3 (post hoc, diff kept); drawing_records.py 3340c293 | R1 no placeholders; R2 every cited ID resolves; C1 Rev DZ to EA changes exactly D-001, D-003, D-004, D-005, D-321 and adds HOLD 161; C2 one hazard-row edit changes only that group; C3 one hold-owner edit changes only that hold and sheet; R3 report the STALE answers (predicted 154) | v1 FAIL: C1 (D-003 predicted wrongly by me; HOLD 133 [...]",
+    "OI-384": "OpenItems row: OI-384 | LEDGER HASH COVERAGE AND UNIQUE ID PREFIXES (E-311): Hash files under site/ cited by path and the ledger README so a change makes dependent answers STALE, and remove ID prefix collisions (P- for crop plans, procedure parts and predictions; G for hazard groups and growth rooms). | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)"
+   },
+   "named_fix_text": "OpenItems row: OI-384 | LEDGER HASH COVERAGE AND UNIQUE ID PREFIXES (E-311): Hash files under site/ cited by path and the ledger README so a change makes dependent answers STALE, and remove ID prefix collisions (P- for crop plans, procedure parts and predictions; G for hazard groups and growth rooms). | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+   "closest_open_items": {
+    "OI-318": "OI-318 EVIDENCE INDEX CONTENT HASHES (after blind review P105): 379 evidence IDs (drawing sheets, holds, public claims, hazard groups, occupancy holds) carry the placeholder 'present' instead of a hash of their content, so a change to one never makes the answers citing it STALE; hash each from its s",
+    "OI-440": "OI-440 LEDGER FIX-TARGET STALENESS (found 2026-12-08 in blind review P249 after E-340): the ledger's stale check (L7) follows only cited evidence and facts, not the open item named as the fix. When OI-263 changed, 13 answers that name it as their fix without citing it (Q-0042, Q-0117, Q-0285, Q-0316",
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P255-003"
+  },
+  {
+   "qid": "Q-2537",
+   "question": "Is emergency food nutritionally adequate for the intended duration?",
+   "context": [
+    "Apply accessibility and preparation",
+    "C. Agricultural continuity",
+    "D. Emergency food endurance"
+   ],
+   "answer": "No",
+   "basis": "Emergency food nutritional adequacy is not shown. [Fix changed from OI-296 to OI-301 after the E-311 pointer sweep (both blind reviewers: does not fit).]",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-301",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-301 | STORES AND CONSUMABLES (question ledger review, 2026-12-01): nutritional sufficiency of the 2.0 t reserve; access to food if the C1 stores are isolated (G130); shelf life and storage conditions of spares and consumables; what stops when a consumable runs out; storage nutrient losses for the Earth half (C-105) | Claude | Open (question ledger review, 2026-12-01)",
+   "closest_open_items": {
+    "OI-378": "OI-378 SURVIVAL DURATION ACROSS RESOURCES (E-311): Work out one longest defensible survival duration under degraded conditions across food, water, oxygen and power, and show life is preserved for that whole duration when production, recycling or resupply fails. Claude Open (2026-12-06), from the E-3",
+    "OI-377": "OI-377 FOOD RESERVE READINESS AND CROP RESTART (E-311): State whether the reserve food is ready to eat and how it is prepared without the galley, check nutrient adequacy (not only calories) in partial crop failures, and plan how agriculture restarts without using food, power or nutrients held for su",
+    "OI-383": "OI-383 EMERGENCY WATER SUPPLY, ACCESS AND CONTAMINATION (E-311): Provide or show an independent water supply when recovery is down, check that emergency and stored water can be reached when a compartment is isolated, and map water contamination pathways across the whole system. Claude Open (2026-12-"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P255-004"
+  },
+  {
+   "qid": "Q-1693",
+   "question": "Can invalidated evidence be identified?",
+   "context": [
+    "A. Data integrity",
+    "B. Answer integrity",
+    "C. Evidence integrity"
+   ],
+   "answer": "No",
+   "basis": "Changed evidence shows as STALE answers (rule L7) when a hashed file or record changes. Since E-248 every cited record ID is hashed from its own record, including drawing sheets, holds, hazard groups, public claims and occupancy holds, which until then (379 IDs) carried a placeholder. Files under site/ cited by path, and the ledger README, are still never hashed, so a change to one of them never makes an answer stale; answers must cite the record ID instead. [Fix changed from OI-318 to OI-384 after the E-311 pointer sweep (both blind reviewers: does not fit) (reviewers did not agree on the better item; chosen by Claude [CL]).] [Re-recorded for release 2026-12-09-RevEM-E-341: OI-318's row now records E-248 (0 placeholders) and keeps only the site/ pinning decision open, which matches this answer, so it is unchanged; chosen by Claude [CL].]",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py",
+    "question-ledger/tools/build_evidence_index.py",
+    "OI-318",
+    "evidence/E248/prereg_E248.md"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-384",
+   "evidence_text": {
+    "question-ledger/tools/check_ledger.py": "File question-ledger/tools/check_ledger.py (first lines): \"\"\"Question ledger check. Run from question-ledger/: python3 tools/check_ledger.py projects/mars-to-table [--release ID] [--self-test] Fails (exit 1) unless every rule passes. Rules: L1 every question has an answer for the current release L2 answer is Yes, No or N/A; maturity E0..E7; No codes from the list; stage S0..S8 L3 a Yes states what makes it Yes, cites evidence, gives a maturity, and says what would make it No L4 a No gives at least one diagnostic code and a fix (an OI that exists) or 'accepted: <reason>' L5 an N/A gives a reason of at least 8 words L6 every cited ID or file exists in the evidence index or the repository L7 ev [...]",
+    "question-ledger/tools/build_evidence_index.py": "File question-ledger/tools/build_evidence_index.py (first lines): \"\"\"Build projects/<p>/evidence_index.json: every ID an answer may cite, with a hash of its current content. Evidence must live in this repository so the check can be rerun by anyone (and by GitHub Actions). Usage: python3 tools/build_evidence_index.py projects/mars-to-table\"\"\" import json, hashlib, re, sys, os, glob P = sys.argv[1]; cfg = json.load(open(f\"{P}/config.json\")); R = cfg[\"repo_root\"] H = lambda s: hashlib.sha256(s.encode(\"utf-8\")).hexdigest()[:16] idx = {} cat = json.load(open(os.path.join(R, cfg[\"catalog\"]))) for table, v in cat.items(): for row in v[\"rows\"]: if row and isinstance(row[0], str) and re.match(r\"^[A-Z [...]",
+    "OI-318": "OpenItems row: OI-318 | EVIDENCE INDEX CONTENT HASHES (after blind review P105): 379 evidence IDs (drawing sheets, holds, public claims, hazard groups, occupancy holds) carry the placeholder 'present' instead of a hash of their content, so a change to one never makes the answers citing it STALE; hash each from its source (manifest, register row or claims record), then re-answer whatever goes STALE | Claude | [struck: Open (2026-12-03)] Placeholders hashed 2026-12-03 (E-248: 0 placeholders left); confirmed 2026-12-09 in E-341 after blind review P254 that all 2,074 evidence IDs carry content hashes. Still open: SCOPE ADDED 2026-12-03 (after blind review P107): also decide, and record why, whet [...]",
+    "evidence/E248/prereg_E248.md": "File evidence/E248/prereg_E248.md (first lines): # E-248 preregistration: hash the 379 placeholder evidence IDs (OI-318) AI safety gate not passed; human review required (DR-25). Written by Claude [CL] on 2026-12-03, before the new index was built on the repository. Plain-language summary: the question ledger marks an answer STALE when the evidence it cites changes. For 379 IDs (drawing sheets, holds, hazard groups, public claims and occupancy holds), the index only records that the ID exists. So if one of them changes, the answers citing it never go stale, and 154 answers cite at least one. The new index hashes each one from its own record: - sheets and holds from the drawing records, now k [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-384 | LEDGER HASH COVERAGE AND UNIQUE ID PREFIXES (E-311): Hash files under site/ cited by path and the ledger README so a change makes dependent answers STALE, and remove ID prefix collisions (P- for crop plans, procedure parts and predictions; G for hazard groups and growth rooms). | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+   "closest_open_items": {
+    "OI-318": "OI-318 EVIDENCE INDEX CONTENT HASHES (after blind review P105): 379 evidence IDs (drawing sheets, holds, public claims, hazard groups, occupancy holds) carry the placeholder 'present' instead of a hash of their content, so a change to one never makes the answers citing it STALE; hash each from its s",
+    "OI-391": "OI-391 LEDGER ANSWER FIELDS AND REVIEWER ERROR (E-311): Have each No record what evidence would make it Yes, each answer record the operating range its evidence covers, keep answering prompts and methods systematically, and evaluate automated reviewers for systematic error by topic. Claude Open (202",
+    "OI-440": "OI-440 LEDGER FIX-TARGET STALENESS (found 2026-12-08 in blind review P249 after E-340): the ledger's stale check (L7) follows only cited evidence and facts, not the open item named as the fix. When OI-263 changed, 13 answers that name it as their fix without citing it (Q-0042, Q-0117, Q-0285, Q-0316"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P255-005"
+  },
+  {
+   "qid": "Q-2171",
+   "question": "SW-013 A previously passing result is superseded Is downstream status invalidated?",
+   "context": [
+    "G1. Software adversarial scenarios",
+    "G2. Required software controls",
+    "ID Scenario Expected challenge"
+   ],
+   "answer": "No",
+   "basis": "When the hash of cited evidence changes, dependent answers go STALE (rule L7) and lose their passing status. Since E-248 that covers every cited record ID, including drawing sheets, holds, hazard groups, public claims and occupancy holds (379 IDs that carried a placeholder before). Files under site/ cited by path, and the ledger README, are still never hashed, so a superseded result in one of them does not invalidate what depends on it. [Fix changed from OI-318 to OI-384 after the E-311 pointer sweep (both blind reviewers: does not fit) (reviewers did not agree on the better item; chosen by Claude [CL]).] [Re-recorded for release 2026-12-09-RevEM-E-341: OI-318's row now records E-248 (0 placeholders) and keeps only the site/ pinning decision open, which matches this answer, so it is unchanged; chosen by Claude [CL].]",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py",
+    "question-ledger/tools/build_evidence_index.py",
+    "OI-318",
+    "evidence/E248/prereg_E248.md"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-384",
+   "evidence_text": {
+    "question-ledger/tools/check_ledger.py": "File question-ledger/tools/check_ledger.py (first lines): \"\"\"Question ledger check. Run from question-ledger/: python3 tools/check_ledger.py projects/mars-to-table [--release ID] [--self-test] Fails (exit 1) unless every rule passes. Rules: L1 every question has an answer for the current release L2 answer is Yes, No or N/A; maturity E0..E7; No codes from the list; stage S0..S8 L3 a Yes states what makes it Yes, cites evidence, gives a maturity, and says what would make it No L4 a No gives at least one diagnostic code and a fix (an OI that exists) or 'accepted: <reason>' L5 an N/A gives a reason of at least 8 words L6 every cited ID or file exists in the evidence index or the repository L7 ev [...]",
+    "question-ledger/tools/build_evidence_index.py": "File question-ledger/tools/build_evidence_index.py (first lines): \"\"\"Build projects/<p>/evidence_index.json: every ID an answer may cite, with a hash of its current content. Evidence must live in this repository so the check can be rerun by anyone (and by GitHub Actions). Usage: python3 tools/build_evidence_index.py projects/mars-to-table\"\"\" import json, hashlib, re, sys, os, glob P = sys.argv[1]; cfg = json.load(open(f\"{P}/config.json\")); R = cfg[\"repo_root\"] H = lambda s: hashlib.sha256(s.encode(\"utf-8\")).hexdigest()[:16] idx = {} cat = json.load(open(os.path.join(R, cfg[\"catalog\"]))) for table, v in cat.items(): for row in v[\"rows\"]: if row and isinstance(row[0], str) and re.match(r\"^[A-Z [...]",
+    "OI-318": "OpenItems row: OI-318 | EVIDENCE INDEX CONTENT HASHES (after blind review P105): 379 evidence IDs (drawing sheets, holds, public claims, hazard groups, occupancy holds) carry the placeholder 'present' instead of a hash of their content, so a change to one never makes the answers citing it STALE; hash each from its source (manifest, register row or claims record), then re-answer whatever goes STALE | Claude | [struck: Open (2026-12-03)] Placeholders hashed 2026-12-03 (E-248: 0 placeholders left); confirmed 2026-12-09 in E-341 after blind review P254 that all 2,074 evidence IDs carry content hashes. Still open: SCOPE ADDED 2026-12-03 (after blind review P107): also decide, and record why, whet [...]",
+    "evidence/E248/prereg_E248.md": "File evidence/E248/prereg_E248.md (first lines): # E-248 preregistration: hash the 379 placeholder evidence IDs (OI-318) AI safety gate not passed; human review required (DR-25). Written by Claude [CL] on 2026-12-03, before the new index was built on the repository. Plain-language summary: the question ledger marks an answer STALE when the evidence it cites changes. For 379 IDs (drawing sheets, holds, hazard groups, public claims and occupancy holds), the index only records that the ID exists. So if one of them changes, the answers citing it never go stale, and 154 answers cite at least one. The new index hashes each one from its own record: - sheets and holds from the drawing records, now k [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-384 | LEDGER HASH COVERAGE AND UNIQUE ID PREFIXES (E-311): Hash files under site/ cited by path and the ledger README so a change makes dependent answers STALE, and remove ID prefix collisions (P- for crop plans, procedure parts and predictions; G for hazard groups and growth rooms). | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+   "closest_open_items": {
+    "OI-318": "OI-318 EVIDENCE INDEX CONTENT HASHES (after blind review P105): 379 evidence IDs (drawing sheets, holds, public claims, hazard groups, occupancy holds) carry the placeholder 'present' instead of a hash of their content, so a change to one never makes the answers citing it STALE; hash each from its s",
+    "OI-443": "OI-443 WITHDRAWN CLAIM STATUS (E-341, after blind review P249): the claims dashboard has no withdrawn or superseded status; struck text is kept inline beside the current text. Give each claim a status (current, superseded, withdrawn), keep withdrawn claims out of current summaries and counts, and sh",
+    "OI-440": "OI-440 LEDGER FIX-TARGET STALENESS (found 2026-12-08 in blind review P249 after E-340): the ledger's stale check (L7) follows only cited evidence and facts, not the open item named as the fix. When OI-263 changed, 13 answers that name it as their fix without citing it (Q-0042, Q-0117, Q-0285, Q-0316"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P255-006"
+  },
+  {
+   "qid": "Q-0370",
+   "question": "Are requirements classified by importance, safety significance, and verification difficulty?",
+   "context": [
+    "SECTION 2 — REQUIREMENTS DECOMPOSITION AND ACCEPTANCE"
+   ],
+   "answer": "No",
+   "basis": "Requirements carry a tag but no importance, safety or verification-difficulty class.",
+   "evidence": [
+    "site/assets/data/catalog.json"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-278",
+   "evidence_text": {
+    "site/assets/data/catalog.json": "File site/assets/data/catalog.json (first lines): { \"Experiments\": { \"cols\": [ \"ID\", \"Question\", \"Frozen instrument (hashes)\", \"Decision rules (preregistered)\", \"Result\", \"Verdict\", \"Sensitivities and limits\", \"Maturity\", \"Date\" ], \"rows\": [ [ \"E-001\", \"Baseline sizing of the non-Earth calorie half: crops only vs crops plus capped SCP\", \"inputs 27278160cb680871...; prereg 63dd4246a3549316...; script 32ff06b7d10c65f1...\", \"R1 lighting > 100 kWe means power-dominated; R2 SCP included if >=10% lower energy at nominal and lower across range; R3 SCP intake vs EFSA-assessed intake\", \"Arm A 451 m2, 109 kW avg lighting. Arm B 334 m2, 82 kW (-25%). SCP supplies 13% of total calories at the nuc"
+   },
+   "named_fix_text": "OpenItems row: OI-278 | INTERFACE CONTROL SHEETS (R-05 F34): one per by-others connection: physical, electrical, fluid, thermal, data, control, maintenance and verification | Claude | Open (R-05, 2026-12-01)",
+   "closest_open_items": {
+    "OI-352": "OI-352 REQUIREMENTS CLASSIFICATION (E-311): Class every requirement as mandatory or preference and as safety-critical or performance, list objectives that conflict, add inspection, repair and replacement requirements, and write a rule that cost or mass savings may not weaken safety-critical or verif",
+    "OI-284": "OI-284 REQUIREMENTS VERIFICATION MATRIX (question ledger): for every REQ, the design element that meets it, the analysis behind it, the verification method (test, analysis, inspection, demonstration), its current status, and whether it can be verified now; flag requirements not written in measurable",
+    "OI-368": "OI-368 REQUIREMENTS AND FUNCTIONAL BASELINE (E-311): Give every requirement a type (functional, performance, safety, interface, environmental, operational, regulatory), an owner, a rationale, a necessity check and a trace to an approved source and a stakeholder need; move design baselines out of the"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P255-007"
+  }
+ ]
+}

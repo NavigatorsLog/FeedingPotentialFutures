@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="index,follow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-341</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not yet passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-341 report: ledger hygiene (fix-target staleness OI-440, review-tree leak OI-441)</h1>
+<p>AI safety gate not yet passed; human review required (DR-25).</p>
+<h2>Plain-language summary</h2>
+<ul>
+<li><strong>Two holes in the answer ledger are closed, each proved with a control and a planted decoy.</strong></li>
+<li><strong>Hole 1: a changed fix item never made an answer stale.</strong> Answers went stale when their cited evidence changed, but not when the open item named as their fix changed. Now the fix item is hashed too. On a test copy, editing one item flagged exactly the 136 answers that name it as their fix; the old tools flagged none of them.</li>
+<li><strong>Hole 2: the reviewers' copy held old verdict files.</strong> The copy given to blind reviewers held 35 verdict and key files, not the 2 first reported. All are now left out, including a planted one the old rule missed, and nothing else is dropped.</li>
+<li><strong>Hole 1 was hiding real problems.</strong> Of the 14 answers that named OI-263 as their fix, 10 needed a changed answer or a changed fix. In a random sample of 30 other candidates, 2 did. The other 94 are listed as OI-444.</li>
+<li><strong>Every re-answer had two blind reviewers.</strong> The reviewers sent five of my first re-answers back, and each was corrected and then agreed. Every reviewer caught its planted decoy.</li>
+</ul>
+<h2>Part A: the review tree (OI-441)</h2>
+<ul>
+<li><strong>A1:</strong> the scanner found the two E-310 files in the old tree, plus 33 more (35 in all). The extras are:</li>
+<li>verdicts from E-250, E-256 and E-311;</li>
+<li>the E-332 to E-336 hold reviews;</li>
+<li>an E-311 adjudication file;</li>
+<li>16 experiment verdict printouts.</li>
+</ul>
+<p>None pairs question IDs with answers, which the old content rule already caught. <strong>OI-441's scope is corrected from 2 files to 35.</strong>
+- <strong>Change [CL]:</strong> nightly.py review_tree now leaves out files under evidence folders named for verdicts, adjudications or keys, and JSON files with a top-level verdicts or keys object.
+- <strong>A2:</strong> a planted decoy written with item IDs, which the old rule could not see, is in the old tree and absent from the new one. PASS.
+- <strong>A3:</strong> the new tool drops exactly the 35 verdict or key files plus the decoy and nothing else. PASS.
+- Scan of the new tree: 0. Every reviewer tree since uses the new tool and scans clean.
+- <strong>Trade-off:</strong> reviewers no longer see the 16 experiment verdict printouts. Those results are still in the catalog rows.</p>
+<h2>Part B: fix-target pinning (OI-440)</h2>
+<ul>
+<li><strong>Change [CL]:</strong> answer.py pins the item an answer names as its fix next to its evidence. The stale rule and carry-forward already treat every pinned item alike.</li>
+<li><strong>Backfill:</strong> backfill_fix_pins.py pins the current fix of every existing answer: 2,180 on the scratch copy, 2,160 on the real ledger. It changes the hashes only; answer text and reviews are untouched.</li>
+<li><strong>Results on two scratch copies (old tools; new tools with backfill):</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Rule</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B1</td>
+<td>A status edit to OI-295 flags its 136 fix-only answers with the new tools; the old tools flag only Q-2375, which cites it as evidence</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>An edit to OI-01, which nothing names, flags nothing</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>Carry-forward to a test release carries 0 of the 136 (the old tools carried all 136)</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>B4 as run</td>
+<td>The backfill alone changes nothing</td>
+<td><strong>FAIL, confounded:</strong> the new copy also had the edited answer.py, and Q-1690 cites answer.py as evidence</td>
+</tr>
+<tr>
+<td>B4 clean (added after diagnosis, disclosed)</td>
+<td>Old tools plus backfill only</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>B4 on the real ledger</td>
+<td>Check identical before and after the 2,160 pins</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Side effect:</strong> Q-1690 went stale for real, because the file it cites changed. That is the rule working.</li>
+</ul>
+<h2>Part C: re-answers</h2>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Size</th>
+<th>Answer changed</th>
+<th>Fix changed</th>
+<th>Stood</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name OI-263 as their fix</td>
+<td>14</td>
+<td>3 (CQ-24, Q-1876, Q-2019 to Yes)</td>
+<td>7</td>
+<td>4 (3 with corrected bases)</td>
+</tr>
+<tr>
+<td>Seed-341 sample of 30 from 124</td>
+<td>30</td>
+<td>1 (Q-1227 to Yes)</td>
+<td>1 (Q-1599 to OI-262)</td>
+<td>28 (2 with updated bases)</td>
+</tr>
+<tr>
+<td>Reopen queue</td>
+<td>6 (Q-0117 counted above)</td>
+<td>2 (Q-2946 N/A to No, Q-1631 Yes to No)</td>
+<td>3 (Q-0090, Q-2812, Q-1990)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Q-1690 (stale by Part B)</td>
+<td>1</td>
+<td>1 (Yes to No, fix OI-384)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>New open items:</strong></li>
+<li>OI-442: sweep for units and operating conditions.</li>
+<li>OI-443: give claims a withdrawn status.</li>
+<li><strong>Ledger PASS:</strong> Yes 857, No 2,171, N/A 127 (was 855, 2,172, 128).</li>
+</ul>
+<h2>Blind review</h2>
+<ul>
+<li><strong>Rounds:</strong> P252 and P253 (23 first looks), P254 (4), P255 (3).</li>
+<li><strong>Sent back:</strong> Q-1061, Q-0117, Q-1690 (twice) and Q-0515. All were raised by the Opus reviewer, and I agreed with each:</li>
+<li>Q-1061's Yes contradicted Q-0359 in the same sweep.</li>
+<li>Q-0117 claimed "other models state boundary conditions" without support.</li>
+<li>Q-1690 first missed the site-folder exception, then repeated a stale claim from OI-318's own row.</li>
+<li>Q-0515 missed E-178's earlier transient work.</li>
+<li><strong>OI-318's row was stale.</strong> E-248 had already hashed all 379 placeholders. The row is corrected, and the two answers citing it are re-recorded.</li>
+<li><strong>Reopen queue:</strong></li>
+<li>New from second looks: Q-2660 and Q-1117.</li>
+<li>Still waiting: Q-2946's siblings under OI-445.</li>
+</ul>
+<h2>Not claimed</h2>
+<p>E-341 closes two named holes. It does not show the ledger has no others. Each fix has one look (maturity 1).</p>
+<h2>Open</h2>
+<ul>
+<li>OI-444: 94 unsampled drift candidates.</li>
+<li>OI-445: 67 "no test run" N/A answers, some out of context.</li>
+<li>OI-442 and OI-443.</li>
+<li>The reopen queue.</li>
+</ul></body></html>

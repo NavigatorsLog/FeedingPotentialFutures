@@ -1,0 +1,261 @@
+{
+ "packet": "P254",
+ "release": "2026-12-09-RevEM-E-341",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-2196",
+   "question": "Can the system detect configuration mismatch?",
+   "context": [
+    "3. A separate fault occurs.",
+    "4. The protective action does not occur.",
+    "5. The crew discovers the failure only after a hazardous condition develops."
+   ],
+   "answer": "No",
+   "basis": "Configuration mismatch detection is not designed.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-292",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-292 | CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the-loop tests | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-266": "OI-266 OCCUPANCY-HOLD REGISTER (R-05 F25): OH-01 to OH-06 each with required evidence, test, configuration, specialist discipline, independent reviewer, acceptance authority and closure record; rule: no software or AI result closes a hold Claude Open (R-05, 2026-12-01)",
+    "OI-294": "OI-294 COST AND PROCUREMENT (question ledger): the design is costed only as equivalent system mass (ESM); add a money estimate tied to the configuration, its confidence, cost drivers, lead times, single-source and hard-to-replace parts, manufacturing, assembly, maintenance and life-cycle cost Claude",
+    "OI-230": "OI-230 From E-131: residue hand-off interface to a partner MELiSSA-type loop (D-800 HOLD 96) Claude Open: not designed"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P254-001"
+  },
+  {
+   "qid": "Q-1061",
+   "question": "Are subsystem boundaries clearly defined?",
+   "context": [
+    "SECTION 8 — SUBSYSTEM INTEGRATION AND INTERFACE ENGINEERING"
+   ],
+   "answer": "No",
+   "basis": "~~~~Concept-level food-system boundary only; power and mass boundaries undefined. [Fix changed from OI-278 to OI-263 after the E-311 pointer sweep (both blind reviewers: does not fit).]~~ Yes: the food system's boundary is set at concept level, every power total states what it covers (E-340) and the mass register marks each line inside or outside its boundary (register v1.6). Interface control sheets are a separate gap (OI-278, Q-0018). Matches Q-0123. [Re-answered for release 2026-12-09-RevEM-E-341 in E-341 (fix-target drift sweep after OI-440): power and mass boundaries are now both stated, the reason for the No is gone; chosen by Claude [CL].]~~ No: every power total now states what it covers (E-340) and the mass register marks each line inside or outside its boundary (register v1.6), but D-205 draws the commons feeder's edge two ways (15.2 kW in the main bus total, 17.5 kW in its row; OI-439), so subsystem edges are not yet clearly defined. [Re-answered for release 2026-12-09-RevEM-E-341 after blind review P252 (split): the reviewer was right that a Yes contradicts Q-0359 in the same sweep; chosen by Claude [CL].]",
+   "evidence": [
+    "E-340",
+    "E-237",
+    "OI-439"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "CT"
+   ],
+   "fix": "OI-439",
+   "evidence_text": {
+    "E-340": "Experiments row: E-340 | Is the power chain (room split, peaks, allowance split, light schedule, feeders, main bus, as-drawn layout, commons feeders) still sound on the bigger crop plan (DR-87), and what do all the reported power totals mean side by side (HOLD 151, HOLD 155, OI-263)? | prereg_E340.md 7759a6be; FROZEN_HASHES_E340.txt; the original scripts E-049, E-058 rule, E-062, E-205, E-150, E-151 (layout C), E-177 run byte for byte with only inputs swapped; amendment 1 (E-049 hash guard removed) and amendment 2 (rebuilt aluminium inputs, sha bab97e1e) both before the runs they cover | Each script must first reproduce its published output on its original inputs; decoy: doubled crop areas m [...]",
+    "E-237": "Experiments row: E-237 | (A) Put the post-E-181 lines under subsystems; (B) independent second look at E-236's P10 split (OI-270) | prereg_E237.md (mapping fixed in advance), agent_prompt_E237b.md, e237_run.py, copy of E-236 results, E-233 results and inputs (FROZEN_HASHES_E237.txt, before either part ran) | A1 subsystem sums equal E-233 exactly; per-kW power charges flagged in advance. B1 independent split adds to M-02 to M-06 within 0.01 t; B2 AGREE if every subsystem within 0.10 t; B3 decoy (M-06 removal left out) must disagree | A PASS: sums equal E-233 (Moon 1.9995 to 4.0366 t). Totals by subsystem Moon 206.78 to 208.82 t (thermal 33.5 to 34.2, crop hardware 25.2 to 25.9, spares 1.2 to  [...]",
+    "OI-439": "OpenItems row: OI-439 | D-205 TOTAL GAP (E-340): D-205 prints the MDP-01 main bus load from E-150, which counts the commons feeder at 15.2 kW (15.3 on P10), above an E-C1-01 row from E-177 at 17.5 kW (17.6 on P10); the rows exceed the printed total by about 2.3 kW on both plans. Re-total MDP-01 with the E-177 commons feeder and recheck the main breaker (about 3,310 A needed on P10 against the 4,000 A frame) | Claude | Open (2026-12-08), from E-340"
+   },
+   "named_fix_text": "OpenItems row: OI-439 | D-205 TOTAL GAP (E-340): D-205 prints the MDP-01 main bus load from E-150, which counts the commons feeder at 15.2 kW (15.3 on P10), above an E-C1-01 row from E-177 at 17.5 kW (17.6 on P10); the rows exceed the printed total by about 2.3 kW on both plans. Re-total MDP-01 with the E-177 commons feeder and recheck the main breaker (about 3,310 A needed on P10 against the 4,000 A frame) | Claude | Open (2026-12-08), from E-340",
+   "closest_open_items": {
+    "OI-442": "OI-442 UNITS, CONDITIONS AND CONTEXT SWEEP (E-341): check every number and table on the published pages for its unit, the operating condition or boundary it holds for, and the crop plan or revision it belongs to. The power totals now have these (E-340); no sweep has checked the rest Claude Open (202",
+    "OI-270": "OI-270 P10 MASS ROLL-UP (R-05 F23): every mass line with boundary, source sheet or calculation, maturity, uncertainty basis, owner and change links; 121 t stays history. Gemini's 153.6 to 160.4 t is unverified input Claude Open (R-05, 2026-12-01) ~~PENDING 2026-12-02: add DR-91's 30-day Earth food m",
+    "OI-440": "OI-440 LEDGER FIX-TARGET STALENESS (found 2026-12-08 in blind review P249 after E-340): the ledger's stale check (L7) follows only cited evidence and facts, not the open item named as the fix. When OI-263 changed, 13 answers that name it as their fix without citing it (Q-0042, Q-0117, Q-0285, Q-0316"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P254-002"
+  },
+  {
+   "qid": "Q-0770",
+   "question": "Have local modifications been compared with subsystem redesign?",
+   "context": [
+    "SECTION 25 — REDESIGN, ALTERNATIVES AND DECISION QUALITY"
+   ],
+   "answer": "Yes",
+   "basis": "Local fixes are compared with subsystem changes (E-214: lengthen rooms versus add tiers; E-213 options O0 to O2).",
+   "evidence": [
+    "E-214",
+    "E-213"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-214": "Experiments row: E-214 | Do the P10 crops fit the four growth rooms, and if not, which lever places them? (DR-87, OI-262 step 1) | prereg, e214_run.py and its inputs (E-213, E-046, E-198, DR-44 sizing) hashed in FROZEN_HASHES_E214.txt | If P10 fits, done; else lengthen the rooms if Starship clearance stays as today in all four cases; cut the service share only if that fails; pepper on 2 levels reported only | P10 needs 179.10 m2 of racks against 177.20 m2 (1.91 short). Lever A: +0.129 m cylinder per room (13.667 m), Starship clearance unchanged, +0.33 t ESM. B: service 19.2%. C: pepper on 2 levels fits (height unchecked). K1 (P9 171.41) pass; K2 decoy pass; P1 and P2 right | Lever A recommen [...]",
+    "E-213": "Experiments row: E-213 | What does it cost to restore DR-06's grown-food margin once EVA days are counted? (DR-86) | prereg, e213_run.py, upstream E-045, E-046, E-047 hashed in FROZEN_HASHES_E213.txt | Recommend the least-cost option with at least a 4.5% yield margin; also put the middle option forward if total ESM rises over 5% | O1 (52.5% of the 3,134 kcal menu): 355.3 m2 (+4.5%), 127.1 kW light (+7.5%), 283.4 kW design (+5.8%), growth ESM +5.0%, total ESM +4.1 to 4.6%, margin 4.8%. O2 (51.5%): +2.2% area, +1.9 to 2.1% ESM, margin 2.9%. K1 reproduced E-046 Part A exactly; K2 decoy pass. Predictions P1, P2, P3 all wrong | O1 recommended; Christopher chose O1 (DR-87): crop baseline P10; foll [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-390": "OI-390 HAZARD REGISTER SWEEPS AND SUBSYSTEM LINKS (E-311): Sweep maintenance and servicing operations as a hazard category, and map each subsystem to the hazards and safeguards it affects so a change shows what to recheck. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+    "OI-365": "OI-365 AIR MIXING AND LOCAL DETECTION (E-311): Analyse air mixing in each room and spine segment for stagnant or stratified zones and place gas sensors so local high or low concentrations are detected. Claude Open (2026-12-06), from the E-311 pointer sweep",
+    "OI-270": "OI-270 P10 MASS ROLL-UP (R-05 F23): every mass line with boundary, source sheet or calculation, maturity, uncertainty basis, owner and change links; 121 t stays history. Gemini's 153.6 to 160.4 t is unverified input Claude Open (R-05, 2026-12-01) ~~PENDING 2026-12-02: add DR-91's 30-day Earth food m"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P254-003"
+  },
+  {
+   "qid": "Q-0515",
+   "question": "Are average, peak, startup, transient, and emergency power requirements distinguished?",
+   "context": [
+    "SECTION 9 — ELECTRICAL POWER, CONTROL AND INSTRUMENTATION"
+   ],
+   "answer": "No",
+   "basis": "~~~~Average, design and harvest-peak loads are separated (E-136, E-200: 2.6, 7.7 and 10 kW harvest), but startup and transient loads are not, and totals are unreconciled (OI-263).~~ No: average, design peak, staggered schedule peak, harvest peaks and the survival load are now distinguished (E-136, E-200, E-340), but startup and transient loads are not, and OI-263 still holds transients open. [Re-answered for release 2026-12-09-RevEM-E-341 in E-341 (fix-target drift sweep after OI-440): average, peak and staggered peak are now distinguished; startup and transient are not, and those stay open in OI-263; chosen by Claude [CL].]~~ No: average, design peak, staggered schedule peak, harvest peaks and the survival load are distinguished (E-136, E-200, E-340), and E-178 separated motor start (at most 175 A per feeder), whole-bus restart (644 A) and the heater step, but on the earlier crop plan and outside the power roll-up; OI-263 holds transients open. [Re-answered for release 2026-12-09-RevEM-E-341 after blind review P253 (split): the reviewer was right that E-178 does separate startup and transient loads, on the earlier plan; chosen by Claude [CL].]",
+   "evidence": [
+    "E-136",
+    "E-178",
+    "E-340",
+    "OI-263"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-263",
+   "evidence_text": {
+    "E-136": "Experiments row: E-136 | Reactor-to-base power chain (OI-224 part, OI-239 HOLD 102): dc vs ac transmission, converter station ratings, cable laying on Moon and Mars, one unit out counting every conversion loss | FROZEN_HASHES_E136.txt (prereg, inputs, script); disclosure: rough penalty and burial estimate made before the 5 t and 50 K limits were set; Rev BE package 2d67061a... | R1 ac adopted if dc needs stacked switches and ac penalty for four units at most 5 t; R3 bury only where rise at most 50 K; R4 one unit out at 95% of net with every loss; control must reproduce E-091 (303 kg; 1.0, 1.0, 0.607, 0.198, 0) | Control pass. Loss limit 0.7 W/m governs (2.14%). Dc 425 kg/unit but 10 to 16 fl [...]",
+    "E-178": "Experiments row: E-178 | Non-lighting peak demand: motor starting and heater cycling (HOLD 17) | prereg, inputs, script hashed in FROZEN_HASHES_E178.txt; run 1 (units bug) kept | Bottom-up equipment per room from E-008/E-009 [CL]; K1 running vs allowance; K2 one motor start vs magnetic trip and panel converter; K3 whole-bus restart vs relays and ride-through; K4 all heaters vs 10% of one-out plant [CL]. C1 fan formula; C2 decoy direct-on-line 6x must fail K3 | Running 42% to 71% of allowance; start at most 175 A per feeder; bus restart 644 A (limit 1,440 A); heater step 9.3%; C1 pass; C2 decoy did NOT fail (1,412 A of 1,440 A) | HOLD 17 resolved; D-200 note and drive start limit 180%; D-205  [...]",
+    "E-340": "Experiments row: E-340 | Is the power chain (room split, peaks, allowance split, light schedule, feeders, main bus, as-drawn layout, commons feeders) still sound on the bigger crop plan (DR-87), and what do all the reported power totals mean side by side (HOLD 151, HOLD 155, OI-263)? | prereg_E340.md 7759a6be; FROZEN_HASHES_E340.txt; the original scripts E-049, E-058 rule, E-062, E-205, E-150, E-151 (layout C), E-177 run byte for byte with only inputs swapped; amendment 1 (E-049 hash guard removed) and amendment 2 (rebuilt aluminium inputs, sha bab97e1e) both before the runs they cover | Each script must first reproduce its published output on its original inputs; decoy: doubled crop areas m [...]",
+    "OI-263": "OpenItems row: OI-263 | POWER ROLL-UP (R-05 F07, F22): one load reconciliation for every reported total (317 kW P9 connected peak, 337 kW D-205 main bus, 316.7 kW Rev DY block diagram, 283.4 kW P10 design E-213): equipment, operating state, continuous, peak and transient, losses, and what each figure sizes. Gemini's 335.5 kW is unverified input | Claude | Open (R-05, 2026-12-01); P10 loads on one basis in E-339 (design 283.4, connected 288.4, peak connected 334.4 kW, methods reproduced on P9 first); reconciliation with the 337 kW main bus and the block diagram still open (2026-12-08) [struck: ADDRESSED 2026-12-08 (E-340):] PARTLY ADDRESSED 2026-12-08 (E-340): all 11 reported totals in one ta [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-263 | POWER ROLL-UP (R-05 F07, F22): one load reconciliation for every reported total (317 kW P9 connected peak, 337 kW D-205 main bus, 316.7 kW Rev DY block diagram, 283.4 kW P10 design E-213): equipment, operating state, continuous, peak and transient, losses, and what each figure sizes. Gemini's 335.5 kW is unverified input | Claude | Open (R-05, 2026-12-01); P10 loads on one basis in E-339 (design 283.4, connected 288.4, peak connected 334.4 kW, methods reproduced on P9 fir [...]",
+   "closest_open_items": {
+    "OI-400": "OI-400 PEAK DEHUMIDIFICATION LOAD (E-311): Model the P10 air handling and dehumidification load at peak moisture conditions per room and check the equipment against it. Claude Open (2026-12-06), from the E-311 pointer sweep (amendment 1 re-route)",
+    "OI-442": "OI-442 UNITS, CONDITIONS AND CONTEXT SWEEP (E-341): check every number and table on the published pages for its unit, the operating condition or boundary it holds for, and the crop plan or revision it belongs to. The power totals now have these (E-340); no sweep has checked the rest Claude Open (202",
+    "OI-437": "OI-437 REQUIREMENT VALUE BANDS (blind review P243, Q-0368): each quantitative requirement states its minimum, nominal, maximum and allowable transient values separately; today the requirements give ranges for a few values only, and no open item named this gap (OI-284 is the verification matrix, OI-2"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P254-004"
+  },
+  {
+   "qid": "Q-1180",
+   "question": "Are fatigue and workload effects evaluated?",
+   "context": [
+    "SECTION 13 — HUMAN FACTORS, OPERATIONS, AND MAINTAINABILITY"
+   ],
+   "answer": "No",
+   "basis": "Crew hours are evaluated against the 90-hour budget (E-016, E-030, E-033; E-066 R4); fatigue and its effects are not.",
+   "evidence": [
+    "E-030",
+    "E-066"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-170",
+   "evidence_text": {
+    "E-030": "Experiments row: E-030 | Per-crop labor rates for the P7 crew-time estimate: P7/P5 plant-labor ratio with sourced labor per kg by crop; does S2 fit 90 h? (OI-58) | inputs 5e99baf09d4708fd...; prereg cab73e1cc88b849d...; script 5d85907efb579e3e... | R1 ratio and S2 per index (nominal, worst); R2 fits if worst S2 <= 90 under both indices; R3 mass estimate pessimistic if worst r < 1.463 under both; R4 rank agreement rho >= 0.7; page-image check if verdict depends on Index A alone | Index B r 1.01-1.13 (S2 72.7-76.7 h); Index A r 0.56-0.73 (S2 57.5-63.4 h); rho 0.9; controls C1 1.4631, C2 within 2% | R2 P7 fits 90 h. R3 labor-follows-kg estimate pessimistic. R4 indices agree. Page check not requ [...]",
+    "E-066": "Experiments row: E-066 | Life cycle, spares, replacement impact, crop-cycle effect and degradation map for Rev P (Christopher request 2026-11-24 09:04 PT); Lifecycle and Maintenance Plan v1; Component Register v1 | prereg, register_e066 (58 lines), sources, degradation map, e066_life.py (FROZEN_HASHES_E066.txt) | R1 completeness; R2 POS >= 0.95 for survival lines at a stated per-line level; R3 no single replacement stops a survival function; R4 maintenance fits crew slack (17.4 h nominal, 1.6 h conservative); R5 outage crop loss <= 0.35 points expected, <= 0.7 at p99; R6 L x C >= 12 has prevention and warning lead >= repair. Controls K1 seeded errors, K2 single-bus design, K3 zero spares; in [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-170 | SAFETY WP7 Maintenance, human factors, environment (10 groups) | Claude | Open; lockout and cleanout permits on D-610; residual: nitrogen asphyxiation at purge, purge piping",
+   "closest_open_items": {
+    "OI-295": "OI-295 HUMAN FACTORS AND OPERATIONS (question ledger review, 2026-12-01): crew skills and training for each role (REQ-001), fatigue and shift effects, a human-error analysis beyond the crew-error hazard groups, displays, alarms and controls, written operating, maintenance and repair procedures, emer",
+    "OI-376": "OI-376 FORMAL FMEA AND SYSTEM RELIABILITY (E-311): Run a formal failure modes and effects analysis on the current design with a complete single-point-failure list, redo component criticality from Rev P, show whether each failure type is contained in its room, and estimate system reliability over the",
+    "OI-405": "OI-405 HOURLY ENERGY AND HEAT (R-09): one hour-by-hour power and heat simulation across lighting on and off, cooking and robot peaks, pump and cooling failures, one and two reactors out, and emergency heat rejection, with water recovery taken as a range rather than a fixed 98%; daily averages cannot"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P254-005"
+  },
+  {
+   "qid": "Q-0360",
+   "question": "Are external systems and infrastructure outside the project's control identified?",
+   "context": [
+    "SECTION 1 — PROJECT FOUNDATION AND DESIGN INTENT"
+   ],
+   "answer": "Yes",
+   "basis": "External systems are named: habitat services by others, reactors, crew and food flights, launch vehicles.",
+   "evidence": [
+    "D-100",
+    "E-217",
+    "E-198",
+    "question-ledger/projects/mars-to-table/evidence/Moon_load_shed_plan_v8.md"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "D-100": "Sheet D-100 System block diagram and interfaces: HOLD 1 / HOLD 3 / 85.6 / 12.6 / 25.1 / 34.6 / 47.1 / 315 / 2.53 / 88.5 / 12.7 / 23.4 / 32.9 / 43.6 / 245 / 3.34 / 88.5 / 45.1 / 56.5 / 97.6 / 108.9 / 864 / 4.55 / 77.5 / 47.7 / 57.3 / 102.7 / 112.3 / 913 / 4.34 / 339.9 / 118.2 / 162.3 / 267.8 / 311.8 / 2,337 / 14.76 / / / / 4.92 / 4.92 / / / / / / 272.7 / 316.7 / / / E-G1-01, E-G1-02, E-G1-03 / W-G1-01 / A-G1-03 / A-G1-04 / CW-G1-03 / CW-G1-04 / CO2-G1-01 / E-G2-01, E-G2-02, E-G2-03 / W-G2-01 / A-G2-03 / A-G2-04 / CW-G2-03 / CW-G2-04 / CO2-G2-01 / E-G3-01, E-G3-02, E-G3-03 / W-G3-01 / A-G3-03 / A-G3-04 / CW-G3-03 / CW-G3-04 / CO2-G3-01 / E-G4-01, E-G4-02, E-G4-03 / W-G4-01 / A-G4-03 / A-G4-04  [...]",
+    "E-217": "Experiments row: E-217 | Habitat interfaces with the P10 crops (DR-87, DR-88; OI-262 step 4) | prereg, e217_run.py (E-049 fill and rates; E-211 case() unchanged) and inputs hashed in FROZEN_HASHES_E217.txt | R1 worst room loss at most 10.0 kg/d O2 (DR-78); R2 IR-01 peak at most 0.1 kg/h; R3 new values reported | O2 makeup 5.19 to 4.70 kg/d; worst room loss 9.74 (G3) to 9.42 (G4) kg/d, E-199 basis; IR-01 peak 0.036 kg/h; CO2 store 300 kg; water 172.5 (bound 373.4) kg/d; vapour 64.1 kg/d; nutrients 378 to 757 kg per rotation; phase 1 within 1 to 16%. K1, K2 pass; K3 (E-211 room loss 7.73 vs E-199 9.74) disclosed, change added to E-199. R1, R2 pass. P1 right, P2 and P3 wrong | New interface val [...]",
+    "E-198": "Experiments row: E-198 | Shorter separate vessels against bolted halves for Starship (HOLD 148, DR-76/DR-77) | prereg, inputs, script hashed in FROZEN_HASHES_E198.txt; post hoc halves script hashed after the run | K1 each vessel inside the E-197 envelope; K2 fewest separate vessels per room that fit on the floor, floor area kept; K3 adapter hold if the choice fails on a 1 m adapter; K4 spine segment; decoy: today's whole vessel fails | Two separate vessels fit by 0.035 m on the floor, fail on a 1 m adapter, +28% shell; three fit by 0.15 m, +56%; spine needs two segments. POST HOC: DR-39 bolted halves fit by 0.15 m on floor and adapter. About 12 vessel flights (8 growth halves, 2 commons halv [...]",
+    "question-ledger/projects/mars-to-table/evidence/Moon_load_shed_plan_v8.md": "File question-ledger/projects/mars-to-table/evidence/Moon_load_shed_plan_v8.md (first lines): # Moon load-shed plan v8 (DR-31, DR-51, DR-54, E-156, E-157, E-162, E-173, E-177, DR-67, E-199, DR-78, E-200) Date 2026-11-29 (v8, about 10:50 PT). Replaces v7 (E-177), kept unchanged in E177/. AI safety gate not passed; human review required (DR-25). ## Plain-language summary - **What changed.** With one reactor out, the harvest robots now stay on (DR-78) instead of pausing for hand harvest. - **The cost.** Crop light drops from 90.0% to about 86.5 to 88.8% on the Moon (86.4 to 88.7% on Mars), with every conversion loss counted (E-200). - **The gain.** About 8.4 crew hours a day of hand harvest are [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-375": "OI-375 WHOLE-SYSTEM ALTERNATIVES (E-311): Compare fundamentally different food systems (for example all stored food, microbial or other non-crop production, and hybrids) against the crop-based concept at whole-system level, with the criteria and result. Claude Open (2026-12-06), from the E-311 point",
+    "OI-287": "OI-287 STANDARDS REGISTER (question ledger): list the external standards the design relies on (NASA-STD-3001, pressure vessel and electrical codes, food safety), their current editions, and which design choices are required by a standard versus voluntary Claude Open (question ledger, 2026-12-01)",
+    "OI-278": "OI-278 INTERFACE CONTROL SHEETS (R-05 F34): one per by-others connection: physical, electrical, fluid, thermal, data, control, maintenance and verification Claude Open (R-05, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P254-006"
+  },
+  {
+   "qid": "Q-0117",
+   "question": "Are boundary conditions identified?",
+   "context": [
+    "SECTION 6 — TECHNICAL CALCULATIONS & SYSTEM INTEGRATION"
+   ],
+   "answer": "No",
+   "basis": "~~~~Boundary conditions are stated for many models but not for the power and mass roll-ups (OI-263, OI-270).~~ Yes: the power roll-up states what each total covers and its operating state (E-340), and the mass register marks each line inside or outside its boundary with source and owner (E-232 to E-237, register v1.6); other models state their boundary conditions in their reports. Matches Q-0123. [Re-answered for release 2026-12-09-RevEM-E-341 in E-341 (fix-target drift sweep after OI-440): with power boundaries now stated and the mass register giving each line's boundary, the reason for the No is gone; chosen by Claude [CL].]~~ No: the power roll-up now states each total's boundary and operating state (E-340) and the mass register marks each line's boundary (register v1.6), but no sweep has checked that every other model states its boundary conditions (OI-442). [Re-answered for release 2026-12-09-RevEM-E-341 after blind review P253 (split): the reviewer was right that the claim about other models was uncited; chosen by Claude [CL].]",
+   "evidence": [
+    "E-340",
+    "E-237",
+    "OI-442"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-442",
+   "evidence_text": {
+    "E-340": "Experiments row: E-340 | Is the power chain (room split, peaks, allowance split, light schedule, feeders, main bus, as-drawn layout, commons feeders) still sound on the bigger crop plan (DR-87), and what do all the reported power totals mean side by side (HOLD 151, HOLD 155, OI-263)? | prereg_E340.md 7759a6be; FROZEN_HASHES_E340.txt; the original scripts E-049, E-058 rule, E-062, E-205, E-150, E-151 (layout C), E-177 run byte for byte with only inputs swapped; amendment 1 (E-049 hash guard removed) and amendment 2 (rebuilt aluminium inputs, sha bab97e1e) both before the runs they cover | Each script must first reproduce its published output on its original inputs; decoy: doubled crop areas m [...]",
+    "E-237": "Experiments row: E-237 | (A) Put the post-E-181 lines under subsystems; (B) independent second look at E-236's P10 split (OI-270) | prereg_E237.md (mapping fixed in advance), agent_prompt_E237b.md, e237_run.py, copy of E-236 results, E-233 results and inputs (FROZEN_HASHES_E237.txt, before either part ran) | A1 subsystem sums equal E-233 exactly; per-kW power charges flagged in advance. B1 independent split adds to M-02 to M-06 within 0.01 t; B2 AGREE if every subsystem within 0.10 t; B3 decoy (M-06 removal left out) must disagree | A PASS: sums equal E-233 (Moon 1.9995 to 4.0366 t). Totals by subsystem Moon 206.78 to 208.82 t (thermal 33.5 to 34.2, crop hardware 25.2 to 25.9, spares 1.2 to  [...]",
+    "OI-442": "OpenItems row: OI-442 | UNITS, CONDITIONS AND CONTEXT SWEEP (E-341): check every number and table on the published pages for its unit, the operating condition or boundary it holds for, and the crop plan or revision it belongs to. The power totals now have these (E-340); no sweep has checked the rest | Claude | Open (2026-12-09), from E-341"
+   },
+   "named_fix_text": "OpenItems row: OI-442 | UNITS, CONDITIONS AND CONTEXT SWEEP (E-341): check every number and table on the published pages for its unit, the operating condition or boundary it holds for, and the crop plan or revision it belongs to. The power totals now have these (E-340); no sweep has checked the rest | Claude | Open (2026-12-09), from E-341",
+   "closest_open_items": {
+    "OI-270": "OI-270 P10 MASS ROLL-UP (R-05 F23): every mass line with boundary, source sheet or calculation, maturity, uncertainty basis, owner and change links; 121 t stays history. Gemini's 153.6 to 160.4 t is unverified input Claude Open (R-05, 2026-12-01) ~~PENDING 2026-12-02: add DR-91's 30-day Earth food m",
+    "OI-258": "OI-258 OPERATING STATES (R-04): define the food system's operating states (nominal, single failure, double failure, beyond design basis) and the conditions that end crop work, or the stay, with the habitat team; the safety page lists E-199 and E-201 results by state, but no evacuation or mission-end",
+    "OI-424": "OI-424 STRUCTURAL LAYERS FOR THE WALKTHROUGH (outside review R-12): structural layer (shell, ring frames, floor supports, rack anchoring, saddles, load paths), pressure-boundary layer (boundary, hatches, penetrations, relief valves, isolation), assembly and failure layers, section cuts, exploded vie"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P254-007"
+  },
+  {
+   "qid": "Q-1690",
+   "question": "Are evidence files hashed?",
+   "context": [
+    "A. Data integrity",
+    "B. Answer integrity",
+    "C. Evidence integrity"
+   ],
+   "answer": "No",
+   "basis": "~~Evidence files are hashed when an answer cites them. Evidence files are hashed when an answer cites them, and since E-341 the open item an answer names as its fix is hashed too, so a change to either marks the answer stale. [Re-answered for release 2026-12-09-RevEM-E-341 in E-341 (fix-target drift sweep after OI-440): answer.py changed in E-341 and now also pins each answer's named fix; chosen by Claude [CL].]~~ No: evidence files are hashed when an answer cites them, and since E-341 so is the item an answer names as its fix, but files under site/ are pinned to the release instead of hashed, and 379 evidence IDs (drawing sheets, holds, claims, hazard groups) carry the placeholder 'present' instead of a hash (OI-318). [Re-answered for release 2026-12-09-RevEM-E-341 after blind review P253 (split): the reviewer was right: files under site/ are pinned to the release, not hashed, and 379 evidence IDs carry a placeholder instead of a hash; chosen by Claude [CL].]",
+   "evidence": [
+    "question-ledger/tools/answer.py",
+    "OI-318"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-318",
+   "evidence_text": {
+    "question-ledger/tools/answer.py": "File question-ledger/tools/answer.py (first lines): \"\"\"Record answers. Input: a JSONL batch, one answer per line: {\"qid\",\"answer\",\"basis\",\"evidence\":[...],\"facts\":[...],\"maturity\",\"codes\":[...],\"stage\",\"fix\",\"reopen_if\"} The tool stamps release, date, answerer, and the hash of every cited evidence item and fact, so a later change to that evidence marks the answer STALE. Earlier answers are kept in history. Usage: python3 tools/answer.py projects/mars-to-table batch.jsonl [--answered-by NAME]\"\"\" import json, sys, os, re, datetime, importlib.util P, B = sys.argv[1], sys.argv[2] who = sys.argv[sys.argv.index(\"--answered-by\") + 1] if \"--answered-by\" in sys.argv else \"Claude (answering)\" sys.argv [...]",
+    "OI-318": "OpenItems row: OI-318 | EVIDENCE INDEX CONTENT HASHES (after blind review P105): 379 evidence IDs (drawing sheets, holds, public claims, hazard groups, occupancy holds) carry the placeholder 'present' instead of a hash of their content, so a change to one never makes the answers citing it STALE; hash each from its source (manifest, register row or claims record), then re-answer whatever goes STALE | Claude | Open (2026-12-03) SCOPE ADDED 2026-12-03 (after blind review P107): also decide, and record why, whether registers under site/ and the ledger README stay pinned to the release or are hashed like other evidence; carry_forward.py skips them too."
+   },
+   "named_fix_text": "OpenItems row: OI-318 | EVIDENCE INDEX CONTENT HASHES (after blind review P105): 379 evidence IDs (drawing sheets, holds, public claims, hazard groups, occupancy holds) carry the placeholder 'present' instead of a hash of their content, so a change to one never makes the answers citing it STALE; hash each from its source (manifest, register row or claims record), then re-answer whatever goes STALE | Claude | Open (2026-12-03) SCOPE ADDED 2026-12-03 (after blind review P107): also decide, and rec [...]",
+   "closest_open_items": {
+    "OI-440": "OI-440 LEDGER FIX-TARGET STALENESS (found 2026-12-08 in blind review P249 after E-340): the ledger's stale check (L7) follows only cited evidence and facts, not the open item named as the fix. When OI-263 changed, 13 answers that name it as their fix without citing it (Q-0042, Q-0117, Q-0285, Q-0316",
+    "OI-441": "OI-441 REVIEW TREE LEAK (found 2026-12-08, blind review P251, disclosed by the reviewer): nightly.py review_tree copies question-ledger/projects/mars-to-table/evidence/E310/e310_verdicts_sonnet.json and e310_verdicts_opus.json into the reviewer tree, while it excludes the matching E-312 verdict file",
+    "OI-391": "OI-391 LEDGER ANSWER FIELDS AND REVIEWER ERROR (E-311): Have each No record what evidence would make it Yes, each answer record the operating range its evidence covers, keep answering prompts and methods systematically, and evaluate automated reviewers for systematic error by topic. Claude Open (202"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P254-008"
+  }
+ ]
+}
