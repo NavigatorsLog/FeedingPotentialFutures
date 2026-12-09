@@ -1,0 +1,465 @@
+{
+ "packet": "P257",
+ "release": "2026-12-09-RevEN-E-343",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-0307",
+   "question": "Have all critical inconsistencies been resolved or explicitly disclosed?",
+   "context": [
+    "SECTION 16 — FINAL AUDIT & CORRECTIVE ACTION"
+   ],
+   "answer": "No",
+   "basis": "Several inconsistencies are disclosed (power totals OI-263, stale E-096 and E-088 OI-261), but disclosure is incomplete: E-221 says other stale values may remain, and reviewers found more (D-400, D-201, D-203 text). [Re-recorded for release 2026-12-08-RevEL-E-339: OI-263 now notes E-339's P10 loads on one basis (design 283.4, connected 288.4, peak connected 334.4 kW), but the reconciliation with the 337 kW main bus and the block diagram is still open, so the answer is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-08-RevEM-E-340: ~~OI-263 is now addressed by E-340~~ OI-263 is now partly addressed by E-340: all 11 reported power totals are in one table for both crop plans, each with its definition, operating state and what it sizes, and one gap was opened as OI-439; the disclosure gap this answer names is unchanged, so the No holds; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-08-RevEM-E-340 after blind review P249: OI-263 corrected from addressed to partly addressed (equipment breakdown, transient peaks and losses still open); this answer rests only on the totals' definitions and states, which E-340 does give, so the answer is unchanged; chosen by Claude [CL].] [Re-answered for release 2026-12-09-RevEN-E-342: OI-439 fixed by E-342 (MDP-01 re-totalled with the E-177 commons feeder, Rev EN); one disclosed inconsistency is resolved; disclosure is still incomplete, so the No stands; chosen by Claude [CL].] [Re-recorded for release 2026-12-09-RevEN-E-343: E-343 corrected a false claim in E-342's row and OI-439 (the commons panel converter is not drawn at 15.3 kW; D-205 shows 17.51 kW). This answer does not rest on that claim, so it is unchanged; chosen by Claude [CL].]",
+   "evidence": [
+    "OI-263",
+    "OI-261",
+    "E-221",
+    "E-340",
+    "OI-439",
+    "E-342"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "CF"
+   ],
+   "fix": "OI-274",
+   "evidence_text": {
+    "OI-263": "OpenItems row: OI-263 | POWER ROLL-UP (R-05 F07, F22): one load reconciliation for every reported total (317 kW P9 connected peak, 337 kW D-205 main bus, 316.7 kW Rev DY block diagram, 283.4 kW P10 design E-213): equipment, operating state, continuous, peak and transient, losses, and what each figure sizes. Gemini's 335.5 kW is unverified input | Claude | Open (R-05, 2026-12-01); P10 loads on one basis in E-339 (design 283.4, connected 288.4, peak connected 334.4 kW, methods reproduced on P9 first); reconciliation with the 337 kW main bus and the block diagram still open (2026-12-08) [struck: ADDRESSED 2026-12-08 (E-340):] PARTLY ADDRESSED 2026-12-08 (E-340): all 11 reported totals in one ta [...]",
+    "OI-261": "OpenItems row: OI-261 | Rerun two stale computations found by E-212: E-096 community room (131 people) for the DR-46 room size, and E-088 Moon CO2 from residue after the E-190 and E-193 balance | Claude | Open",
+    "E-221": "Experiments row: E-221 | Stale values found by the question ledger's first blind review: P9 menu and startup shares, a reversed daily O2 surplus, the old one-unit-left light level, D-100 module table values without their basis, and decision records DR-01 to DR-27 with no decider | check_language_e221.py (E-219 v2 rules S1 to S12 plus S13 to S17) and prereg_E221.md hashed in FROZEN_HASHES_E221.txt before any fix; control = pre-fix site copy | Pass if S13 to S17 each hit the pre-fix site, 0 hits on S1 to S17 after the fixes, and the release gate passes | Control: S13 to S17 all hit (9 hits). After fixes: 0 hits on S1 to S17; release gate passed. DR-01 to DR-27: decided_by and decider_evidence  [...]",
+    "E-340": "Experiments row: E-340 | Is the power chain (room split, peaks, allowance split, light schedule, feeders, main bus, as-drawn layout, commons feeders) still sound on the bigger crop plan (DR-87), and what do all the reported power totals mean side by side (HOLD 151, HOLD 155, OI-263)? | prereg_E340.md 7759a6be; FROZEN_HASHES_E340.txt; the original scripts E-049, E-058 rule, E-062, E-205, E-150, E-151 (layout C), E-177 run byte for byte with only inputs swapped; amendment 1 (E-049 hash guard removed) and amendment 2 (rebuilt aluminium inputs, sha bab97e1e) both before the runs they cover | Each script must first reproduce its published output on its original inputs; decoy: doubled crop areas m [...]",
+    "OI-439": "OpenItems row: OI-439 | D-205 TOTAL GAP (E-340): D-205 prints the MDP-01 main bus load from E-150, which counts the commons feeder at 15.2 kW (15.3 on P10), above an E-C1-01 row from E-177 at 17.5 kW (17.6 on P10); the rows exceed the printed total by about 2.3 kW on both plans. Re-total MDP-01 with the E-177 commons feeder and recheck the main breaker (about 3,310 A needed on P10 against the 4,000 A frame) | Claude | [struck: Open (2026-12-08), from E-340] FIXED 2026-12-09 (E-342, Rev EN, one look): MDP-01 re-totalled as E-150's total with E-177's commons feeder in place of E-150's commons term: 357.0 kW, 2,349 A on the bigger plan (339.3 kW, 2,232 A on the earlier one); the 4,000 A main br [...]",
+    "E-342": "Experiments row: E-342 | Re-total MDP-01 with the E-177 commons feeder so D-205 agrees with itself (OI-439), and check the main breaker and main cable | prereg_E342.md 3e504fa8; rule: E-150 total minus its commons term plus E-177's E-C1-01; current by V_min; breaker by E-150's own brk(); main cable by E-151 layout C unchanged | Controls: the rule with E-150's own commons term reproduces E-150's MDP-01 (kW, A, breaker); E-151 at the old main load reproduces E-340's as-drawn result; decoy: +400 kW must change the breaker answer. Print the re-total if it fits the 4,000 A breaker, else hold; the main cable takes E-151's answer | v1: C1 identity FAIL by 1 A on the bigger plan (the published total [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-274 | RELEASE RECONCILIATION (R-05 F15, F31, F38, F41): written counting rule for every public count; generated diff between releases; impact list when an assumption changes (check 50.7% and 40.8% food shares against P10); manifest adds crop model, area, mission basis, mass and power basis, tests written vs run, reviewers, known mismatches; also (question ledger review, P129): list every included document in the release (about 290 report pages, recipe book, meal plans, register [...]",
+   "closest_open_items": {
+    "OI-263": "OI-263 POWER ROLL-UP (R-05 F07, F22): one load reconciliation for every reported total (317 kW P9 connected peak, 337 kW D-205 main bus, 316.7 kW Rev DY block diagram, 283.4 kW P10 design E-213): equipment, operating state, continuous, peak and transient, losses, and what each figure sizes. Gemini's",
+    "OI-88": "OI-88 Design: does the Mars to Table growing system hold standing nutrient solution, and how much? BioSim assumes 50 L/m2 (about 17 t of water over 340 m2, C-268). Check the ConOps water mass budget against typical hold-up volumes for the chosen hydroponic method and add sources Claude Open",
+    "OI-442": "OI-442 UNITS, CONDITIONS AND CONTEXT SWEEP (E-341): check every number and table on the published pages for its unit, the operating condition or boundary it holds for, and the crop plan or revision it belongs to. The power totals now have these (E-340); no sweep has checked the rest Claude Open (202"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P257-001"
+  },
+  {
+   "qid": "Q-1645",
+   "question": "Are the project’s most important numbers consistent across every publication?",
+   "context": [
+    "PART IX — FINAL ENGINEERING REVIEW",
+    "15. Questions that challenge the entire project"
+   ],
+   "answer": "No",
+   "basis": "Important numbers were not consistent: E-222 fixed more stale values after E-221, and ~~the drawings heading and DR-51 and DR-31 still carry old values (E-223 fixes them).~~ E-223 fixed the drawings heading and the old values in DR-31, DR-36 and DR-51, ~~but four power totals still disagree (317, 337, 316.7 and 283.4 kW) and are not reconciled (OI-263).~~ and the four power totals (317, 337, 316.7 and 283.4 kW) are now shown to be different quantities in one table (E-340, ~~OI-263 addressed~~ OI-263 partly addressed), ~~but D-205's feeder rows still exceed its main bus total by about 2.3 kW (OI-439).~~ and D-205's main bus now agrees with its rows (E-342), but no sweep has shown the important numbers agree across every publication, and reviewers keep finding stale values (Q-1835). [Basis corrected during E-314 stage 2 writing: the writer's flag was checked against the record; the No holds; chosen by Claude [CL].] [Re-recorded for release 2026-12-08-RevEL-E-339: OI-263 now notes E-339's P10 loads on one basis (design 283.4, connected 288.4, peak connected 334.4 kW), but the reconciliation with the 337 kW main bus and the block diagram is still open, so the answer is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-08-RevEM-E-340: ~~OI-263 is now addressed by E-340~~ OI-263 is now partly addressed by E-340: all 11 reported power totals are in one table for both crop plans, each with its definition, operating state and what it sizes, and one gap was opened as OI-439; the four totals are now explained as different quantities, but D-205 still disagrees with itself (OI-439), so the No holds; checked against the record; chosen by Claude [CL].] [Fix changed from OI-274 to OI-439 after blind review P248: the remaining gap the basis names is D-205 disagreeing with itself, which OI-439 owns; chosen by Claude [CL].] [Re-recorded for release 2026-12-08-RevEM-E-340 after blind review P249: OI-263 corrected from addressed to partly addressed (equipment breakdown, transient peaks and losses still open); this answer rests only on the totals' definitions and states, which E-340 does give, so the answer is unchanged; chosen by Claude [CL].] [Re-answered for release 2026-12-09-RevEN-E-342: OI-439 fixed by E-342 (MDP-01 re-totalled with the E-177 commons feeder, Rev EN); the last known disagreement is fixed, but no sweep shows the numbers agree across every publication, and reviewers keep finding stale values (Q-1835); chosen by Claude [CL].] [Re-recorded for release 2026-12-09-RevEN-E-343: E-343 corrected a false claim in E-342's row and OI-439 (the commons panel converter is not drawn at 15.3 kW; D-205 shows 17.51 kW). This answer does not rest on that claim, so it is unchanged; chosen by Claude [CL].]",
+   "evidence": [
+    "E-222",
+    "E-223",
+    "OI-263",
+    "E-340",
+    "OI-439",
+    "E-342",
+    "OI-274"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-274",
+   "evidence_text": {
+    "E-222": "Experiments row: E-222 | Stale values and overstatements found by ledger review packets P005 to P018: pre-P10 one-unit-out light on D-201 and D-203, pre-Rev DZ room size and mass on D-400, the test-procedure count, the adopt page headline and an unlabelled external date, a P9 claim card, the Moon page's one-left light without the reserve, TP-26's P9 treatments, REQ-028 and REQ-032, blank source statuses, and two ledger facts | check_language_e222.py (E-221 rules, S4 to the 35 count, plus S18 to S27) and check_records_e222.py (C1 to C6) with prereg_E222.md hashed in FROZEN_HASHES_E222.txt before any fix; POST HOC v2 of both after the frozen control failed (disclosed) | Pass if S18 to S27 each [...]",
+    "E-223": "Experiments row: E-223 | Record faults found by ledger review packets P019 to P038: the Moon stay given as 500 days against DR-28's 500 sols, the drawings heading at Rev BB, a decoy drawing (D-450) in the public folder, DR-31, DR-36 and DR-51 old values unstruck, E-153's stale verdict, PC-01 maturity, release.json's DR-08 reference, REQ-034's blank tag, FACT-11 | check_e223.py (rules S28 to S30; record checks C7 to C16) with prereg_E223.md hashed in FROZEN_HASHES_E223.txt before any fix; two crash fixes before any result, disclosed | Pass if S28 to S30 each hit the pre-fix copy and C7 to C16 are false there, the fixed site has 0 hits and C7 to C16 true, E-222 v2 still clean, and the release  [...]",
+    "OI-263": "OpenItems row: OI-263 | POWER ROLL-UP (R-05 F07, F22): one load reconciliation for every reported total (317 kW P9 connected peak, 337 kW D-205 main bus, 316.7 kW Rev DY block diagram, 283.4 kW P10 design E-213): equipment, operating state, continuous, peak and transient, losses, and what each figure sizes. Gemini's 335.5 kW is unverified input | Claude | Open (R-05, 2026-12-01); P10 loads on one basis in E-339 (design 283.4, connected 288.4, peak connected 334.4 kW, methods reproduced on P9 first); reconciliation with the 337 kW main bus and the block diagram still open (2026-12-08) [struck: ADDRESSED 2026-12-08 (E-340):] PARTLY ADDRESSED 2026-12-08 (E-340): all 11 reported totals in one ta [...]",
+    "E-340": "Experiments row: E-340 | Is the power chain (room split, peaks, allowance split, light schedule, feeders, main bus, as-drawn layout, commons feeders) still sound on the bigger crop plan (DR-87), and what do all the reported power totals mean side by side (HOLD 151, HOLD 155, OI-263)? | prereg_E340.md 7759a6be; FROZEN_HASHES_E340.txt; the original scripts E-049, E-058 rule, E-062, E-205, E-150, E-151 (layout C), E-177 run byte for byte with only inputs swapped; amendment 1 (E-049 hash guard removed) and amendment 2 (rebuilt aluminium inputs, sha bab97e1e) both before the runs they cover | Each script must first reproduce its published output on its original inputs; decoy: doubled crop areas m [...]",
+    "OI-439": "OpenItems row: OI-439 | D-205 TOTAL GAP (E-340): D-205 prints the MDP-01 main bus load from E-150, which counts the commons feeder at 15.2 kW (15.3 on P10), above an E-C1-01 row from E-177 at 17.5 kW (17.6 on P10); the rows exceed the printed total by about 2.3 kW on both plans. Re-total MDP-01 with the E-177 commons feeder and recheck the main breaker (about 3,310 A needed on P10 against the 4,000 A frame) | Claude | [struck: Open (2026-12-08), from E-340] FIXED 2026-12-09 (E-342, Rev EN, one look): MDP-01 re-totalled as E-150's total with E-177's commons feeder in place of E-150's commons term: 357.0 kW, 2,349 A on the bigger plan (339.3 kW, 2,232 A on the earlier one); the 4,000 A main br [...]",
+    "E-342": "Experiments row: E-342 | Re-total MDP-01 with the E-177 commons feeder so D-205 agrees with itself (OI-439), and check the main breaker and main cable | prereg_E342.md 3e504fa8; rule: E-150 total minus its commons term plus E-177's E-C1-01; current by V_min; breaker by E-150's own brk(); main cable by E-151 layout C unchanged | Controls: the rule with E-150's own commons term reproduces E-150's MDP-01 (kW, A, breaker); E-151 at the old main load reproduces E-340's as-drawn result; decoy: +400 kW must change the breaker answer. Print the re-total if it fits the 4,000 A breaker, else hold; the main cable takes E-151's answer | v1: C1 identity FAIL by 1 A on the bigger plan (the published total [...]",
+    "OI-274": "OpenItems row: OI-274 | RELEASE RECONCILIATION (R-05 F15, F31, F38, F41): written counting rule for every public count; generated diff between releases; impact list when an assumption changes (check 50.7% and 40.8% food shares against P10); manifest adds crop model, area, mission basis, mass and power basis, tests written vs run, reviewers, known mismatches; also (question ledger review, P129): list every included document in the release (about 290 report pages, recipe book, meal plans, registers) and link the report pages the library does not index (MVR-1, MVR-2, HZ-A1, P0-REVIEW-1, TP-V1 to V5, R-05-loop) | Claude | Open (R-05, 2026-12-01) DOCUMENT LIST DONE 2026-12-05 (E-295): release.jso [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-274 | RELEASE RECONCILIATION (R-05 F15, F31, F38, F41): written counting rule for every public count; generated diff between releases; impact list when an assumption changes (check 50.7% and 40.8% food shares against P10); manifest adds crop model, area, mission basis, mass and power basis, tests written vs run, reviewers, known mismatches; also (question ledger review, P129): list every included document in the release (about 290 report pages, recipe book, meal plans, register [...]",
+   "closest_open_items": {
+    "OI-263": "OI-263 POWER ROLL-UP (R-05 F07, F22): one load reconciliation for every reported total (317 kW P9 connected peak, 337 kW D-205 main bus, 316.7 kW Rev DY block diagram, 283.4 kW P10 design E-213): equipment, operating state, continuous, peak and transient, losses, and what each figure sizes. Gemini's",
+    "OI-442": "OI-442 UNITS, CONDITIONS AND CONTEXT SWEEP (E-341): check every number and table on the published pages for its unit, the operating condition or boundary it holds for, and the crop plan or revision it belongs to. The power totals now have these (E-340); no sweep has checked the rest Claude Open (202",
+    "OI-88": "OI-88 Design: does the Mars to Table growing system hold standing nutrient solution, and how much? BioSim assumes 50 L/m2 (about 17 t of water over 340 m2, C-268). Check the ConOps water mass budget against typical hold-up volumes for the chosen hydroponic method and add sources Claude Open"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P257-002"
+  },
+  {
+   "qid": "Q-3168",
+   "question": "Does the sequence converge?",
+   "context": [
+    "G. Independent implementation",
+    "H. Regression testing",
+    "MeshResultCoarse12.4Medium11.8Fine11.6"
+   ],
+   "answer": "N/A",
+   "basis": "No model in the project uses a spatial mesh, so mesh refinement questions do not apply; time-step and solver checks are asked in Q-0455 and Q-2819 (both No).",
+   "evidence": [
+    "E-084"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-343": "OI-343 INBOUND LICENCES (E-308, blind review P160): record the licence, usage restrictions, cost and availability of every tool, dataset and source the project uses (for example BioSim, BVAD, the standards cited, and software libraries such as iapws); the project's own outbound licence is set by DR-",
+    "OI-406": "OI-406 GALLEY WATER (R-09): D-301 note 5 uses 109 kg/d for the galley while D-511 note 1 uses 148 L per sol after E-187; state one figure and its boundary (soaking, washing, cooking, cleaning, dishwasher, water in food) on both sheets and in the water balance Claude Open (2026-12-06), from outside r",
+    "OI-355": "OI-355 CODE REVIEW AND SOFTWARE CHECKS (E-311): Have a person review project scripts and AI-written code changes, check each major calculation's code against an independent hand calculation, add input range checks to the scripts, and record the technical reason each software tool was chosen. Claude "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P257-003"
+  },
+  {
+   "qid": "Q-0359",
+   "question": "Are subsystem boundaries defined well enough to prevent omitted or double-counted functions?",
+   "context": [
+    "SECTION 1 — PROJECT FOUNDATION AND DESIGN INTENT"
+   ],
+   "answer": "Yes",
+   "basis": "~~Power and mass boundaries are not defined well enough to rule out double counting.~~ No: power totals now state what they cover (E-340) and mass lines are marked inside or outside the boundary (register v1.6), ~~but D-205 counts the commons feeder at 15.2 kW in its main bus total and at 17.5 kW in its rows (OI-439), so double counting is not yet ruled out.~~ and D-205's main bus now counts the commons feeder once, at its E-177 value (E-342), ~~but the commons panel converter is still rated 15.3 kW against a feeder carrying 17.6 kW (HOLD 155, tracked under OI-262), so an omitted load is not yet ruled out.~~ and D-205's panel converter table already carries that same commons load (PNL-C1 17.51 kW, DR-69), so no omitted or double-counted load is known. The converters are still sized on the earlier crop plan (HOLD 155), which is a re-size, not a boundary gap. [Re-answered for release 2026-12-09-RevEM-E-341 in E-341 (fix-target drift sweep after OI-440): the boundaries are now stated, but D-205 counts the commons feeder two different ways, which is the double-counting risk the question asks about; chosen by Claude [CL].] [Re-answered for release 2026-12-09-RevEN-E-342: OI-439 fixed by E-342 (MDP-01 re-totalled with the E-177 commons feeder, Rev EN); the double count it named is fixed, but the commons panel converter is still sized below its feeder, a load left out of a sizing; chosen by Claude [CL].] [Re-answered for release 2026-12-09-RevEN-E-343 in E-343: my claim that the commons converter is rated 15.3 kW was false (E-150's converter-load output read as the drawn rating; D-205 prints 17.5 kW); without it the No had no remaining reason; matches Q-1061; chosen by Claude [CL].]",
+   "evidence": [
+    "E-340",
+    "OI-439",
+    "E-342",
+    "OI-262",
+    "HOLD 155",
+    "E-343"
+   ],
+   "facts": [],
+   "maturity": "E1",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-340": "Experiments row: E-340 | Is the power chain (room split, peaks, allowance split, light schedule, feeders, main bus, as-drawn layout, commons feeders) still sound on the bigger crop plan (DR-87), and what do all the reported power totals mean side by side (HOLD 151, HOLD 155, OI-263)? | prereg_E340.md 7759a6be; FROZEN_HASHES_E340.txt; the original scripts E-049, E-058 rule, E-062, E-205, E-150, E-151 (layout C), E-177 run byte for byte with only inputs swapped; amendment 1 (E-049 hash guard removed) and amendment 2 (rebuilt aluminium inputs, sha bab97e1e) both before the runs they cover | Each script must first reproduce its published output on its original inputs; decoy: doubled crop areas m [...]",
+    "OI-439": "OpenItems row: OI-439 | D-205 TOTAL GAP (E-340): D-205 prints the MDP-01 main bus load from E-150, which counts the commons feeder at 15.2 kW (15.3 on P10), above an E-C1-01 row from E-177 at 17.5 kW (17.6 on P10); the rows exceed the printed total by about 2.3 kW on both plans. Re-total MDP-01 with the E-177 commons feeder and recheck the main breaker (about 3,310 A needed on P10 against the 4,000 A frame) | Claude | [struck: Open (2026-12-08), from E-340] FIXED 2026-12-09 (E-342, Rev EN, one look): MDP-01 re-totalled as E-150's total with E-177's commons feeder in place of E-150's commons term: 357.0 kW, 2,349 A on the bigger plan (339.3 kW, 2,232 A on the earlier one); the 4,000 A main br [...]",
+    "E-342": "Experiments row: E-342 | Re-total MDP-01 with the E-177 commons feeder so D-205 agrees with itself (OI-439), and check the main breaker and main cable | prereg_E342.md 3e504fa8; rule: E-150 total minus its commons term plus E-177's E-C1-01; current by V_min; breaker by E-150's own brk(); main cable by E-151 layout C unchanged | Controls: the rule with E-150's own commons term reproduces E-150's MDP-01 (kW, A, breaker); E-151 at the old main load reproduces E-340's as-drawn result; decoy: +400 kW must change the breaker answer. Print the re-total if it fits the 4,000 A breaker, else hold; the main cable takes E-151's answer | v1: C1 identity FAIL by 1 A on the bigger plan (the published total [...]",
+    "OI-262": "OpenItems row: OI-262 | P10 FOLLOW-ON (DR-87): place about 15 m2 more lit area in the four rooms (D-310, D-400); re-solve the menu and nutrition on the P10 harvest incl. the potato toxin margin (REQ-038, TP-25); rerun the Moon and Mars load-shed tiers with 16 kW more load; recompute transpiration, IR-01, IR-10, IR-13, IR-14 and E-211's phase-1 values; reset TP-20's pass mark | Claude | Open | steps 1 to 5 done (E-214 to E-217, test procedures v7); Rev DZ drawn 2026-12-01 (E-218); [struck: re-size holds 151 to 159 and Earth chamber HOLD 160 remain] HOLD 151 resolved (E-340, Rev EM); HOLD 160 and HOLD 164 resolved earlier; holds 152 to 159 remain, HOLD 155 narrowed",
+    "HOLD 155": "Hold: D-005: HOLD 155; D-005: drain-down and nutrient stocks (D-300, D-301, D-302) HOLD 154; feeders and panels (D-200, D-205) HOLD 155; harvest",
+    "E-343": "Experiments row: E-343 | Was the claim that the commons panel converter is rated 15.3 kW against a 17.6 kW feeder true? (made in E-342's re-answers, report and records) | prereg_E343.md; the Rev EN manifest for D-205; E180/results_DR69.json rows | If D-205's PNL-C1 row shows 17.5 kW and no 15.3 kW appears on D-205, the claim is false: strike it wherever it appears, state the correct fact, re-answer Q-0359 without it, re-record whatever goes stale, two blind reviewers on every first look | Claim false: D-205 prints PNL-C1 at 17.5 kW (DR-69 row 17.51 kW, E-177's commons feeder on the earlier plan) and no 15.3 kW anywhere; 15.3 kW is E-150's own converter-load output, which D-205 does not print [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-444": "OI-444 FIX-TARGET DRIFT, REST OF THE SWEEP (E-341): 124 No answers name a fix whose status contains a closed, done or fixed word; E-341 re-answered a seed-341 sample of 30 (1 answer changed, 1 fix changed). Check the other 94, starting with those whose fix is OI-274 (80 in all) Claude Open (2026-12-",
+    "OI-263": "OI-263 POWER ROLL-UP (R-05 F07, F22): one load reconciliation for every reported total (317 kW P9 connected peak, 337 kW D-205 main bus, 316.7 kW Rev DY block diagram, 283.4 kW P10 design E-213): equipment, operating state, continuous, peak and transient, losses, and what each figure sizes. Gemini's",
+    "OI-97": "OI-97 Power total labels: proposal v1.3 ConOps 'steady total, design 267.8' omits the commons 4.92 kW; correct to growth modules plus commons in v1.4 (C-288) Claude Open (Core Message Set fixed in v1.1) | PROGRESS 2026-11-26: cannot be fixed in v1.3, which is frozen by DR-10; any change is v1.4 with"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P257-004"
+  },
+  {
+   "qid": "Q-1606",
+   "question": "Are configuration conflicts resolved before release?",
+   "context": [
+    "SECTION 20 — RELEASE, DECISION GATES, AND PROJECT GOVERNANCE"
+   ],
+   "answer": "No",
+   "basis": "Known conflicts do not all block release: OI-263's unreconciled power totals were released as disclosed open items. [Fix changed from OI-263 to OI-274 after the E-311 pointer sweep (both blind reviewers: does not fit).] [Re-recorded for release 2026-12-08-RevEL-E-339: OI-263 now notes E-339's P10 loads on one basis (design 283.4, connected 288.4, peak connected 334.4 kW), but the reconciliation with the 337 kW main bus and the block diagram is still open, so the answer is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-08-RevEM-E-340: ~~OI-263 is now addressed by E-340~~ OI-263 is now partly addressed by E-340: all 11 reported power totals are in one table for both crop plans, each with its definition, operating state and what it sizes, and one gap was opened as OI-439; E-340 itself released with OI-439 open and disclosed, so the No holds; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-08-RevEM-E-340 after blind review P249: OI-263 corrected from addressed to partly addressed (equipment breakdown, transient peaks and losses still open); this answer rests only on the totals' definitions and states, which E-340 does give, so the answer is unchanged; chosen by Claude [CL].] [Re-answered for release 2026-12-09-RevEN-E-342: OI-439 fixed by E-342 (MDP-01 re-totalled with the E-177 commons feeder, Rev EN); OI-439 was released disclosed and is now resolved; the practice the answer describes is unchanged, so the No stands; chosen by Claude [CL].] [Re-recorded for release 2026-12-09-RevEN-E-343: E-343 corrected a false claim in E-342's row and OI-439 (the commons panel converter is not drawn at 15.3 kW; D-205 shows 17.51 kW). This answer does not rest on that claim, so it is unchanged; chosen by Claude [CL].]",
+   "evidence": [
+    "OI-263",
+    "OI-439",
+    "E-342"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "CF"
+   ],
+   "fix": "OI-274",
+   "evidence_text": {
+    "OI-263": "OpenItems row: OI-263 | POWER ROLL-UP (R-05 F07, F22): one load reconciliation for every reported total (317 kW P9 connected peak, 337 kW D-205 main bus, 316.7 kW Rev DY block diagram, 283.4 kW P10 design E-213): equipment, operating state, continuous, peak and transient, losses, and what each figure sizes. Gemini's 335.5 kW is unverified input | Claude | Open (R-05, 2026-12-01); P10 loads on one basis in E-339 (design 283.4, connected 288.4, peak connected 334.4 kW, methods reproduced on P9 first); reconciliation with the 337 kW main bus and the block diagram still open (2026-12-08) [struck: ADDRESSED 2026-12-08 (E-340):] PARTLY ADDRESSED 2026-12-08 (E-340): all 11 reported totals in one ta [...]",
+    "OI-439": "OpenItems row: OI-439 | D-205 TOTAL GAP (E-340): D-205 prints the MDP-01 main bus load from E-150, which counts the commons feeder at 15.2 kW (15.3 on P10), above an E-C1-01 row from E-177 at 17.5 kW (17.6 on P10); the rows exceed the printed total by about 2.3 kW on both plans. Re-total MDP-01 with the E-177 commons feeder and recheck the main breaker (about 3,310 A needed on P10 against the 4,000 A frame) | Claude | [struck: Open (2026-12-08), from E-340] FIXED 2026-12-09 (E-342, Rev EN, one look): MDP-01 re-totalled as E-150's total with E-177's commons feeder in place of E-150's commons term: 357.0 kW, 2,349 A on the bigger plan (339.3 kW, 2,232 A on the earlier one); the 4,000 A main br [...]",
+    "E-342": "Experiments row: E-342 | Re-total MDP-01 with the E-177 commons feeder so D-205 agrees with itself (OI-439), and check the main breaker and main cable | prereg_E342.md 3e504fa8; rule: E-150 total minus its commons term plus E-177's E-C1-01; current by V_min; breaker by E-150's own brk(); main cable by E-151 layout C unchanged | Controls: the rule with E-150's own commons term reproduces E-150's MDP-01 (kW, A, breaker); E-151 at the old main load reproduces E-340's as-drawn result; decoy: +400 kW must change the breaker answer. Print the re-total if it fits the 4,000 A breaker, else hold; the main cable takes E-151's answer | v1: C1 identity FAIL by 1 A on the bigger plan (the published total [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-274 | RELEASE RECONCILIATION (R-05 F15, F31, F38, F41): written counting rule for every public count; generated diff between releases; impact list when an assumption changes (check 50.7% and 40.8% food shares against P10); manifest adds crop model, area, mission basis, mass and power basis, tests written vs run, reviewers, known mismatches; also (question ledger review, P129): list every included document in the release (about 290 report pages, recipe book, meal plans, register [...]",
+   "closest_open_items": {
+    "OI-263": "OI-263 POWER ROLL-UP (R-05 F07, F22): one load reconciliation for every reported total (317 kW P9 connected peak, 337 kW D-205 main bus, 316.7 kW Rev DY block diagram, 283.4 kW P10 design E-213): equipment, operating state, continuous, peak and transient, losses, and what each figure sizes. Gemini's",
+    "OI-88": "OI-88 Design: does the Mars to Table growing system hold standing nutrient solution, and how much? BioSim assumes 50 L/m2 (about 17 t of water over 340 m2, C-268). Check the ConOps water mass budget against typical hold-up volumes for the chosen hydroponic method and add sources Claude Open",
+    "OI-442": "OI-442 UNITS, CONDITIONS AND CONTEXT SWEEP (E-341): check every number and table on the published pages for its unit, the operating condition or boundary it holds for, and the crop plan or revision it belongs to. The power totals now have these (E-340); no sweep has checked the rest Claude Open (202"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P257-005"
+  },
+  {
+   "qid": "Q-0274",
+   "question": "Are independent specialists involved where the project's risk or complexity requires them?",
+   "context": [
+    "SECTION 13 — AI USE, AUTOMATION & INDEPENDENT REVIEW"
+   ],
+   "answer": "No",
+   "basis": "No independent specialist is involved yet.",
+   "evidence": [],
+   "facts": [
+    "FACT-02"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-273",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-273 | HUMAN PACKET: CODE AND QUALIFICATION PATHS (R-05 F26, F27): pressure vessels and Earth chamber (code, jurisdiction, materials, welds, fatigue, buckling, supports, inspection, proof test and stored energy, authority); 160 V dc electrical qualification; process-safety review of residue loop, methane, oxygen, oxidizer and mill dust | Claude | Open (R-05, 2026-12-01)",
+   "closest_open_items": {
+    "OI-367": "OI-367 PARETO AND COMPLEXITY TRADES (E-311): Explore Pareto sets and check dominance in the main design trades, define a complexity measure, and weigh each reliability or cost improvement against the complexity it adds. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+    "OI-266": "OI-266 OCCUPANCY-HOLD REGISTER (R-05 F25): OH-01 to OH-06 each with required evidence, test, configuration, specialist discipline, independent reviewer, acceptance authority and closure record; rule: no software or AI result closes a hold Claude Open (R-05, 2026-12-01)",
+    "OI-310": "OI-310 SAFETY CASE (E-244): write a safety-basis document for each site: its boundary, the operation and population it covers, mission duration, risk acceptance criteria set before risk decisions, residual risk and a named owner for every hazard group, a verification method, record and planned test "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P257-006"
+  },
+  {
+   "qid": "Q-1072",
+   "question": "Are integrated system calculations consistent with subsystem calculations?",
+   "context": [
+    "SECTION 8 — SUBSYSTEM INTEGRATION AND INTERFACE ENGINEERING"
+   ],
+   "answer": "No",
+   "basis": "Every in-boundary mass line adds back to its subsystem split (E-235, E-236 and E-237, each within 0.01 t) and the chain slips are fixed and traced (E-240, E-241; OI-308 closed, with 0 to 0.03 t of untraced mushroom-unit power carried in the range), ~~but the power total is not reconciled with subsystem loads (OI-263).~~ ~~and the power totals are now reconciled with the subsystem loads by one code path for both crop plans (E-340), except that D-205's feeder rows exceed its printed main bus total by about 2.3 kW (OI-439).~~ and the power totals now come from one code path for both crop plans with their definitions (E-340), but they are not yet reconciled with every subsystem: ~~D-205's feeder rows exceed its printed main bus total by about 2.3 kW (OI-439); ~~ ~~D-205's feeder rows exceed its printed main bus total by about 2.3 kW (OI-439);~~ the ride-through units, panel converters and electrical mass roll-up stay on the earlier plan (HOLD 155); and the equipment breakdown, transients and losses per total are still open (OI-263). [Re-recorded for release 2026-12-08-RevEL-E-339: OI-263 now notes E-339's P10 loads on one basis (design 283.4, connected 288.4, peak connected 334.4 kW), but the reconciliation with the 337 kW main bus and the block diagram is still open, so the answer is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-08-RevEM-E-340: ~~OI-263 is now addressed by E-340~~ OI-263 is now partly addressed by E-340: all 11 reported power totals are in one table for both crop plans, each with its definition, operating state and what it sizes, and one gap was opened as OI-439; the roll-up reconciles each total with the subsystem loads except the D-205 gap, so the No holds with its fix moved to OI-439; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-08-RevEM-E-340 after blind review P249: OI-263 corrected from addressed to partly addressed (equipment breakdown, transient peaks and losses still open); this answer rests only on the totals' definitions and states, which E-340 does give, so the answer is unchanged; chosen by Claude [CL].] [Re-answered for release 2026-12-08-RevEM-E-340 after blind review P250 (split): the reviewer was right that OI-439 alone understated what is still unreconciled; fix moved back to OI-263, which owns the full reconciliation; chosen by Claude [CL].] [Re-answered for release 2026-12-09-RevEN-E-342: OI-439 fixed by E-342 (MDP-01 re-totalled with the E-177 commons feeder, Rev EN); the D-205 gap is fixed; the other unreconciled items remain, so the No stands; chosen by Claude [CL].] [Re-recorded for release 2026-12-09-RevEN-E-343: E-343 corrected a false claim in E-342's row and OI-439 (the commons panel converter is not drawn at 15.3 kW; D-205 shows 17.51 kW). This answer does not rest on that claim, so it is unchanged; chosen by Claude [CL].]",
+   "evidence": [
+    "E-235",
+    "E-236",
+    "E-237",
+    "E-240",
+    "E-241",
+    "OI-263",
+    "OI-308",
+    "E-340",
+    "OI-439",
+    "HOLD 155",
+    "E-342"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "CT"
+   ],
+   "fix": "OI-263",
+   "evidence_text": {
+    "E-235": "Experiments row: E-235 | Independent second look at the M-01 subsystem split (OI-270; E-234 was VOID) | prereg_E235.md, agent_prompt_E235.md (names and definitions only, no values), e235_compare.py, copy of E-234 results (FROZEN_HASHES_E235.txt, before the second analyst ran) | R1 independent split adds to M-01 within 0.10 t; R2 AGREE if every subsystem within 0.5 t of E-234 on both bodies; R3 maturity raised only if R1, R2 and controls pass. C1 base reproduces E-046; C2 chain rounds to the published 201.0 / 208.6 t; C3 decoy (power counted twice) must disagree | AGREE. R1 0.0001 t; largest gaps thermal -0.07 / -0.08 t, power generation +0.06 t (E-168 never entered the totals; fan power spli [...]",
+    "E-236": "Experiments row: E-236 | Split the P10 change lines M-02 to M-06 by subsystem (OI-270) | prereg_E236.md, e236_run.py (re-runs E-046's pipeline at the P9 and P10 shares in a scratch copy), E-231, E-235 and E-034 inputs (FROZEN_HASHES_E236.txt, before running); prior knowledge of M-02 totals disclosed | R1 M-02 parts add to E-231 within 0.01 t; R2 growth hardware change splits exactly; R3 M-03 and M-04 to structure, M-05 to thermal, M-06 to power generation; R4 report P10 subsystem totals. C1 P9 re-run reproduces 117.1188 / 126.4959 t; C2 P10 re-run reproduces E-213 121.9434 / 132.2108 t; C3 50% decoy gives a negative change | PASS. P10 lines Moon: thermal +1.77 t, crop hardware +1.08, structu [...]",
+    "E-237": "Experiments row: E-237 | (A) Put the post-E-181 lines under subsystems; (B) independent second look at E-236's P10 split (OI-270) | prereg_E237.md (mapping fixed in advance), agent_prompt_E237b.md, e237_run.py, copy of E-236 results, E-233 results and inputs (FROZEN_HASHES_E237.txt, before either part ran) | A1 subsystem sums equal E-233 exactly; per-kW power charges flagged in advance. B1 independent split adds to M-02 to M-06 within 0.01 t; B2 AGREE if every subsystem within 0.10 t; B3 decoy (M-06 removal left out) must disagree | A PASS: sums equal E-233 (Moon 1.9995 to 4.0366 t). Totals by subsystem Moon 206.78 to 208.82 t (thermal 33.5 to 34.2, crop hardware 25.2 to 25.9, spares 1.2 to  [...]",
+    "E-240": "Experiments row: E-240 | Mass restatement fixing the six OI-308 bookkeeping slips | prereg_E240.md (every correction and source fixed in advance), e240_run.py (FROZEN_HASHES_E240.txt); rough net size estimated while scoping (disclosed) | R1 restated range = E-231 base + M-07 + corrections 1 to 5 + post-E-181 lines at E-238/E-239 working values, replacing the published range; known errors fixed whatever their size. C1 zero corrections reproduce E-239's working range; C2 sign-flipped correction 1 moves the range by more than 0.8 t | PASS. Corrections Moon: DR-44 volume +0.41 t; commons power 0 to +0.13 (range); fan power -0.05; E-233 per-kW charges -0.01 to -0.14; P10 share +0.02. Restated ran [...]",
+    "E-241": "Experiments row: E-241 | Trace the last OI-308 slip (commons power) and restate | prereg_E241.md, e241_run.py, E-021 and E-240 results (FROZEN_HASHES_E241.txt); sign and rough size known while tracing (disclosed) | R1 replace E-240's item 2 with the traced correction (known errors fixed whatever their size). C1 loop line charged power recomputed from E-021 = 2.187 kW; C2 old bracket returns E-240's range (arithmetic consistency only) | PASS. Commons 4.92 kW = galley 3.27 (charged in kitchen line) + residue loop 1.29 (charged in loop line, which charges 2.19 kW) + mushroom 0.36 (not found). Loop line's other 0.90 kW still charged after the fixed fleet: -0.07 t Moon, -0.08 Mars; mushroom 0 to  [...]",
+    "OI-263": "OpenItems row: OI-263 | POWER ROLL-UP (R-05 F07, F22): one load reconciliation for every reported total (317 kW P9 connected peak, 337 kW D-205 main bus, 316.7 kW Rev DY block diagram, 283.4 kW P10 design E-213): equipment, operating state, continuous, peak and transient, losses, and what each figure sizes. Gemini's 335.5 kW is unverified input | Claude | Open (R-05, 2026-12-01); P10 loads on one basis in E-339 (design 283.4, connected 288.4, peak connected 334.4 kW, methods reproduced on P9 first); reconciliation with the 337 kW main bus and the block diagram still open (2026-12-08) [struck: ADDRESSED 2026-12-08 (E-340):] PARTLY ADDRESSED 2026-12-08 (E-340): all 11 reported totals in one ta [...]",
+    "OI-308": "OpenItems row: OI-308 | MASS CHAIN BOOKKEEPING SLIPS (E-235): (1) DR-44 vessel step removes 11.64 t of room-volume charge (1,270 m3) where the base held 11.23 t (1,226 m3), about 0.41 t understated; (2) DR-61 removes the power charge on 272.7 kW including 4.9 kW of commons load the base power line never carried, while the galley power charge stays in the kitchen line; (3) E-167 and E-169 charge fan power at the power factor after DR-61 (possible 0.05 t Moon, 0.06 t Mars double count). Net well under 0.5 t; E-237 adds (4) E-233's per-kW power charges on the ethylene filters and dryer (0.01 to 0.14 t Moon) may double count against the fixed fleet; (5) E-231's P10 power-share removal scales a c [...]",
+    "E-340": "Experiments row: E-340 | Is the power chain (room split, peaks, allowance split, light schedule, feeders, main bus, as-drawn layout, commons feeders) still sound on the bigger crop plan (DR-87), and what do all the reported power totals mean side by side (HOLD 151, HOLD 155, OI-263)? | prereg_E340.md 7759a6be; FROZEN_HASHES_E340.txt; the original scripts E-049, E-058 rule, E-062, E-205, E-150, E-151 (layout C), E-177 run byte for byte with only inputs swapped; amendment 1 (E-049 hash guard removed) and amendment 2 (rebuilt aluminium inputs, sha bab97e1e) both before the runs they cover | Each script must first reproduce its published output on its original inputs; decoy: doubled crop areas m [...]",
+    "OI-439": "OpenItems row: OI-439 | D-205 TOTAL GAP (E-340): D-205 prints the MDP-01 main bus load from E-150, which counts the commons feeder at 15.2 kW (15.3 on P10), above an E-C1-01 row from E-177 at 17.5 kW (17.6 on P10); the rows exceed the printed total by about 2.3 kW on both plans. Re-total MDP-01 with the E-177 commons feeder and recheck the main breaker (about 3,310 A needed on P10 against the 4,000 A frame) | Claude | [struck: Open (2026-12-08), from E-340] FIXED 2026-12-09 (E-342, Rev EN, one look): MDP-01 re-totalled as E-150's total with E-177's commons feeder in place of E-150's commons term: 357.0 kW, 2,349 A on the bigger plan (339.3 kW, 2,232 A on the earlier one); the 4,000 A main br [...]",
+    "HOLD 155": "Hold: D-005: HOLD 155; D-005: drain-down and nutrient stocks (D-300, D-301, D-302) HOLD 154; feeders and panels (D-200, D-205) HOLD 155; harvest",
+    "E-342": "Experiments row: E-342 | Re-total MDP-01 with the E-177 commons feeder so D-205 agrees with itself (OI-439), and check the main breaker and main cable | prereg_E342.md 3e504fa8; rule: E-150 total minus its commons term plus E-177's E-C1-01; current by V_min; breaker by E-150's own brk(); main cable by E-151 layout C unchanged | Controls: the rule with E-150's own commons term reproduces E-150's MDP-01 (kW, A, breaker); E-151 at the old main load reproduces E-340's as-drawn result; decoy: +400 kW must change the breaker answer. Print the re-total if it fits the 4,000 A breaker, else hold; the main cable takes E-151's answer | v1: C1 identity FAIL by 1 A on the bigger plan (the published total [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-263 | POWER ROLL-UP (R-05 F07, F22): one load reconciliation for every reported total (317 kW P9 connected peak, 337 kW D-205 main bus, 316.7 kW Rev DY block diagram, 283.4 kW P10 design E-213): equipment, operating state, continuous, peak and transient, losses, and what each figure sizes. Gemini's 335.5 kW is unverified input | Claude | Open (R-05, 2026-12-01); P10 loads on one basis in E-339 (design 283.4, connected 288.4, peak connected 334.4 kW, methods reproduced on P9 fir [...]",
+   "closest_open_items": {
+    "OI-270": "OI-270 P10 MASS ROLL-UP (R-05 F23): every mass line with boundary, source sheet or calculation, maturity, uncertainty basis, owner and change links; 121 t stays history. Gemini's 153.6 to 160.4 t is unverified input Claude Open (R-05, 2026-12-01) ~~PENDING 2026-12-02: add DR-91's 30-day Earth food m",
+    "OI-442": "OI-442 UNITS, CONDITIONS AND CONTEXT SWEEP (E-341): check every number and table on the published pages for its unit, the operating condition or boundary it holds for, and the crop plan or revision it belongs to. The power totals now have these (E-340); no sweep has checked the rest Claude Open (202",
+    "OI-88": "OI-88 Design: does the Mars to Table growing system hold standing nutrient solution, and how much? BioSim assumes 50 L/m2 (about 17 t of water over 340 m2, C-268). Check the ConOps water mass budget against typical hold-up volumes for the chosen hydroponic method and add sources Claude Open"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P257-007"
+  },
+  {
+   "qid": "CQ-24",
+   "question": "Does every power total name its boundary and operating state, and reproduce 317, 337 and 283.4 kW?",
+   "context": [
+    "R-05 core questions",
+    "E. Food, air, water, power, mass, safety, the twin, operations"
+   ],
+   "answer": "Yes",
+   "basis": "~~Power totals do not reconcile 317, 337 and 283.4 kW with boundaries.~~ Yes: the E-340 roll-up gives every reported power total its boundary (rooms, commons, harvest peaks, galley at cap) and operating state, and reproduces 317 (316.7 peak connected, earlier plan), 337 (MDP-01 main bus, E-150) and 283.4 kW (average design, bigger plan) by one code path for both crop plans, with self-checks passing; ~~one total's rows disagree with it (OI-439).~~ D-205's main bus now counts the E-177 commons feeder (357.0 kW on the bigger plan, 339.3 kW on the earlier one; E-342). [Re-answered for release 2026-12-09-RevEM-E-341 in E-341 (fix-target drift sweep after OI-440): OI-263 is partly addressed: every total's boundary and state is now stated and the three figures reproduced; chosen by Claude [CL].] [Re-answered for release 2026-12-09-RevEN-E-342: OI-439 fixed by E-342 (MDP-01 re-totalled with the E-177 commons feeder, Rev EN); the one disagreement it named is fixed, so the Yes stands; chosen by Claude [CL].] [Re-recorded for release 2026-12-09-RevEN-E-343: E-343 corrected a false claim in E-342's row and OI-439 (the commons panel converter is not drawn at 15.3 kW; D-205 shows 17.51 kW). This answer does not rest on that claim, so it is unchanged; chosen by Claude [CL].]",
+   "evidence": [
+    "E-340",
+    "OI-263",
+    "OI-439",
+    "E-342"
+   ],
+   "facts": [],
+   "maturity": "E1",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-340": "Experiments row: E-340 | Is the power chain (room split, peaks, allowance split, light schedule, feeders, main bus, as-drawn layout, commons feeders) still sound on the bigger crop plan (DR-87), and what do all the reported power totals mean side by side (HOLD 151, HOLD 155, OI-263)? | prereg_E340.md 7759a6be; FROZEN_HASHES_E340.txt; the original scripts E-049, E-058 rule, E-062, E-205, E-150, E-151 (layout C), E-177 run byte for byte with only inputs swapped; amendment 1 (E-049 hash guard removed) and amendment 2 (rebuilt aluminium inputs, sha bab97e1e) both before the runs they cover | Each script must first reproduce its published output on its original inputs; decoy: doubled crop areas m [...]",
+    "OI-263": "OpenItems row: OI-263 | POWER ROLL-UP (R-05 F07, F22): one load reconciliation for every reported total (317 kW P9 connected peak, 337 kW D-205 main bus, 316.7 kW Rev DY block diagram, 283.4 kW P10 design E-213): equipment, operating state, continuous, peak and transient, losses, and what each figure sizes. Gemini's 335.5 kW is unverified input | Claude | Open (R-05, 2026-12-01); P10 loads on one basis in E-339 (design 283.4, connected 288.4, peak connected 334.4 kW, methods reproduced on P9 first); reconciliation with the 337 kW main bus and the block diagram still open (2026-12-08) [struck: ADDRESSED 2026-12-08 (E-340):] PARTLY ADDRESSED 2026-12-08 (E-340): all 11 reported totals in one ta [...]",
+    "OI-439": "OpenItems row: OI-439 | D-205 TOTAL GAP (E-340): D-205 prints the MDP-01 main bus load from E-150, which counts the commons feeder at 15.2 kW (15.3 on P10), above an E-C1-01 row from E-177 at 17.5 kW (17.6 on P10); the rows exceed the printed total by about 2.3 kW on both plans. Re-total MDP-01 with the E-177 commons feeder and recheck the main breaker (about 3,310 A needed on P10 against the 4,000 A frame) | Claude | [struck: Open (2026-12-08), from E-340] FIXED 2026-12-09 (E-342, Rev EN, one look): MDP-01 re-totalled as E-150's total with E-177's commons feeder in place of E-150's commons term: 357.0 kW, 2,349 A on the bigger plan (339.3 kW, 2,232 A on the earlier one); the 4,000 A main br [...]",
+    "E-342": "Experiments row: E-342 | Re-total MDP-01 with the E-177 commons feeder so D-205 agrees with itself (OI-439), and check the main breaker and main cable | prereg_E342.md 3e504fa8; rule: E-150 total minus its commons term plus E-177's E-C1-01; current by V_min; breaker by E-150's own brk(); main cable by E-151 layout C unchanged | Controls: the rule with E-150's own commons term reproduces E-150's MDP-01 (kW, A, breaker); E-151 at the old main load reproduces E-340's as-drawn result; decoy: +400 kW must change the breaker answer. Print the re-total if it fits the 4,000 A breaker, else hold; the main cable takes E-151's answer | v1: C1 identity FAIL by 1 A on the bigger plan (the published total [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-263": "OI-263 POWER ROLL-UP (R-05 F07, F22): one load reconciliation for every reported total (317 kW P9 connected peak, 337 kW D-205 main bus, 316.7 kW Rev DY block diagram, 283.4 kW P10 design E-213): equipment, operating state, continuous, peak and transient, losses, and what each figure sizes. Gemini's",
+    "OI-442": "OI-442 UNITS, CONDITIONS AND CONTEXT SWEEP (E-341): check every number and table on the published pages for its unit, the operating condition or boundary it holds for, and the crop plan or revision it belongs to. The power totals now have these (E-340); no sweep has checked the rest Claude Open (202",
+    "OI-444": "OI-444 FIX-TARGET DRIFT, REST OF THE SWEEP (E-341): 124 No answers name a fix whose status contains a closed, done or fixed word; E-341 re-answered a seed-341 sample of 30 (1 answer changed, 1 fix changed). Check the other 94, starting with those whose fix is OI-274 (80 in all) Claude Open (2026-12-"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P257-008"
+  },
+  {
+   "qid": "Q-0316",
+   "question": "Technical maturity: How much of the design is supported by defensible engineering analysis?",
+   "context": [
+    "Tests still required: __________",
+    "Human specialist reviews required: __________",
+    "Suggested interpretation"
+   ],
+   "answer": "No",
+   "basis": "~~Main design numbers rest on documented desk analysis (sizing, power, food, interfaces), but key models are unreconciled (power, mass) and none is checked by a person.~~ No: power totals now come from one code path with defined boundaries (E-340), and the mass split had an independent second look (E-235, E-236), ~~but D-205 still disagrees with itself (OI-439) and no qualified person~~ ~~but D-205 still disagrees with itself (OI-439) and~~ but no qualified person has checked any model (OI-369). [Re-answered for release 2026-12-09-RevEM-E-341 in E-341 (fix-target drift sweep after OI-440): power is now reconciled on definitions; the remaining gaps are OI-439 and that no person has checked the models; chosen by Claude [CL].] [Re-answered for release 2026-12-09-RevEN-E-342: OI-439 fixed by E-342 (MDP-01 re-totalled with the E-177 commons feeder, Rev EN); the D-205 disagreement is fixed; no person has checked a model, so the No stands; chosen by Claude [CL].] [Re-recorded for release 2026-12-09-RevEN-E-343: E-343 corrected a false claim in E-342's row and OI-439 (the commons panel converter is not drawn at 15.3 kW; D-205 shows 17.51 kW). This answer does not rest on that claim, so it is unchanged; chosen by Claude [CL].]",
+   "evidence": [
+    "E-340",
+    "OI-439",
+    "OI-369",
+    "E-342"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MO",
+    "ME"
+   ],
+   "fix": "OI-369",
+   "evidence_text": {
+    "E-340": "Experiments row: E-340 | Is the power chain (room split, peaks, allowance split, light schedule, feeders, main bus, as-drawn layout, commons feeders) still sound on the bigger crop plan (DR-87), and what do all the reported power totals mean side by side (HOLD 151, HOLD 155, OI-263)? | prereg_E340.md 7759a6be; FROZEN_HASHES_E340.txt; the original scripts E-049, E-058 rule, E-062, E-205, E-150, E-151 (layout C), E-177 run byte for byte with only inputs swapped; amendment 1 (E-049 hash guard removed) and amendment 2 (rebuilt aluminium inputs, sha bab97e1e) both before the runs they cover | Each script must first reproduce its published output on its original inputs; decoy: doubled crop areas m [...]",
+    "OI-439": "OpenItems row: OI-439 | D-205 TOTAL GAP (E-340): D-205 prints the MDP-01 main bus load from E-150, which counts the commons feeder at 15.2 kW (15.3 on P10), above an E-C1-01 row from E-177 at 17.5 kW (17.6 on P10); the rows exceed the printed total by about 2.3 kW on both plans. Re-total MDP-01 with the E-177 commons feeder and recheck the main breaker (about 3,310 A needed on P10 against the 4,000 A frame) | Claude | [struck: Open (2026-12-08), from E-340] FIXED 2026-12-09 (E-342, Rev EN, one look): MDP-01 re-totalled as E-150's total with E-177's commons feeder in place of E-150's commons term: 357.0 kW, 2,349 A on the bigger plan (339.3 kW, 2,232 A on the earlier one); the 4,000 A main br [...]",
+    "OI-369": "OpenItems row: OI-369 | HUMAN REVIEWERS AND THEIR AUTHORITY (E-311): Find and name qualified human reviewers, including the safety reviewer DR-25 requires, to independently review safety decisions, model outputs, test results and recovery claims, and write their rights to challenge acceptance criteria, reject a test conclusion and require a repeat, and who holds final authority over test conclusions. | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+    "E-342": "Experiments row: E-342 | Re-total MDP-01 with the E-177 commons feeder so D-205 agrees with itself (OI-439), and check the main breaker and main cable | prereg_E342.md 3e504fa8; rule: E-150 total minus its commons term plus E-177's E-C1-01; current by V_min; breaker by E-150's own brk(); main cable by E-151 layout C unchanged | Controls: the rule with E-150's own commons term reproduces E-150's MDP-01 (kW, A, breaker); E-151 at the old main load reproduces E-340's as-drawn result; decoy: +400 kW must change the breaker answer. Print the re-total if it fits the 4,000 A breaker, else hold; the main cable takes E-151's answer | v1: C1 identity FAIL by 1 A on the bigger plan (the published total [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-369 | HUMAN REVIEWERS AND THEIR AUTHORITY (E-311): Find and name qualified human reviewers, including the safety reviewer DR-25 requires, to independently review safety decisions, model outputs, test results and recovery claims, and write their rights to challenge acceptance criteria, reject a test conclusion and require a repeat, and who holds final authority over test conclusions. | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+   "closest_open_items": {
+    "OI-442": "OI-442 UNITS, CONDITIONS AND CONTEXT SWEEP (E-341): check every number and table on the published pages for its unit, the operating condition or boundary it holds for, and the crop plan or revision it belongs to. The power totals now have these (E-340); no sweep has checked the rest Claude Open (202",
+    "OI-444": "OI-444 FIX-TARGET DRIFT, REST OF THE SWEEP (E-341): 124 No answers name a fix whose status contains a closed, done or fixed word; E-341 re-answered a seed-341 sample of 30 (1 answer changed, 1 fix changed). Check the other 94, starting with those whose fix is OI-274 (80 in all) Claude Open (2026-12-",
+    "OI-355": "OI-355 CODE REVIEW AND SOFTWARE CHECKS (E-311): Have a person review project scripts and AI-written code changes, check each major calculation's code against an independent hand calculation, add input range checks to the scripts, and record the technical reason each software tool was chosen. Claude "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P257-009"
+  },
+  {
+   "qid": "Q-0063",
+   "question": "Are conflicting baseline values resolved or explicitly flagged?",
+   "context": [
+    "SECTION 3 — CONFIGURATION MANAGEMENT & REVISION CONTROL"
+   ],
+   "answer": "Yes",
+   "basis": "~~Known conflicts are flagged (power totals 317, 337 and 283.4 kW, OI-263; food shares possibly from P9, R-05 F38) but not yet resolved.~~ Known conflicting baseline values are explicitly flagged as open items: the power totals (317, 337 and 283.4 kW; E-339 now gives the P10 loads on one basis) in OI-263, and the food shares and known mismatches in OI-274. They are not yet resolved. Sweeps still find stale values that were never flagged (OI-436, found 2026-12-08), so this holds for the conflicts known so far. [Re-recorded for release 2026-12-08-RevEL-E-339: OI-263 now notes E-339's P10 loads on one basis (design 283.4, connected 288.4, peak connected 334.4 kW), but the reconciliation with the 337 kW main bus and the block diagram is still open, so the answer is unchanged; checked against the record; chosen by Claude [CL].] [Answer changed from No to Yes after blind review P245 (one reviewer: the question asks resolved OR flagged, and the basis shows them flagged); checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-08-RevEM-E-340: ~~OI-263 is now addressed by E-340~~ OI-263 is now partly addressed by E-340: all 11 reported power totals are in one table for both crop plans, each with its definition, operating state and what it sizes, and one gap was opened as OI-439; that gap is flagged as OI-439, so the Yes holds; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-08-RevEM-E-340 after blind review P249: OI-263 corrected from addressed to partly addressed (equipment breakdown, transient peaks and losses still open); this answer rests only on the totals' definitions and states, which E-340 does give, so the answer is unchanged; chosen by Claude [CL].] [Re-answered for release 2026-12-09-RevEN-E-342: OI-439 fixed by E-342 (MDP-01 re-totalled with the E-177 commons feeder, Rev EN); a flagged conflict is now resolved, so the Yes stands; chosen by Claude [CL].] [Re-recorded for release 2026-12-09-RevEN-E-343: E-343 corrected a false claim in E-342's row and OI-439 (the commons panel converter is not drawn at 15.3 kW; D-205 shows 17.51 kW). This answer does not rest on that claim, so it is unchanged; chosen by Claude [CL].]",
+   "evidence": [
+    "OI-263",
+    "OI-274",
+    "OI-436",
+    "E-340",
+    "OI-439",
+    "E-342"
+   ],
+   "facts": [],
+   "maturity": "E1",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "OI-263": "OpenItems row: OI-263 | POWER ROLL-UP (R-05 F07, F22): one load reconciliation for every reported total (317 kW P9 connected peak, 337 kW D-205 main bus, 316.7 kW Rev DY block diagram, 283.4 kW P10 design E-213): equipment, operating state, continuous, peak and transient, losses, and what each figure sizes. Gemini's 335.5 kW is unverified input | Claude | Open (R-05, 2026-12-01); P10 loads on one basis in E-339 (design 283.4, connected 288.4, peak connected 334.4 kW, methods reproduced on P9 first); reconciliation with the 337 kW main bus and the block diagram still open (2026-12-08) [struck: ADDRESSED 2026-12-08 (E-340):] PARTLY ADDRESSED 2026-12-08 (E-340): all 11 reported totals in one ta [...]",
+    "OI-274": "OpenItems row: OI-274 | RELEASE RECONCILIATION (R-05 F15, F31, F38, F41): written counting rule for every public count; generated diff between releases; impact list when an assumption changes (check 50.7% and 40.8% food shares against P10); manifest adds crop model, area, mission basis, mass and power basis, tests written vs run, reviewers, known mismatches; also (question ledger review, P129): list every included document in the release (about 290 report pages, recipe book, meal plans, registers) and link the report pages the library does not index (MVR-1, MVR-2, HZ-A1, P0-REVIEW-1, TP-V1 to V5, R-05-loop) | Claude | Open (R-05, 2026-12-01) DOCUMENT LIST DONE 2026-12-05 (E-295): release.jso [...]",
+    "OI-436": "OpenItems row: OI-436 | HOLD-NUMBER DRIFT IN OPEN ITEMS (found 2026-12-08 updating the catalog Sheet after E-336): every open item written from E-135 to E-138 (OI-239, OI-240, OI-242, OI-243) numbered its holds one lower than the register, because register entry 102 (a resolved gantry-rail hold) was added after they were written. The drawings number from the register and were right; only catalog text drifted. Corrected with strike-through (OI-243 in E-333's release, the rest in E-337, 12 pointers checked by word overlap). Root cause found in E-338: hold numbers were given in the order the generator first met each hold, so drawing a hold earlier in the build renumbered everything after it (a  [...]",
+    "E-340": "Experiments row: E-340 | Is the power chain (room split, peaks, allowance split, light schedule, feeders, main bus, as-drawn layout, commons feeders) still sound on the bigger crop plan (DR-87), and what do all the reported power totals mean side by side (HOLD 151, HOLD 155, OI-263)? | prereg_E340.md 7759a6be; FROZEN_HASHES_E340.txt; the original scripts E-049, E-058 rule, E-062, E-205, E-150, E-151 (layout C), E-177 run byte for byte with only inputs swapped; amendment 1 (E-049 hash guard removed) and amendment 2 (rebuilt aluminium inputs, sha bab97e1e) both before the runs they cover | Each script must first reproduce its published output on its original inputs; decoy: doubled crop areas m [...]",
+    "OI-439": "OpenItems row: OI-439 | D-205 TOTAL GAP (E-340): D-205 prints the MDP-01 main bus load from E-150, which counts the commons feeder at 15.2 kW (15.3 on P10), above an E-C1-01 row from E-177 at 17.5 kW (17.6 on P10); the rows exceed the printed total by about 2.3 kW on both plans. Re-total MDP-01 with the E-177 commons feeder and recheck the main breaker (about 3,310 A needed on P10 against the 4,000 A frame) | Claude | [struck: Open (2026-12-08), from E-340] FIXED 2026-12-09 (E-342, Rev EN, one look): MDP-01 re-totalled as E-150's total with E-177's commons feeder in place of E-150's commons term: 357.0 kW, 2,349 A on the bigger plan (339.3 kW, 2,232 A on the earlier one); the 4,000 A main br [...]",
+    "E-342": "Experiments row: E-342 | Re-total MDP-01 with the E-177 commons feeder so D-205 agrees with itself (OI-439), and check the main breaker and main cable | prereg_E342.md 3e504fa8; rule: E-150 total minus its commons term plus E-177's E-C1-01; current by V_min; breaker by E-150's own brk(); main cable by E-151 layout C unchanged | Controls: the rule with E-150's own commons term reproduces E-150's MDP-01 (kW, A, breaker); E-151 at the old main load reproduces E-340's as-drawn result; decoy: +400 kW must change the breaker answer. Print the re-total if it fits the 4,000 A breaker, else hold; the main cable takes E-151's answer | v1: C1 identity FAIL by 1 A on the bigger plan (the published total [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-263": "OI-263 POWER ROLL-UP (R-05 F07, F22): one load reconciliation for every reported total (317 kW P9 connected peak, 337 kW D-205 main bus, 316.7 kW Rev DY block diagram, 283.4 kW P10 design E-213): equipment, operating state, continuous, peak and transient, losses, and what each figure sizes. Gemini's",
+    "OI-442": "OI-442 UNITS, CONDITIONS AND CONTEXT SWEEP (E-341): check every number and table on the published pages for its unit, the operating condition or boundary it holds for, and the crop plan or revision it belongs to. The power totals now have these (E-340); no sweep has checked the rest Claude Open (202",
+    "OI-88": "OI-88 Design: does the Mars to Table growing system hold standing nutrient solution, and how much? BioSim assumes 50 L/m2 (about 17 t of water over 340 m2, C-268). Check the ConOps water mass budget against typical hold-up volumes for the chosen hydroponic method and add sources Claude Open"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P257-010"
+  },
+  {
+   "qid": "Q-1061",
+   "question": "Are subsystem boundaries clearly defined?",
+   "context": [
+    "SECTION 8 — SUBSYSTEM INTEGRATION AND INTERFACE ENGINEERING"
+   ],
+   "answer": "Yes",
+   "basis": "~~~~Concept-level food-system boundary only; power and mass boundaries undefined. [Fix changed from OI-278 to OI-263 after the E-311 pointer sweep (both blind reviewers: does not fit).]~~ Yes: the food system's boundary is set at concept level, every power total states what it covers (E-340) and the mass register marks each line inside or outside its boundary (register v1.6). Interface control sheets are a separate gap (OI-278, Q-0018). Matches Q-0123. [Re-answered for release 2026-12-09-RevEM-E-341 in E-341 (fix-target drift sweep after OI-440): power and mass boundaries are now both stated, the reason for the No is gone; chosen by Claude [CL].]~~ No: every power total now states what it covers (E-340) and the mass register marks each line inside or outside its boundary (register v1.6), ~~but D-205 draws the commons feeder's edge two ways (15.2 kW in the main bus total, 17.5 kW in its row; OI-439), so subsystem edges are not yet clearly defined.~~ and D-205 now draws the commons feeder's edge one way, at its E-177 value (E-342), so each subsystem's edge is stated once. [Re-answered for release 2026-12-09-RevEM-E-341 after blind review P252 (split): the reviewer was right that a Yes contradicts Q-0359 in the same sweep; chosen by Claude [CL].] [Re-answered for release 2026-12-09-RevEN-E-342: OI-439 fixed by E-342 (MDP-01 re-totalled with the E-177 commons feeder, Rev EN); the only conflict the No rested on is fixed; chosen by Claude [CL].] [Re-recorded for release 2026-12-09-RevEN-E-343: E-343 corrected a false claim in E-342's row and OI-439 (the commons panel converter is not drawn at 15.3 kW; D-205 shows 17.51 kW). This answer does not rest on that claim, so it is unchanged; chosen by Claude [CL].]",
+   "evidence": [
+    "E-340",
+    "E-237",
+    "OI-439",
+    "E-342"
+   ],
+   "facts": [],
+   "maturity": "E1",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-340": "Experiments row: E-340 | Is the power chain (room split, peaks, allowance split, light schedule, feeders, main bus, as-drawn layout, commons feeders) still sound on the bigger crop plan (DR-87), and what do all the reported power totals mean side by side (HOLD 151, HOLD 155, OI-263)? | prereg_E340.md 7759a6be; FROZEN_HASHES_E340.txt; the original scripts E-049, E-058 rule, E-062, E-205, E-150, E-151 (layout C), E-177 run byte for byte with only inputs swapped; amendment 1 (E-049 hash guard removed) and amendment 2 (rebuilt aluminium inputs, sha bab97e1e) both before the runs they cover | Each script must first reproduce its published output on its original inputs; decoy: doubled crop areas m [...]",
+    "E-237": "Experiments row: E-237 | (A) Put the post-E-181 lines under subsystems; (B) independent second look at E-236's P10 split (OI-270) | prereg_E237.md (mapping fixed in advance), agent_prompt_E237b.md, e237_run.py, copy of E-236 results, E-233 results and inputs (FROZEN_HASHES_E237.txt, before either part ran) | A1 subsystem sums equal E-233 exactly; per-kW power charges flagged in advance. B1 independent split adds to M-02 to M-06 within 0.01 t; B2 AGREE if every subsystem within 0.10 t; B3 decoy (M-06 removal left out) must disagree | A PASS: sums equal E-233 (Moon 1.9995 to 4.0366 t). Totals by subsystem Moon 206.78 to 208.82 t (thermal 33.5 to 34.2, crop hardware 25.2 to 25.9, spares 1.2 to  [...]",
+    "OI-439": "OpenItems row: OI-439 | D-205 TOTAL GAP (E-340): D-205 prints the MDP-01 main bus load from E-150, which counts the commons feeder at 15.2 kW (15.3 on P10), above an E-C1-01 row from E-177 at 17.5 kW (17.6 on P10); the rows exceed the printed total by about 2.3 kW on both plans. Re-total MDP-01 with the E-177 commons feeder and recheck the main breaker (about 3,310 A needed on P10 against the 4,000 A frame) | Claude | [struck: Open (2026-12-08), from E-340] FIXED 2026-12-09 (E-342, Rev EN, one look): MDP-01 re-totalled as E-150's total with E-177's commons feeder in place of E-150's commons term: 357.0 kW, 2,349 A on the bigger plan (339.3 kW, 2,232 A on the earlier one); the 4,000 A main br [...]",
+    "E-342": "Experiments row: E-342 | Re-total MDP-01 with the E-177 commons feeder so D-205 agrees with itself (OI-439), and check the main breaker and main cable | prereg_E342.md 3e504fa8; rule: E-150 total minus its commons term plus E-177's E-C1-01; current by V_min; breaker by E-150's own brk(); main cable by E-151 layout C unchanged | Controls: the rule with E-150's own commons term reproduces E-150's MDP-01 (kW, A, breaker); E-151 at the old main load reproduces E-340's as-drawn result; decoy: +400 kW must change the breaker answer. Print the re-total if it fits the 4,000 A breaker, else hold; the main cable takes E-151's answer | v1: C1 identity FAIL by 1 A on the bigger plan (the published total [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-444": "OI-444 FIX-TARGET DRIFT, REST OF THE SWEEP (E-341): 124 No answers name a fix whose status contains a closed, done or fixed word; E-341 re-answered a seed-341 sample of 30 (1 answer changed, 1 fix changed). Check the other 94, starting with those whose fix is OI-274 (80 in all) Claude Open (2026-12-",
+    "OI-442": "OI-442 UNITS, CONDITIONS AND CONTEXT SWEEP (E-341): check every number and table on the published pages for its unit, the operating condition or boundary it holds for, and the crop plan or revision it belongs to. The power totals now have these (E-340); no sweep has checked the rest Claude Open (202",
+    "OI-270": "OI-270 P10 MASS ROLL-UP (R-05 F23): every mass line with boundary, source sheet or calculation, maturity, uncertainty basis, owner and change links; 121 t stays history. Gemini's 153.6 to 160.4 t is unverified input Claude Open (R-05, 2026-12-01) ~~PENDING 2026-12-02: add DR-91's 30-day Earth food m"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P257-011"
+  },
+  {
+   "qid": "Q-1372",
+   "question": "Is the energy budget complete?",
+   "context": [
+    "SECTION 7 — MASS, ENERGY, WATER, AND RESOURCE CLOSURE"
+   ],
+   "answer": "No",
+   "basis": "~~The energy budget covers lighting and listed loads, but totals are not reconciled across documents (OI-263).~~ No: the energy budget covers lighting and the listed loads and its totals are now defined on one basis (E-340), but conversion losses are not in it (OI-263) ~~and D-205's rows exceed its own main bus total (OI-439).~~ and D-205's main bus now agrees with its rows (E-342). [Re-answered for release 2026-12-09-RevEM-E-341 in E-341 (fix-target drift sweep after OI-440): the totals are now reconciled on definitions, but losses are not in the budget and D-205 disagrees with itself; chosen by Claude [CL].] [Re-answered for release 2026-12-09-RevEN-E-342: OI-439 fixed by E-342 (MDP-01 re-totalled with the E-177 commons feeder, Rev EN); the D-205 gap is fixed; losses are still outside the budget, so the No stands; chosen by Claude [CL].] [Re-recorded for release 2026-12-09-RevEN-E-343: E-343 corrected a false claim in E-342's row and OI-439 (the commons panel converter is not drawn at 15.3 kW; D-205 shows 17.51 kW). This answer does not rest on that claim, so it is unchanged; chosen by Claude [CL].]",
+   "evidence": [
+    "E-340",
+    "OI-263",
+    "OI-439",
+    "E-342"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-263",
+   "evidence_text": {
+    "E-340": "Experiments row: E-340 | Is the power chain (room split, peaks, allowance split, light schedule, feeders, main bus, as-drawn layout, commons feeders) still sound on the bigger crop plan (DR-87), and what do all the reported power totals mean side by side (HOLD 151, HOLD 155, OI-263)? | prereg_E340.md 7759a6be; FROZEN_HASHES_E340.txt; the original scripts E-049, E-058 rule, E-062, E-205, E-150, E-151 (layout C), E-177 run byte for byte with only inputs swapped; amendment 1 (E-049 hash guard removed) and amendment 2 (rebuilt aluminium inputs, sha bab97e1e) both before the runs they cover | Each script must first reproduce its published output on its original inputs; decoy: doubled crop areas m [...]",
+    "OI-263": "OpenItems row: OI-263 | POWER ROLL-UP (R-05 F07, F22): one load reconciliation for every reported total (317 kW P9 connected peak, 337 kW D-205 main bus, 316.7 kW Rev DY block diagram, 283.4 kW P10 design E-213): equipment, operating state, continuous, peak and transient, losses, and what each figure sizes. Gemini's 335.5 kW is unverified input | Claude | Open (R-05, 2026-12-01); P10 loads on one basis in E-339 (design 283.4, connected 288.4, peak connected 334.4 kW, methods reproduced on P9 first); reconciliation with the 337 kW main bus and the block diagram still open (2026-12-08) [struck: ADDRESSED 2026-12-08 (E-340):] PARTLY ADDRESSED 2026-12-08 (E-340): all 11 reported totals in one ta [...]",
+    "OI-439": "OpenItems row: OI-439 | D-205 TOTAL GAP (E-340): D-205 prints the MDP-01 main bus load from E-150, which counts the commons feeder at 15.2 kW (15.3 on P10), above an E-C1-01 row from E-177 at 17.5 kW (17.6 on P10); the rows exceed the printed total by about 2.3 kW on both plans. Re-total MDP-01 with the E-177 commons feeder and recheck the main breaker (about 3,310 A needed on P10 against the 4,000 A frame) | Claude | [struck: Open (2026-12-08), from E-340] FIXED 2026-12-09 (E-342, Rev EN, one look): MDP-01 re-totalled as E-150's total with E-177's commons feeder in place of E-150's commons term: 357.0 kW, 2,349 A on the bigger plan (339.3 kW, 2,232 A on the earlier one); the 4,000 A main br [...]",
+    "E-342": "Experiments row: E-342 | Re-total MDP-01 with the E-177 commons feeder so D-205 agrees with itself (OI-439), and check the main breaker and main cable | prereg_E342.md 3e504fa8; rule: E-150 total minus its commons term plus E-177's E-C1-01; current by V_min; breaker by E-150's own brk(); main cable by E-151 layout C unchanged | Controls: the rule with E-150's own commons term reproduces E-150's MDP-01 (kW, A, breaker); E-151 at the old main load reproduces E-340's as-drawn result; decoy: +400 kW must change the breaker answer. Print the re-total if it fits the 4,000 A breaker, else hold; the main cable takes E-151's answer | v1: C1 identity FAIL by 1 A on the bigger plan (the published total [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-263 | POWER ROLL-UP (R-05 F07, F22): one load reconciliation for every reported total (317 kW P9 connected peak, 337 kW D-205 main bus, 316.7 kW Rev DY block diagram, 283.4 kW P10 design E-213): equipment, operating state, continuous, peak and transient, losses, and what each figure sizes. Gemini's 335.5 kW is unverified input | Claude | Open (R-05, 2026-12-01); P10 loads on one basis in E-339 (design 283.4, connected 288.4, peak connected 334.4 kW, methods reproduced on P9 fir [...]",
+   "closest_open_items": {
+    "OI-444": "OI-444 FIX-TARGET DRIFT, REST OF THE SWEEP (E-341): 124 No answers name a fix whose status contains a closed, done or fixed word; E-341 re-answered a seed-341 sample of 30 (1 answer changed, 1 fix changed). Check the other 94, starting with those whose fix is OI-274 (80 in all) Claude Open (2026-12-",
+    "OI-88": "OI-88 Design: does the Mars to Table growing system hold standing nutrient solution, and how much? BioSim assumes 50 L/m2 (about 17 t of water over 340 m2, C-268). Check the ConOps water mass budget against typical hold-up volumes for the chosen hydroponic method and add sources Claude Open",
+    "OI-442": "OI-442 UNITS, CONDITIONS AND CONTEXT SWEEP (E-341): check every number and table on the published pages for its unit, the operating condition or boundary it holds for, and the crop plan or revision it belongs to. The power totals now have these (E-340); no sweep has checked the rest Claude Open (202"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P257-012"
+  },
+  {
+   "qid": "Q-1339",
+   "question": "Are solver settings documented?",
+   "context": [
+    "SECTION 5 — COMPUTATIONAL MODEL QUALITY"
+   ],
+   "answer": "No",
+   "basis": "Solver settings for the linear programs are not documented in the reports.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-298",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-298 | QUESTION LEDGER PROCESS (question ledger review, 2026-12-01): a test-run record schema with raw-data hashes, the procedure hash, article and configuration IDs, expected data files, exclusions with reasons, and duplicate and reuse detection; an authorization record for human reviewers with scope and expiry; a Not Assessed state separate from No; and a classification for each reviewer disagreement (source revision, assumption, requirement reading, acceptance criterion, miss [...]",
+   "closest_open_items": {
+    "OI-291": "OI-291 MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independen",
+    "OI-199": "OI-199 Moon reserve follow-ups (DR-32): confirm a launch-on-need lead time of 60 days or less for an extra food flight (assumed [CL]); plan the rotation of the 1.0 t reserve through the menu at each handover; confirm crops survive weeks at about 20% light Claude to research; Christopher to confirm O",
+    "OI-415": "OI-415 PUBLIC PRESENTATION SUGGESTIONS (R-10): a short status dashboard on the homepage (documented, reviewed, tested), an unresolved-hazards summary at the top of the safety page, a plain account of AI review performance on the quality page (decoy catch and send-back rates), entry points by discipl"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P257-013"
+  }
+ ]
+}
