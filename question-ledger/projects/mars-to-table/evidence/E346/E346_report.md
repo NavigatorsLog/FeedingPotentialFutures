@@ -50,7 +50,7 @@ Q-2767 says "there is no validation evidence yet", while Q-2766 and Q-2826 say s
 
 ## Where things stand
 - Ledger check PASS: Yes 857, No 2,187, N/A 111. Decoys 27 of 27 caught.
-- Reopen queue: 3 open (Q-1076, Q-0953, Q-1022).
+- Reopen queue: 3 open (Q-1076, carried from P260 before E-346; Q-0953 and Q-1022 from P263).
 - OI-445: the 67 are sorted; 52 N/A stand by the frozen rule. Stays open only for the Q-2767 / Q-2766 inconsistency noted above.
 
 ## Maturity
