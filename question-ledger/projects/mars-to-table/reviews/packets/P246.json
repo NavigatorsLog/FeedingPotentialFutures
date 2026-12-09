@@ -1,0 +1,224 @@
+{
+ "packet": "P246",
+ "release": "2026-12-08-RevEL-E-339",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-0063",
+   "question": "Are conflicting baseline values resolved or explicitly flagged?",
+   "context": [
+    "SECTION 3 — CONFIGURATION MANAGEMENT & REVISION CONTROL"
+   ],
+   "answer": "Yes",
+   "basis": "~~Known conflicts are flagged (power totals 317, 337 and 283.4 kW, OI-263; food shares possibly from P9, R-05 F38) but not yet resolved.~~ Known conflicting baseline values are explicitly flagged as open items: the power totals (317, 337 and 283.4 kW; E-339 now gives the P10 loads on one basis) in OI-263, and the food shares and known mismatches in OI-274. They are not yet resolved. Sweeps still find stale values that were never flagged (OI-436, found 2026-12-08), so this holds for the conflicts known so far. [Re-recorded for release 2026-12-08-RevEL-E-339: OI-263 now notes E-339's P10 loads on one basis (design 283.4, connected 288.4, peak connected 334.4 kW), but the reconciliation with the 337 kW main bus and the block diagram is still open, so the answer is unchanged; checked against the record; chosen by Claude [CL].] [Answer changed from No to Yes after blind review P245 (one reviewer: the question asks resolved OR flagged, and the basis shows them flagged); checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "OI-263",
+    "OI-274",
+    "OI-436"
+   ],
+   "facts": [],
+   "maturity": "E1",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "OI-263": "OpenItems row: OI-263 | POWER ROLL-UP (R-05 F07, F22): one load reconciliation for every reported total (317 kW P9 connected peak, 337 kW D-205 main bus, 316.7 kW Rev DY block diagram, 283.4 kW P10 design E-213): equipment, operating state, continuous, peak and transient, losses, and what each figure sizes. Gemini's 335.5 kW is unverified input | Claude | Open (R-05, 2026-12-01); P10 loads on one basis in E-339 (design 283.4, connected 288.4, peak connected 334.4 kW, methods reproduced on P9 first); reconciliation with the 337 kW main bus and the block diagram still open (2026-12-08)",
+    "OI-274": "OpenItems row: OI-274 | RELEASE RECONCILIATION (R-05 F15, F31, F38, F41): written counting rule for every public count; generated diff between releases; impact list when an assumption changes (check 50.7% and 40.8% food shares against P10); manifest adds crop model, area, mission basis, mass and power basis, tests written vs run, reviewers, known mismatches; also (question ledger review, P129): list every included document in the release (about 290 report pages, recipe book, meal plans, registers) and link the report pages the library does not index (MVR-1, MVR-2, HZ-A1, P0-REVIEW-1, TP-V1 to V5, R-05-loop) | Claude | Open (R-05, 2026-12-01) DOCUMENT LIST DONE 2026-12-05 (E-295): release.jso [...]",
+    "OI-436": "OpenItems row: OI-436 | HOLD-NUMBER DRIFT IN OPEN ITEMS (found 2026-12-08 updating the catalog Sheet after E-336): every open item written from E-135 to E-138 (OI-239, OI-240, OI-242, OI-243) numbered its holds one lower than the register, because register entry 102 (a resolved gantry-rail hold) was added after they were written. The drawings number from the register and were right; only catalog text drifted. Corrected with strike-through (OI-243 in E-333's release, the rest in E-337, 12 pointers checked by word overlap). Root cause found in E-338: hold numbers were given in the order the generator first met each hold, so drawing a hold earlier in the build renumbered everything after it (a  [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-263": "OI-263 POWER ROLL-UP (R-05 F07, F22): one load reconciliation for every reported total (317 kW P9 connected peak, 337 kW D-205 main bus, 316.7 kW Rev DY block diagram, 283.4 kW P10 design E-213): equipment, operating state, continuous, peak and transient, losses, and what each figure sizes. Gemini's",
+    "OI-333": "OI-333 DISCREPANCY REGISTER (question ledger review, P130): give every known discrepancy an explanation or an open item, starting with R-05 F37 (the robot page describes the earlier architecture; carried, not checked, with no open item) and the 385 Rev EA drawing-number mismatches E-247 left unclass",
+    "OI-283": "OI-283 SOURCE QUALITY (question ledger): test every source link; mark each source primary or secondary; flag outdated sources and set a review date Claude Open (question ledger, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P246-001"
+  },
+  {
+   "qid": "Q-1525",
+   "question": "Are regression tests performed after modifications?",
+   "context": [
+    "SECTION 15 — TESTING, VERIFICATION, AND VALIDATION"
+   ],
+   "answer": "No",
+   "basis": "The desk side reruns the release gate, standing drawing checks (E-218), the claims check (E-212) and the language checker (E-221, E-222) each release; no regression rule exists for hardware. [Fix changed from OI-268 to OI-348 after the E-311 pointer sweep (both blind reviewers: does not fit) (reviewers did not agree on the better item; chosen by Claude [CL]).]",
+   "evidence": [
+    "E-218",
+    "E-212",
+    "E-222"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-310",
+   "evidence_text": {
+    "E-218": "Experiments row: E-218 | Drawings Rev DZ: the bigger crop plan and longer growth rooms drawn, per-room re-sizing held (DR-87, DR-88, DR-89) | standing drawing checks (check_e218d.py, registry_e218.json with 12 added values) and builder files hashed in FROZEN_HASHES_E218.txt; no separate preregistration (disclosed) | All drawing checks pass (D1 to D20, frame, holds, galley, harvest) | PASS on every check; 52 sheets; holds 160 (151 to 159 re-size, 160 Earth chamber length). Stale D-201, D-203, D-204 power figures (E-156 era) replaced with E-216 values. Site release gate fixed to ignore struck text | Rev DZ published; OI-262 now tracks holds 151 to 160 | Per-room values on the earlier basis unt [...]",
+    "E-212": "Experiments row: E-212 | Claim-to-evidence dashboard: can each of the site's 20 headline design claims be traced to its experiment, drawing, maturity, holds, hazards, failure cases, test and reviewer? (R-03 C10, R-04 section 11) | prereg, claim extractor and its 20 frozen claims, ID universe, checker R1 to R6 and 4 decoys hashed in FROZEN_HASHES_E212.txt | Publish if all 20 entries pass R1 to R6, coverage exact and all 4 decoys caught; a claim that disagrees with its source is corrected on the site, not the source | Frozen checker FAILED (13 of 20; two decoys shared a key; rounding not allowed; and it wrongly accepted a struck 61%). Post hoc v2 (disclosed, 2 new decoys): 20 of 20, 6 of 6 dec [...]",
+    "E-222": "Experiments row: E-222 | Stale values and overstatements found by ledger review packets P005 to P018: pre-P10 one-unit-out light on D-201 and D-203, pre-Rev DZ room size and mass on D-400, the test-procedure count, the adopt page headline and an unlabelled external date, a P9 claim card, the Moon page's one-left light without the reserve, TP-26's P9 treatments, REQ-028 and REQ-032, blank source statuses, and two ledger facts | check_language_e222.py (E-221 rules, S4 to the 35 count, plus S18 to S27) and check_records_e222.py (C1 to C6) with prereg_E222.md hashed in FROZEN_HASHES_E222.txt before any fix; POST HOC v2 of both after the frozen control failed (disclosed) | Pass if S18 to S27 each [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-310 | SAFETY CASE (E-244): write a safety-basis document for each site: its boundary, the operation and population it covers, mission duration, risk acceptance criteria set before risk decisions, residual risk and a named owner for every hazard group, a verification method, record and planned test for every safety-critical safeguard, temporary or procedural controls marked as such, and separate permissions for construction, testing, occupancy and operation | Claude drafts; huma [...]",
+   "closest_open_items": {
+    "OI-271": "OI-271 CHECKER FAULT INJECTION (R-05 F30, F43): attack our release gate, drawing checker, claims check, hold checker and language checker with missing files, bad hashes, right hash on the wrong file, stale manifest, duplicate run as replicate, omitted value, failed-then-passed retest, unauthorized s",
+    "OI-88": "OI-88 Design: does the Mars to Table growing system hold standing nutrient solution, and how much? BioSim assumes 50 L/m2 (about 17 t of water over 340 m2, C-268). Check the ConOps water mass budget against typical hold-up volumes for the chosen hydroponic method and add sources Claude Open",
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P246-002"
+  },
+  {
+   "qid": "Q-1624",
+   "question": "Does every test have an acceptance criterion?",
+   "context": [
+    "Archived releases",
+    "Persistent research identifiers",
+    "Suggested automated checks"
+   ],
+   "answer": "No",
+   "basis": "Every procedure has a pass rule, but three (TP-09, P4, part of P3) have only its form until desk numbers are set. [Fix changed from OI-268 to OI-371 after the E-311 pointer sweep (both blind reviewers: does not fit) (reviewers did not agree on the better item; chosen by Claude [CL]).]",
+   "evidence": [
+    "question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md"
+   ],
+   "facts": [
+    "FACT-04"
+   ],
+   "maturity": null,
+   "codes": [
+    "UN"
+   ],
+   "fix": "OI-371",
+   "evidence_text": {
+    "question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md": "File question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md (first lines): --- title: \"Earth-twin test procedures v7: TP-20 and TP-21 pass marks reset for crop baseline P10 (DR-87, OI-262); otherwise as v6\" date: 2026-11-29 author: Christopher Blake Head, Navigator's Log R&D (drafted by Claude [CL]; programme order decided by Christopher, DR-83) status: AI safety gate not passed; human review required (DR-25). Paper procedures; no spending; to be reviewed by the lab or engineer who runs each test. --- # Earth-twin test procedures v7 (v6 with the TP-20 and TP-21 pass marks reset for P10; 35 written) ## Plain-language summary - **v7 resets two pass marks for the bigge [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-371 | NUMERIC PASS RULES (E-311): Set the missing pass numbers for TP-09, P4, part of P3 and TP-28 before any run, and recheck the acceptance criteria of TP-26, TP-12 and TP-14 against the P10 design. | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+   "closest_open_items": {
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla",
+    "OI-88": "OI-88 Design: does the Mars to Table growing system hold standing nutrient solution, and how much? BioSim assumes 50 L/m2 (about 17 t of water over 340 m2, C-268). Check the ConOps water mass budget against typical hold-up volumes for the chosen hydroponic method and add sources Claude Open",
+    "OI-348": "OI-348 TEST PROCEDURE DESIGN RULES (E-311): Add to every test procedure a justified sample size and repeat count tied to the decision it serves, a written rule for when a test is repeated, a check that the test matrix has no unneeded combinations, and a safety risk assessment before the test runs. C"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P246-003"
+  },
+  {
+   "qid": "Q-0257",
+   "question": "Are experiment results linked to the relevant claims?",
+   "context": [
+    "SECTION 12 — DATA, EXPERIMENTS & RESEARCH INTEGRITY"
+   ],
+   "answer": "Yes",
+   "basis": "Experiments are linked to claims in the claims dashboard and the catalog Claims table.",
+   "evidence": [
+    "site/assets/data/claims_dashboard.json",
+    "site/assets/data/catalog.json"
+   ],
+   "facts": [
+    "FACT-09"
+   ],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "site/assets/data/claims_dashboard.json": "File site/assets/data/claims_dashboard.json (first lines): { \"summary\": { \"n\": 20, \"date\": \"2026-12-01\", \"rev\": \"DZ\", \"corrected\": 10, \"no_test\": 3, \"no_test_e212\": 9, \"partial\": 4, \"levels\": \"2 at level 1, 6 at level 2, 12 at level 3 (E-223; was 1 at level 1, 6 at level 2, 13 at level 3)\", \"checker\": \"E-212 v2 post hoc PASS (frozen v1 FAIL, disclosed); rerun after test procedures v6: PASS; after E-219 language fixes: see E-219 v3 claims check\", \"status\": \"AI safety gate not passed; human review required (DR-25)\" }, \"claims\": [ [ { \"page\": \"moon.html\", \"topic\": \"Air for the crops\", \"text\": \"No atmosphere, so about 89% of each day's crop waste is oxidized to supply the 9 kg of CO2 the crops n [...]",
+    "site/assets/data/catalog.json": "File site/assets/data/catalog.json (first lines): { \"Experiments\": { \"cols\": [ \"ID\", \"Question\", \"Frozen instrument (hashes)\", \"Decision rules (preregistered)\", \"Result\", \"Verdict\", \"Sensitivities and limits\", \"Maturity\", \"Date\" ], \"rows\": [ [ \"E-001\", \"Baseline sizing of the non-Earth calorie half: crops only vs crops plus capped SCP\", \"inputs 27278160cb680871...; prereg 63dd4246a3549316...; script 32ff06b7d10c65f1...\", \"R1 lighting > 100 kWe means power-dominated; R2 SCP included if >=10% lower energy at nominal and lower across range; R3 SCP intake vs EFSA-assessed intake\", \"Arm A 451 m2, 109 kW avg lighting. Arm B 334 m2, 82 kW (-25%). SCP supplies 13% of total calories at the nuc"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-318": "OI-318 EVIDENCE INDEX CONTENT HASHES (after blind review P105): 379 evidence IDs (drawing sheets, holds, public claims, hazard groups, occupancy holds) carry the placeholder 'present' instead of a hash of their content, so a change to one never makes the answers citing it STALE; hash each from its s",
+    "OI-395": "OI-395 STAPLE-CROP AUTOMATION EVIDENCE (E-311): Find or produce measured performance for automated harvest and handling of wheat, tubers and peanuts, or mark the robot claims as undemonstrated beyond lettuce. Claude Open (2026-12-06), from the E-311 pointer sweep (amendment 1 re-route)",
+    "OI-369": "OI-369 HUMAN REVIEWERS AND THEIR AUTHORITY (E-311): Find and name qualified human reviewers, including the safety reviewer DR-25 requires, to independently review safety decisions, model outputs, test results and recovery claims, and write their rights to challenge acceptance criteria, reject a test"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P246-004"
+  },
+  {
+   "qid": "Q-1990",
+   "question": "How much spare equipment must be transported?",
+   "context": [
+    "D. Prepositioned supplies and equipment.",
+    "E. Reduced system complexity with larger consumable reserves.",
+    "F. Different mission duration or crew-size assumptions."
+   ],
+   "answer": "No",
+   "basis": "Read as: can the project answer this for the items it applies to? [CL] Spares were sized for Rev P (E-066), not P10.",
+   "evidence": [
+    "E-066"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "CF"
+   ],
+   "fix": "OI-270",
+   "evidence_text": {
+    "E-066": "Experiments row: E-066 | Life cycle, spares, replacement impact, crop-cycle effect and degradation map for Rev P (Christopher request 2026-11-24 09:04 PT); Lifecycle and Maintenance Plan v1; Component Register v1 | prereg, register_e066 (58 lines), sources, degradation map, e066_life.py (FROZEN_HASHES_E066.txt) | R1 completeness; R2 POS >= 0.95 for survival lines at a stated per-line level; R3 no single replacement stops a survival function; R4 maintenance fits crew slack (17.4 h nominal, 1.6 h conservative); R5 outage crop loss <= 0.35 points expected, <= 0.7 at p99; R6 L x C >= 12 has prevention and warning lead >= repair. Controls K1 seeded errors, K2 single-bus design, K3 zero spares; in [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-270 | P10 MASS ROLL-UP (R-05 F23): every mass line with boundary, source sheet or calculation, maturity, uncertainty basis, owner and change links; 121 t stays history. Gemini's 153.6 to 160.4 t is unverified input | Claude | Open (R-05, 2026-12-01) [struck: PENDING 2026-12-02: add DR-91's 30-day Earth food margin (about 369 kg per Moon crew flight) to the roll-up.] DR-91's 30-day Earth food margin (about 369 kg per Moon crew flight) is food carried, outside the ESM boundary; i [...]",
+   "closest_open_items": {
+    "OI-409": "OI-409 P10 RESIZE PRIORITY AND ADDITIONS (R-09): both outside reviewers rate the P9 basis still on D-100, D-200, D-202, D-300, D-310, D-320 and D-402 critical, so OI-262's resize is the recommended next engineering release. Add to it: D-501 on the P10 residue basis (HOLD 158), an equipment-by-equipm",
+    "OI-374": "OI-374 ASSUMPTION OWNERS AND FAILURE STUDY (E-311): Give every assumption an owner and mark which cannot be tested, then for the key assumptions study what happens if each fails: how much of each decision rests on untested claims, how much warning time remains after the evidence appears, and whether",
+    "OI-347": "OI-347 TEST PRIORITY AND FIRST RUNS (E-311): Rank the planned tests and measurements by how much each result could change the design and what it costs, look for cheaper experiments that give the same answer, write the point at which work moves from simulation to physical testing, and run the first t"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P246-005"
+  },
+  {
+   "qid": "Q-1309",
+   "question": "Are current, proposed, historical, and withdrawn configurations clearly distinguished?",
+   "context": [
+    "SECTION 3 — SYSTEM ARCHITECTURE AND CONFIGURATION"
+   ],
+   "answer": "No",
+   "basis": "Configurations are marked in most places and E-223 fixed the drawings heading, but E-224 still found unlabelled history after the release; no generated diff exists.",
+   "evidence": [
+    "E-223",
+    "E-224"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "CF"
+   ],
+   "fix": "OI-274",
+   "evidence_text": {
+    "E-223": "Experiments row: E-223 | Record faults found by ledger review packets P019 to P038: the Moon stay given as 500 days against DR-28's 500 sols, the drawings heading at Rev BB, a decoy drawing (D-450) in the public folder, DR-31, DR-36 and DR-51 old values unstruck, E-153's stale verdict, PC-01 maturity, release.json's DR-08 reference, REQ-034's blank tag, FACT-11 | check_e223.py (rules S28 to S30; record checks C7 to C16) with prereg_E223.md hashed in FROZEN_HASHES_E223.txt before any fix; two crash fixes before any result, disclosed | Pass if S28 to S30 each hit the pre-fix copy and C7 to C16 are false there, the fixed site has 0 hits and C7 to C16 true, E-222 v2 still clean, and the release  [...]",
+    "E-224": "Experiments row: E-224 | Ledger review faults from packets P039 to P045 and P060 to P066: E-020 report wording, drawings Starship label, TP-V7 desk-work count, ledger README release, FACT-04, OI-118 HOLD 52 note, CQ-04 Moon stay | prereg_E224.md, check_e224.py (FROZEN_HASHES_E224.txt, before control); control on git HEAD | PASS if control flags S31 to S33 and fails R1 to R4, decoy (struck phrase) not flagged, and post has zero hits with R1 to R4 true; PARTIAL if control or decoy fails but post clean | Control flagged S31, S32, S33 and failed R1, R3, R4; R2 was already true (the check matched 'TP-01 to TP-28'). Decoy not flagged. Post: zero hits, R1 to R4 true. 122 disputed answers corrected  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-274 | RELEASE RECONCILIATION (R-05 F15, F31, F38, F41): written counting rule for every public count; generated diff between releases; impact list when an assumption changes (check 50.7% and 40.8% food shares against P10); manifest adds crop model, area, mission basis, mass and power basis, tests written vs run, reviewers, known mismatches; also (question ledger review, P129): list every included document in the release (about 290 report pages, recipe book, meal plans, register [...]",
+   "closest_open_items": {
+    "OI-325": "OI-325 GENERAL AUDIT LINKS (E-253): the section-heading area rule files any heading with \"required\" under Requirements (181 questions, left unplaced); fix and retest the rule, place the 618 unplaced questions, and have an outside reviewer check a blind sample of the 285 hand-linked parents. E-254: h",
+    "OI-254": "OI-254 DRAWINGS (Rev DU): the D-004 revision history is nearly full. Rows were tightened to 0.125 in at 6 pt to fit Rev DU (capacity about 129 rows, 122 used). Before it overflows, add a second revision-history sheet (index and checker sheet count updated) rather than shrinking the text again Claude",
+    "OI-417": "OI-417 DRAWING REGISTER FINDINGS (E-314, E-318, E-320): fix at the next drawing revision, old text struck through: (1) HOLD 60 is rack anchoring and floor structure on the drawings page but the spine cover shell on the safety page (OH-06); (2) D-300: the branch from the W-SP-01 header to XV-W-C1 is "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P246-006"
+  },
+  {
+   "qid": "Q-1972",
+   "question": "Can one control signal propagate through both systems?",
+   "context": [
+    "E. Distributed protection with independent local shutdown authority.",
+    "F. Passive containment or isolation where active control cannot be trusted.",
+    "Required challenge questions"
+   ],
+   "answer": "Yes",
+   "basis": "Not ruled out: signal propagation between channels is not analysed.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "SF"
+   ],
+   "fix": "OI-267",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-267 | COMMON-CAUSE REVIEW (R-05 F24): for each catastrophic group, check the two safeguards for shared power, logic, sensors, final element, location and environment, maintenance, operator and supplier; G058 first; include independent CO2 and O2 monitoring (C-330). Gemini's G058 redesign is unverified input | Claude | Open (R-05, 2026-12-01)",
+   "closest_open_items": {
+    "OI-177": "OI-177 SAFETY (E-078, design-closable Catastrophic): habitat O2-high signal and surplus control drawn; dc wet-room shock and arc protection that trips (not alarm only); gas bank stand-off and fragment shield set (HOLD 59); cooking power interlock while a fire channel is bypassed; SF-35 crew-clear de",
+    "OI-417": "OI-417 DRAWING REGISTER FINDINGS (E-314, E-318, E-320): fix at the next drawing revision, old text struck through: (1) HOLD 60 is rack anchoring and floor structure on the drawings page but the spine cover shell on the safety page (OH-06); (2) D-300: the branch from the W-SP-01 header to XV-W-C1 is ",
+    "OI-278": "OI-278 INTERFACE CONTROL SHEETS (R-05 F34): one per by-others connection: physical, electrical, fluid, thermal, data, control, maintenance and verification Claude Open (R-05, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means a problem exists or is not ruled out; No means it is ruled out.",
+   "item": "P246-007"
+  }
+ ]
+}
