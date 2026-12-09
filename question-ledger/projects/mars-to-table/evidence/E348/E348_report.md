@@ -32,8 +32,8 @@ AI safety gate not yet passed; human review required (DR-25).
 ## Results
 | Rule (fixed first) | 9 strings | 10 strings | 11 strings (decoy) |
 |---|---|---|---|
-| 1. Current at most 118.8 A, 3.0 V | 121.9 A, fail | 109.8 A (83.1%), pass | 99.8 A |
-| 1. Current at most 118.8 A, 2.9 V cold | 126.2 A, fail | 113.5 A (86.0%), pass | 103.2 A |
+| 1. Current at most 118.8 A (90% of 132 A), 3.0 V | 121.9 A, fail | 109.8 A (83.1% of the 132 A rating), pass | 99.8 A |
+| 1. Current at most 118.8 A, 2.9 V cold | 126.2 A, fail | 113.5 A (86.0% of 132 A), pass | 103.2 A |
 | 2. Modules within 20 slots | 18, 2 spare | 20, 0 spare, pass | 22, fail |
 | 3. Heater at most 1 kW (Mars / Moon) | 281 / 18 W | 281 / 18 W, pass | 281 / 18 W |
 | 4. Cells at most 45 degC after the worst event | 32.9 degC | 32.4 degC (+2.4 K), pass | 32.0 degC |
