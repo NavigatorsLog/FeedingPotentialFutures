@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="index,follow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-338</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><div style="position:sticky;top:0;z-index:9;background:#05070c;color:#eef2f6;font:14px/1.4 system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333"><a href="../library.html" style="color:#f3c98f">&larr; Mars to Table Library</a> &nbsp;·&nbsp; Experiment report as kept. <b>AI safety gate not yet passed; human review required.</b> Desk result: analytically addressed, physically unverified (no test or maker data behind it; R-03 C7).</div><h1>E-338 report: Rev EK small fixes, and hold numbers pinned</h1>
+<p>AI safety gate not yet passed; human review required (DR-25).</p>
+<h2>Plain-language summary</h2>
+<ul>
+<li>Five small places where a drawing, the 3D scene or an image caption said more than its record supports are fixed:</li>
+<li>D-201 now flags its 272.7 kW food-system load as due for re-size (HOLD 151).</li>
+<li>D-700 and D-400 no longer credit DR-15 for the second connector's 48 m. The length is HOLD 64's.</li>
+<li>The 3D scenes now show the growth cylinders at 13.67 m instead of a rounded 13.66 m.</li>
+<li>EA-03's caption now notes its ring spacing.</li>
+<li>Every concept image now says which drawing revision it was checked against, beside the current one.</li>
+<li>The biggest finding was an accident. My first build of these fixes silently renumbered six holds, because holds were numbered in the order the drawing program first met them. That is almost certainly how the old numbering drift started. Every hold number is now pinned, and the build refuses a hold that has no pinned number.</li>
+<li>Two of my own advance rules failed their purpose and were replaced openly. One was a check tolerance too loose to catch its planted error, fixed before running. The other was an image-dating rule my hand check showed wrong, fixed after the check.</li>
+</ul>
+<h2>Checks (prereg_E338.md, amendment 1)</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1 drawing</td>
+<td>Pass after a fix. The first build put HOLD 64's item earlier in the program, so it took HOLD 59 and the holds numbered 59 to 63 each moved up one; caught by comparing the registers before anything was published. Now every number is read from Rev EJ's register (164 pins), the build stops on an unpinned hold (it did so on its first run, for the decoy sheet's hold, which is the one place left to number freely), and an end check refuses duplicates or numbers that differ from their pins. Final: D1 to D20 pass, frame 0, 164 / 67 / 97, register changes only in the sheet lists of HOLD 64 (adds D-700) and HOLD 151 (adds D-201); content changes on D-001, D-003, D-005, D-006, D-201, D-400, D-700 only</td>
+</tr>
+<tr>
+<td>R2 scene</td>
+<td>Pass. As preregistered, G7's 0.005 m tolerance could not tell 1.93 from 1.925, so the planted copy would have passed; amended to 0.001 m before any run (amendment 1). The old scene fails G7 on all five Mars vessels; the new scenes pass G1 to G7; every 7.7 m vessel in all three scenes has a 1.925 m head and 13.67 m (growth) or 12.67 m (commons) cylinder; overall lengths unchanged. Browser acceptance: see the release check</td>
+</tr>
+<tr>
+<td>R3 images</td>
+<td>Pass after a rule change. The preregistered rule (the latest experiment cited in the check text) took later correction notes for the check: LB-03 and LB-08 name Rev AH yet mapped to AX; EA-01 was checked with E-097 yet mapped to E-118. Replaced by: read only the first sentence, the "Checked against..." clause; a revision named there wins, else an experiment cited there mapped through D-001's table, else "not recorded". Hand checks repeated: LB-08 Rev AH (named); EA-01 E-097 maps to Rev AL (AL cites E-095, AM cites E-102); MO-07 E-100 maps to Rev AL. 19 images mapped, 7 not recorded. EA-03's text names about 9 rings against about 14 drawn</td>
+</tr>
+<tr>
+<td>R4 consistency after publishing</td>
+<td>See the release check</td>
+</tr>
+</tbody>
+</table>
+<h2>Also corrected</h2>
+<ul>
+<li>OI-434: E-333's side finding said D-204 prints the 272.7 kW load; it does not (checked in Rev EJ). Struck through.</li>
+<li>OI-436's root cause is now recorded (first-use numbering).</li>
+</ul>
+<p>Files: E338 folder (prereg, amendment, draw_ek.py, hold_pins_RevEJ.json, provenance_ek.py, check_g7.py, images_f7.py and its log).</p></body></html>
