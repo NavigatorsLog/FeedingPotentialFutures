@@ -5828,6 +5828,92 @@
    },
    "carried_from": "2026-12-07-RevEG-E-321",
    "carried_on": "2026-12-09"
+  },
+  {
+   "qid": "Q-2167",
+   "answer": "No",
+   "basis": "Reviewer authorization is not verified beyond reviewer not being the answerer (rule L9).",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py"
+   ],
+   "facts": [],
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-298",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "The checker only rejects a reviewer who is an answerer (rule L9); config.json holds no list of authorized reviewers, and OI-298 is open."
+    },
+    "to_yes": "Each review record carries the reviewer's scope and expiry, and the checker refuses a review outside them.",
+    "next_step": {
+     "action": "Add an authorized_reviewers list (name, scope, expiry) to config.json and a check that each review's reviewer is in it and in scope [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-298",
+      "why": "authorization record for human reviewers"
+     },
+     {
+      "id": "question-ledger/tools/check_ledger.py",
+      "why": "rule L9"
+     },
+     {
+      "id": "FACT-02",
+      "why": "no human review recorded"
+     },
+     {
+      "id": "DR-25",
+      "why": "human review required"
+     },
+     {
+      "id": "Q-1519",
+      "why": "same open item: ledger records"
+     }
+    ],
+    "recheck_when": "The checker gains the authorization rule, or the first human reviewer is engaged."
+   },
+   "release": "2026-12-09-RevEQ-E-352",
+   "answered_by": "Claude (answering)",
+   "date": "2026-12-07",
+   "evidence_hashes": {
+    "question-ledger/tools/check_ledger.py": "2f157df9cf8bcf29",
+    "OI-298": "99e96cdefc46460c"
+   },
+   "fact_values": {},
+   "review_voided": {
+    "date": "2026-12-07",
+    "why": "answer or its pinned evidence changed after review",
+    "old_review": {
+     "reviewer": "Automated blind review, two models (opus + sonnet)",
+     "verdict": "agree",
+     "reason": "L9 verifies only reviewer is not the answerer, with no authorization check; OI-298 names 'an authorization record for human reviewers with scope and expiry', which covers this gap. | Nothing verifies reviewer authorization beyond L9; OI-298 explicitly names an authorization record for human reviewers with scope and expiry, so the fix fits.",
+     "date": "2026-12-06",
+     "packet": "P191",
+     "models": [
+      "opus",
+      "sonnet"
+     ],
+     "answer_hash": "b724c9b397be592e"
+    }
+   },
+   "review": {
+    "reviewer": "Automated blind review, two models (opus + sonnet)",
+    "verdict": "agree",
+    "reason": "L9 only checks reviewer is not the answerer and config.json has no authorized-reviewer list; OI-298 names an authorization record with scope and expiry. | No is honest and bounded; cited records and named open item match the gap.",
+    "date": "2026-12-07",
+    "packet": "P213",
+    "models": [
+     "opus",
+     "sonnet"
+    ],
+    "answer_hash": "6a15c622e49ca0d0"
+   },
+   "carried_from": "2026-12-07-RevEG-E-321",
+   "carried_on": "2026-12-09"
   }
  ]
 }
