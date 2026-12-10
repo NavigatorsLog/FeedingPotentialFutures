@@ -1,0 +1,124 @@
+{
+ "_about": "E-195 frozen inputs: module half-loop coolant, temperatures, capacity (HOLD 48), pump flow and head (HOLD 49), interface exchanger margin and approach (HOLD 50), freeze-tolerant coolant (HOLD 51). Frozen 2026-11-29 before running. E-366 copy: heat_peak_kW replaced by the bigger-plan peaks; everything else unchanged.",
+ "heat_peak_kW": {
+  "G1": 48.4,
+  "G2": 44.7,
+  "G3": 115.8,
+  "G4": 120.4
+ },
+ "src_heat": "E-366: bigger crop plan, E-340 e062_out_P10.json partA peak_design; each half loop sized for half the peak (D-320). Earlier plan: {\"G1\": 47.1, \"G2\": 43.6, \"G3\": 108.9, \"G4\": 112.3}",
+ "T_hab_supply_C": 4.0,
+ "src_hab": "habitat thermal loop TCS-HAB supply taken as the ISS low-temperature loop, 4 degC (NASA ATCS overview)",
+ "approach_K": 4.0,
+ "dT_mod_K": 6.0,
+ "dT_hab_K": 6.0,
+ "margin": 1.2,
+ "src_temps": "plate exchanger approach 4 K, module loop rise 6 K, habitat loop rise 6 K, exchanger duty margin 20% [CL]",
+ "T_room_C": 23.0,
+ "supply_air_min_C": 13.0,
+ "coil_approach_min_K": 5.0,
+ "src_coil": "room 23 degC and supply air at most 10 K below room (E-188); coil needs at least 5 K between coolant in and air out [CL]",
+ "fluids": {
+  "W": {
+   "name": "water",
+   "rho": 1000,
+   "cp": 4190,
+   "mu": 0.00127,
+   "freeze_C": 0.0,
+   "burst_C": 0.0,
+   "nontoxic": true,
+   "in_production": true
+  },
+  "PG35": {
+   "name": "propylene glycol 35% by volume",
+   "rho": 1032,
+   "cp": 3850,
+   "mu": 0.004,
+   "freeze_C": -17.0,
+   "burst_C": -51.0,
+   "nontoxic": true,
+   "in_production": true
+  },
+  "PG50": {
+   "name": "propylene glycol 50% by volume",
+   "rho": 1045,
+   "cp": 3550,
+   "mu": 0.009,
+   "freeze_C": -34.0,
+   "burst_C": -51.0,
+   "nontoxic": true,
+   "in_production": true
+  },
+  "EG40": {
+   "name": "ethylene glycol 40% by volume",
+   "rho": 1060,
+   "cp": 3500,
+   "mu": 0.0045,
+   "freeze_C": -24.0,
+   "burst_C": -45.0,
+   "nontoxic": false,
+   "in_production": true
+  },
+  "HFE": {
+   "name": "HFE-7200",
+   "rho": 1430,
+   "cp": 1220,
+   "mu": 0.0006,
+   "freeze_C": -138.0,
+   "burst_C": -138.0,
+   "nontoxic": true,
+   "in_production": false
+  }
+ },
+ "src_fluids": "Dow DOWFROST tables: 36% by volume freeze -18 degC, 50% -34 degC, burst protection -51 degC from 35% by volume (no published burst value below -51 degC); viscosity and cp at about 11 degC [CL]; ethylene glycol toxic in a crewed cabin; HFE-7200 maker ended production (D-331 HOLD 140)",
+ "sink_C": {
+  "mars": -100.0,
+  "moon": -170.0
+ },
+ "src_sink": "E-068 cold soak sinks [CL]",
+ "pipe": {
+  "L_eq_m": 80.0,
+  "rough_m": 1.5e-06,
+  "v_max": 1.5,
+  "sizes_mm": [
+   15.8,
+   20.9,
+   26.6,
+   35.1,
+   40.9,
+   52.5,
+   62.7,
+   77.9
+  ],
+  "dp_comp_water_kPa": 140.0,
+  "visc_exp": 0.2,
+  "pump_eta": 0.5,
+  "src": "equivalent length 80 m, drawn tube, velocity at most 1.5 m/s, schedule 40 inside diameters; coil, exchanger, cold plates and valves 140 kPa at design flow with water, scaled by viscosity to the 0.2 power; pump and motor 50% [CL]"
+ },
+ "inventory_L": {
+  "coil": 20,
+  "hx": 5,
+  "cold_plates": 15,
+  "tank": 20
+ },
+ "src_inv": "component volumes per half loop [CL]",
+ "U_W_m2K": {
+  "W": 4500,
+  "PG35": 3200,
+  "PG50": 2600,
+  "EG40": 3100,
+  "HFE": 1500
+ },
+ "src_U": "plate exchanger overall coefficient by fluid [CL]",
+ "rules": {
+  "K48": "normal operation: freeze point at least 3 K below the coldest wall (habitat supply), non-toxic in the cabin, in production; among passing fluids choose the one with the lowest burst temperature, ties to the lower pump power",
+  "K49": "pump electrical power at most 2% of the half-loop duty, velocity at most 1.5 m/s",
+  "K50": "module supply leaves at least 5 K between coolant and the 13 degC supply air; exchanger carries 1.2 x half peak at the 4 K approach",
+  "K51": "burst protection at or below the site cold-soak sink (Mars -100 degC, Moon -170 degC)"
+ },
+ "checks": {
+  "C1": "exchanger heat balance module side equals habitat side within 1%",
+  "D1": "water must fail K51",
+  "D2": "ethylene glycol must fail K48 (toxic)"
+ }
+}

@@ -1,0 +1,1 @@
+Sheet-check records for Rev ET (E-366), method arm only (runbook v4). Results: question-ledger/projects/mars-to-table/evidence/E366/E-366_report.md. AI safety gate not yet passed; human review required (DR-25).

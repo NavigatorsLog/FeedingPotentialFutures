@@ -5558,6 +5558,89 @@
    },
    "carried_from": "2026-12-07-RevEG-E-321",
    "carried_on": "2026-12-10"
+  },
+  {
+   "qid": "Q-2820",
+   "answer": "No",
+   "basis": "Input validation and error handling are not tested.",
+   "evidence": [],
+   "facts": [],
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-271",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "The checkers and scripts have not been fed malformed input to see that they reject it cleanly; OI-271 and OI-298 plan this for the ledger checkers."
+    },
+    "to_yes": "Each checker and key script is run on a bad input (missing key, bad hash, wrong type, out-of-range value), and each fails with a named rule instead of crashing or passing.",
+    "next_step": {
+     "action": "Make a bad-input list for the ledger checker (missing file, bad hash, missing key in tp_runs.json, duplicate answer record, as OI-298 scope lists) and run it, recording each result as a pass or crash [CL].",
+     "who": "Claude (desk work)",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-271",
+      "why": "checker fault injection"
+     },
+     {
+      "id": "OI-298",
+      "why": "schema checks on event records"
+     },
+     {
+      "id": "OI-355",
+      "why": "input range checks in scripts"
+     },
+     {
+      "id": "OI-387",
+      "why": "software tests and tolerances"
+     },
+     {
+      "id": "E-245",
+      "why": "a checker that passed a planted fault"
+     },
+     {
+      "id": "Q-2785",
+      "why": "same open item: can the project detect"
+     }
+    ],
+    "recheck_when": "OI-271 or OI-298 reports bad-input results."
+   },
+   "release": "2026-12-10-RevET-E-366",
+   "answered_by": "Claude (answering)",
+   "date": "2026-12-07",
+   "evidence_hashes": {
+    "OI-271": "842cebd188063c02"
+   },
+   "fact_values": {},
+   "review_voided": {
+    "date": "2026-12-07",
+    "why": "answer or its pinned evidence changed after review",
+    "old_review": {
+     "reviewer": "Independent AI reviewer (blind, general-purpose agent)",
+     "verdict": "agree",
+     "reason": "Input validation and error handling are not tested; OI-271 fault injection fits.",
+     "date": "2026-12-01",
+     "packet": "P065",
+     "answer_hash": "4c5f8edeb782a49b"
+    }
+   },
+   "review": {
+    "reviewer": "Automated blind review, two models (opus + sonnet)",
+    "verdict": "agree",
+    "reason": "No systematic bad-input testing is recorded; OI-271 (checker fault injection) fits. Partial evidence exists: L2 type checks and L10 decoys in check_ledger, and E-245's planted value. | No holds: no bad-input testing recorded; OI-271 fault injection with missing files and bad hashes fits; E-245 shows the checker passed a planted fault.",
+    "date": "2026-12-07",
+    "packet": "P214",
+    "models": [
+     "opus",
+     "sonnet"
+    ],
+    "answer_hash": "95270d44b607dba1"
+   },
+   "carried_from": "2026-12-07-RevEG-E-321",
+   "carried_on": "2026-12-10"
   }
  ]
 }
