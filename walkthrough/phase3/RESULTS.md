@@ -31,3 +31,6 @@ No need has been promoted to an open item. The gate allows promotion need by nee
 
 ## Files
 Role-days WW-D-001 to 012; needs.json; handoffs.json; gate_verdicts.json; recall_verdicts.json; known_gaps_SEALED.json (sha256 d3b418eb...).
+
+## Correction (E-356, 2026-12-09)
+The gate reviewers for this run were not given the drawing sheets. A re-check with the drawings (regate_with_drawings.json) found some gaps counted here as "not covered" are partly or fully answered. Corrected counts and the struck open items are in stage24/RESULTS_v4.md. The figures above are left as first reported.

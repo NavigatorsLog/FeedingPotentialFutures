@@ -31,3 +31,6 @@ The writer knew from E-353 that upkeep and program decisions had been missed; th
 
 ## Not done
 The 18 new gaps stay in quarantine; with the method paused, promotion waits for Christopher.
+
+## Correction (E-356, 2026-12-09)
+The gate reviewers for this run were not given the drawing sheets. A re-check with the drawings (regate_with_drawings.json) found some gaps counted here as "not covered" are partly or fully answered. Corrected counts and the struck open items are in stage24/RESULTS_v4.md. The figures above are left as first reported.

@@ -42,3 +42,6 @@ Vacuum pump motor ratings and starting currents; a fault-current and protection 
 
 ## Disclosed limits
 The writer has read the record; the capability cards draw on general trade practice [CL]; the development map was built from the method's own past misses. The gate packet omitted drawing descriptions, which produced one false invention flag; future packets include them.
+
+## Correction (E-356, 2026-12-09)
+The gate reviewers for this run were not given the drawing sheets. A re-check with the drawings (regate_with_drawings.json) found some gaps counted here as "not covered" are partly or fully answered. Corrected counts and the struck open items are in stage24/RESULTS_v4.md. The figures above are left as first reported.
