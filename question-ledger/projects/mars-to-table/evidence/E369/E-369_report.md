@@ -49,3 +49,6 @@ My recommendation is option 1. It's the honest reading of what the results show,
 
 ## Also recorded
 E-131, E-139 and E-140 (adoption and partner studies) still read the earlier room length. They get an open item (OI-514).
+
+## Correction (E-370)
+E-369 swapped only the shared input files. E-143 also had two earlier-plan values typed into its own inputs: the crop area (320.4 m²) and the rail length (3.11 m). E-370 corrected both. No E-143 rule changed outcome, and the gantry mass is unchanged to the kg. This report's E-143 conclusions stand, now on the corrected inputs. Christopher chose option 1 (DR-117, 14:59).

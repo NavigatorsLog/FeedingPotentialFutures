@@ -1,0 +1,1092 @@
+{
+ "_about": "E-133: harvest_model.json, the single source for the robotic harvest drawings D-411 to D-414.\nEvery device: tag, name, function, ratings (with basis), power circuit, control, moving, safety functions, sequence states, sheets.\nValues from E-132 results, DR-46 sizing and DR-49 (variant L). [CL] marks Claude planning values. AI safety gate not passed (DR-25). E-142: each device carries an 'o2' record (route in enriched oxygen, exposed nonmetals, tests); see E142 preregistration. E-143: gantry and elevator masses from catalog parts; gantry rail position corrected.\nv4 (E-370): GHR-Gn travel_y_m on the DR-88 work area; gantry mass re-checked on 3.13 m rails. Nothing else changed.",
+ "variant": "L (DR-49, decided 2026-11-26)",
+ "typical": "Gn = G1 to G4; one cell per growth room",
+ "devices": [
+  {
+   "tag": "GHR-Gn",
+   "name": "Overhead gantry robot",
+   "function": "Carries trays between shelves and stations; holds tools for cutting, picking and uprooting",
+   "ratings": {
+    "travel_x_m": 6.45,
+    "travel_y_m": 2.73,
+    "stroke_z_m": 2.0,
+    "speed_xy_m_s": 0.5,
+    "speed_z_m_s": 0.3,
+    "payload_kg": 25,
+    "rail_height_m": 2.5,
+    "clear_under_bridge_m": 2.32,
+    "power_peak_kW": 1.5,
+    "power_avg_kW": [
+     0.3,
+     1.0
+    ],
+    "mass_kg": [
+     398,
+     531
+    ],
+    "rail_centre_m": 3.346,
+    "rail_width_m": 0.16,
+    "rail_to_liner_m": 0.05
+   },
+   "circuit": "E-HVGn-02",
+   "control": "CTL-HV-Gn",
+   "moving": true,
+   "safety": [
+    "SF-47",
+    "SF-48",
+    "SF-49",
+    "SF-52",
+    "SF-53",
+    "SF-54",
+    "SF-55"
+   ],
+   "states": [
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7"
+   ],
+   "sheets": [
+    "D-410",
+    "D-411",
+    "D-412",
+    "D-414"
+   ],
+   "basis": "E-132 parameters; payload = tray limit 20 kg + tool 5 kg [CL]; peak power [CL]; E-143: mass from Festo ELGT/ELGD catalog build-up; rails moved in to 3.346 m so the rail edge clears the liner by 50 mm; E-370 (bigger crop plan, DR-117): travel along the work area 2.73 m (DR-88 room length, E-369); mass re-checked with the 3.13 m rails, unchanged to the kg",
+   "o2": {
+    "route": "sealed and tested",
+    "motor": "brushless, sealed metal housing, drive in closed aluminium box",
+    "exposed": [
+     "ETFE cable jackets",
+     "steel cable carrier (no plastic chain)",
+     "PFPE grease in sealed bearings"
+    ],
+    "tests": [
+     "TP-01",
+     "TP-08",
+     "TP-10"
+    ]
+   }
+  },
+  {
+   "tag": "EOT-Gn",
+   "name": "Gantry tool set and changer",
+   "function": "Tray gripper with load cell WT-HV-Gn, knife, fruit picker, uprooting gripper; changed at a rack on the bridge",
+   "ratings": {
+    "tools": 4,
+    "tray_gripper_kg": 20,
+    "picker_s_per_fruit": 24,
+    "picker_success": [
+     0.18,
+     0.61
+    ]
+   },
+   "circuit": "E-HVGn-02",
+   "control": "CTL-HV-Gn",
+   "moving": true,
+   "safety": [
+    "SF-48",
+    "SF-52"
+   ],
+   "states": [
+    "S4"
+   ],
+   "sheets": [
+    "D-411",
+    "D-414"
+   ],
+   "basis": "SWEEPER (Arad 2020) for the picker; set [CL]",
+   "o2": {
+    "route": "sealed and tested",
+    "motor": "brushless, sealed metal housing",
+    "exposed": [
+     "silicone gripper pads",
+     "ETFE cable jackets"
+    ],
+    "tests": [
+     "TP-01",
+     "TP-10"
+    ]
+   }
+  },
+  {
+   "tag": "TEL-Gn",
+   "name": "Tray elevator (8 per room)",
+   "function": "Lowers upper-tier trays from the tier to a 0.90 m work shelf at the row end",
+   "ratings": {
+    "count": 8,
+    "payload_kg": 20,
+    "travel_m": 1.8,
+    "speed_m_s": 0.2,
+    "power_peak_kW": 0.15,
+    "mass_kg_each": [
+     30,
+     60
+    ],
+    "mass_kg": [
+     33.7,
+     41.7
+    ]
+   },
+   "circuit": "E-HVGn-03",
+   "control": "CTL-HV-Gn",
+   "moving": true,
+   "safety": [
+    "SF-50",
+    "SF-53",
+    "SF-54",
+    "SF-55"
+   ],
+   "states": [
+    "S2",
+    "S7"
+   ],
+   "sheets": [
+    "D-410",
+    "D-411",
+    "D-412",
+    "D-414"
+   ],
+   "basis": "DR-46 tier base 2.70 m; E-127 W3; speed and power [CL]; E-143: mass from a Festo ELGD-BS-80 class axis build-up",
+   "o2": {
+    "route": "sealed and tested",
+    "motor": "brushless, sealed metal housing",
+    "exposed": [
+     "steel lead screw with PFPE grease",
+     "ETFE cable jackets"
+    ],
+    "tests": [
+     "TP-01",
+     "TP-10"
+    ]
+   }
+  },
+  {
+   "tag": "TSD-Gn",
+   "name": "Tuber and pod drum",
+   "function": "Tumbles potatoes, sweet potatoes and peanuts free of roots and growing media",
+   "ratings": {
+    "radius_m": 0.3,
+    "length_m": 0.8,
+    "mesh_mm": 8,
+    "rpm_earth": 21.8,
+    "rpm_mars": 13.4,
+    "rpm_moon": 8.9,
+    "s_per_tray_earth": 300,
+    "s_per_tray_mars": 488,
+    "s_per_tray_moon": 738,
+    "motor_kW": [
+     0.2,
+     0.4
+    ],
+    "mass_kg": [
+     60,
+     100
+    ]
+   },
+   "circuit": "E-HVGn-04",
+   "control": "CTL-HV-Gn",
+   "moving": true,
+   "safety": [
+    "SF-51",
+    "SF-53",
+    "SF-54",
+    "SF-55"
+   ],
+   "states": [
+    "S4"
+   ],
+   "sheets": [
+    "D-410",
+    "D-411",
+    "D-412",
+    "D-413",
+    "D-414"
+   ],
+   "basis": "E-132 R9 (40% of critical speed); length and mesh [CL]",
+   "o2": {
+    "route": "sealed and tested",
+    "motor": "brushless gearmotor, sealed metal housing",
+    "exposed": [
+     "shaft seal",
+     "ETFE cable jacket"
+    ],
+    "tests": [
+     "TP-01",
+     "TP-10"
+    ]
+   }
+  },
+  {
+   "tag": "CUT-Gn",
+   "name": "Cutting and bagging table",
+   "function": "Wheat heads and straw, dry bean plants; the gantry holds the knife",
+   "ratings": {
+    "size_m": "1.0 x 0.6"
+   },
+   "circuit": "none",
+   "control": "manual and GHR-Gn",
+   "moving": false,
+   "safety": [],
+   "states": [
+    "S4"
+   ],
+   "sheets": [
+    "D-410",
+    "D-411"
+   ],
+   "basis": "E-132 footprint",
+   "o2": {
+    "route": "metal only",
+    "exposed": [
+     "stainless table"
+    ],
+    "tests": []
+   }
+  },
+  {
+   "tag": "PCK-Gn",
+   "name": "Fruit picking stand",
+   "function": "Turns a pepper tray in front of the picker camera",
+   "ratings": {
+    "size_m": "0.6 x 0.6",
+    "turntable_kW": 0.05
+   },
+   "circuit": "E-HVGn-05",
+   "control": "CTL-HV-Gn",
+   "moving": true,
+   "safety": [
+    "SF-48",
+    "SF-53",
+    "SF-54"
+   ],
+   "states": [
+    "S4"
+   ],
+   "sheets": [
+    "D-410",
+    "D-411",
+    "D-412"
+   ],
+   "basis": "E-132 footprint; turntable [CL]",
+   "o2": {
+    "route": "sealed and tested",
+    "motor": "brushless, sealed metal housing",
+    "exposed": [
+     "ETFE cable jacket"
+    ],
+    "tests": [
+     "TP-01",
+     "TP-10"
+    ]
+   }
+  },
+  {
+   "tag": "WSH-Gn",
+   "name": "Tray wash",
+   "function": "Rinses each empty tray before reseeding",
+   "ratings": {
+    "size_m": "0.7 x 0.7",
+    "water_L_per_tray": 5,
+    "pump_kW": 0.1
+   },
+   "circuit": "E-HVGn-05",
+   "control": "CTL-HV-Gn",
+   "moving": false,
+   "safety": [
+    "SF-53"
+   ],
+   "states": [
+    "S5"
+   ],
+   "sheets": [
+    "D-410",
+    "D-411",
+    "D-412",
+    "D-414"
+   ],
+   "basis": "water per tray and pump [CL]",
+   "o2": {
+    "route": "sealed and tested",
+    "motor": "brushless canned pump, no shaft seal",
+    "exposed": [
+     "ETFE cable jacket"
+    ],
+    "tests": [
+     "TP-01"
+    ]
+   }
+  },
+  {
+   "tag": "RSD-Gn",
+   "name": "Reseed and transplant station",
+   "function": "Places seed or nursery plugs in the clean tray",
+   "ratings": {
+    "size_m": "0.7 x 0.7",
+    "power_kW": 0.05
+   },
+   "circuit": "E-HVGn-05",
+   "control": "CTL-HV-Gn",
+   "moving": false,
+   "safety": [
+    "SF-53"
+   ],
+   "states": [
+    "S6"
+   ],
+   "sheets": [
+    "D-410",
+    "D-411",
+    "D-412"
+   ],
+   "basis": "[CL]",
+   "o2": {
+    "route": "sealed and tested",
+    "motor": "brushless, sealed metal housing",
+    "exposed": [
+     "ETFE cable jacket"
+    ],
+    "tests": [
+     "TP-01"
+    ]
+   }
+  },
+  {
+   "tag": "BIN-Gn",
+   "name": "Produce bins",
+   "function": "Harvest leaves the room in bins to the commons galley and mill",
+   "ratings": {
+    "size_m": "0.6 x 0.65"
+   },
+   "circuit": "none",
+   "control": "manual",
+   "moving": false,
+   "safety": [],
+   "states": [
+    "S4"
+   ],
+   "sheets": [
+    "D-410",
+    "D-411"
+   ],
+   "basis": "E-132",
+   "o2": {
+    "route": "metal only",
+    "exposed": [
+     "stainless bins"
+    ],
+    "tests": []
+   }
+  },
+  {
+   "tag": "BIN-R-Gn",
+   "name": "Residue bin",
+   "function": "Roots, straw and media to the commons bioreactor (D-500)",
+   "ratings": {
+    "size_m": "0.5 x 0.55"
+   },
+   "circuit": "none",
+   "control": "manual",
+   "moving": false,
+   "safety": [],
+   "states": [
+    "S4"
+   ],
+   "sheets": [
+    "D-410",
+    "D-411"
+   ],
+   "basis": "E-132",
+   "o2": {
+    "route": "metal only",
+    "exposed": [
+     "closed stainless bin"
+    ],
+    "tests": []
+   }
+  },
+  {
+   "tag": "BNC-Gn",
+   "name": "Crew bench (hand mode)",
+   "function": "Every station's job can be done here by hand; the fallback for any robot fault",
+   "ratings": {
+    "size_m": "0.6 x 1.15"
+   },
+   "circuit": "none",
+   "control": "manual",
+   "moving": false,
+   "safety": [],
+   "states": [
+    "S8"
+   ],
+   "sheets": [
+    "D-410",
+    "D-411",
+    "D-413"
+   ],
+   "basis": "E-132",
+   "o2": {
+    "route": "metal only",
+    "exposed": [
+     "stainless bench"
+    ],
+    "tests": []
+   }
+  },
+  {
+   "tag": "HS-Gn",
+   "name": "Handoff shelves (4)",
+   "function": "Crew set lower-rack trays here for the gantry (variant L)",
+   "ratings": {
+    "count": 4,
+    "height_m": 0.9
+   },
+   "circuit": "none",
+   "control": "manual",
+   "moving": false,
+   "safety": [],
+   "states": [
+    "S2",
+    "S7"
+   ],
+   "sheets": [
+    "D-410",
+    "D-411"
+   ],
+   "basis": "DR-49",
+   "o2": {
+    "route": "metal only",
+    "exposed": [
+     "stainless shelves"
+    ],
+    "tests": []
+   }
+  },
+  {
+   "tag": "TRY-Gn",
+   "name": "Growing tray",
+   "function": "Standard tray for every crop; tag and weight read at each handoff",
+   "ratings": {
+    "size_m": "0.55 x 0.60",
+    "area_m2": 0.33,
+    "max_loaded_kg": 20
+   },
+   "circuit": "none",
+   "control": "tag reader on EOT-Gn",
+   "moving": false,
+   "safety": [],
+   "states": [
+    "S2",
+    "S3",
+    "S7"
+   ],
+   "sheets": [
+    "D-411",
+    "D-414"
+   ],
+   "basis": "BPC 0.31 m2 precedent; limit [CL]",
+   "o2": {
+    "route": "metal only",
+    "exposed": [
+     "metal tray; tag in metal holder"
+    ],
+    "tests": []
+   }
+  },
+  {
+   "tag": "CTL-HV-Gn",
+   "name": "Harvest cell controller",
+   "function": "Runs the harvest sequence; takes the schedule from CTL-Gn; runs as cFS applications (E-131)",
+   "ratings": {
+    "power_kW": 0.1
+   },
+   "circuit": "E-HVGn-06",
+   "control": "CTL-Gn",
+   "moving": false,
+   "safety": [
+    "SF-55"
+   ],
+   "states": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8"
+   ],
+   "sheets": [
+    "D-411",
+    "D-412",
+    "D-413"
+   ],
+   "basis": "E-131 software interface",
+   "o2": {
+    "route": "sealed",
+    "exposed": [
+     "closed aluminium box"
+    ],
+    "tests": [
+     "TP-08"
+    ]
+   }
+  },
+  {
+   "tag": "SR-HV-Gn",
+   "name": "Safety relay (hardwired)",
+   "function": "Opens K-STO-HV-Gn on any stop input; no software in the path",
+   "ratings": {
+    "category": "hardwired, two channels [CL]"
+   },
+   "circuit": "E-HVGn-06",
+   "control": "hardwired",
+   "moving": false,
+   "safety": [
+    "SF-47",
+    "SF-49",
+    "SF-50",
+    "SF-51",
+    "SF-52",
+    "SF-53",
+    "SF-54"
+   ],
+   "states": [],
+   "sheets": [
+    "D-411",
+    "D-412",
+    "D-413"
+   ],
+   "basis": "[CL]",
+   "o2": {
+    "route": "sealed",
+    "contacts": "hermetically sealed relays",
+    "exposed": [
+     "closed aluminium box"
+    ],
+    "tests": [
+     "TP-08"
+    ]
+   }
+  },
+  {
+   "tag": "K-STO-HV-Gn",
+   "name": "Safe torque off contactor",
+   "function": "Removes drive torque from GHR-Gn, TEL-Gn and TSD-Gn; brakes hold",
+   "ratings": {},
+   "circuit": "E-HVGn-01",
+   "control": "SR-HV-Gn",
+   "moving": false,
+   "safety": [
+    "SF-47",
+    "SF-49",
+    "SF-50",
+    "SF-51",
+    "SF-52",
+    "SF-53",
+    "SF-54"
+   ],
+   "states": [],
+   "sheets": [
+    "D-411",
+    "D-412",
+    "D-413"
+   ],
+   "basis": "[CL]",
+   "o2": {
+    "route": "sealed",
+    "contacts": "hermetically sealed dc contactor; torque off done in the drives (solid state)",
+    "exposed": [
+     "closed aluminium box"
+    ],
+    "tests": [
+     "TP-08"
+    ]
+   }
+  },
+  {
+   "tag": "LC-HV-Gn",
+   "name": "Light curtains at the 6 corridor mouths",
+   "function": "Detect crew entering the work area",
+   "ratings": {
+    "count": 6
+   },
+   "circuit": "E-HVGn-06",
+   "control": "SR-HV-Gn",
+   "moving": false,
+   "safety": [
+    "SF-47"
+   ],
+   "states": [],
+   "sheets": [
+    "D-411",
+    "D-412",
+    "D-413"
+   ],
+   "basis": "[CL]",
+   "o2": {
+    "route": "sealed and tested",
+    "exposed": [
+     "metal housing, glass window",
+     "ETFE cable jacket"
+    ],
+    "tests": [
+     "TP-01"
+    ]
+   }
+  },
+  {
+   "tag": "ZS-HV-Gn",
+   "name": "Floor area scanners (2)",
+   "function": "Map crew positions in the work area so the vertical axis enters only empty zones",
+   "ratings": {
+    "count": 2
+   },
+   "circuit": "E-HVGn-06",
+   "control": "SR-HV-Gn",
+   "moving": false,
+   "safety": [
+    "SF-47",
+    "SF-48"
+   ],
+   "states": [],
+   "sheets": [
+    "D-411",
+    "D-412",
+    "D-413"
+   ],
+   "basis": "[CL]",
+   "o2": {
+    "route": "sealed and tested",
+    "exposed": [
+     "metal housing, glass window",
+     "ETFE cable jacket"
+    ],
+    "tests": [
+     "TP-01"
+    ]
+   }
+  },
+  {
+   "tag": "ES-HV-Gn",
+   "name": "Emergency stops (4)",
+   "function": "Hand stop at each side of the work area",
+   "ratings": {
+    "count": 4
+   },
+   "circuit": "E-HVGn-06",
+   "control": "SR-HV-Gn",
+   "moving": false,
+   "safety": [
+    "SF-49"
+   ],
+   "states": [],
+   "sheets": [
+    "D-411",
+    "D-412",
+    "D-413"
+   ],
+   "basis": "[CL]",
+   "o2": {
+    "route": "sealed and tested",
+    "contacts": "sealed contact blocks",
+    "exposed": [
+     "metal head"
+    ],
+    "tests": [
+     "TP-01"
+    ]
+   }
+  },
+  {
+   "tag": "ZSG-HV-Gn",
+   "name": "Drum guard switch",
+   "function": "Stops the drum when its lid opens",
+   "ratings": {},
+   "circuit": "E-HVGn-06",
+   "control": "SR-HV-Gn",
+   "moving": false,
+   "safety": [
+    "SF-51"
+   ],
+   "states": [],
+   "sheets": [
+    "D-411",
+    "D-412",
+    "D-413"
+   ],
+   "basis": "[CL]",
+   "o2": {
+    "route": "sealed",
+    "contacts": "non-contact (inductive) safety sensor",
+    "exposed": [
+     "metal body"
+    ],
+    "tests": []
+   }
+  },
+  {
+   "tag": "ZSE-HV-Gn",
+   "name": "Elevator gate and overtravel switches",
+   "function": "Stop an elevator if its gate is open or it overruns",
+   "ratings": {
+    "count": 8
+   },
+   "circuit": "E-HVGn-06",
+   "control": "SR-HV-Gn",
+   "moving": false,
+   "safety": [
+    "SF-50"
+   ],
+   "states": [],
+   "sheets": [
+    "D-411",
+    "D-412",
+    "D-413"
+   ],
+   "basis": "[CL]",
+   "o2": {
+    "route": "sealed",
+    "contacts": "non-contact (inductive) safety sensors",
+    "exposed": [
+     "metal bodies"
+    ],
+    "tests": []
+   }
+  },
+  {
+   "tag": "WT-HV-Gn",
+   "name": "Tray load cell",
+   "function": "Weighs every tray at pick-up; over 20 kg is refused to hand mode",
+   "ratings": {
+    "limit_kg": 20
+   },
+   "circuit": "E-HVGn-06",
+   "control": "CTL-HV-Gn",
+   "moving": false,
+   "safety": [
+    "SF-52"
+   ],
+   "states": [
+    "S3"
+   ],
+   "sheets": [
+    "D-411",
+    "D-412",
+    "D-413"
+   ],
+   "basis": "[CL]",
+   "o2": {
+    "route": "sealed",
+    "exposed": [
+     "stainless load cell"
+    ],
+    "tests": []
+   }
+  },
+  {
+   "tag": "VC-HV-Gn",
+   "name": "Tool camera",
+   "function": "Finds fruit, tray tags and tray position",
+   "ratings": {},
+   "circuit": "E-HVGn-06",
+   "control": "CTL-HV-Gn",
+   "moving": false,
+   "safety": [
+    "SF-48"
+   ],
+   "states": [
+    "S3",
+    "S4"
+   ],
+   "sheets": [
+    "D-411",
+    "D-412"
+   ],
+   "basis": "[CL]",
+   "o2": {
+    "route": "sealed and tested",
+    "exposed": [
+     "metal housing, glass window",
+     "ETFE cable jacket"
+    ],
+    "tests": [
+     "TP-01"
+    ]
+   }
+  }
+ ],
+ "circuits": [
+  {
+   "id": "E-HVGn-01",
+   "from": "PNL-Gn normal section, breaker CB-PNL-Gn-HV",
+   "to": "PNL-HV-Gn harvest cell panel (120 V dc)",
+   "peak_kW": 2.5
+  },
+  {
+   "id": "E-HVGn-02",
+   "from": "PNL-HV-Gn",
+   "to": "GHR-Gn drives and EOT-Gn, through K-STO-HV-Gn",
+   "peak_kW": 1.5
+  },
+  {
+   "id": "E-HVGn-03",
+   "from": "PNL-HV-Gn",
+   "to": "TEL-Gn (8), one runs at a time, through K-STO-HV-Gn",
+   "peak_kW": 0.15
+  },
+  {
+   "id": "E-HVGn-04",
+   "from": "PNL-HV-Gn",
+   "to": "TSD-Gn drum, through K-STO-HV-Gn",
+   "peak_kW": 0.4
+  },
+  {
+   "id": "E-HVGn-05",
+   "from": "PNL-HV-Gn",
+   "to": "PCK-Gn, WSH-Gn, RSD-Gn",
+   "peak_kW": 0.2
+  },
+  {
+   "id": "E-HVGn-06",
+   "from": "PNL-Gn essential sections A and B (diode OR)",
+   "to": "CTL-HV-Gn, SR-HV-Gn, sensors and stops",
+   "peak_kW": 0.25
+  }
+ ],
+ "safety": [
+  {
+   "id": "SF-47",
+   "cause": "Crew enter the work area (LC-HV-Gn) or are seen in a zone (ZS-HV-Gn)",
+   "effect": "Vertical axis held up in occupied zones; gantry speed limited to 0.25 m/s; full stop if a zone under the tool is entered",
+   "devices": [
+    "GHR-Gn"
+   ],
+   "class": "hardwired (SR-HV-Gn)"
+  },
+  {
+   "id": "SF-48",
+   "cause": "Tool working close to a person (ZS-HV-Gn, VC-HV-Gn)",
+   "effect": "Picker and knife stop; turntable stops",
+   "devices": [
+    "EOT-Gn",
+    "PCK-Gn",
+    "GHR-Gn"
+   ],
+   "class": "controller plus hardwired stop"
+  },
+  {
+   "id": "SF-49",
+   "cause": "Emergency stop pressed (ES-HV-Gn)",
+   "effect": "K-STO-HV-Gn opens: all drives lose torque, brakes hold",
+   "devices": [
+    "GHR-Gn",
+    "TEL-Gn",
+    "TSD-Gn"
+   ],
+   "class": "hardwired"
+  },
+  {
+   "id": "SF-50",
+   "cause": "Elevator gate open or overtravel (ZSE-HV-Gn)",
+   "effect": "That elevator stops and holds",
+   "devices": [
+    "TEL-Gn"
+   ],
+   "class": "hardwired"
+  },
+  {
+   "id": "SF-51",
+   "cause": "Drum lid opened (ZSG-HV-Gn)",
+   "effect": "Drum stops within one turn; lid lock until stopped",
+   "devices": [
+    "TSD-Gn"
+   ],
+   "class": "hardwired"
+  },
+  {
+   "id": "SF-52",
+   "cause": "Tray over 20 kg or grip lost (WT-HV-Gn)",
+   "effect": "Tray set down on the nearest shelf; task passed to hand mode",
+   "devices": [
+    "GHR-Gn",
+    "EOT-Gn"
+   ],
+   "class": "controller"
+  },
+  {
+   "id": "SF-53",
+   "cause": "SIS-01 trip in the module: fire, decompression, solar storm (D-600)",
+   "effect": "K-STO-HV-Gn opens; gantry brakes hold; cell stays off until reset",
+   "devices": [
+    "GHR-Gn",
+    "TEL-Gn",
+    "TSD-Gn",
+    "PCK-Gn",
+    "WSH-Gn",
+    "RSD-Gn"
+   ],
+   "class": "hardwired from SIS-01"
+  },
+  {
+   "id": "SF-54",
+   "cause": "Loss of power on E-HVGn-01",
+   "effect": "Brakes hold every axis (fail safe); controller on the essential bus logs position",
+   "devices": [
+    "GHR-Gn",
+    "TEL-Gn",
+    "TSD-Gn",
+    "PCK-Gn"
+   ],
+   "class": "passive (spring brakes)"
+  },
+  {
+   "id": "SF-55",
+   "cause": "Controller fault or watchdog timeout (CTL-HV-Gn)",
+   "effect": "Safe stop; alarm to ANN-01; cell to hand mode",
+   "devices": [
+    "GHR-Gn",
+    "TEL-Gn",
+    "TSD-Gn",
+    "CTL-HV-Gn"
+   ],
+   "class": "watchdog to SR-HV-Gn"
+  }
+ ],
+ "sequence": [
+  {
+   "id": "S0",
+   "name": "Idle",
+   "do": "Gantry parked over BNC-Gn end, axes braked",
+   "next": [
+    "S1"
+   ],
+   "fault": "S8"
+  },
+  {
+   "id": "S1",
+   "name": "Request",
+   "do": "CTL-Gn harvest schedule names a tray (crop, rack, level, tag)",
+   "next": [
+    "S2"
+   ],
+   "fault": "S8"
+  },
+  {
+   "id": "S2",
+   "name": "Bring down",
+   "do": "Tier tray: TEL-Gn lowers it to 0.90 m. Lower tray: crew set it on HS-Gn (about 2 min)",
+   "next": [
+    "S3"
+   ],
+   "fault": "S8"
+  },
+  {
+   "id": "S3",
+   "name": "Pick up",
+   "do": "GHR-Gn reads the tag (VC-HV-Gn), weighs the tray (WT-HV-Gn), lifts it",
+   "next": [
+    "S4"
+   ],
+   "fault": "S8"
+  },
+  {
+   "id": "S4",
+   "name": "Harvest",
+   "do": "Crop route: drum TSD-Gn, cutting table CUT-Gn, or picking stand PCK-Gn; produce to BIN-Gn, residue to BIN-R-Gn",
+   "next": [
+    "S5"
+   ],
+   "fault": "S8"
+  },
+  {
+   "id": "S5",
+   "name": "Wash",
+   "do": "Tray rinsed at WSH-Gn",
+   "next": [
+    "S6"
+   ],
+   "fault": "S8"
+  },
+  {
+   "id": "S6",
+   "name": "Reseed",
+   "do": "Seed or plugs placed at RSD-Gn; new tag date written",
+   "next": [
+    "S7"
+   ],
+   "fault": "S8"
+  },
+  {
+   "id": "S7",
+   "name": "Return",
+   "do": "GHR-Gn sets the tray on its elevator or shelf; TEL-Gn raises tier trays; crew return lower trays",
+   "next": [
+    "S0"
+   ],
+   "fault": "S8"
+  },
+  {
+   "id": "S8",
+   "name": "Hand mode",
+   "do": "Robot safe-stopped; crew finish the task at BNC-Gn; reset by crew after the cause is cleared",
+   "next": [
+    "S0"
+   ],
+   "fault": "S8"
+  }
+ ],
+ "routes": [
+  {
+   "crop": "white_potato",
+   "station": "TSD-Gn",
+   "action": "drum",
+   "growth_days": 132
+  },
+  {
+   "crop": "sweet_potato",
+   "station": "TSD-Gn",
+   "action": "drum",
+   "growth_days": 85
+  },
+  {
+   "crop": "peanut",
+   "station": "TSD-Gn",
+   "action": "drum",
+   "growth_days": 104
+  },
+  {
+   "crop": "wheat",
+   "station": "CUT-Gn",
+   "action": "cut heads, bag straw",
+   "growth_days": 90
+  },
+  {
+   "crop": "dry_bean",
+   "station": "CUT-Gn",
+   "action": "cut and strip pods",
+   "growth_days": 85
+  },
+  {
+   "crop": "lettuce",
+   "station": "CUT-Gn",
+   "action": "cut whole heads",
+   "growth_days": 28
+  },
+  {
+   "crop": "kale",
+   "station": "CUT-Gn",
+   "action": "cut leaves",
+   "growth_days": 85
+  },
+  {
+   "crop": "pepper",
+   "station": "PCK-Gn",
+   "action": "pick ripe fruit",
+   "growth_days": 85
+  }
+ ]
+}
