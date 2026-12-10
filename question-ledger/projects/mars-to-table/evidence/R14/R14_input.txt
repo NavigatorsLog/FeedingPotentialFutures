@@ -1,0 +1,404 @@
+I found the newly uploaded `Mars_to_Table_Drawing_Package_Inc2_RevEQ.pdf` (Rev EQ, uploaded December 10). I’ll treat that as the package under review—not the earlier Rev EA or Rev DY files.
+
+I’ll focus on the drawings themselves: engineering consistency, dimensions and interfaces, calculations reflected in the sheets, system integration, safety provisions, drawing coordination, and whether the package communicates a coherent design. I won’t spend the review simply repeating that it is a preliminary desk design.
+
+# **Technical review — Rev EQ drawing package**
+
+**Package reviewed:** `Mars_to_Table_Drawing_Package_Inc2_RevEQ.pdf`, 53 sheets, drawing dates December 9, 2026.
+
+## **Overall assessment**
+
+This is a substantial improvement in engineering-document structure. It is no longer just a collection of concept sketches: it has a drawing register, consistent equipment tags, process and electrical schematics, equipment schedules, safety functions, hold registers, revision history, and explicit links to underlying research and calculation references.
+
+My main concern is not that the package lacks engineering detail. It is that **the design has evolved faster than some of its supporting drawings and schedules have been brought into alignment**. The package itself acknowledges several of these gaps. That transparency is good, but it also means the current revision should not be treated as one fully coordinated engineering baseline.
+
+I found several issues worth addressing before spending more effort on adding detail or visual polish.
+
+## **1. Highest-priority findings**
+
+| Priority    | Finding                                                                    | Why it matters                                                                             |
+| ----------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Critical    | Oxygen production figures do not reconcile across sheets                   | Affects atmosphere balance, habitat interface, and fire-risk assumptions                   |
+| High        | Bigger crop plan has not propagated through all water and thermal drawings | Equipment sizing, storage, flow rates, and heat rejection may be undersized                |
+| High        | Electrical layout and mass records use mixed design bases                  | Physical fit, fire separation, and integrated mass estimates need revalidation             |
+| High        | Egress depends on unresolved connector and hatch interfaces                | Some evacuation claims remain conditional on geometry not yet closed                       |
+| High        | Pressure-vessel design and proof requirements remain open                  | Shell, hatch, relief, and penetration design cannot yet be treated as closed               |
+| Medium–High | Several equipment selections and qualification items remain unresolved     | The drawings describe functions more completely than they establish implementable hardware |
+
+These are not all hidden defects. Several are explicitly recorded as holds. The important distinction is between a known, controlled design limitation and an inconsistency that could propagate into another calculation or drawing.
+
+## **2. Cross-sheet engineering coordination**
+
+### **A. Oxygen balance — a genuine numerical discrepancy**
+
+The package gives the following values:
+
+- D-100 reports total crop oxygen production of **15.56 kg/day**.
+- D-310's module schedule also reports **15.56 kg/day**.
+- D-310's explanatory note instead says **14.76 kg/day**.
+- The same note states crew use of **13.4 kg/day**, producing a surplus of 1.36 kg/day.
+- Elsewhere, the stated hourly surplus is approximately **0.036 kg/hour**, equivalent to 0.864 kg/day.
+
+Those figures cannot all describe the same operating basis.
+
+For example:
+
+\\[ 15.56-13.4=2.16\text{ kg/day} \\]
+
+Whereas:
+
+\\[ 14.76-13.4=1.36\text{ kg/day} \\]
+
+And:
+
+\\[ 0.036\times24=0.864\text{ kg/day} \\]
+
+This is more than a rounding issue. It affects the oxygen-removal interface, the atmosphere control strategy, and the amount of oxygen that may accumulate during particular lighting conditions.
+
+**Recommended correction:** establish one authoritative oxygen balance with separate values for:
+
+1. Gross crop oxygen production.
+2. Crew oxygen consumption.
+3. Oxygen consumed by residue processing.
+4. Net oxygen surplus or deficit.
+5. Hourly production and consumption by lighting state.
+6. Habitat supply or removal requirement under each operating scenario.
+
+Then generate the relevant values on D-100, D-310, the interface schedules, and the safety documentation from that same balance. The 0.036 kg/hour figure should not remain in circulation unless its operating period and calculation basis are explicitly identified.
+
+### **B. Water system — the larger crop plan is not fully propagated**
+
+The drawing package identifies a larger crop plan with approximately **2,512 kg/day of transpired water**. However, D-301's water balance and make-up schedule still use the earlier **2,337 kg/day** basis.
+
+The difference is:
+
+\\[ 2,512-2,337=175\text{ kg/day} \\]
+
+D-005 explicitly identifies the water drawings and associated equipment schedules as needing re-sizing under HOLD 154. This is therefore a known coordination gap, not something I would silently treat as a mistake in the underlying model.
+
+The effect is potentially significant:
+
+- Condensate recovery equipment duty.
+- Condensate tank capacity and reserve.
+- Pump and filter flow rates.
+- Make-up water demand.
+- Nutrient dosing.
+- Drain-down and freeze protection.
+- Water processor interface requirements.
+
+The existing D-301 schedule gives 168.7 kg/day make-up at 98% recovery and 355.7 kg/day at 90% recovery. Those figures should be regenerated using the new crop-plan water balance, not simply carried forward.
+
+**Recommended correction:** close the water balance first, then re-size the water and condensate equipment, then re-check the physical tank and pump arrangement. Do not update only the headline flow figures.
+
+### **C. Thermal system — the design load and heat rejection basis need reconciliation**
+
+D-310 gives module heat loads of **283.4 kW average** and **329.4 kW peak**. D-100 also describes a habitat thermal interface requirement of **314.4 kW peak** under the staggered lighting schedule.
+
+The package explains that the radiator estimate was based on an earlier peak load and has not yet been fully rescaled. D-005 also records the coolant-loop re-sizing as an open item.
+
+That matters because the heat rejection system is not an independent accessory. It is coupled to:
+
+- LED operation and lighting schedules.
+- Room air conditioning and dehumidification.
+- Coolant flow and temperature.
+- Habitat thermal-loop capacity.
+- Emergency heat rejection.
+- Power loss and survival operation.
+
+The design needs one reconciled thermal load table showing the heat source, operating state, duty, temperature level, and destination for every major load.
+
+I would also distinguish **heat generated**, **heat transferred to coolant**, **heat rejected to the environment**, and **heat retained or transferred through ventilation and structure**. Treating these as interchangeable can conceal a capacity shortfall.
+
+### **D. Electrical system — substantial progress, but mixed baselines remain**
+
+The electrical package is one of the more developed parts of Rev EQ.
+
+D-205 now includes feeder currents, breaker sizes, conductor quantities, voltage drops, cable masses, panel converters, and the updated main-bus load. The use of two essential buses, separate module feeds, and a fire-zone layout is a useful engineering direction.
+
+However, D-205 itself says the electrical line sizing is on the bigger crop plan while heat-rejection losses and other equivalent-system-mass lines remain on the earlier plan. D-206 also describes its layout comparison as based on the earlier crop plan.
+
+This creates a coordination problem:
+
+- The electrical load schedule may describe a newer configuration.
+- The cabinet layout and cable routes may describe an older configuration.
+- The thermal burden and associated mass may not yet reflect the new electrical system.
+- Protection settings and load-shed behavior need checking against the current operating loads.
+
+D-205 reports a 357.0 kW main-bus peak and a worst path voltage drop of 1.83%. Those are useful design outputs, but the package should show a single revision-controlled calculation chain from load schedule through feeder sizing, breaker selection, voltage drop, protection coordination, converter losses, and thermal rejection.
+
+**Recommended correction:** create a formal electrical design-basis table with a configuration ID and calculation revision. Make D-200, D-205, D-206, D-207, and the thermal schedules reference it. Re-run the cabinet and fire-zone fit checks after the equipment masses and dimensions are updated.
+
+Mars_to_Table_Drawing_Package_Inc2_RevEQ.pdf
+
+## **3. Pressure vessels, structure, and physical arrangement**
+
+D-400 is important because it connects the process design to the physical system.
+
+It identifies:
+
+- Four growth vessels and one commons vessel.
+- A 7.70 m external vessel diameter.
+- A 17.52 m overall growth-vessel length.
+- Approximately 3,903 m³ of total vessel pressurized volume.
+- A 26.1 m spine divided into three bays.
+- An upper rack tier and underfloor equipment space.
+- Pressure-tight hatches and module isolation provisions.
+
+The drawing is useful because it makes the geometry and equipment relationships easier to understand.
+
+However, several structural and pressure-boundary questions remain open:
+
+- HOLD 60: rack anchoring, ring frames, and floor structure.
+- HOLD 61: vessel gap, external access, and penetrations.
+- HOLD 63: shell insulation type and thickness.
+- HOLD 64: second connector route, length, and structure.
+- HOLD 65: vessel design-pressure margin, proof pressure, and relief.
+- HOLD 162: hatch clear openings.
+- HOLD 163: first habitat connector.
+
+The pressure basis is identified as 66.2 kPa absolute, with relief valves shown at 73.0 kPa. But the actual vessel design-pressure margin and proof-test basis are still held open. That is an important distinction: showing relief hardware is not the same as completing pressure-vessel design.
+
+**My recommendation:** make the pressure boundary a separately controlled design package. It should include shell calculations, head geometry, stiffener and ring-frame loads, buckling, joint details, penetration reinforcement, hatch loads, pressure-cycle assumptions, proof-test criteria, and relief-device sizing. The current general arrangement is a useful starting point, but it cannot substitute for those calculations.
+
+A second issue is the bolted-half transportation strategy. The package identifies the need to transport long vessels as halves, but the joint needs its own engineering definition: bolt pattern, flange stiffness, sealing method, preload, assembly tolerance, leak testing, inspection access, and the structural behavior of the completed joint. This is a major interface, not merely a packaging detail.
+
+Mars_to_Table_Drawing_Package_Inc2_RevEQ.pdf
+
+## **4. Safety architecture and egress**
+
+There is meaningful engineering thought in the safety drawings.
+
+Examples include:
+
+- Separate essential buses.
+- Independent module-level safety functions.
+- Hardwired trips rather than relying exclusively on normal control software.
+- Pressure-tight isolation dampers.
+- Independent oxygen and carbon-dioxide monitoring.
+- Emergency heat provisions.
+- Separated process off-gas handling.
+- Defined robot safe-stop behavior.
+- Egress routes and escape equipment.
+
+D-207's protection and fault-current schedule is particularly useful because it attempts to address breaker duties and relay coordination rather than merely drawing protective devices.
+
+The main issue is that some of the safety case depends on interfaces that remain unresolved.
+
+### **Egress dependencies**
+
+D-700's route calculations depend on the second connector, whose route and structure remain open under HOLD 64. D-400 also carries HOLD 163 for the first habitat connector.
+
+The package reports a conservative longest route of 24 minutes in one fire scenario, while other notes describe route targets and limits. These values should be reconciled into one controlled egress criteria table. The table should identify the actual route, the blocked segment, the crew starting location, the equipment carried, the assumed walking speed, hatch-opening time, and the environmental conditions.
+
+A route that depends on a connector that has not been geometrically and structurally defined is a conditional route, not a demonstrated escape path.
+
+### **Pressure-loss and hatch behavior**
+
+D-400 describes an equalization valve and a pressure-seated hatch arrangement. It also discusses a 100 mm design hole and an estimated time for a spine segment to reach a crew oxygen limit.
+
+This is a good example of thinking beyond normal operation. But the design needs a more complete transient analysis showing:
+
+- The initial pressure and gas composition.
+- The leak area and location.
+- The pressure and oxygen decay in each connected volume.
+- The effect of open and closed hatches.
+- The effect of active ventilation and isolation.
+- The time available for detection, decision, and escape.
+
+The result should be checked against the actual hatch and duct arrangement, not only a simplified volume calculation.
+
+### **Safety function independence**
+
+The use of independent channels is promising, but the drawings should make common-cause failures more explicit. For example, two sensors are not truly independent if they share the same power source, sampling point, environmental exposure, wiring route, or calibration failure mechanism.
+
+For each major safety function, I would want a concise independence record showing the sensor, power supply, logic, final element, failure position, bypass provisions, proof-test interval, and common-cause assumptions.
+
+Mars_to_Table_Drawing_Package_Inc2_RevEQ.pdf
+
+## **5. Process systems and equipment integration**
+
+### **Water, nutrient, and condensate — D-300 to D-302**
+
+The process architecture is sensible in several respects. Local room water circulation, condensate recovery, nutrient dosing, reserve storage, and freeze-protection provisions are separated into identifiable functions.
+
+The drawings also recognize some difficult operating conditions, particularly loss of power and freezing. The use of passive freeze-protection valves and defined drain paths is a good direction.
+
+The main weakness is that the schedules are not yet fully synchronized with the larger crop plan. The remaining work is not just changing pump sizes: it needs a complete check of tank working volumes, overflow elevations, air gaps, line velocities, orifices, pump operating points, filter loading, and the behavior of the system during drain-down.
+
+I would also require a water inventory for each operating mode: normal operation, reduced crop lighting, one module isolated, condensate recovery degraded, and total power loss.
+
+### **Atmosphere and thermal systems — D-310 to D-340**
+
+These sheets are among the more interesting parts of the package because they show how the crop environment, crew environment, cooling, ventilation, oxygen supply, and emergency heating interact.
+
+Particularly useful features include:
+
+- Separate normal control and hardwired safety functions.
+- Two fan and coolant paths.
+- Defined oxygen and carbon-dioxide monitoring.
+- Pressure-tight isolation at module boundaries.
+- A power-free heating concept.
+- Separate handling of oxygen and methane for emergency heating.
+
+The power-free heater is a particularly consequential design choice. D-340 describes a sealed combustion box outside the pressure shell, with a closed heat-transfer loop into the growth module. That is a coherent functional arrangement, but it creates a demanding qualification problem involving oxygen compatibility, combustion stability, flame failure, gas storage, leak detection, thermal transfer, and gravity-dependent circulation.
+
+HOLD 56 and HOLD 57 correctly identify the thermosiphon and burner qualification questions. Those are not minor procurement details. They determine whether the proposed heater actually delivers its required heat in the intended environment.
+
+### **Residue processing and commons — D-500 and D-501**
+
+The residue system has a more developed safety concept than a simple bioreactor diagram would suggest. The package identifies:
+
+- Enclosed processing.
+- Negative-pressure containment.
+- Gas monitoring.
+- Flame arresting.
+- Separate relief routing.
+- Off-gas treatment.
+- Inerting and purge provisions.
+- Isolation behavior on loss of power.
+
+This is good systems thinking. The process is not treated as harmless just because it is part of a food-production system.
+
+The next engineering step should be a complete mass and energy balance for each residue-processing mode. In particular, the design needs to reconcile the mass entering the bioreactor, recovered nutrients, residual solids, water, gas production, gas treatment, and material sent to the thermal step.
+
+HOLD 146 and HOLD 149 are important: recovered nutrients need to be demonstrated suitable for return, and the thermal process needs its own evidence for burnout, emissions, and operating requirements.
+
+I would not close the residue loop simply because the equipment and process routes are drawn. It needs a defined material balance and a verified treatment endpoint.
+
+Mars_to_Table_Drawing_Package_Inc2_RevEQ.pdf
+
+## **6. Harvest equipment and operational design**
+
+D-410 through D-415 add a useful level of operational detail.
+
+The package considers:
+
+- Gantry movement.
+- Tray elevators.
+- Drum and cutting operations.
+- Picking and washing stations.
+- Safety interlocks.
+- Safe torque-off behavior.
+- Spring brakes.
+- Crew access and manual recovery.
+- A Mars-specific shared harvest cell.
+
+This is a meaningful step beyond simply assuming that crops can be harvested.
+
+There are two areas I would develop further.
+
+**First: equipment duty and reliability.** The harvest equipment is still represented partly by planning masses, powers, and catalog assumptions. The drawings should eventually include duty cycles, throughput, expected maintenance, wear items, jam recovery, cleaning requirements, and the consequences of a failed station.
+
+**Second: human workload.** D-415's Mars shared-cell approach means crew members carry trays from other rooms to the shared work area. The drawing includes carry distances, hatch counts, and estimated times, which is useful. However, HOLD 125 correctly leaves timed carry and hatch trials open.
+
+I would add a complete daily labor model. It should include harvesting, carrying, cleaning, sorting, processing, maintenance, and recovery from interruptions. The important metric is not just whether the equipment can process the required number of trays; it is whether the entire crew can perform the work within the available labor budget.
+
+Mars_to_Table_Drawing_Package_Inc2_RevEQ.pdf
+
+## **7. Transportation and partner interfaces — D-800**
+
+D-800 is valuable because it recognizes that the system has to fit within actual delivery and integration constraints.
+
+It compares:
+
+- A native large-vessel arrangement.
+- A slimmer arrangement.
+- A short-vessel lander route.
+- Partner power interfaces.
+- Cabin atmospheric conditions.
+- Hatch interfaces.
+- Rack and payload constraints.
+
+The atmospheric comparison is especially useful because it makes the oxygen-pressure requirement explicit rather than assuming every partner's cabin atmosphere is interchangeable.
+
+The main weakness is that these are still planning-level interface comparisons. The package should eventually distinguish between:
+
+1. Published partner requirements.
+2. Assumptions made to interpret those requirements.
+3. Proposed food-system interfaces.
+4. Demonstrated physical compatibility.
+5. Partner-confirmed compatibility.
+
+For example, a nominally compatible power voltage does not establish that a partner can provide the required current, transient response, fault protection, connectors, and thermal management.
+
+The unresolved hatch size and slim-route water-plant holds are also important. They affect whether the alternative configurations are actually usable, rather than merely fitting within a geometric envelope.
+
+Mars_to_Table_Drawing_Package_Inc2_RevEQ.pdf
+
+## **8. Drawing-package quality**
+
+The document-control structure is a strength.
+
+The 53-sheet set has a clear drawing index, revision history, hold registers, equipment tags, cross-references, and a common model identifier. The use of a consistent tag format and repeated references to the source model is particularly helpful.
+
+I also like that unresolved items are carried forward instead of silently disappearing from the drawing set.
+
+There are, however, some improvements I would make to the drawing-generation and review process.
+
+| Area                   | Recommended improvement                                                                                                 |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Revision control       | Put a unique configuration identifier on every drawing and calculation schedule, not just the overall model hash.       |
+| Cross-sheet references | Automatically check every referenced drawing, tag, hold, and open item against the current register.                    |
+| Units                  | Add automated dimensional checks for every generated schedule and calculation.                                          |
+| Drawing status         | Distinguish current design values, inherited values, planning values, and superseded values visually.                   |
+| Change impact          | Show which drawings and calculations must be regenerated when a design-basis value changes.                             |
+| Engineering review     | Add a formal review record with the reviewer, discipline, scope, findings, and disposition.                             |
+| Visual readability     | Improve the hierarchy of dense notes and schedules; preserve the detail, but make critical interfaces easier to locate. |
+
+One improvement would have a particularly large effect: **a machine-generated cross-sheet consistency report**.
+
+For example, if the crop plan changes its transpiration rate, the report should identify every affected water, thermal, power, mass, and interface schedule. It should then show which records were regenerated and which remain on the earlier basis.
+
+That would make the drawing package much more robust as it grows.
+
+## **9. Recommended correction sequence**
+
+I would not approach the next revision as a general drawing cleanup. I would use a controlled engineering correction campaign.
+
+**Phase 1 — Establish one consistent design basis**
+
+1. Reconcile the oxygen production and consumption balance.
+2. Freeze the larger crop-plan assumptions.
+3. Reconcile water, nutrient, and condensate balances.
+4. Reconcile electrical and thermal load schedules.
+5. Publish one controlled interface-data table.
+
+**Phase 2 — Regenerate affected engineering**
+
+1. Re-size water and condensate equipment.
+2. Re-size coolant loops and heat rejection.
+3. Recheck electrical feeders, converters, and protection settings.
+4. Recheck equipment masses and physical layouts.
+5. Recheck fire zones, access, and maintenance clearances.
+
+**Phase 3 — Close the physical architecture**
+
+1. Complete pressure-vessel structural calculations.
+2. Define the bolted-half vessel joint.
+3. Resolve hatch openings and connector geometry.
+4. Complete pressure-loss and egress transient analyses.
+5. Reconcile the transportation configurations with the actual equipment and interfaces.
+
+**Phase 4 — Improve the evidence and assurance package**
+
+1. Link each major design value to its calculation.
+2. Identify the assumptions and operating envelope.
+3. Define verification methods and acceptance criteria.
+4. Create a change-impact report.
+5. Generate a new drawing set only after the affected records pass consistency checks.
+
+## **10. My final judgment**
+
+I see three important strengths in this package.
+
+**First, the design is increasingly integrated.** Power, water, atmosphere, thermal management, harvesting, residue processing, transportation, and safety are not being treated as completely independent topics.
+
+**Second, the drawings are becoming operationally meaningful.** They increasingly show what happens when equipment fails, when power is lost, when a module is isolated, or when the crew must move through the system.
+
+**Third, the document structure is becoming useful for engineering iteration.** The revision history and hold register make it possible to understand how the design evolved and where decisions remain open.
+
+The largest weakness is **configuration coordination**. The larger crop plan has changed important design loads, but not every supporting drawing, schedule, and mass estimate has followed it yet. The oxygen balance also has a specific numerical discrepancy that should be corrected before the related atmosphere calculations are relied upon.
+
+My assessment is that Rev EQ has a credible and increasingly sophisticated engineering architecture, but it still needs a disciplined integration pass. I would prioritize numerical reconciliation and propagation of the current design basis over adding new subsystems.
+
+The most valuable next deliverable would be a **Rev EQ cross-discipline discrepancy register**: every inconsistency, stale design basis, unresolved interface, and affected drawing identified by sheet, with its technical consequence, required calculation, and closure criterion. That would turn this review into an actionable revision plan.
