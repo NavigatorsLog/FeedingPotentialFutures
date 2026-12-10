@@ -38,13 +38,13 @@ The scanner also raised many false alarms. Most were experiment and item numbers
 
 | # | Where | Value shown | What it is | Current value and source | Status |
 |---|---|---|---|---|---|
-| 1 | D-300 water schedule, G1 | 85.6 m2 | lit area, earlier plan (E-049) | 88.4 m2 (E-340, bigger crop plan) | undeclared |
-| 2 | D-300, G2 and G3 | 88.5 m2 | lit area, earlier plan | 91.3 m2 each (E-340) | undeclared |
-| 3 | D-300, G4 | 77.5 m2 | lit area, earlier plan | 84.3 m2 (E-340) | undeclared |
-| 4 | D-300, G1 | 315 kg/d | water transpired, earlier plan | 327 kg/d (E-340) | undeclared |
-| 5 | D-300, G2 | 245 kg/d | water transpired, earlier plan | 253 kg/d (E-340) | undeclared |
-| 6 | D-300, G3 | 864 kg/d | water transpired, earlier plan | 937 kg/d (E-340) | undeclared |
-| 7 | D-300, G4 | 913 kg/d | water transpired, earlier plan | 994 kg/d (E-340) | undeclared |
+| 1 | D-300 water schedule, G1 | 85.6 m2 | lit area, earlier plan (E-049) | 88.4 m2 (E-340, bigger crop plan) | ~~undeclared~~ declared on D-001 only (HOLD 154), not on D-300 itself (E-363) |
+| 2 | D-300, G2 and G3 | 88.5 m2 | lit area, earlier plan | 91.3 m2 each (E-340) | ~~undeclared~~ declared on D-001 only (HOLD 154), not on D-300 itself (E-363) |
+| 3 | D-300, G4 | 77.5 m2 | lit area, earlier plan | 84.3 m2 (E-340) | ~~undeclared~~ declared on D-001 only (HOLD 154), not on D-300 itself (E-363) |
+| 4 | D-300, G1 | 315 kg/d | water transpired, earlier plan | 327 kg/d (E-340) | ~~undeclared~~ declared on D-001 only (HOLD 154), not on D-300 itself (E-363) |
+| 5 | D-300, G2 | 245 kg/d | water transpired, earlier plan | 253 kg/d (E-340) | ~~undeclared~~ declared on D-001 only (HOLD 154), not on D-300 itself (E-363) |
+| 6 | D-300, G3 | 864 kg/d | water transpired, earlier plan | 937 kg/d (E-340) | ~~undeclared~~ declared on D-001 only (HOLD 154), not on D-300 itself (E-363) |
+| 7 | D-300, G4 | 913 kg/d | water transpired, earlier plan | 994 kg/d (E-340) | ~~undeclared~~ declared on D-001 only (HOLD 154), not on D-300 itself (E-363) |
 | 8 | D-310 note | 14.76 kg/d | crop O2, earlier plan | 15.56 kg/d (E-340) | undeclared (already OI-495) |
 | 9 | claims page, PC-19 | 14.76 kg/d | crop O2, earlier plan (E-193) | 15.56 kg/d (E-340) | undeclared |
 | 10 | answers page (mass answer) | +31.5 t | pressure-vessel mass added, E-059 sizing | 42.0 t on D-400 Rev EQ (DR-44, DR-46, E-128) | undeclared |
