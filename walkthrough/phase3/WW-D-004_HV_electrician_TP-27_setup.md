@@ -23,7 +23,7 @@ Rated test equipment, locks and tags, and the drawings showing what each bus fee
 Isolate, lock, tag, prove dead, fit, restore, prove live [CL, standard practice; the record has no isolation procedure] (WW-N-0026).
 
 ## 6. What happens if they skip the talk
-Without the chamber operator: chamber pumps stop, pressure and oxygen drift, a test inside is lost, and if someone is inside, their exit and air change without warning. Without the growth technician: a room's climate or nutrient flow stops; crops are stressed or lost; a TP-20 or TP-21 yield test in that room is invalidated, and those are the tests behind the headline yield and oxygen claims [TP-20, TP-21]. Each of these delays closing holds that keep the Moon and Mars design on paper.
+Without the chamber operator: chamber pumps stop, pressure and oxygen drift, a test inside is lost, and if someone is inside, their exit and air change without warning. Without the growth technician: a room's climate or nutrient flow stops; crops are stressed or lost; a TP-20 or TP-21 yield test in that room is invalidated, and those are the tests behind the headline yield and oxygen claims [TP-20, TP-21]. Each of these delays closing holds that keep the Moon and Mars design on paper [CL consequence].
 
 ## 7. Hand-over and log
 Record the outage, the loads affected and the restoration in an electrical log that the record does not define (WW-N-0032), and tell the test data manager which runs were affected (WW-H-0015).

@@ -22,7 +22,7 @@ Run total organic carbon by combustion analyzer (Standard Methods 5310B); ammoni
 The decoy must fail rule 1: organic carbon above 100 mg/L or ammonium nitrogen above 10% of the dose [TP-12]. The chemist should not know which sample is the decoy, but the record does not require that (WW-N-0008). Detection limits and measurement uncertainty for each analysis, which decide whether a result near 100 mg/L passes, are not stated (WW-N-0023).
 
 ## 6. Interfaces
-Waste from the analyses and the decoy liquor contains ammonium and organic load; where it goes and who approves the disposal route is not in the record (WW-N-0024, WW-H-0004). If skipped: a lab may refuse the work, or the twin's own water loop could be contaminated.
+Waste from the analyses and the decoy liquor contains ammonium and organic load; where it goes and who approves the disposal route is not in the record (WW-N-0024, WW-H-0004). If skipped: a lab may refuse the work, or the twin's own water loop could be contaminated [CL consequence].
 
 ## 7. Hand-over and log
 Results with uncertainty, raw files and instrument calibration status go to the test data manager [OI-298] (WW-H-0009).

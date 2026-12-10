@@ -24,7 +24,7 @@ Draw the weekly composite of the filtered return [TP-12]; prepare the decoy from
 The technician draws, combines and labels the composite and the decoy. The scorer of the bioassay must be blind [TP-12 rule 3, common rule 5], so trays need coded labels with the key held by someone else (WW-N-0009). Each repeat must be a fresh specimen, not a re-read [common rule 4]; for a weekly composite from one loop, the record does not say what counts as an independent unit: the week, the loop, or the start (WW-N-0017).
 
 ## 6. Interfaces
-The press and filter belong to the loop as a whole; if the 5 um filter clogs mid-week [TP-12, D-501], changing it alters the sample. The technician needs to know who may change a filter during a scored week and how it is recorded (WW-N-0018, WW-H-0001). If skipped: the sample no longer matches the frozen article [common rule 1], and the week may have to be excluded.
+The press and filter belong to the loop as a whole; if the 5 um filter clogs mid-week [TP-12, D-501], changing it alters the sample. The technician needs to know who may change a filter during a scored week and how it is recorded (WW-N-0018, WW-H-0001). If skipped: the sample no longer matches the frozen article [common rule 1], and the week may have to be excluded [CL consequence].
 
 ## 7. Hand-over and log
 Hand the samples to the chemist with a chain of custody (WW-H-0002, WW-N-0019); log tray observations for the blind scorer; report any missed draw as part of the run [common rule 2].
