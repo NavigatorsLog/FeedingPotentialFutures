@@ -44,7 +44,7 @@ for q in Q:
     ok = bool(rv and rv.get("verdict") == "agree")
     n_rev += ok
     if h: n_ans[h["answer"]] += 1
-    if h and h.get("fix", "").startswith("OI-"): fixes[h["fix"]] += 1
+    if h and (h.get("fix") or "").startswith("OI-"): fixes[h["fix"]] += 1   # E-351: fix may be recorded as null on a Yes; this crash stopped publishing from E-346 to E-350
     by_src[q["src"]] += 1
     rec = {"id": q["id"], "q": dash(q["q"]), "src": q["src"], "h": dash(" › ".join(q.get("headings", [])[-2:]))}
     if q.get("added"): rec["add"] = q["added"]

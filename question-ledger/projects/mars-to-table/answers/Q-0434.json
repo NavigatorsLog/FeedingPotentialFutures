@@ -5754,6 +5754,98 @@
    },
    "carried_from": "2026-12-06-RevEG-E-314",
    "carried_on": "2026-12-09"
+  },
+  {
+   "qid": "Q-0434",
+   "answer": "No",
+   "basis": "Results can change with numerical settings (E-146 failed a control on whole-minute rounding; solver tolerances; ODE steps in E-084), and stability under such changes is not checked.",
+   "evidence": [
+    "E-146",
+    "E-084"
+   ],
+   "facts": [],
+   "codes": [
+    "MO"
+   ],
+   "fix": "OI-291",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Results are known to shift with numerical settings (E-146's control failed on minute rounding; E-084 used ODE steps), and no run checks stability under such changes."
+    },
+    "to_yes": "For each decision model, a recorded rerun with changed numerical settings (step, tolerance, rounding) shows the result moves less than a stated amount.",
+    "next_step": {
+     "action": "Rerun e220_sim.py with its daily step halved (a small code change) and report how far the 206-day one-unit-left result moves [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-291",
+      "why": "numerical settings"
+     },
+     {
+      "id": "E-146",
+      "why": "rounding failed a control"
+     },
+     {
+      "id": "E-084",
+      "why": "ODE steps"
+     },
+     {
+      "id": "E-220",
+      "why": "reserve model in repository"
+     },
+     {
+      "id": "Q-0969",
+      "why": "same open item"
+     },
+     {
+      "id": "Q-2830",
+      "why": "same open item"
+     }
+    ],
+    "recheck_when": "A stability rerun is recorded, or the first OI-291 file is published."
+   },
+   "release": "2026-12-09-RevEQ-E-351",
+   "answered_by": "Claude (answering)",
+   "date": "2026-12-06",
+   "evidence_hashes": {
+    "E-146": "433763e5b5e1ab2a",
+    "E-084": "b3c9bc29c1e261f3",
+    "OI-291": "8a57b5378d96f529"
+   },
+   "fact_values": {},
+   "review_voided": {
+    "date": "2026-12-06",
+    "why": "answer or its pinned evidence changed after review",
+    "old_review": {
+     "reviewer": "Automated blind review, two models (opus + sonnet)",
+     "verdict": "agree",
+     "reason": "E-146 C1 failed on whole-minute rounding; no stability check against numerical settings; OI-291 covers numerical settings. | Answer, basis and cited records are consistent; polarity, scope and fix fit.",
+     "date": "2026-12-05",
+     "packet": "P143",
+     "models": [
+      "opus",
+      "sonnet"
+     ],
+     "answer_hash": "3b1653a9b253727e"
+    }
+   },
+   "review": {
+    "reviewer": "Automated blind review, two models (opus + sonnet)",
+    "verdict": "agree",
+    "reason": "E-146's C1 failed on whole-minute rounding, and E-084 is numerical. No stability rerun exists. E-220 gives 206 days for one unit left, matching the next step. OI-291 covers numerical settings. | E-146 failed control C1 on whole-minute rounding and E-084 used numerical ODE steps, with no run checking stability to settings; OI-291 numerical settings fits and e220_sim.py is in the repository.",
+    "date": "2026-12-06",
+    "packet": "P197",
+    "models": [
+     "opus",
+     "sonnet"
+    ],
+    "answer_hash": "30f0f7d630308958"
+   },
+   "carried_from": "2026-12-06-RevEG-E-314",
+   "carried_on": "2026-12-09"
   }
  ]
 }
