@@ -23,3 +23,6 @@ OI-483 surge arrester rating and insulation withstand for the 3 kV line (both ar
 - 34 of 47 needs were "partly": the record touches nearly everything and answers part. The judge did not count topic-only open items as covering a need.
 - What the deep check found that the plain review did not leans toward commissioning, sequencing and conditions of use (energising tests, restart sequence, reset rules, sensor accuracy at the cabin atmosphere). The plain review's own finds lean toward housekeeping and grounding.
 - The method's earlier recall test is dropped, as DR-113 states; the claim is narrowed to finding gaps on a sheet without inventing.
+
+## Correction (E-360, 2026-12-09)
+The reviewers for this run read drawing copies that had stopped at Rev EG; the drawings were at Rev EQ (17 of 53 sheets reworded). A second blind judge with the Rev EQ drawings re-judged every promoted gap still open: 10 of 33 no longer stand and are struck back to quarantine (OI-467, OI-470, OI-479, OI-481, OI-482, OI-484, OI-486, OI-487, OI-489, OI-492). Only 2 of the 10 involve a changed drawing; the other 8 are a second judge reading the same record differently, so a single blind judge is not enough to promote a gap. The figures above are left as first reported.

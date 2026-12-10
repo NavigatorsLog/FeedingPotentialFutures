@@ -31,3 +31,6 @@ Passes again. Christopher's idea, that roles must go deep enough to meet enginee
 
 ## Disclosed
 The invented detail came from Claude's trade assumption written into a need's wording. The capability cards' trade practice [CL] is the likely source of such leaks.
+
+## Correction (E-360, 2026-12-09)
+The reviewers for this run read drawing copies that had stopped at Rev EG; the drawings were at Rev EQ (17 of 53 sheets reworded). A second blind judge with the Rev EQ drawings re-judged every promoted gap still open: 10 of 33 no longer stand and are struck back to quarantine (OI-467, OI-470, OI-479, OI-481, OI-482, OI-484, OI-486, OI-487, OI-489, OI-492). Only 2 of the 10 involve a changed drawing; the other 8 are a second judge reading the same record differently, so a single blind judge is not enough to promote a gap. The figures above are left as first reported.
