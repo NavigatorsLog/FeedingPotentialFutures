@@ -1,0 +1,417 @@
+{
+ "packet": "P270",
+ "release": "2026-12-09-RevEQ-E-358",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-3095",
+   "question": "Can another qualified reviewer reproduce the conclusion?",
+   "context": [
+    "Evidence type What it can support What it cannot establish by itself",
+    "Concept drawing Proposed architecture and interfaces Physical performance",
+    "Evidence challenges"
+   ],
+   "answer": "No",
+   "basis": "Another qualified reviewer could not reproduce conclusions from the repository.",
+   "evidence": [],
+   "facts": [
+    "FACT-02"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-369": "OI-369 HUMAN REVIEWERS AND THEIR AUTHORITY (E-311): Find and name qualified human reviewers, including the safety reviewer DR-25 requires, to independently review safety decisions, model outputs, test results and recovery claims, and write their rights to challenge acceptance criteria, reject a test",
+    "OI-269": "OI-269 EARTH TWIN REPRESENTATIVENESS AND COMMISSIONING (R-05 F28): matrix of what the twin can test directly, partly, only in another facility, or only by analysis (gravity, dust, radiation); staged plan: proposed, built, commissioned, test done, independently accepted Claude Open (R-05, 2026-12-01)",
+    "OI-107": "OI-107 Hazard rule amendment for the next run: a Catastrophic hazard needs at least one control that prevents the cause, not only consequence controls; plus a human safety review when a qualified reviewer is available Claude, Christopher ~~Open~~ APPLIED 2026-11-23 in E-059 (cause-acting control req"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P270-001"
+  },
+  {
+   "qid": "Q-2798",
+   "question": "Is the model consistently optimistic?",
+   "context": [
+    "11. Reviewer decision.",
+    "12. Corrective action.",
+    "Critical questions"
+   ],
+   "answer": "Yes",
+   "basis": "Not ruled out: with no observations, optimism cannot be checked; E-220 notes the yield-light rule is likely optimistic near 13.5% light.",
+   "evidence": [
+    "E-220"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MO"
+   ],
+   "fix": "OI-280",
+   "evidence_text": {
+    "E-220": "Experiments row: E-220 | Day-by-day food reserve with harvest lag (OI-265): how long does the 2.0 t Moon reserve last when crops already growing still give part of a harvest, and what does losing a whole crop cost? | e220_sim.py, inputs_frozen.json, E220_preregistration.md hashed in FROZEN_HASHES_E220.txt before the run; inputs E-213, E-047, E-216, E-200, E-136 | Covered with margin if the reserve lasts >= 201.2 d (171.2-d gap + 30 d); gap only if 171.2 to 201.2; else extra flight needed. Controls: lag off reproduces E-216 days (C1), no shortfall at full power (C2), P10 1,645.5 kcal (C3); decoy: longer cycles lengthen the reserve (D1) | C1, C2, C3, D1 pass. One unit left: 206 d (was 157 shor [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-280 | LOW-LIGHT YIELD CURVE (E-220): measure yield against light down to 10% and crop survival over 0 to 4 days of darkness (extend TP-26), so the one-unit-left reserve range (157 to 206 days) can narrow | Claude | Open (E-220, 2026-12-01)",
+   "closest_open_items": {
+    "OI-281": "OI-281 MARS RESERVE BASIS (E-220): no crew or food flight comes during a 500-sol stay, and the record never set what the 2.0 t reserve must cover on Mars (until departure window, abort, or a set number of days); decide the basis Christopher (decision), then Claude Open (E-220, 2026-12-01)",
+    "OI-152": "OI-152 Herb rail in the galley outside the P9 baseline: area, light, VOC load, menu (E-070) Claude Open",
+    "OI-25": "OI-25 Variety rule (REQ-019): evaluate a non-plant food source; BVAD mushroom row needs no lighting and could run on inedible biomass; source yield and composition Claude Open"
+   },
+   "polarity": "On this question Yes means a problem exists or is not ruled out; No means it is ruled out.",
+   "item": "P270-002"
+  },
+  {
+   "qid": "Q-2388",
+   "question": "Are manual fallback tasks included in workload estimates?",
+   "context": [
+    "Fully automated Normal and degraded operation depend on automated",
+    "Software and sensor dependency",
+    "Supervised"
+   ],
+   "answer": "No",
+   "basis": "Manual fallback is in workload only for one-out hand harvest (E-199).",
+   "evidence": [
+    "E-199"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-295",
+   "evidence_text": {
+    "E-199": "Experiments row: E-199 | Failure-injection campaign: single failures and what is kept; Earth-twin failure test plan v1 (R-02 1b, DR-76) | prereg, inputs, script hashed in FROZEN_HASHES_E199.txt; post hoc R4 and robots-on arithmetic hashed after | R1 reserve draw at most 2.0 t minus 30 d of grown food (1,575 kg); R2 habitat O2 makeup at most 1.5 x 5.19 kg/d; R3 crop CO2 at least 14 d; R4 added crew time at most 2 h/d. Cases: lose each room, one reactor out, digester down 30 d, no CO2 return 30 d, half loop lost 14 d; control none; decoy all rooms lost | Food passes in every single failure (worst G1: 548 kg over 146 d). O2 fails for room loss G2 to G4 (8.5 to 9.7 kg/d) and no CO2 return (13.0  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-295 | HUMAN FACTORS AND OPERATIONS (question ledger review, 2026-12-01): crew skills and training for each role (REQ-001), fatigue and shift effects, a human-error analysis beyond the crew-error hazard groups, displays, alarms and controls, written operating, maintenance and repair procedures, emergency task workload, safety of manual workarounds (S8 hand mode, hand harvest), and a crew-time rerun on the P10 crops (E-030 and E-033 are P7) | Claude | Open (question ledger, 2026- [...]",
+   "closest_open_items": {
+    "OI-276": "OI-276 MANUAL CHECKS WHEN SENSORS FAIL (R-05 F35): portable checks of O2, CO2, pressure and water quality; isolating bad water in one room without stopping the rest; procedure and kit Claude Open (R-05, 2026-12-01)",
+    "OI-354": "OI-354 DATA WORKFLOW AND BACKUP (E-311): Map how values move between catalog, Sheet, Drive, D: drive, GitHub and site, list each manual copy step as an error source, automate the steps where practical, and write and test a backup and restore procedure. Claude Open (2026-12-06), from the E-311 pointe",
+    "OI-486": "OI-486 DEEP SHEET CHECK (D-612; J-012; E-357, DR-113; tagged for traceability): Where does each alarm and trip clear and reset (reset point or deadband, manual or automatic, who may reset), and when may lights, CO2 supply or the normal feeder be restored after SF-01, SF-02, SF-03, SF-29 or SF-46 act"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P270-003"
+  },
+  {
+   "qid": "Q-0992",
+   "question": "Are model uncertainties quantified?",
+   "context": [
+    "SECTION 5 — MATHEMATICAL MODELS, SIMULATIONS, AND DIGITAL EXPERIMENTS"
+   ],
+   "answer": "No",
+   "basis": "Model uncertainty is not quantified.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MO"
+   ],
+   "fix": "OI-291",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Model uncertainty is not quantified, and OI-291's credibility files with input uncertainty propagation are not written."
+    },
+    "to_yes": "Each decision model reports an uncertainty range from propagated input uncertainty.",
+    "next_step": {
+     "action": "Use E-220's yield-light range (157 to 206 days) as the first worked example in its credibility file, naming each input's range [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-291",
+      "why": "uncertainty propagation"
+     },
+     {
+      "id": "E-220",
+      "why": "157 to 206 day range"
+     },
+     {
+      "id": "OI-280",
+      "why": "yield-light curve"
+     },
+     {
+      "id": "Q-0456",
+      "why": "same open item"
+     },
+     {
+      "id": "Q-0420",
+      "why": "same open item"
+     }
+    ],
+    "recheck_when": "OI-291's first file is published."
+   },
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-291 | MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independent method, and the reason to trust it for that decision | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-349": "OI-349 MODEL VALIDATION AND RESULT CHECKS (E-311): Name the calibration and validation data each decision model will be checked against, write how a test result updates or rejects the model, test each critical result against a rival explanation, and label probabilistic results apart from determinist",
+    "OI-370": "OI-370 TEST PROCEDURE SAFETY AND MEASUREMENT DETAILS (E-311): Add to each test procedure its stop conditions, emergency response arrangements and a check that protective equipment is available, plus sensor placement, transient capture, test interfaces, representativeness of samples and articles (man",
+    "OI-386": "OI-386 MODEL AND EXPERIMENT INVENTORY (E-311): Screen the physical processes for which ones need a model or simulation, and find duplicated calculations, redundant models and overlapping experiments. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P270-004"
+  },
+  {
+   "qid": "Q-1179",
+   "question": "Are training requirements documented?",
+   "context": [
+    "SECTION 13 — HUMAN FACTORS, OPERATIONS, AND MAINTAINABILITY"
+   ],
+   "answer": "No",
+   "basis": "Training needs are not documented for any role.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-305",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-305 | INSTALLATION AND DEPLOYMENT (question ledger review, 2026-12-01): build sequence, installation loads and checks, and deployment constraints per site, beyond transport (E-198), cable laying (E-136) and on-site bolting (DR-39) | Claude | Open (question ledger review, 2026-12-01)",
+   "closest_open_items": {
+    "OI-295": "OI-295 HUMAN FACTORS AND OPERATIONS (question ledger review, 2026-12-01): crew skills and training for each role (REQ-001), fatigue and shift effects, a human-error analysis beyond the crew-error hazard groups, displays, alarms and controls, written operating, maintenance and repair procedures, emer",
+    "OI-199": "OI-199 Moon reserve follow-ups (DR-32): confirm a launch-on-need lead time of 60 days or less for an extra food flight (assumed [CL]); plan the rotation of the 1.0 t reserve through the menu at each handover; confirm crops survive weeks at about 20% light Claude to research; Christopher to confirm O",
+    "OI-352": "OI-352 REQUIREMENTS CLASSIFICATION (E-311): Class every requirement as mandatory or preference and as safety-critical or performance, list objectives that conflict, add inspection, repair and replacement requirements, and write a rule that cost or mass savings may not weaken safety-critical or verif"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P270-005"
+  },
+  {
+   "qid": "Q-2224",
+   "question": "Are synthetic datasets clearly labeled?",
+   "context": [
+    "No",
+    "Unanswered",
+    "A. Campaign integrity"
+   ],
+   "answer": "Yes",
+   "basis": "Yes: synthetic records are labelled in the record itself where a person could read them as real: the decoy drawing D-450 carries a visible decoy stamp on its sheet and images, and every planted ledger answer carries release DECOY inside the answer; a leak guard checks the public site and the answers before every release (E-358, OI-319 resolved). The [CL] tag marks Claude's choices, not synthetic data. Limit: machine test inputs inside frozen experiment folders are marked by their file and folder names, not inside their content, because editing them would break their frozen hashes; none is on the public site.",
+   "evidence": [
+    "E-358",
+    "OI-319",
+    "question-ledger/projects/mars-to-table/evidence/E358/E-358_report.md",
+    "question-ledger/projects/mars-to-table/evidence/E358/prereg_E358.md",
+    "question-ledger/tools/check_no_decoys.py",
+    "question-ledger/projects/mars-to-table/decoys/decoy_answers.json"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-358": "Experiments row: E-358 | Decoy marking and whether the gates refuse decoys (Q-2169 reopen; OI-319; part of OI-271): stamp D-450, check the 27 planted answers' marks, try to slip decoys past the ledger check and a new site leak guard | evidence/E358/prereg_E358.md (3fd13dda) frozen before any change or test; tools/check_no_decoys.py; scratch tests restored from git | Q-2169 stays Yes at E2 only if every human-readable decoy is marked, the ledger check refuses a planted answer in place of a real one, the leak guard catches a decoy on a site copy and passes the real site, and does not flag pages that only describe the method | All pass. D-450 stamped on sheet and images; 27 of 27 planted answer [...]",
+    "OI-319": "OpenItems row: OI-319 | SYNTHETIC DATA MARKING (after blind review P106): every decoy, planted or example record carries a visible mark in the record itself (the decoy drawing D-450's title block and sheet, each planted ledger answer, any example dataset), not only a flag in its manifest or a separate file; D-450 reads like a real checked sheet and once reached the public folder (E-223); [CL] marks Claude's choices, not synthetic data | Claude | [struck: Open (2026-12-03)] Resolved (2026-12-09, E-358): D-450 stamped on its sheet and images; all 27 planted answers carry release DECOY in the answer; a leak guard (tools/check_no_decoys.py) runs on the public site and the answers folder before e [...]",
+    "question-ledger/projects/mars-to-table/evidence/E358/E-358_report.md": "File question-ledger/projects/mars-to-table/evidence/E358/E-358_report.md (first lines): # E-358: decoy marking and whether the gates refuse decoys (Q-2169, OI-319, part of OI-271) AI safety gate not yet passed; human review required (DR-25). Preregistered (prereg_E358.md, hash 3fd13dda) before any file was changed or test run. Claude's choices marked [CL]. ## Plain-language summary Both reviewers were right that our earlier \"Yes\" overclaimed. The fake drawing D-450 now carries a large red \"decoy, not a design drawing\" stamp on the sheet itself, and all 27 planted ledger answers already carry a DECOY label inside each answer. We then tried to sneak fakes past our checks. Swapping a real answ [...]",
+    "question-ledger/projects/mars-to-table/evidence/E358/prereg_E358.md": "File question-ledger/projects/mars-to-table/evidence/E358/prereg_E358.md (first lines): # E-358 preregistration: decoy marking and whether the gates refuse decoys (Q-2169, OI-319, part of OI-271) AI safety gate not yet passed; human review required (DR-25). Frozen and hashed before any file is changed or any test runs. Claude's choices marked [CL]. ## Plain-language summary Both reviewers said our \"Yes\" overclaimed: a fake drawing used to test our checks (D-450) looks like a real sheet and once reached the public site, and nobody has tested that our checks refuse fakes. This test marks every fake a person could mistake for real, and then tries to sneak fakes past the checks to see whether th [...]",
+    "question-ledger/tools/check_no_decoys.py": "File question-ledger/tools/check_no_decoys.py (first lines): \"\"\"Leak guard (E-358, OI-319): fail if any decoy, planted or synthetic item is in a public site folder. Checks file names, in-content decoy marks (planted answers' release \"DECOY\", the D-450 stamp text) and known decoy file hashes. Usage: python3 check_no_decoys.py SITE_DIR -> prints JSON, exits 1 on any hit.\"\"\" import sys, os, re, json, hashlib STAMP = \"DECOY: SYNTHETIC\" NAME = re.compile(r\"decoy|D-450|synthetic_test|planted\", re.I) KNOWN = { # sha256 prefixes of decoy files, before and after stamping (E-358) \"270c4b0c9040154f\",\"5cace78679cffe63\",\"333de7fe87078995\",\"42c6403b07df8dea\",\"3b4ceecdc3b31740\",\"25faef881bb9cf9c\"} def scan [...]",
+    "question-ledger/projects/mars-to-table/decoys/decoy_answers.json": "File question-ledger/projects/mars-to-table/decoys/decoy_answers.json (first lines): { \"note\": \"Planted wrong answers. Each must fail its targeted rule (rule L10). Release DECOY is never counted.\", \"decoys\": [ { \"id\": \"DEC-01\", \"targets\": \"L2\", \"answer\": { \"qid\": \"Q-0001\", \"release\": \"DECOY\", \"answered_by\": \"Claude (answering)\", \"answer\": \"Partly\", \"basis\": \"Some of it is done in the record.\", \"review\": { \"reviewer\": \"independent reviewer\", \"verdict\": \"agree\", \"answer_hash\": \"211c93f5b858db43\" } } }, { \"id\": \"DEC-02\", \"targets\": \"L3\", \"answer\": { \"qid\": \"Q-0001\", \"release\": \"DECOY\", \"answered_by\": \"Claude (answering)\", \"answer\": \"Yes\", \"basis\": \"The objective is stated on the home pag"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-271": "OI-271 CHECKER FAULT INJECTION (R-05 F30, F43): attack our release gate, drawing checker, claims check, hold checker and language checker with missing files, bad hashes, right hash on the wrong file, stale manifest, duplicate run as replicate, omitted value, failed-then-passed retest, unauthorized s",
+    "OI-320": "OI-320 DECOY DESIGN AND REVIEWER BLINDNESS (E-246 night 0): (1) in every packet P001 to P110 the planted wrong answer sat beside the real answer to the same question, so the 454 of 455 catch record probably flatters the reviewers; fixed from E-246 on; still to do: carry the caveat wherever the old r",
+    "OI-318": "OI-318 EVIDENCE INDEX CONTENT HASHES (after blind review P105): 379 evidence IDs (drawing sheets, holds, public claims, hazard groups, occupancy holds) carry the placeholder 'present' instead of a hash of their content, so a change to one never makes the answers citing it STALE; hash each from its s"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P270-006"
+  },
+  {
+   "qid": "Q-2956",
+   "question": "Is the final decision authority explicit?",
+   "context": [
+    "Independent technical reviewer Evaluate evidence and conclusions",
+    "Configuration authority Confirm article and document baseline",
+    "Decision authority Accept, reject or restrict the engineering claim"
+   ],
+   "answer": "No",
+   "basis": "Final decision authority over test conclusions is not explicit. [Fix changed from OI-273 to OI-369 after the E-311 pointer sweep (both blind reviewers: does not fit) (reviewers did not agree on the better item; chosen by Claude [CL]).]",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-369",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-369 | HUMAN REVIEWERS AND THEIR AUTHORITY (E-311): Find and name qualified human reviewers, including the safety reviewer DR-25 requires, to independently review safety decisions, model outputs, test results and recovery claims, and write their rights to challenge acceptance criteria, reject a test conclusion and require a repeat, and who holds final authority over test conclusions. | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+   "closest_open_items": {
+    "OI-358": "OI-358 EARTH TWIN SITE SELECTION AND STUDY (E-311): Choose an Earth twin parcel and its permitting authority and complete a full site study (ground, climate, utilities, access) beyond the D-402 reference plan. Claude Open (2026-12-06), from the E-311 pointer sweep",
+    "OI-273": "OI-273 HUMAN PACKET: CODE AND QUALIFICATION PATHS (R-05 F26, F27): pressure vessels and Earth chamber (code, jurisdiction, materials, welds, fatigue, buckling, supports, inspection, proof test and stored energy, authority); 160 V dc electrical qualification; process-safety review of residue loop, me",
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P270-007"
+  },
+  {
+   "qid": "Q-1968",
+   "question": "Do they share software libraries or design assumptions?",
+   "context": [
+    "E. Distributed protection with independent local shutdown authority.",
+    "F. Passive containment or isolation where active control cannot be trusted.",
+    "Required challenge questions"
+   ],
+   "answer": "Yes",
+   "basis": "Not ruled out: no software exists yet, and shared design assumptions are not checked.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "SF"
+   ],
+   "fix": "OI-267",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-267 | COMMON-CAUSE REVIEW (R-05 F24): for each catastrophic group, check the two safeguards for shared power, logic, sensors, final element, location and environment, maintenance, operator and supplier; G058 first; include independent CO2 and O2 monitoring (C-330). Gemini's G058 redesign is unverified input | Claude | Open (R-05, 2026-12-01)",
+   "closest_open_items": {
+    "OI-355": "OI-355 CODE REVIEW AND SOFTWARE CHECKS (E-311): Have a person review project scripts and AI-written code changes, check each major calculation's code against an independent hand calculation, add input range checks to the scripts, and record the technical reason each software tool was chosen. Claude ",
+    "OI-343": "OI-343 INBOUND LICENCES (E-308, blind review P160): record the licence, usage restrictions, cost and availability of every tool, dataset and source the project uses (for example BioSim, BVAD, the standards cited, and software libraries such as iapws); the project's own outbound licence is set by DR-",
+    "OI-266": "OI-266 OCCUPANCY-HOLD REGISTER (R-05 F25): OH-01 to OH-06 each with required evidence, test, configuration, specialist discipline, independent reviewer, acceptance authority and closure record; rule: no software or AI result closes a hold Claude Open (R-05, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means a problem exists or is not ruled out; No means it is ruled out.",
+   "item": "P270-008"
+  },
+  {
+   "qid": "Q-0633",
+   "question": "Are integration tests included for connected software components?",
+   "context": [
+    "SECTION 15 — SOFTWARE, CODE AND AUTOMATION QUALITY"
+   ],
+   "answer": "No",
+   "basis": "The release gate checks the site as a whole; there are no integration tests across experiment scripts. [Fix changed from OI-282 to OI-387 after the E-311 pointer sweep (both blind reviewers: does not fit) (reviewers did not agree on the better item; chosen by Claude [CL]).]",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-387",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Connected scripts are checked only once inside an experiment (E-228's control C1 reproduces E-220's results), not by a standing test that runs again (OI-387 open)."
+    },
+    "to_yes": "A test in the repository runs at least one chain of connected scripts, compares the output with stored values within a stated tolerance, and runs on every release.",
+    "next_step": {
+     "action": "Turn E-228's control C1 (reproduce E-220's reserve days) into a stored test with a tolerance, replacing the absolute path in e228_sim.py so it runs from the repository [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-387",
+      "why": "integration tests and tolerances"
+     },
+     {
+      "id": "E-228",
+      "why": "C1 reproduces E-220"
+     },
+     {
+      "id": "E-220",
+      "why": "upstream script"
+     },
+     {
+      "id": "E-309",
+      "why": "rerun audit"
+     },
+     {
+      "id": "OI-355",
+      "why": "code checks"
+     },
+     {
+      "id": "Q-0632",
+      "why": "same open item"
+     }
+    ],
+    "recheck_when": "OI-387 changes status, or the release gate gains a test step."
+   },
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-387 | SOFTWARE TESTS AND TOOL LIMITS (E-311): Add unit tests for mathematical functions, integration tests across connected scripts and set numerical tolerances in every comparison, and document each outside tool's limits and known incompatibilities with a periodic reassessment for obsolescence or better alternatives. | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+   "closest_open_items": {
+    "OI-355": "OI-355 CODE REVIEW AND SOFTWARE CHECKS (E-311): Have a person review project scripts and AI-written code changes, check each major calculation's code against an independent hand calculation, add input range checks to the scripts, and record the technical reason each software tool was chosen. Claude ",
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla",
+    "OI-324": "OI-324 SOFTWARE REGISTER (E-249): one register of every project-developed script and tool (experiment scripts, drawing build, checkers, ledger tools, site build) with its owner, purpose, version or hash, inputs and the decisions that rest on it Claude Open (2026-12-03)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P270-009"
+  },
+  {
+   "qid": "Q-2169",
+   "question": "SW-011 A synthetic dataset is mistaken for real data Is test-fixture provenance preserved?",
+   "context": [
+    "G1. Software adversarial scenarios",
+    "G2. Required software controls",
+    "ID Scenario Expected challenge"
+   ],
+   "answer": "Yes",
+   "basis": "Yes: test-fixture provenance is preserved, and E-358 tried to slip decoys past the checks. The decoy drawing D-450 now carries a visible decoy stamp on its sheet and images, all 27 planted ledger answers carry release DECOY inside each answer, the ledger check refuses a planted answer put in place of a real one or relabelled as current, and a leak guard run before every release catches decoys on the public site or appended to an answer's history (E-358). Limit: machine test inputs inside frozen experiment folders are marked by their file and folder names, not inside their content, because editing them would break their frozen hashes; none is on the public site.",
+   "evidence": [
+    "E-358",
+    "OI-319",
+    "question-ledger/projects/mars-to-table/evidence/E358/E-358_report.md",
+    "question-ledger/projects/mars-to-table/evidence/E358/prereg_E358.md",
+    "question-ledger/tools/check_no_decoys.py",
+    "question-ledger/projects/mars-to-table/decoys/decoy_answers.json"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-358": "Experiments row: E-358 | Decoy marking and whether the gates refuse decoys (Q-2169 reopen; OI-319; part of OI-271): stamp D-450, check the 27 planted answers' marks, try to slip decoys past the ledger check and a new site leak guard | evidence/E358/prereg_E358.md (3fd13dda) frozen before any change or test; tools/check_no_decoys.py; scratch tests restored from git | Q-2169 stays Yes at E2 only if every human-readable decoy is marked, the ledger check refuses a planted answer in place of a real one, the leak guard catches a decoy on a site copy and passes the real site, and does not flag pages that only describe the method | All pass. D-450 stamped on sheet and images; 27 of 27 planted answer [...]",
+    "OI-319": "OpenItems row: OI-319 | SYNTHETIC DATA MARKING (after blind review P106): every decoy, planted or example record carries a visible mark in the record itself (the decoy drawing D-450's title block and sheet, each planted ledger answer, any example dataset), not only a flag in its manifest or a separate file; D-450 reads like a real checked sheet and once reached the public folder (E-223); [CL] marks Claude's choices, not synthetic data | Claude | [struck: Open (2026-12-03)] Resolved (2026-12-09, E-358): D-450 stamped on its sheet and images; all 27 planted answers carry release DECOY in the answer; a leak guard (tools/check_no_decoys.py) runs on the public site and the answers folder before e [...]",
+    "question-ledger/projects/mars-to-table/evidence/E358/E-358_report.md": "File question-ledger/projects/mars-to-table/evidence/E358/E-358_report.md (first lines): # E-358: decoy marking and whether the gates refuse decoys (Q-2169, OI-319, part of OI-271) AI safety gate not yet passed; human review required (DR-25). Preregistered (prereg_E358.md, hash 3fd13dda) before any file was changed or test run. Claude's choices marked [CL]. ## Plain-language summary Both reviewers were right that our earlier \"Yes\" overclaimed. The fake drawing D-450 now carries a large red \"decoy, not a design drawing\" stamp on the sheet itself, and all 27 planted ledger answers already carry a DECOY label inside each answer. We then tried to sneak fakes past our checks. Swapping a real answ [...]",
+    "question-ledger/projects/mars-to-table/evidence/E358/prereg_E358.md": "File question-ledger/projects/mars-to-table/evidence/E358/prereg_E358.md (first lines): # E-358 preregistration: decoy marking and whether the gates refuse decoys (Q-2169, OI-319, part of OI-271) AI safety gate not yet passed; human review required (DR-25). Frozen and hashed before any file is changed or any test runs. Claude's choices marked [CL]. ## Plain-language summary Both reviewers said our \"Yes\" overclaimed: a fake drawing used to test our checks (D-450) looks like a real sheet and once reached the public site, and nobody has tested that our checks refuse fakes. This test marks every fake a person could mistake for real, and then tries to sneak fakes past the checks to see whether th [...]",
+    "question-ledger/tools/check_no_decoys.py": "File question-ledger/tools/check_no_decoys.py (first lines): \"\"\"Leak guard (E-358, OI-319): fail if any decoy, planted or synthetic item is in a public site folder. Checks file names, in-content decoy marks (planted answers' release \"DECOY\", the D-450 stamp text) and known decoy file hashes. Usage: python3 check_no_decoys.py SITE_DIR -> prints JSON, exits 1 on any hit.\"\"\" import sys, os, re, json, hashlib STAMP = \"DECOY: SYNTHETIC\" NAME = re.compile(r\"decoy|D-450|synthetic_test|planted\", re.I) KNOWN = { # sha256 prefixes of decoy files, before and after stamping (E-358) \"270c4b0c9040154f\",\"5cace78679cffe63\",\"333de7fe87078995\",\"42c6403b07df8dea\",\"3b4ceecdc3b31740\",\"25faef881bb9cf9c\"} def scan [...]",
+    "question-ledger/projects/mars-to-table/decoys/decoy_answers.json": "File question-ledger/projects/mars-to-table/decoys/decoy_answers.json (first lines): { \"note\": \"Planted wrong answers. Each must fail its targeted rule (rule L10). Release DECOY is never counted.\", \"decoys\": [ { \"id\": \"DEC-01\", \"targets\": \"L2\", \"answer\": { \"qid\": \"Q-0001\", \"release\": \"DECOY\", \"answered_by\": \"Claude (answering)\", \"answer\": \"Partly\", \"basis\": \"Some of it is done in the record.\", \"review\": { \"reviewer\": \"independent reviewer\", \"verdict\": \"agree\", \"answer_hash\": \"211c93f5b858db43\" } } }, { \"id\": \"DEC-02\", \"targets\": \"L3\", \"answer\": { \"qid\": \"Q-0001\", \"release\": \"DECOY\", \"answered_by\": \"Claude (answering)\", \"answer\": \"Yes\", \"basis\": \"The objective is stated on the home pag"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-271": "OI-271 CHECKER FAULT INJECTION (R-05 F30, F43): attack our release gate, drawing checker, claims check, hold checker and language checker with missing files, bad hashes, right hash on the wrong file, stale manifest, duplicate run as replicate, omitted value, failed-then-passed retest, unauthorized s",
+    "OI-320": "OI-320 DECOY DESIGN AND REVIEWER BLINDNESS (E-246 night 0): (1) in every packet P001 to P110 the planted wrong answer sat beside the real answer to the same question, so the 454 of 455 catch record probably flatters the reviewers; fixed from E-246 on; still to do: carry the caveat wherever the old r",
+    "OI-428": "OI-428 REVIEW COPY SHOWED LEDGER ANSWERS (found by blind reviewer P226): from E-253 (2026-12-03) the audit page printed every ledger answer word, and about 894 entries in full with basis and fix, and the review copy kept it, so a reviewer could look up a published answer instead of reading the recor"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P270-010"
+  },
+  {
+   "qid": "CQ-36",
+   "question": "Is any synthetic or example data marked so it can never be read as a result?",
+   "context": [
+    "R-05 core questions",
+    "F. Outside input"
+   ],
+   "answer": "Yes",
+   "basis": "Yes: every synthetic or example item a person could read as a result now carries a mark inside it (the D-450 decoy stamp on sheet and images; release DECOY on every planted ledger answer), and a leak guard before every release fails if one reaches the public site or the current answers (E-358, OI-319 resolved). Limit: machine test inputs inside frozen experiment folders are marked by their file and folder names, not inside their content, because editing them would break their frozen hashes; none is on the public site.",
+   "evidence": [
+    "E-358",
+    "OI-319",
+    "question-ledger/projects/mars-to-table/evidence/E358/E-358_report.md",
+    "question-ledger/projects/mars-to-table/evidence/E358/prereg_E358.md",
+    "question-ledger/tools/check_no_decoys.py",
+    "question-ledger/projects/mars-to-table/decoys/decoy_answers.json"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-358": "Experiments row: E-358 | Decoy marking and whether the gates refuse decoys (Q-2169 reopen; OI-319; part of OI-271): stamp D-450, check the 27 planted answers' marks, try to slip decoys past the ledger check and a new site leak guard | evidence/E358/prereg_E358.md (3fd13dda) frozen before any change or test; tools/check_no_decoys.py; scratch tests restored from git | Q-2169 stays Yes at E2 only if every human-readable decoy is marked, the ledger check refuses a planted answer in place of a real one, the leak guard catches a decoy on a site copy and passes the real site, and does not flag pages that only describe the method | All pass. D-450 stamped on sheet and images; 27 of 27 planted answer [...]",
+    "OI-319": "OpenItems row: OI-319 | SYNTHETIC DATA MARKING (after blind review P106): every decoy, planted or example record carries a visible mark in the record itself (the decoy drawing D-450's title block and sheet, each planted ledger answer, any example dataset), not only a flag in its manifest or a separate file; D-450 reads like a real checked sheet and once reached the public folder (E-223); [CL] marks Claude's choices, not synthetic data | Claude | [struck: Open (2026-12-03)] Resolved (2026-12-09, E-358): D-450 stamped on its sheet and images; all 27 planted answers carry release DECOY in the answer; a leak guard (tools/check_no_decoys.py) runs on the public site and the answers folder before e [...]",
+    "question-ledger/projects/mars-to-table/evidence/E358/E-358_report.md": "File question-ledger/projects/mars-to-table/evidence/E358/E-358_report.md (first lines): # E-358: decoy marking and whether the gates refuse decoys (Q-2169, OI-319, part of OI-271) AI safety gate not yet passed; human review required (DR-25). Preregistered (prereg_E358.md, hash 3fd13dda) before any file was changed or test run. Claude's choices marked [CL]. ## Plain-language summary Both reviewers were right that our earlier \"Yes\" overclaimed. The fake drawing D-450 now carries a large red \"decoy, not a design drawing\" stamp on the sheet itself, and all 27 planted ledger answers already carry a DECOY label inside each answer. We then tried to sneak fakes past our checks. Swapping a real answ [...]",
+    "question-ledger/projects/mars-to-table/evidence/E358/prereg_E358.md": "File question-ledger/projects/mars-to-table/evidence/E358/prereg_E358.md (first lines): # E-358 preregistration: decoy marking and whether the gates refuse decoys (Q-2169, OI-319, part of OI-271) AI safety gate not yet passed; human review required (DR-25). Frozen and hashed before any file is changed or any test runs. Claude's choices marked [CL]. ## Plain-language summary Both reviewers said our \"Yes\" overclaimed: a fake drawing used to test our checks (D-450) looks like a real sheet and once reached the public site, and nobody has tested that our checks refuse fakes. This test marks every fake a person could mistake for real, and then tries to sneak fakes past the checks to see whether th [...]",
+    "question-ledger/tools/check_no_decoys.py": "File question-ledger/tools/check_no_decoys.py (first lines): \"\"\"Leak guard (E-358, OI-319): fail if any decoy, planted or synthetic item is in a public site folder. Checks file names, in-content decoy marks (planted answers' release \"DECOY\", the D-450 stamp text) and known decoy file hashes. Usage: python3 check_no_decoys.py SITE_DIR -> prints JSON, exits 1 on any hit.\"\"\" import sys, os, re, json, hashlib STAMP = \"DECOY: SYNTHETIC\" NAME = re.compile(r\"decoy|D-450|synthetic_test|planted\", re.I) KNOWN = { # sha256 prefixes of decoy files, before and after stamping (E-358) \"270c4b0c9040154f\",\"5cace78679cffe63\",\"333de7fe87078995\",\"42c6403b07df8dea\",\"3b4ceecdc3b31740\",\"25faef881bb9cf9c\"} def scan [...]",
+    "question-ledger/projects/mars-to-table/decoys/decoy_answers.json": "File question-ledger/projects/mars-to-table/decoys/decoy_answers.json (first lines): { \"note\": \"Planted wrong answers. Each must fail its targeted rule (rule L10). Release DECOY is never counted.\", \"decoys\": [ { \"id\": \"DEC-01\", \"targets\": \"L2\", \"answer\": { \"qid\": \"Q-0001\", \"release\": \"DECOY\", \"answered_by\": \"Claude (answering)\", \"answer\": \"Partly\", \"basis\": \"Some of it is done in the record.\", \"review\": { \"reviewer\": \"independent reviewer\", \"verdict\": \"agree\", \"answer_hash\": \"211c93f5b858db43\" } } }, { \"id\": \"DEC-02\", \"targets\": \"L3\", \"answer\": { \"qid\": \"Q-0001\", \"release\": \"DECOY\", \"answered_by\": \"Claude (answering)\", \"answer\": \"Yes\", \"basis\": \"The objective is stated on the home pag"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-271": "OI-271 CHECKER FAULT INJECTION (R-05 F30, F43): attack our release gate, drawing checker, claims check, hold checker and language checker with missing files, bad hashes, right hash on the wrong file, stale manifest, duplicate run as replicate, omitted value, failed-then-passed retest, unauthorized s",
+    "OI-318": "OI-318 EVIDENCE INDEX CONTENT HASHES (after blind review P105): 379 evidence IDs (drawing sheets, holds, public claims, hazard groups, occupancy holds) carry the placeholder 'present' instead of a hash of their content, so a change to one never makes the answers citing it STALE; hash each from its s",
+    "OI-320": "OI-320 DECOY DESIGN AND REVIEWER BLINDNESS (E-246 night 0): (1) in every packet P001 to P110 the planted wrong answer sat beside the real answer to the same question, so the 454 of 455 catch record probably flatters the reviewers; fixed from E-246 on; still to do: carry the caveat wherever the old r"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P270-011"
+  }
+ ]
+}
