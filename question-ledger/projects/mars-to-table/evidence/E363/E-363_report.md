@@ -17,12 +17,12 @@ This release fixes the old crop-plan numbers E-362 found, except the D-300 water
 
 The 25 reviewed answers that cite a changed sheet were rechecked and went to blind review; both reviewers agreed with all 25. The standing deep sheet check ran on the three changed sheets and found two real gaps, now open items: how the fruiting crops get pollinated (OI-499), and what water the Earth twin is fed (OI-500).
 
-One correction to E-362: the D-300 water figures were not undeclared. D-001 already said they stay on the earlier basis under HOLD 154. D-300 just didn't say so itself.
+One correction to E-362: the D-300 water figures were not undeclared. ~~D-001~~ D-005 already said they stay on the earlier basis under HOLD 154 (E-364 correction: I first named the wrong sheet). D-300 just didn't say so itself.
 
 One decision is yours: which arm of the sheet check to keep (see the end).
 
 ## What was frozen
-- prereg_E363.md: frozen as 268ac4c4 before any change. Amendment A1, written after reading D-001 and before any build, adds the D-300 label.
+- prereg_E363.md: frozen as 268ac4c4 before any change. Amendment A1, written after reading ~~D-001~~ D-005 (the frozen text says D-001; the note is on D-005) and before any build, adds the D-300 label.
 - Rev ER was built from draw_eq.py by counted, exact replacements (patch_er.py). Build command: `M2T_INK=1 M2T_NUDGES=E340/nudges_EM.json python3 draw_er.py revER`. Input hashes are in build_hashes_pre.txt.
 - Site edits were made by counted replacements (site_fix.py), with every new value read from its source file.
 
