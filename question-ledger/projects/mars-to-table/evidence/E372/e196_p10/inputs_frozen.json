@@ -1,0 +1,80 @@
+{
+ "_about": "E-196 frozen inputs: power-free freeze protection of the module coolant half loops (HOLD 51). Frozen 2026-11-29 before running.",
+ "inventory_L": {
+  "G1": 106.0,
+  "G2": 106.0,
+  "G3": 164.0,
+  "G4": 164.0
+ },
+ "design_flow_L_min": {
+  "G1": 58.0,
+  "G2": 53.0,
+  "G3": 138.0,
+  "G4": 144.0
+ },
+ "dp_comp_kPa": 140.0,
+ "src_loop": "E-372 A2: E-366 results_E195_P10.json (bigger crop plan), rounded as E-196 rounded E-195",
+ "cooling": {
+  "T_start_C": 20.0,
+  "T_hold_C": 5.0,
+  "sink_C": {
+   "mars": -100.0,
+   "moon": -170.0
+  },
+  "hold_h": {
+   "mars_50mm_k0.01": 5.573,
+   "mars_100mm_k0.0066": 16.888,
+   "moon_MLI_low": 86.95,
+   "mars_bare": 0.428
+  },
+  "src": "E-068: time for a dead module to fall from 20 to 5 degC, linear loss to the sink"
+ },
+ "T_valve_C": 2.0,
+ "T_freeze_C": 0.0,
+ "src_valve": "self-acting valve opens at about 2 degC (as FPV-NS-Gn, SF-31); water freezes at 0 degC",
+ "g": {
+  "mars": 3.71,
+  "moon": 1.62,
+  "earth": 9.81
+ },
+ "h_m": 1.0,
+ "src_h": "loop high point about 1 m above the drain tank inlet [CL]",
+ "orifice": {
+  "bore_mm": 25.0,
+  "Cd": 0.6
+ },
+ "src_orifice": "drain valve bore and discharge coefficient [CL]",
+ "falling_head_factor": 2.0,
+ "src_fhf": "time to empty taken as twice the time at the starting flow [CL]",
+ "gas": {
+  "push_kPa": 50.0,
+  "cabin_kPa": 56.5,
+  "T_K": 275.0,
+  "bottle_MPa": 10.0,
+  "margin": 1.5,
+  "gas": "N2",
+  "M": 0.028,
+  "src": "self-acting regulator holds 50 kPa above cabin; nitrogen bottle 10 MPa; 1.5x gas margin [CL]"
+ },
+ "tank": {
+  "factor": 1.5,
+  "max_fill": 0.667,
+  "src": "drain tank at least 1.5 x inventory, filled at most two thirds so freezing water has room (with HOLD 37 liner) [CL]"
+ },
+ "options": {
+  "F1": "gravity drain: self-acting valve at the loop low point drains to an insulated drain tank; vacuum breaker at the high point lets room air in",
+  "F2": "keep warm with heaters on the survival bus",
+  "F3": "insulation and thermal mass only",
+  "F4": "gas-assisted drain: as F1, but a self-acting valve at the high point admits nitrogen from a charged bottle through a self-acting regulator, pushing the water out"
+ },
+ "rules": {
+  "R1": "works with no power at all",
+  "R2": "drain completes in at most half the time the room takes to fall from 2 to 0 degC, for every module at the worst insulated Mars case (50 mm aerogel, k 0.01) and on the Moon, using the slower of a turbulent (square-law) and a laminar (linear) loop resistance",
+  "R3": "no water left in the pipes below 0 degC at the hold (F3: room must not reach 0 degC)"
+ },
+ "choice": "among options passing R1 to R3, prefer the one without stored gas; else the gas-assisted one",
+ "checks": {
+  "D1": "F2 must fail R1",
+  "S1": "report the bare-shell Mars case (insulation lost) as a sensitivity, not a rule"
+ }
+}
