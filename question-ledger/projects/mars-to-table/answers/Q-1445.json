@@ -6509,6 +6509,73 @@
    },
    "carried_from": "2026-12-07-RevEG-E-321",
    "carried_on": "2026-12-11"
+  },
+  {
+   "qid": "Q-1445",
+   "answer": "No",
+   "basis": "Analysis scripts do not handle error conditions explicitly beyond failing loudly. [Fix changed from OI-282 to OI-355 after the E-311 pointer sweep (both blind reviewers: does not fit) (reviewers did not agree on the better item; chosen by Claude [CL]).] [Follow-up corrected after ledger blind review P214 (both reviewers: E-228 to E-231, E-258 and others also keep scripts with frozen inputs (OI-419)); checked against the record; chosen by Claude [CL].]",
+   "evidence": [],
+   "facts": [],
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-355",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Scripts fail loudly but do not check input ranges or units; OI-355 lists adding range checks and is open."
+    },
+    "to_yes": "Each major script refuses out-of-range or wrong-unit inputs with a named error, and a test shows a deliberately bad input is refused.",
+    "next_step": {
+     "action": "Add range and unit checks to e220_sim.py, one of the scripts already in the repository with frozen inputs (others include E-228 to E-231 and E-258; OI-419), and show a deliberately out-of-range input is refused; reuse the pattern for later scripts [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-355",
+      "why": "code review and input range checks"
+     },
+     {
+      "id": "E-220",
+      "why": "script in repository"
+     },
+     {
+      "id": "OI-282",
+      "why": "scripts into the repository"
+     },
+     {
+      "id": "Q-0119",
+      "why": "same open item: independent checks"
+     },
+     {
+      "id": "OI-419",
+      "why": "which scripts are in the repository"
+     }
+    ],
+    "recheck_when": "OI-355 is closed or a script gains input checks."
+   },
+   "release": "2026-12-11-RevFE-E-388",
+   "answered_by": "Claude (answering)",
+   "date": "2026-12-07",
+   "evidence_hashes": {
+    "OI-355": "43cca3e1d1501c25"
+   },
+   "fact_values": {},
+   "review": {
+    "reviewer": "Automated blind review, two models (opus + sonnet)",
+    "verdict": "agree",
+    "reason": "No input range or unit checks are recorded for the analysis scripts; OI-355 names adding input range checks; e220_sim.py and the E-228 scripts are in the repository as stated. | No is right: scripts contain no range or unit checks (at most hash asserts that fail loudly); OI-355 names adding input range checks and is open.",
+    "date": "2026-12-07",
+    "packet": "P215",
+    "models": [
+     "opus",
+     "sonnet"
+    ],
+    "answer_hash": "ff4a78c8478b03a3"
+   },
+   "carried_from": "2026-12-07-RevEG-E-321",
+   "carried_on": "2026-12-11"
   }
  ]
 }
