@@ -61,3 +61,6 @@ AI safety gate not yet passed; human review required (DR-25). Claude's choices a
 2. **Wait for the harvest re-size (HOLD 156).** Then do one combined water and harvest run, under a rule written in advance that checks calibration controls on the earlier inputs only. This is cleaner, and it settles the tank size once. D-300 to D-302 stay labelled earlier plan until then.
 
 My recommendation is option 2.
+
+## Correction (E-371)
+~~E-185: K1 to K9 and the post hoc drain choice unchanged.~~ This was not quite right. In this run, E-185's option B (not the design) changed one per-room check from fail to pass: K2 for G3, whether the make-up branch delivers its design flow. My comparison here checked only the top-level rules. E-371 caught it.
