@@ -2,16 +2,18 @@
 
 AI safety gate not yet passed; human review required (DR-25).
 
+> **CORRECTION (E-386, 2026-12-11).** This report used too little nutrient pump and controls power, and wrongly said pump power was not in the record. E-188's device list (rerun in E-374) gives about 2.0 to 2.2 kW of pumps and 3.2 to 3.5 kW of controls per room. With those figures, battery mode runs the pumps about 4.45 h on Mars and 4.50 h on the Moon, against 2.63 and 2.90 h for the published order. The order is still sound, but the figures struck through below are wrong. See E-386.
+
 ## Plain-language summary
 - **The idea:** today, when both power sources fail, the batteries keep everything that counts as survival running (heaters, fans, cooling pumps, nutrient pumps), with the rooms held at 20 degC. They run flat in about 3 hours, and then the nutrient pumps stop while the rooms slowly cool.
 - **A better order:** turn off the room heaters, fans and cooling pumps at first, and keep only the nutrient pumps and the controls running. Those are cheap. Let the rooms cool slowly on their own, and switch the heaters back on only when a room gets down to a floor temperature.
 - **On Mars**, with a 12 degC floor:
-  - the pumps run 6.6 h instead of 2.9 h;
+  - ~~the pumps run 6.6 h instead of 2.9 h;~~
   - the hours with no flow before a room reaches 5 degC fall from 6.75 to 3.27;
   - the crops get no extra hours of cold;
   - the rooms reach 5 degC slightly later (9.9 h instead of 9.6 h).
 - **On Mars with a 6 degC floor**, the pumps run almost to freezing (9.7 h, only 0.5 h without flow). The price is about 5.5 h below 10 degC instead of 2.4 h, which harms cold-sensitive crops like pepper, sweet potato, peanut and bean.
-- **On the Moon** the rooms lose heat so slowly that the pumps would run about 36 hours instead of 3. The Moon's long cool-down after that is still without flow.
+- **On the Moon** the rooms lose heat so slowly that ~~the pumps would run about 36 hours instead of 3.~~ The Moon's long cool-down after that is still without flow.
 - **A correction to E-380:** on Mars, in the worst case, the rooms alone lose about 44 kW of heat. The published 43 kW survival load is a little low, so E-380's 2.9 h is closer to 2.75 h today. It still passes the 1-hour duty. I opened OI-520 to replace that rough figure with a proper load list.
 
 ## Method (freeze, rule, control, report)
@@ -19,7 +21,7 @@ AI safety gate not yet passed; human review required (DR-25).
   - Lumped room model from E-068, as rerun on the current room in E-376.
   - Batteries as in E-380 (128.4 kWh usable).
   - Mars heat loss through 50 mm aerogel to a -100 degC sink; Moon loss through blankets.
-- **Nutrient pump power:** not in the record. A hydraulic bracket of 0.3 to 2.0 kW total is used [CL].
+- ~~**Nutrient pump power:** not in the record. A hydraulic bracket of 0.3 to 2.0 kW total is used [CL].~~
 - **Heat accounting:** every watt used inside a room ends up as heat in that room.
 - **Orders compared:**
   - **O0:** as published. All survival loads at 32 to 43 kW; the rooms are held at 20 degC until the batteries are empty.
