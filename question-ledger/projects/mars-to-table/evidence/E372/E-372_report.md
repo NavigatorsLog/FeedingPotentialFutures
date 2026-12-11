@@ -62,3 +62,6 @@ AI safety gate not yet passed; human review required (DR-25). Claude's choices a
 - Room air (HOLD 152).
 - The residue loop (HOLD 158, including D-300's straw and bran line).
 - Heater gas (HOLD 159).
+
+## Blind review
+Packet P286 was accepted: both reviewers caught the planted item, and all seven re-recorded answers were reviewed. Both reviewers disagreed with Q-1551 (a second look): E-213 does not show capabilities being deferred, and OI-27 is not a deferral. Q-1551 joins Q-2105 and Q-1185 in the reopen queue.
