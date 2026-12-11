@@ -4235,6 +4235,17 @@
     "Answers saying life support is never shed (Q-2029, Q-2309, Q-2420, Q-2436, Q-1937) refer to the load-shed tiers on reactor loss (plan v8), which DR-124 does not change; crew life support is not on these buses; checked and unchanged",
     "0",
     "2026-12-11"
+   ],
+   [
+    "E-385",
+    "Battery-mode switching for DR-124 (OI-521, HOLD 165): normally closed contactors K-BM-Gn-A and -B in the fan and coolant pump branches, opened only on a CTL-Gn command with a hardwired permissive (ATS-01 and ATS-02 'no source', K-LED-Gn open); P-NS-Gn never switched; heater set point 12 degC",
+    "prereg_E385.md and run_E385.py with E-067's single-failure functions loaded unchanged (FROZEN_E385.txt, before running); normal state (sources live, lights on) and battery state (both sources lost, buses on ride-through)",
+    "PASS only if: no single failure (E-067 T-Q list plus 34 new failure modes) loses a survival function in the normal state (R1); with no failure every module reaches battery mode (R2a); in battery state no single failure stops nutrient flow, heat or control (R2b); a module that misses battery mode is only in the published order or half-and-half (R2c). Controls: E-067 rerun identical; T-Q still no failing single; software-only interlock decoy T-BMS must fail R1",
+    "PASS: R1, R2a, R2b, R2c hold; controls 3 of 3 (decoy T-BMS fails on a wrong controller output, which stops both half loops with lights on). Reversions in battery state: a dead CTL-Gn returns that module to the published order; a stuck-closed K-BM leaves half and half; a stuck 'no source' signal returns every module to the published order (a common point, safe because it is the E-380 baseline). Drawn on D-210, Rev FD; HOLD 165 resolved",
+    "Battery mode is designed to fail back to the published order, never worse; OI-521 closed",
+    "Heater set point is software (a controller fault could set 12 degC with lights on; room temperature alarms D-612 catch it); natural circulation in the coolant loop with pumps off not modelled; one 'no source' contact per transfer switch is a common point (two per switch would remove it); desk screen, one look",
+    "1",
+    "2026-12-11"
    ]
   ]
  },
@@ -9622,7 +9633,7 @@
     "OI-521",
     "BATTERY MODE SWITCHING (DR-124, HOLD 165): design the contactors and controller logic so that, with MDP-01 and BKP-HAB both lost, CTL-Gn stops FN-Gn and P-CW-Gn on each section while P-NS-Gn on the same section keeps running, holds TCV-Gn-107 and TCV-Gn-117 shut, and moves the HTR-Gn set point to 12 degC; check it against the single-failure list (E-067) and the SIS-01 functions (D-600)",
     "Claude",
-    "Open (2026-12-11), from E-384"
+    "~~Open (2026-12-11), from E-384~~ Closed 2026-12-11 (E-385): K-BM-Gn contactors with a hardwired permissive pass the single-failure screen; drawn on D-210 Rev FD"
    ]
   ]
  },
