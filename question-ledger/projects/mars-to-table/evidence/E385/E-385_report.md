@@ -50,6 +50,12 @@ AI safety gate not yet passed; human review required (DR-25). Christopher's "Pro
   - The note was trimmed. The run-time figures stay in the E-383 report.
 - **Changed sheets:** D-210, plus the registers D-001, D-005 and D-006.
 
+## Ledger
+- **Re-recorded unchanged:** Q-0023, Q-0438, Q-1855 and Q-3187 cite the changed sheets. Q-3187 still holds, since both buses are still fed from MDP-01 and BKP-HAB.
+- **Q-0056 reworded again:** it had named Rev FC. It now names no revision letter at all; release.json gives the current one.
+- **Blind review P296:** 12 items, decoys caught 2 of 2, accepted.
+- **Reopen queue:** unchanged at four (Q-2435, Q-2462, Q-1313, Q-2689).
+
 ## Limits
 - **Heater setting:** it is in software. A controller fault could set 12 degC with the lights on; the room temperature alarms (D-612) would catch it.
 - **Cooling loop:** natural circulation with its pumps off is not modelled.
