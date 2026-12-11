@@ -1,0 +1,101 @@
+{
+ "_about": "E-194 frozen inputs: anaerobic residue loop sizing for HOLDs 66 (nutrient return), 67 (thermal step), 68 (relief and off-gas treatment), 70 (off-gas flow, H2S scrubber, oxidizer). Frozen 2026-11-29 before running.",
+ "from_E193": {
+  "feed_dry": 6.88,
+  "C_kg_d": 2.89,
+  "N_g_d": 103.0,
+  "K_g_d": 172.0,
+  "ash_frac": 0.1,
+  "C_gas_frac": 0.417,
+  "ch4_m3_d_STP": {
+   "design": 1.24,
+   "high": 1.86
+  },
+  "biogas_m3_h": {
+   "design": 0.182,
+   "high": 0.274
+  },
+  "peak_factor": 3.0,
+  "q_ext_high": 36.1,
+  "N_liquor_frac": 0.6,
+  "fresh_kg_d": 68.8
+ },
+ "P_kPa": 56.5,
+ "T_C": 23.0,
+ "H2S_ppm": {
+  "design": 1000,
+  "high": 3000
+ },
+ "src_h2s": "raw biogas 200 to over 3,000 ppm (Mulbry, Lansing, Coker 2017); crop residue taken at 1,000 design [CL]",
+ "scr": {
+  "cap_kgS_per_kg": 0.1,
+  "change_d": 180,
+  "out_ppm": 10,
+  "bulk_kg_L": 0.8,
+  "src": "iron oxide media sulfur capacity, change interval, outlet target, density [CL]"
+ },
+ "press_solids": 0.25,
+ "dry_moisture": 0.1,
+ "cake_LHV_MJ_kg": 14.0,
+ "src_cake": "screw press to 25% solids; dry to 10% moisture; dried digestate about 14 MJ/kg [CL]",
+ "tox": {
+  "T_C": 850,
+  "res_s": 2.0,
+  "excess_air": 2.0,
+  "fuelN_to_NO": 0.25,
+  "sorbent_eff": 0.9,
+  "cat_CO_eff": 0.99,
+  "src": "850 degC for 2 s (EU incineration practice); excess air 2, fuel N to NO 25%, NOx/SO2 sorbent 90% [CL]; Ames fluidized-bed incinerator tested in EHTI Phase 3; wheat-straw activated carbon for NOx (NASA, LBNL)"
+ },
+ "tox_options": {
+  "T1": "dry digestate cake, oxidize at 850 degC 2 s with catalytic afterburner CAT-C1 and NOx/SO2 sorbent",
+  "T2": "supercritical water oxidation (about 22 MPa)",
+  "T3": "no thermal step: store dried cake"
+ },
+ "vessel": {
+  "design_kPa_g": 10.0,
+  "normal_dp_kPa": 0.3,
+  "psv_set_kPa_g": 5.0,
+  "blanket_cap_m3_h": 1.0,
+  "src": "BR-C1 low-pressure vessel design 10 kPa gauge, normal 0.3 kPa above EN-C1-03, PSV set 5 kPa gauge, CO2 blanket line orifice cap 1.0 m3/h [CL]"
+ },
+ "existing_max_kPa_g": 18.5,
+ "src_vmax": "module design 75 kPa absolute (D-611)",
+ "fan": {
+  "margin": 1.5,
+  "min_m3_h": 60.0,
+  "cap_m3_h": 300.0,
+  "src": "FN-C1-02 at least 1.5 times the E-193 peak extraction, rounded up to 60 m3/h; E-191 allowance 300 m3/h [CL]"
+ },
+ "nutrient": {
+  "crop_N_g_d": 330.0,
+  "src_cropN": "crop biomass 13.2 kg/d dry (E-190) at 2.5% N [CL]",
+  "NH4_max_share": 0.1,
+  "src_nh4": "sensitive crops (tomato, pepper, lettuce) 5 to 10% of total N; most crops 10 to 15% (scienceinhydroponics 2025); G1 grows lettuce and pepper",
+  "TOC_max_mg_L": 100.0,
+  "src_toc": "aerobic polishing of liquid digestate reached TOC below 100 mg/L, about 90% removal (Univ. Pretoria 2024)",
+  "nit_eff": 0.95,
+  "toc_in_mg_L": 1500.0,
+  "toc_rem": 0.9,
+  "src_nit": "nitrification 95%, liquor TOC 1,500 mg/L, polishing 90% [CL]",
+  "rate_gN_m2_d": 0.5,
+  "area_m2_m3": 500.0,
+  "fill": 0.5,
+  "src_mbbr": "moving-bed biofilm nitrification 0.5 g N/m2/d, carrier 500 m2/m3, 50% fill [CL]; Pelayo Lind et al. 2021 used moving-bed nitrification for digestate hydroponics"
+ },
+ "options66": {
+  "N1": "return filtered liquor directly",
+  "N2": "nitrify and polish liquor in NIT-C1 (moving-bed), dissolve ash in it, filter, test, return",
+  "N3": "send liquor to the thermal step (N lost)"
+ },
+ "rules": {
+  "K67": "T: carbon to CO2 at least 80% of what reaches the step; minerals (K) recovered at least 80%; no pressure above the module design; average heat release at least drying need",
+  "K70": "scrubber change at least 180 d at the high H2S case; FN-C1-02 at least 1.5x peak extraction and within 300 m3/h",
+  "K68": "PSV set below vessel design; relief capacity at least peak biogas plus failed-open blanket",
+  "K66": "delivered NH4 at most 10% of crop N supplied by the return; TOC at most 100 mg/L; N returned at least 50% (E-193 R3)"
+ },
+ "checks": {
+  "C1": "press and dryer water balance closes within 1%",
+  "D1": "option N1 (direct liquor) must fail K66"
+ }
+}
