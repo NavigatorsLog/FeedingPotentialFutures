@@ -1,0 +1,121 @@
+{
+ "note": "E-386 inputs, frozen before running. AI safety gate not yet passed; human review required (DR-25). [CL] marks Claude choices.",
+ "battery": {
+  "units": 2,
+  "kWh_nameplate_per_unit": 105.6,
+  "usable_frac": 0.608,
+  "src": "E-348, E-154, E-161 (as E-380)"
+ },
+ "preshed": {
+  "kW": 156.4,
+  "s": {
+   "worst": 60,
+   "low": 1
+  },
+  "src": "E-344, E-154 (as E-380)"
+ },
+ "module": {
+  "A_shell_m2": 459.1585812694209,
+  "cap_MJ_K": {
+   "G1": 18.38577628041778,
+   "G2": 18.99237293872255,
+   "G3": 18.992372938722553,
+   "G4": 16.695731977549094
+  },
+  "T0_degC": 20,
+  "freeze_degC": 5,
+  "src": "E-068 freeze model as rerun on the current room in E-376 (G/E068/e068_freeze_out.json)"
+ },
+ "mars": {
+  "sink_degC": -100,
+  "aerogel_k": {
+   "worst": 0.01,
+   "low": 0.0066
+  },
+  "thick_m": 0.05,
+  "bay_heater_kW_per_unit": 0.281,
+  "src": "E-068 sources (sink -100 degC, aerogel 0.0066 to 0.01 W/m K, 50 mm per E-376); bay heater E-348"
+ },
+ "moon": {
+  "sink_degC": -170,
+  "flux_W_m2_at_20C": {
+   "worst": 1.5,
+   "low": 0.5
+  },
+  "bay_heater_kW_per_unit": 0.018,
+  "src": "E-068 sources (MLI 0.5 W/m2 lab, 3x for real blankets), scaled linearly with T minus sink as E-068 does"
+ },
+ "devices_src": "E-188 knock-on equipment list on the bigger crop plan (E-374 p10/E188/knockon_results.json): fans FN each rated for full duty, nutrient pump P-NS and coolant pump P-CW one duty shared by A and B (E-178 W/m2 allowances x lit area), P-CD, CTL steady, HTT 0.5 kW, HTR sized reheat; canopy fans CF, dosing P-DOS and UV-C UVC are not survival loads (D-210) and are shed",
+ "per_room_kW": {
+  "G1": {
+   "fan_each": 2.47,
+   "P_NS_duty": 2.14,
+   "P_CW_duty": 0.75,
+   "P_CD": 0.2,
+   "CTL": 3.39,
+   "HTT": 0.5
+  },
+  "G2": {
+   "fan_each": 2.89,
+   "P_NS_duty": 2.21,
+   "P_CW_duty": 0.78,
+   "P_CD": 0.2,
+   "CTL": 3.5,
+   "HTT": 0.5
+  },
+  "G3": {
+   "fan_each": 6.19,
+   "P_NS_duty": 2.21,
+   "P_CW_duty": 0.78,
+   "P_CD": 0.2,
+   "CTL": 3.5,
+   "HTT": 0.5
+  },
+  "G4": {
+   "fan_each": 6.44,
+   "P_NS_duty": 2.04,
+   "P_CW_duty": 0.72,
+   "P_CD": 0.2,
+   "CTL": 3.23,
+   "HTT": 0.5
+  }
+ },
+ "HTR_rating_kW": 12.5,
+ "src_HTR": "DR-69 room heater HTR-Gn 12.5 kW",
+ "fan_low_speed_frac": {
+  "worst": 0.7,
+  "low": 0.5
+ },
+ "src_fan_low": "[CL] K-SHD drops both fans to low speed (D-210); speed not recorded; 50 to 70% speed, power by the cube law, both fans running",
+ "outside_kW": {
+  "commons_essential": 1.02,
+  "spine_fan_coils_TCS_HAB": 0.547,
+  "TCS_EM_pumps_standby": 0.034,
+  "moon_TCS_EM_spine_coils_standby_heat": 0.239,
+  "system_boards_unrecorded": {
+   "worst": 1.0,
+   "low": 0.5
+  }
+ },
+ "src_outside": "E-177 (commons), E-368 always-on loads (spine fan coils, TCS-EM standby), [CL] 0.5 to 1.0 kW for SIS-01, ANN-01, CTL-EM, CTL-SP, P-W-RES, detectors and dampers (not itemized in the record)",
+ "C253_kW": [
+  32,
+  43
+ ],
+ "duty_h": 1.0,
+ "room_limit_degC": 30,
+ "src_room_limit": "E-064 room limit in emergency 30 degC (D-330 table)",
+ "floor_degC": 12,
+ "dt_s": 6,
+ "horizon_h": {
+  "mars": 30,
+  "moon": 240
+ },
+ "E383_assumptions": {
+  "nutrient_pumps_total_kW": {
+   "worst": 2.0,
+   "low": 0.3
+  },
+  "ctl_kW_each": 0.1
+ }
+}

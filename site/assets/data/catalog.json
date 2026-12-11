@@ -4186,7 +4186,7 @@
     "Both essential-bus sources (MDP-01 and BKP-HAB) lost together: do the two ride-through batteries keep every growth module's survival functions running, and for how long? (OI-128, DR-120)",
     "prereg_E380.md, inputs_E380.json, run_E380.py and E-065's e065_power.py unchanged (FROZEN_E380.txt, sha256 before running); E-065 topology with its bus rule wrapped so a bus with a charged ride-through battery stays live",
     "R1 PASS only if every module passes E-065's survival check with both batteries and with either battery alone, and the two units last at least 1.0 h in the worst bracket (43 kW, 60 s pre-shed, Mars heater, end of life); R2 to R4 report hours, time to freezing and restore time. Controls: no batteries must fail every module; E-065 reproduced exactly; hand formula within 0.5%; single-string decoy must fail",
-    "R1 PASS. Both units 2.89 h worst (Mars), 3.94 h low; one unit alone 1.41 h worst; Moon 2.92 h. Time to freezing with no source: Mars 8.5 to 9.6 h, Moon 108 to 319 h. Restore time UNKNOWN (no record). Controls: no batteries fails G1 to G4; E-065 reproduced; hand 2.888 h agrees; decoy 1,098 A per string and 0.09 h fails",
+    "R1 PASS. Both units 2.89 h worst (Mars), 3.94 h low; one unit alone 1.41 h worst; Moon 2.92 h. Time to freezing with no source: Mars 8.5 to 9.6 h, Moon 108 to 319 h. Restore time UNKNOWN (no record). Controls: no batteries fails G1 to G4; E-065 reproduced; hand 2.888 h agrees; decoy 1,098 A per string and 0.09 h fails; NOTE (E-386, 2026-12-11): with the itemized load the published order lasts 2.63 h Mars worst (about 48 kW), not 2.89 h; still above the 1 h duty",
     "The batteries meet their DR-60 duty with about 2.9 times margin when both survive; whether that covers a real outage depends on a restore time no record gives (OI-519 opened); OI-128 stays open",
     "Even split is the conservative bound; survival load 32 to 43 kW is C-253 (E-048), kept unchanged by E-344; unpowered hold from E-376; nutrient flow stops when the batteries do, and how long crops tolerate that is not in the record; crew life support is not on these buses; desk model, one look",
     "1",
@@ -4219,7 +4219,7 @@
     "Battery shedding order after a dual-source power loss: can the nutrient pumps keep running until the rooms reach 5 degC, and at what cost? (OI-519, DR-123)",
     "prereg_E383.md, inputs_E383.json, run_E383.py (FROZEN_E383.txt, sha256 before running); E-068 lumped room model as rerun in E-376; batteries as E-380; nutrient pumps 0.3 to 2.0 kW [CL hydraulic bracket]; O0 published order against O1 minimum-survival order with room heaters held off until a floor of 12 or 6 degC",
     "WORTH PROPOSING only if, Mars worst, O1-12 halves the no-flow hours before 5 degC (R1) without reaching 5 degC more than 10% sooner (R2), and on the Moon (worst) the pumps run at least 24 h (R3). Controls: E-068 rerun identical; O0 reproduces E-380 2.89 h within 2%; heaters-never-on decoy reaches 5 degC within 10% of the 6.74 h hold",
-    "WORTH PROPOSING (R1 narrowly: 3.27 h against 3.38 h). Mars worst: pumps 2.88 to 6.60 h (12 degC floor) or 9.67 h (6 degC floor); no-flow 6.75 to 3.27 or 0.48 h; reach 5 degC 9.63 to 9.87 or 10.15 h; hours below 10 degC 2.37 unchanged or 5.52. Moon worst: pumps 2.92 to 36.4 h. Controls 4 of 4. C3: Mars room heat loss at 20 degC 44.1 kW worst (29.1 low), above the published 43 kW survival load, so E-380 is closer to 2.75 h (still above 1 h); OI-520 opened",
+    "~~WORTH PROPOSING (R1 narrowly: 3.27 h against 3.38 h). Mars worst: pumps 2.88 to 6.60 h (12 degC floor) or 9.67 h (6 degC floor); no-flow 6.75 to 3.27 or 0.48 h; reach 5 degC 9.63 to 9.87 or 10.15 h; hours below 10 degC 2.37 unchanged or 5.52. Moon worst: pumps 2.92 to 36.4 h. Controls 4 of 4. C3: Mars room heat loss at 20 degC 44.1 kW worst (29.1 low), above the published 43 kW survival load, so E-380 is closer to 2.75 h (still above 1 h); OI-520 opened~~ CORRECTED by E-386 (2026-12-11): E-383 used 0.3 to 2.0 kW of nutrient pumps in total and 0.1 kW of controls a room, saying pump power was not in the record; E-188's device list gives about 2.0 to 2.2 kW of pumps and 3.2 to 3.5 kW of controls a room. With those, battery mode runs the pumps 4.45 h on Mars (not 6.60) and 4.50 h on the Moon (not 36.4); still better than the published order (2.63 and 2.90 h)",
     "Three options to Christopher: adopt O1 with a 12 degC floor (recommended), a 6 degC floor, or keep O0 and rely on TP-29",
     "Pump power a bracket; coolant loop assumed isolated from radiators in survival mode; still air not modelled for CO2 or humidity; chilling counted not modelled; no drawing change unless an order is adopted (K-SHD, D-210); desk model, one look",
     "1",
@@ -4244,6 +4244,17 @@
     "PASS: R1, R2a, R2b, R2c hold; controls 3 of 3 (decoy T-BMS fails on a wrong controller output, which stops both half loops with lights on). Reversions in battery state: a dead CTL-Gn returns that module to the published order; a stuck-closed K-BM leaves half and half; a stuck 'no source' signal returns every module to the published order (a common point, safe because it is the E-380 baseline). Drawn on D-210, Rev FD; HOLD 165 resolved",
     "Battery mode is designed to fail back to the published order, never worse; OI-521 closed",
     "Heater set point is software (a controller fault could set 12 degC with lights on; room temperature alarms D-612 catch it); natural circulation in the coolant loop with pumps off not modelled; one 'no source' contact per transfer switch is a common point (two per switch would remove it); desk screen, one look",
+    "1",
+    "2026-12-11"
+   ],
+   [
+    "E-386",
+    "Itemized lights-off survival load from the record's device list (E-188 on the bigger crop plan) and ride-through hours for the published order and the DR-124 battery mode, Mars and Moon (OI-520, DR-125)",
+    "prereg_E386.md, inputs_E386.json, run_E386.py (FROZEN_E386.txt, before running); device list from E-374's rerun of E-188 (fans, one nutrient and one coolant pump duty, condensate pump, controls, trace heat per room); fans at low speed 50 to 70% [CL]; outside-room essentials E-177, E-368, E-348 plus 0.5 to 1.0 kW system boards [CL]; E-068 / E-383 room model",
+    "R1 bottom-up published-order load CONSISTENT with C-253 only if every case is within 32 to 43 kW; R2 published order at least 1.0 h worst case on Mars and Moon; R3 DR-124 SOUND only if, worst case on Mars and Moon, battery mode runs the pumps at least as long and keeps rooms at or below 30 degC. Controls: E-188 rerun identical; E-383 assumptions reproduce 6.60 h within 2%; energy balance within 0.5%",
+    "R1 OUTSIDE: 47.7 kW Mars worst, 35.2 low; 43.3 Moon worst, 34.9 low. R2 PASS: published order 2.63 h Mars worst (E-380 said 2.89), 2.90 h Moon. R3 SOUND: battery mode pumps 4.45 h Mars, 4.50 h Moon (E-383 said 6.6 and 36 h); rooms at most 25.8 degC; Mars no-flow before 5 degC 6.75 to 4.75 h, reaching 5 degC 2% sooner. Controls: C1 and C2 pass; C3 FAILED as frozen (0.58% overdraw from the 60 s step); post hoc at 6 s C3 passes and every result moves 0.02 h or less",
+    "The published survival load is low on Mars (about 48 kW worst, not 43); DR-124 is still sound but its gain is about 1.6 to 1.8 h, not 3.7 to 33 h; controls (3.2 to 3.5 kW a room) and nutrient pumps (2.0 to 2.2 kW a room) dominate battery mode and are allowances, not designs",
+    "Device figures are E-178 W/m2 allowances; fan low speed and system boards are [CL] brackets; Earth not computed (survival on the standby generator); drawings D-201, D-202, D-210 still print 32 to 43 kW (OI-522); desk model, one look",
     "1",
     "2026-12-11"
    ]
@@ -5481,7 +5492,7 @@
     "E-048",
     "e048_feasibility; independent check PASS within 0.5%",
     1.0,
-    "98% recovery assumed until ECLSS integration (OI-84); galley water ratios [CL]; crop darkness tolerance untested (OI-83)"
+    "98% recovery assumed until ECLSS integration (OI-84); galley water ratios [CL]; crop darkness tolerance untested (OI-83); the 32 to 43 kW survival load is a ratio of the P9 lighting power; itemized on P10 it is 34.9 to 47.7 kW for the Moon and Mars (E-386, OI-522)"
    ],
    [
     "C-254",
@@ -9621,19 +9632,25 @@
     "OI-519",
     "DUAL-SOURCE LOSS RESTORE TIME (E-380): if MDP-01 and BKP-HAB are lost together, the two ride-through batteries carry the growth modules' survival loads about 2.9 h (worst case), and a Mars module then holds 5 degC about 5.6 h more, so a source must return within about 8.5 h on Mars (about 108 h on the Moon). Define what fault could take out both sources, how fast either can be restored, and how long crops tolerate no nutrient flow",
     "Claude, Christopher",
-    "Open (E-380, 2026-12-10); PARTLY 2026-12-10 (E-381): the literature gives no crop except wheat a documented tolerance of 5.6 h or more without flow (7 of 8 UNKNOWN); a pump-stop test in the dark on the Earth twin is needed; TP-29 written 2026-12-11 (E-382): 6 h pump-stop test in the dark, pass rule frozen; not run; E-383 (2026-12-11): a minimum-survival shedding order (room heaters held off until 12 degC) roughly halves the Mars no-flow hours and runs the Moon pumps about 36 h; adoption is Christopher's call; DR-124 (2026-12-11) adopts the 12 degC minimum-survival order, drawn on D-210 Rev FC (E-384); crop tolerance still waits on TP-29"
+    "Open (E-380, 2026-12-10); PARTLY 2026-12-10 (E-381): the literature gives no crop except wheat a documented tolerance of 5.6 h or more without flow (7 of 8 UNKNOWN); a pump-stop test in the dark on the Earth twin is needed; TP-29 written 2026-12-11 (E-382): 6 h pump-stop test in the dark, pass rule frozen; not run; E-383 (2026-12-11): a minimum-survival shedding order (room heaters held off until 12 degC) roughly halves the Mars no-flow hours and runs the Moon pumps about 36 h; adoption is Christopher's call; DR-124 (2026-12-11) adopts the 12 degC minimum-survival order, drawn on D-210 Rev FC (E-384); crop tolerance still waits on TP-29; E-386 (2026-12-11): with the itemized loads battery mode runs the pumps about 4.5 h on Mars and the Moon, not 6.6 and 36 h"
    ],
    [
     "OI-520",
     "SURVIVAL LOAD NEVER ITEMIZED (E-383): the 32 to 43 kW lights-off survival load (C-253) is 27 to 36% of the old P9 lighting power (E-048), not a device list; on Mars the four rooms alone lose 44.1 kW at 20 degC in the worst case. Build a bottom-up survival load list (room and trace heaters, nutrient and coolant pumps, fans at low speed, controllers, battery bays, commons essentials) for Mars, Moon and Earth, then rerun E-380's battery hours",
     "Claude",
-    "Open (2026-12-11), from E-383"
+    "~~Open (2026-12-11), from E-383~~ Closed 2026-12-11 (E-386): itemized from E-188's device list; Mars worst 47.7 kW, Moon 43.3 kW; battery hours redone; drawing figures follow in OI-522"
    ],
    [
     "OI-521",
     "BATTERY MODE SWITCHING (DR-124, HOLD 165): design the contactors and controller logic so that, with MDP-01 and BKP-HAB both lost, CTL-Gn stops FN-Gn and P-CW-Gn on each section while P-NS-Gn on the same section keeps running, holds TCV-Gn-107 and TCV-Gn-117 shut, and moves the HTR-Gn set point to 12 degC; check it against the single-failure list (E-067) and the SIS-01 functions (D-600)",
     "Claude",
     "~~Open (2026-12-11), from E-384~~ Closed 2026-12-11 (E-385): K-BM-Gn contactors with a hardwired permissive pass the single-failure screen; drawn on D-210 Rev FD"
+   ],
+   [
+    "OI-522",
+    "DRAWINGS SHOW THE OLD SURVIVAL LOAD (E-386): D-201, D-202 and D-210 print the lights-off survival load as 32 to 43 kW (C-253); the itemized load is 34.9 to 47.7 kW for the Moon and Mars (E-386) and Earth is not yet itemized. Redraw under DR-116, re-record the answers that cite those sheets, and decide whether C-253 is replaced",
+    "Claude",
+    "Open (2026-12-11), from E-386"
    ]
   ]
  },
