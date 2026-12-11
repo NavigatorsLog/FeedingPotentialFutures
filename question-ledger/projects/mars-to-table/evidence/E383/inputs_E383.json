@@ -1,0 +1,74 @@
+{
+ "note": "E-383 inputs, frozen before running. AI safety gate not yet passed; human review required (DR-25). [CL] marks Claude choices.",
+ "battery": {
+  "units": 2,
+  "kWh_nameplate_per_unit": 105.6,
+  "usable_frac": 0.608,
+  "src": "E-348, E-154, E-161 (as E-380)"
+ },
+ "preshed": {
+  "kW": 156.4,
+  "s": {
+   "worst": 60,
+   "low": 1
+  },
+  "src": "E-344, E-154 (as E-380)"
+ },
+ "O0_load_kW": {
+  "worst": 43.0,
+  "low": 32.0,
+  "src": "C-253 survival load as published (E-380 baseline); heaters hold the room at 20 degC while the batteries last"
+ },
+ "module": {
+  "A_shell_m2": 459.1585812694209,
+  "cap_MJ_K": {
+   "G1": 18.38577628041778,
+   "G2": 18.99237293872255,
+   "G3": 18.992372938722553,
+   "G4": 16.695731977549094
+  },
+  "T0_degC": 20,
+  "freeze_degC": 5,
+  "src": "E-068 freeze model as rerun on the current room in E-376 (G/E068/e068_freeze_out.json)"
+ },
+ "mars": {
+  "sink_degC": -100,
+  "aerogel_k": {
+   "worst": 0.01,
+   "low": 0.0066
+  },
+  "thick_m": 0.05,
+  "bay_heater_kW_per_unit": 0.281,
+  "src": "E-068 sources (sink -100 degC, aerogel 0.0066 to 0.01 W/m K, 50 mm per E-376); bay heater E-348"
+ },
+ "moon": {
+  "sink_degC": -170,
+  "flux_W_m2_at_20C": {
+   "worst": 1.5,
+   "low": 0.5
+  },
+  "bay_heater_kW_per_unit": 0.018,
+  "src": "E-068 sources (MLI 0.5 W/m2 lab, 3x for real blankets), scaled linearly with T minus sink as E-068 does"
+ },
+ "nutrient_pumps_total_kW": {
+  "worst": 2.0,
+  "low": 0.3,
+  "src": "[CL] not in the record. Hydraulic bracket: flow 1 to 2 L/min per NFT channel, channels 0.2 m apart and about 6 m long over about 355 m2 (DR-87), so 296 to 592 L/min; head 3 to 6 m; wire-to-water efficiency 0.3 to 0.5; gives about 0.15 to 1.9 kW; bracket 0.3 to 2.0 kW. All dissipated as heat inside the growth modules, split by module equally."
+ },
+ "module_controllers_kW_each": 0.1,
+ "src_ctl": "E-177 CTL-C1 0.10 kW, used for CTL-Gn [CL]",
+ "commons_essential_kW": 1.02,
+ "src_commons": "E-177 essential C1 load (FN-C1-02, CTL-C1); kept on in every order; heat outside the growth modules",
+ "floors_degC": [
+  12,
+  6
+ ],
+ "src_floors": "[CL] 12 degC is above the chilling range of most warm-season crops; 6 degC sits just above the 5 degC freeze-hold limit used since E-068 (a floor of exactly 5 would count as frozen on arrival)",
+ "chill_degC": 10,
+ "src_chill": "[CL] report hours below 10 degC as chilling exposure (pepper, sweet potato, peanut, bean are chilling-sensitive)",
+ "dt_s": 60,
+ "horizon_h": {
+  "mars": 30,
+  "moon": 240
+ }
+}
