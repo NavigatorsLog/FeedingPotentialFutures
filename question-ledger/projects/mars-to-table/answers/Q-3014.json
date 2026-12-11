@@ -9061,6 +9061,101 @@
    },
    "carried_from": "2026-12-07-RevEG-E-321",
    "carried_on": "2026-12-11"
+  },
+  {
+   "qid": "Q-3014",
+   "answer": "No",
+   "basis": "Reviewer independence is not evaluated beyond the reviewer not being the answerer (rule L9); every reviewer so far is an AI agent, and shared model family or context is not assessed.",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py",
+    "OI-316"
+   ],
+   "facts": [],
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-316",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "The ledger checks only that the reviewer is not the answerer (rule L9); shared model family and session are not assessed, and every review so far is by an AI."
+    },
+    "to_yes": "Each review record states the reviewer's model family, whether it shared a session with the answerer, and the checker flags a packet whose reviewers share a maker, with a human reviewer named for safety answers.",
+    "next_step": {
+     "action": "Add 'reviewer family' and 'shared session' fields to the review records in check_ledger.py and fill them for existing packets (E-246 notes both reviewers share a maker); outside AI reviews R-03, R-05 and R-06 used other families and can be tagged as such [CL].",
+     "who": "Claude (tool change)",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-316",
+      "why": "authorization and independence"
+     },
+     {
+      "id": "OI-369",
+      "why": "human reviewers and their authority"
+     },
+     {
+      "id": "OI-320",
+      "why": "decoy design and reviewer blindness"
+     },
+     {
+      "id": "E-246",
+      "why": "two Claude reviewers share a maker"
+     },
+     {
+      "id": "E-256",
+      "why": "a reviewer of another model checks hand links"
+     },
+     {
+      "id": "DR-25",
+      "why": "human review required"
+     },
+     {
+      "id": "Q-1688",
+      "why": "same gap: human approval"
+     }
+    ],
+    "recheck_when": "OI-316 adds the independence fields, or a human reviewer is named."
+   },
+   "release": "2026-12-11-RevFC-E-384",
+   "answered_by": "Claude (answering)",
+   "date": "2026-12-07",
+   "evidence_hashes": {
+    "question-ledger/tools/check_ledger.py": "2f157df9cf8bcf29",
+    "OI-316": "b80bca6457ba5297"
+   },
+   "fact_values": {},
+   "review_voided": {
+    "date": "2026-12-07",
+    "why": "answer or its pinned evidence changed after review",
+    "old_review": {
+     "reviewer": "Automated blind review, two models (opus + sonnet)",
+     "verdict": "agree",
+     "reason": "L9 checks only that the reviewer is not the answerer or in cfg answerers; model family and shared context are not assessed; OI-316 adds exactly that independence evaluation. | L9 only compares reviewer to answerer; config.json lists a single answerer and nothing assesses shared model family; OI-316 adds that evaluation, so No with ND and OI-316 fits.",
+     "date": "2026-12-06",
+     "packet": "P191",
+     "models": [
+      "opus",
+      "sonnet"
+     ],
+     "answer_hash": "6f37c9217f68d666"
+    }
+   },
+   "review": {
+    "reviewer": "Automated blind review, two models (opus + sonnet)",
+    "verdict": "agree",
+    "reason": "check_ledger.py L9 only requires reviewer is not the answerer; OI-316 names evaluation of reviewer independence (same model family, shared context). | No is honest and bounded; cited records and named open item match the gap.",
+    "date": "2026-12-07",
+    "packet": "P213",
+    "models": [
+     "opus",
+     "sonnet"
+    ],
+    "answer_hash": "9fe1b14d67009240"
+   },
+   "carried_from": "2026-12-07-RevEG-E-321",
+   "carried_on": "2026-12-11"
   }
  ]
 }

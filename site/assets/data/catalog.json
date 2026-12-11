@@ -4224,6 +4224,17 @@
     "Pump power a bracket; coolant loop assumed isolated from radiators in survival mode; still air not modelled for CO2 or humidity; chilling counted not modelled; no drawing change unless an order is adopted (K-SHD, D-210); desk model, one look",
     "1",
     "2026-12-11"
+   ],
+   [
+    "E-384",
+    "Rev FC: draw the DR-124 battery mode (both sources lost: fans and coolant pumps stop, room heat held off until 12 degC, nutrient pumps run) on D-210, with a hold for its switching and logic",
+    "patch_fc.py (counted exact replacements from draw_fb.py); control rebuild of Rev FB identical to the published set; drawing checker E-331 D1 to D20",
+    "Checker passes D1 to D20; only D-210 changes in content (D-001, D-005, D-006 registers and dates follow; decoy D-450 renumbers its hold)",
+    "Rev FC published, 53 sheets: D-210 note with E-383's 6.6 h against 2.9 h on Mars; HOLD 165 battery mode switching and control logic (OI-521); first try failed D9, D10, D13, D15, D18, D20 (long hold title, sheet dates, notes into the frame), fixed by shortening and dropping a table row",
+    "Drawing follows DR-124; implementation open under HOLD 165",
+    "Answers saying life support is never shed (Q-2029, Q-2309, Q-2420, Q-2436, Q-1937) refer to the load-shed tiers on reactor loss (plan v8), which DR-124 does not change; crew life support is not on these buses; checked and unchanged",
+    "0",
+    "2026-12-11"
    ]
   ]
  },
@@ -9599,13 +9610,19 @@
     "OI-519",
     "DUAL-SOURCE LOSS RESTORE TIME (E-380): if MDP-01 and BKP-HAB are lost together, the two ride-through batteries carry the growth modules' survival loads about 2.9 h (worst case), and a Mars module then holds 5 degC about 5.6 h more, so a source must return within about 8.5 h on Mars (about 108 h on the Moon). Define what fault could take out both sources, how fast either can be restored, and how long crops tolerate no nutrient flow",
     "Claude, Christopher",
-    "Open (E-380, 2026-12-10); PARTLY 2026-12-10 (E-381): the literature gives no crop except wheat a documented tolerance of 5.6 h or more without flow (7 of 8 UNKNOWN); a pump-stop test in the dark on the Earth twin is needed; TP-29 written 2026-12-11 (E-382): 6 h pump-stop test in the dark, pass rule frozen; not run; E-383 (2026-12-11): a minimum-survival shedding order (room heaters held off until 12 degC) roughly halves the Mars no-flow hours and runs the Moon pumps about 36 h; adoption is Christopher's call"
+    "Open (E-380, 2026-12-10); PARTLY 2026-12-10 (E-381): the literature gives no crop except wheat a documented tolerance of 5.6 h or more without flow (7 of 8 UNKNOWN); a pump-stop test in the dark on the Earth twin is needed; TP-29 written 2026-12-11 (E-382): 6 h pump-stop test in the dark, pass rule frozen; not run; E-383 (2026-12-11): a minimum-survival shedding order (room heaters held off until 12 degC) roughly halves the Mars no-flow hours and runs the Moon pumps about 36 h; adoption is Christopher's call; DR-124 (2026-12-11) adopts the 12 degC minimum-survival order, drawn on D-210 Rev FC (E-384); crop tolerance still waits on TP-29"
    ],
    [
     "OI-520",
     "SURVIVAL LOAD NEVER ITEMIZED (E-383): the 32 to 43 kW lights-off survival load (C-253) is 27 to 36% of the old P9 lighting power (E-048), not a device list; on Mars the four rooms alone lose 44.1 kW at 20 degC in the worst case. Build a bottom-up survival load list (room and trace heaters, nutrient and coolant pumps, fans at low speed, controllers, battery bays, commons essentials) for Mars, Moon and Earth, then rerun E-380's battery hours",
     "Claude",
     "Open (2026-12-11), from E-383"
+   ],
+   [
+    "OI-521",
+    "BATTERY MODE SWITCHING (DR-124, HOLD 165): design the contactors and controller logic so that, with MDP-01 and BKP-HAB both lost, CTL-Gn stops FN-Gn and P-CW-Gn on each section while P-NS-Gn on the same section keeps running, holds TCV-Gn-107 and TCV-Gn-117 shut, and moves the HTR-Gn set point to 12 degC; check it against the single-failure list (E-067) and the SIS-01 functions (D-600)",
+    "Claude",
+    "Open (2026-12-11), from E-384"
    ]
   ]
  },
