@@ -4312,6 +4312,17 @@
     "The 36 to 63 kW range is E-389's insulated bracket with surroundings at the outdoor design temperature (an upper bound); the chiller's start current and minimum load and the generator rating are not checked (OI-200)",
     0,
     "2026-12-11"
+   ],
+   [
+    "E-392",
+    "Earth twin standby generator rating (OI-200, HOLD 84; DR-127): what standby rating carries DR-126's survival loads and one chiller, starts the chiller's compressors, avoids long light-load running, and how much diesel does it burn?",
+    "prereg_E392.md, inputs_E392.json, run_E392.py (FROZEN_E392.txt; amendment 1 after a crash: the chart's 175 kW fuel row added); E-389 insulated cases; rectifier 95% [CL]; ratings at 0.8 pf and 6 kVA per hp starting (SRC-177, SRC-178); 35% light-load limit (SRC-177); fuel chart SRC-179",
+    "R1 smallest standard size meeting the 80% running rule [CL] and the practical start rule (preload plus half the starting kVA, 35% dip); conservative size also reported; R2 lowest load at least 35% of rating; R3 fuel per hour and tanks for 24, 48, 72 h. Controls C1 to C3",
+    "Controls pass. Running load at the generator 37.5 to 65.4 kW (running rule alone: 100 kW). Starting a 2-compressor chiller across the line (39.6 hp each, 238 skVA) drives the practical size to 175 kW; the conservative rule needs more than 200 kW. At 175 kW the lowest load is 21% (R2 FAIL, wet-stacking risk). Fuel at 175 kW: 5.4 gal/h worst, tanks 494, 988, 1,481 L for 24, 48, 72 h. Post hoc (exploratory): with soft starters, or a 4-compressor chiller, 100 kW suffices and the lowest load is 37.5%; fuel at 100 kW 5.15 gal/h (19.5 L/h) worst, tanks 468, 935, 1,403 L",
+    "R1 175 kW (practical) as frozen; R2 FAIL at 175 kW; R3 reported; post hoc: 100 kW with soft starters or a 4-compressor chiller",
+    "Compressor count, chiller electrical draw and the rectifier are assumptions [CL]; the preload in the frozen run kept the starting compressor's own share (conservative); ratings rules are manufacturer rules of thumb, not a vendor sizing run; fuel chart is generic; the ac-to-dc conversion between the generator and the 160 V dc essential buses is not drawn on D-202 (OI-527); fuel type, run time and the starting method are Christopher's choices (OI-526); no drawing or answer changed",
+    0,
+    "2026-12-11"
    ]
   ]
  },
@@ -9724,6 +9735,18 @@
     "SUCCESS CRITERIA FOR PROCESS IMPROVEMENTS (E-390, review P298): some recorded work carries no pass mark by design: E-314 (follow-ups rolled out to every No answer), E-311 (open-item pointer sweep, a census), E-359 and E-361 (checker attack tallies), E-063's voltage options and E-387 (packaging). Set a measurable success criterion for process changes such as E-314, or record for each why none is needed",
     "Claude",
     "Open (2026-12-11), from E-390"
+   ],
+   [
+    "OI-526",
+    "DECISION (E-392): Earth twin standby generator. Starting: (a) 100 kW generator with soft starters on the standby chiller's compressors [CL recommended: lowest load 37.5%, no light-load running]; (b) 175 kW generator, compressors started across the line (lowest load 21%, wet-stacking risk; needs load-bank exercise); (c) 100 kW and require a chiller with four or more compressors. Fuel and run time: diesel tank for 24 h (about 470 L), 48 h (about 940 L) [CL recommended] or 72 h (about 1,400 L) at the worst survival load, or natural gas from the utility (no tank, depends on the gas supply). Sets HOLD 84 on D-202",
+    "Christopher",
+    "Open (2026-12-11), from E-392"
+   ],
+   [
+    "OI-527",
+    "EARTH TWIN AC-TO-DC CONVERSION NOT DRAWN (E-392): D-202 shows the ac utility switchboard SWB-E-01 feeding MDP-01 and the standby generator feeding ATS-E-01 to the essential buses, but MDP-01 and ESB-01 and ESB-02 are 160 V dc (D-200, D-210); the rectifiers, their rating and efficiency, and how the standby chiller is fed at ac are not drawn",
+    "Claude",
+    "Open (2026-12-11), from E-392"
    ]
   ]
  },
@@ -11487,6 +11510,46 @@
     "https://www.captiveaire.com/CATALOGCONTENT/FANS/SUP_MPU/doc/Winter_Summer_Design_Temps_US.pdf",
     "E-389 Earth twin survival load: 99.6% heating dry bulb 31.5 F (-0.3 degC); 0.4% cooling dry bulb 103.6 F (39.8 degC), matching DR-34's 40 degC design day",
     "SECONDARY (search result excerpt of a third-party table of ASHRAE values; not checked against the ASHRAE handbook itself)",
+    "2026-12-11"
+   ],
+   [
+    "SRC-177",
+    "Sizing Generators for Motor Starting: A Practical Guide (and Power Generation Fundamentals for Water Utility)",
+    "Kohler Power Systems (now Rehlko)",
+    "undated",
+    "https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf",
+    "E-392: most relays and motor-starting contactors tolerate a 35% voltage dip; a genset about half the size of the conservative 0.8 pf kVA to locked-rotor kVA match often starts the motor; soft start example 595 to 280 skVA; diesels run long below about 35% load can wet-stack",
+    "SECONDARY (manufacturer white papers, search result excerpts)",
+    "2026-12-11"
+   ],
+   [
+    "SRC-178",
+    "Sizing considerations for commercial and industrial generators",
+    "Generac",
+    "undated",
+    "https://WWW.GENERAC.COM/globalassets/pdfs/industrial/whitepapers/sizing-considerations-for-comm-and-ind-gens.pdf",
+    "E-392: NEMA code G motors need about 6 kVA per hp to start across the line",
+    "SECONDARY (manufacturer white paper, search result excerpt)",
+    "2026-12-11"
+   ],
+   [
+    "SRC-179",
+    "Approximate diesel fuel consumption chart",
+    "W Power Products (also Generator Source)",
+    "2022",
+    "https://www.wpowerproducts.com/power-generation-resources/diesel-fuel-consumption-chart/",
+    "E-392: diesel gal/h at 1/4, 1/2, 3/4 and full load for 60 to 200 kW sets (for example 100 kW: 2.6, 4.1, 5.8, 7.4)",
+    "SECONDARY (vendor chart, search result excerpt; generic, not a selected engine)",
+    "2026-12-11"
+   ],
+   [
+    "SRC-180",
+    "NFPA 110 Type 10 starting requirements (Class table) and NFPA 110 level definitions",
+    "Cummins white paper; Consulting-Specifying Engineer",
+    "2024; 2019",
+    "https://mart.cummins.com/imagelibrary/data/assetfiles/0057947.pdf",
+    "E-392: NFPA 110 classes (minimum run time at rated load without refuelling) 0.083, 0.25, 2, 6, 48 h or X; Level 1 where failure could cost life, Level 2 less critical",
+    "SECONDARY (articles quoting NFPA 110; the standard itself not read)",
     "2026-12-11"
    ]
   ]
