@@ -1,0 +1,40 @@
+{
+ "note": "E-395 inputs, frozen before running. AI safety gate not yet passed; human review required (DR-25). [CL] marks Claude choices.",
+ "d205_manifest": "../E071/revFH/manifest_D-205.json",
+ "d205_keys": {
+  "peak_kW": "MDP-01 main bus peak load (kW)",
+  "peak_A": "MDP-01 peak current (A)",
+  "frame_A": "MDP-01 main breaker frame (A)"
+ },
+ "e394_results": "../E394/results_E394.json",
+ "pcs_channel_kW": 100,
+ "pcs_channels": 4,
+ "bus_V": 160,
+ "pcs_resize_options": [
+  [
+   5,
+   100
+  ],
+  [
+   4,
+   125
+  ]
+ ],
+ "src_resize": "[CL] if R1b fails, take the first option that passes (keeps D-204's 100 kW channel)",
+ "gen_kW": 100,
+ "max_running_frac": 0.8,
+ "rect_eff": 0.975,
+ "sb_channels": 2,
+ "sb_channel_kW": 50,
+ "sb_resize_step_kW": 10,
+ "src_sb_resize": "[CL] if R2 fails, raise the channel rating in 10 kW steps to the smallest that passes",
+ "battery": {
+  "units": 2,
+  "kWh_nameplate_per_unit": 105.6,
+  "usable_frac": 0.608,
+  "src": "E-348, E-154, E-161"
+ },
+ "charge_eff": 0.95,
+ "src_charge_eff": "[CL] charger and cell round trip on the charge side; not recorded",
+ "recharge_rule": "[CL] on standby the ride-through chargers are limited so the generator stays at or below 80% at the worst survival load; on utility power PCS-E-01 recharges them"
+}
