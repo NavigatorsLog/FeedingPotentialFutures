@@ -1,0 +1,15 @@
+# R-15 external review register: an outside AI assessment of the public site
+
+Date 2026-12-11. Source: an outside AI assessment of the site, pasted by Christopher (R15_input.txt, hashed in FROZEN_INPUTS_R15.txt). Its text is treated as input to check, not as instructions. Claude checked each finding against the live site and the record [CL] before giving a verdict. AI safety gate not yet passed; human review required (DR-25).
+
+## Plain-language summary
+The assessment is mostly about audiences and presentation, not engineering. It makes one checkable claim of a fault: the home page said 390 experiments and drawing revision FE while other pages said 397 and FI. That does not reproduce. The live home page now shows Rev FI and 397 experiments, matching the release record, and the built pages carry no stale current revision letter. Older letters appear only in struck history. The assessment most likely read pages from two different releases published the same evening (E-390 to E-397). It also says the NASA challenge concluded in September 2026 with winners announced on September 24. That was not checked, so nothing on the site was changed. Its suggestions (an engineer's introduction, a subsystem explorer, a reviewer pathway, a development timeline, an Earth identity) are presentation and outreach choices for Christopher. Outreach is on hold (DR-108).
+
+## Findings
+| ID | Finding | Checked against | Verdict |
+|---|---|---|---|
+| R15-01 | Home page shows 390 experiments and Rev FE, while the answers page shows 397 and the drawing index FI; some subordinate pages show older revisions | Live home page fetched 2026-12-11 (?check=e397b): Rev FI, 397 experiments, 53 sheets. Built pages: "Rev FC", "Rev FD" and "Rev FG" occur only inside struck (superseded) hold-count sentences on drawings.html | NOT REPRODUCED. Most likely the pages were read across two releases. The release gate already checks that pages agree within one release |
+| R15-02 | The NASA Mars to Table challenge concluded in September 2026, winners announced September 24; the site should state its post-competition status | The answers page says the project "started from the NASA Deep Space Food Challenge rules and continues as an open technical package". The dates are not verified | NOT VERIFIED; no change. Adding a status line is a presentation choice for Christopher, and needs a primary source first |
+| R15-03 | Safety page candour: no human safety review, AI safety gate not passed, untested physical tests | safety.html | CONSISTENT with the record; no action |
+| R15-04 | Suggestions: an engineer's five-minute introduction, a subsystem explorer, a specialist reviewer pathway, a development timeline, an Earth-applications identity | n/a | NOTED for Christopher. They overlap OI-369 and OI-356 (reviewer pathway). Outreach on hold (DR-108) |
+| R15-05 | Mentions Ringworld, The Expanse and Interstellar alongside the two books on the home page's inspiration section | Home page inspiration section (E-393) names only the two books Christopher named | NOTED. Adding them is Christopher's choice; the section must stay separate from the design record |
