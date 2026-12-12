@@ -8789,6 +8789,88 @@
    },
    "carried_from": "2026-12-06-RevEG-E-314",
    "carried_on": "2026-12-11"
+  },
+  {
+   "qid": "Q-2893",
+   "answer": "No",
+   "basis": "Alteration of test data is not detectable yet (no raw-data hashes).",
+   "evidence": [
+    "question-ledger/projects/mars-to-table/tp_runs.json"
+   ],
+   "facts": [],
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-298",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Test data alteration cannot be detected because no run exists and the test-run record schema has no raw-data hash field (OI-298)."
+    },
+    "to_yes": "Each test record holds SHA-256 hashes of its raw data files, and the checker fails a record without them.",
+    "next_step": {
+     "action": "Add required keys raw_data_sha256 and procedure_sha256 to the tp_runs.json schema check in check_ledger.py, with a failing example record kept as a test [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-298",
+      "why": "test-run record schema with raw-data hashes"
+     },
+     {
+      "id": "OI-268",
+      "why": "procedures v8: values trace to raw instrument output"
+     },
+     {
+      "id": "OI-316",
+      "why": "approver who did not run the test"
+     },
+     {
+      "id": "FACT-01",
+      "why": "no procedure has been run"
+     },
+     {
+      "id": "Q-1749",
+      "why": "same open item: article identity"
+     }
+    ],
+    "recheck_when": "The first record is added to tp_runs.json, or the schema is changed."
+   },
+   "release": "2026-12-12-RevFI-E-399",
+   "answered_by": "Claude (answering)",
+   "date": "2026-12-06",
+   "evidence_hashes": {
+    "question-ledger/projects/mars-to-table/tp_runs.json": "8c85d9551e11a2ed",
+    "OI-298": "99e96cdefc46460c"
+   },
+   "fact_values": {},
+   "review_voided": {
+    "date": "2026-12-06",
+    "why": "answer or its pinned evidence changed after review",
+    "old_review": {
+     "reviewer": "Independent AI reviewer (blind, general-purpose agent)",
+     "verdict": "agree",
+     "reason": "No test data or raw-data hashes exist, so alteration cannot be detected; OI-298 adds raw-data hashes.",
+     "date": "2026-12-01",
+     "packet": "P046",
+     "answer_hash": "ea18ae9d3664bc35"
+    }
+   },
+   "review": {
+    "reviewer": "Automated blind review, two models (opus + sonnet)",
+    "verdict": "agree",
+    "reason": "tp_runs.json is empty and the checker has no raw-data hash schema; OI-298 names raw-data hashes in the test-run schema. | No is honest for the scope; cited records match the basis and the named fix addresses the gap (checked against catalog and repository).",
+    "date": "2026-12-06",
+    "packet": "P206",
+    "models": [
+     "opus",
+     "sonnet"
+    ],
+    "answer_hash": "e111a6eb72f537df"
+   },
+   "carried_from": "2026-12-06-RevEG-E-314",
+   "carried_on": "2026-12-12"
   }
  ]
 }
