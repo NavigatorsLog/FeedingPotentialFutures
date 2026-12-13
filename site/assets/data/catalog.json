@@ -4400,6 +4400,17 @@
     "The full-campaign channel count stays open until gate G1; no spending approved; tray weight (20 kg) and diagonal (0.56 m) are recorded (OI-226, OI-335) but not the root zone",
     0,
     "2026-12-12"
+   ],
+   [
+    "E-400",
+    "Tray root-zone specification (OI-529, DR-133): for each P10 crop, what root zone goes in the 0.55 x 0.60 m tray; does it fit, stay under the 20 kg limit, rest on a source that grew that crop to harvest that way, and hold the 50 L/m2 of water the freeze models assume (C-268)?",
+    "prereg_E400.md (sha256 3041a7ab), inputs_E400.json (96248e0d), run_E400.py (9059ff5b), FROZEN_E400.txt; sources SRC-181 to SRC-192; E-376's freeze model rerun in a sandbox with only the water value changed",
+    "R1 channels fit 0.55 m and the hatch; R2 loaded lower bound at most 20 kg (flag over 16 kg); R3 every method graded direct and density inside the source band; R4 trays cover each P10 area; R5 pump power at a 50 kPa head within the 2.14 kW P-NS duty; R6 best-case water at least 50 L per lit m2; R7 rerun the freeze model and report; R8 film depth by gravity; controls C1 to C4; decoy: potato in 5 cm standing solution must fail R3",
+    "R1 PASS; R2 PASS, but the white potato tray's lower bound is 18.1 kg (flagged); R3 FAIL: dry bean, kale and pepper only partial, kale density outside its source band; R4 PASS (1,080 trays, 1,428 channels); R5 PASS (0.5 to 0.6 kW per room); R6 FAIL: trays hold 2.6 to 5.5 L/m2, 9.3 to 13.2 L/m2 per room with the full tank; R7: Moon unpowered hold 105 to 316 h becomes 22 to 90 h (pass to fail), Mars with 50 mm aerogel 6.7 h becomes 1.4 to 1.9 h, E-064 tray-water bridge 2.5 h becomes 0.5 to 0.7 h; R8 film 0.8 to 2.1 mm (Earth flat tray to Moon channel); controls C1 to C4 pass; decoy rejected",
+    "Specification v1 issued (Tray_root_zone_spec_v1.md); the Moon freeze hold moves pass to fail, so D-400 and D-330 were redone (Rev FJ, DR-116); OI-88 answered; OI-529 closed; OI-530 to OI-533 opened",
+    "Mass is a lower bound (stems, leaves, roots and root-mat water left out); tray body mass unsourced; plants per tray, flow per flat tray, pump head and efficiency are Claude's choices [CL]; film depth is the smooth laminar value and root mats hold more; tank counted full (best case)",
+    "1",
+    "2026-12-13"
    ]
   ]
  },
@@ -6287,7 +6298,7 @@
    ],
    [
     "C-335",
-    "With no power, a growth module (shell about 562 m2, tray water about 16.9 MJ/K) stays above 5 degC for 100 h only if its shell loses at most about 1.3 W/m2: not reachable on Mars (0.6 to 0.9 m aerogel; 50 to 100 mm gives about 6 to 17 h), borderline on the Moon (MLI about 87 to 261 h)",
+    "With no power, a growth module (shell about 562 m2, tray water about 16.9 MJ/K) stays above 5 degC for 100 h only if its shell loses at most about 1.3 W/m2: not reachable on Mars (0.6 to 0.9 m aerogel; 50 to 100 mm gives about 6 to 17 h), borderline on the Moon (MLI about 87 to 261 h) [E-400, 2026-12-13: these figures assume 50 L/m2 of tray water; with the specified trays (9.3 to 13.2 L/m2 with the tank) the Moon hold is 22 to 90 h and Mars 1.4 to 1.9 h with 50 mm aerogel on the current room; see C-381 and OI-530]",
     "E-068",
     "e068_freeze_out.json, recompute_compare.json, e068_explore_out.json",
     2.0,
@@ -6652,6 +6663,14 @@
     "E-085",
     2.0,
     "Automated rules check layout, not engineering correctness"
+   ],
+   [
+    "C-381",
+    "The specified tray root zones (thin nutrient film; potato over 2.5 cm arcillite) hold 2.6 to 5.5 L of water per m2, 9.3 to 13.2 L per lit m2 per room with the full 595 L tank, not the 50 L/m2 used by E-064 and E-068; with that water an unpowered growth module on the current room holds 5 degC for 22 to 90 h on the Moon (short of 100 h) and 1.4 to 1.9 h on Mars with 50 mm aerogel",
+    "DERIVED",
+    "E-400",
+    1.0,
+    "One model run (results_E400.json); lumped heat capacity; smooth laminar film; tank counted full"
    ]
   ]
  },
@@ -7189,7 +7208,7 @@
     "OI-88",
     "Design: does the Mars to Table growing system hold standing nutrient solution, and how much? BioSim assumes 50 L/m2 (about 17 t of water over 340 m2, C-268). Check the ConOps water mass budget against typical hold-up volumes for the chosen hydroponic method and add sources",
     "Claude",
-    "Open"
+    "~~Open~~ Answered 2026-12-13 (E-400): the specified thin-film trays hold about 2.6 to 5.5 L per m2 (film plus potato media water), 9.3 to 13.2 L per lit m2 per room with the 595 L tank, not 50; the consequence for the freeze hold is OI-530"
    ],
    [
     "OI-89",
@@ -7489,7 +7508,7 @@
     "OI-138",
     "H25 residual (E-067 hazard reviewer): freeze protection for lines and tanks that works with no power at all (insulation and thermal mass with a proven hold time, or freeze-tolerant drain-down)",
     "Claude",
-    "Open; PARTLY 2026-11-24 (E-068, Rev R): passive 100 h hold not reachable on Mars (needs 0.6 to 0.9 m aerogel), borderline on Moon; self-acting freeze valves FPV-NS-Gn and FPV-CD-Gn with VB-CD-Gn drawn (SF-31); blinded reviewer: PARTLY; left: flooded pump casings, tank liner and fill, FPV port size, freeze-tolerant coolant, shell insulation (holds) | UPDATED 2026-11-29 (E-195): no coolant tested is burst-safe at the dead-module sinks (<s>published glycol burst protection stops at -51 degC</s> standard tables -51 degC, strongest maker claim below -73 degC, both short of the sinks); HOLD 51 now needs draining or warm-keeping by design. | UPDATED 2026-11-29 (E-196): HOLD 51 resolved: each half loop drains with no power through self-acting valves at 2 degC, pushed by a 2.6 L nitrogen bottle (12 min or less; gravity alone up to 158 min on Mars); new HOLD 147 drain completeness by test; IR-11. Still open: HOLD 147, flooded pump casings, tank liner and fill, FPV port size, shell insulation."
+    "Open; PARTLY 2026-11-24 (E-068, Rev R): passive 100 h hold not reachable on Mars (needs 0.6 to 0.9 m aerogel), borderline on Moon; self-acting freeze valves FPV-NS-Gn and FPV-CD-Gn with VB-CD-Gn drawn (SF-31); blinded reviewer: PARTLY; left: flooded pump casings, tank liner and fill, FPV port size, freeze-tolerant coolant, shell insulation (holds) | UPDATED 2026-11-29 (E-195): no coolant tested is burst-safe at the dead-module sinks (<s>published glycol burst protection stops at -51 degC</s> standard tables -51 degC, strongest maker claim below -73 degC, both short of the sinks); HOLD 51 now needs draining or warm-keeping by design. | UPDATED 2026-11-29 (E-196): HOLD 51 resolved: each half loop drains with no power through self-acting valves at 2 degC, pushed by a 2.6 L nitrogen bottle (12 min or less; gravity alone up to 158 min on Mars); new HOLD 147 drain completeness by test; IR-11. Still open: HOLD 147, flooded pump casings, tank liner and fill, FPV port size, shell insulation.; E-400 (2026-12-13): with the specified tray water (9.3 to 13.2 L/m2, not 50) the Moon passive hold also falls short (22 to 90 h) and Mars is 1.4 to 1.9 h with 50 mm aerogel; see OI-530"
    ],
    [
     "OI-139",
@@ -9775,7 +9794,7 @@
     "OI-519",
     "DUAL-SOURCE LOSS RESTORE TIME (E-380): if MDP-01 and BKP-HAB are lost together, the two ride-through batteries carry the growth modules' survival loads about 2.9 h (worst case), and a Mars module then holds 5 degC about 5.6 h more, so a source must return within about 8.5 h on Mars (about 108 h on the Moon). Define what fault could take out both sources, how fast either can be restored, and how long crops tolerate no nutrient flow",
     "Claude, Christopher",
-    "Open (E-380, 2026-12-10); PARTLY 2026-12-10 (E-381): the literature gives no crop except wheat a documented tolerance of 5.6 h or more without flow (7 of 8 UNKNOWN); a pump-stop test in the dark on the Earth twin is needed; TP-29 written 2026-12-11 (E-382): 6 h pump-stop test in the dark, pass rule frozen; not run; E-383 (2026-12-11): a minimum-survival shedding order (room heaters held off until 12 degC) roughly halves the Mars no-flow hours and runs the Moon pumps about 36 h; adoption is Christopher's call; DR-124 (2026-12-11) adopts the 12 degC minimum-survival order, drawn on D-210 Rev FC (E-384); crop tolerance still waits on TP-29; E-386 (2026-12-11): with the itemized loads battery mode runs the pumps about 4.5 h on Mars and the Moon, not 6.6 and 36 h"
+    "Open (E-380, 2026-12-10); PARTLY 2026-12-10 (E-381): the literature gives no crop except wheat a documented tolerance of 5.6 h or more without flow (7 of 8 UNKNOWN); a pump-stop test in the dark on the Earth twin is needed; TP-29 written 2026-12-11 (E-382): 6 h pump-stop test in the dark, pass rule frozen; not run; E-383 (2026-12-11): a minimum-survival shedding order (room heaters held off until 12 degC) roughly halves the Mars no-flow hours and runs the Moon pumps about 36 h; adoption is Christopher's call; DR-124 (2026-12-11) adopts the 12 degC minimum-survival order, drawn on D-210 Rev FC (E-384); crop tolerance still waits on TP-29; E-386 (2026-12-11): with the itemized loads battery mode runs the pumps about 4.5 h on Mars and the Moon, not 6.6 and 36 h; E-400 (2026-12-13): with the specified tray water the Mars module holds 5 degC about 1.4 to 1.9 h after the batteries, not 5.6 h (OI-530)"
    ],
    [
     "OI-520",
@@ -9835,7 +9854,31 @@
     "OI-529",
     "TRAY ROOT-ZONE SPECIFICATION MISSING (E-399): no drawing or record gives the growth tray's root zone: channel profile and depth, length, slope, material, solution flow per tray, drain fall and plant spacing for each crop (D-300 says only 'trays are open channels'; tray mass 20 kg and 0.56 m diagonal are recorded). TP-29's bench copy and the D-300 build both need it; until it exists the lettuce shakedown counts as a shakedown only (TP-29 amendment 1, A4)",
     "Claude",
-    "Open (2026-12-12), from E-399"
+    "~~Open (2026-12-12), from E-399~~ Closed 2026-12-13 (E-400): Tray root-zone specification v1 written for all eight crops; open parts carried as OI-530 to OI-533"
+   ],
+   [
+    "OI-530",
+    "MODULE THERMAL MASS FOR THE UNPOWERED FREEZE HOLD (E-400, HOLD 166): the freeze-hold and tray-water bridge results (E-064, E-068, E-376, E-380) assumed 50 L of water per lit m2 (BioSim, C-268); the specified trays and tank hold 9.3 to 13.2. With that water a powerless module holds 5 degC for 22 to 90 h on the Moon (fails the 100 h rule) and 1.4 to 1.9 h on Mars with 50 mm aerogel, and the TCS-EM tray-water bridge falls from 2.5 h to 0.5 to 0.7 h. Decide among: add about 37 to 41 L/m2 of water as thermal mass (about 12.5 to 14 t), more insulation, a powered keep-warm duty, or rely on the power-free heater (OI-138, OI-143)",
+    "Christopher (decision)",
+    "Open (2026-12-13), from E-400"
+   ],
+   [
+    "OI-531",
+    "POTATO TRAY MASS (E-400): the loaded white potato tray is at least 18.1 kg (19.1 kg with a 3 kg tray body) before haulm, roots and root-mat water, against the 20 kg limit (D-415); options: 2 cm media (low end of SRC-182), a two-lift harvest, or a potato-only limit",
+    "Claude",
+    "Open (2026-12-13), from E-400"
+   ],
+   [
+    "OI-532",
+    "ROOT-ZONE EVIDENCE GAPS (E-400): dry bean (density from a perlite trial; film culture to dry seed shown only for soybean), kale (film culture shown only for young plants; 18 plants/m2 is outside that band) and pepper (density from container trials) have no direct source for the specified root zone; find one or grow-test it",
+    "Claude",
+    "Open (2026-12-13), from E-400"
+   ],
+   [
+    "OI-533",
+    "TRAY BUILD DATA MISSING (E-400): the tray body mass (2.0 kg planning value, no source) and the clear height between rack tiers for 0.10 m and 0.15 m deep trays are not on record",
+    "Claude",
+    "Open (2026-12-13), from E-400"
    ]
   ]
  },
@@ -11640,6 +11683,126 @@
     "E-392: NFPA 110 classes (minimum run time at rated load without refuelling) 0.083, 0.25, 2, 6, 48 h or X; Level 1 where failure could cost life, Level 2 less critical",
     "SECONDARY (articles quoting NFPA 110; the standard itself not read)",
     "2026-12-11"
+   ],
+   [
+    "SRC-181",
+    "Potato growth and yield using nutrient film technique (NFT)",
+    "Wheeler, Mackowiak, Sager, Knott, Hinkle; American Potato Journal 67(3):177-187",
+    "1990",
+    "https://doi.org/10.1007/BF02987070",
+    "E-400: potato grown to tubers by continuous NFT in PVC trays, one or two plants per tray, 0.2 or 0.4 m2 per plant, 112 d",
+    "PRIMARY (abstract and front matter read)",
+    "2026-12-13"
+   ],
+   [
+    "SRC-182",
+    "Potato culture systems for CELSS (NASA technical report)",
+    "Wheeler, Tibbitts et al.; NASA NTRS 19950005536",
+    "1995",
+    "https://ntrs.nasa.gov/api/citations/19950005536/downloads/19950005536.pdf",
+    "E-400: tubers formed normally only with nutrient film; inhibited in solution and mist culture; best in trays with a 2 to 3 cm gravel or arcillite layer under a light-tight cover",
+    "PRIMARY (search extract read)",
+    "2026-12-13"
+   ],
+   [
+    "SRC-183",
+    "Effect of channel size on sweet potato storage root enlargement in the Tuskegee University NFT system; Plant spacing influences yield of sweetpotatoes grown hydroponically",
+    "Morris et al. (NTRS 19910018752); Mortley et al.",
+    "1991",
+    "https://ntrs.nasa.gov/citations/19910018752",
+    "E-400: sweet potato grown by NFT in channels 5, 10 and 15 cm deep; within-channel 13 to 25 cm and between-channel 13 to 38 cm spacing",
+    "PRIMARY (abstracts read)",
+    "2026-12-13"
+   ],
+   [
+    "SRC-184",
+    "Peanut grown by nutrient film technique for NASA ALS; High relative humidity increases yield of hydroponic peanut",
+    "Mortley et al.; Caribbean Food Crops Society; HortScience 35(1):46",
+    "1998; 2000",
+    "https://ideas.repec.org/p/ags/cfcs98/256812.html",
+    "E-400: peanut grown to pods in NFT channels 0.15 x 0.15 x 1.2 m, four plants per channel, 0.045 m2 per plant",
+    "PRIMARY (abstracts read)",
+    "2026-12-13"
+   ],
+   [
+    "SRC-185",
+    "System development and early biological tests in NASA's Biomass Production Chamber (NASA TM 103494)",
+    "Wheeler et al.; NASA KSC",
+    "1990",
+    "https://ntrs.nasa.gov/citations/19900016140",
+    "E-400: wheat sown at 800 seeds per m2 over a continuous flowing nutrient film in BPC trays",
+    "PRIMARY (search extract read)",
+    "2026-12-13"
+   ],
+   [
+    "SRC-186",
+    "Growth of lettuce in NASA's Biomass Production Chamber",
+    "Wheeler et al.; J. Amer. Soc. Hort. Sci. 119(3):610; HortScience 26(6):778",
+    "1994; 1991",
+    "https://journals.ashs.org/downloadpdf/view/journals/jashs/119/3/article-p610.pdf",
+    "E-400: lettuce by NFT, six plants per 0.25 m2 tray, 10 cm deep trays, harvested at 28 d",
+    "PRIMARY (abstract and methods extract read)",
+    "2026-12-13"
+   ],
+   [
+    "SRC-187",
+    "Cultural cycle and nutrient solution EC on 'Friariello' pepper grown in hydroponics (NFT); Fruit yield of greenhouse bell pepper by density, container and trellis",
+    "Horticultural Science (Prague); Jovicich, Cantliffe, Stoffella, HortTechnology 14(4):507",
+    "2017; 2004",
+    "https://doaj.org/article/3c6c7b815d9145488c861523d77e9c0c",
+    "E-400: pepper grown to fruit by NFT; greenhouse densities about 1.5 to 3.8 plants per m2 (containers)",
+    "PRIMARY (abstracts read)",
+    "2026-12-13"
+   ],
+   [
+    "SRC-188",
+    "Hydroponic kale: effects of row spacing and number of plants per cell on yield and quality",
+    "Noboa et al.; Australian Journal of Crop Science 16(5):596-604",
+    "2022",
+    "https://cropj.com/noboa_16_5_2022_596_604.pdf",
+    "E-400: kale grown by NFT as young bunches at 0.07 to 0.20 m spacing (no full-size NFT kale found)",
+    "PRIMARY (abstract read)",
+    "2026-12-13"
+   ],
+   [
+    "SRC-189",
+    "Yield and dry matter partition of a common bean variety in a hydroponic system and soil; NASA's Biomass Production Chamber: a testbed for bioregenerative life support studies",
+    "Garcia-Esteva et al.; Wheeler et al. (NTRS 20040089951)",
+    "2003; 1996",
+    "https://ntrs.nasa.gov/citations/20040089951",
+    "E-400: bean at 60 plants per m2 in perlite (not NFT); soybean grown to seed by nutrient film in the BPC (surrogate legume)",
+    "PRIMARY (abstracts read)",
+    "2026-12-13"
+   ],
+   [
+    "SRC-190",
+    "Hydro hints: nutrient film technique (EM 9457); NFT production of lettuce; Hydroponic leafy greens",
+    "Oregon State University Extension; L. Morgan (via CropKing); University of Saskatchewan",
+    "2025; 1999; 2025",
+    "https://extension.oregonstate.edu/catalog/pub/em9457",
+    "E-400: at least 2% slope (1 in 100 not sufficient, 1 in 50 to 1 in 75 suitable); about 1 L/min per channel, 0.5 to 2 L/min",
+    "SECONDARY (extension guides)",
+    "2026-12-13"
+   ],
+   [
+    "SRC-191",
+    "Physical and hydraulic properties of baked ceramic aggregates used for plant growth medium",
+    "Steinberg et al.; J. Amer. Soc. Hort. Sci. 130(5):767-774",
+    "2005",
+    "https://pubmed.ncbi.nlm.nih.gov/16173159/",
+    "E-400: arcillite bulk density 0.64 to 0.68 g/cm3, wettable porosity about 65%, macro to micro pore transition near 36 to 39% water",
+    "PRIMARY (abstract read)",
+    "2026-12-13"
+   ],
+   [
+    "SRC-192",
+    "Transport Phenomena (laminar flow of a falling film)",
+    "Bird, Stewart, Lightfoot; Wiley, 2nd ed.",
+    "2002",
+    "https://www.wiley.com/en-us/Transport+Phenomena%2C+Revised+2nd+Edition-p-9780470115398",
+    "E-400: laminar film depth on an incline, h = (3 mu q / (rho g sin theta))^(1/3)",
+    "TEXTBOOK (standard relation; not re-read this session)",
+    "2026-12-13"
    ]
   ]
  },
