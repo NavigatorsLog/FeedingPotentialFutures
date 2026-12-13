@@ -9,7 +9,7 @@ Choices marked [CL] were made by Claude, not Christopher.
 ## In plain language
 - Every crop now has a written root zone that fits the 0.55 × 0.60 m tray.
 - Five crops (wheat, white potato, sweet potato, peanut, lettuce) copy a method that NASA or Tuskegee grew to harvest. Three (dry bean, kale, pepper) rest on weaker evidence and need a grow test.
-- The potato tray is heavy: at least 18 kg before counting stems and roots, so it probably passes the 20 kg limit at harvest.
+- The potato tray is heavy: at least 18 kg before counting stems and roots, so it probably goes over the 20 kg limit at harvest.
 - The big finding: thin-film trays hold very little water, about 9 to 13 L per m2 with the tank, not the 50 L the freeze models assumed. With the real water, a powerless module on the Moon cools to 5 °C in about 22 to 90 hours, not the 100 hours needed, and on Mars in under 2 hours. The drawings (Rev FJ) now say this, and a new hold (HOLD 166, OI-530) asks how to get the warmth back.
 
 ## 1. What the tray is
