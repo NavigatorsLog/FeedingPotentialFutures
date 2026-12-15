@@ -4466,6 +4466,17 @@
     "Daytime not modelled; crop O2 scaled from E-204 P9 values by lit area [CL]; work factor 1.5 [CL]; well-mixed room; rule checker amended to v1.1 during the run (nested tables inherit their parent's source)",
     "1",
     "2026-12-15"
+   ],
+   [
+    "E-406",
+    "What do the portable O2 monitor, night air boost and entry check (DR-138, OI-541) need to be, and does the boost fit the ducts and the habitat's CO2 limit?",
+    "prereg_E406.md, inputs_E406.json (every number sourced, DR-136), run_E406.py, FROZEN_E406.txt; E-405's frozen room model reused unchanged",
+    "R1 450 m3/h holds 4 crew at or above 127 mmHg from 33.8% in all rooms; R2 entry readings true value plus 0.1 point give 2 crew unboosted (34.0%) and 4 boosted (33.8%); R3 boost plus trunk within the spine duct less 20%, boost plus meal boost plus trunk checked (interlock if over), branch at 5 m/s under 0.29 m; R4 fan power reported; R5 crop night CO2 to habitat at most 20% of crew CO2 (E-189 K10); R6 sea-level percent display and partial-pressure alarm computed; control reproduces E-405",
+    "Control PASS. R1 PASS (4 in every room). R2 PASS: read at least 34.1% for up to 2 crew without the boost, at least 33.9% for up to 4 with it. R3: 617 of 931 m3/h PASS; boost plus meal air plus trunk 1,287 m3/h exceeds 1,164, so the boost is interlocked off during meals; branch 0.178 m (now 0.06 m) fits. R4 fan 0.05 to 0.28 kW. R5 PASS: 0.096 of 0.130 kg/h (14.8% of crew CO2). R6: a sea-level percent monitor shows 19.0% in 34% air at 56.5 kPa (0.558 of sea level, outside the 20% normal range), so monitors must read partial pressure, be rated for 56.5 kPa, and alarm at 142.8 mmHg ambient (19.04 kPa), equal to 127 mmHg inspired. Drawings Rev FL: D-310 boost note and HOLD 168; D-612 entry check and monitors",
+    "PASS with two design changes (meal interlock, larger branch duct) and one monitor requirement",
+    "One model; boost draught, noise, humidity and coil effects not checked; analyzer and monitor are specifications, not products; monitor alarm sits at the act point, not one error above [CL]; 450 m3/h, crew CO2 1.04 kg/d and RQ 1 at night are Claude's choices [CL]; E-405's limits carry over",
+    1.0,
+    "2026-12-15"
    ]
   ]
  },
@@ -6734,6 +6745,14 @@
     "E-401",
     1.0,
     "One model run; lumped heat capacity; convection band and 2x blanket target are Claude's choices [CL]"
+   ],
+   [
+    "C-383",
+    "With 450 m3/h of spine air into one growth room at a time, 4 crew can work its whole dark period at or above 127 mmHg inspired; without the boost, up to 2 if the room analyzer reads at least 34.1%. The boost must be interlocked off during commons meal air (1,287 m3/h would exceed the 1,164 m3/h spine duct), and portable monitors must display O2 partial pressure because a sea-level percent display reads about 19% in the 34% cabin air",
+    "DERIVED",
+    "E-406",
+    1.0,
+    "One model run on E-405's frozen room model; flows and work factor are Claude's choices [CL]; draught, noise and humidity not checked"
    ]
   ]
  },
@@ -9989,7 +10008,13 @@
     "OI-541",
     "GROWTH-ROOM NIGHT WORK (E-405): on today's air no one can work a growth room's dark period without inspired O2 falling below 127 mmHg (the habitat band bottom, 33.8%, is 0.1 point above the 33.71% that gives 127). Choose: A day work only, with a portable O2 monitor for emergencies (OI-303); B a night air boost like DR-94, about 400 m3/h into an occupied room for 4 crew, one room at a time and not during meals; C an entry gate, up to 2 crew only if the room analyzer (DR-75) reads at least 34.0%. Separately, ask the habitat (IR-09) whether its band can sit higher",
     "Christopher (decision)",
-    "Open (2026-12-15), from E-405"
+    "Decided (2026-12-15, DR-138): all three combined (portable monitors always, night boost, entry check always); sized in E-406; follow-up OI-542"
+   ],
+   [
+    "OI-542",
+    "NIGHT WORK FOLLOW-UP (E-406): choose the night boost damper, the branch duct (at least 0.18 m, now 0.06 m) and the boost fan (0.05 to 0.28 kW); pick a portable O2 monitor that displays partial pressure and is rated for 56.5 kPa, and decide whether its alarm sits one sensor error above 142.8 mmHg; add the boost and meal-air interlock to the D-600 safety functions; check boost draught, noise, humidity and HX-Gn coil load",
+    "Claude (design); Christopher (monitor choice)",
+    "Open (2026-12-15), from E-406; HOLD 168 on D-310"
    ]
   ]
  },
@@ -12033,6 +12058,16 @@
     "https://www.hartfiel.com/wp-content/uploads/2024/04/MiR1350-Specs.pdf",
     "E-404: battery 1.63 kWh (34.2 Ah at 47.7 V); eight to ten hours of runtime",
     "PRIMARY (maker specification)",
+    "2026-12-15"
+   ],
+   [
+    "SRC-205",
+    "Model 3290 instruction manual, section 2.2.4 The Effect of Pressure; Technical Note TN-152 Effects of Operating Conditions on Oxygen Sensors",
+    "Teledyne Analytical Instruments; RAE Systems by Honeywell",
+    "manual (undated); 2000",
+    "https://www.manualslib.com/manual/526985/Teledyne-3290.html?page=20 ; https://sps.honeywell.com/content/dam/his-sandbox/products/gas-and-flame-detection/documents/Technical-Note-152_Effects-of-Operating-Conditions-on-Oxygen-Sensors_02-00.pdf",
+    "E-406: electrochemical O2 sensors respond to partial pressure, so a percent display shifts with pressure; normal operating range within 20% of ambient pressure",
+    "PRIMARY (maker documents)",
     "2026-12-15"
    ]
   ]
