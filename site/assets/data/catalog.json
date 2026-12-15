@@ -4444,6 +4444,17 @@
     "Not blind (the answer was known); crude word lists; load counts catalog mentions of the experiment, not of the number; 39% of experiments visible",
     "1",
     "2026-12-15"
+   ],
+   [
+    "E-404",
+    "Check of the five assumptions flagged by E-403 (OI-537, DR-136): crew in the growth rooms at once (E-023), commons lighting and ventilation (E-177), robot power (E-017), tray train times (E-141)",
+    "prereg_E404.md, inputs_E404.json (every number with its source, the first experiment under DR-136), run_E404.py, FROZEN_E404.txt; SRC-201 to SRC-204; sources looked up before the freeze, arithmetic after",
+    "Grade each CONFIRMED (a source range contains it), BOUNDED (worst plausible value flips no check and moves no sized item over 10%), OPEN (it does) or REPLACE WITH A RULE (an operating choice); control: recompute E-177's lighting and fan loads within 1%",
+    "A1 the 2 to 6 crew at once is an operating choice (replace with a rule); behind it, plant care is budgeted at 0.095 h per m2 per week against EDEN ISS's 1.7 to 2.2 (18 to 24 times more), so P10 at EDEN ISS rates would need 600 to 800 h a week: crew time OPEN; A2 lighting CONFIRMED (120 lm/W inside the 120 to 140 federal minimum); A3 fan OPEN: at 1,000 Pa and efficiency 0.45 it takes 2.05 kW and the essential feeder 14.7 A against 12 A continuous (flips above about 805 Pa); A4 robot 200 W CONFIRMED (163 to 204 W from 1.63 kWh over 8 to 10 h); A5 tray train BOUNDED (0.9% at ten times slower, limit 10%); control PASS",
+    "OI-537 closed; OI-539 (crew time and an at-once limit) and OI-540 (catalyst pressure drop) opened; DR-136 rule checker and release audit in force",
+    "A1 grade is a judgement; EDEN ISS area about 12.5 m2 is approximate; EDEN ISS was a small hand-run research greenhouse; 80% continuous rating is common practice, not a cited clause",
+    "1",
+    "2026-12-15"
    ]
   ]
  },
@@ -9943,13 +9954,25 @@
     "OI-537",
     "WEAK LOAD-BEARING ASSUMPTIONS FOUND BY THE AUDIT (E-403): check the source of E-023's average of 0.20 crew in the greenhouse (cited by 25 rows), E-177's commons lighting (500 lx, 120 lm/W, utilisation 0.6) and ventilation (6 air changes per hour, fan efficiency 0.5), E-017's robot active power and E-141's tray train speed and lift times; each is marked ASSUMED or [CL] and no open item tracks it",
     "Claude",
-    "Open (2026-12-15), from E-403"
+    "~~Open (2026-12-15), from E-403~~ Closed 2026-12-15 (E-404): lighting and robot power confirmed, tray train bounded; crew time and an at-once limit carried as OI-539, the commons fan's pressure drop as OI-540"
    ],
    [
     "OI-538",
     "ASSUMPTIONS HIDDEN IN CODE (E-403): only 153 of 391 experiment folders keep their inputs in files with source text; the rest bury numbers in scripts and prose, invisible to the audit (E-064's copy of the 50 L/m2 tray water was one); proposed rule for new work: every input number goes in a sources file with its source text, and the audit runs each release",
     "Christopher (decision)",
-    "Open (2026-12-15), from E-403"
+    "~~Open (2026-12-15), from E-403~~ Decided 2026-12-15 (DR-136): rule in force for new work from E-404; checker tools/check_inputs_rule.py and release audit tools/assumption_audit.py run each release"
+   ],
+   [
+    "OI-539",
+    "CREW TIME FOR PLANT CARE (E-404): the design budgets 33.6 h a week (0.095 h per m2 per week, E-016/E-018 S2) where EDEN ISS needed 1.7 to 2.2 h per m2 per week by hand (18 to 24 times more); at that rate P10 would need 600 to 800 h a week, about all the crew's working time. Needs a sourced per-task budget or timed work on the TP-29 bench. Also replace E-023's 2 to 6 crew in the growth rooms at once (an operating choice) with a stated limit",
+    "Claude; Christopher (the at-once limit)",
+    "Open (2026-12-15), from E-404"
+   ],
+   [
+    "OI-540",
+    "COMMONS FAN PRESSURE DROP (E-404): FN-C1-02's power rests on an unsourced 500 Pa through catalyst CAT-C1; above about 805 Pa (fan efficiency 0.45) the commons essential feeder E-C1-02/03 passes 80% of its 15 A breaker; get the catalyst's pressure drop or resize the feeder",
+    "Claude",
+    "Open (2026-12-15), from E-404"
    ]
   ]
  },
@@ -11954,6 +11977,46 @@
     "E-402: hydrogels, salts and frameworks that capture water vapour (watch item)",
     "SECONDARY (reviews, abstracts read)",
     "2026-12-13"
+   ],
+   [
+    "SRC-201",
+    "First harvest in the Antarctic greenhouse EDEN ISS; Crew time and workload in the EDEN ISS greenhouse in Antarctica",
+    "DLR news; Zeidler et al., Life Sciences in Space Research (doi 10.1016/j.lssr.2021.06.003)",
+    "2018; 2021",
+    "https://www.dlr.de/en/latest/news/2018/2/20180405_first-harvest-in-the-antarctic-greenhouse-eden-iss_26679",
+    "E-404: the operator spent three to four hours a day tending the plants",
+    "PRIMARY (news extract and abstract read)",
+    "2026-12-15"
+   ],
+   [
+    "SRC-202",
+    "Purchasing energy-efficient commercial and industrial LED luminaires; CALiPER snapshot on LED troffers",
+    "US DOE FEMP; US DOE CALiPER",
+    "2024; 2017",
+    "https://www.energy.gov/femp/purchasing-energy-efficient-commercial-and-industrial-led-luminaires",
+    "E-404: federal minimum 120 to 140 lm/W for troffers; mean listed troffer 102 lm/W",
+    "SECONDARY (government guidance)",
+    "2026-12-15"
+   ],
+   [
+    "SRC-203",
+    "Fan efficiency metrics",
+    "HPAC Engineering (on AMCA metrics)",
+    "2012",
+    "https://www.hpac.com/iaq-ventilation/fan-efficiency-metrics",
+    "E-404: a single limit above 65% would eliminate small fans; about 45% is lenient",
+    "SECONDARY (trade article)",
+    "2026-12-15"
+   ],
+   [
+    "SRC-204",
+    "MiR1350 specifications; MiR launches MiR600 and MiR1350",
+    "Mobile Industrial Robots; Robotics 24/7",
+    "2023; 2021",
+    "https://www.hartfiel.com/wp-content/uploads/2024/04/MiR1350-Specs.pdf",
+    "E-404: battery 1.63 kWh (34.2 Ah at 47.7 V); eight to ten hours of runtime",
+    "PRIMARY (maker specification)",
+    "2026-12-15"
    ]
   ]
  },
