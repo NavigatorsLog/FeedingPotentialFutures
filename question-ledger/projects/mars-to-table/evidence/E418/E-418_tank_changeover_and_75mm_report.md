@@ -15,7 +15,7 @@ Christopher, 2026-12-17 20:59: "Add the automatic tank changeover and inside gau
   - the same gas tanks last about 150 hours instead of 100.
 - **There is more to consider with 75 mm, and it cuts both ways:**
   - **Mass:** 4.6 to 5.0 t more per base.
-  - **Heat:** thicker insulation keeps about 3.7 kW per room (14.7 kW per base) more heat in on a cold Mars night. When the lights are on, the cooling loops must carry that heat away instead, about 5% of the food system's 283.4 kW design load. When the room is dark, it is heating the room no longer needs. Whether the radiators have that margin has not been checked.
+  - **Heat:** thicker insulation keeps about 3.7 kW per room (14.7 kW per base) more heat in on a cold Mars night. When the lights are on, the cooling loops must carry that heat away instead, about 5% of the food system's 283.4 kW design load. When the room is dark, it is heating the room no longer needs. ~~Whether the radiators have that margin has not been checked.~~ Corrected in E-420 (2026-12-18): the loops and radiators were sized with no credit for heat lost through the shell, so 75 mm adds nothing to their design load.
 - **One thing could undo option B:** both banks running empty. That is ruled out by an operating rule (refill a bank as soon as "reserve in use" shows; read the gauges daily). If that rule is broken, the tank swap is back and 50 mm fails again.
 - **New parts from B:** 8 changeover units (4 rooms x 2 gases) and 8 inside indicators. The changeover is a new part that can fail, and it is counted as a case.
 
@@ -52,7 +52,7 @@ Hospital oxygen supply uses the same idea. Banks are split into primary and rese
   - B adopted.
   - Two things still to do:
     - measure suited repair times on a heater mock-up (a test procedure is not yet written);
-    - if C is ever chosen, check the cooling loops can take another 3.7 kW per room.
+    - ~~if C is ever chosen, check the cooling loops can take another 3.7 kW per room.~~ Done in E-420: they can.
 - The refill rule ("refill a bank when reserve-in-use shows; read the gauges daily") goes into the operating rules with the night rule (DR-138).
 
 ## Limits
