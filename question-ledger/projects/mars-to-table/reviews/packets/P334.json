@@ -1,0 +1,554 @@
+{
+ "packet": "P334",
+ "release": "2026-12-19-RevFR-E-463",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-2285",
+   "question": "Have resupply failures been combined with system failures?",
+   "context": [
+    "G. Software and assurance",
+    "H. Mission-level integration",
+    "Yes No Clear"
+   ],
+   "answer": "No",
+   "basis": "On the Moon late flights are combined with every reactor state (E-228) and with the loss of a whole crop (E-229: with wheat lost the reserve covers 107 days late at full power, 69 with one reactor out, 26 with two out, 1 with one left); Mars has no resupply plan to combine. On Mars, E-457 now combines a late departure with each reactor state and E-456 combines one reactor lost with a second failure; a late or missed flight combined with a crop loss is not yet run, and no Mars resupply plan exists (OI-306). [Re-answered for release 2026-12-19-RevFR-E-458: E-456 and E-457 added; the follow-up was stale (OI-281 is decided by DR-174) and is updated; checked against the record; chosen by Claude [CL].] E-462 has since run the Mars late or missed flight with a wheat loss: at full power only the largest reserve option (M2 with the collapse reserve) lasts the roughly 275 days to the next flight, and with one reactor unit also out none does; what remains missing is a Mars resupply plan with rescue timing (OI-306, OI-559). [Re-answered for release 2026-12-19-RevFR-E-463: E-462 added and the follow-up updated because its next step is done; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "E-228",
+    "E-229",
+    "E-456",
+    "E-457",
+    "E-462"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-306",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Moon combined cases are run (E-228, E-229) and Mars late or missed flights are now combined with reactor states (E-457), sequential reactor failures (E-456) and a crop loss (E-462), but no Mars resupply plan or rescue timing exists (OI-306, OI-559)."
+    },
+    "to_yes": "A recorded Mars resupply plan with rescue timing, run through the E-462 combined cases on both reserve options (DR-176).",
+    "next_step": {
+     "action": "Draft the Mars resupply and rescue-timing assumptions (next crew and cargo flight dates, rescue flight lead time) for Christopher to accept or change, then rerun E-462 on them [CL].",
+     "who": "Claude drafts; Christopher decides",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-306",
+      "why": "resupply delay and failure cases"
+     },
+     {
+      "id": "E-228",
+      "why": "Moon late flights by reactor state"
+     },
+     {
+      "id": "E-229",
+      "why": "Moon crop loss with late flight"
+     },
+     {
+      "id": "DR-91",
+      "why": "30-day Earth food margin on Moon flights"
+     },
+     {
+      "id": "DR-174",
+      "why": "Mars basis decided"
+     },
+     {
+      "id": "E-457",
+      "why": "Mars late and missed flights"
+     },
+     {
+      "id": "E-462",
+      "why": "Mars combined case with crop loss"
+     }
+    ],
+    "recheck_when": "A Mars resupply and rescue-timing assumption is recorded."
+   },
+   "evidence_text": {
+    "E-228": "Experiments row: E-228 | Late or failed Moon resupply flights (OI-306): how late a crew and food flight can be before the 2.0 t reserve runs out at each reactor state, and when the DR-52 extra flight must be called | prereg_E228.md, e228_sim.py, inputs_E228.json (FROZEN_HASHES_E228.txt, before running); grown-food model copied unchanged from E-220 | Valid only if C1 reproduces E-220 (898, 314, 206, 185), C2 matches 2,000/12.29 = 162 d within 1 d, and the decoy (no Earth-half draw) tolerates any delay; results reported either way | C1, C2 and decoy pass. R1 tolerated delay: full 162 d, one out 116, two out 54, one left 17, none left 7. R3 latest call day for a 72-day extra flight if no regula [...]",
+    "E-229": "Experiments row: E-229 | Rest of OI-306 on the Moon: crop loss combined with a late flight, a reactor failure later in the gap, and the Earth food margin per shift | prereg_E229.md, e229_sim.py, inputs_E229.json (FROZEN_HASHES_E229.txt, before running); E-220 grown-food lines unchanged; E-228 late-flight rule; robots-on tiers | Valid only if C1 reproduces E-228 R1, C2 reproduces E-220 R3 and R4 within 1, C3 matches the hand figure within 1 day, and the decoy (a crop not on the menu) equals no loss; results reported either way | C1, C2, C3 and decoy pass. Days late covered with wheat lost: full 107, one out 69, two out 26, one left 1, none left short on time. Failure later is easier (one left [...]",
+    "E-456": "Experiments row: E-456 | Mars power requirement for two reactor units out (OI-556, DR-175): repair-time limits and the mass of each way to cover two out to departure | prereg_E456.md, inputs_E456.json, run_E456.py (E-220 model generalised to light profiles); FROZEN_E456.txt | R1 repair-time limits for two failing together (S-a) and one lost plus a second (S-b) within 2.0 t and 2.5 t; R2 earliest day two can be lost for good; R3 mass of spare chain, fifth unit, four larger units, extra food; rule: lightest option without relying on repair the maker does not design for; controls C1, C2, decoy D1 | S-a back within 248 to 264 d (2.0 t) or 311 to 330 d (2.5 t); S-b 130 to 173 d or 227 to 269 d; t [...]",
+    "E-457": "Experiments row: E-457 | A late or missed Mars flight against the M4 reserve (OI-306, DR-175) | prereg_E456.md, inputs_E456.json, run_E456.py; FROZEN_E456.txt (shared with E-456) | L1 days the reserve lasts after the stay's regular Earth food runs out (12.29 kg/day), by power state, from a full reserve and after a stay in that state; M1 missed return waiting 275 d (next flight) or 1,055 d (also missed) [CL]; control C3 hand figure; decoy D2 | Full power 162 d (2.0 t) or 203 d (2.5 t); after a stay with one out 44 to 61 or 77 to 95 d; after two out 0; a 275-day wait is not covered in any state; reaching it at full power needs 1.38 t over 2.0 t or 0.88 t over 2.5 t; O4's extra food (4.0 to 4.2 [...]",
+    "E-462": "Experiments row: E-462 | A late or missed Mars flight combined with a lost wheat crop (OI-306, DR-181) | prereg_E462.md, inputs_E462.json, run_E462.py (E-453 crop-loss model unchanged); FROZEN_E462.txt; amendment A1 (crash before any result, disclosed) | R1 days the reserve lasts after the planned departure with wheat lost on day 0, 257, 424 or 514, at full power and one unit out, for M4 and M2 with and without the collapse reserve; R2 reaching the next flight at 275 d; controls C1, C2, decoy D1 | Full power (any loss day): M4 127 d, 2.5 t 168 d, M2 250 to 268 d, M2 with collapse 291 to 309 d; one out: M4 12 to 49 d, 2.5 t 45 to 76, M2 126 to 139, M2 with collapse 159 to 173; only M2 with co [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-306 | RESUPPLY DELAY AND FAILURE CASES (question ledger review, 2026-12-01): model late or failed crew and food flights day by day (E-220 model), alone and combined with reactor or crop failures, including when the DR-52 extra flight must be called against its lead time (OI-199) | Claude | [struck: Open (question ledger review, 2026-12-01). PROGRESS 2026-12-01 (E-228): Moon late-flight cases run on the E-220 model (tolerated delay 162, 116, 54, 17 and 7 days by reactor state; c [...]",
+   "closest_open_items": {
+    "OI-559": "OI-559 MARS FAILURE LIKELIHOOD AND RESCUE TIMING (E-456, E-457): no reactor or power-chain failure rates are in the record, so the chance of two units out cannot be stated; the missed-return case assumes the next flight 275 days after planned departure; find FSP reliability data and set a rescue-tim",
+    "OI-197": "OI-197 NOTE (DR-30): if the Mars plan ever takes its power from its own fission units instead of the habitat (D-200 PWR-HAB), the same reactor stand-off rule (E-089 R1) applies and the Mars site plan must place them; today Mars takes habitat power, so no Mars change now Claude Open (watch item)",
+    "OI-296": "OI-296 RESERVE RECOVERY (question ledger review, 2026-12-01): after a failure draws down the 2.0 t Earth food reserve, how and when it is rebuilt (restock on the next crew or extra flight, crop surplus, shelf-life rotation, E-099), and what cover the crew has meanwhile Claude Open (question ledger, "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P334-001"
+  },
+  {
+   "qid": "Q-1991",
+   "question": "What is the resupply failure probability?",
+   "context": [
+    "D. Prepositioned supplies and equipment.",
+    "E. Reduced system complexity with larger consumable reserves.",
+    "F. Different mission duration or crew-size assumptions."
+   ],
+   "answer": "No",
+   "basis": "Read as: can the project answer this for the items it applies to? [CL] Resupply failure probability is not estimated; E-099 found no launch-on-need service. [Fix changed from OI-281 to OI-306 after the E-311 pointer sweep (both blind reviewers: does not fit).] [Re-recorded for release 2026-12-19-RevFR-E-458: OI-306, OI-543 and OI-556 gained E-456, E-457 and E-458 results (Mars power requirement, late or missed Mars flight, no measured camera-monitoring saving); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-19-RevFR-E-463: OI-306 and OI-559 gained E-462 (Mars late or missed flight with a wheat loss) and E-463 (RL-1 running-time log plan); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "E-099"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-306",
+   "evidence_text": {
+    "E-099": "Experiments row: E-099 | Moon reserve follow-ups (OI-199): launch-on-need lead time, reserve rotation, crops at 20% light | prereg b2e26fbe... (before search); e099_calc.py hashed before running | R1 SUPPORTED if a documented uncrewed response launched within 60 days; FLAG if no lunar launch-on-need service; R2 smallest rotation share within shelf life; R3 PASS per crop with a documented minimum, else UNKNOWN | Soyuz MS-23 72 days (existing vehicle); CLPS average 44 months to launch; shelf life 1 to 3 yr: 3 yr items rotate 20% per handover; light: no crop sources | R1 NOT SUPPORTED + FLAG; R2 workable with 3-year foods; R3 UNKNOWN all crops | One search pass per question | 1.0 | 2026-11-25 0 [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-306 | RESUPPLY DELAY AND FAILURE CASES (question ledger review, 2026-12-01): model late or failed crew and food flights day by day (E-220 model), alone and combined with reactor or crop failures, including when the DR-52 extra flight must be called against its lead time (OI-199) | Claude | [struck: Open (question ledger review, 2026-12-01). PROGRESS 2026-12-01 (E-228): Moon late-flight cases run on the E-220 model (tolerated delay 162, 116, 54, 17 and 7 days by reactor state; c [...]",
+   "closest_open_items": {
+    "OI-559": "OI-559 MARS FAILURE LIKELIHOOD AND RESCUE TIMING (E-456, E-457): no reactor or power-chain failure rates are in the record, so the chance of two units out cannot be stated; the missed-return case assumes the next flight 275 days after planned departure; find FSP reliability data and set a rescue-tim",
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla",
+    "OI-391": "OI-391 LEDGER ANSWER FIELDS AND REVIEWER ERROR (E-311): Have each No record what evidence would make it Yes, each answer record the operating range its evidence covers, keep answering prompts and methods systematically, and evaluate automated reviewers for systematic error by topic. Claude Open (202"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P334-002"
+  },
+  {
+   "qid": "Q-1993",
+   "question": "What is the impact of a failed cargo landing?",
+   "context": [
+    "D. Prepositioned supplies and equipment.",
+    "E. Reduced system complexity with larger consumable reserves.",
+    "F. Different mission duration or crew-size assumptions."
+   ],
+   "answer": "No",
+   "basis": "Read as: can the project answer this for the items it applies to? [CL] ~~A failed cargo landing is not analysed.~~ Late or failed Moon crew and food flights are analysed (E-228; E-229 adds crop loss during a late flight), but a failed Mars resupply landing and cargo other than food are not (OI-306 still open on the Mars resupply plan). [Fix changed from OI-296 to OI-306 after the E-311 pointer sweep (both blind reviewers: does not fit).] [Basis corrected during E-314 stage 2 writing: the writer's flag was checked against the record; the No holds; chosen by Claude [CL].] E-457 now covers a Mars crew left waiting by a missed flight (not covered for a 275-day wait even at full power), but a failed cargo landing of spares or other non-food cargo is still not analysed. [Re-answered for release 2026-12-19-RevFR-E-458: E-457 added; follow-up next step updated because the Mars flight timing is now an assumption in E-457 [CL]; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-19-RevFR-E-463: OI-306 and OI-559 gained E-462 (Mars late or missed flight with a wheat loss) and E-463 (RL-1 running-time log plan); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "E-228",
+    "E-229",
+    "OI-306",
+    "E-457"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-306",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "E-228, E-229 and DR-91 cover late or failed Moon flights; E-457 covers a Mars crew left waiting by a missed flight; no record covers a lost cargo of spares or other non-food items, and no Mars resupply plan exists (OI-306)."
+    },
+    "to_yes": "A record gives the effect of a lost flight for Mars and for cargo other than food, such as spares, with the days or hours the base can wait.",
+    "next_step": {
+     "action": "Analyse the loss of one Mars cargo of spares against the E-456 repair-time limits, and set the next-flight and rescue timing with the mission side (OI-559) [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-306",
+      "why": "the open item for this gap"
+     },
+     {
+      "id": "E-228",
+      "why": "Moon late flight tolerance"
+     },
+     {
+      "id": "E-229",
+      "why": "crop loss with a late flight"
+     },
+     {
+      "id": "DR-91",
+      "why": "30-day Earth food margin"
+     },
+     {
+      "id": "DR-52",
+      "why": "extra food flight"
+     },
+     {
+      "id": "OI-199",
+      "why": "extra flight lead time"
+     },
+     {
+      "id": "E-457",
+      "why": "Mars missed-flight case"
+     },
+     {
+      "id": "OI-559",
+      "why": "rescue timing"
+     }
+    ],
+    "recheck_when": "A Mars resupply plan is recorded."
+   },
+   "evidence_text": {
+    "E-228": "Experiments row: E-228 | Late or failed Moon resupply flights (OI-306): how late a crew and food flight can be before the 2.0 t reserve runs out at each reactor state, and when the DR-52 extra flight must be called | prereg_E228.md, e228_sim.py, inputs_E228.json (FROZEN_HASHES_E228.txt, before running); grown-food model copied unchanged from E-220 | Valid only if C1 reproduces E-220 (898, 314, 206, 185), C2 matches 2,000/12.29 = 162 d within 1 d, and the decoy (no Earth-half draw) tolerates any delay; results reported either way | C1, C2 and decoy pass. R1 tolerated delay: full 162 d, one out 116, two out 54, one left 17, none left 7. R3 latest call day for a 72-day extra flight if no regula [...]",
+    "E-229": "Experiments row: E-229 | Rest of OI-306 on the Moon: crop loss combined with a late flight, a reactor failure later in the gap, and the Earth food margin per shift | prereg_E229.md, e229_sim.py, inputs_E229.json (FROZEN_HASHES_E229.txt, before running); E-220 grown-food lines unchanged; E-228 late-flight rule; robots-on tiers | Valid only if C1 reproduces E-228 R1, C2 reproduces E-220 R3 and R4 within 1, C3 matches the hand figure within 1 day, and the decoy (a crop not on the menu) equals no loss; results reported either way | C1, C2, C3 and decoy pass. Days late covered with wheat lost: full 107, one out 69, two out 26, one left 1, none left short on time. Failure later is easier (one left [...]",
+    "OI-306": "OpenItems row: OI-306 | RESUPPLY DELAY AND FAILURE CASES (question ledger review, 2026-12-01): model late or failed crew and food flights day by day (E-220 model), alone and combined with reactor or crop failures, including when the DR-52 extra flight must be called against its lead time (OI-199) | Claude | [struck: Open (question ledger review, 2026-12-01). PROGRESS 2026-12-01 (E-228): Moon late-flight cases run on the E-220 model (tolerated delay 162, 116, 54, 17 and 7 days by reactor state; call-by days for the extra flight). Still open: crop failure combined with a late flight, failure later in the gap, Earth stock margin per shift, Mars resupply plan.] Open (question ledger review, 2026 [...]",
+    "E-457": "Experiments row: E-457 | A late or missed Mars flight against the M4 reserve (OI-306, DR-175) | prereg_E456.md, inputs_E456.json, run_E456.py; FROZEN_E456.txt (shared with E-456) | L1 days the reserve lasts after the stay's regular Earth food runs out (12.29 kg/day), by power state, from a full reserve and after a stay in that state; M1 missed return waiting 275 d (next flight) or 1,055 d (also missed) [CL]; control C3 hand figure; decoy D2 | Full power 162 d (2.0 t) or 203 d (2.5 t); after a stay with one out 44 to 61 or 77 to 95 d; after two out 0; a 275-day wait is not covered in any state; reaching it at full power needs 1.38 t over 2.0 t or 0.88 t over 2.5 t; O4's extra food (4.0 to 4.2 [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-306 | RESUPPLY DELAY AND FAILURE CASES (question ledger review, 2026-12-01): model late or failed crew and food flights day by day (E-220 model), alone and combined with reactor or crop failures, including when the DR-52 extra flight must be called against its lead time (OI-199) | Claude | [struck: Open (question ledger review, 2026-12-01). PROGRESS 2026-12-01 (E-228): Moon late-flight cases run on the E-220 model (tolerated delay 162, 116, 54, 17 and 7 days by reactor state; c [...]",
+   "closest_open_items": {
+    "OI-559": "OI-559 MARS FAILURE LIKELIHOOD AND RESCUE TIMING (E-456, E-457): no reactor or power-chain failure rates are in the record, so the chance of two units out cannot be stated; the missed-return case assumes the next flight 275 days after planned departure; find FSP reliability data and set a rescue-tim",
+    "OI-197": "OI-197 NOTE (DR-30): if the Mars plan ever takes its power from its own fission units instead of the habitat (D-200 PWR-HAB), the same reactor stand-off rule (E-089 R1) applies and the Mars site plan must place them; today Mars takes habitat power, so no Mars change now Claude Open (watch item)",
+    "OI-270": "OI-270 P10 MASS ROLL-UP (R-05 F23): every mass line with boundary, source sheet or calculation, maturity, uncertainty basis, owner and change links; 121 t stays history. Gemini's 153.6 to 160.4 t is unverified input Claude Open (R-05, 2026-12-01) ~~PENDING 2026-12-02: add DR-91's 30-day Earth food m"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P334-003"
+  },
+  {
+   "qid": "Q-2538",
+   "question": "Does the emergency reserve remain intact when routine food delivery is delayed?",
+   "context": [
+    "Apply accessibility and preparation",
+    "C. Agricultural continuity",
+    "D. Emergency food endurance"
+   ],
+   "answer": "No",
+   "basis": "Reserve rotation is planned (E-099), ~~but protection when routine delivery is late is not analysed.~~ late Moon flights are modelled day by day (E-228, E-229) and DR-91 adds a 30-day Earth food margin per flight; protecting the reserve when a Mars delivery is late is not analysed. [Fix changed from OI-296 to OI-306 after the E-311 pointer sweep (both blind reviewers: does not fit).] [Basis corrected after ledger blind review P184: the old sentence ignored E-228, E-229 and DR-91; the No now rests on the Mars case, which OI-306 still covers.] E-457 now shows that on Mars no delivery comes during a stay and the stay's regular food is sized to end on departure day [CL], so a late departure draws on the reserve from the first day (162 days on 2.0 t at full power); unlike DR-91 on the Moon, no Mars food margin protects it. [Re-answered for release 2026-12-19-RevFR-E-458: E-457 added; the follow-up was stale (OI-281 is decided by DR-174) and is updated; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-19-RevFR-E-463: OI-306 and OI-559 gained E-462 (Mars late or missed flight with a wheat loss) and E-463 (RL-1 running-time log plan); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "DR-91",
+    "E-099",
+    "E-228",
+    "E-229",
+    "E-457"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-306",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "On the Moon DR-91's 30-day margin protects the reserve; on Mars no delivery comes during a stay and a late departure draws on the reserve at once (E-457); no Mars margin is decided (OI-306)."
+    },
+    "to_yes": "A Mars food margin (like DR-91) protects the reserve for a stated slip, or a recorded decision accepts that the reserve covers it.",
+    "next_step": {
+     "action": "Christopher decides whether Mars gets a food margin or the E-456 O4 food, which also covers a 275-day wait at full power (E-457) [CL].",
+     "who": "Christopher decides",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-306",
+      "why": "resupply delay and failure cases, Mars resupply plan"
+     },
+     {
+      "id": "E-228",
+      "why": "Moon late-flight cases"
+     },
+     {
+      "id": "E-229",
+      "why": "crop loss with late flight, Earth margin"
+     },
+     {
+      "id": "DR-91",
+      "why": "30-day Earth food margin per flight"
+     },
+     {
+      "id": "E-099",
+      "why": "reserve rotation"
+     },
+     {
+      "id": "DR-174",
+      "why": "Mars basis decided"
+     },
+     {
+      "id": "E-457",
+      "why": "Mars late departure"
+     }
+    ],
+    "recheck_when": "Christopher decides on a Mars margin or O4."
+   },
+   "evidence_text": {
+    "DR-91": "Decision: AI safety gate not passed; human review required (DR-25). Basis: E-228 and E-229 (late Moon resupply flights, OI-306). Decided by Christopher Blake Head on 2026-12-02 (chose the recommended option; options proposed by Claude [CL]). Decision: each Moon crew and food flight carries the Earth half of the diet for the 171.2-day gap plus 30 days, about 369 kg more per flight (30 days at 12.29 kg/d for 15 crew). Effect (E-229 R4, desk, maturity 1): a flight can be late by about 192 days at full power, 133 with one reactor out, 68 with two out and 29 with one left before the 2.0 t reserve runs out, against 162, 109, 50 and 15 with no margin. The margin rotates like the reserve (eaten as t [...]",
+    "E-099": "Experiments row: E-099 | Moon reserve follow-ups (OI-199): launch-on-need lead time, reserve rotation, crops at 20% light | prereg b2e26fbe... (before search); e099_calc.py hashed before running | R1 SUPPORTED if a documented uncrewed response launched within 60 days; FLAG if no lunar launch-on-need service; R2 smallest rotation share within shelf life; R3 PASS per crop with a documented minimum, else UNKNOWN | Soyuz MS-23 72 days (existing vehicle); CLPS average 44 months to launch; shelf life 1 to 3 yr: 3 yr items rotate 20% per handover; light: no crop sources | R1 NOT SUPPORTED + FLAG; R2 workable with 3-year foods; R3 UNKNOWN all crops | One search pass per question | 1.0 | 2026-11-25 0 [...]",
+    "E-228": "Experiments row: E-228 | Late or failed Moon resupply flights (OI-306): how late a crew and food flight can be before the 2.0 t reserve runs out at each reactor state, and when the DR-52 extra flight must be called | prereg_E228.md, e228_sim.py, inputs_E228.json (FROZEN_HASHES_E228.txt, before running); grown-food model copied unchanged from E-220 | Valid only if C1 reproduces E-220 (898, 314, 206, 185), C2 matches 2,000/12.29 = 162 d within 1 d, and the decoy (no Earth-half draw) tolerates any delay; results reported either way | C1, C2 and decoy pass. R1 tolerated delay: full 162 d, one out 116, two out 54, one left 17, none left 7. R3 latest call day for a 72-day extra flight if no regula [...]",
+    "E-229": "Experiments row: E-229 | Rest of OI-306 on the Moon: crop loss combined with a late flight, a reactor failure later in the gap, and the Earth food margin per shift | prereg_E229.md, e229_sim.py, inputs_E229.json (FROZEN_HASHES_E229.txt, before running); E-220 grown-food lines unchanged; E-228 late-flight rule; robots-on tiers | Valid only if C1 reproduces E-228 R1, C2 reproduces E-220 R3 and R4 within 1, C3 matches the hand figure within 1 day, and the decoy (a crop not on the menu) equals no loss; results reported either way | C1, C2, C3 and decoy pass. Days late covered with wheat lost: full 107, one out 69, two out 26, one left 1, none left short on time. Failure later is easier (one left [...]",
+    "E-457": "Experiments row: E-457 | A late or missed Mars flight against the M4 reserve (OI-306, DR-175) | prereg_E456.md, inputs_E456.json, run_E456.py; FROZEN_E456.txt (shared with E-456) | L1 days the reserve lasts after the stay's regular Earth food runs out (12.29 kg/day), by power state, from a full reserve and after a stay in that state; M1 missed return waiting 275 d (next flight) or 1,055 d (also missed) [CL]; control C3 hand figure; decoy D2 | Full power 162 d (2.0 t) or 203 d (2.5 t); after a stay with one out 44 to 61 or 77 to 95 d; after two out 0; a 275-day wait is not covered in any state; reaching it at full power needs 1.38 t over 2.0 t or 0.88 t over 2.5 t; O4's extra food (4.0 to 4.2 [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-306 | RESUPPLY DELAY AND FAILURE CASES (question ledger review, 2026-12-01): model late or failed crew and food flights day by day (E-220 model), alone and combined with reactor or crop failures, including when the DR-52 extra flight must be called against its lead time (OI-199) | Claude | [struck: Open (question ledger review, 2026-12-01). PROGRESS 2026-12-01 (E-228): Moon late-flight cases run on the E-220 model (tolerated delay 162, 116, 54, 17 and 7 days by reactor state; c [...]",
+   "closest_open_items": {
+    "OI-199": "OI-199 Moon reserve follow-ups (DR-32): confirm a launch-on-need lead time of 60 days or less for an extra food flight (assumed [CL]); plan the rotation of the 1.0 t reserve through the menu at each handover; confirm crops survive weeks at about 20% light Claude to research; Christopher to confirm O",
+    "OI-420": "OI-420 RESERVE DRAW-DOWN GUARD (E-314 stage 3): a rule that stops routine use from drawing down the 2.0 t Earth food reserve (a floor, who may release it, and how use is logged); OI-296 covers rebuilding the reserve after a failure, not routine draw-down Claude Open (2026-12-07), from E-314 stage 3 ",
+    "OI-296": "OI-296 RESERVE RECOVERY (question ledger review, 2026-12-01): after a failure draws down the 2.0 t Earth food reserve, how and when it is rebuilt (restock on the next crew or extra flight, crop surplus, shelf-life rotation, E-099), and what cover the crew has meanwhile Claude Open (question ledger, "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P334-004"
+  },
+  {
+   "qid": "Q-2236",
+   "question": "Have resupply delays been included?",
+   "context": [
+    "All Unanswered No",
+    "Yes No Clear",
+    "B. Food and agriculture"
+   ],
+   "answer": "No",
+   "basis": "~~Resupply delay is modelled for the Moon day by day, alone (E-228) and with crop loss, later failures and an Earth food margin (E-229), and a 30-day margin on each Moon flight is decided (DR-91); Mars has no resupply plan in the record. [Fix changed from OI-306 to OI-281 after the E-311 pointer sweep (both blind reviewers: does not fit).] [Re-recorded for release 2026-12-18-RevFR-E-452: OI-281 now records the DR-172 check (DR-17 set a provisional 0.6 t Mars reserve; E-220 modelled 2.0 t; the Mars reserve basis is still undecided); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-answered for release 2026-12-18-RevFR-E-454: the follow-up's next step (draft the Mars basis options) is done by E-453, so the next step now is Christopher's choice among M1 to M4; the answer stays No because the basis is undecided and no Mars resupply plan exists; checked against the record; chosen by Claude [CL].]~~ No. Resupply delay is modelled for the Moon day by day (E-228, E-229) and a 30-day margin is decided (DR-91). On Mars no flight comes during a stay; the reserve basis is now set to last to departure (DR-174, E-453, which also shows the cost of a 30-day late departure), but no Mars resupply plan between crews exists (OI-306 still lists it). [Re-answered for release 2026-12-18-RevFR-E-455: OI-281 closed by DR-174, so the fix returns to OI-306, whose status now names the missing Mars resupply plan; checked against the record; chosen by Claude [CL].] E-457 has since run the Mars late and missed-flight cases: a late departure draws on the reserve at once, and a 275-day wait for the next flight is not covered even at full power. [Re-answered for release 2026-12-19-RevFR-E-458: E-457 added and the follow-up next step updated because the Mars run is done; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-19-RevFR-E-463: OI-306 and OI-559 gained E-462 (Mars late or missed flight with a wheat loss) and E-463 (RL-1 running-time log plan); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "E-228",
+    "E-229",
+    "DR-91",
+    "E-453",
+    "E-457"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-306",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Moon delays are modelled (E-228, E-229, DR-91); Mars late and missed flights are modelled (E-457) but no Mars resupply plan or food margin exists, and a missed return is not covered (OI-306)."
+    },
+    "to_yes": "A Mars resupply plan exists, and a day-by-day Mars case covers a late or missing crew or cargo flight against the 2.0 t reserve.",
+    "next_step": {
+     "action": "Christopher decides whether to add about 1.5 to 1.7 t of food (E-456 option O4), which would also cover a 275-day wait at full power (E-457) [CL].",
+     "who": "Christopher decides",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-306",
+      "why": "resupply cases"
+     },
+     {
+      "id": "E-228",
+      "why": "Moon late flights"
+     },
+     {
+      "id": "E-229",
+      "why": "Moon combined cases"
+     },
+     {
+      "id": "DR-91",
+      "why": "Moon margin"
+     },
+     {
+      "id": "E-220",
+      "why": "Mars 206 d with no basis"
+     },
+     {
+      "id": "E-453",
+      "why": "Mars reserve options to departure"
+     },
+     {
+      "id": "DR-174",
+      "why": "Mars reserve basis M4"
+     },
+     {
+      "id": "E-457",
+      "why": "Mars late and missed flights"
+     }
+    ],
+    "recheck_when": "Christopher decides on O4 or a Mars resupply plan is written."
+   },
+   "evidence_text": {
+    "E-228": "Experiments row: E-228 | Late or failed Moon resupply flights (OI-306): how late a crew and food flight can be before the 2.0 t reserve runs out at each reactor state, and when the DR-52 extra flight must be called | prereg_E228.md, e228_sim.py, inputs_E228.json (FROZEN_HASHES_E228.txt, before running); grown-food model copied unchanged from E-220 | Valid only if C1 reproduces E-220 (898, 314, 206, 185), C2 matches 2,000/12.29 = 162 d within 1 d, and the decoy (no Earth-half draw) tolerates any delay; results reported either way | C1, C2 and decoy pass. R1 tolerated delay: full 162 d, one out 116, two out 54, one left 17, none left 7. R3 latest call day for a 72-day extra flight if no regula [...]",
+    "E-229": "Experiments row: E-229 | Rest of OI-306 on the Moon: crop loss combined with a late flight, a reactor failure later in the gap, and the Earth food margin per shift | prereg_E229.md, e229_sim.py, inputs_E229.json (FROZEN_HASHES_E229.txt, before running); E-220 grown-food lines unchanged; E-228 late-flight rule; robots-on tiers | Valid only if C1 reproduces E-228 R1, C2 reproduces E-220 R3 and R4 within 1, C3 matches the hand figure within 1 day, and the decoy (a crop not on the menu) equals no loss; results reported either way | C1, C2, C3 and decoy pass. Days late covered with wheat lost: full 107, one out 69, two out 26, one left 1, none left short on time. Failure later is easier (one left [...]",
+    "DR-91": "Decision: AI safety gate not passed; human review required (DR-25). Basis: E-228 and E-229 (late Moon resupply flights, OI-306). Decided by Christopher Blake Head on 2026-12-02 (chose the recommended option; options proposed by Claude [CL]). Decision: each Moon crew and food flight carries the Earth half of the diet for the 171.2-day gap plus 30 days, about 369 kg more per flight (30 days at 12.29 kg/d for 15 crew). Effect (E-229 R4, desk, maturity 1): a flight can be late by about 192 days at full power, 133 with one reactor out, 68 with two out and 29 with one left before the 2.0 t reserve runs out, against 162, 109, 50 and 15 with no margin. The margin rotates like the reserve (eaten as t [...]",
+    "E-453": "Experiments row: E-453 | What the Mars food reserve must cover (OI-281, DR-173): reserve needed to reach departure in each power case, crop loss, existing sizes, shelf life | prereg_E453.md, inputs_E453.json, run_E453.py (E-220 model unchanged); FROZEN_E453.txt; amendment A1 disclosed | R1 need to day 514 (and +30 d) for one out, two out, one left, none left; R2 wheat loss; R3 days covered by 2.0 t and 0.6 t; R4 one left from day 257; R5 reserve age; rule P: over 4.0 t is a power-design problem; controls C1 to C3, decoy D1; options M1 to M4 for Christopher | One out 1.10 to 1.32 t (1.41 t with 30 d); two out 3.51 to 3.88 t (4.11); one left 5.92 to 6.55 t (6.93); none left 7.56 t (8.00); whea [...]",
+    "E-457": "Experiments row: E-457 | A late or missed Mars flight against the M4 reserve (OI-306, DR-175) | prereg_E456.md, inputs_E456.json, run_E456.py; FROZEN_E456.txt (shared with E-456) | L1 days the reserve lasts after the stay's regular Earth food runs out (12.29 kg/day), by power state, from a full reserve and after a stay in that state; M1 missed return waiting 275 d (next flight) or 1,055 d (also missed) [CL]; control C3 hand figure; decoy D2 | Full power 162 d (2.0 t) or 203 d (2.5 t); after a stay with one out 44 to 61 or 77 to 95 d; after two out 0; a 275-day wait is not covered in any state; reaching it at full power needs 1.38 t over 2.0 t or 0.88 t over 2.5 t; O4's extra food (4.0 to 4.2 [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-306 | RESUPPLY DELAY AND FAILURE CASES (question ledger review, 2026-12-01): model late or failed crew and food flights day by day (E-220 model), alone and combined with reactor or crop failures, including when the DR-52 extra flight must be called against its lead time (OI-199) | Claude | [struck: Open (question ledger review, 2026-12-01). PROGRESS 2026-12-01 (E-228): Moon late-flight cases run on the E-220 model (tolerated delay 162, 116, 54, 17 and 7 days by reactor state; c [...]",
+   "closest_open_items": {
+    "OI-197": "OI-197 NOTE (DR-30): if the Mars plan ever takes its power from its own fission units instead of the habitat (D-200 PWR-HAB), the same reactor stand-off rule (E-089 R1) applies and the Mars site plan must place them; today Mars takes habitat power, so no Mars change now Claude Open (watch item)",
+    "OI-426": "OI-426 SAFETY MARGIN JUSTIFICATION (E-314 stage 4): for each safety margin (trip points, reserves, relief settings, structural factors), the basis it is set against and why that margin is enough; some are justified (the 35.0% O2 trip against the 36% material basis, D-612, DR-75) and others are not (",
+    "OI-559": "OI-559 MARS FAILURE LIKELIHOOD AND RESCUE TIMING (E-456, E-457): no reactor or power-chain failure rates are in the record, so the chance of two units out cannot be stated; the missed-return case assumes the next flight 275 days after planned departure; find FSP reliability data and set a rescue-tim"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P334-005"
+  },
+  {
+   "qid": "Q-2693",
+   "question": "Is time-to-temperature-limit calculated after cooling loss?",
+   "context": [
+    "Unanswered",
+    "All Unanswered No Yes",
+    "Yes No Clear"
+   ],
+   "answer": "No",
+   "basis": "~~Time to the cold limit after heat loss is calculated (E-196); time to the hot limit after cooling loss is not.~~ Time to the cold limit after heat loss is calculated (E-196), and the spine's air-only warm-up to 40 degC after habitat cooling loss is about 34 min (E-169 R2); time to the hot limit after cooling loss is not calculated for the growth rooms or every space. [Fix changed from OI-297 to OI-382 after ledger blind review P207 (both reviewers: OI-297 does not name this gap; OI-382 does); chosen by Claude [CL].] [Basis and follow-up corrected after ledger blind review P208 (both reviewers: E-169 R2 computes the spine warm-up); chosen by Claude [CL].] [Follow-up corrected after ledger blind review P209 (one reviewer: E-217 gives no heat loads); chosen by Claude [CL].]",
+   "evidence": [
+    "E-196",
+    "E-169"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-393",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "The time to the cold limit is calculated (E-196) and the spine's warm-up is computed (E-169 R2: about 34 min to 40 degC), but no hot-limit time exists for the growth rooms or every space; OI-382 asks for it."
+    },
+    "to_yes": "A calculation gives the time to each space's hot limit after cooling loss, for each site.",
+    "next_step": {
+     "action": "Reuse E-196's thermal time method on the heat side for each growth room: first find a record of each room's heat load (E-217 gives only gas, water and nutrient interfaces; no per-room heat load was found in the record [CL]), then find the time to the crop and equipment upper limits.",
+     "who": "Claude (desk)",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-382",
+      "why": "thermal survival and backup cooling, time to unacceptable temperature"
+     },
+     {
+      "id": "OI-297",
+      "why": "resource closure and heat rejection"
+     },
+     {
+      "id": "E-169",
+      "why": "spine warm-up after cooling loss"
+     },
+     {
+      "id": "E-196",
+      "why": "time to cold limit"
+     },
+     {
+      "id": "OI-363",
+      "why": "component temperature limits"
+     },
+     {
+      "id": "OI-405",
+      "why": "hourly energy and heat simulation"
+     }
+    ],
+    "recheck_when": "OI-382 changes status, or a hot-limit time is recorded."
+   },
+   "evidence_text": {
+    "E-196": "Experiments row: E-196 | Power-free freeze protection for the module coolant loops (HOLD 51) | prereg, inputs, script hashed in FROZEN_HASHES_E196.txt | R1 works with no power at all; R2 drain within half the room's 2 to 0 degC time (Mars 50 mm aerogel 24.8 min, Moon 371 min), slower of square-law and linear loop resistance; R3 no water in pipes below 0 degC. Options F1 gravity drain, F2 heaters (decoy), F3 insulation only, F4 gravity plus 50 kPa nitrogen push; prefer no stored gas | F1 fails on Mars (up to 158 min); passes on the Moon (up to 359 min). F2 fails R1 (decoy as predicted). F3 fails R3. F4 passes (12.2 min or less). Gas 0.32 kg N2 per half loop, 2.6 L bottle at 10 MPa; drain tank [...]",
+    "E-169": "Experiments row: E-169 | Spine cooling when the habitat loop TCS-HAB is lost (fan coils on TCS-EM) | prereg, inputs, script, E-062/E-064/E-167/E-168 results hashed in FROZEN_HASHES_E169.txt | R1 survival spine heat, cable losses scaled by (47.5/337)^2, allowances kept [CL]; R2 air-only warm-up to 40 degC, reported; R3 units on TCS-EM = ceil(1.25 x heat / E-168 unit), no spare [CL]; R4 carried in radiator range if at most 5% of sizing load [CL]; R5 TCS-EM headers in spine, conditional; R6 mass. Control C1 reproduces 47.5 kW | Survival heat 0.59 / 0.08 / 0.27 kW (0.94 kW); air-only warm-up about 34 min; TCS-EM units 2 / 1 / 2; 2.0% of sizing load, in range; headers DN25 add 0.056 m2, need 0.28 [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-393 | FIRE TEST MATERIALS DATA (E-311): List every cabin material, document its flammability, smoke, toxicity and off-gassing data, and show the fire tests (TP-01, TP-02, TP-17) represent all materials and assemblies of the design. | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+   "closest_open_items": {
+    "OI-382": "OI-382 THERMAL SURVIVAL AND BACKUP COOLING (E-311): Show the crew can hold a survival thermal state at reduced power, work out the time to an unacceptable temperature in every space after cooling loss, and show the backup cooling starts and has the capacity claimed. Claude Open (2026-12-06), from th",
+    "OI-83": "OI-83 Crop tolerance to multi-day darkness during a power loss (lights shed first in the ConOps): find sources or define a demonstrator test Claude Open; E-050 uses BioSim's own constants (about 10 days of darkness with little loss, near-total loss by 21 days, C-260), which cite no plant data; a sou",
+    "OI-519": "OI-519 DUAL-SOURCE LOSS RESTORE TIME (E-380): if MDP-01 and BKP-HAB are lost together, the two ride-through batteries carry the growth modules' survival loads about 2.9 h (worst case), and a Mars module then holds 5 degC about 5.6 h more, so a source must return within about 8.5 h on Mars (about 108"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P334-006"
+  },
+  {
+   "qid": "Q-1992",
+   "question": "What is the impact of launch delay?",
+   "context": [
+    "D. Prepositioned supplies and equipment.",
+    "E. Reduced system complexity with larger consumable reserves.",
+    "F. Different mission duration or crew-size assumptions."
+   ],
+   "answer": "No",
+   "basis": "Read as: can the project answer this for the items it applies to? [CL] For the Moon, yes (E-228, E-229, robots on: a one-month slip is absorbed at full power or one reactor out even with a crop lost; with two out a slip over 26 to 50 days, or with one left over 1 to 15 days, empties the reserve; DR-91's 30-day margin adds up to 30 days); for Mars no resupply plan exists, but E-457 now gives the effect of a late departure (the reserve lasts 162 days on 2.0 t or 203 days on 2.5 t at full power, 44 to 95 days after a stay with one reactor out, none after two out) and finds a crew that misses its return and waits about 275 days for the next flight is not covered. [Re-answered for release 2026-12-19-RevFR-E-458: E-457 added; still No because there is no Mars resupply plan (OI-306); checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-19-RevFR-E-463: OI-306 and OI-559 gained E-462 (Mars late or missed flight with a wheat loss) and E-463 (RL-1 running-time log plan); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "E-228",
+    "E-229",
+    "DR-91",
+    "E-457"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-306",
+   "evidence_text": {
+    "E-228": "Experiments row: E-228 | Late or failed Moon resupply flights (OI-306): how late a crew and food flight can be before the 2.0 t reserve runs out at each reactor state, and when the DR-52 extra flight must be called | prereg_E228.md, e228_sim.py, inputs_E228.json (FROZEN_HASHES_E228.txt, before running); grown-food model copied unchanged from E-220 | Valid only if C1 reproduces E-220 (898, 314, 206, 185), C2 matches 2,000/12.29 = 162 d within 1 d, and the decoy (no Earth-half draw) tolerates any delay; results reported either way | C1, C2 and decoy pass. R1 tolerated delay: full 162 d, one out 116, two out 54, one left 17, none left 7. R3 latest call day for a 72-day extra flight if no regula [...]",
+    "E-229": "Experiments row: E-229 | Rest of OI-306 on the Moon: crop loss combined with a late flight, a reactor failure later in the gap, and the Earth food margin per shift | prereg_E229.md, e229_sim.py, inputs_E229.json (FROZEN_HASHES_E229.txt, before running); E-220 grown-food lines unchanged; E-228 late-flight rule; robots-on tiers | Valid only if C1 reproduces E-228 R1, C2 reproduces E-220 R3 and R4 within 1, C3 matches the hand figure within 1 day, and the decoy (a crop not on the menu) equals no loss; results reported either way | C1, C2, C3 and decoy pass. Days late covered with wheat lost: full 107, one out 69, two out 26, one left 1, none left short on time. Failure later is easier (one left [...]",
+    "DR-91": "Decision: AI safety gate not passed; human review required (DR-25). Basis: E-228 and E-229 (late Moon resupply flights, OI-306). Decided by Christopher Blake Head on 2026-12-02 (chose the recommended option; options proposed by Claude [CL]). Decision: each Moon crew and food flight carries the Earth half of the diet for the 171.2-day gap plus 30 days, about 369 kg more per flight (30 days at 12.29 kg/d for 15 crew). Effect (E-229 R4, desk, maturity 1): a flight can be late by about 192 days at full power, 133 with one reactor out, 68 with two out and 29 with one left before the 2.0 t reserve runs out, against 162, 109, 50 and 15 with no margin. The margin rotates like the reserve (eaten as t [...]",
+    "E-457": "Experiments row: E-457 | A late or missed Mars flight against the M4 reserve (OI-306, DR-175) | prereg_E456.md, inputs_E456.json, run_E456.py; FROZEN_E456.txt (shared with E-456) | L1 days the reserve lasts after the stay's regular Earth food runs out (12.29 kg/day), by power state, from a full reserve and after a stay in that state; M1 missed return waiting 275 d (next flight) or 1,055 d (also missed) [CL]; control C3 hand figure; decoy D2 | Full power 162 d (2.0 t) or 203 d (2.5 t); after a stay with one out 44 to 61 or 77 to 95 d; after two out 0; a 275-day wait is not covered in any state; reaching it at full power needs 1.38 t over 2.0 t or 0.88 t over 2.5 t; O4's extra food (4.0 to 4.2 [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-306 | RESUPPLY DELAY AND FAILURE CASES (question ledger review, 2026-12-01): model late or failed crew and food flights day by day (E-220 model), alone and combined with reactor or crop failures, including when the DR-52 extra flight must be called against its lead time (OI-199) | Claude | [struck: Open (question ledger review, 2026-12-01). PROGRESS 2026-12-01 (E-228): Moon late-flight cases run on the E-220 model (tolerated delay 162, 116, 54, 17 and 7 days by reactor state; c [...]",
+   "closest_open_items": {
+    "OI-559": "OI-559 MARS FAILURE LIKELIHOOD AND RESCUE TIMING (E-456, E-457): no reactor or power-chain failure rates are in the record, so the chance of two units out cannot be stated; the missed-return case assumes the next flight 275 days after planned departure; find FSP reliability data and set a rescue-tim",
+    "OI-199": "OI-199 Moon reserve follow-ups (DR-32): confirm a launch-on-need lead time of 60 days or less for an extra food flight (assumed [CL]); plan the rotation of the 1.0 t reserve through the menu at each handover; confirm crops survive weeks at about 20% light Claude to research; Christopher to confirm O",
+    "OI-280": "OI-280 LOW-LIGHT YIELD CURVE (E-220): measure yield against light down to 10% and crop survival over 0 to 4 days of darkness (extend TP-26), so the one-unit-left reserve range (157 to 206 days) can narrow Claude Open (E-220, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P334-007"
+  },
+  {
+   "qid": "Q-0522",
+   "question": "Are reserve and redundancy requirements justified?",
+   "context": [
+    "SECTION 9 — ELECTRICAL POWER, CONTROL AND INSTRUMENTATION"
+   ],
+   "answer": "No",
+   "basis": "~~~~Moon reserve and redundancy are justified by study (E-093, DR-52, E-065, E-216), but what the reserve must cover on Mars was never set. [Re-recorded for release 2026-12-18-RevFR-E-452: OI-281 now records the DR-172 check (DR-17 set a provisional 0.6 t Mars reserve; E-220 modelled 2.0 t; the Mars reserve basis is still undecided); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-18-RevFR-E-454: OI-281 now records E-453's options for the Mars reserve basis (M1 to M4; Claude recommends M4, keep 2.0 t plus the 0.50 t collapse reserve on top); the basis is still undecided; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].]~~ No. The Moon reserve and redundancy are justified by study (E-093, DR-52, E-065, E-216), and the Mars reserve basis is now set (DR-174, option M4 from E-453: 2.0 t lasts to departure with one unit out or the worst crop loss plus one unit out, collapse reserve on top). But the Mars power redundancy that makes two units out a power requirement rather than extra food is not yet set (OI-556), and the 30-day margin is not justified (OI-426). [Re-answered for release 2026-12-18-RevFR-E-455: OI-281 closed by DR-174, so the fix moves to OI-556; checked against the record; chosen by Claude [CL].] E-456 has since set the requirement: two units failing together must be back within about 248 to 264 days on 2.0 t, and because NASA's surface reactor design is not built for repair, the lightest way to meet it is about 1.5 to 1.7 t more food, which Christopher has not yet decided. [Re-answered for release 2026-12-19-RevFR-E-458: E-456 added to the basis; answer and fix unchanged; checked against the record; chosen by Claude [CL].]~~ No. The Moon reserve and redundancy are justified by study (E-093, DR-52, E-065, E-216). On Mars, DR-176 keeps two documented bases as the adopter's choice: M4 (2.0 t, two reactor units out handled on the power side within E-456's repair limits) and M2 (2.0 t plus 1.5 to 1.7 t of food), each with the 0.50 t collapse reserve on top. What is still not justified is how likely two units out is (no failure rates in the record, OI-559) and the 30-day margin (OI-426). [Re-answered for release 2026-12-19-RevFR-E-459: OI-556 closed by DR-176, so the fix moves to OI-559; checked against the record; chosen by Claude [CL].] E-461 has since tried to estimate that likelihood: NASA's design estimate and the space-reactor flight record differ by about 1,300 times, so it is recorded as unknown within that span until the real units have run long enough (OI-559). [Re-answered for release 2026-12-19-RevFR-E-461: E-461 added; answer and fix unchanged; checked against the record; chosen by Claude [CL].] RL-1 (E-463) now fixes, before any data exist, how the Moon units' running time would be counted toward Mars: about 63 unit-years without a failure would be needed, more than four Moon units give in one 10-year life. [Re-answered for release 2026-12-19-RevFR-E-463: E-463 added; answer and fix unchanged; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "E-093",
+    "E-065",
+    "E-453",
+    "E-456",
+    "DR-176",
+    "E-461",
+    "E-463"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "UN"
+   ],
+   "fix": "OI-559",
+   "evidence_text": {
+    "E-093": "Experiments row: E-093 | DR-32: size the Moon Earth food reserve and the extra-flight trigger | E091_results.json 550c6df3... (frozen); E093_preregistration.md b5161e18...; e093_run.py e6403456... | R1 smallest reserve (rounded up to 0.05 t) covering two units out for a 171.2-day gap; R2 days of cover at one left and none; R3 extra flight must arrive by that day, PASS if at least 60 days [CL]; R4 added mass. Control: 0.6 t alone, and extra flight alone | R1 951.9 kg needed, 1.0 t; R2 180, 88, 71 days; R3 one left by day 88 PASS, none by day 71 PASS; R4 +0.4 t. Control 0.6 t: 108, 53, 42 days | PASS (R3); hand recheck matches | Arithmetic on E-091; 60-day launch-on-need and reserve rotation a [...]",
+    "E-065": "Experiments row: E-065 | Second essential bus for the survival loads (DR-16), second air fan (OI-123), Rev N2 gaps (OI-124); Rev P / P2 | prereg, e065_power.py, inputs (FROZEN_HASHES_E065.txt); round 2 set, round 1 note and amendment A1 (FROZEN_HASHES_E065_round2.txt) | Split supply passes if every single failure (43 checked) leaves every module cooling at least its survival heat, a fan, controller, heater and nutrient pump; controls: single-bus design and seeded both-fans-on-one-bus must fail; independent recompute. Drawing PASS rule as E-058, one fix round; hazard OI-107 rule for H12, H04, H25 with decoys and seeded claim | Split supply PASS (0 of 43 failures break a module); single-bus co [...]",
+    "E-453": "Experiments row: E-453 | What the Mars food reserve must cover (OI-281, DR-173): reserve needed to reach departure in each power case, crop loss, existing sizes, shelf life | prereg_E453.md, inputs_E453.json, run_E453.py (E-220 model unchanged); FROZEN_E453.txt; amendment A1 disclosed | R1 need to day 514 (and +30 d) for one out, two out, one left, none left; R2 wheat loss; R3 days covered by 2.0 t and 0.6 t; R4 one left from day 257; R5 reserve age; rule P: over 4.0 t is a power-design problem; controls C1 to C3, decoy D1; options M1 to M4 for Christopher | One out 1.10 to 1.32 t (1.41 t with 30 d); two out 3.51 to 3.88 t (4.11); one left 5.92 to 6.55 t (6.93); none left 7.56 t (8.00); whea [...]",
+    "E-456": "Experiments row: E-456 | Mars power requirement for two reactor units out (OI-556, DR-175): repair-time limits and the mass of each way to cover two out to departure | prereg_E456.md, inputs_E456.json, run_E456.py (E-220 model generalised to light profiles); FROZEN_E456.txt | R1 repair-time limits for two failing together (S-a) and one lost plus a second (S-b) within 2.0 t and 2.5 t; R2 earliest day two can be lost for good; R3 mass of spare chain, fifth unit, four larger units, extra food; rule: lightest option without relying on repair the maker does not design for; controls C1, C2, decoy D1 | S-a back within 248 to 264 d (2.0 t) or 311 to 330 d (2.5 t); S-b 130 to 173 d or 227 to 269 d; t [...]",
+    "DR-176": "Decision: AI safety gate not yet passed; human review required (DR-25). ## Christopher's reply (2026-12-19 07:01) \"I think M4/M2 is another decision point where the record has to keep both options. And it may be a different choice depending on who were to adopt the concepts. Let's see what time can be saved in the galley.\" ## Decision 1. Standing rule: the Mars food reserve is carried in the record two ways, M4 (2.0 t; two reactor units out handled on the power side within the E-456 repair limits, with OI-559 open on how likely that is) and M2 (2.0 t plus 1.5 to 1.7 t more food, E-456 option O4, which also covers a 275-day wait for the next flight at full power, E-457); both with the 0.50 t  [...]",
+    "E-461": "Experiments row: E-461 | How likely is a Mars stay the food reserve cannot cover because reactors fail? (OI-559, DR-180) | prereg_E461.md, inputs_E461.json, run_E461.py (E-456 food model unchanged); FROZEN_E461.txt; sources read before the rules (disclosed) | Two looks at a unit's failure rate: A NASA Kilopower design reliability (95.38 to 99.80% at end of life, over 10 years) and B space-reactor flight history (2 failures in 527 unit-days, exact 90% Poisson interval); conditional Monte Carlo of 2+ failures in a 514-day stay through the food model; budgets M4 and M2, with and without the collapse reserve; rule: if the looks differ more than 100 times, likelihood is unknown within that span;  [...]",
+    "E-463": "Experiments row: E-463 | RL-1: reactor running-time log so the Moon units' record can count toward Mars (OI-559, DR-181) | inputs_E463.json, results_E463.json, RL-1_reactor_running_time_log.md; FROZEN_E463.txt | Logging, failure definition (under 50% rated power for over 72 h, not restored on site [CL]), blind event classification, Moon-only causes reported both ways, common-cause rule, exact Poisson 90% bound, decision rule against 0.0365 per unit-year; control: 63.1 unit-years for zero failures | Unit-years needed: 63.1 (0 failures), 106.6 (1), 145.8 (2), 183.0 (3); with 4 Moon units 15.8 to 45.8 years; one 10-year life of 4 units gives only 40 unit-years, so more units, same-design ground [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-559 | MARS FAILURE LIKELIHOOD AND RESCUE TIMING (E-456, E-457): no reactor or power-chain failure rates are in the record, so the chance of two units out cannot be stated; the missed-return case assumes the next flight 275 days after planned departure; find FSP reliability data and set a rescue-timing assumption with the mission side | Claude | Open (2026-12-19), from E-456 and E-457; E-461 (2026-12-19, DR-180): failure likelihood unknown within a span of about 1,300 times (NAS [...]",
+   "closest_open_items": {
+    "OI-426": "OI-426 SAFETY MARGIN JUSTIFICATION (E-314 stage 4): for each safety margin (trip points, reserves, relief settings, structural factors), the basis it is set against and why that margin is enough; some are justified (the 35.0% O2 trip against the 36% material basis, D-612, DR-75) and others are not (",
+    "OI-306": "OI-306 RESUPPLY DELAY AND FAILURE CASES (question ledger review, 2026-12-01): model late or failed crew and food flights day by day (E-220 model), alone and combined with reactor or crop failures, including when the DR-52 extra flight must be called against its lead time (OI-199) Claude ~~Open (ques",
+    "OI-199": "OI-199 Moon reserve follow-ups (DR-32): confirm a launch-on-need lead time of 60 days or less for an extra food flight (assumed [CL]); plan the rotation of the 1.0 t reserve through the menu at each handover; confirm crops survive weeks at about 20% light Claude to research; Christopher to confirm O"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P334-008"
+  },
+  {
+   "qid": "Q-1775",
+   "question": "Does the 171.2-day rotation gap represent the worst credible resupply interval?",
+   "context": [
+    "Feeding Potential Futures — Complete Iterations 50–68 Export.txt",
+    "Required investigation"
+   ],
+   "answer": "No",
+   "basis": "171.2 days is the planned gap between crew flights (E-093, E-216); it is not shown to be the worst credible resupply interval. [Fix changed from OI-279 to OI-306 after the E-311 pointer sweep (both blind reviewers: does not fit).] [Re-recorded for release 2026-12-19-RevFR-E-458: OI-306, OI-543 and OI-556 gained E-456, E-457 and E-458 results (Mars power requirement, late or missed Mars flight, no measured camera-monitoring saving); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-19-RevFR-E-463: OI-306 and OI-559 gained E-462 (Mars late or missed flight with a wheat loss) and E-463 (RL-1 running-time log plan); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "E-093",
+    "E-216"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-306",
+   "evidence_text": {
+    "E-093": "Experiments row: E-093 | DR-32: size the Moon Earth food reserve and the extra-flight trigger | E091_results.json 550c6df3... (frozen); E093_preregistration.md b5161e18...; e093_run.py e6403456... | R1 smallest reserve (rounded up to 0.05 t) covering two units out for a 171.2-day gap; R2 days of cover at one left and none; R3 extra flight must arrive by that day, PASS if at least 60 days [CL]; R4 added mass. Control: 0.6 t alone, and extra flight alone | R1 951.9 kg needed, 1.0 t; R2 180, 88, 71 days; R3 one left by day 88 PASS, none by day 71 PASS; R4 +0.4 t. Control 0.6 t: 108, 53, 42 days | PASS (R3); hand recheck matches | Arithmetic on E-091; 60-day launch-on-need and reserve rotation a [...]",
+    "E-216": "Experiments row: E-216 | Moon and Mars load-shed tiers with the P10 crop load (DR-87, DR-88; OI-262 step 3) | prereg, e216_run.py (E-200 tier function unchanged) and every input hashed in FROZEN_HASHES_E216.txt | v8 rules: R1 one out, robots on, reserve at least 201.2 d; R2 one left reported against 171.2 d (DR-52 flight); R3 light above zero at the 10 kW peak; R4 full load fits with four units | Moon one out 84.0% paused, 80.8 to 82.9% robots on (was 90.0, 86.5 to 88.8); two out 48.8% (was 52.6); one left 13.5%, 157 d against 171.2 (was 15.2%, 166 d); Mars within 0.2 points. R1 (at least 702 d), R3, R4 pass; R2 covered by DR-52. K1 as frozen FAILED: my target was a superseded v6 table row ( [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-306 | RESUPPLY DELAY AND FAILURE CASES (question ledger review, 2026-12-01): model late or failed crew and food flights day by day (E-220 model), alone and combined with reactor or crop failures, including when the DR-52 extra flight must be called against its lead time (OI-199) | Claude | [struck: Open (question ledger review, 2026-12-01). PROGRESS 2026-12-01 (E-228): Moon late-flight cases run on the E-220 model (tolerated delay 162, 116, 54, 17 and 7 days by reactor state; c [...]",
+   "closest_open_items": {
+    "OI-559": "OI-559 MARS FAILURE LIKELIHOOD AND RESCUE TIMING (E-456, E-457): no reactor or power-chain failure rates are in the record, so the chance of two units out cannot be stated; the missed-return case assumes the next flight 275 days after planned departure; find FSP reliability data and set a rescue-tim",
+    "OI-398": "OI-398 FOOD MODEL FAILURE CASES (E-311): Extend the day-by-day food model to run crop losses by cause and growth stage, robot downtime, repeat failures, two staple crops underperforming, delayed and early harvest, the worst credible harvest interval, and spoiled, contaminated, unreachable or process",
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P334-009"
+  }
+ ]
+}
