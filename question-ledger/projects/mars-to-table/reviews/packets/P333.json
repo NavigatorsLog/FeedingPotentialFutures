@@ -1,0 +1,77 @@
+{
+ "packet": "P333",
+ "release": "2026-12-19-RevFR-E-461",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-0522",
+   "question": "Are reserve and redundancy requirements justified?",
+   "context": [
+    "SECTION 9 — ELECTRICAL POWER, CONTROL AND INSTRUMENTATION"
+   ],
+   "answer": "No",
+   "basis": "~~~~Moon reserve and redundancy are justified by study (E-093, DR-52, E-065, E-216), but what the reserve must cover on Mars was never set. [Re-recorded for release 2026-12-18-RevFR-E-452: OI-281 now records the DR-172 check (DR-17 set a provisional 0.6 t Mars reserve; E-220 modelled 2.0 t; the Mars reserve basis is still undecided); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-18-RevFR-E-454: OI-281 now records E-453's options for the Mars reserve basis (M1 to M4; Claude recommends M4, keep 2.0 t plus the 0.50 t collapse reserve on top); the basis is still undecided; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].]~~ No. The Moon reserve and redundancy are justified by study (E-093, DR-52, E-065, E-216), and the Mars reserve basis is now set (DR-174, option M4 from E-453: 2.0 t lasts to departure with one unit out or the worst crop loss plus one unit out, collapse reserve on top). But the Mars power redundancy that makes two units out a power requirement rather than extra food is not yet set (OI-556), and the 30-day margin is not justified (OI-426). [Re-answered for release 2026-12-18-RevFR-E-455: OI-281 closed by DR-174, so the fix moves to OI-556; checked against the record; chosen by Claude [CL].] E-456 has since set the requirement: two units failing together must be back within about 248 to 264 days on 2.0 t, and because NASA's surface reactor design is not built for repair, the lightest way to meet it is about 1.5 to 1.7 t more food, which Christopher has not yet decided. [Re-answered for release 2026-12-19-RevFR-E-458: E-456 added to the basis; answer and fix unchanged; checked against the record; chosen by Claude [CL].]~~ No. The Moon reserve and redundancy are justified by study (E-093, DR-52, E-065, E-216). On Mars, DR-176 keeps two documented bases as the adopter's choice: M4 (2.0 t, two reactor units out handled on the power side within E-456's repair limits) and M2 (2.0 t plus 1.5 to 1.7 t of food), each with the 0.50 t collapse reserve on top. What is still not justified is how likely two units out is (no failure rates in the record, OI-559) and the 30-day margin (OI-426). [Re-answered for release 2026-12-19-RevFR-E-459: OI-556 closed by DR-176, so the fix moves to OI-559; checked against the record; chosen by Claude [CL].] E-461 has since tried to estimate that likelihood: NASA's design estimate and the space-reactor flight record differ by about 1,300 times, so it is recorded as unknown within that span until the real units have run long enough (OI-559). [Re-answered for release 2026-12-19-RevFR-E-461: E-461 added; answer and fix unchanged; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "E-093",
+    "E-065",
+    "E-453",
+    "E-456",
+    "DR-176",
+    "E-461"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "UN"
+   ],
+   "fix": "OI-559",
+   "evidence_text": {
+    "E-093": "Experiments row: E-093 | DR-32: size the Moon Earth food reserve and the extra-flight trigger | E091_results.json 550c6df3... (frozen); E093_preregistration.md b5161e18...; e093_run.py e6403456... | R1 smallest reserve (rounded up to 0.05 t) covering two units out for a 171.2-day gap; R2 days of cover at one left and none; R3 extra flight must arrive by that day, PASS if at least 60 days [CL]; R4 added mass. Control: 0.6 t alone, and extra flight alone | R1 951.9 kg needed, 1.0 t; R2 180, 88, 71 days; R3 one left by day 88 PASS, none by day 71 PASS; R4 +0.4 t. Control 0.6 t: 108, 53, 42 days | PASS (R3); hand recheck matches | Arithmetic on E-091; 60-day launch-on-need and reserve rotation a [...]",
+    "E-065": "Experiments row: E-065 | Second essential bus for the survival loads (DR-16), second air fan (OI-123), Rev N2 gaps (OI-124); Rev P / P2 | prereg, e065_power.py, inputs (FROZEN_HASHES_E065.txt); round 2 set, round 1 note and amendment A1 (FROZEN_HASHES_E065_round2.txt) | Split supply passes if every single failure (43 checked) leaves every module cooling at least its survival heat, a fan, controller, heater and nutrient pump; controls: single-bus design and seeded both-fans-on-one-bus must fail; independent recompute. Drawing PASS rule as E-058, one fix round; hazard OI-107 rule for H12, H04, H25 with decoys and seeded claim | Split supply PASS (0 of 43 failures break a module); single-bus co [...]",
+    "E-453": "Experiments row: E-453 | What the Mars food reserve must cover (OI-281, DR-173): reserve needed to reach departure in each power case, crop loss, existing sizes, shelf life | prereg_E453.md, inputs_E453.json, run_E453.py (E-220 model unchanged); FROZEN_E453.txt; amendment A1 disclosed | R1 need to day 514 (and +30 d) for one out, two out, one left, none left; R2 wheat loss; R3 days covered by 2.0 t and 0.6 t; R4 one left from day 257; R5 reserve age; rule P: over 4.0 t is a power-design problem; controls C1 to C3, decoy D1; options M1 to M4 for Christopher | One out 1.10 to 1.32 t (1.41 t with 30 d); two out 3.51 to 3.88 t (4.11); one left 5.92 to 6.55 t (6.93); none left 7.56 t (8.00); whea [...]",
+    "E-456": "Experiments row: E-456 | Mars power requirement for two reactor units out (OI-556, DR-175): repair-time limits and the mass of each way to cover two out to departure | prereg_E456.md, inputs_E456.json, run_E456.py (E-220 model generalised to light profiles); FROZEN_E456.txt | R1 repair-time limits for two failing together (S-a) and one lost plus a second (S-b) within 2.0 t and 2.5 t; R2 earliest day two can be lost for good; R3 mass of spare chain, fifth unit, four larger units, extra food; rule: lightest option without relying on repair the maker does not design for; controls C1, C2, decoy D1 | S-a back within 248 to 264 d (2.0 t) or 311 to 330 d (2.5 t); S-b 130 to 173 d or 227 to 269 d; t [...]",
+    "DR-176": "Decision: AI safety gate not yet passed; human review required (DR-25). ## Christopher's reply (2026-12-19 07:01) \"I think M4/M2 is another decision point where the record has to keep both options. And it may be a different choice depending on who were to adopt the concepts. Let's see what time can be saved in the galley.\" ## Decision 1. Standing rule: the Mars food reserve is carried in the record two ways, M4 (2.0 t; two reactor units out handled on the power side within the E-456 repair limits, with OI-559 open on how likely that is) and M2 (2.0 t plus 1.5 to 1.7 t more food, E-456 option O4, which also covers a 275-day wait for the next flight at full power, E-457); both with the 0.50 t  [...]",
+    "E-461": "Experiments row: E-461 | How likely is a Mars stay the food reserve cannot cover because reactors fail? (OI-559, DR-180) | prereg_E461.md, inputs_E461.json, run_E461.py (E-456 food model unchanged); FROZEN_E461.txt; sources read before the rules (disclosed) | Two looks at a unit's failure rate: A NASA Kilopower design reliability (95.38 to 99.80% at end of life, over 10 years) and B space-reactor flight history (2 failures in 527 unit-days, exact 90% Poisson interval); conditional Monte Carlo of 2+ failures in a 514-day stay through the food model; budgets M4 and M2, with and without the collapse reserve; rule: if the looks differ more than 100 times, likelihood is unknown within that span;  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-559 | MARS FAILURE LIKELIHOOD AND RESCUE TIMING (E-456, E-457): no reactor or power-chain failure rates are in the record, so the chance of two units out cannot be stated; the missed-return case assumes the next flight 275 days after planned departure; find FSP reliability data and set a rescue-timing assumption with the mission side | Claude | Open (2026-12-19), from E-456 and E-457; E-461 (2026-12-19, DR-180): failure likelihood unknown within a span of about 1,300 times (NAS [...]",
+   "closest_open_items": {
+    "OI-426": "OI-426 SAFETY MARGIN JUSTIFICATION (E-314 stage 4): for each safety margin (trip points, reserves, relief settings, structural factors), the basis it is set against and why that margin is enough; some are justified (the 35.0% O2 trip against the 36% material basis, D-612, DR-75) and others are not (",
+    "OI-306": "OI-306 RESUPPLY DELAY AND FAILURE CASES (question ledger review, 2026-12-01): model late or failed crew and food flights day by day (E-220 model), alone and combined with reactor or crop failures, including when the DR-52 extra flight must be called against its lead time (OI-199) Claude ~~Open (ques",
+    "OI-199": "OI-199 Moon reserve follow-ups (DR-32): confirm a launch-on-need lead time of 60 days or less for an extra food flight (assumed [CL]); plan the rotation of the 1.0 t reserve through the menu at each handover; confirm crops survive weeks at about 20% light Claude to research; Christopher to confirm O"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P333-001"
+  },
+  {
+   "qid": "Q-2615",
+   "question": "Are service-life assumptions tied to operating conditions?",
+   "context": [
+    "Required load-shedding hierarchy",
+    "Required carbon balance",
+    "Nutrient closure"
+   ],
+   "answer": "No",
+   "basis": "Service lives are not tied to operating conditions; condition monitoring is drawn in part (OI-132). [Fix changed from OI-132 to OI-307 after the E-311 pointer sweep (both blind reviewers: does not fit).]",
+   "evidence": [
+    "OI-132"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-330",
+   "evidence_text": {
+    "OI-132": "OpenItems row: OI-132 | Inspection intervals inside warning leads; automate condition monitoring (vibration, flow, current, connector temperature, coil approach, line DP) so maintenance fits crew slack (19.4 h/wk otherwise) (E-066 review) | Claude | Open; PARTLY 2026-11-24 (E-067, Rev Q): condition monitoring sensors drawn (VT-Gn-131, TT-Gn-133, PDT-Gn-341, currents, connector temperatures); intervals in Plan v1.1; crew time still about 19 h/wk with tight intervals"
+   },
+   "named_fix_text": "OpenItems row: OI-330 | LIFE SUPPORT WITH AGRICULTURE SHUT DOWN (question ledger review, P123): test in the Earth twin that life-support equipment holds O2, CO2 and water for the crew with crop lights and the growth-room O2 collector off, for a stated period, with a pass rule written first; E-292 shows it in the BioSim model only (60 days, one run) | Claude | Open (2026-12-04)",
+   "closest_open_items": {
+    "OI-442": "OI-442 UNITS, CONDITIONS AND CONTEXT SWEEP (E-341): check every number and table on the published pages for its unit, the operating condition or boundary it holds for, and the crop plan or revision it belongs to. The power totals now have these (E-340); no sweep has checked the rest Claude Open (202",
+    "OI-132": "OI-132 Inspection intervals inside warning leads; automate condition monitoring (vibration, flow, current, connector temperature, coil approach, line DP) so maintenance fits crew slack (19.4 h/wk otherwise) (E-066 review) Claude Open; PARTLY 2026-11-24 (E-067, Rev Q): condition monitoring sensors dr",
+    "OI-299": "OI-299 EARTH TWIN TIMELINES AND COMMUNITY SERVICE LIFE (DR-90): write the timeline each Earth-twin test campaign runs (Moon 513.75 days in three shifts, Mars 500 sols, or a shorter stated slice) and set the community version's service life in years Claude Open (DR-90, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P333-002"
+  }
+ ]
+}
