@@ -1,0 +1,83 @@
+{
+ "packet": "P339",
+ "release": "2026-12-19-RevFR-E-465",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-2285",
+   "question": "Have resupply failures been combined with system failures?",
+   "context": [
+    "G. Software and assurance",
+    "H. Mission-level integration",
+    "Yes No Clear"
+   ],
+   "answer": "Yes",
+   "basis": "Yes, within the desk models: on the Moon late flights are combined with every reactor state (E-228) and with a whole-crop loss (E-229); on Mars, a late or missed flight is combined with each reactor state (E-457: one or two units out all stay, then a late departure) and with a wheat loss (E-462), and E-464 runs these combined cases against the next-ship timing accepted for now (DR-183) on both reserve options (DR-176). A second reactor failing during the stay (E-456) is worked only up to the planned departure, not with a late flight. Not tested. [Re-answered for release 2026-12-19-RevFR-E-465 after DR-183 accepted the Mars timing for now; corrected after blind review P337: E-456 was wrongly described as combining a late flight with sequential reactor failures; chosen by Claude [CL].]",
+   "evidence": [
+    "E-228",
+    "E-229",
+    "E-456",
+    "E-457",
+    "E-462",
+    "E-464",
+    "DR-176",
+    "DR-183"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-228": "Experiments row: E-228 | Late or failed Moon resupply flights (OI-306): how late a crew and food flight can be before the 2.0 t reserve runs out at each reactor state, and when the DR-52 extra flight must be called | prereg_E228.md, e228_sim.py, inputs_E228.json (FROZEN_HASHES_E228.txt, before running); grown-food model copied unchanged from E-220 | Valid only if C1 reproduces E-220 (898, 314, 206, 185), C2 matches 2,000/12.29 = 162 d within 1 d, and the decoy (no Earth-half draw) tolerates any delay; results reported either way | C1, C2 and decoy pass. R1 tolerated delay: full 162 d, one out 116, two out 54, one left 17, none left 7. R3 latest call day for a 72-day extra flight if no regula [...]",
+    "E-229": "Experiments row: E-229 | Rest of OI-306 on the Moon: crop loss combined with a late flight, a reactor failure later in the gap, and the Earth food margin per shift | prereg_E229.md, e229_sim.py, inputs_E229.json (FROZEN_HASHES_E229.txt, before running); E-220 grown-food lines unchanged; E-228 late-flight rule; robots-on tiers | Valid only if C1 reproduces E-228 R1, C2 reproduces E-220 R3 and R4 within 1, C3 matches the hand figure within 1 day, and the decoy (a crop not on the menu) equals no loss; results reported either way | C1, C2, C3 and decoy pass. Days late covered with wheat lost: full 107, one out 69, two out 26, one left 1, none left short on time. Failure later is easier (one left [...]",
+    "E-456": "Experiments row: E-456 | Mars power requirement for two reactor units out (OI-556, DR-175): repair-time limits and the mass of each way to cover two out to departure | prereg_E456.md, inputs_E456.json, run_E456.py (E-220 model generalised to light profiles); FROZEN_E456.txt | R1 repair-time limits for two failing together (S-a) and one lost plus a second (S-b) within 2.0 t and 2.5 t; R2 earliest day two can be lost for good; R3 mass of spare chain, fifth unit, four larger units, extra food; rule: lightest option without relying on repair the maker does not design for; controls C1, C2, decoy D1 | S-a back within 248 to 264 d (2.0 t) or 311 to 330 d (2.5 t); S-b 130 to 173 d or 227 to 269 d; t [...]",
+    "E-457": "Experiments row: E-457 | A late or missed Mars flight against the M4 reserve (OI-306, DR-175) | prereg_E456.md, inputs_E456.json, run_E456.py; FROZEN_E456.txt (shared with E-456) | L1 days the reserve lasts after the stay's regular Earth food runs out (12.29 kg/day), by power state, from a full reserve and after a stay in that state; M1 missed return waiting 275 d (next flight) or 1,055 d (also missed) [CL]; control C3 hand figure; decoy D2 | Full power 162 d (2.0 t) or 203 d (2.5 t); after a stay with one out 44 to 61 or 77 to 95 d; after two out 0; a 275-day wait is not covered in any state; reaching it at full power needs 1.38 t over 2.0 t or 0.88 t over 2.5 t; O4's extra food (4.0 to 4.2 [...]",
+    "E-462": "Experiments row: E-462 | A late or missed Mars flight combined with a lost wheat crop (OI-306, DR-181) | prereg_E462.md, inputs_E462.json, run_E462.py (E-453 crop-loss model unchanged); FROZEN_E462.txt; amendment A1 (crash before any result, disclosed) | R1 days the reserve lasts after the planned departure with wheat lost on day 0, 257, 424 or 514, at full power and one unit out, for M4 and M2 with and without the collapse reserve; R2 reaching the next flight at 275 d; controls C1, C2, decoy D1 | Full power (any loss day): M4 127 d, 2.5 t 168 d, M2 250 to 268 d, M2 with collapse 291 to 309 d; one out: M4 12 to 49 d, 2.5 t 45 to 76, M2 126 to 139, M2 with collapse 159 to 173; only M2 with co [...]",
+    "E-464": "Experiments row: E-464 | Mars resupply and rescue timing, and a Mars per-flight food margin option (OI-306, OI-559) | inputs_E464.json, run_E464.py, results_E464.json, E-464_Mars_resupply_and_rescue_timing_report.md; FROZEN_E464.txt | Part A window arithmetic (synodic 780 d; transit 180, 210, 275 d; Mars departure fixed at day 789 [CL]); Part B reruns E-462's model unchanged and finds the smallest margin to reach 171, 201, 266, 275 d; labels: 369 kg or less Moon-margin scale, over 1.5 t heavy [CL]; controls C1 (E-462 days), C2 (E-457 days), decoy D1 (0-day target needs nothing); predictions P1 to P3 | No Earth help can land during a stay for any transit from 180 to 275 d; next ship lands 266 [...]",
+    "DR-176": "Decision: AI safety gate not yet passed; human review required (DR-25). ## Christopher's reply (2026-12-19 07:01) \"I think M4/M2 is another decision point where the record has to keep both options. And it may be a different choice depending on who were to adopt the concepts. Let's see what time can be saved in the galley.\" ## Decision 1. Standing rule: the Mars food reserve is carried in the record two ways, M4 (2.0 t; two reactor units out handled on the power side within the E-456 repair limits, with OI-559 open on how likely that is) and M2 (2.0 t plus 1.5 to 1.7 t more food, E-456 option O4, which also covers a 275-day wait for the next flight at full power, E-457); both with the 0.50 t  [...]",
+    "DR-183": "Decision: AI safety gate not yet passed; human review required (DR-25). ## Context E-464 offered timing assumptions T1 to T5, margin options G0 to G3, and a ready cargo kit or cargo built when needed; E-465 tested an orbital depot. ## Christopher's replies (2026-12-19 13:10) \"accept E-464's timing assumptions for now. The per ship food margin- I would leave open for other researchers to dig into\" (13:11) \"And a ready cargo kit I think\" ## Decision 1. T1 to T5 are accepted provisionally (\"for now\"): no Earth help lands during a Mars stay; the next ship lands about 266 days after planned departure, planned as 275; about 1,046 days (planned 1,055) if that ship is also missed; no off-window or f [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-559": "OI-559 MARS FAILURE LIKELIHOOD AND RESCUE TIMING (E-456, E-457): no reactor or power-chain failure rates are in the record, so the chance of two units out cannot be stated; the missed-return case assumes the next flight 275 days after planned departure; find FSP reliability data and set a rescue-tim",
+    "OI-561": "OI-561 MARS PER-FLIGHT FOOD MARGIN (DR-183, E-464): left open for other researchers: whether each Mars ship carries a food margin, and how big (options G0 none; G1 30 days, 369 kg; G2 sized to the full-power wait with wheat lost, M4 +1.8 t, M2 +0.3 t; G3 sized for a reactor out as well, 1.1 to 4.0 t",
+    "OI-380": "OI-380 ATMOSPHERE AND PRESSURE IN FAILURES (E-311): Show O2, CO2 and pressure stay within limits with a compartment isolated, in single and double failures and after a pressure regulator failure, and table the pressure differences between all compartments. Claude Open (2026-12-06), from the E-311 po"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P339-001"
+  },
+  {
+   "qid": "Q-3068",
+   "question": "Can fires be detected and isolated?",
+   "context": [
+    "G1 — Pressure integrity",
+    "G2 — Atmosphere and life support",
+    "G3 — Fire and explosion"
+   ],
+   "answer": "No",
+   "basis": "Detection depends on smoke sensitivity still on hold (HOLD 145, E-192); isolation is designed (E-061, E-062).",
+   "evidence": [
+    "E-192",
+    "E-061"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "UN"
+   ],
+   "fix": "OI-177",
+   "evidence_text": {
+    "E-192": "Experiments row: E-192 | Alarm and trip set points (HOLD 43) | prereg, inputs, script hashed in FROZEN_HASHES_E192.txt | Per signal: R1 alarm beyond normal running by one sensor error, R2 trip plus error within the limit, R3 trip and alarm one error apart, R4 room O2 normal max at most 35.0%. O2 options A (cells, E-166 air), B (paramagnetic, E-166 air), C (paramagnetic, doubled air), D (cells, 5x air). C1 growth CO2 as drawn must pass; D1 option A must fail; D2 commons trip at the crew limit must fail | A fails (room O2 to 35.2%, past the 35.0% trip); B fails R4; C passes (34.7 / 34.8 / 35.0%); D passes (trip to 35.4%). Growth CO2 passes; commons CO2 as drawn fails, set 2.35 / 2.85 mmHg; tem [...]",
+    "E-061": "Experiments row: E-061 | Spine fire, smoke isolation and a second way out (OI-111, OI-112; H21, H28); Rev K drawings and blinded review | prereg, A1 (adds O4), A2 (O1 chosen; review plan; no fix rounds); e061_options.py, draw_k.py, check_e061.py, review packets (hashes in FROZEN_HASHES_E061.txt) | Cheapest option giving every module a fire-free route or 4 h refuge for 4 crew, inside egress limits; control without segment hatches (15 cut cases); independent recompute within 0.5%; drawing PASS = both reviewers, every real sheet can start work, comfortable, no material issue; hazard rule OI-107 with 2 decoy claims | O1 chosen (0.6 t); O4 only full-route option (6.4 t). Refuge 21.9 h growth, 16. [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-177 | SAFETY (E-078, design-closable Catastrophic): habitat O2-high signal and surplus control drawn; dc wet-room shock and arc protection that trips (not alarm only); gas bank stand-off and fragment shield set (HOLD 59); cooking power interlock while a fire channel is bypassed; SF-35 crew-clear delay and override limits; mill extraction orifice and fail-closed isolation; mill opening only after purge to air proven, room CO2 trip; second acting control for every Catastrophic fu [...]",
+   "closest_open_items": {
+    "OI-401": "OI-401 SLOW LEAK DETECTION TIME (E-311): Work out how long a slow leak takes to be detected by the module pressure sensing and alarms, and compare that with the time to an unsafe state. Claude Open (2026-12-06), from the E-311 pointer sweep (amendment 1 re-route)",
+    "OI-164": "OI-164 SAFETY WP1 Fire and atmosphere (10 groups): 34% O2 baseline vs Case B, room smoke detection, branch arc detection, de-energize on smoke, LED driver overtemperature, mill dust explosion protection, batteries, hood grease, thermal step damper conflict, 15 crew in C1. Register: https://docs.goog",
+    "OI-157": "OI-157 SAFETY: escape from a module or spine segment falling toward vacuum (no pressure garments or pressure-isolated route); time for each volume to reach a crew limit by hole size; second connector route still HOLD 64 (E-071 hazard reviewer round 2) Claude Open | UPDATED 2026-11-25: E-084: times t"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P339-002"
+  }
+ ]
+}
