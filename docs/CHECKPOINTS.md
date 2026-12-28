@@ -3,15 +3,18 @@ AI safety gate not yet passed; human review required (DR-25). Newest first. To s
 
 | Commit | Date | What it holds |
 |---|---|---|
+| e3f691e4e | 2026-12-28 | DR-193: recovered early files stay private; live site may run behind; private-details check of the public repository clean |
+| 0df5aad54 | 2026-12-28 | OI-566: live site is behind (Netlify credits used up); skip site updates when site/ is unchanged; failed deploy check recorded |
+| 1087cb27f | 2026-12-28 | Release 2026-12-28-RevFR-E-474: E-473 death rate over 30 BioSim missions (OI-564); E-474 seed cassette physical model and 3D page (TP-37, OI-565) |
 | cb1eb4b17 | 2026-12-28 | Checkpoint list instead of tags; backup wording corrected (E-471, OI-563, DR-192) |
 | a4040593d | 2026-12-28 | Release 2026-12-28-RevFR-E-472: E-471 recovery reruns and E-472 BioSim rebuild (OI-563, OI-564, DR-192); E-470 corrected |
 | 6525a4a68 | 2026-12-28 | Release 2026-12-28-RevFR-E-470: E-470 rerun check of past experiments (OI-282, OI-563, DR-191) |
 | c622c9705 | 2026-12-28 | DR-190: stranded Mars crew handed to the mission side; the food system offers the standing food module (OI-562) |
-| eddafe840 | 2026-12-28 | Release 2026-12-28-RevFR-E-469: E-469 options for a Mars crew that misses its return (OI-562, DR-189); DR-187 note on OI-543 and OI-249; four answers  |
-| 38613978a | 2026-12-28 | Release kit rebuilt after the workspace reset: tools/release_kit.py (updates and gates release.json, counts, build lines, sitemap sizes), tools/check_ |
+| eddafe840 | 2026-12-28 | Release 2026-12-28-RevFR-E-469: E-469 options for a Mars crew that misses its return (OI-562, DR-189); DR-187 note on OI-543 and OI-249; four answers re-recorded (P343); first release built with tools/release_kit.py |
+| 38613978a | 2026-12-28 | Release kit rebuilt after the workspace reset: tools/release_kit.py (updates and gates release.json, counts, build lines, sitemap sizes), tools/check_gloss.py, count baseline; control run on release E-468 changes nothing |
 | 18f9d5dae | 2026-12-19 | DR-188: the garden assistant uses every data stream, not only photos (OI-543 option E) |
-| 8a941fb30 | 2026-12-19 | DR-187: TP-39 and TP-40 optional study paths; crew clean their own dishes; garden-assistant evidence from monitoring research or public time-lapse ima |
-| 9db2f47bb | 2026-12-19 | Release 2026-12-19-RevFR-E-468: E-468 TP-39 home galley trial and TP-40 home garden-assistant pilot (DR-186; OI-543, OI-249); four answers re-recorded |
+| 8a941fb30 | 2026-12-19 | DR-187: TP-39 and TP-40 optional study paths; crew clean their own dishes; garden-assistant evidence from monitoring research or public time-lapse images |
+| 9db2f47bb | 2026-12-19 | Release 2026-12-19-RevFR-E-468: E-468 TP-39 home galley trial and TP-40 home garden-assistant pilot (DR-186; OI-543, OI-249); four answers re-recorded (P342) |
 | 5ba477eba | 2026-12-19 | DR-185: Mars cargo lands a window early and is confirmed first; two full ready kits (OI-306); three answers re-recorded (P341) |
 | a5556dca1 | 2026-12-19 | Release 2026-12-19-RevFR-E-467: E-466 ready cargo kit, E-467 lost cargo landing (DR-184, OI-306, OI-562); Q-1993 Yes at E2 (P340) |
 | 0ce6016df | 2026-12-19 | DR-183: Mars timing accepted for now, ready cargo kit, Mars food margin left open (OI-561); eight answers updated (P337, P339) |
@@ -24,11 +27,11 @@ AI safety gate not yet passed; human review required (DR-25). Newest first. To s
 | 3919771db | 2026-12-19 | Release 2026-12-19-RevFR-E-460: E-460 plant-care options B and D (DR-178); two answers re-recorded (P331) |
 | abf011f61 | 2026-12-19 | DR-177: both galley change pairs kept in the record; two answers re-recorded (P330) |
 | cd01657fa | 2026-12-19 | Release 2026-12-19-RevFR-E-459: DR-176 both Mars reserve bases kept; E-459 galley time savings (OI-543 option C); four answers updated (P329) |
-| 104986247 | 2026-12-19 | Release 2026-12-19-RevFR-E-458: E-456 Mars power requirement for two reactors out; E-457 late or missed Mars flight; E-458 camera-monitoring time savi |
+| 104986247 | 2026-12-19 | Release 2026-12-19-RevFR-E-458: E-456 Mars power requirement for two reactors out; E-457 late or missed Mars flight; E-458 camera-monitoring time savings screen (DR-175); ten answers updated (P328) |
 | 7945a3083 | 2026-12-18 | Manifest refresh for release 2026-12-18-RevFR-E-455 (ledger status written after the manifest) |
-| f13d8ddb0 | 2026-12-18 | Release 2026-12-18-RevFR-E-455: DR-174 Mars reserve M4 and alcohol as an operator's choice; E-455 alcohol at base conditions screen; three answers re- |
+| f13d8ddb0 | 2026-12-18 | Release 2026-12-18-RevFR-E-455: DR-174 Mars reserve M4 and alcohol as an operator's choice; E-455 alcohol at base conditions screen; three answers re-pointed after OI-281 closed (P327) |
 | 968a70798 | 2026-12-18 | Manifest refresh for release 2026-12-18-RevFR-E-454 (the release commit used the pre-refresh manifest) |
-| 0f2115894 | 2026-12-18 | Release 2026-12-18-RevFR-E-454: DR-173 collapse reserve on top; E-453 Mars reserve basis options (OI-281); E-454 fermentation safety, vinegar vapours, |
+| 0f2115894 | 2026-12-18 | Release 2026-12-18-RevFR-E-454: DR-173 collapse reserve on top; E-453 Mars reserve basis options (OI-281); E-454 fermentation safety, vinegar vapours, alcohol strength |
 | 69fb5afff | 2026-12-18 | Release 2026-12-18-RevFR-E-452: E-451/E-452 preservation sizing and base vinegar (DR-172); Q-1050 fix corrected after P324 split (P325) |
 | b9cb7f74e | 2026-12-18 | Release 2026-12-18-RevFR-E-450: AI garden assistant option and TP-38 (E-449), food preservation first screen (E-450) (DR-171); P323 reviewed |
 | 8723cbb28 | 2026-12-18 | Release 2026-12-18-RevFR-E-448: TP-37 price check (E-447), food store red level (E-448), OI-555 food preservation opened (DR-170) |
@@ -36,7 +39,7 @@ AI safety gate not yet passed; human review required (DR-25). Newest first. To s
 | fe7c200f0 | 2026-12-18 | Release 2026-12-18-RevFR-E-445: autonomy ladder and reserve-retirement rule (DR-168) |
 | bc90065c6 | 2026-12-18 | Release 2026-12-18-RevFR-E-444: off-site monitoring and crew go/no-go for the full design (DR-167) |
 | 987aa518b | 2026-12-18 | Release 2026-12-18-RevFR-E-443: UB-06 read as base maintenance, collapse reserve both ways (DR-166); register v1.3; OI-550 closed; P322 reviewed |
-| d0d6c4aa3 | 2026-12-18 | Release 2026-12-18-RevFR-E-442: T0 automation and off-site monitoring (E-440), zone separation (E-441), food-safety limits (E-442), TP-36 amendment 1  |
+| d0d6c4aa3 | 2026-12-18 | Release 2026-12-18-RevFR-E-442: T0 automation and off-site monitoring (E-440), zone separation (E-441), food-safety limits (E-442), TP-36 amendment 1 (DR-165) |
 | 6194ba12c | 2026-12-18 | Release 2026-12-18-RevFR-E-439: TP-36 T0 test plan v1 and E-439 schedule check (DR-164) |
 | 438f7bbf3 | 2026-12-18 | Release 2026-12-18-RevFR-E-438: E-438 T0 crop timing (DR-163) |
 | 0bbf7f55b | 2026-12-18 | Release 2026-12-18-RevFR-E-437: E-437 T0 crop research payload mass estimate (DR-162) |

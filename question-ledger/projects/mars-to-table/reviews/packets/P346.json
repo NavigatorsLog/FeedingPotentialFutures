@@ -1,0 +1,75 @@
+{
+ "packet": "P346",
+ "release": "2026-12-28-RevFR-E-475",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-1336",
+   "question": "Has the model been verified against analytical solutions or benchmark cases?",
+   "context": [
+    "SECTION 5 — COMPUTATIONAL MODEL QUALITY"
+   ],
+   "answer": "No",
+   "basis": "Models are run through BioSim's four stress scenarios on a surrogate calibrated to the project's own E-047 (E-050), and in BioSim itself, where the first run exposed an uncoupled air loop (E-051); earlier results serve as regression controls (E-220 C1 reproduces E-216). None of these compares a model with an analytical solution or a benchmark with a known answer. [Changed from Yes after blind review P118.]",
+   "evidence": [
+    "E-050",
+    "E-051",
+    "E-220"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MO"
+   ],
+   "fix": "OI-386",
+   "evidence_text": {
+    "E-050": "Experiments row: E-050 | BioSim-compatible Python model of P9 (REQ-015) and the four benchmarks (power outage, water interruption, crew size change, metabolic load) | inputs a311fff03128423c...; prereg d8fd4e2630835f8e... | BioSim schema validation; REST contract against a mock; hourly surrogate with BioSim's crop-stress constants calibrated to E-047 | All configs valid; contract PASS; calibration 40.9 vs 40.8%; 22 benchmark runs; C-259 to C-263 | P1 to P6 confirmed; controls PASS; independent check PASS | Live BioSim run not made (permission check, OI-06); crop darkness constants unsourced in BioSim (OI-83); end-of-mission timing artifact | Maturity 1 | 2026-11-23 00:00:00",
+    "E-051": "Experiments row: E-051 | Live BioSim run of m2t_biosim v0.1.0 in Christopher's Google Colab (OI-06): five scenarios, one per stress, full 513.75 days | prereg d0ecbe89bd402b4b...; package zip b921421e3175b7a7... | Colab notebook: Java 21, Maven, BioSim commit 9a45d55 built with its tests, REST runs | Runs 1 and 2 refused (two BioSim loader bugs, amendments A1, A2); run 3 ran all five scenarios full length, but crops died of low CO2 at day 0 and crew stopped eating at day 15: air loop not coupled; C-264 to C-266 | L1 wrong then true after A1/A2; L2 wrong; L3 not testable; L4 confirmed | Crew death cause inferred; food system not yet testable in BioSim | Maturity 2 (compatibility) | 2026-11-23 [...]",
+    "E-220": "Experiments row: E-220 | Day-by-day food reserve with harvest lag (OI-265): how long does the 2.0 t Moon reserve last when crops already growing still give part of a harvest, and what does losing a whole crop cost? | e220_sim.py, inputs_frozen.json, E220_preregistration.md hashed in FROZEN_HASHES_E220.txt before the run; inputs E-213, E-047, E-216, E-200, E-136 | Covered with margin if the reserve lasts >= 201.2 d (171.2-d gap + 30 d); gap only if 171.2 to 201.2; else extra flight needed. Controls: lag off reproduces E-216 days (C1), no shortfall at full power (C2), P10 1,645.5 kcal (C3); decoy: longer cycles lengthen the reserve (D1) | C1, C2, C3, D1 pass. One unit left: 206 d (was 157 shor [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-386 | MODEL AND EXPERIMENT INVENTORY (E-311): Screen the physical processes for which ones need a model or simulation, and find duplicated calculations, redundant models and overlapping experiments. | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+   "closest_open_items": {
+    "OI-291": "OI-291 MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independen",
+    "OI-563": "OI-563 REPOSITORY RECOVERY AFTER THE WORKSPACE RESET (E-470; progress on OI-282, recorded here so the 98 answers citing OI-282 stay unchanged): copy the surviving files into the repository so more experiments can be rerun: from Drive the BioSim Python client (m2t_biosim_v0.1.0.zip), the drawing libr",
+    "OI-317": "OI-317 COMPLETENESS AND DEPENDENCY RULES (after blind review P103): a test campaign, or a claim resting on one, passes only when every procedure it requires has a recorded run; and a model's results are marked stale automatically when a frozen input or source it uses changes, as ledger answers alrea"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P346-001"
+  },
+  {
+   "qid": "Q-1792",
+   "question": "Are emergency decompression cases considered?",
+   "context": [
+    "Feeding Potential Futures — Complete Iterations 50–68 Export.txt",
+    "Required investigation",
+    "Challenge questions"
+   ],
+   "answer": "Yes",
+   "basis": "Yes, on paper and for the food system's own volumes: leaks of 10, 25 and 100 mm are worked for a growth room, the commons, one spine segment and the whole base with every hatch open, and a 100 mm leak for a room open to its corridor (E-475), and a lost window pane for the Lookout (E-102), with a rule for the crew (DR-93). This says the cases are considered, not that crew would escape: for a 100 mm hole they may not be fast enough (E-475). The habitat's own volumes and their share of a base-wide leak belong to the habitat side (OI-278). [Re-answered for release 2026-12-28-RevFR-E-475: ~~No~~ Yes after E-475 and blind review P344 (one reviewer agreed with No, the other said the cases are plainly considered); chosen by Claude [CL].] [Wording corrected after blind review P345: both reviewers agreed with Yes and noted that the corridor case was worked for the 100 mm hole only; chosen by Claude [CL].]",
+   "evidence": [
+    "E-475",
+    "E-102",
+    "DR-93",
+    "OI-278"
+   ],
+   "facts": [],
+   "maturity": "E1",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-475": "Experiments row: E-475 | How long does the crew have in a leak at the room sizes we drew, and which printed leave rules still work? (D-611, D-400; drawing review finding F1) | prereg_E475.md 3cfd603b, inputs_E475.json 84d6c153, run_E475.py ca48c807; instrument e299_blowdown.py ba9ac623 unchanged; FROZEN_E475.txt | Air is 70% to 100% of the drawn volume; C1 old volumes give all nine printed times; C2 corridor model gives 5.08 and 3.81 min within 0.05; C3 second calculation within 3%; C4 planted old time caught; R1 crew clears if slow time to leave is within the shortest time; R2 keep the 3 minute rule only if 3 min plus leaving fits for every hole; R3 habitat walk; R4 D-400 note 10; R5 floor  [...]",
+    "E-102": "Experiments row: E-102 | Lookout window depressurization time and hazard drafts (OI-190) | script hashed before running; rule in the script header | FLAG if C1 half pressure in under 60 s for an assumed 0.5 m or 0.8 m pane | 0.5 m pane 19 s, 0.8 m 8 s, 100 mm 8 min, 25 mm 2.1 h; hazard rows G206 to G209 drafted | FLAG | Pane sizes are [CL] bounds (HOLD 76); no pane structural analysis; dose not computed | 1.0 | 2026-11-25 00:00:00",
+    "DR-93": "Decision: AI safety gate not passed; human review required (DR-25). Basis: R-07 SC-1, E-299 (time to the low-oxygen floor, independently re-derived), E-300 (Rev EC). Decided by Christopher Blake Head on 2026-12-05 (approved the recommended option; options and recommendation by Claude [CL]). Decision: at the 0.5 kPa pressure-fall alarm (inspired O2 about 127 mmHg, the NASA-STD-3001 mild-hypoxia lower limit) crew put on EAN36 escape sets and leave; unmasked crew must be out before inspired O2 falls to 100 mmHg (about 10,000 ft air), the floor for time-to-floor estimates. Retired: E-084 R4's floor of 11.9 kPa oxygen partial pressure (C-354), which equals breathing plain air in the cabin and whi [...]",
+    "OI-278": "OpenItems row: OI-278 | INTERFACE CONTROL SHEETS (R-05 F34): one per by-others connection: physical, electrical, fluid, thermal, data, control, maintenance and verification | Claude | Open (R-05, 2026-12-01)"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-573": "OI-573 FAST LEAK: MASK FIRST OR HATCH FIRST? With a 100 mm hole the air can reach the escape floor in under a minute, and the breathing sets hang at the room exits. Decide what crew do, whether sets belong inside the rooms too, and whether 100 mm is the design hole (D-400) or beyond design (D-611). ",
+    "OI-574": "OI-574 AIR UNDER THE FLOOR AND ABOVE THE CEILING: draw at least 0.045 m2 of openings per vessel so that air can reach the crew in a leak, check they stay clear, and measure how much of a room the equipment fills (0 to 30% assumed) Claude (drawing), then a mock-up measurement Open (2026-12-28), from ",
+    "OI-157": "OI-157 SAFETY: escape from a module or spine segment falling toward vacuum (no pressure garments or pressure-isolated route); time for each volume to reach a crew limit by hole size; second connector route still HOLD 64 (E-071 hazard reviewer round 2) Claude Open | UPDATED 2026-11-25: E-084: times t"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P346-002"
+  }
+ ]
+}
