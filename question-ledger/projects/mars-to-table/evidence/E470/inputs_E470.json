@@ -1,0 +1,11 @@
+{"note": "E-470 (OI-282, DR-191): rerun check of past experiments after the workspace reset, fixed 2026-12-28 before the run. AI safety gate not yet passed; human review required (DR-25). [CL] marks Claude's choices.",
+ "model": {"src": "Static scan of the repository's evidence folders and run scripts, plus a seeded sample of actual reruns"},
+ "catalog": {"v": "site/assets/data/catalog.json, Experiments table", "src": "repository, release 2026-12-28-RevFR-E-469"},
+ "evidence_roots": {"v": ["question-ledger/projects/mars-to-table/evidence", "evidence"], "src": "repository layout (both folders hold ENNN experiment folders)"},
+ "reference_pattern": {"v": "paths of the form m2t_research/ENNN/<file> or {R}/ENNN/<file> in run scripts, and chdir or sys.path folders", "src": "[CL] the convention every run script since E-220 uses (R = /home/claude/m2t_research)"},
+ "classes": {"v": {"A": "has a run script and every referenced experiment file is in the repository", "C": "has a run script but a referenced file is missing from the repository", "D": "has evidence in the repository but no run script (documents or desk records only)", "N": "no evidence folder in the repository"}, "src": "[CL] fixed before the run"},
+ "rerun_sample": {"v": 5, "src": "[CL] 5 class-A experiments drawn with seed 470 are rerun in a scratch copy; a rerun reproduces if every results JSON it writes equals the repository copy"},
+ "seed": {"v": 470, "src": "[CL]"},
+ "rerun_timeout_s": {"v": 600, "src": "[CL] a rerun taking longer is reported as not finished"},
+ "known_missing": {"v": ["E043", "E047", "E136", "E213", "E216"], "src": "DR-189: files the E-453 chain needs were not found in the repository on 2026-12-28"}
+}
