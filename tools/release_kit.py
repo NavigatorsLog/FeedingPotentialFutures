@@ -27,6 +27,20 @@ def sha(p): return hashlib.sha256(open(os.path.join(S, p), "rb").read()).hexdige
 EX_NAMES = {"robots.txt", "sitemap.xml", "_headers", "_redirects", "release.json"}
 EX_EXT = {".css", ".js", ".woff", ".woff2", ".ttf", ".otf", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".ico"}
 
+DR = os.path.join(ROOT, "question-ledger/projects/mars-to-table/evidence/drawings")
+
+def holds():
+    """count the hold register from the current sheet records D-003 and D-005 (E-476: Rev FS added two and nothing counted them)"""
+    tot, res = set(), set()
+    for f in ("D-003.json", "D-005.json"):
+        t = [x["text"] for x in json.load(open(os.path.join(DR, f), encoding="utf-8"))["texts"]]
+        for i, x in enumerate(t[:-1]):
+            m = re.fullmatch(r"HOLD (\d+)", x.strip())
+            if m:
+                tot.add(int(m.group(1)))
+                if t[i + 1].startswith("RESOLVED"): res.add(int(m.group(1)))
+    return {"numbered": len(tot), "first": min(tot), "last": max(tot), "resolved": len(res), "open": len(tot) - len(res)}
+
 def documents():
     out = []
     for root, _, fs in os.walk(S):
@@ -43,6 +57,7 @@ def build():
     old = rel["release"]; day = datetime.date.today().isoformat()
     new = f"{day}-Rev{rel['drawing_revision']}-{latest}"
     if old.endswith("-" + latest): new = old            # adding only decisions keeps the same release name
+    rel["holds"] = holds()
     counts = {c["count"]: c["value"] for c in CR.compute(S, rel)}
     # pages
     a = R("answers.html")
@@ -100,6 +115,11 @@ def gate():
     items = json.load(open("/tmp/_cc.json"))["items"]
     new_items = [x for x in items if (x["page"], x["n"], x["noun"]) not in {tuple(b) for b in base}]
     if new_items: fails.append(f"stated counts that differ from the data: {[(x['page'], x['n'], x['noun']) for x in new_items][:8]}")
+    h = holds(); dr = re.sub(r"<s>.*?</s>", " ", R("drawings.html"), flags=re.S)
+    if rel["holds"] != h: fails.append(f"release.json holds {rel['holds']} differ from the sheets {h}")
+    for pat, k in ((r"(\d+) holds are numbered", "numbered"), (r"(\d+) are still open \(Rev", "open"), (r"of which (\d+) are marked resolved", "resolved")):
+        for x in re.findall(pat, dr):
+            if int(x) != h[k]: fails.append(f"drawings.html says {x} holds {k}, the sheets have {h[k]}")
     gl = json.loads(subprocess.run([sys.executable, os.path.join(ROOT, "tools/check_gloss.py"), S], capture_output=True, text=True).stdout)
     if gl["verdict"] != "PASS": fails.append(f"glossary: {gl['missing_prefixes']} {gl['missing_tokens']}")
     return name, fails

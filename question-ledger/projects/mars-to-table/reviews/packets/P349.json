@@ -1,0 +1,79 @@
+{
+ "packet": "P349",
+ "release": "2026-12-28-RevFS-E-476",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-2889",
+   "question": "Can processed results be regenerated from raw data?",
+   "context": [
+    "Measurement-chain challenge",
+    "Proposed data architecture",
+    "Required controls"
+   ],
+   "answer": "No",
+   "basis": "Regenerating results from raw data is not designed. [Fix changed from OI-298 to OI-282 after the E-311 pointer sweep (both blind reviewers: does not fit).]",
+   "evidence": [
+    "question-ledger/projects/mars-to-table/tp_runs.json"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-354",
+   "evidence_text": {
+    "question-ledger/projects/mars-to-table/tp_runs.json": "File question-ledger/projects/mars-to-table/tp_runs.json (first lines): {\"records\": [], \"note\": \"Append one record per real event. An empty list is a statement of fact that answers depend on.\"} "
+   },
+   "named_fix_text": "OpenItems row: OI-354 | DATA WORKFLOW AND BACKUP (E-311): Map how values move between catalog, Sheet, Drive, D: drive, GitHub and site, list each manual copy step as an error source, automate the steps where practical, and write and test a backup and restore procedure. | Claude | Open (2026-12-06), from the E-311 pointer sweep",
+   "closest_open_items": {
+    "OI-298": "OI-298 QUESTION LEDGER PROCESS (question ledger review, 2026-12-01): a test-run record schema with raw-data hashes, the procedure hash, article and configuration IDs, expected data files, exclusions with reasons, and duplicate and reuse detection; an authorization record for human reviewers with sco",
+    "OI-444": "OI-444 FIX-TARGET DRIFT, REST OF THE SWEEP (E-341): 124 No answers name a fix whose status contains a closed, done or fixed word; E-341 re-answered a seed-341 sample of 30 (1 answer changed, 1 fix changed). Check the other 94, starting with those whose fix is OI-274 (80 in all) Claude Open (2026-12-",
+    "OI-516": "OI-516 NEAR-FIT DECOYS AND AN UNRECORDED SHARED FINDING (blind review P284, E-370): the planted item in P284 swapped Q-1319's fix OI-280 for OI-398, which both reviewers judged a reasonable fit (each noted OI-280 also fits), so both 'missed' it and the packet was not accepted. Decoy fix swaps should"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P349-001"
+  },
+  {
+   "qid": "Q-3199",
+   "question": "What happens if the sensor fails?",
+   "context": [
+    "R(t)=e^{-\\\\lambda t}",
+    "A=\\\\frac{MTBF}{MTBF+MTTR}",
+    "11. Fault Detection, Isolation, and Recovery (FDIR)"
+   ],
+   "answer": "No",
+   "basis": "~~O2 and CO2 trips use 2-of-3 voted analysers (D-610, E-085) and fail-on outputs keep fans and pumps running (E-067); failure of other sensors is not handled.~~ The answer is drawn for some sensors, not for every one. The O2 trip in the growth rooms uses 2-of-3 voting (D-310, D-600), so one failed analyser does not trip or block it. For CO2 the sheets disagree: D-310 shows 2-of-3 voting, D-600 lists one analyser for the trip SF-02 (review finding F18, OI-568). An alarm sounds when a pair of analysers disagrees (SF-11, D-600). Smoke detection needs two of three (D-620). Over-temperature has a separate switch (SF-29, D-600, D-612). Fail-on outputs keep fans and pumps running (E-067). No record covers what happens for every other sensor, and none of this has been tried on hardware. [Corrected after blind review P347: one of two reviewers showed that smoke, pair-disagree and over-temperature cases are drawn, and that the voting is on D-310 and D-600, not D-610; checked against the Rev FS sheets; earlier re-recording notes are in this question's history; chosen by Claude [CL].] [Corrected again after blind review P348: one of two reviewers showed the CO2 mismatch between D-310 and D-600; checked against both sheets; chosen by Claude [CL].]",
+   "evidence": [
+    "D-310",
+    "D-600",
+    "D-612",
+    "D-620",
+    "E-067",
+    "OI-568"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-292",
+   "evidence_text": {
+    "D-310": "Sheet D-310 Air, CO2, O2 and heat P&ID (typical growth module): D-330 / D-330 / D-320 / D-320 / D-320 / D-320 / D-300 / D-100 / D-100 / D-100 / 56.5 / 66.2 / REQ-011, REQ-036 / 34 / 28.5 / REQ-011, REQ-036 / 19.2 / 18.9 / derived / 18 to 27 / 18 to 27 / REQ-011 / 25 / 30 to 60 / 25 / 30 to 60 / NASA-STD-3001 / 3 / 3 / NASA-STD-3001 / 7,079 / 6,042 / derived / 35.5 / 48.4 / 9.3 / 327 / 2.61 / 33.7 / 44.7 / 7.2 / 253 / 3.43 / 104.2 / 115.8 / 26.6 / 937 / 4.80 / 110.1 / 120.4 / 28.2 / 994 / 4.72 / 283.4 / 329.4 / 71.2 / 2,512 / 15.56 / Heat to coolant is taken equal to module electrical input (E-049), an upper bound: some heat leaves with exchange air / A-Gn-03 and through the shell. Latent par [...]",
+    "D-600": "Sheet D-600 Safety functions and cause and effect matrix: O2 high (fire risk) / AT-Gn-108, AT-Gn-143, AT-Gn-144 voted / O2 high-high (percent or ppO2) / open K-LED-Gn and K-LED2-Gn / SIS-01 / lights off / calculated / CO2 high for crew / AT-Gn-111 / CO2 high-high / close XV-CO2-Gn / SIS-01 / FC / calculated / Overheating / LS-Gn-305, LS-Gn-315, TT-Gn-110 / level low-low; temp. high-high / open K-LED-Gn and K-SHD-Gn / SIS-01 / lights off, shed / calculated / Smoke spread (module) / AT-Gn-109 / smoke in return duct / dampers shut; fans, lights, heaters off / SIS-01 / FC / specified / Loss of coolant flow / FS-Gn-307, FS-Gn-317 / half-loop flow low-low / as SF-03 (lights off, shed) / SIS-01 / l [...]",
+    "D-612": "Sheet D-612 Alarm and trip set points: paramagnetic, 0.1 point / up to 34.7% / 34.8% / 35.0%: lights off (SF-01) / 36% (materials, DR-26) / paramagnetic, 0.1 point / down to 33.7% (night) / 33.6% / 33.1%: CO2 supply shut (SF-46) / escape floor 100 mmHg (26.5%, DR-93) / paramagnetic, 0.1 point / down to 33.7% (meals, 670 m3/h) / 33.6% / 33.1%: SF-46 / escape floor 100 mmHg (26.5%, DR-93) / paramagnetic, 0.1 point / down to 33.8% / 33.7% / 33.2%: SF-46 / escape floor 100 mmHg (26.5%, DR-93) / infrared, 30 ppm + 3% / up to 1,500 ppm / 2.00 mmHg / 2.50 mmHg: supply shut (SF-02) / 3 mmHg 1 h (crew) / infrared, 30 ppm + 3% / up to 3,883 ppm (meals, 670 m3/h) / 2.35 mmHg / 2.85 mmHg: SF-45 / 3 mmHg [...]",
+    "D-620": "Sheet D-620 Fire, pressure and explosion protection: Fire in a room / AT-Gn-361 to AT-Gn-363; AT-C1-415 to AT-C1-417 / two of three / lights, K-HTR-Gn, CO2 off; dampers shut; nozzles by heat / SIS-01 / FC; mist FO / Heater with no airflow / FS-Gn-135, TSH-Gn-136 / no flow or element hot / K-HTR-Gn opens; flow: auto reset; hot: manual / own switch / heater off / Mill dust ignition / TSH-C1-411, FS-C1-406 / bearing hot or extraction lost / stop ML-C1; EIV-C1-01 shut; ESS-C1-01 fires on pressure rise / SIS-01 / stops / Flammable off-gas / AT-C1-412 / off-gas near flammable / close XV-OG-C1; stop BR-C1 feed; alarm / SIS-01 / FC / Mill not inert / AT-C1-418 / O2 above the inert limit / stop ML-C1 [...]",
+    "E-067": "Experiments row: E-067 | Rev Q: E-066 fixes drawn (fail-on outputs, separate coil HX-Gn-E, second nutrient pump, diverse lighting cut, trace heating, ride-through, monitoring, module-side valves, TCV-EM-506 FC); DR-17; Plan v1.1; register Rev Q | prereg, e067_power.py, register_e067 (63 lines), e067_life.py (FROZEN_HASHES_E067.txt); round 1 and 2 sets and review packets hashed | R-A: Rev Q keeps every module's survival functions after every single power or hardware failure; controls Rev P and seeded design must fail. R-B: 0 single-replacement failures (E-066 rule). R-C: checker PASS and strict blinded drawing pass, one fix round. R-D: H12, H04, H25 MEET and at least 2 of 3 E-065 gaps judged  [...]",
+    "OI-568": "OpenItems row: OI-568 | DRAWING FIXES, BATCH 2, STOPS AND TRIPS: D-600, D-612, D-620, D-340, D-411, D-412, D-413 (F3 emergency stop misses three stations, F10 14 trips with no set point, F18, F19, parts of F20, F24, F26) | Claude | Open (2026-12-28), from OI-567"
+   },
+   "named_fix_text": "OpenItems row: OI-292 | CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the-loop tests | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-568": "OI-568 DRAWING FIXES, BATCH 2, STOPS AND TRIPS: D-600, D-612, D-620, D-340, D-411, D-412, D-413 (F3 emergency stop misses three stations, F10 14 trips with no set point, F18, F19, parts of F20, F24, F26) Claude Open (2026-12-28), from OI-567",
+    "OI-165": "OI-165 SAFETY WP2 Safety layer and power (8 groups) Claude Open; integrity targets on D-610 (E-073); residuals: single K-HTR-Gn contactor, level 1 grading of some catastrophic-hazard functions, habitat O2 input as a common trip, items to carry into D-310 and D-600",
+    "OI-414": "OI-414 CLAIM DRAWING RECHECK (R-10): nine public claims cite sheets that changed in Rev EG and say 'Recheck needed' (D-611; D-310; D-301; D-610 and D-700; D-409; D-100 and D-310; D-510; D-100 and D-610, twice): check each claim against the Rev EG sheet and restate its drawing reference, old text str"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P349-002"
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "packet": "P348",
+ "release": "2026-12-28-RevFS-E-476",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-1827",
+   "question": "What detects the failure?",
+   "context": [
+    "Feeding Potential Futures — Complete Iterations 50–68 Export.txt",
+    "Independence axis Questions to answer"
+   ],
+   "answer": "No",
+   "basis": "Read as: can the project answer this for the items it applies to? [CL] ~~Detection is set for several failures (two-of-three O2 analyzers at 35.0%, D-610; insulation alarm E-155; coolant detection E-187), not every failure.~~ Detection is set for several failures: two-of-three O2 analyzers at 35.0% (D-612), the insulation alarm (E-155) and coolant in the condensate, large leaks only (E-187). It is not set for every failure. A full list of failures and what detects each one needs the formal failure analysis (OI-376), which has not been done. [Corrected after blind review P347: the 35.0% trip is on D-612, not D-610; E-187 was used but not listed; OI-376 names this gap more directly than OI-292; checked against the Rev FS sheets; earlier re-recording notes are in this question's history; chosen by Claude [CL].]",
+   "evidence": [
+    "D-612",
+    "E-155",
+    "E-187"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-376",
+   "evidence_text": {
+    "D-612": "Sheet D-612 Alarm and trip set points: paramagnetic, 0.1 point / up to 34.7% / 34.8% / 35.0%: lights off (SF-01) / 36% (materials, DR-26) / paramagnetic, 0.1 point / down to 33.7% (night) / 33.6% / 33.1%: CO2 supply shut (SF-46) / escape floor 100 mmHg (26.5%, DR-93) / paramagnetic, 0.1 point / down to 33.7% (meals, 670 m3/h) / 33.6% / 33.1%: SF-46 / escape floor 100 mmHg (26.5%, DR-93) / paramagnetic, 0.1 point / down to 33.8% / 33.7% / 33.2%: SF-46 / escape floor 100 mmHg (26.5%, DR-93) / infrared, 30 ppm + 3% / up to 1,500 ppm / 2.00 mmHg / 2.50 mmHg: supply shut (SF-02) / 3 mmHg 1 h (crew) / infrared, 30 ppm + 3% / up to 3,883 ppm (meals, 670 m3/h) / 2.35 mmHg / 2.85 mmHg: SF-45 / 3 mmHg [...]",
+    "E-155": "Experiments row: E-155 | Insulation alarm, bonding for second faults, touch voltage and arc-fault timing for the unearthed 160 V dc system (OI-98, part) | prereg, inputs, E-151 runs, E-153 rerun faults and script hashed in FROZEN_HASHES_E155.txt (sources searched before freezing, disclosed) | R1 insulation alarm so a person touching the healthy pole draws at most 2 mA [CL]; R2 second-fault loop lets 4,320 A flow at 152 V; R3 touch voltage at most 120 V dc; R4 arc-fault trip at a quarter of UL 1699B [CL]. Controls: C1 E-153 minimum read in; C2 decoy bond fails | Alarm 83 kOhm (519 Ohm/V), pre-warning 166 kOhm; two 120 mm2 Al straps per hatch: loop 12.9 of 35.2 mOhm, touch 23 V; arc trip 0.5 s [...]",
+    "E-187": "Experiments row: E-187 | Condensate treatment (HOLD 31); galley wastewater outlet (HOLD 35); galley water correction to E-185 | prereg, inputs, script hashed in FROZEN_HASHES_E187.txt; checker amendment (WW service) disclosed | K1 normal condensate EC at least 10 times below a 0.1 dS/m alarm; K2 alarm detects coolant at 5% or less; K3 outlet route excludes food-contact wastewater to roots through untested steps; K4 sump and line velocity; K5 reserve 7 d with galley, else growth rooms only. C1 dishwasher 84 L/sol; D1 alarm at 0.001 dS/m must fail | Normal condensate 0.00125 dS/m (pH 5.5), 80 times margin; detects 2 to 4.9% coolant (big leaks only); habitat route chosen; sump 126 L, 1 in line  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-376 | FORMAL FMEA AND SYSTEM RELIABILITY (E-311): Run a formal failure modes and effects analysis on the current design with a complete single-point-failure list, redo component criticality from Rev P, show whether each failure type is contained in its room, and estimate system reliability over the stay. | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+   "closest_open_items": {
+    "OI-380": "OI-380 ATMOSPHERE AND PRESSURE IN FAILURES (E-311): Show O2, CO2 and pressure stay within limits with a compartment isolated, in single and double failures and after a pressure regulator failure, and table the pressure differences between all compartments. Claude Open (2026-12-06), from the E-311 po",
+    "OI-174": "OI-174 SAFETY (E-076, 14 design-fixable Catastrophic): arc-fault relays and current limiting on CB-ESB-07, -08, -17 and RT feeders; O2 trip margin with 2 of 3 voted analyzers; burner ratio control and box high-temperature cutoff in the millivolt circuit; separate O2 and methane revetments by distanc",
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P348-001"
+  },
+  {
+   "qid": "Q-2887",
+   "question": "Are instrument faults distinguishable from actual system failures?",
+   "context": [
+    "Required measurement record",
+    "Modifications All approved and unapproved changes",
+    "Deviations Differences from the intended test configuration"
+   ],
+   "answer": "No",
+   "basis": "~~Some checks separate instrument faults from real changes (TP-28 dummy gauge, P7 seeded stuck-sensor faults, 2-of-3 analyser voting in D-610), not generally.~~ Some checks are planned that separate instrument faults from real changes: the TP-28 dummy gauge and the P7 seeded stuck-sensor faults, both written and neither run, and 2-of-3 analyser voting on D-310 and D-600. There is no general method for every instrument. [Corrected after blind review P347: the voting is on D-310 and D-600, not D-610, and neither procedure has run; checked against the Rev FS sheets; earlier re-recording notes are in this question's history; chosen by Claude [CL].]",
+   "evidence": [
+    "question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md",
+    "D-310",
+    "D-600"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-292",
+   "evidence_text": {
+    "question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md": "File question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md (first lines): --- title: \"Earth-twin test procedures v7: TP-20 and TP-21 pass marks reset for crop baseline P10 (DR-87, OI-262); otherwise as v6\" date: 2026-11-29 author: Christopher Blake Head, Navigator's Log R&D (drafted by Claude [CL]; programme order decided by Christopher, DR-83) status: AI safety gate not passed; human review required (DR-25). Paper procedures; no spending; to be reviewed by the lab or engineer who runs each test. --- # Earth-twin test procedures v7 (v6 with the TP-20 and TP-21 pass marks reset for P10; 35 written) ## Plain-language summary - **v7 resets two pass marks for the bigge [...]",
+    "D-310": "Sheet D-310 Air, CO2, O2 and heat P&ID (typical growth module): D-330 / D-330 / D-320 / D-320 / D-320 / D-320 / D-300 / D-100 / D-100 / D-100 / 56.5 / 66.2 / REQ-011, REQ-036 / 34 / 28.5 / REQ-011, REQ-036 / 19.2 / 18.9 / derived / 18 to 27 / 18 to 27 / REQ-011 / 25 / 30 to 60 / 25 / 30 to 60 / NASA-STD-3001 / 3 / 3 / NASA-STD-3001 / 7,079 / 6,042 / derived / 35.5 / 48.4 / 9.3 / 327 / 2.61 / 33.7 / 44.7 / 7.2 / 253 / 3.43 / 104.2 / 115.8 / 26.6 / 937 / 4.80 / 110.1 / 120.4 / 28.2 / 994 / 4.72 / 283.4 / 329.4 / 71.2 / 2,512 / 15.56 / Heat to coolant is taken equal to module electrical input (E-049), an upper bound: some heat leaves with exchange air / A-Gn-03 and through the shell. Latent par [...]",
+    "D-600": "Sheet D-600 Safety functions and cause and effect matrix: O2 high (fire risk) / AT-Gn-108, AT-Gn-143, AT-Gn-144 voted / O2 high-high (percent or ppO2) / open K-LED-Gn and K-LED2-Gn / SIS-01 / lights off / calculated / CO2 high for crew / AT-Gn-111 / CO2 high-high / close XV-CO2-Gn / SIS-01 / FC / calculated / Overheating / LS-Gn-305, LS-Gn-315, TT-Gn-110 / level low-low; temp. high-high / open K-LED-Gn and K-SHD-Gn / SIS-01 / lights off, shed / calculated / Smoke spread (module) / AT-Gn-109 / smoke in return duct / dampers shut; fans, lights, heaters off / SIS-01 / FC / specified / Loss of coolant flow / FS-Gn-307, FS-Gn-317 / half-loop flow low-low / as SF-03 (lights off, shed) / SIS-01 / l [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-292 | CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the-loop tests | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-268": "OI-268 TEST PROCEDURES v8 (R-05 F29): every procedure fixes lower and upper test conditions; every reported value traces to raw instrument output, calibrated instrument, run, time, operator and witness; typed summaries count as unverified; failed runs stay visible Claude Open (R-05, 2026-12-01)",
+    "OI-286": "OI-286 TEST STAFF AND CALIBRATION (question ledger): name the qualifications for each test's operators and witnesses, and the calibration and accuracy each instrument needs, in the test procedures (with OI-268) Claude Open (question ledger, 2026-12-01)",
+    "OI-165": "OI-165 SAFETY WP2 Safety layer and power (8 groups) Claude Open; integrity targets on D-610 (E-073); residuals: single K-HTR-Gn contactor, level 1 grading of some catastrophic-hazard functions, habitat O2 input as a common trip, items to carry into D-310 and D-600"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P348-002"
+  },
+  {
+   "qid": "Q-0465",
+   "question": "Has every critical material been selected using defined engineering requirements?",
+   "context": [
+    "SECTION 7 — MATERIALS, STRUCTURES AND MECHANICAL DESIGN"
+   ],
+   "answer": "No",
+   "basis": "Materials are screened to a 36% O2 flammability basis (G002) and named on drawings, but critical materials lack a written requirement set.",
+   "evidence": [
+    "G002"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-302",
+   "evidence_text": {
+    "G002": "hazard_register_status_rev_AE.csv: G002 | O2-high trip margin to 36% material basis | E-079 register | CLOSED | E-081 (Rev AC) | confirmed by both | no | D-610 planning set point: 2-of-3 voted AT-Gn-108/143/144 trip at 35.0% (case A), so trip plus 0.5 point analyzer error stays below 36%; materials screened to 36% (40% near O2 sources) on D-611. / Master_validation_register_v2_1.csv: G002 | Hazard | O2-high trip margin to 36% material basis | Catastrophic | Controls claimed, blinded AI check | no | no | Human reviewer | Controls drawn, blinded check, then human safety review (DR-25) | P3 | CLOSED | fixed by type / hazard_register_E079.csv: G002 | O2-high trip margin to 36% material basis | C [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-302 | ELECTRICAL TRANSIENTS AND BATTERY DERATING (question ledger review, 2026-12-01): switching transients on transfer and restart (E-184); deliverable ride-through energy across temperature and with a failed string (E-154, E-161) | Claude | Open (question ledger review, 2026-12-01)",
+   "closest_open_items": {
+    "OI-393": "OI-393 FIRE TEST MATERIALS DATA (E-311): List every cabin material, document its flammability, smoke, toxicity and off-gassing data, and show the fire tests (TP-01, TP-02, TP-17) represent all materials and assemblies of the design. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+    "OI-352": "OI-352 REQUIREMENTS CLASSIFICATION (E-311): Class every requirement as mandatory or preference and as safety-critical or performance, list objectives that conflict, add inspection, repair and replacement requirements, and write a rule that cost or mass savings may not weaken safety-critical or verif",
+    "OI-360": "OI-360 TOLERANCES AND MATERIAL CONTROL (E-311): Run a manufacturing and transport tolerance stack for the 0.15 m clearance and other tight fits, include material variability in the analyses, and set a process that controls material substitutions. Claude Open (2026-12-06), from the E-311 pointer swee"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P348-003"
+  },
+  {
+   "qid": "Q-0510",
+   "question": "Are pressure boundaries and pressure-relief provisions identified?",
+   "context": [
+    "SECTION 8 — THERMAL, FLUID AND PRESSURE SYSTEMS"
+   ],
+   "answer": "Yes",
+   "basis": "~~Pressure boundaries and relief are identified on the drawings: the growth vessels and their 66.2 kPa design case with relief valves (D-400), relief sizing (E-063), and the Earth chamber VC-E-01 with its emergency repress valve RV-E-01 (D-407).~~ Pressure boundaries and relief are identified on the drawings. D-400 shows the growth vessels, their 66.2 kPa pressure case and two relief valves per vessel. D-611 gives the relief lift (73.0 kPa) and D-620 lists the relief valves on every vessel and spine segment. D-407 shows the Earth chamber VC-E-01 with its emergency repress valve RV-E-01. E-063 drew the bioreactor relief path. Identified only, not proven: the vessel design pressure margin and proof test pressure (HOLD 65) and relief lift against design pressure (OI-166) are open, and the proof test TP-28 is written but has not run. [Corrected after blind review P347: E-063 drew the bioreactor relief path and sized no vessel relief; checked against the Rev FS sheets; earlier re-recording notes are in this question's history; chosen by Claude [CL].]",
+   "evidence": [
+    "D-400",
+    "D-611",
+    "D-620",
+    "D-407",
+    "E-063",
+    "TP-28",
+    "OI-166"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "D-400": "Sheet D-400 Pressure vessel arrangement and module section: HOLD 163 / HOLD 76 / spine 26.1 m (3 bays of 8.70 m) / bay 8.70 m / cylinder 13.67 m / overall 17.52 m / section scale bar: 2 m / upper tier / outside diameter 7.70 m / floor 6.94 m wide / 2.55 m clear / 5.09 m to skin / 4.97 m to liner / 2.54 m / HOLD 162 / HOLD 60 / HOLD 61 / plan scale bar: 10 m / 7.70 / 13.67 / 1.925 / 17.52 / 743 / 7.70 / 12.67 / 1.925 / 16.52 / 697 / 3.44 / 26.10 / 0.859 / 26.96 / 234 / 1,612 / E-049 / 3,903 / E-333 / 11.6 / E-034 / 52.3 / DR-44 / 42.0 / DR-46 / 35.9 / DR-44 / Growth and commons vessels are 7.70 m outside, the largest that fits the cargo bay with clearance (E-104, DR-39). Ring / frames, wall,  [...]",
+    "D-611": "Sheet D-611 Design basis, materials and enriched-oxygen test plan: NASA-STD-6001 Test 1 maximum oxygen concentration at least 36% at 56.5 kPa, tested at 37% (screen to 40% near O2 sources), or metal-enclosed and vented (NASA configuration analysis) / LED fixtures in metal housings, drivers in closed aluminum boxes; metal trays; mineral grow media; dry residue and straw in closed metal bins / NASA-STD-6001 Test 4 at 36% O2; insulation and tapes replaced where they fail (NASA list) / own power, independent of other caution and warning; annunciates its own failure; manual alarm at each hatch / fine water mist (mean droplet about 0.03 mm, the size proven at 34% O2); no CO2 or inert-gas discharge [...]",
+    "D-620": "Sheet D-620 Fire, pressure and explosion protection: Fire in a room / AT-Gn-361 to AT-Gn-363; AT-C1-415 to AT-C1-417 / two of three / lights, K-HTR-Gn, CO2 off; dampers shut; nozzles by heat / SIS-01 / FC; mist FO / Heater with no airflow / FS-Gn-135, TSH-Gn-136 / no flow or element hot / K-HTR-Gn opens; flow: auto reset; hot: manual / own switch / heater off / Mill dust ignition / TSH-C1-411, FS-C1-406 / bearing hot or extraction lost / stop ML-C1; EIV-C1-01 shut; ESS-C1-01 fires on pressure rise / SIS-01 / stops / Flammable off-gas / AT-C1-412 / off-gas near flammable / close XV-OG-C1; stop BR-C1 feed; alarm / SIS-01 / FC / Mill not inert / AT-C1-418 / O2 above the inert limit / stop ML-C1 [...]",
+    "D-407": "Sheet D-407 Earth twin chamber and saddles: HOLD 115 / HOLD 116 / 7.64 / E-118 / 10.3 / E-118 / 8.00 / E-118 / 13.7 / E-331 / 160 x 8, 100 x 12 / E-118 / 1.0 / E-098 / 73.35 / E-331 / 751 / E-331 / 60.0 / E-331 / 72 / E-098 / 482 / E-331 / 43.6 / E-094 / 37 / E-098 / 15 / E-098 / The chamber holds a whole growth room, racks, work area and tier (E-138). DR-88 lengthened the room to 13.67 m, so / the chamber is now 13.7 m by E-138's rule (room rounded up to 0.1 m), 0.24 t heavier, ground load 60.0 kPa against / a 72 kPa limit (E-331, E-098). / Outside air crushes this shell, so it is ring-stiffened steel; flight rooms hold the same air from inside with / thin aluminium (E-094). / Every hatch o [...]",
+    "E-063": "Experiments row: E-063 | Bioreactor relief path (OI-119), coolant failure coverage and habitat cooling interface (OI-120), distribution voltage options (OI-98); Rev M | prereg, round 1 note; e063_coverage.py, draw_m.py, check_e063.py, review packets (hashes in FROZEN_HASHES_E063.txt) | Coverage PASS if every coolant failure mode has an SIS sensor and drawn action; seeded control without flow switches must show 2 uncovered; voltage options for decision (no pass rule); drawing PASS rule as E-058 with decoy, one fix round; hazard OI-107 rule with decoy and seeded claim | Coverage PASS, control 2 uncovered. Voltage: G4 feeder 936 / 702 / 416 / 171 A at 120 / 160 / 270 V dc / 400 V ac; Christophe [...]",
+    "TP-28": "Test procedure (TP-V7): TP-28 Earth chamber outside-pressure proof. TP-20 found the headline claim's real margin: to keep Earth food at most half the menu (REQ-003) once EVA days are counted, the crops must reach 98.6% of the model's yield, a margin of about 1.4%, not the 2.5 points DR-06 set against the 3,020 kcal base. Still not written: the human-factors trial named on the Earth page (a study design, not a pass-fail test; OI-260 keeps it open). v5 adds batch 5 and completes the set: P2 power-free burner at Moon and Mars outside pressure, P3 vessel proof test and relief valves, P4 radiation on the power switches, P5 the Mars radiator cleaning robot in Mars dust, P6 Earth-twin throttling, P [...]",
+    "OI-166": "OpenItems row: OI-166 | SAFETY WP3 Pressure, hatches, egress, breathing (11 groups) | Claude | Open; EAN36 escape gas done (E-073); residuals: vessel design pressure above relief lift, relief isolation valves locked open, D-700 still credits the second connector, 15-person queue and C1 refuge time | UPDATED 2026-11-25: E-084: MPEV-Gn-01 bore was too small for its claim (2.3 kPa at 0.20 m); 0.25 m drawn on Rev AF (C-375)."
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-77": "OI-77 Cooking at 56.5 kPa: water boils at about 84 C, so legumes, grains and rice need pressure cooking or longer times; vitamin C losses may differ from Earth data; include in ConOps and galley design Claude Open | UPDATED 2026-11-25: E-084: cabin boiling 84.5 C; pressure cooker at cabin plus 103 k",
+    "OI-512": "OI-512 DEEP SHEET CHECK (Rev EU, D-330 and D-331; both blind judges: not covered): the design pressure, relief valve set pressure (PSV-EM-505, PSV-EM-515) and discharge destination, and the proof and leak-test pressures, for the TCS-EM inside glycol loop (pipes, P-EM-01A and B, TK-EM-01, HX-EM-01, m",
+    "OI-203": "OI-203 Earth true-room chamber detail (E-094 R1): ring frame sizing, hatch and viewport for external pressure, ASME Section VIII Division 1 UG-28 check, California seismic loads, vacuum relief and repressurization, chamber foundation Claude to draft; licensed engineer to review Open | PROGRESS 2026-"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P348-004"
+  },
+  {
+   "qid": "Q-3199",
+   "question": "What happens if the sensor fails?",
+   "context": [
+    "R(t)=e^{-\\\\lambda t}",
+    "A=\\\\frac{MTBF}{MTBF+MTTR}",
+    "11. Fault Detection, Isolation, and Recovery (FDIR)"
+   ],
+   "answer": "No",
+   "basis": "~~O2 and CO2 trips use 2-of-3 voted analysers (D-610, E-085) and fail-on outputs keep fans and pumps running (E-067); failure of other sensors is not handled.~~ The answer is drawn for some sensors, not for every one. O2 and CO2 trips in the growth rooms use 2-of-3 voting (D-310, D-600), so one failed analyser does not trip or block them. An alarm sounds when a pair of analysers disagrees (SF-11, D-600). Smoke detection needs two of three (D-620). Over-temperature has a separate switch (SF-29, D-600, D-612). Fail-on outputs keep fans and pumps running (E-067). No record covers what happens for every other sensor, and none of this has been tried on hardware. [Corrected after blind review P347: one of two reviewers showed that smoke, pair-disagree and over-temperature cases are drawn, and that the voting is on D-310 and D-600, not D-610; checked against the Rev FS sheets; earlier re-recording notes are in this question's history; chosen by Claude [CL].]",
+   "evidence": [
+    "D-310",
+    "D-600",
+    "D-612",
+    "D-620",
+    "E-067"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-292",
+   "evidence_text": {
+    "D-310": "Sheet D-310 Air, CO2, O2 and heat P&ID (typical growth module): D-330 / D-330 / D-320 / D-320 / D-320 / D-320 / D-300 / D-100 / D-100 / D-100 / 56.5 / 66.2 / REQ-011, REQ-036 / 34 / 28.5 / REQ-011, REQ-036 / 19.2 / 18.9 / derived / 18 to 27 / 18 to 27 / REQ-011 / 25 / 30 to 60 / 25 / 30 to 60 / NASA-STD-3001 / 3 / 3 / NASA-STD-3001 / 7,079 / 6,042 / derived / 35.5 / 48.4 / 9.3 / 327 / 2.61 / 33.7 / 44.7 / 7.2 / 253 / 3.43 / 104.2 / 115.8 / 26.6 / 937 / 4.80 / 110.1 / 120.4 / 28.2 / 994 / 4.72 / 283.4 / 329.4 / 71.2 / 2,512 / 15.56 / Heat to coolant is taken equal to module electrical input (E-049), an upper bound: some heat leaves with exchange air / A-Gn-03 and through the shell. Latent par [...]",
+    "D-600": "Sheet D-600 Safety functions and cause and effect matrix: O2 high (fire risk) / AT-Gn-108, AT-Gn-143, AT-Gn-144 voted / O2 high-high (percent or ppO2) / open K-LED-Gn and K-LED2-Gn / SIS-01 / lights off / calculated / CO2 high for crew / AT-Gn-111 / CO2 high-high / close XV-CO2-Gn / SIS-01 / FC / calculated / Overheating / LS-Gn-305, LS-Gn-315, TT-Gn-110 / level low-low; temp. high-high / open K-LED-Gn and K-SHD-Gn / SIS-01 / lights off, shed / calculated / Smoke spread (module) / AT-Gn-109 / smoke in return duct / dampers shut; fans, lights, heaters off / SIS-01 / FC / specified / Loss of coolant flow / FS-Gn-307, FS-Gn-317 / half-loop flow low-low / as SF-03 (lights off, shed) / SIS-01 / l [...]",
+    "D-612": "Sheet D-612 Alarm and trip set points: paramagnetic, 0.1 point / up to 34.7% / 34.8% / 35.0%: lights off (SF-01) / 36% (materials, DR-26) / paramagnetic, 0.1 point / down to 33.7% (night) / 33.6% / 33.1%: CO2 supply shut (SF-46) / escape floor 100 mmHg (26.5%, DR-93) / paramagnetic, 0.1 point / down to 33.7% (meals, 670 m3/h) / 33.6% / 33.1%: SF-46 / escape floor 100 mmHg (26.5%, DR-93) / paramagnetic, 0.1 point / down to 33.8% / 33.7% / 33.2%: SF-46 / escape floor 100 mmHg (26.5%, DR-93) / infrared, 30 ppm + 3% / up to 1,500 ppm / 2.00 mmHg / 2.50 mmHg: supply shut (SF-02) / 3 mmHg 1 h (crew) / infrared, 30 ppm + 3% / up to 3,883 ppm (meals, 670 m3/h) / 2.35 mmHg / 2.85 mmHg: SF-45 / 3 mmHg [...]",
+    "D-620": "Sheet D-620 Fire, pressure and explosion protection: Fire in a room / AT-Gn-361 to AT-Gn-363; AT-C1-415 to AT-C1-417 / two of three / lights, K-HTR-Gn, CO2 off; dampers shut; nozzles by heat / SIS-01 / FC; mist FO / Heater with no airflow / FS-Gn-135, TSH-Gn-136 / no flow or element hot / K-HTR-Gn opens; flow: auto reset; hot: manual / own switch / heater off / Mill dust ignition / TSH-C1-411, FS-C1-406 / bearing hot or extraction lost / stop ML-C1; EIV-C1-01 shut; ESS-C1-01 fires on pressure rise / SIS-01 / stops / Flammable off-gas / AT-C1-412 / off-gas near flammable / close XV-OG-C1; stop BR-C1 feed; alarm / SIS-01 / FC / Mill not inert / AT-C1-418 / O2 above the inert limit / stop ML-C1 [...]",
+    "E-067": "Experiments row: E-067 | Rev Q: E-066 fixes drawn (fail-on outputs, separate coil HX-Gn-E, second nutrient pump, diverse lighting cut, trace heating, ride-through, monitoring, module-side valves, TCV-EM-506 FC); DR-17; Plan v1.1; register Rev Q | prereg, e067_power.py, register_e067 (63 lines), e067_life.py (FROZEN_HASHES_E067.txt); round 1 and 2 sets and review packets hashed | R-A: Rev Q keeps every module's survival functions after every single power or hardware failure; controls Rev P and seeded design must fail. R-B: 0 single-replacement failures (E-066 rule). R-C: checker PASS and strict blinded drawing pass, one fix round. R-D: H12, H04, H25 MEET and at least 2 of 3 E-065 gaps judged  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-292 | CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the-loop tests | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-568": "OI-568 DRAWING FIXES, BATCH 2, STOPS AND TRIPS: D-600, D-612, D-620, D-340, D-411, D-412, D-413 (F3 emergency stop misses three stations, F10 14 trips with no set point, F18, F19, parts of F20, F24, F26) Claude Open (2026-12-28), from OI-567",
+    "OI-165": "OI-165 SAFETY WP2 Safety layer and power (8 groups) Claude Open; integrity targets on D-610 (E-073); residuals: single K-HTR-Gn contactor, level 1 grading of some catastrophic-hazard functions, habitat O2 input as a common trip, items to carry into D-310 and D-600",
+    "OI-569": "OI-569 DRAWING FIXES, BATCH 3, COMMONS, CO2 AND ROOM SENSORS: D-500, D-501, D-700, D-310, D-100, D-401 (F2 mill dust switch on the wrong branch, F7 CO2 to the commons has no source, F21, F25, F29, parts of F13, F20, F23, F24, F31) Claude Open (2026-12-28), from OI-567"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P348-005"
+  }
+ ]
+}

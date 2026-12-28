@@ -1,5 +1,7 @@
 # Correction notice: D-611, D-400 and D-610, Rev FR
 
+**Closed the same day: all three sheets were redrawn as Rev FS (E-476). Use Rev FS.**
+
 Date 2026-12-28. AI safety gate not yet passed; human review required (DR-25). Concept drawings, not for construction. This notice overrides the three sheets until they are redrawn as Rev FS.
 
 ## D-611, leaving a leaking room (DR-93, DR-194, E-475)

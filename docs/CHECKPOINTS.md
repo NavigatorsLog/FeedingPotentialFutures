@@ -3,6 +3,7 @@ AI safety gate not yet passed; human review required (DR-25). Newest first. To s
 
 | Commit | Date | What it holds |
 |---|---|---|
+| 7a915055f | 2026-12-28 | Release 2026-12-28-RevFR-E-475: escape times at the drawn room sizes; the 3 minute rule struck (DR-93, DR-194); December drawing reviews logged |
 | e3f691e4e | 2026-12-28 | DR-193: recovered early files stay private; live site may run behind; private-details check of the public repository clean |
 | 0df5aad54 | 2026-12-28 | OI-566: live site is behind (Netlify credits used up); skip site updates when site/ is unchanged; failed deploy check recorded |
 | 1087cb27f | 2026-12-28 | Release 2026-12-28-RevFR-E-474: E-473 death rate over 30 BioSim missions (OI-564); E-474 seed cassette physical model and 3D page (TP-37, OI-565) |

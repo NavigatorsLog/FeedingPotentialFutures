@@ -10,17 +10,17 @@ Two AI reviews of the Rev FR drawings were made on 2026-12-20 (sheet D-400, 10 f
 
 | # | Finding | Batch | Status |
 |---|---|---|---|
-| F1 | Escape times on D-611 use rooms larger than D-400 draws | 1 | **Checked, right.** Times corrected in E-475; sheet to be redrawn |
+| F1 | Escape times on D-611 use rooms larger than D-400 draws | 1 | **Done** (E-475, Rev FS) |
 | F2 | The switch that proves dust extraction sits on the purge branch, not the milling loop (D-500) | 3 | Reported |
 | F3 | The emergency stop misses three powered stations; D-412 and D-413 disagree | 2 | Reported |
-| F4 | Safety functions credited against catastrophic hazards have the lower level on D-610 (SF-46, SF-19, SF-42; Duet adds SF-07, SF-28, SF-26) | 1 | **Checked, right** for the levels on D-610 and for SF-46, SF-19 and SF-42 on D-600 |
+| F4 | Safety functions credited against catastrophic hazards have the lower level on D-610 (SF-46, SF-19, SF-42; Duet adds SF-07, SF-28, SF-26) | 1 | **Done** (Rev FS); SF-09, SF-10 and SF-24 had no level either and got one |
 | F5 | The G4 feeder needs a 700 A breaker; D-206 names a range that stops at 630 A | 5 | Reported |
 | F6 | Four coolant line numbers each name two pipes (D-320, D-311) | 4 | Reported; part was already in OI-417 |
 | F7 | CO2 to the commons has no source on any sheet | 3 | Reported |
-| F8 | The thermal-mass water loop is not carried through the set | 1, 4, 5 | Reported |
+| F8 | The thermal-mass water loop is not carried through the set | 1, 4, 5 | Panels labelled on D-400 (Rev FS); the rest reported |
 | F9 | The Earth twin supplies 10 C coolant where the loop needs 4 C | 5 | **Checked, right** (E-138 used 10 C, E-195 set 4 C) |
 | F10 | 14 trips have no set point and no HOLD | 2 | Reported |
-| F11 | The title blocks name a check from 43 revisions ago | 1 | Reported |
+| F11 | The title blocks name a check from 43 revisions ago | 1 | **Done** (Rev FS) |
 | F12 | The Mars power sheet carries earlier loads (D-203) | 5 | Reported |
 | F13 | Three resolved HOLDs are still used as open | 3, 4, 5, 6 | Reported |
 | F14 | A placeholder was printed as a value (D-210) | 5 | Reported |
@@ -35,23 +35,23 @@ Two AI reviews of the Rev FR drawings were made on 2026-12-20 (sheet D-400, 10 f
 | F23 | Radiator area is given twice, from two old loads | 3, 5 | Reported |
 | F24 | Five notes contradict work that is now drawn | 2, 3, 5 | Reported |
 | F25 | The Lookout is drawn on the wrong vessel (D-401) | 3 | Reported |
-| F26 | Heater gas gauges have two reading intervals | 1, 2 | **Checked:** once a sol (D-612 note 7, E-420) |
+| F26 | Heater gas gauges have two reading intervals | 1, 2 | **Done** on D-611 (Rev FS); D-340 in batch 2 |
 | F27 | Galley light dimming goes to a controller not shown to dim lights | 5 | Reported |
 | F28 | Earth heat rejection leaves out the commons' 5 kW | 5 | Reported |
 | F29 | Eight safety sensors are drawn outside the room they measure | 3 | Reported |
 | F30 | Four sheets keep earlier crop-plan figures without saying so | 5, 6 | Reported |
-| F31 | Smaller numbers that disagree | 1, 3, 4, 5, 6 | Reported |
+| F31 | Smaller numbers that disagree | 1, 3, 4, 5, 6 | Route and margins on D-610 done (Rev FS); the rest reported |
 | F32 | Housekeeping: tag ranges, unit note, cut-off text | 4, 5, 6 | Reported |
 
 ## The 10 findings on D-400 of 2026-12-20
 
 | # | Finding | Status |
 |---|---|---|
-| A1 | The spine volume (234 m3) leaves out its end cap; with it about 239 m3, total 3,908 | Batch 1 |
-| A2 | Cylinder and overall lengths don't add up as printed (13.7 is 13.67) | Batch 1 |
-| A3 | The sheet doesn't say which wall the volumes are inside (the 0.03 m skin) | Batch 1; tested in E-475: with the liner instead, times fall about 6% |
-| A4 | Printed source E-117 and linked source E-128 differ for 3,903 m3 | Batch 1 |
-| A5 | Two "before" volumes, 1,612 and 1,270 m3, with no explanation | Batch 1 if simple, else batch 6 |
+| A1 | The spine volume (234 m3) leaves out its end cap; with it about 239 m3, total 3,908 | **Done:** the rule is stated, 234 kept (Rev FS) |
+| A2 | Cylinder and overall lengths don't add up as printed (13.7 is 13.67) | **Done** (Rev FS) |
+| A3 | The sheet doesn't say which wall the volumes are inside (the 0.03 m skin) | **Done** (Rev FS); tested in E-475: with the liner instead, times fall about 6% |
+| A4 | Printed source E-117 and linked source E-128 differ for 3,903 m3 | **Done:** E-333 (Rev FS) |
+| A5 | Two "before" volumes, 1,612 and 1,270 m3, with no explanation | **Done:** row reworded (Rev FS) |
 | A6 | Note 6 uses 50 mm aerogel while HOLD 63 still holds the insulation | Batch 6 |
 | A7 | HOLDs don't give a range, a decider or what changes | Batch 6 |
 | A8 | Nothing says how the 27 m spine is shipped | Batch 6 |
@@ -61,5 +61,5 @@ Two AI reviews of the Rev FR drawings were made on 2026-12-20 (sheet D-400, 10 f
 ## Found while checking [CL]
 
 - **The site's Q&A page said a 25 mm hole leaves "at least 24 minutes".** It is as little as 14. Neither review looked at the site. Corrected.
-- **D-400 calls the 100 mm hole the design hole; D-611 calls it beyond design** (OI-573).
-- **The program that draws the sheets after Rev FL is missing** (OI-575). All sheets and their full text records for every revision are safe.
+- **D-400 calls the 100 mm hole the design hole; D-611 calls it beyond design.** Fixed in Rev FS.
+- **The program that draws the sheets after Rev FL was missing.** Rebuilt the same day (E-476). All sheets and their full text records for every revision are safe.
