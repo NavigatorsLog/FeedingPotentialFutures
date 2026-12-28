@@ -60,6 +60,15 @@ def build():
         g = re.sub(r"(<tr><td>" + re.escape(name) + r"</td><td>)\d+(</td>)", lambda m: f"{m.group(1)}{v}{m.group(2)}", g)
     W("glossary.html", g)
     au = R("audit.html"); W("audit.html", re.sub(r"Built from release [0-9A-Za-z-]+\.", f"Built from release {new}.", au))
+    # quality.html: stat tiles and release line from the ledger export (questions.json), as qc_page.py did
+    qd = J("assets/data/questions.json"); qc = qd["counts"]; dk = qd["decoys"]
+    stat = {"questions": f"{qc['questions']:,}", "no": f"{qc['no']:,}", "yes": f"{qc['yes']:,}", "na": f"{qc['na']:,}",
+            "reviewed": f"{qc['reviewed']:,}", "decoys": f"{dk['caught']:,} of {dk['planted']:,}"}
+    qh = R("quality.html")
+    for k, val in stat.items():
+        qh = re.sub(r'(<div class="stat" data-k="' + k + r'">)[^<]*(</div>)', lambda m: m.group(1) + val + m.group(2), qh)
+    qh = re.sub(r"Release [0-9A-Za-z-]+, ledger check: [A-Z]+\.", f"Release {qd['release']}, ledger check: {qd['check']}.", qh)
+    W("quality.html", qh)
     b = J("assets/data/baseline.json"); b.update(experiments=n, decisions=len(dec), open_items=len(cat["OpenItems"]["rows"]))
     if new != old: b["updated"] = day
     W("assets/data/baseline.json", json.dumps(b, indent=1, ensure_ascii=False))
