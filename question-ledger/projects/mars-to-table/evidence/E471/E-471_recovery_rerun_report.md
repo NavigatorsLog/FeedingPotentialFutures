@@ -54,6 +54,6 @@ E-470's counts for the public repository alone still stand: 236 experiments have
 
 ## What happens next [CL]
 
-1. The recovered files are backed up in a second place, and the backup was tested: it was unpacked elsewhere, all 11,858 files matched, and the food reserve chain reran exactly from it.
+1. A backup of the recovered files was made and tested: it was unpacked elsewhere, all 11,858 files matched, and the food reserve chain reran exactly from it. Both copies sit on the same drive for now, so a copy somewhere else is still needed (the file is too large for the Drive connector).
 2. The recovered files are **not** published yet. They have not been checked for personal details, and that step waits for Christopher.
 3. E-472 tests the rebuilt BioSim simulator.
