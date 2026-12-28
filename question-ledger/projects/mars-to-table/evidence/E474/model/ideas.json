@@ -1,0 +1,880 @@
+{
+ "title": "Seed cassette for TP-37",
+ "look": "clear",
+ "looks": {
+  "wheat head": {
+   "shape": "cylinder",
+   "axis": "x",
+   "color": "#d9b44a"
+  }
+ },
+ "ideas": [
+  {
+   "name": "Seed cassette, corrected",
+   "say": "Wheat heads go in. The box dries them, chills them, then waters them when someone far away says go. Nobody touches it in between.",
+   "risk": "Everything rests on the big outside fins. With the small ones in the priced kit, the box reached 4 C in only 56 of 100 cases on paper.",
+   "try": "Grow ten wheat seeds on wet paper in a tall glass for eight days and measure the shoots. That settles how high the clear top must be, and costs nothing.",
+   "warn": [
+    "Drawing and sums only. Nothing has been built, and no money is approved.",
+    "Wall power stays inside the closed power supply. Never open it.",
+    "AI worked out these sizes. AI safety gate not yet passed; human review required (DR-25)."
+   ],
+   "use": {
+    "rest": "Dry seed heads lie on a dry pad under the mesh. Everything is off.",
+    "start": "Loading the heads and closing the top starts the drying step.",
+    "run": "The board dries for 3 to 5 days, then chills at 4 C for 4 days, and holds.",
+    "end": "The water command runs the pump once. The pump pinches its tube shut when it stops.",
+    "reset": "Lift the top, take out the pad and seedlings, put in a new pad and fill the bottle."
+   },
+   "flows": [
+    {
+     "name": "Warm air dries the heads",
+     "kind": "air",
+     "during": "Dry, 3 to 5 days",
+     "from": "the inner fan",
+     "say": "Room air comes in, warms up, picks up 2 to 4 grams of water and leaves.",
+     "off": "the fan, which is still",
+     "path": [
+      [
+       173,
+       20,
+       83
+      ],
+      [
+       173,
+       125,
+       83
+      ],
+      [
+       173,
+       170,
+       72
+      ],
+      [
+       263,
+       170,
+       72
+      ],
+      [
+       263,
+       125,
+       83
+      ],
+      [
+       263,
+       20,
+       83
+      ]
+     ],
+     "until": "Chill, 4 days"
+    },
+    {
+     "name": "Heat from the pad",
+     "kind": "heat",
+     "during": "Dry, 3 to 5 days",
+     "from": "the 10 watt pad",
+     "say": "Holds the box at 28 to 30 C.",
+     "off": "the control board",
+     "danger": "Low heat. Stuck on, this pad should settle the box at about 31 to 39 C. The 50 watt pad on the old list would reach 73 to 87 C.",
+     "path": [
+      [
+       211,
+       165,
+       39
+      ],
+      [
+       211,
+       165,
+       60
+      ],
+      [
+       211,
+       165,
+       95
+      ]
+     ],
+     "until": "Chill, 4 days"
+    },
+    {
+     "name": "Heat pumped out",
+     "kind": "heat",
+     "during": "Chill, 4 days",
+     "from": "the cooler module",
+     "say": "8 to 13 watts leave the box, plus the 8 to 32 watts the cooler itself uses. The big fins must shed all of it.",
+     "off": "the control board",
+     "danger": "The outside fins get warm. Keep hands and paper off them, and never run the cooler with their fan stopped.",
+     "path": [
+      [
+       200,
+       165,
+       75
+      ],
+      [
+       288,
+       165,
+       70
+      ],
+      [
+       307,
+       170,
+       67
+      ],
+      [
+       355,
+       170,
+       75
+      ],
+      [
+       460,
+       170,
+       75
+      ]
+     ],
+     "until": "Water, on command"
+    },
+    {
+     "name": "12 volts",
+     "kind": "electric",
+     "during": "Chill, 4 days",
+     "from": "the power supply, 12 volts",
+     "say": "Runs through the cooler and its fan and back.",
+     "off": "the control board",
+     "path": [
+      [
+       385,
+       99,
+       31
+      ],
+      [
+       385,
+       103,
+       45
+      ],
+      [
+       372,
+       113,
+       60
+      ],
+      [
+       307,
+       160,
+       67
+      ],
+      [
+       360,
+       105,
+       55
+      ],
+      [
+       350,
+       99,
+       31
+      ],
+      [
+       385,
+       99,
+       31
+      ]
+     ],
+     "until": "Water, on command"
+    },
+    {
+     "name": "First water",
+     "kind": "water",
+     "during": "Water, on command",
+     "from": "the pump",
+     "say": "60 to 120 ml soaks the pad in a minute or two. The seed starts to grow.",
+     "off": "the pump, which pinches the tube shut",
+     "path": [
+      [
+       60,
+       230,
+       85
+      ],
+      [
+       60,
+       190,
+       65
+      ],
+      [
+       85,
+       170,
+       50
+      ],
+      [
+       148,
+       170,
+       75
+      ],
+      [
+       211,
+       168,
+       50
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "get": "base board",
+     "name": "base board",
+     "made": "plywood",
+     "size": [
+      460,
+      320,
+      12
+     ],
+     "grams": 1000,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "held_by": "its own weight on the table",
+     "color": "#c9a26b"
+    },
+    {
+     "get": "foam floor",
+     "name": "foam floor",
+     "made": "rigid foam board",
+     "size": [
+      210,
+      140,
+      25
+     ],
+     "grams": 25,
+     "at": [
+      110,
+      100,
+      12
+     ],
+     "held_by": "glue",
+     "does": "Keeps the cold in from below",
+     "color": "#e8c7a0"
+    },
+    {
+     "get": "foam left wall",
+     "name": "foam left wall",
+     "made": "rigid foam board",
+     "size": [
+      25,
+      140,
+      60
+     ],
+     "grams": 10,
+     "at": [
+      110,
+      100,
+      37
+     ],
+     "held_by": "glue",
+     "does": "Keeps the cold in",
+     "color": "#e8c7a0",
+     "into": [
+      "water tube in"
+     ]
+    },
+    {
+     "get": "foam right wall",
+     "name": "foam right wall",
+     "made": "rigid foam board, cut for the cooler",
+     "size": [
+      25,
+      140,
+      60
+     ],
+     "grams": 10,
+     "at": [
+      295,
+      100,
+      37
+     ],
+     "held_by": "glue",
+     "does": "Keeps the cold in",
+     "color": "#e8c7a0",
+     "into": [
+      "cooler module"
+     ]
+    },
+    {
+     "get": "foam back wall",
+     "name": "foam back wall",
+     "made": "rigid foam board",
+     "size": [
+      160,
+      25,
+      60
+     ],
+     "grams": 8,
+     "at": [
+      135,
+      215,
+      37
+     ],
+     "held_by": "glue",
+     "does": "Keeps the cold in",
+     "color": "#e8c7a0"
+    },
+    {
+     "get": "foam front wall",
+     "name": "foam front wall",
+     "made": "rigid foam board",
+     "size": [
+      160,
+      25,
+      60
+     ],
+     "grams": 8,
+     "at": [
+      135,
+      100,
+      37
+     ],
+     "held_by": "glue",
+     "does": "Keeps the cold in",
+     "color": "#e8c7a0",
+     "clear": true
+    },
+    {
+     "get": "heater pad",
+     "name": "heater pad",
+     "made": "10 watt pad, not the 50 watt one on the list",
+     "size": [
+      100,
+      50,
+      2
+     ],
+     "grams": 20,
+     "at": [
+      161,
+      140,
+      37
+     ],
+     "held_by": "its own sticky back",
+     "does": "Warms the box to 28 to 30 C while the seed dries. Too weak to cook the seed if it sticks on",
+     "color": "#d9582b"
+    },
+    {
+     "get": "seed tray",
+     "name": "seed tray",
+     "made": "plastic tray",
+     "size": [
+      130,
+      80,
+      8
+     ],
+     "grams": 40,
+     "at": [
+      148,
+      128,
+      40
+     ],
+     "held_by": "four small pegs",
+     "does": "Holds the growing pad",
+     "color": "#8a949c",
+     "shape": "tray",
+     "open": "top",
+     "wall": 2
+    },
+    {
+     "get": "growing pad",
+     "name": "growing pad",
+     "made": "foam or rockwool",
+     "size": [
+      124,
+      74,
+      8
+     ],
+     "grams": 15,
+     "at": [
+      151,
+      131,
+      43
+     ],
+     "held_by": "the tray",
+     "does": "Stays dry until the water comes, then feeds the roots",
+     "color": "#7a5b3a",
+     "into": [
+      "seed tray"
+     ]
+    },
+    {
+     "use": "wheat head",
+     "name": "head",
+     "at": [
+      161,
+      136,
+      51
+     ],
+     "held_by": "the mesh on top"
+    },
+    {
+     "use": "wheat head",
+     "name": "second head",
+     "at": [
+      161,
+      158,
+      51
+     ],
+     "held_by": "the mesh on top"
+    },
+    {
+     "use": "wheat head",
+     "name": "third head",
+     "at": [
+      161,
+      180,
+      51
+     ],
+     "held_by": "the mesh on top"
+    },
+    {
+     "get": "mesh",
+     "name": "mesh",
+     "made": "stainless mesh",
+     "size": [
+      124,
+      74,
+      1.5
+     ],
+     "grams": 30,
+     "at": [
+      151,
+      131,
+      64
+     ],
+     "held_by": "its own weight",
+     "does": "Presses the heads onto the pad so the roots find water",
+     "color": "#b9c3c9",
+     "clear": true
+    },
+    {
+     "get": "cold fins",
+     "name": "cold fins",
+     "made": "aluminium fins",
+     "size": [
+      14,
+      60,
+      50
+     ],
+     "grams": 60,
+     "at": [
+      281,
+      130,
+      42
+     ],
+     "held_by": "screws through the foam",
+     "does": "Take heat and damp out of the box air",
+     "color": "#a7c7dd",
+     "shape": "box"
+    },
+    {
+     "get": "cooler module",
+     "name": "cooler module",
+     "made": "TEC1-12706",
+     "size": [
+      4,
+      40,
+      40
+     ],
+     "grams": 25,
+     "at": [
+      305,
+      150,
+      47
+     ],
+     "held_by": "squeezed between the two sets of fins",
+     "does": "Moves heat from the inside fins to the outside fins when 12 volts runs through it",
+     "color": "#f2f2f2",
+     "into": [
+      "foam right wall"
+     ]
+    },
+    {
+     "get": "hot fins",
+     "name": "hot fins",
+     "made": "tower type, 0.15 to 0.25 degrees per watt",
+     "size": [
+      70,
+      110,
+      125
+     ],
+     "grams": 450,
+     "at": [
+      320,
+      115,
+      12
+     ],
+     "held_by": "screws, through to the cold fins",
+     "does": "Give the heat to the room. This is the part that decides if the box gets cold",
+     "color": "#8f9aa3"
+    },
+    {
+     "get": "hot fan",
+     "name": "hot fan",
+     "made": "120 mm fan",
+     "size": [
+      25,
+      120,
+      120
+     ],
+     "grams": 130,
+     "at": [
+      390,
+      110,
+      12
+     ],
+     "held_by": "clips on the hot fins",
+     "does": "Blows room air through the hot fins",
+     "color": "#34424c"
+    },
+    {
+     "get": "inner fan",
+     "name": "inner fan",
+     "made": "40 mm fan",
+     "size": [
+      10,
+      40,
+      40
+     ],
+     "grams": 10,
+     "at": [
+      137,
+      150,
+      52
+     ],
+     "held_by": "two screws in the foam",
+     "does": "Stirs the air so every head dries the same",
+     "color": "#34424c"
+    },
+    {
+     "get": "air in tube",
+     "name": "air in tube",
+     "made": "6 mm tube, 100 mm long",
+     "size": [
+      6,
+      100,
+      6
+     ],
+     "grams": 5,
+     "at": [
+      170,
+      20,
+      80
+     ],
+     "held_by": "a tight hole in the foam",
+     "does": "Lets a little room air in while drying. So long and thin that almost no damp gets in when the fan is off",
+     "color": "#7fb7a8",
+     "shape": "cylinder",
+     "axis": "y",
+     "into": [
+      "foam front wall"
+     ]
+    },
+    {
+     "get": "air out tube",
+     "name": "air out tube",
+     "made": "6 mm tube, 100 mm long",
+     "size": [
+      6,
+      100,
+      6
+     ],
+     "grams": 5,
+     "at": [
+      260,
+      20,
+      80
+     ],
+     "held_by": "a tight hole in the foam",
+     "does": "Carries the damp out. The box on the old list had no way out for it",
+     "color": "#7fb7a8",
+     "shape": "cylinder",
+     "axis": "y",
+     "into": [
+      "foam front wall"
+     ]
+    },
+    {
+     "get": "clear top",
+     "name": "clear top",
+     "made": "double clear plastic, 160 mm high",
+     "size": [
+      170,
+      100,
+      160
+     ],
+     "grams": 350,
+     "at": [
+      130,
+      120,
+      97
+     ],
+     "held_by": "sits in a groove, lifts off to load",
+     "does": "Lets light in and gives the shoots room",
+     "color": "#cfe8f2",
+     "clear": true,
+     "shape": "tray",
+     "open": "bottom",
+     "wall": 5
+    },
+    {
+     "get": "water bottle",
+     "name": "water bottle",
+     "made": "250 ml bottle",
+     "size": [
+      60,
+      60,
+      85
+     ],
+     "grams": 280,
+     "at": [
+      30,
+      215,
+      12
+     ],
+     "held_by": "a strap",
+     "does": "Holds the first water. It sits outside, so it can't freeze",
+     "color": "#5aa6d6",
+     "clear": true
+    },
+    {
+     "get": "pump",
+     "name": "pump",
+     "made": "12 volt peristaltic pump",
+     "size": [
+      50,
+      60,
+      60
+     ],
+     "grams": 200,
+     "at": [
+      35,
+      130,
+      12
+     ],
+     "held_by": "two screws",
+     "does": "Squeezes a soft tube, so water can't run through when it stops",
+     "color": "#4a5a66"
+    },
+    {
+     "get": "pump wheel",
+     "name": "pump wheel",
+     "made": "pump rotor",
+     "size": [
+      6,
+      40,
+      40
+     ],
+     "grams": 20,
+     "at": [
+      85,
+      140,
+      22
+     ],
+     "held_by": "the pump shaft",
+     "color": "#f0b429",
+     "shape": "cylinder",
+     "axis": "x"
+    },
+    {
+     "get": "control board",
+     "name": "control board",
+     "made": "ESP32 board in a small case",
+     "size": [
+      70,
+      50,
+      20
+     ],
+     "grams": 40,
+     "at": [
+      30,
+      55,
+      12
+     ],
+     "held_by": "two screws",
+     "does": "Reads the sensor, runs each step and waits for the water command",
+     "color": "#2f7d5b"
+    },
+    {
+     "get": "sensor",
+     "name": "sensor",
+     "made": "temperature and humidity sensor",
+     "size": [
+      12,
+      4,
+      12
+     ],
+     "grams": 2,
+     "at": [
+      195,
+      209,
+      75
+     ],
+     "held_by": "a dab of glue",
+     "does": "Tells the board if a step has gone wrong",
+     "color": "#2f7d5b"
+    },
+    {
+     "get": "power supply",
+     "name": "power supply",
+     "made": "12 volt, 100 watt, closed case",
+     "size": [
+      130,
+      98,
+      38
+     ],
+     "grams": 400,
+     "at": [
+      315,
+      1,
+      12
+     ],
+     "held_by": "two screws",
+     "does": "Turns wall power into 12 volts",
+     "color": "#5b6770"
+    },
+    {
+     "get": "cooler wire",
+     "name": "cooler wire",
+     "made": "wire or tube",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "grams": 2,
+     "shape": "line",
+     "from": [
+      385,
+      103,
+      45
+     ],
+     "to": [
+      372,
+      113,
+      60
+     ],
+     "thick": 3,
+     "color": "#d6402f",
+     "count": 0,
+     "held_by": "a clip"
+    },
+    {
+     "get": "water tube up",
+     "name": "water tube up",
+     "made": "wire or tube",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "grams": 2,
+     "shape": "line",
+     "from": [
+      60,
+      230,
+      90
+     ],
+     "to": [
+      60,
+      190,
+      65
+     ],
+     "thick": 3,
+     "color": "#5aa6d6",
+     "count": 0,
+     "held_by": "push fit"
+    },
+    {
+     "get": "water tube in",
+     "name": "water tube in",
+     "made": "wire or tube",
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "grams": 2,
+     "shape": "line",
+     "from": [
+      85,
+      175,
+      50
+     ],
+     "to": [
+      148,
+      170,
+      75
+     ],
+     "thick": 3,
+     "color": "#5aa6d6",
+     "count": 0,
+     "held_by": "push fit, through a tight hole in the foam"
+    }
+   ],
+   "moves": [
+    {
+     "name": "Lift the top and load",
+     "parts": [
+      "clear top"
+     ],
+     "slide": [
+      0,
+      0,
+      130
+     ],
+     "feel": "slow",
+     "back": true,
+     "pause": 1.5
+    },
+    {
+     "name": "Dry, 3 to 5 days",
+     "parts": [
+      "inner fan"
+     ],
+     "axis": "x",
+     "at": [
+      142,
+      170,
+      72
+     ],
+     "deg": 360,
+     "feel": "slow"
+    },
+    {
+     "name": "Chill, 4 days",
+     "parts": [
+      "hot fan"
+     ],
+     "axis": "x",
+     "at": [
+      402,
+      170,
+      72
+     ],
+     "deg": 360,
+     "feel": "slow"
+    },
+    {
+     "name": "Water, on command",
+     "parts": [
+      "pump wheel"
+     ],
+     "axis": "x",
+     "at": [
+      88,
+      160,
+      42
+     ],
+     "deg": 360,
+     "feel": "slow"
+    }
+   ],
+   "view": {
+    "turn": -32,
+    "tip": 24
+   }
+  }
+ ]
+}

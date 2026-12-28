@@ -1,8 +1,9 @@
 # Checkpoints
-AI safety gate not yet passed; human review required (DR-25). Newest first. To see the project exactly as it was at any line: git checkout <commit>.
+AI safety gate not yet passed; human review required (DR-25). Newest first. To see the project exactly as it was at any line: git checkout <commit>. The very latest commit appears here from the next release on.
 
 | Commit | Date | What it holds |
 |---|---|---|
+| cb1eb4b17 | 2026-12-28 | Checkpoint list instead of tags; backup wording corrected (E-471, OI-563, DR-192) |
 | a4040593d | 2026-12-28 | Release 2026-12-28-RevFR-E-472: E-471 recovery reruns and E-472 BioSim rebuild (OI-563, OI-564, DR-192); E-470 corrected |
 | 6525a4a68 | 2026-12-28 | Release 2026-12-28-RevFR-E-470: E-470 rerun check of past experiments (OI-282, OI-563, DR-191) |
 | c622c9705 | 2026-12-28 | DR-190: stranded Mars crew handed to the mission side; the food system offers the standing food module (OI-562) |
