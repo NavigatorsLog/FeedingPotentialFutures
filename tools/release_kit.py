@@ -1,0 +1,103 @@
+"""Release kit (rebuilt 2026-12-28 after the workspace reset; replaces the lost local site builder for routine releases).
+
+The full site builder (fpf.py and its local data folder) was lost with the workspace, so a routine release now edits the
+data files in site/assets/data directly and runs this kit, which updates every place a release touches:
+  release.json (release name, build time, catalog hash, latest experiment, counting rules, document list),
+  baseline.json counts, the counts on answers.html, index.html and glossary.html, the build line on audit.html,
+  and the file sizes on sitemap.html.
+Then it checks (the gate): every page and release.json agree on the release name; the counts match the data
+(tools/check_counts.py lists nothing beyond the accepted baseline); every listed document's hash matches; the glossary
+check passes. A new ID prefix still needs a glossary row added by hand (glossary.html), because glossary_page.py was
+part of the lost builder.
+
+Usage: python3 tools/release_kit.py [--check]   (--check changes nothing and only runs the gate)
+AI safety gate not yet passed; human review required (DR-25).
+"""
+import json, os, re, sys, hashlib, datetime, subprocess
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+S = os.path.join(ROOT, "site")
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import counting_rules as CR
+
+J = lambda p: json.load(open(os.path.join(S, p), encoding="utf-8"))
+def W(p, d): open(os.path.join(S, p), "w", encoding="utf-8").write(d)
+def R(p): return open(os.path.join(S, p), encoding="utf-8").read()
+def sha(p): return hashlib.sha256(open(os.path.join(S, p), "rb").read()).hexdigest()
+
+EX_NAMES = {"robots.txt", "sitemap.xml", "_headers", "_redirects", "release.json"}
+EX_EXT = {".css", ".js", ".woff", ".woff2", ".ttf", ".otf", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".ico"}
+
+def documents():
+    out = []
+    for root, _, fs in os.walk(S):
+        for f in fs:
+            p = os.path.relpath(os.path.join(root, f), S).replace(os.sep, "/")
+            if f in EX_NAMES or os.path.splitext(f)[1].lower() in EX_EXT or p.startswith("assets/fonts/"): continue
+            out.append(p)
+    return [dict(path=p, bytes=os.path.getsize(os.path.join(S, p)), sha256=sha(p)) for p in sorted(out)]
+
+def build():
+    rel = J("release.json"); cat = J("assets/data/catalog.json"); dec = J("assets/data/decisions.json")
+    exps = [r[0] for r in cat["Experiments"]["rows"]]; latest = exps[-1]; n = int(latest.split("-")[1])
+    assert [int(e.split("-")[1]) for e in exps] == list(range(1, n + 1)), "experiment numbers skipped or reused"
+    old = rel["release"]; day = datetime.date.today().isoformat()
+    new = f"{day}-Rev{rel['drawing_revision']}-{latest}"
+    if old.endswith("-" + latest): new = old            # adding only decisions keeps the same release name
+    counts = {c["count"]: c["value"] for c in CR.compute(S, rel)}
+    # pages
+    a = R("answers.html")
+    a = re.sub(r"search the full record: \d+ experiments, \d+ claims, \d+ decisions, \d+ open items and \d+ sources",
+               f"search the full record: {counts['experiments']} experiments, {counts['claims']} claims, "
+               f"{counts['decisions (decision records)']} decisions, {counts['open items']} open items and {counts['sources']} sources", a)
+    W("answers.html", a)
+    i = R("index.html")
+    i = re.sub(r'<div class="stat">\d+<small>numbered experiments', f'<div class="stat">{n}<small>numbered experiments', i)
+    i = re.sub(r"E-001 to E-\d+, no number skipped", f"E-001 to {latest}, no number skipped", i)
+    W("index.html", i)
+    g = R("glossary.html")
+    for name, v in counts.items():
+        if v is None: continue
+        g = re.sub(r"(<tr><td>" + re.escape(name) + r"</td><td>)\d+(</td>)", lambda m: f"{m.group(1)}{v}{m.group(2)}", g)
+    W("glossary.html", g)
+    au = R("audit.html"); W("audit.html", re.sub(r"Built from release [0-9A-Za-z-]+\.", f"Built from release {new}.", au))
+    b = J("assets/data/baseline.json"); b.update(experiments=n, decisions=len(dec), open_items=len(cat["OpenItems"]["rows"]))
+    if new != old: b["updated"] = day
+    W("assets/data/baseline.json", json.dumps(b, indent=1, ensure_ascii=False))
+    sm = R("sitemap.html")
+    def kb(m):
+        p = m.group(1); f = os.path.join(S, p)
+        return m.group(0) if not os.path.exists(f) else re.sub(r"\(\d+ KB\)", f"({max(1, round(os.path.getsize(f) / 1000))} KB)", m.group(0))
+    W("sitemap.html", re.sub(r'<a href="([^"]+)">[^<]*</a> <span class="mute">\(\d+ KB\)', kb, sm))
+    # release.json last, after every page is final
+    rel.update(release=new, latest_experiment=latest, experiment_records=n, catalog_sha256=sha("assets/data/catalog.json"),
+               experiment_counting_rule=f"one per catalog row, E-001 to {latest}; numbers skipped: none; corrected and withdrawn results stay in the count")
+    if new != old: rel["built_utc"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    rel["documents"] = documents()
+    rel["counting_rules"] = CR.compute(S, rel)
+    W("release.json", json.dumps(rel, indent=1, ensure_ascii=False))
+    return old, new
+
+def gate():
+    fails = []
+    rel = J("release.json"); name = rel["release"]
+    for p in ("audit.html", "ledger.html", "quality.html"):
+        if name not in R(p): fails.append(f"{p} does not show release {name}")
+    if rel["catalog_sha256"] != sha("assets/data/catalog.json"): fails.append("catalog hash differs from release.json")
+    for d in rel["documents"]:
+        if not os.path.exists(os.path.join(S, d["path"])) or sha(d["path"]) != d["sha256"]: fails.append(f"document changed or missing: {d['path']}")
+    if {d["path"] for d in rel["documents"]} != {d["path"] for d in documents()}: fails.append("document list differs from the files served")
+    cc = json.loads(subprocess.run([sys.executable, os.path.join(ROOT, "tools/check_counts.py"), S, "--json", "/tmp/_cc.json"], capture_output=True, text=True).stdout)
+    base = json.load(open(os.path.join(ROOT, "tools/release_kit_count_baseline.json")))
+    items = json.load(open("/tmp/_cc.json"))["items"]
+    new_items = [x for x in items if (x["page"], x["n"], x["noun"]) not in {tuple(b) for b in base}]
+    if new_items: fails.append(f"stated counts that differ from the data: {[(x['page'], x['n'], x['noun']) for x in new_items][:8]}")
+    gl = json.loads(subprocess.run([sys.executable, os.path.join(ROOT, "tools/check_gloss.py"), S], capture_output=True, text=True).stdout)
+    if gl["verdict"] != "PASS": fails.append(f"glossary: {gl['missing_prefixes']} {gl['missing_tokens']}")
+    return name, fails
+
+if __name__ == "__main__":
+    if "--check" not in sys.argv:
+        old, new = build(); print(f"release {old} -> {new}")
+    name, fails = gate()
+    print(json.dumps(dict(release=name, verdict="PASS" if not fails else "FAIL", failures=fails), indent=1))
+    sys.exit(1 if fails else 0)
