@@ -1,4 +1,6 @@
-# Static site: no build step. Netlify publishes the site/ folder on every push to main.
+# Static site: no build step. Netlify publishes the site/ folder on pushes to main that change it.
+# The ignore line skips commits that leave site/ unchanged, to save account credits (OI-566).
 [build]
   publish = "site"
   command = ""
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- site/ netlify.toml"
