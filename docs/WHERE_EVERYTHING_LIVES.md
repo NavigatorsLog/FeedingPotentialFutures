@@ -5,7 +5,7 @@ AI safety gate not yet passed; human review required (DR-25). Written 2026-12-28
 |---|---|---|
 | Website, catalog, decisions, question ledger, evidence from E-220 on | this repository | dated backup archive on the project's own drive |
 | Drawings and images | this repository | Zenodo archive (to E-312) and the project's own drive |
-| Experiments E-001 to E-219: scripts, inputs, results, reports | the project's own drive (not published yet) | dated backup archive, **on the same drive** |
+| Experiments E-001 to E-219: scripts, inputs, results, reports | the project's own drive (private, DR-193) | dated backup archive on the same drive, and a private copy on Google Drive |
 | Catalog spreadsheet and reports | Google Drive | this repository |
 
 ## Rebuild steps
@@ -18,6 +18,5 @@ AI safety gate not yet passed; human review required (DR-25). Written 2026-12-28
 - docs/CHECKPOINTS.md lists every release and its commit. To see one exactly as it was: git checkout <commit>.
 
 ## Known gaps
-- E-001 to E-219 have two copies, but both are on one drive. A copy somewhere else is still needed.
 - Four input files are lost: E-198, E-199, E-200, E-204. Six early scripts can't rerun without them. Their results and reports survive.
 - E-116 to E-206 survive mostly as reports and preregistrations, without scripts.
