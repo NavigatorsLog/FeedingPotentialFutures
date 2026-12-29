@@ -261,9 +261,9 @@ def cmd_review_tree(DEST):
             if hit: os.remove(f); dropped.append(os.path.relpath(f, DEST))
     for dp, dn, fn in os.walk(DEST):
         for n in fn:
-            if not n.endswith(".json") or "review_packets" in dp: continue
+            if not n.endswith((".json", ".jsonl")) or "review_packets" in dp: continue   # fix 12 (reviewer of P353, 2026-12-28): old answer batches saved as .jsonl
             f = os.path.join(dp, n); t = open(f, encoding="utf-8", errors="ignore").read()
-            if (len(set(QID.findall(t))) >= 5 and FLD.search(t)) or (_re.search(r"key", n, _re.I) and "/evidence/" in f.replace(os.sep, "/")): os.remove(f); dropped.append(os.path.relpath(f, DEST))   # fix 11 (reviewer of P237): released answer keys too
+            if (len(set(QID.findall(t))) >= (1 if n.endswith(".jsonl") else 5) and FLD.search(t)) or (_re.search(r"key", n, _re.I) and "/evidence/" in f.replace(os.sep, "/")): os.remove(f); dropped.append(os.path.relpath(f, DEST))   # fix 11 (reviewer of P237): released answer keys too
     print(json.dumps({"dropped_answer_like_files": sorted(dropped)}))
     print(json.dumps({"review_tree": DEST, "excluded": list(REVIEW_EXCLUDE)}))
 

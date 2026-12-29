@@ -1,0 +1,35 @@
+{
+ "note": "E-480: how the pressure hatches open, close, latch and seal (Christopher, 2026-12-28 17:15 and 17:16: 'if there isn't a solution, you work out the solution'). Written before the run. AI safety gate not yet passed; human review required (DR-25). [CL] marks Claude's choices.",
+ "pressure": {"cabin_kPa": 56.5, "cabin_high_kPa": 66.2, "relief_lift_kPa": 73.0, "src": "D-611, D-400 note 9 (case B 66.2 kPa; relief lift 73.0 kPa); 56.5 kPa from E-299"},
+ "leak": {"hole_mm": 100, "holes_mm": [10, 25, 100], "hole_Cd": 1.0, "valve_Cd": 0.6, "gap_Cd": 0.6, "valve_bore_m": 0.25, "old_valve_bore_m": 0.20, "src": "D-611 rows; valve bore D-400 note 10 (E-084, C-375); Cd of the hole 1.0 is the worse case used in E-475"},
+ "volumes_m3": {"room": 743, "room_free_low": 520, "segment": 78, "src": "D-400 vessel schedule; 30% taken by equipment (E-061 rule), as in E-475"},
+ "control": {"dP_kPa_at_0.20m": [2.3, 2.4], "dP_kPa_at_0.25m": 0.96, "tol": 0.05, "src": "C-375 (E-084)"},
+ "limits": {
+  "pull_N": 58, "push_N": 62, "grip_N": 49, "src": "NASA OCHMO-HB-004 Rev A, table 16 (NASA-STD-3001 Vol 2 Appendix E): unsuited, two-handed standing, criticality 1 (crew safety); read 2026-12-28 through a page reader",
+  "suited_pull_N": 29, "suited_push_N": 31, "suited_src": "same handbook, table 18, pressurized suit, criticality 1",
+  "earth_code_N": {"release": 67, "start": 133, "swing": 67}, "earth_src": "NFPA 101 (2006) section 7.2.1.4.5 as quoted by Construction Canada; read 2026-12-28",
+  "free_hand_N": 40, "free_hand_src": "[CL] most a crew member may have to push without holding a grip bar: the lightest crew member assumed (43 kg) times Moon gravity 1.62 m/s2 times shoe friction 0.6 is 42 N. The mass and the friction are assumptions, not measurements",
+  "op_time_s": 60, "time_src": "NASA-STD-3001 Vol 2 [V2 8024]: one person, either side, 60 s; [V2 8022] no tools; [V2 8023] two separate actions to unlatch"},
+ "openings_m": {"candidates": [[0.80, 1.90], [0.80, 2.032], [0.90, 2.032], [1.00, 1.90], [1.02, 1.90], [1.02, 2.032], [1.20, 2.032]], "decoy_too_tall": [1.02, 2.20], "src": "0.80 is the planning value (HOLD 162); 1.0 by 1.9 is the stand-in drawn in E-478; the rest [CL]"},
+ "must_pass": {
+  "clearance_m": 0.05,
+  "clearance_src": "E-139 rule: 50 mm of clearance in total width kept free",
+  "items": [
+   {"name": "crew member upright, building-code door height", "w": 0.55, "h": 2.032, "bare": true, "src": "IBC 1010.1.1 (2021) and NFPA 101: 2,032 mm high and at least 813 mm clear width; body width [CL]"},
+   {"name": "building-code escape width", "w": 0.813, "h": 1.0, "bare": true, "src": "IBC 1010.1.1 (2021)"},
+   {"name": "crew member with breathing set", "w": 0.65, "h": 1.90, "src": "[CL]"},
+   {"name": "stretcher carried by two", "w": 0.65, "h": 1.90, "length": 3.1, "src": "[CL] 2.1 m stretcher and a carrier at each end"},
+   {"name": "tray tote", "w": 0.56, "h": 1.0, "src": "E-139: 0.56 m across"},
+   {"name": "cart", "w": 0.60, "h": 1.0, "length": 0.9, "src": "E-116 [CL]"},
+   {"name": "repair crew in a pressurized suit", "w": 1.016, "h": 1.524, "bare": true, "src": "NASA hatch tests: 40 in wide by 60 in high (ICES-2025-294)"}]},
+ "corridor": {"liner_radius_m": 1.62, "floor_below_axis_m": 1.08, "floor_half_width_m": 1.20, "door_plane_m": 1.21, "min_way_past_m": 0.813, "land_m": 0.03, "sill_m": 0.03, "frame_top_m": 0.06, "lowest_overhead_m": 2.30,
+  "cabinets": [["MDP-01", 1.0, 3.35, -1.075, -0.105], ["ESB-01", 5.72, 7.34, -0.145, 1.075], ["ESB-02", 23.10, 24.72, -0.145, 1.075]],
+  "doors": {"C1": [4.35, -1], "G1": [4.35, 1], "G2": [13.05, -1], "G3": [13.05, 1], "G4": [21.75, -1]},
+  "src": "D-206 (floor 1.08 m below the axis, cabinet places); D-400 (bays); door plane, land, sill and frame [CL]"},
+ "lever": {"length_m": 0.50, "unlatch_deg": 60, "jack_deg": 100, "efficiency": 0.6, "peak_over_mean": 1.5, "strokes_mm": [0, 5, 10, 15, 20, 25, 30, 40], "src": "[CL] one lever on each face, joined through the door; 0.6 is a plain guess for hinged links and cams, to be measured"},
+ "bolts": {"latch_side": 5, "hinge_side": 5, "spring_N": 80, "throw_m": 0.025, "pin_mm": 25, "shear_allow_MPa": 100, "src": "[CL] sprung bolts on the latch side that trip out when the door seats; fixed hooks on the hinge side"},
+ "closer": {"torque_Nm": [3, 5, 8, 12, 16, 20, 25], "friction_Nm": 3, "tilt_deg": 1.0, "close_s_max": 10, "edge_speed_max_m_s": 0.30, "hold_s": 25, "src": "[CL] spring with an oil or air damper; nothing electric"},
+ "leaf": {"skin_mm": 3.0, "core_mm": 55, "edge_and_ribs_kg": 24, "mechanism_kg": 18, "window_kg": 5, "Al_density": 2700, "yield_MPa": 276, "safety_factor": 2.0, "src": "[CL] ribbed 6061-T6 leaf; hand estimate"},
+ "gravity": {"Moon": 1.62, "Mars": 3.71, "Earth twin": 9.81},
+ "steps_s": {"look at gauge and window": 4, "squeeze and swing lever": 4, "pull door open": 4, "walk through": 5, "door closes itself": 10, "extra in a leak: hold valve open until gauge drops": null, "extra in a leak: jack stage of the lever": 5, "src": "[CL] estimates, not timed; OI-251 is the timed trial"}
+}
