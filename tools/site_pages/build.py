@@ -655,7 +655,7 @@ def reports():
 
 def open_to_search(S):
     # 2026-12-03: whole site opened to search engines at Christopher's request; was Disallow and X-Robots-Tag noindex. Moved-page stubs keep noindex.
-    SITE = "https://feeding-potential-futures.netlify.app/"
+    SITE = "https://navigatorslog.github.io/FeedingPotentialFutures/"
     open(os.path.join(S, "robots.txt"), "w").write("User-agent: *\nAllow: /\nSitemap: " + SITE + "sitemap.xml\n")
     open(os.path.join(S, "_headers"), "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n")
     urls = []

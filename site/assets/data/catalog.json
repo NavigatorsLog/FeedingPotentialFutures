@@ -5610,6 +5610,83 @@
     "Says nothing about whether the models are right, only that the grids are fine enough. E-498, the BioSim runs, the crop plan and the hourly reserve sums are not in it. The first run stopped while writing its file (A1)",
     "1",
     "2026-12-29"
+   ],
+   [
+    "E-510",
+    "What do 75 mm of Mars aerogel and half the freeze water give, room by room, and how should the panels be laid out? (OI-534, OI-548)",
+    "prereg_E510.md; amendment A1; run_E510.py; post_E510.py; model_E507.py; FROZEN_E510.txt",
+    "Coldest room, half of every floor opening blocked: at least 11.51 h with soil and 6.12 h before it (R1); the same with a closed floor (R2); no state worse than today (R3). Pick between 91 thin and 46 deep panels",
+    "91 panels 50 mm deep: 14.7 h with soil and 9.1 h before it in the coldest room, 17.1 and 11.1 in the warmest; closed floor 12.0 and 7.8 h. Water 1,486 to 1,939 L a room; reserve water 5.43 t (was 4.06). Middle case 27 to 31 h against 31 to 33 h today",
+    "R1 and R2 PASS; R3 FAIL (middle case shorter, still over twice the need); adopted (DR-206)",
+    "The picking rule was badly worded and first gave the other layout; amendment A1 discloses the choice made knowing the results [CL]. Desk model; no test",
+    "1",
+    "2026-12-29"
+   ],
+   [
+    "E-511",
+    "How much heat may leak past the Mars insulation before a growth room fails, and is that likely? (HOLD 188)",
+    "prereg_E511.md; amendment A1; run_E511.py; heater_E511.py; FROZEN_E511.txt",
+    "Largest steady leak that still passes E-510's rules, set beside an itemised estimate; PASS only if the top of the estimate is under it",
+    "Limit 8.0 W/K a room with 75 mm; 0.5 with 50 mm. Estimate 3.0 to 11.4 (door neck, tunnels, seams, squeezed blanket, valves, pipes). Heater sized for the full leak: 7.61 kW a room, 1.29 t of gas, 1.93 to 2.24 t in composite tanks, 5.24 t in steel. Net change of the insulation decision 2.0 to 2.6 t lighter",
+    "NOT SHOWN: a budget on the sheets, to be measured at start-up",
+    "Usual figures for small vessels and valves, not this one; the estimate reaches past the limit",
+    "1",
+    "2026-12-29"
+   ],
+   [
+    "E-512",
+    "What are the inside liner, the soil bags and the ducts made of, and how heavy are they? (OI-602)",
+    "prereg_E512.md; amendment A1; run_E512.py; post_E512.py; check_drawings_E512.py; drawing_system_RevGB; FROZEN_E512.txt",
+    "Liner: thinnest pressed sheet under yield at a 685 N crew push where people pass and 165 N behind racks. Bags: lightest in cloth with ten times margin that a crane lifts and that fits. Ducts: sheet gauge from a building code",
+    "Liner aluminium 0.5 and 0.4 mm, above the floor only, 2.25 to 2.56 t. Bags 1.0 x 0.5 x 0.5 m, 375 kg, woven aramid, 5,804, 2.18 to 3.05 t. Ducts aluminium 0.64 mm, with pipes 1.72 to 2.68 t. Together 6.15 to 8.29 t against 7.20 to 19.29. Base 237.6 to 296.5 t on the Moon, 248.2 to 314.3 t on Mars. New sheets pass 10 of 10 lines, Rev GA 0 of 10",
+    "CHOSEN [CL] (DR-207); masses inside the old ranges",
+    "First rules picked a bag that does not fit the 0.85 m gap between Mars rooms (amendment A1). Whether a bag wall stands, sunlight on aramid and pipe lengths are open",
+    "1",
+    "2026-12-29"
+   ],
+   [
+    "E-513",
+    "Is the 3D walkthrough sound: no floating parts, no flicker, no robot passing through things? (Christopher, 2026-12-29)",
+    "prereg_E513.md; amendments A1 and A2; dump_model.py; sound.py; flicker.py; FROZEN_E513.txt; results of both versions",
+    "Measured on the triangles the page draws. F1 no loose lump over 5 cm; F2 no two faces of different colour in one place; F3 no robot point more than 5 mm inside anything over its whole round; F4 flicker ten times less. The released version must fail",
+    "Released: loose lumps 135, 133, 128, 127 in the growth rooms, 41 commons, 17 corridor, 5 outside; faces in one place 32, 33, 32, 32, 24, 1, 4; robot clashes 77, 61, 56, 63. New: none of any. Flickering patches from 0.26 and 0.69% of the picture to under 0.001%; single points 3 to 7 times fewer. Cause of the flicker: white lamp housings in the same plane as the dark rack tops",
+    "F1 to F3 PASS; F4 as written FAIL (thin edges still jump), patches gone",
+    "Christopher then saw that the hatch's air valve reads as a gauge: redrawn, and the gauge got a moving needle (A2). Design faults found: the valve's disc had no guard (OI-609); the lifting arm must telescope (D-410, D-414); the harvest cell does not fit the tray (OI-605). Shows that parts do not overlap, not that they work",
+    "1",
+    "2026-12-29"
+   ],
+   [
+    "E-514",
+    "Does BioSim's water-cut scenario switch off the crew's thirst, and what does a real supply cut do? (R-12)",
+    "prereg_E514.md; amendment A1; run_E514.py; read_E514.py; judge_A1_E514.py; pkg v0.6.6; test_pkg_E514.py; FROZEN_E514.txt",
+    "Arms: none, taps closed 7 days (the old scenario), supply cut 90 days, supply and crops' grey water cut 7 days; two runs each. The review is right if all 15 live through the closed taps. A1: right power value against the old one",
+    "Closed taps: first death after 36 and 42 h, all 15 dead within 7 days beside more than 8,000 L. Supply cut for 90 days: 15 of 15 alive, lowest store 1,414 and 6,399 L. Crops still drew 412 and 465 L of grey water. Right power (283.44 kW, not 267.78): no difference",
+    "Review's reading WRONG, scenario WRONG too: corrected in v0.6.6 and tested live; grey-water point RIGHT",
+    "One simulator; store sizes are its allowances, not the design's tanks. E-052 had found and fixed this in one notebook on 2026-11-23; the fix never reached the package",
+    "1",
+    "2026-12-29"
+   ],
+   [
+    "E-515",
+    "Does each grown food come in when the menu needs it, or does a good calorie total hide a shortage? (R-12)",
+    "prereg_E515.md; inputs_E515.json; run_E515.py; FROZEN_E515.txt",
+    "R1 14-sol harvest at least 99% of what the menu uses, crop by crop; R2 weekly picking, nothing fresh eaten past the low end of its storage life; R3 else the longest interval that passes; R4 the same with 5 and 10% lost. Decoy: lettuce every 28 sols",
+    "R1 all nine crops 99.5 to 100.5%. R2 kale passes weekly; lettuce and pepper need picking every 4 sols, mushroom every sol. R4 fails for every crop at 5%: the menu uses the whole harvest. Planted on arrival, 3 of 36 dishes can be cooked for 90 days, all 36 from day 132",
+    "R1 PASS; R2 FAIL for lettuce, pepper and mushroom, picking rule adopted [CL]; R4 FAIL",
+    "Storage lives are for Earth cold rooms, read by extract; the cold store at 1 to 4 degC is colder than pepper likes; a sol is taken as a day",
+    "1",
+    "2026-12-29"
+   ],
+   [
+    "E-516",
+    "Do the site's 20 headline claims, its counts and its older pages match the current drawings? (R-12)",
+    "prereg_E516.md; tools/check_claims.py; tools/claims_vs_drawings.json; before.json; FROZEN_E516.txt",
+    "Each drawn claim must find its own words on its sheet and list no settled hold; counts come from the installed package; runs at every release. Decoys: wrong number, settled hold, wrong count",
+    "14 of 20 claims stand or are not drawn. Six corrected: crop water 2,340 to 2,512 kg a day; walk out with a fire 11.7 and 23.7 min; cooling water saved 9.5 to 10.5 t a day; generator sized at 100 kW; 9 kg of CO2 on no sheet; 7.7 m is the metal shell. Data file said Rev FR, 53 sheets; now Rev GB, 57",
+    "FAIL before, PASS after; decoys 3 of 3 caught",
+    "Sheets were read before the wording was fixed (disclosed). Agreement with a drawing does not prove the drawing",
+    "1",
+    "2026-12-29"
    ]
   ]
  },
@@ -6893,7 +6970,7 @@
     "E-050",
     "lxml schema validation (control: BioSim default valid, broken copy invalid); mock-server contract",
     1.0,
-    "Not yet run on live BioSim (OI-06: build blocked by a permission check); pepper as TOMATO, kale as LETTUCE, mushroom surrogate only [CL]. ANNOTATED 2026-11-23 (E-051 run 1): schema-valid is not BioSim-accepted; v0.1.0's compact XML crashed BioSim's crew loader; fixed in v0.1.1 (indented XML)"
+    "~~Not yet run on live BioSim (OI-06: build blocked by a permission check)~~ Run live since E-051; now v0.6.6 (E-514); pepper as TOMATO, kale as LETTUCE, mushroom surrogate only [CL]. ANNOTATED 2026-11-23 (E-051 run 1): schema-valid is not BioSim-accepted; v0.1.0's compact XML crashed BioSim's crew loader; fixed in v0.1.1 (indented XML)"
    ],
    [
     "C-260",
@@ -8409,9 +8486,9 @@
    ],
    [
     "C-449",
-    "Sized room by room, the freeze-protection water is 14.46 t a base and holds every unpowered growth room above 5 degC for ~~117 to 122 h~~ ~~108 to 114 h~~ ~~106 to 111 h~~ 155 to 158 h on the Moon at 3x the lab blanket flux, with its soil on a deck and the floor openings of D-803 (E-507); on Mars it holds ~~7.5 to 7.8 h~~ ~~7.0 to 7.3 h on paper before the soil and about 12 h with it~~ 6.2 to 7.9 h before the soil and 12.9 to 15.2 h with it (E-507). Much of that is the shell's own metal (E-506)",
+    "Sized room by room, the freeze-protection water is 14.46 t on the Moon base (7.23 t on Mars since E-510) and holds every unpowered growth room above 5 degC for ~~117 to 122 h~~ ~~108 to 114 h~~ ~~106 to 111 h~~ 155 to 158 h on the Moon at 3x the lab blanket flux, with its soil on a deck and the floor openings of D-803 (E-507); on Mars it holds ~~7.5 to 7.8 h~~ ~~7.0 to 7.3 h on paper before the soil and about 12 h with it~~ ~~6.2 to 7.9 h before the soil and 12.9 to 15.2 h with it (E-507)~~ 9.1 to 11.1 h before the soil and 14.7 to 17.1 h with it, behind 75 mm of aerogel (E-510). Much of that is the shell's own metal (E-506)",
     "DERIVED",
-    "E-486; E-401; E-490; E-491; E-501; E-506; E-507",
+    "E-486; E-401; E-490; E-491; E-501; E-506; E-507; E-510",
     1.0,
     "Heat model of eight lumps; needs the blanket test (TP-33)"
    ],
@@ -8465,7 +8542,7 @@
    ],
    [
     "C-456",
-    "With its 0.5 m of soil on, an unpowered growth room on Mars behind 50 mm of aerogel stays above 5 degC for ~~about 12 h in the worst case and 24 h in the middle one, against 7.0 to 7.3 h before the soil~~ 12.9 h or more in the worst case and 31 h in the middle one, against 6.2 h before the soil, with the floor openings of D-803; with a closed floor it would be 9.4 and 5.3 h (E-506, E-507)",
+    "With its 0.5 m of soil on, an unpowered growth room on Mars behind 50 mm of aerogel (75 mm since DR-206: 14.7 h or more, C-465) stays above 5 degC for ~~about 12 h in the worst case and 24 h in the middle one, against 7.0 to 7.3 h before the soil~~ 12.9 h or more in the worst case and 31 h in the middle one, against 6.2 h before the soil, with the floor openings of D-803; with a closed floor it would be 9.4 and 5.3 h (E-506, E-507)",
     "DERIVED",
     "E-491; E-496; E-506; E-507",
     1.0,
@@ -8513,9 +8590,9 @@
    ],
    [
     "C-462",
-    "Equipment that had no mass line adds about 10 to 26 t; soil-bag cloth, the inside liner and ducts and pipes are most of it",
+    "Equipment that had no mass line adds about ~~10 to 26 t~~ 8 to 15 t (E-512); soil-bag cloth, the inside liner and ducts and pipes are most of it",
     "DERIVED",
-    "E-505",
+    "E-505; E-512",
     1.0,
     "Counts from the sheets; most unit masses are wide guesses"
    ],
@@ -8534,6 +8611,30 @@
     "E-506",
     1.0,
     "Rests on 8.6 t of shell a room (E-113) in good contact with the room"
+   ],
+   [
+    "C-465",
+    "With 75 mm of aerogel and half the freeze water, a Mars growth room with no power stays above 5 degC for 14.7 to 17.1 h under its soil and 9.1 to 11.1 h before it; it can lose 8 W/K around the insulation and still pass, where 50 mm could lose 0.5",
+    "DERIVED",
+    "E-510; E-511; D-802; D-803",
+    1.0,
+    "Desk model; the leak is estimated at 3.0 to 11.4 W/K, so it must be measured at start-up"
+   ],
+   [
+    "C-466",
+    "The 14-sol menu uses the whole planned harvest of all nine grown foods, to within half a percent, so what is lost after harvest must come from Earth food; the rule that Earth food is at most half still holds up to about 4.8% lost (E-213)",
+    "DERIVED",
+    "E-515; E-213",
+    1.0,
+    "Planned yields; no crop has been grown"
+   ],
+   [
+    "C-467",
+    "In BioSim the crew live through 90 days without make-up water on what is in store; closing the crew's own taps kills them in 36 to 42 h",
+    "DERIVED",
+    "E-514",
+    1.0,
+    "Two runs; the simulator's store sizes, not the design's"
    ]
   ]
  },
@@ -9371,7 +9472,7 @@
     "OI-138",
     "H25 residual (E-067 hazard reviewer): freeze protection for lines and tanks that works with no power at all (insulation and thermal mass with a proven hold time, or freeze-tolerant drain-down)",
     "Claude",
-    "Open; PARTLY 2026-11-24 (E-068, Rev R): passive 100 h hold not reachable on Mars (needs 0.6 to 0.9 m aerogel), borderline on Moon; self-acting freeze valves FPV-NS-Gn and FPV-CD-Gn with VB-CD-Gn drawn (SF-31); blinded reviewer: PARTLY; left: flooded pump casings, tank liner and fill, FPV port size, freeze-tolerant coolant, shell insulation (holds) | UPDATED 2026-11-29 (E-195): no coolant tested is burst-safe at the dead-module sinks (<s>published glycol burst protection stops at -51 degC</s> standard tables -51 degC, strongest maker claim below -73 degC, both short of the sinks); HOLD 51 now needs draining or warm-keeping by design. | UPDATED 2026-11-29 (E-196): HOLD 51 resolved: each half loop drains with no power through self-acting valves at 2 degC, pushed by a 2.6 L nitrogen bottle (12 min or less; gravity alone up to 158 min on Mars); new HOLD 147 drain completeness by test; IR-11. Still open: HOLD 147, flooded pump casings, tank liner and fill, FPV port size, shell insulation.; E-400 (2026-12-13): with the specified tray water (9.3 to 13.2 L/m2, not 50) the Moon passive hold also falls short (22 to 90 h) and Mars is 1.4 to 1.9 h with 50 mm aerogel; see OI-530"
+    "Open; PARTLY 2026-11-24 (E-068, Rev R): passive 100 h hold not reachable on Mars (needs 0.6 to 0.9 m aerogel), borderline on Moon; self-acting freeze valves FPV-NS-Gn and FPV-CD-Gn with VB-CD-Gn drawn (SF-31); blinded reviewer: PARTLY; left: flooded pump casings, tank liner and fill, FPV port size, freeze-tolerant coolant, shell insulation (holds) | UPDATED 2026-11-29 (E-195): no coolant tested is burst-safe at the dead-module sinks (<s>published glycol burst protection stops at -51 degC</s> standard tables -51 degC, strongest maker claim below -73 degC, both short of the sinks); HOLD 51 now needs draining or warm-keeping by design. | UPDATED 2026-11-29 (E-196): HOLD 51 resolved: each half loop drains with no power through self-acting valves at 2 degC, pushed by a 2.6 L nitrogen bottle (12 min or less; gravity alone up to 158 min on Mars); new HOLD 147 drain completeness by test; IR-11. Still open: HOLD 147, flooded pump casings, tank liner and fill, FPV port size, shell insulation.; E-400 (2026-12-13): with the specified tray water (9.3 to 13.2 L/m2, not 50) the Moon passive hold also falls short (22 to 90 h) and Mars is 1.4 to 1.9 h with 50 mm aerogel; see OI-530 | E-510 (2026-12-29): the Mars passive hold is now 9.1 h before the soil and 14.7 h with it"
    ],
    [
     "OI-139",
@@ -11657,7 +11758,7 @@
     "OI-519",
     "DUAL-SOURCE LOSS RESTORE TIME (E-380): if MDP-01 and BKP-HAB are lost together, the two ride-through batteries carry the growth modules' survival loads about 2.9 h (worst case), and a Mars module then holds 5 degC about 5.6 h more, so a source must return within about 8.5 h on Mars (about 108 h on the Moon). Define what fault could take out both sources, how fast either can be restored, and how long crops tolerate no nutrient flow",
     "Claude, Christopher",
-    "Open (E-380, 2026-12-10); PARTLY 2026-12-10 (E-381): the literature gives no crop except wheat a documented tolerance of 5.6 h or more without flow (7 of 8 UNKNOWN); a pump-stop test in the dark on the Earth twin is needed; TP-29 written 2026-12-11 (E-382): 6 h pump-stop test in the dark, pass rule frozen; not run; E-383 (2026-12-11): a minimum-survival shedding order (room heaters held off until 12 degC) roughly halves the Mars no-flow hours and runs the Moon pumps about 36 h; adoption is Christopher's call; DR-124 (2026-12-11) adopts the 12 degC minimum-survival order, drawn on D-210 Rev FC (E-384); crop tolerance still waits on TP-29; E-386 (2026-12-11): with the itemized loads battery mode runs the pumps about 4.5 h on Mars and the Moon, not 6.6 and 36 h; E-400 (2026-12-13): with the specified tray water the Mars module holds 5 degC about 1.4 to 1.9 h after the batteries, not 5.6 h (OI-530); E-401 (2026-12-13): with the thermal-mass water (DR-134) the Mars module holds 5 degC about 6.7 to 7.7 h after the batteries on the lumped model, but natural convection cannot pass the water's heat to the room fast enough on Mars, so the real figure is lower (OI-534) | E-507 (2026-12-29): still air now counted; after the batteries a Mars room holds 5 degC for 6.2 to 7.9 h before its soil and 12.9 to 15.2 h with it, and the Moon 140 h or more, with the floor openings of DR-204"
+    "Open (E-380, 2026-12-10); PARTLY 2026-12-10 (E-381): the literature gives no crop except wheat a documented tolerance of 5.6 h or more without flow (7 of 8 UNKNOWN); a pump-stop test in the dark on the Earth twin is needed; TP-29 written 2026-12-11 (E-382): 6 h pump-stop test in the dark, pass rule frozen; not run; E-383 (2026-12-11): a minimum-survival shedding order (room heaters held off until 12 degC) roughly halves the Mars no-flow hours and runs the Moon pumps about 36 h; adoption is Christopher's call; DR-124 (2026-12-11) adopts the 12 degC minimum-survival order, drawn on D-210 Rev FC (E-384); crop tolerance still waits on TP-29; E-386 (2026-12-11): with the itemized loads battery mode runs the pumps about 4.5 h on Mars and the Moon, not 6.6 and 36 h; E-400 (2026-12-13): with the specified tray water the Mars module holds 5 degC about 1.4 to 1.9 h after the batteries, not 5.6 h (OI-530); E-401 (2026-12-13): with the thermal-mass water (DR-134) the Mars module holds 5 degC about 6.7 to 7.7 h after the batteries on the lumped model, but natural convection cannot pass the water's heat to the room fast enough on Mars, so the real figure is lower (OI-534) | E-507 (2026-12-29): still air now counted; after the batteries a Mars room holds 5 degC for 6.2 to 7.9 h before its soil and 12.9 to 15.2 h with it, and the Moon 140 h or more, with the floor openings of DR-204 | E-510 (2026-12-29): with 75 mm on Mars, 9.1 to 11.1 h before the soil and 14.7 to 17.1 h with it"
    ],
    [
     "OI-520",
@@ -11747,7 +11848,7 @@
     "OI-534",
     "THERMAL-MASS WATER PLACEMENT AND INSULATION (E-401, HOLD 167): choose where TK-TM-Gn sits: P1 panels under the floor plate (simple; couples on the Moon only with the better blanket, 2.4 K) or P2 a jacket on the inner wall (couples on the Moon at either blanket, 0.8 K; adds vessel complexity). The Moon blanket target of 2x lab flux (holds 158 to 180 h and frees 6.4 t of usable reserve) needs a workmanship test. Mars aerogel: 50 mm now; 75 mm (about 4.6 to 5.0 t net per base, 10 to 11.5 h) and 100 mm (9.8 to 10.4 t net, 13.5 to 15.3 h) pass the fair test, but neither placement couples on Mars, so the heater stays the Mars answer",
     "Christopher (decision)",
-    "Open (2026-12-13), from E-401; E-415 (2026-12-17, DR-144): blanket workmanship test TP-33 written and frozen; placement (P1, P2, or P1 with P2 fallback) and Mars aerogel (50, 75, 100 mm) await Christopher's decision; DR-145 (2026-12-17): placement P1 under the floor with P2 wall jacket as fallback if TP-33 misses 2x; E-416 adds containment rules (OI-547); still open: Mars aerogel (50 mm unless decided otherwise) and the TP-33 result; DR-146 (2026-12-17): Mars aerogel kept at 50 mm for now, 75 mm to be revisited under OI-548; still open: the TP-33 result; E-429 (2026-12-18, DR-157): only TP-33 remains; no published calorimeter price; at 3x P1 does not couple and the Moon hold is 105 to 120 h, at 2x 158 to 180 h; options A test lab (outreach, needs permission), B build a comparative calorimeter (spending), C park TP-33 and quote blanket-dependent results both ways; DR-158 (2026-12-18): option C chosen: TP-33 parked; blanket-dependent results reported at both 2x and 3x (Moon hold 158 to 180 h vs 105 to 120 h; P1 couples vs does not, P2 needed; 6.4 t usable reserve vs none); stays open until TP-33 runs | E-504 (2026-12-29): panels now hang between the floor beams, 91 a room, 0.56 x 0.86 m and 100 mm deep instead of 40; put the depth back through the freeze sums | E-506, E-507 (2026-12-29, DR-204): done. The deep panels hold their water's heat but a closed floor keeps it from the plants; floor openings and a dull finish fix that. FOR CHRISTOPHER: 75 mm of Mars aerogel with half the freeze water holds longer (14.7 and 9.1 h) and weighs 2.5 to 4.1 t less than 50 mm with all of it (Claude recommends, CL); 60 mm with half the water also passes, 5.5 to 6.9 t lighter. Nothing changes until he decides"
+    "Open (2026-12-13), from E-401; E-415 (2026-12-17, DR-144): blanket workmanship test TP-33 written and frozen; placement (P1, P2, or P1 with P2 fallback) and Mars aerogel (50, 75, 100 mm) await Christopher's decision; DR-145 (2026-12-17): placement P1 under the floor with P2 wall jacket as fallback if TP-33 misses 2x; E-416 adds containment rules (OI-547); still open: Mars aerogel (50 mm unless decided otherwise) and the TP-33 result; DR-146 (2026-12-17): Mars aerogel kept at 50 mm for now, 75 mm to be revisited under OI-548; still open: the TP-33 result; E-429 (2026-12-18, DR-157): only TP-33 remains; no published calorimeter price; at 3x P1 does not couple and the Moon hold is 105 to 120 h, at 2x 158 to 180 h; options A test lab (outreach, needs permission), B build a comparative calorimeter (spending), C park TP-33 and quote blanket-dependent results both ways; DR-158 (2026-12-18): option C chosen: TP-33 parked; blanket-dependent results reported at both 2x and 3x (Moon hold 158 to 180 h vs 105 to 120 h; P1 couples vs does not, P2 needed; 6.4 t usable reserve vs none); stays open until TP-33 runs | E-504 (2026-12-29): panels now hang between the floor beams, 91 a room, 0.56 x 0.86 m and 100 mm deep instead of 40; put the depth back through the freeze sums | E-506, E-507 (2026-12-29, DR-204): done. The deep panels hold their water's heat but a closed floor keeps it from the plants; floor openings and a dull finish fix that. FOR CHRISTOPHER: 75 mm of Mars aerogel with half the freeze water holds longer (14.7 and 9.1 h) and weighs 2.5 to 4.1 t less than 50 mm with all of it (Claude recommends, CL); 60 mm with half the water also passes, 5.5 to 6.9 t lighter. Nothing changes until he decides | E-510, E-511 (2026-12-29, DR-206): Christopher chose 75 mm with half the freeze water for the Mars growth rooms. 14.7 h with soil and 9.1 h before it; 2.0 to 2.6 t lighter, less than the 2.5 to 4.1 t first shown. Only the Moon blanket test (TP-33) is left"
    ],
    [
     "OI-535",
@@ -11831,7 +11932,7 @@
     "OI-548",
     "MARS AEROGEL REVISIT (DR-146): the 50 mm unpowered hold (6.7 to 7.7 h) may be too short for safe repairs. The power-free heater (D-340) is designed for 100 h of repair time, so the passive hold matters when the heater itself is out (its own fault, refuelling or service) at the same time as room power. Rule fixed now: list those repair cases and estimate the longest credible repair time for each; move to 75 mm if the longest, plus a 2 h margin [CL], exceeds the coldest room's 50 mm hold (6.7 h), and to 100 mm only if it also exceeds the 75 mm hold (10.1 h); otherwise keep 50 mm. Report whichever way it lands",
     "Claude (repair-case list and estimates); Christopher (decision)",
-    "Open (2026-12-17), from DR-146; E-491 and E-496 (2026-12-29): with its soil on a room holds about 12 h in the worst case, over the 11.51 h of the high repair estimate; before its soil 7.0 to 7.3 h; E-417 (2026-12-17, DR-147): by the frozen rule 75 mm (longest repair, a gas tank swap outside, 5.12 h + 2 h = 7.12 h > 6.74 h); without the tank case 50 mm passes (6.12 h); options to Christopher: A 75 mm, B automatic A-to-B tank changeover with an inside gauge and keep 50 mm, C both; E-418 (2026-12-17, DR-148): automatic changeover adopted, 50 mm kept (spare +0.62 h central, -2.77 h high); C would give +4.00 h central and +0.61 h high for 4.6 to 5.0 t and 3.7 kW per room more cooling while lit; open: measure suited repair times on a heater mock-up; refill rule into the operating rules; cooling check if C is ever chosen; TP-34 (E-419, 2026-12-17, DR-149) written to time suited repairs on a heater mock-up and re-apply the rule; E-420 (2026-12-18, DR-150): refill rule on D-612; cooling check closed (loops sized with no shell credit, so 75 mm adds no design duty); TP-34 remains to settle 50 against 75 mm | E-506, E-507 (2026-12-29): with heat moving by itself the 50 mm hold is 9.4 h under the soil and 5.3 h before it as drawn, so by the frozen rule 50 mm would fail (6.12 h); with the floor openings of DR-204 it is 12.9 and 6.2 h and passes, by 0.1 h before the soil. 75 mm passes even with a closed floor (12.5 and 7.9 h)"
+    "Open (2026-12-17), from DR-146; E-491 and E-496 (2026-12-29): with its soil on a room holds about 12 h in the worst case, over the 11.51 h of the high repair estimate; before its soil 7.0 to 7.3 h; E-417 (2026-12-17, DR-147): by the frozen rule 75 mm (longest repair, a gas tank swap outside, 5.12 h + 2 h = 7.12 h > 6.74 h); without the tank case 50 mm passes (6.12 h); options to Christopher: A 75 mm, B automatic A-to-B tank changeover with an inside gauge and keep 50 mm, C both; E-418 (2026-12-17, DR-148): automatic changeover adopted, 50 mm kept (spare +0.62 h central, -2.77 h high); C would give +4.00 h central and +0.61 h high for 4.6 to 5.0 t and 3.7 kW per room more cooling while lit; open: measure suited repair times on a heater mock-up; refill rule into the operating rules; cooling check if C is ever chosen; TP-34 (E-419, 2026-12-17, DR-149) written to time suited repairs on a heater mock-up and re-apply the rule; E-420 (2026-12-18, DR-150): refill rule on D-612; cooling check closed (loops sized with no shell credit, so 75 mm adds no design duty); TP-34 remains to settle 50 against 75 mm | E-506, E-507 (2026-12-29): with heat moving by itself the 50 mm hold is 9.4 h under the soil and 5.3 h before it as drawn, so by the frozen rule 50 mm would fail (6.12 h); with the floor openings of DR-204 it is 12.9 and 6.2 h and passes, by 0.1 h before the soil. 75 mm passes even with a closed floor (12.5 and 7.9 h) | DECIDED 2026-12-29 (DR-206): 75 mm. TP-34 still times the repairs"
    ],
    [
     "OI-549",
@@ -11939,7 +12040,7 @@
     "OI-566",
     "LIVE SITE IS BEHIND THE REPOSITORY: Netlify has skipped every update since 2026-12-28 07:42 because the account's credits are used up. The live site still shows release E-468. Every push used one site update, so many small releases used them up",
     "Christopher",
-    "Open (2026-12-28): the repository, Sheet and Drive are current; the live site is not. ~~Needs either the account's credits to renew, more credits (costs money, Christopher's call), or a free host such as GitHub Pages (needs his go-ahead)~~ Christopher accepts the site running behind until the credits are back (DR-193). Claude now skips updates that don't change the site and groups releases. 2026-12-28 22:07: the live site now answers \"Site not found\" (404), not just an old version; Netlify lists the team as restricted since 21:30. Nothing is lost. Needs Christopher: credits, a plan, or a free host"
+    "Open (2026-12-28): the repository, Sheet and Drive are current; the live site is not. ~~Needs either the account's credits to renew, more credits (costs money, Christopher's call), or a free host such as GitHub Pages (needs his go-ahead)~~ Christopher accepts the site running behind until the credits are back (DR-193). Claude now skips updates that don't change the site and groups releases. 2026-12-28 22:07: the live site now answers \"Site not found\" (404), not just an old version; Netlify lists the team as restricted since 21:30. Nothing is lost. Needs Christopher: credits, a plan, or a free host. FIXED 2026-12-29 09:25 (DR-205): the site is on GitHub Pages at navigatorslog.github.io/FeedingPotentialFutures, rebuilt at every push that touches the site. The old Netlify address still answers \"not found\""
    ],
    [
     "OI-567",
@@ -12077,7 +12178,7 @@
     "OI-589",
     "SOIL BAGS (HOLD 178): bag cloth and its mass, whether walls 3.9 m high stand, what the load on top does to the insulation and shell, and the real digging and filling rate (RASSOR 2.7 t a day against IPEx 10 t in a lunar day)",
     "Claude",
-    "Open (2026-12-28), from E-484; E-499 to E-501 (2026-12-29, DR-202, D-802): the load on the shell is fine on beds 6 m wide, and on the Moon a deck keeps the soil off the blanket. Still open: bag cloth and its mass, whether a 3.9 m wall of bags stands, and the digging and filling rate | E-505 (2026-12-29): one-cubic-foot bags need 3.1 to 9.4 t of cloth for the base; quarter-cubic-metre bags 1.6 to 4.8 t"
+    "Open (2026-12-28), from E-484; E-499 to E-501 (2026-12-29, DR-202, D-802): the load on the shell is fine on beds 6 m wide, and on the Moon a deck keeps the soil off the blanket. Still open: bag cloth and its mass, whether a 3.9 m wall of bags stands, and the digging and filling rate | E-505 (2026-12-29): one-cubic-foot bags need 3.1 to 9.4 t of cloth for the base; quarter-cubic-metre bags 1.6 to 4.8 t | E-512 (2026-12-29): bags are 1.0 x 0.5 x 0.5 m, 375 kg, woven aramid 0.12 to 0.168 kg/m2, one course round the room. Still open: whether the wall stands with joints one bag deep, sunlight on aramid, and the digging and filling rate"
    ],
    [
     "OI-590",
@@ -12155,13 +12256,49 @@
     "OI-602",
     "THREE HEAVY CHOICES NOBODY HAS MADE (E-505): what the inside liner is made of and how thick (2.6 to 6.6 t), how big the soil bags are and of what cloth (3.1 to 9.4 t), and what metal the ducts and pipes are (1.4 to 3.3 t). Each needs a design choice with fire, dust and outgassing rules, then a firm mass",
     "Claude (options); Christopher (the liner, because of DR-45)",
-    "Open (2026-12-29), from E-505"
+    "~~Open (2026-12-29), from E-505~~ CLOSED 2026-12-29 (E-512, DR-207, Rev GB): liner, bags and ducts chosen, 6.15 to 8.29 t together; what is left on bags is under OI-589, pipe lengths come with the pipe drawings"
    ],
    [
     "OI-603",
     "FLOOR OPENINGS AND DULL FINISH (E-507, HOLD 187, D-803): how the slots and the grating behave with the fans on (D-310, D-311 air balance), smoke and mist through them, spills and litter falling in, cleaning and pest screens, carts and the harvest robot over the grating, which finish is allowed over food and in 34% oxygen, and how fast it wears. Then a small test: a warm box under a cold one, closed floor against openings, to check the sums",
     "Claude (design, test plan); Christopher (any test)",
     "Open (2026-12-29), from E-507"
+   ],
+   [
+    "OI-604",
+    "HEAT THAT LEAKS PAST THE MARS INSULATION (E-511, HOLD 188, D-802): a growth room may lose 8.0 W/K around doors, seams, valves and pipes; the estimate is 3.0 to 11.4. Design the door neck, tunnel and valve covers to the budget, then measure it at start-up (69 W/K in all for a warm room)",
+    "Claude (details); a builder (measurement)",
+    "Open (2026-12-29), from E-511"
+   ],
+   [
+    "OI-605",
+    "THE HARVEST CELL DOES NOT FIT THE TRAY (E-513, D-410, D-414): the tray lift is drawn 0.30 m deep for a tray 0.60 m long, the rack posts leave 0.503 m for a tray 0.55 m wide, and two 0.60 m trays do not fit in 1.18 m. The lifting arm must also telescope in four parts to clear the return duct at 2.80 m, and no air outlet may stand in its path. Settle one set of sizes for tray, rack, lift and arm, then redraw",
+    "Claude",
+    "Open (2026-12-29), from E-513"
+   ],
+   [
+    "OI-606",
+    "CHANGE ONE NUMBER, SEE WHAT MOVES (R-12): raise G4's light by 10% and list every sheet, table and model value that should move and does not; then the same for a water flow and for one coolant loop lost. Also from R-12: join air, coolant and CO2 of one room in one model, and check that people can reach and swap each part",
+    "Claude",
+    "Open (2026-12-29), from E-516; next in line. R-12 also asks whether the two nutrient pumps of a room are truly separate: they are on separate buses (E-067), shared suction, filter and controller come under OI-267. The power totals are now on the claims page with what each covers; losses and a list of real machines stay under OI-263 and OI-591"
+   ],
+   [
+    "OI-607",
+    "NO ALLOWANCE FOR FOOD LOST AFTER HARVEST (E-515): the menu uses every gram of the planned harvest. The crop plan keeps 4.8% in hand against the rule that Earth food is at most half (E-213), but no food is set aside to replace a loss. Set a loss figure with sources for each crop (trimming, spoilage, spilled grain, failed trays), then choose: grow more, cut the grown grams, or fill from Earth food; check how much of the reserve a normal year of losses would use",
+    "Claude (figures, options); Christopher (the choice, because of DR-06)",
+    "Open (2026-12-29), from E-515; feeds the food model's failure cases (OI-398)"
+   ],
+   [
+    "OI-608",
+    "A MENU FOR THE FIRST MONTHS IF NOTHING IS GROWING YET (E-515): if the 132-day head start fails, only 3 of 36 dishes can be cooked for 90 days. Write a bridge menu from Earth food and the early crops, and say what it weighs",
+    "Claude",
+    "Open (2026-12-29), from E-515"
+   ],
+   [
+    "OI-609",
+    "AIR VALVE BESIDE EACH HATCH NEEDS A GUARD, A BODY AND ITS OWN HANDLE ON THE SHEET (E-513 A2, D-404): D-404 gives only a 0.25 m bore. A disc that size turns through 0.12 m to each side, so it needs a pipe about 0.26 m long through the plate, a guard on both mouths so no hand or sleeve gets in, and a handle that shows open and shut. Also set the range of the pressure gauge (5 kPa each way is drawn) and check that the pipe, 0.115 to 0.145 m proud of the plate, is clear of people and carts",
+    "Claude (drawing); a mock-up with people (OI-580)",
+    "Open (2026-12-29), from E-513, after Christopher asked about the gauge"
    ]
   ]
  },
@@ -16055,6 +16192,76 @@
     "https://pressbooks-dev.oer.hawaii.edu/epet302/chapter/8-5",
     "E-507: anodised aluminium 0.77, polished 0.04 to 0.06",
     "SECONDARY, read by extract",
+    "2026-12-29"
+   ],
+   [
+    "SRC-390",
+    "Moon to Mars programme human factors loads (JSC 65829 Rev B), Table 4.1.3-1",
+    "NASA Johnson Space Center",
+    "",
+    "https://standards.nasa.gov",
+    "E-512: crew push of 685 N on open structure and 165 N behind closeouts",
+    "PRIMARY, read by extract; exact page link not kept",
+    "2026-12-29"
+   ],
+   [
+    "SRC-391",
+    "Lunar regolith bag structures, NASA/TM-2007-215073",
+    "NASA",
+    "2007",
+    "https://ntrs.nasa.gov",
+    "E-512: a one-piece regolith bag prototype in Kevlar and the cloths considered",
+    "PRIMARY, read by extract",
+    "2026-12-29"
+   ],
+   [
+    "SRC-392",
+    "Minnesota Rules 1346.0603, duct construction, Table 603.4",
+    "State of Minnesota",
+    "",
+    "https://www.revisor.mn.gov/rules/1346.0603/",
+    "E-512: aluminium duct sheet by size",
+    "PRIMARY (building rule), read by extract",
+    "2026-12-29"
+   ],
+   [
+    "SRC-393",
+    "Kevlar 49 fabric, style 120, product data",
+    "Aircraft Spruce",
+    "",
+    "https://www.aircraftspruce.com",
+    "E-512: 1.8 oz per square yard, 250 lb per inch",
+    "MAKER OR SELLER DATA, read by extract",
+    "2026-12-29"
+   ],
+   [
+    "SRC-394",
+    "Storage of fresh fruit and vegetables",
+    "Department of Primary Industries and Regional Development, Western Australia",
+    "",
+    "https://agric.wa.gov.au/fruit/storage-fresh-fruit-and-vegetables",
+    "E-515: storage lives of kale, lettuce, mushroom and sweet pepper",
+    "SECONDARY (extension table), read by extract",
+    "2026-12-29"
+   ],
+   [
+    "SRC-395",
+    "Postharvest handling and storage life of fresh vegetables, ID-56, Table 12",
+    "Purdue University, from USDA Agriculture Handbook 66",
+    "",
+    "https://webarchive.library.unt.edu/eot2008/20090116052026/http:/www.btny.purdue.edu/Pubs/ID/ID-56/postharvestHandling.pdf",
+    "E-515: ripe pepper 1 week, sweet potato 5 to 6 months",
+    "SECONDARY (extension table), read by extract",
+    "2026-12-29"
+   ],
+   [
+    "SRC-396",
+    "Storage of fresh produce",
+    "University of Georgia",
+    "",
+    "https://l-webserver-prod.fcs.uga.edu/docs/Storage_of_Fresh_Produce.pdf",
+    "E-515: lettuce and kale 2 to 3 weeks at 32 degF",
+    "SECONDARY (extension table), read by extract",
     "2026-12-29"
    ]
   ]

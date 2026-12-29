@@ -10,11 +10,13 @@ TOT = {
  "source": len(cat["Sources"]["rows"]), "requirement": len(cat["Requirements"]["rows"]), "data value": len(cat["DataValues"]["rows"]),
  "decision": len(J("assets/data/decisions.json")), "decision record": len(J("assets/data/decisions.json")),
  "question": len(qq), "answer": sum(1 for x in qq if x.get("a")), "drawing sheet": rel["drawing_sheets"], "sheet": rel["drawing_sheets"],
- "hold": rel["holds"]["numbered"], "document": len(rel.get("documents", [])),
+ "hold": rel["holds"]["numbered"], "engineering drawing": rel["drawing_sheets"], "engineering sheet": rel["drawing_sheets"], "engineering drawing sheet": rel["drawing_sheets"], "document": len(rel.get("documents", [])),
 }
-NOUN = r"(experiments?|claims?|open items?|sources?|requirements?|data values?|decision records?|decisions?|questions?|answers?|drawing sheets?|sheets?|holds?|documents?)"
+NOUN = r"(experiments?|claims?|open items?|sources?|requirements?|data values?|decision records?|decisions?|questions?|answers?|engineering drawing sheets?|engineering drawings?|engineering sheets?|drawing sheets?|sheets?|holds?|documents?)"
 def text(f):
     raw = open(f, encoding="utf-8").read()
+    # blind review P399 (2026-12-29): "All 29 engineering drawings" stood in a page description and on the site map, unseen
+    raw = re.sub(r'<meta name="description" content="([^"]*)">', r" \1 ", raw); raw = re.sub(r"\b(\d+)-sheet drawing package", r"\1 sheets, drawing package", raw)
     raw = re.sub(r"<style.*?</style>|<script.*?</script>|<s>.*?</s>|<del>.*?</del>", " ", raw, flags=re.S)
     return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", raw)).split())
 out = []

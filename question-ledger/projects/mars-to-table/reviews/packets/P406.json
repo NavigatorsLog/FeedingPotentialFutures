@@ -1,0 +1,141 @@
+{
+ "packet": "P406",
+ "release": "2026-12-29-RevGB-E-516",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-1597",
+   "question": "Are claims and evidence synchronized with the release?",
+   "context": [
+    "SECTION 20 — RELEASE, DECISION GATES, AND PROJECT GOVERNANCE"
+   ],
+   "answer": "No",
+   "basis": "~~Headline claims are synchronized by the claims check; other claims are not.~~ Since E-516 a check runs at every release for the 17 of the 20 headline claims that name something drawn: certain words must still be on the current sheets, or the release stops. It does not compare the claim's own words or numbers with the sheet. A blind reader found the gap: the site's data file (claims_dashboard.json) still gives the older wording for claims the page has corrected, such as 2,340 kg of water a day (PC-08), where the page and sheet D-300 say 2,512. The catalog's other claims have no such check. [Fix changed from OI-274 to OI-372 during E-314 stage 3 writing: OI-274 does not name this gap; the writer's flag was checked against the open item texts; chosen by Claude [CL].] [Re-answered for release 2026-12-29-RevGB-E-516, and narrowed after blind review P405: the No stands on the headline claims' own wording and on the other claims (OI-372); chosen by Claude [CL].]",
+   "evidence": [
+    "site/assets/data/claims_dashboard.json",
+    "E-516",
+    "tools/check_claims.py",
+    "D-300"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "CF"
+   ],
+   "fix": "OI-372",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "17 of the 20 headline claims have a check that certain words are still on the drawings; the other 3 (PC-03, PC-14, PC-15) name nothing that is drawn. No check compares a claim's own numbers with the sheet, the site's data file keeps older wording for corrected claims, and the catalog's other claims have no check. OI-372 is open."
+    },
+    "to_yes": "A check ties every public claim's maturity to its cited evidence at each release and fails when they differ.",
+    "next_step": {
+     "action": "Give the data file each headline claim's current wording, and make the check compare every number in it with the sheet it names; then extend to the rest of the catalog's Claims table (367 rows at this release) for OI-372 [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-372",
+      "why": "the open item for this gap"
+     },
+     {
+      "id": "OI-274",
+      "why": "release reconciliation (earlier pointer)"
+     },
+     {
+      "id": "E-212",
+      "why": "checker for the 20 headline claims"
+     },
+     {
+      "id": "site/assets/data/claims_dashboard.json",
+      "why": "dashboard of the 20"
+     },
+     {
+      "id": "Q-0069",
+      "why": "same gap: claims after design changes"
+     },
+     {
+      "id": "E-516",
+      "why": "checks words on the drawings for the 17 drawn ones"
+     }
+    ],
+    "recheck_when": "The checker covers more than the 20 headline claims, or OI-372 is closed."
+   },
+   "evidence_text": {
+    "site/assets/data/claims_dashboard.json": "File site/assets/data/claims_dashboard.json (first lines): { \"summary\": { \"n\": 20, \"date\": \"2026-12-29\", \"rev\": \"GB\", \"corrected\": 12, \"no_test\": 3, \"no_test_e212\": 9, \"partial\": 4, \"levels\": \"2 at level 1, 6 at level 2, 12 at level 3 (E-223; was 1 at level 1, 6 at level 2, 13 at level 3)\", \"checker\": \"E-212 v2 post hoc PASS (frozen v1 FAIL, disclosed); rerun after test procedures v6: PASS; after E-219 language fixes: see E-219 v3 claims check\", \"status\": \"AI safety gate not passed; human review required (DR-25)\", \"compared\": \"E-516: compared with the current drawings at every release (tools/check_claims.py)\" }, \"claims\": [ [ { \"page\": \"moon.html\", \"topic\": \"Air for the crops\", \"text\": \"No a [...]",
+    "E-516": "Experiments row: E-516 | Do the site's 20 headline claims, its counts and its older pages match the current drawings? (R-12) | prereg_E516.md; tools/check_claims.py; tools/claims_vs_drawings.json; before.json; FROZEN_E516.txt | Each drawn claim must find its own words on its sheet and list no settled hold; counts come from the installed package; runs at every release. Decoys: wrong number, settled hold, wrong count | 14 of 20 claims stand or are not drawn. Six corrected: crop water 2,340 to 2,512 kg a day; walk out with a fire 11.7 and 23.7 min; cooling water saved 9.5 to 10.5 t a day; generator sized at 100 kW; 9 kg of CO2 on no sheet; 7.7 m is the metal shell. Data file said Rev FR, 53 she [...]",
+    "tools/check_claims.py": "File tools/check_claims.py (first lines): \"\"\"E-516: headline claims, sheet counts and older pages against the installed drawings. Usage: python3 tools/check_claims.py [--decoy] Called by release_kit.py. AI safety gate not yet passed; human review required (DR-25).\"\"\" import json, os, re, sys ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = os.path.join(ROOT, \"question-ledger/projects/mars-to-table/evidence/drawings\"); S = os.path.join(ROOT, \"site\") def sheet(s): out = [] def w(x): if isinstance(x, dict): for k, v in x.items(): out.append(v) if k == \"text\" and isinstance(v, str) else w(v) elif isinstance(x, list): [w(i) for i in x] w(json.load(open(os.path.join(D, s + \" [...]",
+    "D-300": "Sheet D-300 Water, nutrient and condensate P&ID (typical growth module): D-100 / D-500 / D-501 / D-310 / D-500 / HOLD 34 / D-500 / D-100 / 322 / 316 / 6.4 / 86.7 / 246 / 241 / 4.9 / 88.6 / 888 / 870 / 17.8 / 90.6 / 1,056 / 1,034 / 21.1 / 89.5 / 2,512 / 2,461 / 50 / 355.3 / HOLD 36 / 2,512 / E-372 / 2,461 / E-372 / 80 to 130 / E-487 / 50 / E-372 / 13 / E-372 / 16 to 66 / E-487 / 154 / E-488 / 7.3 / E-372 / Water circulates inside each room (DR-71): plants transpire to air, HX-Gn condenses the vapour (D-310), and / P-CD-Gn returns the condensate through UV-CD-Gn to the room's own TK-NS-Gn (CD-Gn-02). W-SP-01 carries only the / make-up and galley water, the net draws on the habitat. / CTL-SP ke [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-372 | CLAIM AND FIX VERIFICATION RULES (E-311): Cap every public claim's maturity at its cited evidence (not only the 20 headline claims), recompute it when the evidence changes, and require every adopted fix to pass the same preregistered checks as the original design (E-198 bolted halves and E-218 included). | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+   "closest_open_items": {
+    "OI-443": "OI-443 WITHDRAWN CLAIM STATUS (E-341, after blind review P249): the claims dashboard has no withdrawn or superseded status; struck text is kept inline beside the current text. Give each claim a status (current, superseded, withdrawn), keep withdrawn claims out of current summaries and counts, and sh",
+    "OI-318": "OI-318 EVIDENCE INDEX CONTENT HASHES (after blind review P105): 379 evidence IDs (drawing sheets, holds, public claims, hazard groups, occupancy holds) carry the placeholder 'present' instead of a hash of their content, so a change to one never makes the answers citing it STALE; hash each from its s",
+    "OI-414": "OI-414 CLAIM DRAWING RECHECK (R-10): nine public claims cite sheets that changed in Rev EG and say 'Recheck needed' (D-611; D-310; D-301; D-610 and D-700; D-409; D-100 and D-310; D-510; D-100 and D-610, twice): check each claim against the Rev EG sheet and restate its drawing reference, old text str"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P406-001"
+  },
+  {
+   "qid": "Q-0472",
+   "question": "Are radiation, ultraviolet, vacuum, and dust exposure considered where applicable?",
+   "context": [
+    "SECTION 7 — MATERIALS, STRUCTURES AND MECHANICAL DESIGN"
+   ],
+   "answer": "No",
+   "basis": "Crew dose is assessed (E-013, E-014), radiation on power electronics has a written test (P4), and dust is addressed (E-137, TP-22); UV, vacuum and material degradation are not.",
+   "evidence": [
+    "E-013",
+    "E-137",
+    "TP-22"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-289",
+   "evidence_text": {
+    "E-013": "Experiments row: E-013 | Crew and crop radiation dose trade for shielded (S), unshielded (U) and hybrid (H) greenhouse volume on the Moon and Mars, with determinations for each option (both shown per Christopher) | inputs b184ea20b10fdd37...; prereg 9ef6cd1b3dad0a6e...; script 7b3b3590ef545c86... | R1 baseline surface dose context; R2 U added specialist dose <= 10% of career limit = acceptable; R3 fixed SPE condition; R4 crop dose per cycle <= 0.1 Gy = no acute effects; R5 ESM and dose by option; R6 determination table and lowest-ESM passing option | U adds 28.3 mSv (Moon) and 13.8 mSv (Mars) to a 45 h/week specialist; crops 0.03 to 0.07 Gy per cycle; ESM at 310.8 kW S 328/396, U 124/131, H  [...]",
+    "E-137": "Experiments row: E-137 | Moon at one-sixth gravity (structure, racks and every gravity-driven function) and the Moon dust lock (OI-224 remainder) | FROZEN_HASHES_E137.txt (prereg, inputs with search terms, script, builder); Rev BF package 48a15c4c...; disclosure: register items written into the frozen script by Claude, search confirms 9 of 10 in the drawings | R1 any function losing more than 10% on the Moon vs Mars gets a response or hold; R2 Mars structure stands if Moon static load is lower; R3 thermosiphon diameter factor; R4 dust lock routine purge 5 min to 0.3 mg/m3; control must reproduce Green 2022 67 min within 2 | Control 66.2 min (pass). 10 of 10 functions flagged (factors 0.44 or [...]",
+    "TP-22": "Test procedure (TP-V7): TP-22 Moon dust lock, TP-23 timed escape walk, TP-24 tasting panel, TP-25 potato toxin and lettuce nitrate lab method, TP-26 Moon low-light crops, TP-27 Earth standby generator, TP-28 Earth chamber outside-pressure proof. TP-20 found the headline claim's real margin: to keep Earth food at most half the menu (REQ-003) once EVA days are counted, the crops must reach 98.6% of the model's yield, a margin of about 1.4%, not the 2.5 points DR-06 set against the 3,020 kcal base. Still not written: the human-factors trial named on the Earth page (a study design, not a pass-fail test; OI-260 keeps it open). v5 adds batch 5 and completes the set: P2 power-free burner at Moon an [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-289 | STRUCTURES AND MATERIALS BEYOND CONCEPT (question ledger): load cases (static, dynamic, impact, vibration, fatigue), buckling, joints and welds, safety factors, stress concentrations, corrosion and compatibility, material properties over the temperature and oxygen range, inspection and replacement; with the human packet (OI-273) | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-137": "OI-137 Radiation upsets on controllers give no warning (D18): radiation-tolerant controllers or a hot standby (E-066 R6) Claude Open: held on D-310 (Rev Q hold); hardware choice pending",
+    "OI-307": "OI-307 DEGRADATION BASIS (question ledger review, 2026-12-01): set accelerated degradation assumptions per part class beyond E-066's pumps-and-fans case, with the source of each and how a test would check it Claude Open (question ledger review, 2026-12-01)",
+    "OI-269": "OI-269 EARTH TWIN REPRESENTATIVENESS AND COMMISSIONING (R-05 F28): matrix of what the twin can test directly, partly, only in another facility, or only by analysis (gravity, dust, radiation); staged plan: proposed, built, commissioned, test done, independently accepted Claude Open (R-05, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P406-002"
+  },
+  {
+   "qid": "Q-0315",
+   "question": "Documentation completeness: How much of the project is described and traceable?",
+   "context": [
+    "Tests still required: __________",
+    "Human specialist reviews required: __________",
+    "Suggested interpretation"
+   ],
+   "answer": "No",
+   "basis": "Much is described and traceable (experiments, decisions, claims, holds), but requirements traceability and the full value index are missing.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-304",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-304 | DECISION RECORDS AND GROW-VERSUS-SHIP (question ledger review, 2026-12-01): backfill rejected options and reasons for DR-01 to DR-27 and check each decision's description against its experiment; compare growing against shipping per resource (food, O2, water) in mass | Claude | Open (question ledger review, 2026-12-01)",
+   "closest_open_items": {
+    "OI-374": "OI-374 ASSUMPTION OWNERS AND FAILURE STUDY (E-311): Give every assumption an owner and mark which cannot be tested, then for the key assumptions study what happens if each fails: how much of each decision rests on untested claims, how much warning time remains after the evidence appears, and whether",
+    "OI-347": "OI-347 TEST PRIORITY AND FIRST RUNS (E-311): Rank the planned tests and measurements by how much each result could change the design and what it costs, look for cheaper experiments that give the same answer, write the point at which work moves from simulation to physical testing, and run the first t",
+    "OI-352": "OI-352 REQUIREMENTS CLASSIFICATION (E-311): Class every requirement as mandatory or preference and as safety-critical or performance, list objectives that conflict, add inspection, repair and replacement requirements, and write a rule that cost or mass savings may not weaken safety-critical or verif"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P406-003"
+  }
+ ]
+}

@@ -1,0 +1,464 @@
+{
+ "packet": "P404",
+ "release": "2026-12-29-RevGB-E-516",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-1717",
+   "question": "Does the public count match the repository count?",
+   "context": [
+    "2. Work package 69.1 — Release reconciliation"
+   ],
+   "answer": "No",
+   "basis": "Not shown. ~~At this release the counts the site states equal what their written rules give from the repository's data (release gate check C1, E-297), and the public site serves the repository's release ...~~ In the repository, the counts on the main pages now equal what their written rules give (tools/check_counts.py, tools/count_dispositions.json and tools/check_claims.py, all run by tools/release_kit.py). On the public site the last completed check was of release 2026-12-29-RevGA-E-509. It found the same release, build time and catalog on the site as in the repository, but it did not compare counts, and some were wrong: the home page and the drawings page said 53 sheets and the site map 29, when the set had 57 (E-516). This release has not been checked on the public site yet. Two more limits: the count check does not read the report pages (OI-430), and of the 161 releases from E-296 to E-509, 103 have a file showing they were checked after publishing. [Answer changed from Yes to No after blind reviews P397 to P403, whose readers found releases with no check, stale sheet counts and a missing label; earlier wording is in the answer's history; chosen by Claude [CL].]",
+   "evidence": [
+    "tools/check_counts.py",
+    "tools/count_dispositions.json",
+    "tools/check_claims.py",
+    "tools/release_kit.py",
+    "question-ledger/projects/mars-to-table/evidence/deploy_checks/2026-12-29-RevGA-E-509.md",
+    "E-516",
+    "OI-430"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-430",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "The counts are checked in the repository, not on the public site, and the check skips the report pages."
+    },
+    "to_yes": "After a release is published, the counts on the public pages, report pages included, are compared with the repository's counting rules and none differs.",
+    "next_step": {
+     "action": "Run the count check on the public pages after this release is published, and extend it to the report pages (OI-430) [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-430",
+      "why": "count check coverage"
+     }
+    ]
+   },
+   "evidence_text": {
+    "tools/check_counts.py": "File tools/check_counts.py (first lines): \"\"\"E-297 (OI-274 counting rule; ledger CQ-02, Q-1717). Computes each registry count from the data files and lists every stated count on top-level pages that differs. Rule: m2t_research/E297/prereg_E297.md. Usage: check_counts.py SITE [--json OUT]\"\"\" import re, glob, html, json, os, sys S = sys.argv[1] def J(p): return json.load(open(os.path.join(S, p), encoding=\"utf-8\")) cat = J(\"assets/data/catalog.json\"); q = J(\"assets/data/questions.json\"); qq = q[\"questions\"] if isinstance(q, dict) and \"questions\" in q else q rel = J(\"release.json\") TOT = { \"experiment\": len(cat[\"Experiments\"][\"rows\"]), \"claim\": len(cat[\"Claims\"][\"rows\"]), \"open item\": len(cat[\"O [...]",
+    "tools/count_dispositions.json": "File tools/count_dispositions.json (first lines): { \"note\": \"E-297: stated counts that are not the total, each true as a subset or part. The release gate fails on any stated count that differs from its counting rule and is not listed here. Key: page|number|noun.\", \"allowed\": { \"audit.html|0|question\": \"(a) none unplaced: 'Not yet placed: 0 questions'\", \"audit.html|45|experiment\": \"(a) subset: 45 experiments (E-056, E-087 to E-130) have no report page; checked 2026-12-05, still 45\", \"claims.html|10|claim\": \"(a) subset of the 20 public claims (PC-01 to PC-20) on claims.html\", \"claims.html|12|claim\": \"(a) subset of the 20 public claims: the 12 marked corrected in the table on that page; tools/c [...]",
+    "tools/check_claims.py": "File tools/check_claims.py (first lines): \"\"\"E-516: headline claims, sheet counts and older pages against the installed drawings. Usage: python3 tools/check_claims.py [--decoy] Called by release_kit.py. AI safety gate not yet passed; human review required (DR-25).\"\"\" import json, os, re, sys ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = os.path.join(ROOT, \"question-ledger/projects/mars-to-table/evidence/drawings\"); S = os.path.join(ROOT, \"site\") def sheet(s): out = [] def w(x): if isinstance(x, dict): for k, v in x.items(): out.append(v) if k == \"text\" and isinstance(v, str) else w(v) elif isinstance(x, list): [w(i) for i in x] w(json.load(open(os.path.join(D, s + \" [...]",
+    "tools/release_kit.py": "File tools/release_kit.py (first lines): \"\"\"Release kit (rebuilt 2026-12-28 after the workspace reset; replaces the lost local site builder for routine releases). The full site builder (fpf.py and its local data folder) was lost with the workspace, so a routine release now edits the data files in site/assets/data directly and runs this kit, which updates every place a release touches: release.json (release name, build time, catalog hash, latest experiment, counting rules, document list), baseline.json counts, the counts on answers.html, index.html and glossary.html, the build line on audit.html, and the file sizes on sitemap.html. Then it checks (the gate): every page and release.json agree  [...]",
+    "question-ledger/projects/mars-to-table/evidence/deploy_checks/2026-12-29-RevGA-E-509.md": "File question-ledger/projects/mars-to-table/evidence/deploy_checks/2026-12-29-RevGA-E-509.md (first lines): # Deploy check: 2026-12-29-RevGA-E-509 Checked at about 09:25 PT on 2026-12-29. **PASS on the new host.** - The site moved to GitHub Pages at navigatorslog.github.io/FeedingPotentialFutures (DR-205). The \"pages\" run passed for commit 617f847cd, which changes nothing under site/ after the release commit 06c0225d0. - 22 sampled pages and files answered, and the 3D walkthrough ran in a browser. The home page named this release's drawings, Rev GA. - release.json on the live site has the same release, build time (2026-12-29T16:15:31Z) and catalog hash (4fe169a0...) as the repository; fetche [...]",
+    "E-516": "Experiments row: E-516 | Do the site's 20 headline claims, its counts and its older pages match the current drawings? (R-12) | prereg_E516.md; tools/check_claims.py; tools/claims_vs_drawings.json; before.json; FROZEN_E516.txt | Each drawn claim must find its own words on its sheet and list no settled hold; counts come from the installed package; runs at every release. Decoys: wrong number, settled hold, wrong count | 14 of 20 claims stand or are not drawn. Six corrected: crop water 2,340 to 2,512 kg a day; walk out with a fire 11.7 and 23.7 min; cooling water saved 9.5 to 10.5 t a day; generator sized at 100 kW; 9 kg of CO2 on no sheet; 7.7 m is the metal shell. Data file said Rev FR, 53 she [...]",
+    "OI-430": "OpenItems row: OI-430 | COUNT CHECK COVERAGE (blind review P233, CQ-02): the count check (tools/check_counts.py) reads only the top-level pages, not the 281 report pages, and subset counts (the 45 and 89 experiments) are checked by hand; extend the check to every served page and generate subset counts from a written rule, so every public count is checked | Claude | Open (2026-12-08), from blind review P233"
+   },
+   "named_fix_text": "OpenItems row: OI-430 | COUNT CHECK COVERAGE (blind review P233, CQ-02): the count check (tools/check_counts.py) reads only the top-level pages, not the 281 report pages, and subset counts (the 45 and 89 experiments) are checked by hand; extend the check to every served page and generate subset counts from a written rule, so every public count is checked | Claude | Open (2026-12-08), from blind review P233",
+   "closest_open_items": {
+    "OI-566": "OI-566 LIVE SITE IS BEHIND THE REPOSITORY: Netlify has skipped every update since 2026-12-28 07:42 because the account's credits are used up. The live site still shows release E-468. Every push used one site update, so many small releases used them up Christopher Open (2026-12-28): the repository, S",
+    "OI-346": "OI-346 ALTERNATIVE TOOLS (E-310, blind review P165): for each critical workflow (drawing build and checker, crop and food models, BioSim runs, ledger tools, site build), name a backup tool or method and how results would be cross-checked if the main one fails or is lost Claude Open (2026-12-06)",
+    "OI-271": "OI-271 CHECKER FAULT INJECTION (R-05 F30, F43): attack our release gate, drawing checker, claims check, hold checker and language checker with missing files, bad hashes, right hash on the wrong file, stale manifest, duplicate run as replicate, omitted value, failed-then-passed retest, unauthorized s"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P404-001"
+  },
+  {
+   "qid": "Q-1682",
+   "question": "Can historical versions be retrieved?",
+   "context": [
+    "10. AUTOMATED ENGINEERING REPORTS",
+    "11. ACCEPTANCE TESTS FOR THE AUDIT SYSTEM ITSELF",
+    "A. Data integrity"
+   ],
+   "answer": "Yes",
+   "basis": "~~Every answer version is kept in its per-question history file and in git.~~ The version of each answer published with a release is kept, in the answer's history file and in git, and superseded catalog text stays on the page struck through. Limit: an answer rewritten more than once before a release keeps only its last wording (question-ledger/tools/answer.py replaces the entry for the same release), so drafts between releases cannot be retrieved. [Basis narrowed after blind review P403: a reader found that 'every version' was too strong; the Yes stands for published versions; chosen by Claude [CL].]",
+   "evidence": [
+    "question-ledger/tools/answer.py",
+    "docs/CHECKPOINTS.md"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "question-ledger/tools/answer.py": "File question-ledger/tools/answer.py (first lines): \"\"\"Record answers. Input: a JSONL batch, one answer per line: {\"qid\",\"answer\",\"basis\",\"evidence\":[...],\"facts\":[...],\"maturity\",\"codes\":[...],\"stage\",\"fix\",\"reopen_if\"} The tool stamps release, date, answerer, and the hash of every cited evidence item and fact, so a later change to that evidence marks the answer STALE. Earlier answers are kept in history. Usage: python3 tools/answer.py projects/mars-to-table batch.jsonl [--answered-by NAME]\"\"\" import json, sys, os, re, datetime, importlib.util P, B = sys.argv[1], sys.argv[2] who = sys.argv[sys.argv.index(\"--answered-by\") + 1] if \"--answered-by\" in sys.argv else \"Claude (answering)\" sys.argv [...]",
+    "docs/CHECKPOINTS.md": "File docs/CHECKPOINTS.md (first lines): # Checkpoints AI safety gate not yet passed; human review required (DR-25). Newest first. To see the project exactly as it was at any line: git checkout <commit>. The very latest commit appears here from the next release on. | Commit | Date | What it holds | |---|---|---| | b1a7244e0 | 2026-12-29 | Release 2026-12-29-RevFZ-E-505: what holds the floor up, and the last things nobody had weighed | | 0d24e26dd | 2026-12-29 | Release 2026-12-29-RevFY-E-501: what half a metre of soil does to a room | | d9d6736b2 | 2026-12-29 | Release 2026-12-29-RevFX-E-490: what the base really weighs, and the last sizes from the drawing review | | c2449ed68 | 2026-12-29 |  [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-391": "OI-391 LEDGER ANSWER FIELDS AND REVIEWER ERROR (E-311): Have each No record what evidence would make it Yes, each answer record the operating range its evidence covers, keep answering prompts and methods systematically, and evaluate automated reviewers for systematic error by topic. Claude Open (202",
+    "OI-320": "OI-320 DECOY DESIGN AND REVIEWER BLINDNESS (E-246 night 0): (1) in every packet P001 to P110 the planted wrong answer sat beside the real answer to the same question, so the 454 of 455 catch record probably flatters the reviewers; fixed from E-246 on; still to do: carry the caveat wherever the old r",
+    "OI-428": "OI-428 REVIEW COPY SHOWED LEDGER ANSWERS (found by blind reviewer P226): from E-253 (2026-12-03) the audit page printed every ledger answer word, and about 894 entries in full with basis and fix, and the review copy kept it, so a reviewer could look up a published answer instead of reading the recor"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P404-002"
+  },
+  {
+   "qid": "CQ-02",
+   "question": "Is every public count generated from the catalog and backed by a written counting rule?",
+   "context": [
+    "R-05 core questions",
+    "A. Which design are we talking about?"
+   ],
+   "answer": "No",
+   "basis": "Public counts are generated from the catalog and data files, and since E-297 every counted thing (experiments, claims, open items, sources, requirements, data values, decisions, questions, answers, drawing sheets, holds, documents) has a written rule, carried in release.json (counting_rules) and on the glossary page (How counts are made). The release gate fails if a page states one of these counts and it differs from its rule, ~~apart from stated counts listed in tools/count_dispositions.json, each a part or dated history with its reason.~~ apart from stated counts listed in tools/count_dispositions.json, each with its reason: a part (subsets such as the 45 and 89 experiments, checked by hand), dated history, or a different counted thing that has its own written rule (93 drawing questions, rule 'drawing questions', added 2026-12-08), listed because the check matches on the counted word alone. Limit: the check finds counts written as a number before the counted word; design figures (crew of 15, 500 sols, 36 dishes) are design choices, not counts. [Changed from No after E-297; re-recorded after the dispositions list gained one dated-history entry.] [Re-recorded 2026-12-08: count_dispositions.json now also lists the subset count '89 experiments' from E-220 to E-322 that keep scripts in the repository (OI-419), and the glossary adds the XO prefix (E-324); the answer is unchanged; chosen by Claude [CL].] [Re-recorded 2026-12-08 for release E-330: count_dispositions.json now lists the drawing question bank's '93 questions' on the drawings page, DQ and E-330 pages as a separate count, not the ledger (DR-103), and the glossary adds the DQ and GB prefixes; the answer is unchanged; chosen by Claude [CL].] [Re-recorded 2026-12-08 for release E-331: count_dispositions.json also lists the drawing bank's '93 questions' on the audit, ledger and quality pages, where CQ-02's own basis now shows it; the answer is unchanged; chosen by Claude [CL].] [Basis corrected after blind review P232 (one reviewer: the drawing bank's 93 had no counting rule and is neither a part nor history; the subsets are hand-checked, not generated): the drawing questions now have a written rule in counting_rules (release.json, glossary), and the basis says which exceptions are hand-checked; the answer is unchanged; chosen by Claude [CL].] [Answer changed from Yes to No after blind review P233 (one reviewer, checked against tools/check_counts.py): the check reads only the top-level pages, not the 281 report pages, and the subset counts are checked by hand, so the record shows counts on the main pages generated and checked against written rules, not every public count; the two report-page entries for the drawing bank were removed from the dispositions because the check never reads those pages; OI-430 asks for full coverage; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevGB-E-516: the count check now also reads page descriptions and the words 'engineering drawings', after a blind reader of P399 found '29 engineering drawings' on the site map while the set has 57. It still reads only the top-level pages. The No stands on OI-430; checked against the record; chosen by Claude [CL].] [Added after blind review P401 (one reader): until this release the release check used a second list of accepted counts that gave no reasons, and one count, 12 claims, was on it and not on the reasoned list. The second list is gone, the check uses tools/count_dispositions.json alone, and that count, now 12 on the page, in its table and in its data file, is compared at every release (one label was missing from the table, found by a reader of P403); the No stands on OI-430; chosen by Claude [CL].]",
+   "evidence": [
+    "E-297",
+    "site/release.json",
+    "tools/counting_rules.py",
+    "tools/check_counts.py",
+    "tools/count_dispositions.json",
+    "site/glossary.html",
+    "DR-103",
+    "OI-430"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-430",
+   "evidence_text": {
+    "E-297": "Experiments row: E-297 | Counting rule (OI-274 part; ledger CQ-02, Q-1717): does every count the site states rest on a written rule, and does each equal what its rule gives? | prereg_E297.md 5363bfd5; check_counts.py c2d79f96 | Yes if rules are written (release.json, glossary), the control (296 changed to 290 experiments in a copy) is listed, and after fixes every listed count is a true subset/part or dated history | 12 rules written; control listed; 11 stated counts differ from totals: 10 true subsets or parts, 1 stale (ledger Q-2721 said 245 experiments; re-recorded without a fixed number); gate now fails on any unlisted mismatch (beyond the prereg) | PASS | Pattern-based (number before a  [...]",
+    "site/release.json": "File site/release.json (first lines): { \"project\": \"Feeding Potential Futures (Mars to Table), Navigator's Log R&D\", \"release\": \"2026-12-29-RevGB-E-516\", \"built_utc\": \"2026-12-29T19:33:06Z\", \"drawing_revision\": \"GB\", \"drawing_sheets\": 57, \"package_pdf\": \"Mars_to_Table_Drawing_Package_Inc2_RevGB.pdf\", \"package_sha256\": \"7283474eabd128d15a7d034449ce6e3b4fad1ffd0b1a5f5de4b4b5254303612a\", \"catalog_sha256\": \"ab598808bfe9181f52f8b2d07239dfb5d27d2aae9eb5a8b079149aababd32993\", \"latest_experiment\": \"E-516\", \"experiment_records\": 516, \"experiment_counting_rule\": \"one per catalog row, E-001 to E-516; numbers skipped: none; corrected and withdrawn results stay in the count\", \"holds\": { \"numbered\": 188,  [...]",
+    "tools/counting_rules.py": "File tools/counting_rules.py (first lines): \"\"\"E-297 (OI-274; CQ-02): the written counting rule for every public count. Used by the release gate (release.json counting_rules) and the glossary page. tools/check_counts.py recomputes the same counts independently and checks the pages.\"\"\" import json, os RULES = [ (\"experiments\", \"rows in the catalog Experiments table, E-001 to the latest; none skipped; corrected and withdrawn results stay in the count\", lambda d: len(d[\"cat\"][\"Experiments\"][\"rows\"])), (\"claims\", \"rows in the catalog Claims table, struck claims included (the 20 public claims on claims.html are a separate set, PC-01 to PC-20)\", lambda d: len(d[\"cat\"][\"Claims\"][\"rows\"])), (\"open i [...]",
+    "tools/check_counts.py": "File tools/check_counts.py (first lines): \"\"\"E-297 (OI-274 counting rule; ledger CQ-02, Q-1717). Computes each registry count from the data files and lists every stated count on top-level pages that differs. Rule: m2t_research/E297/prereg_E297.md. Usage: check_counts.py SITE [--json OUT]\"\"\" import re, glob, html, json, os, sys S = sys.argv[1] def J(p): return json.load(open(os.path.join(S, p), encoding=\"utf-8\")) cat = J(\"assets/data/catalog.json\"); q = J(\"assets/data/questions.json\"); qq = q[\"questions\"] if isinstance(q, dict) and \"questions\" in q else q rel = J(\"release.json\") TOT = { \"experiment\": len(cat[\"Experiments\"][\"rows\"]), \"claim\": len(cat[\"Claims\"][\"rows\"]), \"open item\": len(cat[\"O [...]",
+    "tools/count_dispositions.json": "File tools/count_dispositions.json (first lines): { \"note\": \"E-297: stated counts that are not the total, each true as a subset or part. The release gate fails on any stated count that differs from its counting rule and is not listed here. Key: page|number|noun.\", \"allowed\": { \"audit.html|0|question\": \"(a) none unplaced: 'Not yet placed: 0 questions'\", \"audit.html|45|experiment\": \"(a) subset: 45 experiments (E-056, E-087 to E-130) have no report page; checked 2026-12-05, still 45\", \"claims.html|10|claim\": \"(a) subset of the 20 public claims (PC-01 to PC-20) on claims.html\", \"claims.html|12|claim\": \"(a) subset of the 20 public claims: the 12 marked corrected in the table on that page; tools/c [...]",
+    "site/glossary.html": "File site/glossary.html (first lines): <!DOCTYPE html> <html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"> <meta name=\"robots\" content=\"index,follow\"> <title>Glossary · Feeding Potential Futures</title> <meta name=\"description\" content=\"Every record prefix and abbreviation on the Feeding Potential Futures site, with where each comes from.\"> <meta name=\"theme-color\" content=\"#05070c\"> <link rel=\"icon\" href=\"data:image/svg+xml,<svg viewBox='0 0 32 32' aria-hidden='true'><polygon points='16,2 28,9 28,23 16,30 4,23 4,9' fill='none' stroke='%23c9d1da' stroke-width='1.6'/><path d='M16,2 V30 M4,9 L28,23 M28,9 L4,23' stroke='%23c9d1da' stro [...]",
+    "DR-103": "Decision: AI safety gate not yet passed; human review required (DR-25). Decided by Christopher Blake Head on 2026-12-08: \"We need to have a long list of general drawing questions that all drawings require as they are being drawn or before and after. That would help schematics, blueprints, diagrams, 3d walkthroughs and the ai generated concept images as well. It also helps us uncover values we need to know anyways so even if we have to use a place holder - that place holder is meaningful.\" Working rules taken from it by Claude [CL]: one bank of drawing questions (DQ) asked before, during and after every drawing, with modules for P&IDs, plans and sections, one-lines, 3D scenes and concept imag [...]",
+    "OI-430": "OpenItems row: OI-430 | COUNT CHECK COVERAGE (blind review P233, CQ-02): the count check (tools/check_counts.py) reads only the top-level pages, not the 281 report pages, and subset counts (the 45 and 89 experiments) are checked by hand; extend the check to every served page and generate subset counts from a written rule, so every public count is checked | Claude | Open (2026-12-08), from blind review P233"
+   },
+   "named_fix_text": "OpenItems row: OI-430 | COUNT CHECK COVERAGE (blind review P233, CQ-02): the count check (tools/check_counts.py) reads only the top-level pages, not the 281 report pages, and subset counts (the 45 and 89 experiments) are checked by hand; extend the check to every served page and generate subset counts from a written rule, so every public count is checked | Claude | Open (2026-12-08), from blind review P233",
+   "closest_open_items": {
+    "OI-298": "OI-298 QUESTION LEDGER PROCESS (question ledger review, 2026-12-01): a test-run record schema with raw-data hashes, the procedure hash, article and configuration IDs, expected data files, exclusions with reasons, and duplicate and reuse detection; an authorization record for human reviewers with sco",
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla",
+    "OI-442": "OI-442 UNITS, CONDITIONS AND CONTEXT SWEEP (E-341): check every number and table on the published pages for its unit, the operating condition or boundary it holds for, and the crop plan or revision it belongs to. The power totals now have these (E-340); no sweep has checked the rest Claude Open (202"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P404-003"
+  },
+  {
+   "qid": "CQ-04",
+   "question": "Is the mission stated the same way everywhere: ~~500 days on the Moon,~~ ~~500 sols (513.75 days) on the Moon and on Mars (DR-28; question text corrected after E-223 [CL])~~ 500 sols (513.75 days) on Mars and the same 513.75 days on the Moon (DR-90; question text corrected by E-225 [CL])?",
+   "context": [
+    "R-05 core questions",
+    "A. Which design are we talking about?"
+   ],
+   "answer": "No",
+   "basis": "Not everywhere yet: E-226 found DR-28, DR-29, OI-297, C-172 and C-146 still giving the Moon in sols after E-225 and corrected them; no check covers every record, only pages, claims data and the records E-225 and E-226 named.",
+   "evidence": [
+    "DR-90",
+    "E-226"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "CF"
+   ],
+   "fix": "OI-606",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "No check covers every record, only the pages, claims data and the records E-225 and E-226 named; E-226 had to correct five more records after E-225."
+    },
+    "to_yes": "One check reads every record in the catalog and decisions list and finds no Moon stay given in sols and no Mars stay in plain days.",
+    "next_step": {
+     "action": "Extend the E-226 check (check_e226.py) to read all rows of catalog.json and decisions.json, run it first on the unchanged repository as the control, then on the fixed one [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-274",
+      "why": "release reconciliation, counting rule"
+     },
+     {
+      "id": "E-225",
+      "why": "first stay-length check"
+     },
+     {
+      "id": "E-226",
+      "why": "found five records still in sols"
+     },
+     {
+      "id": "DR-90",
+      "why": "stay length per setting"
+     },
+     {
+      "id": "OI-396",
+      "why": "full consistency audit"
+     }
+    ],
+    "recheck_when": "A full-record stay-length check is run, or a new record is found giving the Moon stay in sols."
+   },
+   "evidence_text": {
+    "DR-90": "Decision: AI safety gate not passed; human review required (DR-25). Basis: SRC-01 (NASA Mars to Table challenge: 500 sols on Mars, REQ-002), DR-28, E-223, NASA Moon to Mars habitation planning (initial lunar habitat stays 7 to 60 days, growing toward sustained presence; NTRS 20240010692). Decided by Christopher Blake Head on 2026-12-01 (chose the recommended option in both questions; options proposed by Claude [CL]). Christopher's note: \"500 days was set because of NASAs challenge. If the number of mission days should be different for each setting - then we should build and write for that.\" Decisions: 1. Mars: 500 sols (513.75 Earth days), the challenge length (REQ-002). 2. Moon: the same el [...]",
+    "E-226": "Experiments row: E-226 | Records still giving the Moon stay in sols after DR-90 (DR-28, DR-29, OI-297, C-172, C-146) and superseded values left unstruck (DR-52 one-left figures, PC-02 two-down light), from ledger review packets P067 to P071 | prereg_E226.md, check_e226.py (FROZEN_HASHES_E226.txt, before control); control on the unchanged repository | PASS if R1 to R7 all false on control and all true after the fixes; PARTIAL if a control check is already true; FAIL if any post check is false | Control: R1 to R7 all false. Post: all true. Also fixed outside the instrument (disclosed): moon.html hard-day story (61%, 20%, 176 days) and earth.html E-101 test levels | PASS | OI-129 item text, haz [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-606 | CHANGE ONE NUMBER, SEE WHAT MOVES (R-12): raise G4's light by 10% and list every sheet, table and model value that should move and does not; then the same for a water flow and for one coolant loop lost. Also from R-12: join air, coolant and CO2 of one room in one model, and check that people can reach and swap each part | Claude | Open (2026-12-29), from E-516; next in line. R-12 also asks whether the two nutrient pumps of a room are truly separate: they are on separate b [...]",
+   "closest_open_items": {
+    "OI-297": "OI-297 RESOURCE CLOSURE, HEAT AND UNITS (question ledger review, 2026-12-01): one closed account on the P10 crops for water, O2, CO2, nitrogen, phosphorus and trace nutrients, heat and stored inventory over the full stay (~~500 days and 500 sols~~ ~~500 sols on the Moon and on Mars, DR-28~~ 500 sols",
+    "OI-299": "OI-299 EARTH TWIN TIMELINES AND COMMUNITY SERVICE LIFE (DR-90): write the timeline each Earth-twin test campaign runs (Moon 513.75 days in three shifts, Mars 500 sols, or a shorter stated slice) and set the community version's service life in years Claude Open (DR-90, 2026-12-01)",
+    "OI-12": "OI-12 Gut function at Mars gravity: no human data on GI motility or protein absorption at 0.38 g (SRC-30), and JSC-67378 covers up to 365 d vs our 500 sols. Carry as an unquantified risk; add fiber of at least 38 g/d (DV-061) as an E-004 constraint; read SRC-29 full text Claude Open | UPDATED 2026-1"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P404-004"
+  },
+  {
+   "qid": "Q-0056",
+   "question": "Is the revision date displayed consistently?",
+   "context": [
+    "SECTION 3 — CONFIGURATION MANAGEMENT & REVISION CONTROL"
+   ],
+   "answer": "Yes",
+   "basis": "~~The revision date (2026-12-01) is in release.json and the drawing title blocks.~~ ~~Yes within the drawing set and release record: release.json names the release 2026-12-10-RevFA-E-376 and drawing revision FA, and every sheet of the set carries Rev FA dated 2026-12-10 in its title block.~~ Yes within the drawing set and release record: release.json names the current release and its drawing revision, and every sheet of the set carries that revision letter and one date in its title block ~~(at this release, Rev FC dated 2026-12-11).~~ (release.json gives the current letter and date). Two things a reader may take as different dates: D-450, the marked review decoy that is not part of the set, keeps its own 2026-11-24 date by design; and release.json's build time is given in UTC (built_utc), which can fall on the next calendar day. [Re-answered for release 2026-12-10-RevFA-E-376 (E-377): after blind review P288 (both reviewers: the date 2026-12-01 in the basis was stale); checked against the Rev FA sheet records and release.json; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevFB-E-378: D-001's revision table now lists Rev FB; every sheet of the set now carries Rev FB dated 2026-12-10; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-answered for release 2026-12-11-RevFC-E-384: the struck sentence named Rev FA, stale since Rev FB; reworded so it does not depend on one revision letter; checked against the Rev FC sheet records; chosen by Claude [CL].] [Re-answered for release 2026-12-11-RevFD-E-385: the struck clause named Rev FC, stale at Rev FD; the answer now names no revision letter; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFE-E-388: D-001's revision table now lists Rev FE; the answer names no revision letter; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFF-E-391: D-001's revision table now lists Rev FF; the answer names no revision letter; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFG-E-393: D-001's revision table now lists Rev FG; the answer names no revision letter; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFH-E-394: D-001's revision table now lists Rev FH; the answer names no revision letter; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFI-E-395: D-001's revision table now lists Rev FI; the answer names no revision letter; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-13-RevFJ-E-400: D-001's revision table now lists Rev FJ; the answer names no revision letter; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-13-RevFK-E-402: D-001's revision table now lists Rev FK; the answer names no revision letter; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-15-RevFL-E-406: Rev FL added a night boost note and HOLD 168 to D-310 and a night entry check and portable O2 monitor note to D-612 (DR-138, E-406), and updated the register and history sheets; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-16-RevFM-E-408: D-001's revision table now lists Rev FM and every sheet of the set now carries Rev FM dated 2026-12-16; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-17-RevFN-E-416: D-001's revision table now lists Rev FN and every sheet of the set now carries Rev FN dated 2026-12-17; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-17-RevFO-E-418: D-001's revision table now lists Rev FO and every sheet of the set now carries Rev FO dated 2026-12-17; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-18-RevFP-E-420: D-001's revision table now lists Rev FP and every sheet of the set now carries Rev FP dated 2026-12-18; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-18-RevFQ-E-424: D-001's revision table now lists Rev FQ and every sheet of the set now carries Rev FQ dated 2026-12-18; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-18-RevFR-E-427: D-001's revision table now lists Rev FR and every sheet of the set now carries Rev FR dated 2026-12-18; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFS-E-476: Rev FS changed only the revision rows, dates and check name on D-001 (E-476); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFT-E-483: D-001 lists 54 sheets with the new D-404 and the new revision row (Rev FT). This answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFU-E-484: D-001 lists 55 sheets with the new D-801 and the new revision row (Rev FU). This answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFV-E-485: D-001 has a new revision row (Rev FV). This answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFV-E-485: both blind reviewers of P359 found that the sheets were dated 2026-12-29 while the release was named 2026-12-28. They were right. All 55 sheets and the E-485 records are now dated 2026-12-28, so the Yes holds again; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFV-E-485: both blind reviewers of P361 found the page footers still said 2026-12-29. They were right again. The footers now say 2026-12-28, the same as the sheets and the release, and the release check (tools/release_kit.py) now fails if the sheets carry more than one date, are dated after the release, or a footer differs from them; it caught a planted wrong footer. The Yes holds; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFW-E-488: D-001 has a new revision row (Rev FW), one more sentence on units and two shorter abbreviations. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFX-E-490: D-001 has a new revision row (Rev FX) and nothing else. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFY-E-501: D-001's index lists the new sheet D-802 (soil cover, deck and beds) and its revision table has a row for Rev FY; nothing else changed. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFZ-E-505: D-001's index lists the new sheet D-803 (floor structure and air ducts) and its revision table has a row for Rev FZ; nothing else changed. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevGA-E-508: D-001's revision table has a row for Rev GA; its sheet index and the rest are unchanged. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevGB-E-516: every sheet of Rev GB carries that letter and the date 2026-12-29. The release tool now also writes the revision and sheet count into the site's data file from the installed package, after an outside AI review found it still said Rev FR (E-516); the date check is unchanged. The Yes stands; checked against the record; chosen by Claude [CL].] [Re-recorded the same day after a blind reader's finding on P401: the release tool's count check now uses the one list that gives a reason for each accepted count; it also checks the revision on every sheet record; its date check is unchanged, and so is the answer; chosen by Claude [CL].]",
+   "evidence": [
+    "site/release.json",
+    "site/drawings.html",
+    "D-001",
+    "tools/release_kit.py",
+    "E-516"
+   ],
+   "facts": [
+    "FACT-05"
+   ],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "site/release.json": "File site/release.json (first lines): { \"project\": \"Feeding Potential Futures (Mars to Table), Navigator's Log R&D\", \"release\": \"2026-12-29-RevGB-E-516\", \"built_utc\": \"2026-12-29T19:33:06Z\", \"drawing_revision\": \"GB\", \"drawing_sheets\": 57, \"package_pdf\": \"Mars_to_Table_Drawing_Package_Inc2_RevGB.pdf\", \"package_sha256\": \"7283474eabd128d15a7d034449ce6e3b4fad1ffd0b1a5f5de4b4b5254303612a\", \"catalog_sha256\": \"ab598808bfe9181f52f8b2d07239dfb5d27d2aae9eb5a8b079149aababd32993\", \"latest_experiment\": \"E-516\", \"experiment_records\": 516, \"experiment_counting_rule\": \"one per catalog row, E-001 to E-516; numbers skipped: none; corrected and withdrawn results stay in the count\", \"holds\": { \"numbered\": 188,  [...]",
+    "site/drawings.html": "File site/drawings.html (first lines): <!DOCTYPE html> <html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"> <meta name=\"robots\" content=\"index,follow\"> <title>Drawings · Feeding Potential Futures</title> <meta name=\"description\" content=\"All 57 engineering drawings of the Feeding Potential Futures food system, each explained in plain language.\"> <meta name=\"theme-color\" content=\"#05070c\"> <link rel=\"icon\" href=\"data:image/svg+xml,<svg viewBox='0 0 32 32' aria-hidden='true'><polygon points='16,2 28,9 28,23 16,30 4,23 4,9' fill='none' stroke='%23c9d1da' stroke-width='1.6'/><path d='M16,2 V30 M4,9 L28,23 M28,9 L4,23' stroke='%23c9d1da'  [...]",
+    "D-001": "Sheet D-001 Drawing index, general notes and abbreviations: Drawing index, general notes and abbreviations / GB / Concept / Symbols, line types and tag formats / GB / Concept / Hold and open item register / GB / Concept / Revision history (complete) / GB / Concept / Hold register continued and open items / GB / Concept / Revision history (continued) / GB / Concept / System block diagram and interfaces / GB / Concept / Electrical one-line diagram and load schedule / GB / Concept / Essential buses ESB-01 and ESB-02 one-line / GB / Concept / Moon power one-line (fission, lunar south pole) / GB / Concept / Earth twin power one-line (Fresno area) / GB / Concept / Mars power one-line (fission, nor [...]",
+    "tools/release_kit.py": "File tools/release_kit.py (first lines): \"\"\"Release kit (rebuilt 2026-12-28 after the workspace reset; replaces the lost local site builder for routine releases). The full site builder (fpf.py and its local data folder) was lost with the workspace, so a routine release now edits the data files in site/assets/data directly and runs this kit, which updates every place a release touches: release.json (release name, build time, catalog hash, latest experiment, counting rules, document list), baseline.json counts, the counts on answers.html, index.html and glossary.html, the build line on audit.html, and the file sizes on sitemap.html. Then it checks (the gate): every page and release.json agree  [...]",
+    "E-516": "Experiments row: E-516 | Do the site's 20 headline claims, its counts and its older pages match the current drawings? (R-12) | prereg_E516.md; tools/check_claims.py; tools/claims_vs_drawings.json; before.json; FROZEN_E516.txt | Each drawn claim must find its own words on its sheet and list no settled hold; counts come from the installed package; runs at every release. Decoys: wrong number, settled hold, wrong count | 14 of 20 claims stand or are not drawn. Six corrected: crop water 2,340 to 2,512 kg a day; walk out with a fire 11.7 and 23.7 min; cooling water saved 9.5 to 10.5 t a day; generator sized at 100 kW; 9 kg of CO2 on no sheet; 7.7 m is the metal shell. Data file said Rev FR, 53 she [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-442": "OI-442 UNITS, CONDITIONS AND CONTEXT SWEEP (E-341): check every number and table on the published pages for its unit, the operating condition or boundary it holds for, and the crop plan or revision it belongs to. The power totals now have these (E-340); no sweep has checked the rest Claude Open (202",
+    "OI-254": "OI-254 DRAWINGS (Rev DU): the D-004 revision history is nearly full. Rows were tightened to 0.125 in at 6 pt to fit Rev DU (capacity about 129 rows, 122 used). Before it overflows, add a second revision-history sheet (index and checker sheet count updated) rather than shrinking the text again Claude",
+    "OI-303": "OI-303 HAZARD REGISTER COMPLETION (question ledger review, 2026-12-01): assess the 122 Critical groups not assessed at Rev Z; add likelihood scoring to hazards; a startup and shutdown hazard sweep; a systematic search of each optimization for new failure modes Claude Open (question ledger review, 20"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P404-005"
+  },
+  {
+   "qid": "Q-2239",
+   "question": "Have storage failures been evaluated?",
+   "context": [
+    "Yes No Clear",
+    "B. Food and agriculture",
+    "C. Power and thermal"
+   ],
+   "answer": "No",
+   "basis": "Some have, not all. ~~Battery failure is covered by drawn enclosures (C-358) and a written test (TP-04; G072 not assessed); operational loss of storage is not evaluated.~~ Evaluated as desk models: with both power sources out, either ride-through battery alone carries every growth room for about 1.3 h in the worst case (at the 48 kW load of E-386, D-210; E-380 first gave 1.41 h at 43 kW), and with no battery all four rooms fail (E-380); and the shared water reserve lasts 14 to 45 h if it has to stand in for one room's condensate (E-201). A battery fire or fault has drawn enclosures (C-358) and a written test that has not been run (TP-04; G072 not assessed). Not evaluated: the energy a battery can still give when cold or with a failed string (OI-302), and reaching the food if the C1 stores are cut off (OI-301). No complete list of storage failures exists (OI-376). [Corrected after blind reviews P401 and P403: both readers found that E-380 had evaluated the loss of a battery, and that the item named before, OI-285 on recovery times, was the wrong one, and one that the 1.41 h had been overtaken; the answer is unchanged; chosen by Claude [CL].]",
+   "evidence": [
+    "E-380",
+    "E-386",
+    "D-210",
+    "E-201",
+    "C-358",
+    "TP-04",
+    "G072",
+    "OI-301",
+    "OI-376"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-302",
+   "evidence_text": {
+    "E-380": "Experiments row: E-380 | Both essential-bus sources (MDP-01 and BKP-HAB) lost together: do the two ride-through batteries keep every growth module's survival functions running, and for how long? (OI-128, DR-120) | prereg_E380.md, inputs_E380.json, run_E380.py and E-065's e065_power.py unchanged (FROZEN_E380.txt, sha256 before running); E-065 topology with its bus rule wrapped so a bus with a charged ride-through battery stays live | R1 PASS only if every module passes E-065's survival check with both batteries and with either battery alone, and the two units last at least 1.0 h in the worst bracket (43 kW, 60 s pre-shed, Mars heater, end of life); R2 to R4 report hours, time to freezing and  [...]",
+    "E-386": "Experiments row: E-386 | Itemized lights-off survival load from the record's device list (E-188 on the bigger crop plan) and ride-through hours for the published order and the DR-124 battery mode, Mars and Moon (OI-520, DR-125) | prereg_E386.md, inputs_E386.json, run_E386.py (FROZEN_E386.txt, before running); device list from E-374's rerun of E-188 (fans, one nutrient and one coolant pump duty, condensate pump, controls, trace heat per room); fans at low speed 50 to 70% [CL]; outside-room essentials E-177, E-368, E-348 plus 0.5 to 1.0 kW system boards [CL]; E-068 / E-383 room model | R1 bottom-up published-order load CONSISTENT with C-253 only if every case is within 32 to 43 kW; R2 publishe [...]",
+    "D-210": "Sheet D-210 Essential buses ESB-01 and ESB-02 one-line: D-200 / D-200 / D-200 / D-200 / D-200 / D-200 / D-330 / D-200 / D-200 / D-200 / D-200 / D-200 / D-330 / HOLD 1 / HOLD 22 / HOLD 132 / FN-Gn-A, P-CW-Gn-A, P-NS-Gn-A / FN-Gn-B, P-CW-Gn-B, P-NS-Gn-B / CTL-Gn, HTR-Gn, HTT-Gn, P-CD-Gn / P-DOS-Gn, P-TM-Gn and UV-TM-Gn, 30 W (not survival loads) / HTR-EB-01 on ESB-01, HTR-EB-02 on ESB-02 (battery bays) / FN-C1-02, CTL-C1 / SIS-01, ANN-01, CTL-EM, CTL-SP, P-W-RES, spine detectors, dampers and duct valves / P-EM-01A on ESB-01, P-EM-01B on ESB-02 / 67 / E-067 / 0 / E-067 / 16 / E-067 / 14 / E-065 / 0.17 to 0.49 / E-065 / 0.24 to 0.61 / E-067 / Each bus has its own transfer switch, its own feeder  [...]",
+    "E-201": "Experiments row: E-201 | Double failures and water-loss cases (E-199 instrument with DR-78) | prereg, inputs, script hashed in FROZEN_HASHES_E201.txt | R1 reserve draw at most 1,574.6 kg; R2 habitat O2 at most 10 kg/d (IR-10, DR-78); R3 crop CO2 at least 14 d; W1 growth reserve at least 7 d at plan make-up; W2 one room's condensate failure must not take the shared reserve below 7 d. Cases: room pairs, room plus reactor, room plus no CO2 return, reactor plus no CO2 return; control single rooms; decoy all rooms | Food passes in every double (worst 1,099 kg). O2 fails in most doubles (11 to 15 kg/d; G1 plus reactor passes at 9.4). W1 passes at plan (9.4 d; bound 2.3 d). W2 fails in every room:  [...]",
+    "C-358": "Claims row: C-358 | Rev U draws room smoke detection (two of three), wet-pipe water mist with heat-released nozzles in every module and spine segment, heater airflow interlock, vessel and segment relief, mill explosion protection, bioreactor relief to outside, lockout isolators, battery enclosures, a nitrogen purge permit and four habitat interface requirements (new D-610, D-620); checker PASS | E-073 | revU2, chkU2_3.json, trace_u2.json | 2.0 | Concept level; several items in notes or tables, not yet on the one-lines",
+    "TP-04": "Test procedure (TP-V7): TP-04 battery cells, TP-06 methane, TP-08 dc arcs and aluminium joints. It also corrects the index: v1 missed six test holds. What this is. Christopher chose Earth-first (DR-83): before more desk work on the Moon and Mars, turn the design's untested claims into written tests that a lab or partner could run. Nothing here has been run, and nothing here costs money. Batch 1 covers the five tests that block the most: TP-12 nutrient recovery (HOLD 146); TP-13 coolant drain-down (HOLD 147); TP-14 burning raw residue (HOLD 149); TP-15 the silver and iodine cartridge (HOLD 150); TP-01 materials at 34 to 37% oxygen (occupancy hold OH-01). Every test has the same parts: what is [...]",
+    "G072": "Master_validation_register_v2_1.csv: G072 | Hazard | Lithium batteries in an O2-enriched cabin | Critical | Register entry | no | no | Human reviewer | Controls drawn, blinded check, then human safety review (DR-25) | P1 | not assessed (Critical) | fixed by type / hazard_register_E079.csv: G072 | Lithium batteries in an O2-enriched cabin | Critical | Lithium battery fire in 34% O2. | Ride-through units, igniter cells and refuge kit fans are lithium sources of undecided location. | E072 | 3 | not assessed (Critical)",
+    "OI-301": "OpenItems row: OI-301 | STORES AND CONSUMABLES (question ledger review, 2026-12-01): nutritional sufficiency of the 2.0 t reserve; access to food if the C1 stores are isolated (G130); shelf life and storage conditions of spares and consumables; what stops when a consumable runs out; storage nutrient losses for the Earth half (C-105) | Claude | Open (question ledger review, 2026-12-01)",
+    "OI-376": "OpenItems row: OI-376 | FORMAL FMEA AND SYSTEM RELIABILITY (E-311): Run a formal failure modes and effects analysis on the current design with a complete single-point-failure list, redo component criticality from Rev P, show whether each failure type is contained in its room, and estimate system reliability over the stay. | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)"
+   },
+   "named_fix_text": "OpenItems row: OI-302 | ELECTRICAL TRANSIENTS AND BATTERY DERATING (question ledger review, 2026-12-01): switching transients on transfer and restart (E-184); deliverable ride-through energy across temperature and with a failed string (E-154, E-161) | Claude | Open (question ledger review, 2026-12-01)",
+   "closest_open_items": {
+    "OI-388": "OI-388 ELECTRICAL PROTECTION AND BATTERY TESTS (E-311): Close relay setting holds 129 to 131, verify protection coordination by test, and run the battery thermal runaway test TP-04. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+    "OI-252": "OI-252 From E-156: flight-weight switchboards, converters and ride-through battery packs; the 6.4 t switchboard and 1.2 t converter figures are Earth-built stand-ins; HOLD 135 on D-205 Claude Open. PROGRESS 2026-11-27 (E-158): ~~switchboards 6.4 t stand-in~~ switchboards 3.1 t from a component build",
+    "OI-519": "OI-519 DUAL-SOURCE LOSS RESTORE TIME (E-380): if MDP-01 and BKP-HAB are lost together, the two ride-through batteries carry the growth modules' survival loads about 2.9 h (worst case), and a Mars module then holds 5 degC about 5.6 h more, so a source must return within about 8.5 h on Mars (about 108"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P404-006"
+  },
+  {
+   "qid": "Q-1232",
+   "question": "Can an independent reviewer reconstruct the configuration used?",
+   "context": [
+    "SECTION 17 — PROJECT RELEASE AND INDEPENDENT REPRODUCTION"
+   ],
+   "answer": "No",
+   "basis": "The site and package can be reconstructed; the experiment configuration cannot from the repository alone.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-266": "OI-266 OCCUPANCY-HOLD REGISTER (R-05 F25): OH-01 to OH-06 each with required evidence, test, configuration, specialist discipline, independent reviewer, acceptance authority and closure record; rule: no software or AI result closes a hold Claude Open (R-05, 2026-12-01)",
+    "OI-566": "OI-566 LIVE SITE IS BEHIND THE REPOSITORY: Netlify has skipped every update since 2026-12-28 07:42 because the account's credits are used up. The live site still shows release E-468. Every push used one site update, so many small releases used them up Christopher Open (2026-12-28): the repository, S",
+    "OI-356": "OI-356 HUMAN REVIEW FRAMEWORK (E-311): Write the qualifications each review discipline needs, the independent review each test needs, who other than Christopher approves a test plan before it runs, and set up a controlled evidence package that outside reviewers can access. Claude Open (2026-12-06), "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P404-007"
+  },
+  {
+   "qid": "Q-1597",
+   "question": "Are claims and evidence synchronized with the release?",
+   "context": [
+    "SECTION 20 — RELEASE, DECISION GATES, AND PROJECT GOVERNANCE"
+   ],
+   "answer": "No",
+   "basis": "~~Headline claims are synchronized by the claims check; other claims are not.~~ The 20 headline claims are: since E-516 each drawn one must find its own words on the current sheets at every release, or the release stops. Before that they had fallen behind (they were last checked against Rev DZ), and six needed a correction. The catalog's other claims have no such check. [Fix changed from OI-274 to OI-372 during E-314 stage 3 writing: OI-274 does not name this gap; the writer's flag was checked against the open item texts; chosen by Claude [CL].] [Re-answered for release 2026-12-29-RevGB-E-516: E-516 makes the check part of every release; the No stands on the other claims (OI-372); chosen by Claude [CL].] [Re-recorded the same day after a blind reader's finding on P401: tools/check_claims.py now also compares the count of corrected claims on the page, in its table and in its data file; it still covers only the 20 headline claims, and the answer is unchanged; chosen by Claude [CL].]",
+   "evidence": [
+    "site/assets/data/claims_dashboard.json",
+    "E-516",
+    "tools/check_claims.py"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "CF"
+   ],
+   "fix": "OI-372",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "The 20 headline claims are compared with the drawings at every release since E-516, and with their evidence by the check of E-212; the other claims have neither, and OI-372 is open."
+    },
+    "to_yes": "A check ties every public claim's maturity to its cited evidence at each release and fails when they differ.",
+    "next_step": {
+     "action": "Extend the E-212 checker from the 20 headline claims to the rest of the catalog's Claims table (367 rows at this release) and report how many fail on a first run, as a count for OI-372 [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-372",
+      "why": "the open item for this gap"
+     },
+     {
+      "id": "OI-274",
+      "why": "release reconciliation (earlier pointer)"
+     },
+     {
+      "id": "E-212",
+      "why": "checker for the 20 headline claims"
+     },
+     {
+      "id": "FACT-09",
+      "why": "headline claims checked each push"
+     },
+     {
+      "id": "site/assets/data/claims_dashboard.json",
+      "why": "dashboard of the 20"
+     },
+     {
+      "id": "Q-0069",
+      "why": "same gap: claims after design changes"
+     },
+     {
+      "id": "E-516",
+      "why": "compares the 20 with the drawings"
+     }
+    ],
+    "recheck_when": "The checker covers more than the 20 headline claims, or OI-372 is closed."
+   },
+   "evidence_text": {
+    "site/assets/data/claims_dashboard.json": "File site/assets/data/claims_dashboard.json (first lines): { \"summary\": { \"n\": 20, \"date\": \"2026-12-29\", \"rev\": \"GB\", \"corrected\": 12, \"no_test\": 3, \"no_test_e212\": 9, \"partial\": 4, \"levels\": \"2 at level 1, 6 at level 2, 12 at level 3 (E-223; was 1 at level 1, 6 at level 2, 13 at level 3)\", \"checker\": \"E-212 v2 post hoc PASS (frozen v1 FAIL, disclosed); rerun after test procedures v6: PASS; after E-219 language fixes: see E-219 v3 claims check\", \"status\": \"AI safety gate not passed; human review required (DR-25)\", \"compared\": \"E-516: compared with the current drawings at every release (tools/check_claims.py)\" }, \"claims\": [ [ { \"page\": \"moon.html\", \"topic\": \"Air for the crops\", \"text\": \"No a [...]",
+    "E-516": "Experiments row: E-516 | Do the site's 20 headline claims, its counts and its older pages match the current drawings? (R-12) | prereg_E516.md; tools/check_claims.py; tools/claims_vs_drawings.json; before.json; FROZEN_E516.txt | Each drawn claim must find its own words on its sheet and list no settled hold; counts come from the installed package; runs at every release. Decoys: wrong number, settled hold, wrong count | 14 of 20 claims stand or are not drawn. Six corrected: crop water 2,340 to 2,512 kg a day; walk out with a fire 11.7 and 23.7 min; cooling water saved 9.5 to 10.5 t a day; generator sized at 100 kW; 9 kg of CO2 on no sheet; 7.7 m is the metal shell. Data file said Rev FR, 53 she [...]",
+    "tools/check_claims.py": "File tools/check_claims.py (first lines): \"\"\"E-516: headline claims, sheet counts and older pages against the installed drawings. Usage: python3 tools/check_claims.py [--decoy] Called by release_kit.py. AI safety gate not yet passed; human review required (DR-25).\"\"\" import json, os, re, sys ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = os.path.join(ROOT, \"question-ledger/projects/mars-to-table/evidence/drawings\"); S = os.path.join(ROOT, \"site\") def sheet(s): out = [] def w(x): if isinstance(x, dict): for k, v in x.items(): out.append(v) if k == \"text\" and isinstance(v, str) else w(v) elif isinstance(x, list): [w(i) for i in x] w(json.load(open(os.path.join(D, s + \" [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-372 | CLAIM AND FIX VERIFICATION RULES (E-311): Cap every public claim's maturity at its cited evidence (not only the 20 headline claims), recompute it when the evidence changes, and require every adopted fix to pass the same preregistered checks as the original design (E-198 bolted halves and E-218 included). | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+   "closest_open_items": {
+    "OI-318": "OI-318 EVIDENCE INDEX CONTENT HASHES (after blind review P105): 379 evidence IDs (drawing sheets, holds, public claims, hazard groups, occupancy holds) carry the placeholder 'present' instead of a hash of their content, so a change to one never makes the answers citing it STALE; hash each from its s",
+    "OI-606": "OI-606 CHANGE ONE NUMBER, SEE WHAT MOVES (R-12): raise G4's light by 10% and list every sheet, table and model value that should move and does not; then the same for a water flow and for one coolant loop lost. Also from R-12: join air, coolant and CO2 of one room in one model, and check that people ",
+    "OI-443": "OI-443 WITHDRAWN CLAIM STATUS (E-341, after blind review P249): the claims dashboard has no withdrawn or superseded status; struck text is kept inline beside the current text. Give each claim a status (current, superseded, withdrawn), keep withdrawn claims out of current summaries and counts, and sh"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P404-008"
+  },
+  {
+   "qid": "CQ-01",
+   "question": "Do every page, the drawing package and release.json name the same release (revision, sheets, latest experiment)?",
+   "context": [
+    "R-05 core questions",
+    "A. Which design are we talking about?"
+   ],
+   "answer": "No",
+   "basis": "~~release.json, the drawing package and most pages name the current drawing revision (Rev EL), and the audit, quality and ledger pages show the ledger's release ID, which is refreshed only when the ledger is finished, so after a site release they show the previous release until then; not every page shows a release ID, and the claims page records its checks against Rev DZ and says the current set (Rev EL) is not yet compared, so not every page names the same release.~~ Not all of them. release.json, the drawing package, the page footers, the site's data file and the claims page name the same drawing revision and sheet count (Rev GB, 57), and since E-516 the release stops if any of them differs: footers, data file, claims page, release.json, the package file's name and the revision on every sheet record. The audit, quality and ledger pages also show the release ID. Most other pages show the revision and date in the footer but no release ID or latest experiment, so not every page names the same release. [Re-answered for release 2026-12-29-RevGB-E-516: the claims page is now compared with the current drawings (E-516); older re-recording notes are in the answer's history. The No stands on OI-274; chosen by Claude [CL].] [Re-recorded the same day after a blind reader's finding on P401: the release tool's count check now uses the one list that gives a reason for each accepted count; and, after P403, it also runs question-ledger/tools/check_drawing_rev.py; the answer is unchanged; chosen by Claude [CL].]",
+   "evidence": [
+    "site/release.json",
+    "E-516",
+    "tools/release_kit.py",
+    "question-ledger/tools/check_drawing_rev.py"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "CF"
+   ],
+   "fix": "OI-274",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "release.json names the current release and the pages name the same drawing revision, but most pages show no release ID."
+    },
+    "to_yes": "Every page, the drawing package and release.json show the same release ID, revision and latest experiment, and the release gate fails if any differ.",
+    "next_step": {
+     "action": "Show the release ID in the footer of every page from release.json, and have the release gate compare them [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-274",
+      "why": "release reconciliation"
+     },
+     {
+      "id": "E-295",
+      "why": "release document list"
+     },
+     {
+      "id": "E-297",
+      "why": "count check in the gate"
+     },
+     {
+      "id": "Q-0385",
+      "why": "configuration per record"
+     },
+     {
+      "id": "Q-3225",
+      "why": "configuration identity"
+     }
+    ],
+    "recheck_when": "The next release is built."
+   },
+   "evidence_text": {
+    "site/release.json": "File site/release.json (first lines): { \"project\": \"Feeding Potential Futures (Mars to Table), Navigator's Log R&D\", \"release\": \"2026-12-29-RevGB-E-516\", \"built_utc\": \"2026-12-29T19:33:06Z\", \"drawing_revision\": \"GB\", \"drawing_sheets\": 57, \"package_pdf\": \"Mars_to_Table_Drawing_Package_Inc2_RevGB.pdf\", \"package_sha256\": \"7283474eabd128d15a7d034449ce6e3b4fad1ffd0b1a5f5de4b4b5254303612a\", \"catalog_sha256\": \"ab598808bfe9181f52f8b2d07239dfb5d27d2aae9eb5a8b079149aababd32993\", \"latest_experiment\": \"E-516\", \"experiment_records\": 516, \"experiment_counting_rule\": \"one per catalog row, E-001 to E-516; numbers skipped: none; corrected and withdrawn results stay in the count\", \"holds\": { \"numbered\": 188,  [...]",
+    "E-516": "Experiments row: E-516 | Do the site's 20 headline claims, its counts and its older pages match the current drawings? (R-12) | prereg_E516.md; tools/check_claims.py; tools/claims_vs_drawings.json; before.json; FROZEN_E516.txt | Each drawn claim must find its own words on its sheet and list no settled hold; counts come from the installed package; runs at every release. Decoys: wrong number, settled hold, wrong count | 14 of 20 claims stand or are not drawn. Six corrected: crop water 2,340 to 2,512 kg a day; walk out with a fire 11.7 and 23.7 min; cooling water saved 9.5 to 10.5 t a day; generator sized at 100 kW; 9 kg of CO2 on no sheet; 7.7 m is the metal shell. Data file said Rev FR, 53 she [...]",
+    "tools/release_kit.py": "File tools/release_kit.py (first lines): \"\"\"Release kit (rebuilt 2026-12-28 after the workspace reset; replaces the lost local site builder for routine releases). The full site builder (fpf.py and its local data folder) was lost with the workspace, so a routine release now edits the data files in site/assets/data directly and runs this kit, which updates every place a release touches: release.json (release name, build time, catalog hash, latest experiment, counting rules, document list), baseline.json counts, the counts on answers.html, index.html and glossary.html, the build line on audit.html, and the file sizes on sitemap.html. Then it checks (the gate): every page and release.json agree  [...]",
+    "question-ledger/tools/check_drawing_rev.py": "File question-ledger/tools/check_drawing_rev.py (first lines): \"\"\"Drawing revision check (E-360, outside review R-13). FAIL if any evidence drawing copy (evidence/drawings/D-*.json) is not at the published package's revision. WARN for each walkthrough model built from an older revision; says whether that sheet's wording changed, when a superseded copy of the older revision is kept. Usage: python3 check_drawing_rev.py REPO_ROOT -> JSON; exit 1 on FAIL.\"\"\" import json, glob, os, re, sys R = sys.argv[1]; DR = f\"{R}/question-ledger/projects/mars-to-table/evidence/drawings\" pk = sorted(glob.glob(f\"{R}/site/files/Mars_to_Table_Drawing_Package_*_Rev*.pdf\")) cur = re.search(r\"_Rev([A-Z]{2})\\.pdf$\",  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-274 | RELEASE RECONCILIATION (R-05 F15, F31, F38, F41): written counting rule for every public count; generated diff between releases; impact list when an assumption changes (check 50.7% and 40.8% food shares against P10); manifest adds crop model, area, mission basis, mass and power basis, tests written vs run, reviewers, known mismatches; also (question ledger review, P129): list every included document in the release (about 290 report pages, recipe book, meal plans, register [...]",
+   "closest_open_items": {
+    "OI-298": "OI-298 QUESTION LEDGER PROCESS (question ledger review, 2026-12-01): a test-run record schema with raw-data hashes, the procedure hash, article and configuration IDs, expected data files, exclusions with reasons, and duplicate and reuse detection; an authorization record for human reviewers with sco",
+    "OI-271": "OI-271 CHECKER FAULT INJECTION (R-05 F30, F43): attack our release gate, drawing checker, claims check, hold checker and language checker with missing files, bad hashes, right hash on the wrong file, stale manifest, duplicate run as replicate, omitted value, failed-then-passed retest, unauthorized s",
+    "OI-503": "OI-503 DEEP SHEET CHECK (Rev ES, D-510; both blind judges: not covered): what shows that cooking, pouring, steam release and hot-liquid handling on the galley line work at Moon (0.16 g) and Mars (0.38 g) gravity, when TP-18 times every dish at 1 g? Claude Open (2026-12-10), from E-365 sheet check"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P404-009"
+  }
+ ]
+}

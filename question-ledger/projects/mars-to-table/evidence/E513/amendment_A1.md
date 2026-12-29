@@ -1,0 +1,5 @@
+# E-513 amendment A1
+2026-12-29, about 10:40 PT, after the first runs. AI safety gate not yet passed; human review required (DR-25).
+- **F4 fails as I wrote it.** The share of points that jump and back fell from 0.79 to 0.28% over both rooms, from 1.53 to 0.54% along the racks, and from 0.16 to 0.02% from far: 3, 3 and 7 times less, not ten. A map of the points shows why: the large patches on the rack tops, which are what he recorded, are gone. What is left is single points along thin edges, which is a different fault (jagged edges), and it was in both versions.
+- **Added measure, patches:** flickering points that have at least 12 of the 24 points around them flickering too. That is what an eye sees as a surface blinking. It is reported beside the first measure, not instead of it.
+- **F1 to F3 as run.** The robot test is stricter than planned: 5 mm, not 15 mm. Outside, the grid is 80 mm, because soil bags have no underside drawn. Plants on the carried tray are left out, as the plan says for plants.

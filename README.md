@@ -8,7 +8,7 @@ A crop and food system concept for 15 crew and 500 sols, planned for the Moon, M
 
 ## What is here
 - `site/`: the static website: home, why grow food, the Moon, Mars and Earth (story, design, drawings, open problems), three restaurant-style menus, every drawing explained, safety and status, questions, library and reports.
-- `netlify.toml`: Netlify publishes `site/` on every push to `main`. There is no build step.
+- `.github/workflows/pages.yml`: GitHub Pages publishes `site/` at [navigatorslog.github.io/FeedingPotentialFutures](https://navigatorslog.github.io/FeedingPotentialFutures/) on every push to `main` that changes it (DR-205, since 2026-12-29). There is no build step. `netlify.toml` is kept for the earlier host, which is down.
 
 ## Pages
 Home, Why grow food, The Moon, Mars, Earth, Menus (Earthlight, Ochre, The Proving Kitchen), Drawings, Safety and status, Questions, Library.

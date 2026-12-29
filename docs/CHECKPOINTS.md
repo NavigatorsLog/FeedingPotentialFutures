@@ -3,6 +3,8 @@ AI safety gate not yet passed; human review required (DR-25). Newest first. To s
 
 | Commit | Date | What it holds |
 |---|---|---|
+| 617f847cd | 2026-12-29 | Put the site on GitHub Pages while the Netlify site is down (OI-566) |
+| 06c0225d0 | 2026-12-29 | Release 2026-12-29-RevGA-E-509: with no power, does the heat reach the plants? |
 | b1a7244e0 | 2026-12-29 | Release 2026-12-29-RevFZ-E-505: what holds the floor up, and the last things nobody had weighed |
 | 0d24e26dd | 2026-12-29 | Release 2026-12-29-RevFY-E-501: what half a metre of soil does to a room |
 | d9d6736b2 | 2026-12-29 | Release 2026-12-29-RevFX-E-490: what the base really weighs, and the last sizes from the drawing review |
