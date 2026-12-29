@@ -3,6 +3,7 @@ AI safety gate not yet passed; human review required (DR-25). Newest first. To s
 
 | Commit | Date | What it holds |
 |---|---|---|
+| 92a805456 | 2026-12-29 | Release 2026-12-29-RevGB-E-516: 75 mm Mars insulation, a sounder walkthrough, second outside AI review |
 | 617f847cd | 2026-12-29 | Put the site on GitHub Pages while the Netlify site is down (OI-566) |
 | 06c0225d0 | 2026-12-29 | Release 2026-12-29-RevGA-E-509: with no power, does the heat reach the plants? |
 | b1a7244e0 | 2026-12-29 | Release 2026-12-29-RevFZ-E-505: what holds the floor up, and the last things nobody had weighed |
