@@ -1,0 +1,483 @@
+{
+ "packet": "P385",
+ "release": "2026-12-29-RevFY-E-501",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-1981",
+   "question": "Which tests require actual materials and production equipment?",
+   "context": [
+    "D. A partial-scale prototype for selected high-risk subsystems.",
+    "E. A software and hardware-in-the-loop test environment.",
+    "F. A combination of physical testing, simulation and independent verification."
+   ],
+   "answer": "No",
+   "basis": "Read as: can the project answer this for the items it applies to? [CL] ~~Tests needing production materials and equipment are not identified.~~ Only test by test, not as a set. Some procedures name real parts: P1 (production units), P2 (one production burner box), P4 (the actual switch part and lot) and, among those written later, TP-29, TP-34 and TP-35. No list says it for every test. [Re-answered for release 2026-12-29-RevFY-E-501: blind readers of P383 and P384 showed that several procedures already say so. The No stands on OI-269; chosen by Claude [CL].]",
+   "evidence": [
+    "question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md",
+    "E-382",
+    "E-419",
+    "E-424",
+    "OI-269"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-269",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "There are 47 written procedures: 35 in procedures v7 and TP-29 to TP-40 in their own folders. Some name the real part they need; many do not have an 'Article' line. No list says which tests need real materials or production equipment rather than a mock-up or simulant; OI-269 is open."
+    },
+    "to_yes": "A table lists every procedure with the article it needs: production material or equipment, representative mock-up, simulant, or desk only.",
+    "next_step": {
+     "action": "Read all 47 procedures, take the article from its line where there is one and from the rig or method text where there is not, and fill a column in the OI-269 matrix. E-307 already says TP-22 needs a mock-up rig [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-269",
+      "why": "twin representativeness matrix"
+     },
+     {
+      "id": "E-307",
+      "why": "staged minimum test set and TP-22 mock-up note"
+     },
+     {
+      "id": "OI-347",
+      "why": "test priority and first runs"
+     },
+     {
+      "id": "TP-22",
+      "why": "dust lock mock-up"
+     },
+     {
+      "id": "TP-20",
+      "why": "needs a true-pressure room and ordinary-air control"
+     },
+     {
+      "id": "P1",
+      "why": "names production units"
+     },
+     {
+      "id": "P2",
+      "why": "names a production burner box"
+     },
+     {
+      "id": "P4",
+      "why": "names the actual switch part"
+     }
+    ],
+    "recheck_when": "The OI-269 matrix is written, or a new procedure is issued."
+   },
+   "evidence_text": {
+    "question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md": "File question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md (first lines): --- title: \"Earth-twin test procedures v7: TP-20 and TP-21 pass marks reset for crop baseline P10 (DR-87, OI-262); otherwise as v6\" date: 2026-11-29 author: Christopher Blake Head, Navigator's Log R&D (drafted by Claude [CL]; programme order decided by Christopher, DR-83) status: AI safety gate not passed; human review required (DR-25). Paper procedures; no spending; to be reviewed by the lab or engineer who runs each test. --- # Earth-twin test procedures v7 (v6 with the TP-20 and TP-21 pass marks reset for P10; 35 written) ## Plain-language summary - **v7 resets two pass marks for the bigge [...]",
+    "E-382": "Experiments row: E-382 | Write TP-29, the nutrient pump-stop test, with its pass rule fixed before any planting (OI-519, DR-122) | TP-29_pump_stop_test_procedure.md, sha256 0b380efb (FROZEN_TP29.txt), 2026-12-11 | Per crop and stage at a 6 h dark, still-air pump stop in D-300 draining channels: every plant recovers (wilting 1 or less) within 2 h; day-7 damaged root tips no more than control + 10 points in every pair; 14-day growth (or S3 yield) mean ratio at least 0.90 with one-sided 90% lower bound at least 0.80 over 4 pairs (one pre-committed extension to 8); a crop passes only if all three stages pass. Controls: paired running-pump channels; an unlabelled blown-dry decoy channel must be s [...]",
+    "E-419": "Experiments row: E-419 | Write TP-34, timing heater repairs in pressurized gloves on a mock-up of the heater's outside parts, to replace E-417's estimated diagnose, fix and check times (DR-149, OI-548) | TP-34_suited_heater_repair_timing.md, inputs_E419.json; FROZEN_E419.txt | 6 hidden faults standing in for H1, H2 and H3b on a nitrogen mock-up of D-340's outside parts; glovebox at 29.6 kPa difference (or an analog suit); at least 4 operators, 3 gloved trials and 1 bare-handed per fault in random order; decoys: no-fault and two-fault trials; 90th percentile of third trials into E-418's case model: 50 mm CONFIRMED if longest + 2 h <= 6.74 h; ON MEDIAN ONLY if only the median passes; FAILS if  [...]",
+    "E-424": "Experiments row: E-424 | Write TP-35, a soak test of the chosen tank walls (HDPE panels, film-bag fallback) for silver retention, leaching and microbial growth in still, dark water, against stainless and titanium (DR-154, OI-547) | TP-35_tank_wall_soak_test.md, inputs_E424.json, calc_E424.json; FROZEN_E424.txt | Jars at panel wall area per litre (0.571 cm2/mL), 3 per material, blank subtracted. S: PASS if day-28 silver loss at most 5% (upper 90%); titanium must lose over 50% or NOT SHOWN; stainless reference. L: total organic carbon rise at most 0.5 mg/L and particles at most 2x blank at day 90, 22 degC. B: coupon growth at most 10x stainless. Outcome table fixed: HDPE stands, film fallback, [...]",
+    "OI-269": "OpenItems row: OI-269 | EARTH TWIN REPRESENTATIVENESS AND COMMISSIONING (R-05 F28): matrix of what the twin can test directly, partly, only in another facility, or only by analysis (gravity, dust, radiation); staged plan: proposed, built, commissioned, test done, independently accepted | Claude | Open (R-05, 2026-12-01)"
+   },
+   "named_fix_text": "OpenItems row: OI-269 | EARTH TWIN REPRESENTATIVENESS AND COMMISSIONING (R-05 F28): matrix of what the twin can test directly, partly, only in another facility, or only by analysis (gravity, dust, radiation); staged plan: proposed, built, commissioned, test done, independently accepted | Claude | Open (R-05, 2026-12-01)",
+   "closest_open_items": {
+    "OI-407": "OI-407 TP-20 IN PROCEDURES v8 (R-09): replace TP-20's pre-P10 1.4% margin with the P10 margin (about 4.8%, E-213) and make TP-20 an integrated production test: edible and dry biomass, calories, protein, harvest index, water and nutrient use, light energy, temperature and humidity, CO2 uptake, O2 rel",
+    "OI-393": "OI-393 FIRE TEST MATERIALS DATA (E-311): List every cabin material, document its flammability, smoke, toxicity and off-gassing data, and show the fire tests (TP-01, TP-02, TP-17) represent all materials and assemblies of the design. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+    "OI-375": "OI-375 WHOLE-SYSTEM ALTERNATIVES (E-311): Compare fundamentally different food systems (for example all stored food, microbial or other non-crop production, and hybrids) against the crop-based concept at whole-system level, with the criteria and result. Claude Open (2026-12-06), from the E-311 point"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P385-001"
+  },
+  {
+   "qid": "Q-3078",
+   "question": "Can the system reject normal and emergency heat?",
+   "context": [
+    "G3 — Fire and explosion",
+    "G4 — Electrical safety",
+    "G5 — Thermal safety"
+   ],
+   "answer": "No",
+   "basis": "Heat rejection is sized by desk analysis (normal loads; emergency sink E-064), not shown. [Re-recorded for release 2026-12-29-RevFY-E-501: blind readers of P383 and P384 corrected the follow-up: P1 rates only the fan coils of the corridor, and T5 is the one written test that reads a room under its own coolant. The answer is unchanged; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "E-064",
+    "question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md",
+    "E-199"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "NT"
+   ],
+   "fix": "OI-297",
+   "follow_up": {
+    "why_not": {
+     "kind": "cannot be done at this stage",
+     "text": "Heat rejection is sized by desk analysis (normal loads; emergency sink E-064). No written test measures a radiator or the emergency loop at its load. T5 stops one coolant half loop of a room in the Earth twin and reads its flow and room temperature (pass marks in E-199), P1 rates the corridor's fan coils, and P5 tests only the cleaning robot for the Mars radiator. Nothing has been run (FACT-01)."
+    },
+    "to_yes": "Measured results for a radiator panel, one room's coolant loop (T5) and the emergency loop, together with an hourly heat simulation, show that normal and emergency heat are rejected at the worst case with margin.",
+    "next_step": {
+     "action": "Write a test for the part no test covers: one radiator panel and the emergency loop at a scaled load, with a pass mark taken from E-064 and E-173 [CL].",
+     "who": "Claude writes it; a thermal-vacuum laboratory would run it",
+     "costs_money": "no to write, yes to run"
+    },
+    "links": [
+     {
+      "id": "P1",
+      "why": "corridor fan coils only"
+     },
+     {
+      "id": "OI-297",
+      "why": "heat paths and worst-case rejection"
+     },
+     {
+      "id": "OI-405",
+      "why": "hourly energy and heat simulation"
+     },
+     {
+      "id": "E-064",
+      "why": "emergency heat sink TCS-EM"
+     },
+     {
+      "id": "OI-382",
+      "why": "backup cooling capacity"
+     },
+     {
+      "id": "FACT-01",
+      "why": "no test procedure run"
+     },
+     {
+      "id": "Q-1765",
+      "why": "same gap: simultaneous peaks"
+     },
+     {
+      "id": "E-199",
+      "why": "pass marks of T5, half loop lost"
+     },
+     {
+      "id": "P5",
+      "why": "radiator cleaning robot only"
+     },
+     {
+      "id": "E-173",
+      "why": "emergency heat load and radiator size"
+     }
+    ],
+    "recheck_when": "A heat rejection test is written or run, or OI-405's hourly simulation is published."
+   },
+   "evidence_text": {
+    "E-064": "Experiments row: E-064 | Emergency heat sink independent of the habitat loop for H12 (OI-121); O4 egress drawn for H21 (DR-15); Rev M detail gaps (OI-122); Rev N / N2 | prereg, e064_sink.py, inputs, draw_n.py, check_e064.py, review packets (FROZEN_HASHES_E064.txt); round 2 set and amendment A1 frame_check.py (FROZEN_HASHES_E064_round2.txt) | Sink: lightest option meeting 14 sols at 47.5 kW, no shared part with TCS-HAB, rooms at or below 30 C, one-pump-failure tolerant, Moon and Mars; controls S0 must fail and seeded S1x must fail on sharing; independent recompute within 1%. Drawing PASS rule as E-058 with decoy, one fix round; hazard OI-107 rule with decoys and seeded claim | S1 shared emerg [...]",
+    "question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md": "File question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md (first lines): --- title: \"Earth-twin test procedures v7: TP-20 and TP-21 pass marks reset for crop baseline P10 (DR-87, OI-262); otherwise as v6\" date: 2026-11-29 author: Christopher Blake Head, Navigator's Log R&D (drafted by Claude [CL]; programme order decided by Christopher, DR-83) status: AI safety gate not passed; human review required (DR-25). Paper procedures; no spending; to be reviewed by the lab or engineer who runs each test. --- # Earth-twin test procedures v7 (v6 with the TP-20 and TP-21 pass marks reset for P10; 35 written) ## Plain-language summary - **v7 resets two pass marks for the bigge [...]",
+    "E-199": "Experiments row: E-199 | Failure-injection campaign: single failures and what is kept; Earth-twin failure test plan v1 (R-02 1b, DR-76) | prereg, inputs, script hashed in FROZEN_HASHES_E199.txt; post hoc R4 and robots-on arithmetic hashed after | R1 reserve draw at most 2.0 t minus 30 d of grown food (1,575 kg); R2 habitat O2 makeup at most 1.5 x 5.19 kg/d; R3 crop CO2 at least 14 d; R4 added crew time at most 2 h/d. Cases: lose each room, one reactor out, digester down 30 d, no CO2 return 30 d, half loop lost 14 d; control none; decoy all rooms lost | Food passes in every single failure (worst G1: 548 kg over 146 d). O2 fails for room loss G2 to G4 (8.5 to 9.7 kg/d) and no CO2 return (13.0  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-297 | RESOURCE CLOSURE, HEAT AND UNITS (question ledger review, 2026-12-01): one closed account on the P10 crops for water, O2, CO2, nitrogen, phosphorus and trace nutrients, heat and stored inventory over the full stay ([struck: 500 days and 500 sols] [struck: 500 sols on the Moon and on Mars, DR-28] 500 sols on Mars and the same 513.75 days on the Moon, DR-90), with accumulation, losses, startup, maintenance and shutdown needs, minimum and maximum demand, heat paths and worst [...]",
+   "closest_open_items": {
+    "OI-167": "OI-167 SAFETY WP4 Heat, power-free heater, emergency heat sink (18 groups) Claude Open; gas bank stand-off held (D-620); berm geometry to draw",
+    "OI-405": "OI-405 HOURLY ENERGY AND HEAT (R-09): one hour-by-hour power and heat simulation across lighting on and off, cooking and robot peaks, pump and cooling failures, one and two reactors out, and emergency heat rejection, with water recovery taken as a range rather than a fixed 98%; daily averages cannot",
+    "OI-389": "OI-389 PROOF TESTING OF LATENT SAFEGUARDS (E-311): For every backup and emergency path, analyse the proof-test interval and coverage that detect a hidden failure before demand, and whether each can be tested on line without disturbing normal operation. Claude Open (2026-12-06), from the E-311 pointe"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P385-002"
+  },
+  {
+   "qid": "Q-1406",
+   "question": "Are buckling and local instability evaluated?",
+   "context": [
+    "SECTION 9 — MECHANICAL, STRUCTURAL, AND THERMAL SYSTEMS"
+   ],
+   "answer": "No",
+   "basis": "~~Buckling is checked only for the Earth vacuum chamber (E-094, hand method), with a proof test written (TP-28).~~ Buckling is checked by hand methods for the Earth vacuum chamber (E-094, with a proof test written, TP-28); for the room shells and the spine under their soil with no air inside, with the soil taken as an even squeeze (E-112, E-117); for a room shell again with the soil where it really sits (E-499: it gives way at 101 kPa against a soil pressure of at most 2.8 kPa); and for the posts of the Moon's soil deck (E-501). Not checked: the deck's sheet and hoops (stress and sag only), racks, floors, the spine under uneven soil, and shell openings. No qualified person has reviewed any of it. [Re-answered for release 2026-12-29-RevFY-E-501: the old wording missed E-112 and E-117, and E-499 and E-501 add more; blind readers of P383 and P384 corrected two drafts of this answer. The No stands on OI-289; chosen by Claude [CL].]",
+   "evidence": [
+    "E-094",
+    "TP-28",
+    "E-112",
+    "E-117",
+    "E-499",
+    "E-501"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-289",
+   "evidence_text": {
+    "E-094": "Experiments row: E-094 | DR-33: Earth plan basis and design deltas (Fresno hybrid ground twin; northern community version) | inputs_frozen.json 375a067a...; E094_preregistration.md d276bcaa...; e094_run.py 66b83061... | R1 true room as vacuum chamber, ring-stiffened 8.4 m cylinder, frames 1.0 m [CL], buckling factor 3 [CL], FLAG steel over 25 mm at full vacuum; R2 heat and evaporative water, FLAG over 5 t/day; R3 energy and PV; R4 metabolic simulator flows; R5 calories per room vs 1,000-person town, FLAG under 1%. Control: same pressure as internal load on Mars and Moon | R1 load 43.6 kPa operating, 100.1 full vacuum; steel 7.8 / 10.8 mm, aluminium 11.8 / 16.2 mm (rings extra); control 2.4 m [...]",
+    "TP-28": "Test procedure (TP-V7): TP-28 Earth chamber outside-pressure proof. TP-20 found the headline claim's real margin: to keep Earth food at most half the menu (REQ-003) once EVA days are counted, the crops must reach 98.6% of the model's yield, a margin of about 1.4%, not the 2.5 points DR-06 set against the 3,020 kcal base. Still not written: the human-factors trial named on the Earth page (a study design, not a pass-fail test; OI-260 keeps it open). v5 adds batch 5 and completes the set: P2 power-free burner at Moon and Mars outside pressure, P3 vessel proof test and relief valves, P4 radiation on the power switches, P5 the Mars radiator cleaning robot in Mars dust, P6 Earth-twin throttling, P [...]",
+    "E-112": "Experiments row: E-112 | Recommendations for HOLD 59 (shell material and thickness) and HOLD 62 (frame, insulation, liner allowance) | prereg c611eb67...; inputs 431a6df2... (NASA-STD-5001B Table 5, ISS shells NTRS 19960017822, LAT-2 NTRS 20080013395); e112_size.py 86a0646d... | HOLD 59: lighter alloy passing pressure, heritage and buried-depressurized checks; within 10% prefer ISS 2219. HOLD 62: remedy keeping 124 m2, 2.55 m and bay fit; else options | Controls pass (LAT-2 0.028 cm reproduced). Skin 4.5 to 6 mm, T rings 0.10 m at 1.0 m; 2195 11% lighter (10.7 vs 12.0 t). Found E-104/E-105 mismatch: 7.7 m outside vs 7.7 m room. Flown stack 0.15 m/side; no remedy met the rule exactly | HOLD 5 [...]",
+    "E-117": "Experiments row: E-117 | Spine wall allowance (OI-214 item 1); drawing set Rev AU | prereg 8873b62e...; e117_spine.py 70b80102...; E-112 inputs 431a6df2... | Positive control must reproduce E-112 at 7.70 m; adopt sized wall (a) if strength passes, else copy the 0.151 m growth wall (b); control fail adopts nothing | Control PASS. Spine needs 0.78 mm (pressure), 2.6 mm (cover); minimums govern: 3.0 mm skin, 0.05 m frame; wall 0.098 m, outside 3.44 m (b would be 3.54 m); gas 234 m3; shell 3.3 t (b 6.2 t); 3 sections; modules 0.098 m further out; total volume +0.4% | (a) adopted under the frozen rule; Rev AU D1 to D19 PASS, frame 0 | 3.0 mm and 0.05 m minimums; cover load on spine; volume inside [...]",
+    "E-499": "Experiments row: E-499 | Can a closed room, with its domed ends counted, carry its soil with no air inside? | prereg_E499.md; amendment A1; run_E499.py; FROZEN_E499.txt | Twice the load: stress at most 323 MPa and gives way at 4 times the soil pressure or more. Real load: moves at most 19 mm. How far one side may be ahead. Controls: ring limit, Windenburg and Trilling, decoy | Strength passes everywhere (at most 186 MPa). On a bed 3 m wide a room on Mars moves up to 34.8 mm; on a bed 6 m wide 14.9 mm, on the Moon 6.5 mm. On a 3 m bed a bare room can roll once one side is more than 0.3 m ahead | PASS with beds 6 m wide on both worlds. With one domed end giving nothing it still does not break, [...]",
+    "E-501": "Experiments row: E-501 | How big is the deck, what does it weigh, and is more water better? (HOLD 178) | prereg_E501.md; run_E501.py; pick_note.md; post_E501.py; check_drawings_E501.py; drawing_system_RevFY; FROZEN_E501.txt | Sized at twice the load; the hanging deck doubles the push on its posts. Least mass flown wins; within 20% the fewest parts outside | Deck, posts and sole plates 6.0 t for the growth rooms, 8.1 t with the commons and corridor: 0.8 mm waved sheet, 40 mm hoops, 55 mm glass-epoxy posts 0.15 m tall. Rooms hold 106.0 to 111.1 h, 102.3 to 107.2 h two weeks after the soil goes on, 94 to 99 h before it. More water instead: 9.25 t, or 4.85 t with posts under the rooms (7.4 to 10 [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-289 | STRUCTURES AND MATERIALS BEYOND CONCEPT (question ledger): load cases (static, dynamic, impact, vibration, fatigue), buckling, joints and welds, safety factors, stress concentrations, corrosion and compatibility, material properties over the temperature and oxygen range, inspection and replacement; with the human packet (OI-273) | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-589": "OI-589 SOIL BAGS (HOLD 178): bag cloth and its mass, whether walls 3.9 m high stand, what the load on top does to the insulation and shell, and the real digging and filling rate (RASSOR 2.7 t a day against IPEx 10 t in a lunar day) Claude Open (2026-12-28), from E-484; E-499 to E-501 (2026-12-29, DR",
+    "OI-601": "OI-601 SOIL DECK ON THE MOON (E-501, HOLD 185, D-802): how the post feet stand on the shell through the blanket, how the edges and domed ends are closed, how dust is kept out of the gap, how robots set it and how many days that adds, loads while bags are being placed, and a test of a pressed and a f",
+    "OI-305": "OI-305 INSTALLATION AND DEPLOYMENT (question ledger review, 2026-12-01): build sequence, installation loads and checks, and deployment constraints per site, beyond transport (E-198), cable laying (E-136) and on-site bolting (DR-39). E-479 (2026-12-28, DR-195) needs it for the series and adds: how a "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P385-003"
+  },
+  {
+   "qid": "Q-2428",
+   "question": "MS-010 Fire damages a major subsystem Can the habitat preserve essential functions?",
+   "context": [
+    "Restore agriculture and research",
+    "Return to normal operation",
+    "ID Scenario Required survival question"
+   ],
+   "answer": "No",
+   "basis": "~~Preserving essential functions after fire damage is not analysed beyond isolation design (E-061).~~ In part, on paper. Power: the two essential boards sit apart, so one fire leaves every other room a live feeder (E-151, DR-58). Emergency cooling: a fire in one corridor segment can cut it for up to two rooms, but never for a room that still has power (E-170, DR-64). Air: four crew cut off in a room by a corridor fire have at least 7.6 h in the dark, against 4 h needed (E-061, E-376). Food and oxygen: with any one growth room lost, whatever the cause, food holds and the habitat must make up to 9.7 kg of oxygen a day (E-199, DR-78). Not analysed: water, controls and data after a fire, smoke and soot in the rooms that are left, and bringing a burned room back. [Re-answered for release 2026-12-29-RevFY-E-501: blind readers of P383 and P384 showed that E-151, E-170, E-199 and the breathing times of E-061 and E-376 were left out. The No stands on OI-311; chosen by Claude [CL].]",
+   "evidence": [
+    "E-061",
+    "E-151",
+    "DR-58",
+    "E-170",
+    "DR-64",
+    "E-376",
+    "E-199",
+    "DR-78",
+    "OI-311"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-311",
+   "evidence_text": {
+    "E-061": "Experiments row: E-061 | Spine fire, smoke isolation and a second way out (OI-111, OI-112; H21, H28); Rev K drawings and blinded review | prereg, A1 (adds O4), A2 (O1 chosen; review plan; no fix rounds); e061_options.py, draw_k.py, check_e061.py, review packets (hashes in FROZEN_HASHES_E061.txt) | Cheapest option giving every module a fire-free route or 4 h refuge for 4 crew, inside egress limits; control without segment hatches (15 cut cases); independent recompute within 0.5%; drawing PASS = both reviewers, every real sheet can start work, comfortable, no material issue; hazard rule OI-107 with 2 decoy claims | O1 chosen (0.6 t); O4 only full-route option (6.4 t). Refuge 21.9 h growth, 16. [...]",
+    "E-151": "Experiments row: E-151 | Where do MDP-01, the transfer switches and the essential buses go in the spine? (OI-98, part) | prereg, inputs and script hashed in FROZEN_HASHES_E151.txt (frozen before running) | R1 every run sizes under E-150 rules and every path at most 3% drop; R2 one fire in any spine segment or module leaves every growth room whose hatch is elsewhere at least one live essential feeder; R3 cabinets fit a 2.35 m wall run and the cross-section with 0.9 m by 2.0 m working space; R4 lowest aluminium among passing layouts. Controls: C1 all-in-one layout fails R2; C2 small section passes R3; C3 reproduce E-150 715.5 kg | No layout passes all rules: only C (ESB-02 at the far end with  [...]",
+    "DR-58": "Decision: AI safety gate not passed; human review required (DR-25). Basis: E-151, DR-16, DR-15, E-150. Decided by Christopher Blake Head on 2026-11-27 (chose the recommended option). Options drafted by Claude [CL]. Plain-language summary: MDP-01 and essential bus ESB-01 sit at the habitat end of the spine; ESB-02 sits at the far end with its own backup feed through the far-end connector, so one fire anywhere cannot cut survival power to the growth rooms it has not reached. With both backup feeds at the habitat end, one fire there cuts G2, G3 and G4. A sourced 4000 A board is 2.90 m long against 2.35 m of wall between hatches, so MDP-01 must be a slim direct-current board no longer than 2.35  [...]",
+    "E-170": "Experiments row: E-170 | Emergency loop (TCS-EM) header route: spine or outside (HOLD 138); decided DR-64 | prereg, inputs, script hashed in FROZEN_HASHES_E170.txt; post hoc script hashed separately | R1 worst single-segment spine fire, modules with no heat path (route matches the power design if 0); R2 penetrations; R3 outside-route heat leak; study does not choose, options to Christopher. Control C1 all routes reach all modules with no fire | No heat path worst: outside 0, inside far end 2, inside habitat end 4. Post hoc powered but uncooled: 0, 0, 3. Outside heat leak 0.46 kW Moon, 0.96 kW Mars (35 to 83 kg) | DR-64: inside the spine from the far end; HOLD 138 resolved (Rev CM) | Preregis [...]",
+    "DR-64": "Decision: AI safety gate not passed; human review required (DR-25). Basis: E-170, E-169, DR-58. Decided by Christopher Blake Head on 2026-11-28 (chose the recommended option). Options drafted by Claude [CL]. Plain-language summary: the TCS-EM headers (DN25) run along the spine but enter at the far end, opposite the habitat loop, so a fire in any one spine segment leaves no powered module without cooling, matching the power design (DR-58). Shirtsleeve access; 2 spine-shell and 8 internal hatch-bulkhead penetrations. Options: inside from far end (chosen); outside under regolith (no module without a heat path in any single fire, but 14 shell penetrations, EVA or digging for repair, heat leak ab [...]",
+    "E-376": "Experiments row: E-376 | Older models moved from the pre-DR-46 room to the current room (OI-517): E-060, E-061, E-062, E-068 egress and freeze, E-071; Rev EZ to Rev FA | evidence/E376/prereg_E376.md (a87fd392) frozen first; six scripts unchanged (hashes checked); controls reproduced all six published outputs exactly; only the room geometry file differs (sizing_dr88 for sizing_e059); E-105 excluded (it derives the DR-46 room from the old one) | DR-117 template: no passing must-keep rule may fail; E-068 matches_E061 and K3 judged on the control only; predictions records excluded | No pass-to-fail; one fail-to-pass: the Moon module now holds 5 degC for 100 h on insulation alone (E-068 freeze, 1 [...]",
+    "E-199": "Experiments row: E-199 | Failure-injection campaign: single failures and what is kept; Earth-twin failure test plan v1 (R-02 1b, DR-76) | prereg, inputs, script hashed in FROZEN_HASHES_E199.txt; post hoc R4 and robots-on arithmetic hashed after | R1 reserve draw at most 2.0 t minus 30 d of grown food (1,575 kg); R2 habitat O2 makeup at most 1.5 x 5.19 kg/d; R3 crop CO2 at least 14 d; R4 added crew time at most 2 h/d. Cases: lose each room, one reactor out, digester down 30 d, no CO2 return 30 d, half loop lost 14 d; control none; decoy all rooms lost | Food passes in every single failure (worst G1: 548 kg over 146 d). O2 fails for room loss G2 to G4 (8.5 to 9.7 kg/d) and no CO2 return (13.0  [...]",
+    "DR-78": "Decision: AI safety gate not passed; human review required (DR-25). Basis: E-199 failure-injection campaign. Decided by Christopher Blake Head on 2026-11-29 (chose the recommended options). Options drafted by Claude [CL]. Plain-language summary: losing one growth room needs up to 9.7 kg/d of habitat O2, so IR-10 is raised to 10 kg/d; with one reactor out the harvest robots stay on and crop light dims to about 84 to 88% instead of 8.4 h/d of hand harvest. Options not chosen: food-system O2 store; accept and flag; accept hand harvest; robots on in wheat rooms only.",
+    "OI-311": "OpenItems row: OI-311 | FIRE AND ESCAPE SCENARIOS (E-244): fire scenarios across every compartment, including places no crew member can reach; reignition; side effects of the water mist on people and life support and the water it needs under failure conditions; post-fire cleanup and recovery and keeping essential functions after fire damage; refuge and evacuation drills (DV-162), leaving a refuge without crossing the hazard, abandoning a compartment; a test of fire isolation from the crop rooms | Claude, then human fire and safety review | Open (E-244, 2026-12-03)"
+   },
+   "named_fix_text": "OpenItems row: OI-311 | FIRE AND ESCAPE SCENARIOS (E-244): fire scenarios across every compartment, including places no crew member can reach; reignition; side effects of the water mist on people and life support and the water it needs under failure conditions; post-fire cleanup and recovery and keeping essential functions after fire damage; refuge and evacuation drills (DV-162), leaving a refuge without crossing the hazard, abandoning a compartment; a test of fire isolation from the crop rooms  [...]",
+   "closest_open_items": {
+    "OI-393": "OI-393 FIRE TEST MATERIALS DATA (E-311): List every cabin material, document its flammability, smoke, toxicity and off-gassing data, and show the fire tests (TP-01, TP-02, TP-17) represent all materials and assemblies of the design. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+    "OI-590": "OI-590 GROUND SUPPORT (HOLD 179): what the rooms and corridor stand on. If rooms rest on the ground the corridor belly is 2.13 m up. Planning: rooms on packed beds, corridor on steel stands; settlement between them would strain the doorway necks Claude Open (2026-12-28), from E-484; E-499 (2026-12-2",
+    "OI-150": "OI-150 Viewports in growth module hatches HT-Gn-01: pressure rating, mass, fire rating (E-070) Claude Open | UPDATED 2026-12-28: E-480 uses a 0.22 m window; pressure rating, glass and fire rating still open"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P385-004"
+  },
+  {
+   "qid": "Q-2242",
+   "question": "Have cooling failures been evaluated?",
+   "context": [
+    "B. Food and agriculture",
+    "C. Power and thermal",
+    "Yes No Clear"
+   ],
+   "answer": "Yes",
+   "basis": "Cooling failures are evaluated (loss-of-coolant response E-062; emergency heat sink E-064).",
+   "evidence": [
+    "E-062",
+    "E-064"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-062": "Experiments row: E-062 | Rev K review fixes as Rev L (OI-114 to OI-118): non-lighting allowance split, loss-of-coolant response, reserve valving, return smoke isolation, drafting | prereg, A1, round 1 note; e062_calc.py, draw_l.py, lib_draw.py, check_e062.py, review packets (hashes in FROZEN_HASHES_E062.txt) | Allowance: totals conserved, largest-load module largest in all sensitivity cases; coolant: cheapest option whose leftover heat fits a drawn heat path, lights-off control must fail, broken-fix control must fail; recompute within 0.5%; drawing PASS rule as E-058 with decoy, at most one fix round; hazard OI-107 rule with 2 decoys and 1 seeded undrawn claim | Allowance moved 16 to 21 kW t [...]",
+    "E-064": "Experiments row: E-064 | Emergency heat sink independent of the habitat loop for H12 (OI-121); O4 egress drawn for H21 (DR-15); Rev M detail gaps (OI-122); Rev N / N2 | prereg, e064_sink.py, inputs, draw_n.py, check_e064.py, review packets (FROZEN_HASHES_E064.txt); round 2 set and amendment A1 frame_check.py (FROZEN_HASHES_E064_round2.txt) | Sink: lightest option meeting 14 sols at 47.5 kW, no shared part with TCS-HAB, rooms at or below 30 C, one-pump-failure tolerant, Moon and Mars; controls S0 must fail and seeded S1x must fail on sharing; independent recompute within 1%. Drawing PASS rule as E-058 with decoy, one fix round; hazard OI-107 rule with decoys and seeded claim | S1 shared emerg [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-405": "OI-405 HOURLY ENERGY AND HEAT (R-09): one hour-by-hour power and heat simulation across lighting on and off, cooking and robot peaks, pump and cooling failures, one and two reactors out, and emergency heat rejection, with water recovery taken as a range rather than a fixed 98%; daily averages cannot",
+    "OI-382": "OI-382 THERMAL SURVIVAL AND BACKUP COOLING (E-311): Show the crew can hold a survival thermal state at reduced power, work out the time to an unacceptable temperature in every space after cooling loss, and show the backup cooling starts and has the capacity claimed. Claude Open (2026-12-06), from th",
+    "OI-380": "OI-380 ATMOSPHERE AND PRESSURE IN FAILURES (E-311): Show O2, CO2 and pressure stay within limits with a compartment isolated, in single and double failures and after a pressure regulator failure, and table the pressure differences between all compartments. Claude Open (2026-12-06), from the E-311 po"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P385-005"
+  },
+  {
+   "qid": "Q-2571",
+   "question": "Are all critical loads identified?",
+   "context": [
+    "Inspired oxygen partial pressure 17.07 kPa 17.08 kPa",
+    "Required gas accounting",
+    "Required calculations"
+   ],
+   "answer": "Yes",
+   "basis": "Critical loads are identified on the power sheets and in the load-shed plan. [Re-checked against the Rev EQ drawings in E-360 (the copies reviewers read had stopped at Rev EG); still holds.] [Re-recorded for release 2026-12-11-RevFE-E-388: D-201's survival load row now prints the itemized Moon range, 35 to 43 kW (E-386), in place of 32 to 43 kW (C-253); the Earth twin sheet D-202 reads 'not itemized' (OI-523); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "question-ledger/projects/mars-to-table/evidence/Moon_load_shed_plan_v8.md",
+    "D-201"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "question-ledger/projects/mars-to-table/evidence/Moon_load_shed_plan_v8.md": "File question-ledger/projects/mars-to-table/evidence/Moon_load_shed_plan_v8.md (first lines): # Moon load-shed plan v8 (DR-31, DR-51, DR-54, E-156, E-157, E-162, E-173, E-177, DR-67, E-199, DR-78, E-200) Date 2026-11-29 (v8, about 10:50 PT). Replaces v7 (E-177), kept unchanged in E177/. AI safety gate not passed; human review required (DR-25). ## Plain-language summary - **What changed.** With one reactor out, the harvest robots now stay on (DR-78) instead of pausing for hand harvest. - **The cost.** Crop light drops from 90.0% to about 86.5 to 88.8% on the Moon (86.4 to 88.7% on Mars), with every conversion loss counted (E-200). - **The gain.** About 8.4 crew hours a day of hand harvest are [...]",
+    "D-201": "Sheet D-201 Moon power one-line (fission, lunar south pole): D-200 / HOLD 77 / HOLD 78 / 4 / DR-31 / 100 / DR-30 / 400 / DR-31 / 274.9 / E-136 / 288.4 / E-339 / 35 to 43 / E-386 / 3,000 / E-136 / 44.8 / E-136 / 1,109 / E-136 / 4,438 / E-136 / 3.06 / E-091 / 80.8 to 82.9 / E-216 / 48.8 / E-216 / 13.5 / E-216 / Each unit is a NASA-class fission surface power system whose shield keeps dose low in its shadow toward the base; / the stand-off is set so the four units together add little dose per crew shift (E-091). / Once every conversion loss is counted, including the panel converters and cables inside the base, one unit out / keeps the harvest cells running (DR-78) and, with the bigger crop plan [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-519": "OI-519 DUAL-SOURCE LOSS RESTORE TIME (E-380): if MDP-01 and BKP-HAB are lost together, the two ride-through batteries carry the growth modules' survival loads about 2.9 h (worst case), and a Mars module then holds 5 degC about 5.6 h more, so a source must return within about 8.5 h on Mars (about 108",
+    "OI-303": "OI-303 HAZARD REGISTER COMPLETION (question ledger review, 2026-12-01): assess the 122 Critical groups not assessed at Rev Z; add likelihood scoring to hazards; a startup and shutdown hazard sweep; a systematic search of each optimization for new failure modes Claude Open (question ledger review, 20",
+    "OI-409": "OI-409 P10 RESIZE PRIORITY AND ADDITIONS (R-09): both outside reviewers rate the P9 basis still on D-100, D-200, D-202, D-300, D-310, D-320 and D-402 critical, so OI-262's resize is the recommended next engineering release. Add to it: D-501 on the P10 residue basis (HOLD 158), an equipment-by-equipm"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P385-006"
+  },
+  {
+   "qid": "Q-1215",
+   "question": "Are AI-generated calculations independently verified?",
+   "context": [
+    "SECTION 16 — AI, AUTOMATION, AND COMPUTATIONAL ASSISTANCE"
+   ],
+   "answer": "No",
+   "basis": "AI-made calculations are recomputed by second scripts in many experiments (E-001 to E-050, E-210), but not by a person. [Re-answered for release 2026-12-10-RevES-E-365 after blind review P276 (both reviewers): fix moved from ~~OI-273~~ to OI-355: OI-355 (a person reviews code and checks calculations by hand) names this gap; OI-273 is the code and qualification packet; the No stands; chosen by Claude [CL].]",
+   "evidence": [
+    "E-210"
+   ],
+   "facts": [
+    "FACT-02"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-373",
+   "evidence_text": {
+    "E-210": "Experiments row: E-210 | Fresh check of the grown-food balance at lit area, milling included, with an independent recompute (DR-85) | prereg, input bundle, method note, script hashed in FROZEN_HASHES_E210.txt; helper agent given only bundle and note | A lit within 1% of 1,585.49; decoy D floor at least 5% low; K helper agrees within 0.5% | A pass (1,588.3, +0.18%); D pass (1,497.2, -5.57%); K pass (helper 1,588.3 and 1,497.2) | Cause confirmed: floor area used as growing area, plus non-USDA energy values; REQ-003 not at risk from this gap; E-199, E-201, E-207 corrected (verdicts unchanged) | Room-level rescaling by module lit-to-floor ratio is approximate for salad crops | 2 (two independent [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-373 | OUTSIDE FALSIFICATION REVIEW (E-311): Have an outside human reviewer name the evidence most likely to reverse a major decision, the most consequential hidden assumption, the worst configuration discrepancy and the ways the mission could fail with all modelled targets met, and hold or schedule an unknown-unknowns workshop. | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+   "closest_open_items": {
+    "OI-511": "OI-511 FIX-TARGET SWEEP FOR OI-273 (blind review P276 to P280): 62 answers name OI-273 (the human code and qualification packet) as their fix; three that came up for a second look on 2026-12-10 (Q-1864, Q-1215, Q-2105) all pointed at it wrongly, and both reviewers named a better open item each time ",
+    "OI-355": "OI-355 CODE REVIEW AND SOFTWARE CHECKS (E-311): Have a person review project scripts and AI-written code changes, check each major calculation's code against an independent hand calculation, add input range checks to the scripts, and record the technical reason each software tool was chosen. Claude ",
+    "OI-273": "OI-273 HUMAN PACKET: CODE AND QUALIFICATION PATHS (R-05 F26, F27): pressure vessels and Earth chamber (code, jurisdiction, materials, welds, fatigue, buckling, supports, inspection, proof test and stored energy, authority); 160 V dc electrical qualification; process-safety review of residue loop, me"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P385-007"
+  },
+  {
+   "qid": "Q-0481",
+   "question": "Are buckling and stability evaluated?",
+   "context": [
+    "SECTION 7 — MATERIALS, STRUCTURES AND MECHANICAL DESIGN"
+   ],
+   "answer": "No",
+   "basis": "~~Buckling is checked only for the Earth vacuum chamber by a hand method (E-094), with a proof test written (TP-28); no other structure is checked.~~ Buckling is checked by hand methods for the Earth vacuum chamber (E-094, with a proof test written, TP-28); for the room shells and the spine under their soil with no air inside, with the soil taken as an even squeeze (E-112, E-117); for a room shell again with the soil where it really sits (E-499: it gives way at 101 kPa against a soil pressure of at most 2.8 kPa); and for the posts of the Moon's soil deck (E-501). Not checked: the deck's sheet and hoops (stress and sag only), racks, floors, the spine under uneven soil, and shell openings. No qualified person has reviewed any of it. [Re-answered for release 2026-12-29-RevFY-E-501: the old wording missed E-112 and E-117, and E-499 and E-501 add more; blind readers of P383 and P384 corrected two drafts of this answer. The No stands on OI-289; chosen by Claude [CL].]",
+   "evidence": [
+    "E-094",
+    "TP-28",
+    "E-112",
+    "E-117",
+    "E-499",
+    "E-501"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-289",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Desk checks exist for the Earth vacuum chamber (E-094), the room shells and the spine under an even squeeze of soil (E-112, E-117), a room shell under its real soil load (E-499) and the posts of the Moon's soil deck (E-501). The deck's sheet and hoops, racks, floors, the spine under uneven soil and shell openings have none, and no qualified person has reviewed any of them (OI-289)."
+    },
+    "to_yes": "Each structure under compression or outside pressure has a buckling check by a stated method, reviewed by a qualified person.",
+    "next_step": {
+     "action": "List the structures that see compression or outside pressure and have no check yet (deck sheet and hoops, racks, floor beams, hatch and crossover openings), and run the spine under uneven soil first with E-499's method, labelled desk [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "E-112",
+      "why": "room shell, even soil squeeze"
+     },
+     {
+      "id": "E-117",
+      "why": "spine, even soil squeeze"
+     },
+     {
+      "id": "E-499",
+      "why": "room shell, real soil load"
+     },
+     {
+      "id": "E-501",
+      "why": "soil deck posts"
+     },
+     {
+      "id": "OI-289",
+      "why": "buckling"
+     },
+     {
+      "id": "E-094",
+      "why": "hand method"
+     },
+     {
+      "id": "TP-28",
+      "why": "chamber proof"
+     },
+     {
+      "id": "OI-273",
+      "why": "code paths"
+     },
+     {
+      "id": "HOLD 115",
+      "why": "chamber code design"
+     }
+    ],
+    "recheck_when": "OI-289 is reported, or TP-28's code design is done."
+   },
+   "evidence_text": {
+    "E-094": "Experiments row: E-094 | DR-33: Earth plan basis and design deltas (Fresno hybrid ground twin; northern community version) | inputs_frozen.json 375a067a...; E094_preregistration.md d276bcaa...; e094_run.py 66b83061... | R1 true room as vacuum chamber, ring-stiffened 8.4 m cylinder, frames 1.0 m [CL], buckling factor 3 [CL], FLAG steel over 25 mm at full vacuum; R2 heat and evaporative water, FLAG over 5 t/day; R3 energy and PV; R4 metabolic simulator flows; R5 calories per room vs 1,000-person town, FLAG under 1%. Control: same pressure as internal load on Mars and Moon | R1 load 43.6 kPa operating, 100.1 full vacuum; steel 7.8 / 10.8 mm, aluminium 11.8 / 16.2 mm (rings extra); control 2.4 m [...]",
+    "TP-28": "Test procedure (TP-V7): TP-28 Earth chamber outside-pressure proof. TP-20 found the headline claim's real margin: to keep Earth food at most half the menu (REQ-003) once EVA days are counted, the crops must reach 98.6% of the model's yield, a margin of about 1.4%, not the 2.5 points DR-06 set against the 3,020 kcal base. Still not written: the human-factors trial named on the Earth page (a study design, not a pass-fail test; OI-260 keeps it open). v5 adds batch 5 and completes the set: P2 power-free burner at Moon and Mars outside pressure, P3 vessel proof test and relief valves, P4 radiation on the power switches, P5 the Mars radiator cleaning robot in Mars dust, P6 Earth-twin throttling, P [...]",
+    "E-112": "Experiments row: E-112 | Recommendations for HOLD 59 (shell material and thickness) and HOLD 62 (frame, insulation, liner allowance) | prereg c611eb67...; inputs 431a6df2... (NASA-STD-5001B Table 5, ISS shells NTRS 19960017822, LAT-2 NTRS 20080013395); e112_size.py 86a0646d... | HOLD 59: lighter alloy passing pressure, heritage and buried-depressurized checks; within 10% prefer ISS 2219. HOLD 62: remedy keeping 124 m2, 2.55 m and bay fit; else options | Controls pass (LAT-2 0.028 cm reproduced). Skin 4.5 to 6 mm, T rings 0.10 m at 1.0 m; 2195 11% lighter (10.7 vs 12.0 t). Found E-104/E-105 mismatch: 7.7 m outside vs 7.7 m room. Flown stack 0.15 m/side; no remedy met the rule exactly | HOLD 5 [...]",
+    "E-117": "Experiments row: E-117 | Spine wall allowance (OI-214 item 1); drawing set Rev AU | prereg 8873b62e...; e117_spine.py 70b80102...; E-112 inputs 431a6df2... | Positive control must reproduce E-112 at 7.70 m; adopt sized wall (a) if strength passes, else copy the 0.151 m growth wall (b); control fail adopts nothing | Control PASS. Spine needs 0.78 mm (pressure), 2.6 mm (cover); minimums govern: 3.0 mm skin, 0.05 m frame; wall 0.098 m, outside 3.44 m (b would be 3.54 m); gas 234 m3; shell 3.3 t (b 6.2 t); 3 sections; modules 0.098 m further out; total volume +0.4% | (a) adopted under the frozen rule; Rev AU D1 to D19 PASS, frame 0 | 3.0 mm and 0.05 m minimums; cover load on spine; volume inside [...]",
+    "E-499": "Experiments row: E-499 | Can a closed room, with its domed ends counted, carry its soil with no air inside? | prereg_E499.md; amendment A1; run_E499.py; FROZEN_E499.txt | Twice the load: stress at most 323 MPa and gives way at 4 times the soil pressure or more. Real load: moves at most 19 mm. How far one side may be ahead. Controls: ring limit, Windenburg and Trilling, decoy | Strength passes everywhere (at most 186 MPa). On a bed 3 m wide a room on Mars moves up to 34.8 mm; on a bed 6 m wide 14.9 mm, on the Moon 6.5 mm. On a 3 m bed a bare room can roll once one side is more than 0.3 m ahead | PASS with beds 6 m wide on both worlds. With one domed end giving nothing it still does not break, [...]",
+    "E-501": "Experiments row: E-501 | How big is the deck, what does it weigh, and is more water better? (HOLD 178) | prereg_E501.md; run_E501.py; pick_note.md; post_E501.py; check_drawings_E501.py; drawing_system_RevFY; FROZEN_E501.txt | Sized at twice the load; the hanging deck doubles the push on its posts. Least mass flown wins; within 20% the fewest parts outside | Deck, posts and sole plates 6.0 t for the growth rooms, 8.1 t with the commons and corridor: 0.8 mm waved sheet, 40 mm hoops, 55 mm glass-epoxy posts 0.15 m tall. Rooms hold 106.0 to 111.1 h, 102.3 to 107.2 h two weeks after the soil goes on, 94 to 99 h before it. More water instead: 9.25 t, or 4.85 t with posts under the rooms (7.4 to 10 [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-289 | STRUCTURES AND MATERIALS BEYOND CONCEPT (question ledger): load cases (static, dynamic, impact, vibration, fatigue), buckling, joints and welds, safety factors, stress concentrations, corrosion and compatibility, material properties over the temperature and oxygen range, inspection and replacement; with the human packet (OI-273) | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-589": "OI-589 SOIL BAGS (HOLD 178): bag cloth and its mass, whether walls 3.9 m high stand, what the load on top does to the insulation and shell, and the real digging and filling rate (RASSOR 2.7 t a day against IPEx 10 t in a lunar day) Claude Open (2026-12-28), from E-484; E-499 to E-501 (2026-12-29, DR",
+    "OI-601": "OI-601 SOIL DECK ON THE MOON (E-501, HOLD 185, D-802): how the post feet stand on the shell through the blanket, how the edges and domed ends are closed, how dust is kept out of the gap, how robots set it and how many days that adds, loads while bags are being placed, and a test of a pressed and a f",
+    "OI-305": "OI-305 INSTALLATION AND DEPLOYMENT (question ledger review, 2026-12-01): build sequence, installation loads and checks, and deployment constraints per site, beyond transport (E-198), cable laying (E-136) and on-site bolting (DR-39). E-479 (2026-12-28, DR-195) needs it for the series and adds: how a "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P385-008"
+  },
+  {
+   "qid": "Q-2558",
+   "question": "Are oxygen and carbon dioxide balances linked to crop cycles?",
+   "context": [
+    "Dry oxygen partial pressure 19.21 kPa 18.87 kPa",
+    "Inspired oxygen partial pressure 17.07 kPa 17.08 kPa",
+    "Required gas accounting"
+   ],
+   "answer": "Yes",
+   "basis": "O2 and CO2 balances follow crop light and growth (hourly O2 with the light schedule, E-204; P10 CO2 store, E-217).",
+   "evidence": [
+    "E-204",
+    "E-217"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-204": "Experiments row: E-204 | Hour-by-hour O2 balance and the growth-room light schedule (R-03 C5) | prereg, inputs, script hashed in FROZEN_HASHES_E204.txt; run 2 correction note, inputs and script frozen before run 2; post hoc swing labelled | Hourly net = crops - crew - residue; crop dark respiration 0.2 of light rate [CL]; crew sleep 0.7 [CL]; schedules SA all together, SB pairs 12 h apart, SC rolling 6 h; IR-01 = chosen peak plus 50%; choose lowest peak removal, ties lowest supply; not SA goes to Christopher; control: hourly sums equal -5.19 kg/d; decoy: daily average shows no removal | Run 1 (16 h photoperiod everywhere, wrong): SA 0.32 / 1.10, SB 0.32 / 0.51, SC 0.04 / 0.61 kg/h removal /  [...]",
+    "E-217": "Experiments row: E-217 | Habitat interfaces with the P10 crops (DR-87, DR-88; OI-262 step 4) | prereg, e217_run.py (E-049 fill and rates; E-211 case() unchanged) and inputs hashed in FROZEN_HASHES_E217.txt | R1 worst room loss at most 10.0 kg/d O2 (DR-78); R2 IR-01 peak at most 0.1 kg/h; R3 new values reported | O2 makeup 5.19 to 4.70 kg/d; worst room loss 9.74 (G3) to 9.42 (G4) kg/d, E-199 basis; IR-01 peak 0.036 kg/h; CO2 store 300 kg; water 172.5 (bound 373.4) kg/d; vapour 64.1 kg/d; nutrients 378 to 757 kg per rotation; phase 1 within 1 to 16%. K1, K2 pass; K3 (E-211 room loss 7.73 vs E-199 9.74) disclosed, change added to E-199. R1, R2 pass. P1 right, P2 and P3 wrong | New interface val [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-407": "OI-407 TP-20 IN PROCEDURES v8 (R-09): replace TP-20's pre-P10 1.4% margin with the P10 margin (about 4.8%, E-213) and make TP-20 an integrated production test: edible and dry biomass, calories, protein, harvest index, water and nutrient use, light energy, temperature and humidity, CO2 uptake, O2 rel",
+    "OI-421": "OI-421 CROP ENVIRONMENT LIMITS (E-314 stage 3): acceptable humidity and CO2 ranges for each P10 crop, from sourced data, with what happens outside them; light survival is partly OI-280 and component temperatures OI-363, but humidity and CO2 limits have no item Claude Open (2026-12-07), from E-314 st",
+    "OI-158": "OI-158 SAFETY: size restriction orifice RO-CO2-Gn (HOLD 41) so a fully open CO2 supply cannot raise crew-level CO2 above 3 mmHg; second CO2 trip channel on its own analyzer (E-071) Claude Open | UPDATED 2026-11-25: E-084: RO-CO2-Gn 0.91 mm at 150 kPa supply drawn on Rev AF (3 mmHg not reached within"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P385-009"
+  }
+ ]
+}
