@@ -3,6 +3,7 @@ AI safety gate not yet passed; human review required (DR-25). Newest first. To s
 
 | Commit | Date | What it holds |
 |---|---|---|
+| a819aedf2 | 2026-12-28 | Release 2026-12-28-RevFU-E-484: how the base is built and started, new sheet D-801 |
 | 6206d090f | 2026-12-28 | Release 2026-12-28-RevFT-E-483: crossover tunnels moved, racks refitted to the whole crop plan, hatch sheet D-404, set points for 14 trips |
 | 7959874bf | 2026-12-28 | Release 2026-12-28-RevFS-E-481: hatches worked out and the walkthrough given real doors; crossover tunnels found blocked as drawn |
 | e6121bef4 | 2026-12-28 | Release 2026-12-28-RevFS-E-479: detailed 3D walkthrough of the Mars and Moon base; seed cassette priced; series scene list |

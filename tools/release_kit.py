@@ -13,7 +13,7 @@ part of the lost builder.
 Usage: python3 tools/release_kit.py [--check]   (--check changes nothing and only runs the gate)
 AI safety gate not yet passed; human review required (DR-25).
 """
-import json, os, re, sys, hashlib, datetime, subprocess
+import glob, json, os, re, sys, hashlib, datetime, subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 S = os.path.join(ROOT, "site")
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -120,6 +120,15 @@ def gate():
     for pat, k in ((r"(\d+) holds are numbered", "numbered"), (r"(\d+) are still open \(Rev", "open"), (r"of which (\d+) are marked resolved", "resolved")):
         for x in re.findall(pat, dr):
             if int(x) != h[k]: fails.append(f"drawings.html says {x} holds {k}, the sheets have {h[k]}")
+    # 2026-12-28 (blind reviews P359, P361): the sheets, the page footers and the release name must carry one date
+    day = name[:10]; dd = {json.load(open(f, encoding="utf-8"))["title_block"].get("date") for f in glob.glob(os.path.join(ROOT, "question-ledger/projects/mars-to-table/evidence/drawings/D-*.json"))}
+    if len(dd) != 1: fails.append(f"sheets carry more than one date: {sorted(map(str, dd))}")
+    else:
+        d0 = dd.pop()
+        if d0 > day: fails.append(f"sheets are dated {d0}, after the release {day}")
+        for p in glob.glob(os.path.join(S, "*.html")):
+            for x in re.findall(r"Drawings Rev " + rel["drawing_revision"] + r" \(\d+ sheets\), (\d{4}-\d\d-\d\d)", open(p, encoding="utf-8").read()):
+                if x != d0: fails.append(f"{os.path.basename(p)} footer says {x}, the sheets say {d0}")
     gl = json.loads(subprocess.run([sys.executable, os.path.join(ROOT, "tools/check_gloss.py"), S], capture_output=True, text=True).stdout)
     if gl["verdict"] != "PASS": fails.append(f"glossary: {gl['missing_prefixes']} {gl['missing_tokens']}")
     return name, fails
