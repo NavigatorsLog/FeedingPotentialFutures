@@ -1,0 +1,4 @@
+# E-488 amendment 3 (after blind review, before release)
+A blind reader (P368, opus) showed that my fix for finding F15 was wrong. I had divided the battery's nameplate energy, 105.6 kWh, by the load, as the drawing review did, and printed "over 2 h" for the survival loads and "about 40 min" for the whole bus. Only 64.2 kWh of it is usable (E-348, DR-106). The record already held the right method (E-380, E-386).
+
+`battery_A3.py` redoes it from usable energy. Its control is E-386's published 2.63 h for both units at 47.7 kW plus the bay heaters. The old sheet's "1 hour" was the duty the battery was bought for, and it was right for the survival loads. What was wrong was HOLD 25, closed as "whole bus for one hour". D-210 note 3, HOLD 25, the drawing check, the report and the site card are corrected before release. No other result changes.

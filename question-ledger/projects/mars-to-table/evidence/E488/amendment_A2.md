@@ -1,0 +1,2 @@
+# E-488 amendment 2
+Amendment 1 was wrong. E-151's table also has 13 feeders, not 15: the two essential feeders of the commons, E-C1-02 and E-C1-03 (1.0 kW, 15 A), are typed onto D-205 from E-342. The control now adds those two rows as the sheet prints them, which makes the 15 the preregistration named. Nothing else changed; the galley, G4 and twin results are the same in all three runs. The second failed run is kept as results_E488_v1_control_failed.json.

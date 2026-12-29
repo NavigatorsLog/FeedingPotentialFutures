@@ -1,0 +1,823 @@
+{
+ "packet": "P370",
+ "release": "2026-12-29-RevFW-E-488",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-2371",
+   "question": "Can the crew leave the refuge without entering the hazardous area?",
+   "context": [
+    "R2. Multiple refuge-capable compartments",
+    "R3. Compartmentalized habitat with relocation capability",
+    "Adversarial questions"
+   ],
+   "answer": "No",
+   "basis": "A second way out is designed (DR-15, E-061), and on paper every single fire leaves each module a clear exit (E-068, D-700). In 5 of those 15 cases the exit is a crossover (E-061 with the second connector alone). As first drawn, all six crossover ends opened onto racks or machines (E-481). Rev FT moves them to clear places, checked in the 3D model only (E-482, D-400, D-404). The route times were not rerun one by one: D-700 adds the extra walk to the longest route (at most 24.0 min of 30, E-481). Leaving a refuge in a leak, bad air or a storm is not traced. [Updated for release 2026-12-28-RevFT-E-483 after Rev FT moved the crossovers; the answer stays the same; chosen by Claude [CL].] [Follow-up corrected after blind review P355: it still waited for OI-579, which is done; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFW-E-488: D-700 (Rev FW) adds the commons' CO2 lines (E-487); its alarm classes, routes and times are unchanged. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "DR-15",
+    "E-061",
+    "E-068",
+    "D-700",
+    "E-481",
+    "E-482",
+    "D-404"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-311",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "On paper every single fire leaves each module a clear exit (E-068, D-700), and Rev FT moves the crossovers to clear places (E-482). The route table is not rerun case by case with them, and exits for refuges used in a leak, bad air or a storm are not traced (OI-311)."
+    },
+    "to_yes": "The D-700 route table is rerun case by case with the crossovers at their Rev FT places, and a traced exit exists for each refuge in a leak, bad air and a storm as well as a fire.",
+    "next_step": {
+     "action": "Rerun the route table on D-700 with the crossovers at their Rev FT places and add the leak, bad-air and storm cases (OI-311).",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "E-482",
+      "why": "crossovers at clear places, checked in the model"
+     },
+     {
+      "id": "OI-311",
+      "why": "fire and escape scenarios incl. leaving a refuge"
+     },
+     {
+      "id": "E-481",
+      "why": "what blocks each crossover end"
+     },
+     {
+      "id": "E-061",
+      "why": "which fire cases need the crossovers"
+     },
+     {
+      "id": "E-068",
+      "why": "routes and times for the 15 fire cases"
+     }
+    ],
+    "recheck_when": "OI-311 is closed, or the route table on D-700 is rerun with the crossovers at their Rev FT places."
+   },
+   "evidence_text": {
+    "DR-15": "Decision: Second habitat connector at the spine's far end plus crossovers, so trapped crew always have a route out.",
+    "E-061": "Experiments row: E-061 | Spine fire, smoke isolation and a second way out (OI-111, OI-112; H21, H28); Rev K drawings and blinded review | prereg, A1 (adds O4), A2 (O1 chosen; review plan; no fix rounds); e061_options.py, draw_k.py, check_e061.py, review packets (hashes in FROZEN_HASHES_E061.txt) | Cheapest option giving every module a fire-free route or 4 h refuge for 4 crew, inside egress limits; control without segment hatches (15 cut cases); independent recompute within 0.5%; drawing PASS = both reviewers, every real sheet can start work, comfortable, no material issue; hazard rule OI-107 with 2 decoy claims | O1 chosen (0.6 t); O4 only full-route option (6.4 t). Refuge 21.9 h growth, 16. [...]",
+    "E-068": "Experiments row: E-068 | Rev R: freeze protection with no power (OI-138) and E-067 drawing residuals (OI-139): self-acting freeze valves, pump suction valves, fan backdraft dampers, spine and commons pressure, fire-case egress times, SF-26 per module, arc-fault credit, condensate planning value, PNL-C1 system board | prereg, sources, e068_freeze.py, e068_egress.py (FROZEN_HASHES_E068.txt); round 1 and 2 sets and packets hashed | R-A: shell heat flux for a 100 h no-power hold above 5 degC achievable at both sites (Mars aerogel at most 100 mm; Moon at least 1.5 W/m2). R-B: checker PASS and strict blinded drawing pass, one fix round. R-C: H25, H13, H21 MEET and at least 2 of 3 gaps closed. R-D: [...]",
+    "D-700": "Sheet D-700 Spine air and safety devices, alarms, egress routes and storm path: D-100 / HOLD 73 / HOLD 74 / 51.6 / 9.5 / 19.7 / 9.2 / 19.7 / yes / 52.7 / 9.5 / 19.8 / 9.2 / 19.8 / yes / 64.0 / 9.7 / 20.1 / 9.3 / 20.1 / yes / 64.0 / 9.7 / 20.1 / 9.3 / 20.1 / yes / 75.3 / 10.0 / 20.5 / 9.5 / 20.5 / yes / 1 route; 111 m; 11.6 / 23.7 min / 1 route; 52 m; 9.5 / 19.7 min / 2 routes; 52 m; 9.5 / 19.7 min / 1 route; 112 m; 11.7 / 23.7 min / 1 route; 53 m; 9.5 / 19.8 min / 2 routes; 53 m; 9.5 / 19.8 min / 2 routes; 90 m; 10.7 / 22.0 min / 2 routes; 73 m; 10.4 / 21.4 min / 2 routes; 64 m; 10.2 / 21.1 min / 1 route; 90 m; 10.7 / 22.0 min / 1 route; 74 m; 10.4 / 21.5 min / 2 routes; 64 m; 10.2 / 21.1 mi [...]",
+    "E-481": "Experiments row: E-481 | Where can the crossover tunnels XO-01 to XO-03 really go? (from E-480) | prereg_E481.md; room_solids.json read from the E-478 model; run_E481.py; amendment A1 (all movable commons items, as the rule says) | As drawn listed; straight wall clear of the joint; clear box at both ends with fewest trays lost; half the room diagonal from the main hatch; smallest recognized exit size that passes a breathing set (decoy 0.61 m fails); escape time still within 30 min | As drawn, 6 of 6 ends open onto a rack, shelf, bin or the digester. Clear places exist for all three, 13.0 to 14.3 m from the main hatch, for 20 of 1,024 tray places; hatch 0.76 x 1.22 m opening into the room | S [...]",
+    "E-482": "Experiments row: E-482 | Does the crop plan still fit the racks once the crossover tunnels move, and does the refit overload any room? (OI-577, OI-579) | prereg_E482.md; run_E482.py; amendments A1 (exact search, two methods), A2 (room loads), A3 (air limit coded as written), each hashed before its run; FROZEN_E482.txt | Every crop placed without losing area; crops only move to rooms that grow them; Moon and Mars; no new vessel or plant-height promise; wires, fans, cooling and totals within the printed rules; least added mass wins | Plan needs 1,031 places; drawn 1,024 (7 short); tunnels moved 1,004 (27 short). Four more bays at the far end of each room give 1,036 and hold everything with 5 s [...]",
+    "D-404": "Sheet D-404 Hatch and crossover detail: opening 1.02 / opening 2.032 / neck radius 1.27 / lever, 0.65 long / gauge, no power / 5 sprung bolts / window 0.22 / 3 hinges, 0.11 out / 5 fixed hooks / valve, bore 0.25 / ramp down 1 in 8 / 1.929 / 1.56 / 1.02 / With the door open, 1.88 m of corridor stays clear. The room floor is 0.195 m below the corridor floor. / HOLD 174 / 0.76 / 1.22 / HT-XO-01A, -01B / C1 and G2 / 4.91 in C1; 4.41 in G2 / HT-XO-02A, -02B / G2 and G4 / 5.63 in both / HT-XO-03A, -03B / G1 and G3 / 5.63 in both / For escape only: normally shut, hand lever each side, open into the room, 0.76 x 1.22 m / clear. A crew member in a breathing set passes; a stretcher does not. / Beside  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-311 | FIRE AND ESCAPE SCENARIOS (E-244): fire scenarios across every compartment, including places no crew member can reach; reignition; side effects of the water mist on people and life support and the water it needs under failure conditions; post-fire cleanup and recovery and keeping essential functions after fire damage; refuge and evacuation drills (DV-162), leaving a refuge without crossing the hazard, abandoning a compartment; a test of fire isolation from the crop rooms  [...]",
+   "closest_open_items": {
+    "OI-157": "OI-157 SAFETY: escape from a module or spine segment falling toward vacuum (no pressure garments or pressure-isolated route); time for each volume to reach a crew limit by hole size; second connector route still HOLD 64 (E-071 hazard reviewer round 2) Claude Open | UPDATED 2026-11-25: E-084: times t",
+    "OI-597": "OI-597 HOLD REGISTER (finding A7 of the D-400 review, E-488): most of the 101 open holds give no range, and none says what changes if the value moves. Add both, most dangerous first Claude Open (2026-12-29), from E-488",
+    "OI-364": "OI-364 REFUGE SUPPLIES AND HABITAT RECOVERY (E-311): Plan what crew carry or find in a refuge (medical supplies included) and write how the whole habitat atmosphere is recovered after an event without exposing crew to unsafe air. Claude Open (2026-12-06), from the E-311 pointer sweep"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P370-001"
+  },
+  {
+   "qid": "Q-2594",
+   "question": "What is the time to unacceptable temperature after complete cooling loss?",
+   "context": [
+    "Required gas accounting",
+    "Required calculations",
+    "Required load-shedding hierarchy"
+   ],
+   "answer": "No",
+   "basis": "Read as: can the project answer this for the items it applies to? [CL] Time to the cold limit is worked for a growth room after heat loss (E-196: 49.6 min on Mars and 742 min on the Moon from 2 to 0 C; the drain rule uses half of each); other spaces are not. [Fix changed from OI-297 to OI-382 after the E-311 pointer sweep (both blind reviewers: does not fit) (reviewers did not agree on the better item; chosen by Claude [CL]).]",
+   "evidence": [
+    "E-196"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-519",
+   "evidence_text": {
+    "E-196": "Experiments row: E-196 | Power-free freeze protection for the module coolant loops (HOLD 51) | prereg, inputs, script hashed in FROZEN_HASHES_E196.txt | R1 works with no power at all; R2 drain within half the room's 2 to 0 degC time (Mars 50 mm aerogel 24.8 min, Moon 371 min), slower of square-law and linear loop resistance; R3 no water in pipes below 0 degC. Options F1 gravity drain, F2 heaters (decoy), F3 insulation only, F4 gravity plus 50 kPa nitrogen push; prefer no stored gas | F1 fails on Mars (up to 158 min); passes on the Moon (up to 359 min). F2 fails R1 (decoy as predicted). F3 fails R3. F4 passes (12.2 min or less). Gas 0.32 kg N2 per half loop, 2.6 L bottle at 10 MPa; drain tank [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-519 | DUAL-SOURCE LOSS RESTORE TIME (E-380): if MDP-01 and BKP-HAB are lost together, the two ride-through batteries carry the growth modules' survival loads about 2.9 h (worst case), and a Mars module then holds 5 degC about 5.6 h more, so a source must return within about 8.5 h on Mars (about 108 h on the Moon). Define what fault could take out both sources, how fast either can be restored, and how long crops tolerate no nutrient flow | Claude, Christopher | Open (E-380, 2026 [...]",
+   "closest_open_items": {
+    "OI-382": "OI-382 THERMAL SURVIVAL AND BACKUP COOLING (E-311): Show the crew can hold a survival thermal state at reduced power, work out the time to an unacceptable temperature in every space after cooling loss, and show the backup cooling starts and has the capacity claimed. Claude Open (2026-12-06), from th",
+    "OI-511": "OI-511 FIX-TARGET SWEEP FOR OI-273 (blind review P276 to P280): 62 answers name OI-273 (the human code and qualification packet) as their fix; three that came up for a second look on 2026-12-10 (Q-1864, Q-1215, Q-2105) all pointed at it wrongly, and both reviewers named a better open item each time ",
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P370-002"
+  },
+  {
+   "qid": "Q-2227",
+   "question": "Are test boundaries and limitations explicit?",
+   "context": [
+    "No",
+    "Unanswered",
+    "A. Campaign integrity"
+   ],
+   "answer": "Yes",
+   "basis": "Limits are stated in each experiment's limits column. This was shown in a recorded test.",
+   "evidence": [
+    "site/assets/data/catalog.json"
+   ],
+   "facts": [],
+   "maturity": "E4",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "site/assets/data/catalog.json": "File site/assets/data/catalog.json (first lines): { \"Experiments\": { \"cols\": [ \"ID\", \"Question\", \"Frozen instrument (hashes)\", \"Decision rules (preregistered)\", \"Result\", \"Verdict\", \"Sensitivities and limits\", \"Maturity\", \"Date\" ], \"rows\": [ [ \"E-001\", \"Baseline sizing of the non-Earth calorie half: crops only vs crops plus capped SCP\", \"inputs 27278160cb680871...; prereg 63dd4246a3549316...; script 32ff06b7d10c65f1...\", \"R1 lighting > 100 kWe means power-dominated; R2 SCP included if >=10% lower energy at nominal and lower across range; R3 SCP intake vs EFSA-assessed intake\", \"Arm A 451 m2, 109 kW avg lighting. Arm B 334 m2, 82 kW (-25%). SCP supplies 13% of total calories at the nuc"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-363": "OI-363 COMPONENT TEMPERATURE LIMITS (E-311): Set temperature limits for every critical component, not only crops, and check that each degraded operating mode keeps them within those limits. Claude Open (2026-12-06), from the E-311 pointer sweep",
+    "OI-421": "OI-421 CROP ENVIRONMENT LIMITS (E-314 stage 3): acceptable humidity and CO2 ranges for each P10 crop, from sourced data, with what happens outside them; light survival is partly OI-280 and component temperatures OI-363, but humidity and CO2 limits have no item Claude Open (2026-12-07), from E-314 st",
+    "OI-387": "OI-387 SOFTWARE TESTS AND TOOL LIMITS (E-311): Add unit tests for mathematical functions, integration tests across connected scripts and set numerical tolerances in every comparison, and document each outside tool's limits and known incompatibilities with a periodic reassessment for obsolescence or "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P370-003"
+  },
+  {
+   "qid": "Q-2467",
+   "question": "Can critical life-support functions operate without the primary controller?",
+   "context": [
+    "Yes No Clear",
+    "C. Food and water survival",
+    "D. Life support, power and thermal"
+   ],
+   "answer": "No",
+   "basis": "Fail-on outputs keep fans and pumps running when the controller stops (OI-129, E-067) and SIS-01 trips are independent; this is drawn and checked by desk analysis and AI review only, with no test, so the capability is not shown. [Re-recorded for release 2026-12-10-RevES-E-365: D-610 gains an oxygen balance table (bigger crop plan, from E-217 and E-340); its requirements, set points and voting are unchanged (Rev ES); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevFB-E-378: D-610's escape-set ratios now use the current room's 23.7 min route (E-378: 2.27 and 1.94 times, was 2.24 and 1.91); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-answered for release 2026-12-10-RevFB-E-378: after blind review P292 (both reviewers: OI-269 is the Earth-twin representativeness matrix); checked: OI-292 covers safe states, sensor and controller failure and hardware-in-the-loop tests, and the matching answer Q-2424 already names it; fix changed from OI-269 to OI-292; the No stands; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFS-E-476: Rev FS gave level 2 to every function D-600 credits against a catastrophic hazard (six moved up from level 1; three relay functions, SF-09, SF-10 and SF-24, had none) and put the escape set margins on the 23.7 min route (E-476); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFW-E-488: D-610 (Rev FW) changes four interface figures, on CO2 store, vapour, water supply and first phase (E-487, E-488); its safety requirements and integrity levels are unchanged. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "OI-129",
+    "E-067",
+    "D-610",
+    "OI-292"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "NT"
+   ],
+   "fix": "OI-292",
+   "evidence_text": {
+    "OI-129": "OpenItems row: OI-129 | CTL-Gn fail-on outputs: fans FN-Gn-A/B and coolant pumps P-CW-Gn-A/B keep running at fixed speed when the controller stops or is swapped; draw it (E-066 R3, review) | Claude | [struck: Open] CLOSED 2026-11-24 (E-067, Rev Q): DFR-Gn fail-on outputs; R3 and single-failure checks pass",
+    "E-067": "Experiments row: E-067 | Rev Q: E-066 fixes drawn (fail-on outputs, separate coil HX-Gn-E, second nutrient pump, diverse lighting cut, trace heating, ride-through, monitoring, module-side valves, TCV-EM-506 FC); DR-17; Plan v1.1; register Rev Q | prereg, e067_power.py, register_e067 (63 lines), e067_life.py (FROZEN_HASHES_E067.txt); round 1 and 2 sets and review packets hashed | R-A: Rev Q keeps every module's survival functions after every single power or hardware failure; controls Rev P and seeded design must fail. R-B: 0 single-replacement failures (E-066 rule). R-C: checker PASS and strict blinded drawing pass, one fix round. R-D: H12, H04, H25 MEET and at least 2 of 3 E-065 gaps judged  [...]",
+    "D-610": "Sheet D-610 Safety requirements, set points and interfaces: 15.56 / kg/d / 13.4 / kg/d / 4.7 / kg/d / 9.4 / kg/d / 10 / kg/d / 0.036 / kg/h / 0.50 / kg/h / 79.1 / 94.4 / 26.9 / 23.0 / 1.14 / 0.97 / 79.1 / 94.4 / 53.8 / 45.9 / 2.27 / 1.94 / 135.6 / 161.8 / 53.8 / 45.9 / 2.27 / 1.94 / 150.7 / 179.8 / 53.8 / 45.9 / 2.27 / 1.94 / integrity level 2 equivalent / 0.001 to 0.01 / 6 months / integrity level 2 equivalent / 0.001 to 0.01 / 6 months / integrity level 1 equivalent / 0.01 to 0.1 / 12 months / type test plus function test / not applicable / 12 months / Habitat O2 removal at least 0.1 kg/h, the hourly surplus with the DR-82 light schedule plus margin (E-204); the habitat sends an O2-high si [...]",
+    "OI-292": "OpenItems row: OI-292 | CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the-loop tests | Claude | Open (question ledger, 2026-12-01)"
+   },
+   "named_fix_text": "OpenItems row: OI-292 | CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the-loop tests | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla",
+    "OI-576": "OI-576 PROOF-TEST CREW TIME FOR SAFETY FUNCTIONS (E-476): Rev FS moves six functions (SF-07, SF-19, SF-26, SF-28, SF-42, SF-46) from a yearly to a half-yearly proof test and gives three relay functions (SF-09, SF-10, SF-24) their first one. Nobody has counted the crew hours of any proof test. Estima",
+    "OI-391": "OI-391 LEDGER ANSWER FIELDS AND REVIEWER ERROR (E-311): Have each No record what evidence would make it Yes, each answer record the operating range its evidence covers, keep answering prompts and methods systematically, and evaluate automated reviewers for systematic error by topic. Claude Open (202"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P370-004"
+  },
+  {
+   "qid": "Q-1066",
+   "question": "Are data and communication interfaces documented?",
+   "context": [
+    "SECTION 8 — SUBSYSTEM INTEGRATION AND INTERFACE ENGINEERING"
+   ],
+   "answer": "No",
+   "basis": "Some data interfaces are written (habitat O2-high signal to SIS-01, D-610; robot part controllers, D-411); not all. [Fix moved from OI-292 to OI-278, interface control sheets including data, after blind review P114.] [Re-recorded for release 2026-12-10-RevES-E-365: D-610 gains an oxygen balance table (bigger crop plan, from E-217 and E-340); its requirements, set points and voting are unchanged (Rev ES); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevFB-E-378: D-610's escape-set ratios now use the current room's 23.7 min route (E-378: 2.27 and 1.94 times, was 2.24 and 1.91); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFS-E-476: Rev FS gave level 2 to every function D-600 credits against a catastrophic hazard (six moved up from level 1; three relay functions, SF-09, SF-10 and SF-24, had none) and put the escape set margins on the 23.7 min route (E-476); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFW-E-488: D-610 (Rev FW) changes four interface figures, on CO2 store, vapour, water supply and first phase (E-487, E-488); its safety requirements and integrity levels are unchanged. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "D-610"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "IF"
+   ],
+   "fix": "OI-278",
+   "evidence_text": {
+    "D-610": "Sheet D-610 Safety requirements, set points and interfaces: 15.56 / kg/d / 13.4 / kg/d / 4.7 / kg/d / 9.4 / kg/d / 10 / kg/d / 0.036 / kg/h / 0.50 / kg/h / 79.1 / 94.4 / 26.9 / 23.0 / 1.14 / 0.97 / 79.1 / 94.4 / 53.8 / 45.9 / 2.27 / 1.94 / 135.6 / 161.8 / 53.8 / 45.9 / 2.27 / 1.94 / 150.7 / 179.8 / 53.8 / 45.9 / 2.27 / 1.94 / integrity level 2 equivalent / 0.001 to 0.01 / 6 months / integrity level 2 equivalent / 0.001 to 0.01 / 6 months / integrity level 1 equivalent / 0.01 to 0.1 / 12 months / type test plus function test / not applicable / 12 months / Habitat O2 removal at least 0.1 kg/h, the hourly surplus with the DR-82 light schedule plus margin (E-204); the habitat sends an O2-high si [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-278 | INTERFACE CONTROL SHEETS (R-05 F34): one per by-others connection: physical, electrical, fluid, thermal, data, control, maintenance and verification | Claude | Open (R-05, 2026-12-01)",
+   "closest_open_items": {
+    "OI-447": "OI-447 MOON BASE HABITAT MODULE (E-350, SRC-174): when NASA or ASI publishes the Multi-Purpose Habitation module's interface specifications, check D-610's habitat interface requirements (power, backup power, coolant, life support, data, hatches) against them and record what matches, what differs and",
+    "OI-165": "OI-165 SAFETY WP2 Safety layer and power (8 groups) Claude Open; integrity targets on D-610 (E-073); residuals: single K-HTR-Gn contactor, level 1 grading of some catastrophic-hazard functions, habitat O2 input as a common trip, items to carry into D-310 and D-600",
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P370-005"
+  },
+  {
+   "qid": "Q-2112",
+   "question": "A-001 Oxygen sensor drifts Can independent monitoring identify the error?",
+   "context": [
+    "F-028: Smoke or combustion products contaminate the atmosphere.",
+    "F-029: Fire detection is delayed by a failed sensor.",
+    "ID Scenario Primary challenge"
+   ],
+   "answer": "No",
+   "basis": "The O2 trip uses three analysers voted 2 of 3 ~~(G002, D-610)~~ (G002, D-310, D-600), which can expose one drifting sensor; manual checks are planned only (OI-276). [Re-recorded for release 2026-12-10-RevES-E-365: D-610 gains an oxygen balance table (bigger crop plan, from E-217 and E-340); its requirements, set points and voting are unchanged (Rev ES); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevFB-E-378: D-610's escape-set ratios now use the current room's 23.7 min route (E-378: 2.27 and 1.94 times, was 2.24 and 1.91); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFS-E-476: Rev FS gave level 2 to every function D-600 credits against a catastrophic hazard (six moved up from level 1; three relay functions, SF-09, SF-10 and SF-24, had none) and put the escape set margins on the 23.7 min route (E-476); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-answered for release 2026-12-29-RevFW-E-488: D-610 does not show the voting; D-310 and D-600 do. The No stands; chosen by Claude [CL].]",
+   "evidence": [
+    "G002",
+    "D-310",
+    "D-600"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-276",
+   "evidence_text": {
+    "G002": "hazard_register_status_rev_AE.csv: G002 | O2-high trip margin to 36% material basis | E-079 register | CLOSED | E-081 (Rev AC) | confirmed by both | no | D-610 planning set point: 2-of-3 voted AT-Gn-108/143/144 trip at 35.0% (case A), so trip plus 0.5 point analyzer error stays below 36%; materials screened to 36% (40% near O2 sources) on D-611. / Master_validation_register_v2_1.csv: G002 | Hazard | O2-high trip margin to 36% material basis | Catastrophic | Controls claimed, blinded AI check | no | no | Human reviewer | Controls drawn, blinded check, then human safety review (DR-25) | P3 | CLOSED | fixed by type / hazard_register_E079.csv: G002 | O2-high trip margin to 36% material basis | C [...]",
+    "D-310": "Sheet D-310 Air, CO2, O2 and heat P&ID (typical growth module): D-330 / D-330 / D-320 / D-320 / D-320 / D-320 / D-300 / D-100 / D-100 / D-100 / 56.5 / 66.2 / REQ-011, REQ-036 / 34 / 28.5 / REQ-011, REQ-036 / 19.2 / 18.9 / derived / 18 to 27 / 18 to 27 / REQ-011 / 25 / 30 to 60 / 25 / 30 to 60 / NASA-STD-3001 / 3 / 3 / NASA-STD-3001 / 7,079 / 6,042 / derived / 34.9 / 47.6 / 9.1 / 322 / 2.54 / 32.9 / 43.6 / 7.0 / 246 / 3.34 / 99.2 / 110.8 / 25.2 / 888 / 4.67 / 116.4 / 127.4 / 29.9 / 1,056 / 5.01 / 283.4 / 329.4 / 71.2 / 2,512 / 15.56 / Heat to coolant is taken equal to module electrical input (E-049), an upper bound: some heat leaves with exchange air / A-Gn-03 and through the shell. Latent pa [...]",
+    "D-600": "Sheet D-600 Safety functions and cause and effect matrix: O2 high (fire risk) / AT-Gn-108, AT-Gn-143, AT-Gn-144 voted / O2 high-high (percent or ppO2) / open K-LED-Gn and K-LED2-Gn / SIS-01 / lights off / calculated / CO2 high for crew / AT-Gn-111, -153, -154 (2 of 3) / CO2 high-high / close XV-CO2-Gn / SIS-01 / FC / calculated / Overheating / LS-Gn-305, LS-Gn-315, TT-Gn-110 / level low-low; temp. high-high / open K-LED-Gn and K-SHD-Gn / SIS-01 / lights off, shed / calculated / Smoke spread (module) / AT-Gn-109 / smoke in return duct / dampers shut; fans, lights, heaters off / SIS-01 / FC / specified / Loss of coolant flow / FS-Gn-307, FS-Gn-317 / half-loop flow low-low / as SF-03 (lights of [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-276 | MANUAL CHECKS WHEN SENSORS FAIL (R-05 F35): portable checks of O2, CO2, pressure and water quality; isolating bad water in one room without stopping the rest; procedure and kit | Claude | Open (R-05, 2026-12-01)",
+   "closest_open_items": {
+    "OI-165": "OI-165 SAFETY WP2 Safety layer and power (8 groups) Claude Open; integrity targets on D-610 (E-073); residuals: single K-HTR-Gn contactor, level 1 grading of some catastrophic-hazard functions, habitat O2 input as a common trip, items to carry into D-310 and D-600",
+    "OI-576": "OI-576 PROOF-TEST CREW TIME FOR SAFETY FUNCTIONS (E-476): Rev FS moves six functions (SF-07, SF-19, SF-26, SF-28, SF-42, SF-46) from a yearly to a half-yearly proof test and gives three relay functions (SF-09, SF-10, SF-24) their first one. Nobody has counted the crew hours of any proof test. Estima",
+    "OI-414": "OI-414 CLAIM DRAWING RECHECK (R-10): nine public claims cite sheets that changed in Rev EG and say 'Recheck needed' (D-611; D-310; D-301; D-610 and D-700; D-409; D-100 and D-310; D-510; D-100 and D-610, twice): check each claim against the Rev EG sheet and restate its drawing reference, old text str"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P370-006"
+  },
+  {
+   "qid": "Q-3097",
+   "question": "Is the safety-case boundary explicitly defined?",
+   "context": [
+    "No",
+    "Unanswered",
+    "A. Safety-case scope and governance 0/8"
+   ],
+   "answer": "No",
+   "basis": "No safety case exists, so its boundary is not defined; the food system boundary is on D-100. [Re-checked against the Rev EQ drawings in E-360 (the copies reviewers read had stopped at Rev EG); still holds.] [Re-recorded for release 2026-12-10-RevER-E-363: D-100's light-schedule note now labels 0.036 kg/h as the peak O2 to remove, net of crew use and residue oxidation, and gives the light start times as 06:00 and 18:00 (Rev ER); this answer does not rest on the changed wording, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFV-E-485: D-100 (Rev FV) changes only numbers: the room table, the peak heat of 315.2 kW and the radiator area (E-485). What this answer reads from the sheet, who provides what and where the boundary lies, is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFW-E-488: D-100 (Rev FW) adds the two CO2 lines of the commons and raises the CO2 store to 370 kg (E-487). This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "D-100"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-310",
+   "evidence_text": {
+    "D-100": "Sheet D-100 System block diagram and interfaces: HOLD 1 / HOLD 3 / 86.7 / 12.8 / 25.5 / 34.9 / 47.6 / 322 / 2.54 / 88.6 / 12.7 / 23.4 / 32.9 / 43.6 / 246 / 3.34 / 90.6 / 46.4 / 58.0 / 99.2 / 110.8 / 888 / 4.67 / 89.5 / 55.2 / 66.2 / 116.4 / 127.4 / 1,056 / 5.01 / 355.3 / 127.1 / 173.1 / 283.4 / 329.4 / 2,512 / 15.56 / / / / 5.00 / 5.00 / / / / / / 288.4 / 334.4 / / / E-G1-01, E-G1-02, E-G1-03 / W-G1-01 / A-G1-03 / A-G1-04 / CW-G1-03 / CW-G1-04 / CO2-G1-01 / E-G2-01, E-G2-02, E-G2-03 / W-G2-01 / A-G2-03 / A-G2-04 / CW-G2-03 / CW-G2-04 / CO2-G2-01 / E-G3-01, E-G3-02, E-G3-03 / W-G3-01 / A-G3-03 / A-G3-04 / CW-G3-03 / CW-G3-04 / CO2-G3-01 / E-G4-01, E-G4-02, E-G4-03 / W-G4-01 / A-G4-03 / A-G4-0 [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-310 | SAFETY CASE (E-244): write a safety-basis document for each site: its boundary, the operation and population it covers, mission duration, risk acceptance criteria set before risk decisions, residual risk and a named owner for every hazard group, a verification method, record and planned test for every safety-critical safeguard, temporary or procedural controls marked as such, and separate permissions for construction, testing, occupancy and operation | Claude drafts; huma [...]",
+   "closest_open_items": {
+    "OI-442": "OI-442 UNITS, CONDITIONS AND CONTEXT SWEEP (E-341): check every number and table on the published pages for its unit, the operating condition or boundary it holds for, and the crop plan or revision it belongs to. The power totals now have these (E-340); no sweep has checked the rest Claude Open (202",
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla",
+    "OI-543": "OI-543 PLANT-CARE CREW TIME OVER BUDGET (E-407): central 84.8 h a week (49 to 166) against a 47.4 h allowance at the nominal REQ-007 reading (9.0 h conservative); whole food system about 127 h against 90. Largest lines: daily check 17.6 h, nutrient stock mixing 15.3 h, wheat straw clearing 9.1 h. Th"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P370-007"
+  },
+  {
+   "qid": "Q-0514",
+   "question": "Are connected loads identified and categorized?",
+   "context": [
+    "SECTION 9 — ELECTRICAL POWER, CONTROL AND INSTRUMENTATION"
+   ],
+   "answer": "Yes",
+   "basis": "Connected loads are listed and grouped in the D-205 feeder schedule and the load-shed tiers (lighting, non-lighting, commons, survival). [Re-checked against the Rev EQ drawings in E-360 (the copies reviewers read had stopped at Rev EG); still holds.] [Re-recorded for release 2026-12-28-RevFT-E-483: D-205 carries HOLD 173 at the top: its per-room loads are from before 15 places of wheat moved to G4 (E-482); the lines and masses are unchanged. This answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFV-E-485: D-205 (Rev FV) now lists the loads of the refitted crop plan and HOLD 173 is resolved (E-485). The feeders and their grouping are unchanged, so the Yes stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFV-E-485: the records of E-485 now carry the date 2026-12-28, the same day as the release; nothing else in them changed, so this answer is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFW-E-488: D-205 (Rev FW) splits G4's light feeder into two of 350 A (E-488); the feeder groups and the 30% switchboard allowance are unchanged. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "D-205",
+    "question-ledger/projects/mars-to-table/evidence/Moon_load_shed_plan_v8.md",
+    "E-485"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "D-205": "Sheet D-205 Feeder, breaker and main bus schedule: PWR-HAB / MDP-01 / 357.0 / 2349 / 4000 / 16 x 500 kcmil / 4,216 / 5.0 / 0.12 / 137.1 / MDP-01 / ATS-01 / 156.3 / 1028 / 1600 / 7 x 400 kcmil / 1,606 / 7.6 / 0.24 / 73.0 / MDP-01 / ATS-02 / 156.3 / 1028 / 1600 / 7 x 400 kcmil / 1,606 / 28.5 / 0.89 / 273.0 / BKP-HAB / ATS-01 / 156.3 / 1028 / 1600 / 7 x 400 kcmil / 1,606 / 10.2 / 0.32 / 98.0 / BKP-HAB / ATS-02 / 156.3 / 1028 / 1600 / 7 x 400 kcmil / 1,606 / 5.0 / 0.16 / 48.0 / MDP-01 / PNL-G1 normal / 28.0 / 184 / 300 / 2 x 4/0 AWG / 306 / 8.6 / 0.32 / 12.5 / ESB-01 / PNL-G1 essential A / 24.7 / 162 / 250 / 1 x 500 kcmil / 264 / 8.6 / 0.24 / 14.7 / ESB-02 / PNL-G1 essential B / 24.7 / 162 / 250 [...]",
+    "question-ledger/projects/mars-to-table/evidence/Moon_load_shed_plan_v8.md": "File question-ledger/projects/mars-to-table/evidence/Moon_load_shed_plan_v8.md (first lines): # Moon load-shed plan v8 (DR-31, DR-51, DR-54, E-156, E-157, E-162, E-173, E-177, DR-67, E-199, DR-78, E-200) Date 2026-11-29 (v8, about 10:50 PT). Replaces v7 (E-177), kept unchanged in E177/. AI safety gate not passed; human review required (DR-25). ## Plain-language summary - **What changed.** With one reactor out, the harvest robots now stay on (DR-78) instead of pausing for hand harvest. - **The cost.** Crop light drops from 90.0% to about 86.5 to 88.8% on the Moon (86.4 to 88.7% on Mars), with every conversion loss counted (E-200). - **The gain.** About 8.4 crew hours a day of hand harvest are [...]",
+    "E-485": "Experiments row: E-485 | Do the room tables (light, heat, air, water, coolant, feeders, stock, harvest) still hold with the refitted crop plan of E-482, and can the lost scripts be rebuilt well enough to say so? (OI-583, HOLD 173) | prereg_E485.md; rebuilt.py (12 lost calculations, frozen before the held-out test); chain.py; run_E485.py; gate_a.py; amendments A1 to A4; FROZEN_E485.txt | Gate A: each rebuilt script matches the plan it was built from and, unseen, the other plan, at printed precision; one constant 5% wrong must fail. Gate B: totals unchanged; no rule that passed may fail; canopy air 0.20 to 0.70 m/s; exchangers at 1.2 times half-loop peak; within 3% of E-482's own estimate; dec [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-591": "OI-591 RUNNING LOAD OF EACH ROOM (HOLD 180, E-485): two estimates differ by 7.6% in G1 and 3.4% in G4, because one counted both fans and held heaters and pumps constant. Settle it with a list of real fans, pumps, heaters, lamps and controllers from data sheets. Both estimates sit at or under 80% of ",
+    "OI-596": "OI-596 SAFETY FEEDERS (HOLD 184, E-488): E-EM-01 and -02, E-SYSA-01 and -02, E-SYSB-01 and -02, CB-RT-01 and -02 are drawn on D-210 with no load, cable or trip on D-205. They feed the emergency pumps, the safety boards and the batteries Claude Open (2026-12-29), from E-488",
+    "OI-263": "OI-263 POWER ROLL-UP (R-05 F07, F22): one load reconciliation for every reported total (317 kW P9 connected peak, 337 kW D-205 main bus, 316.7 kW Rev DY block diagram, 283.4 kW P10 design E-213): equipment, operating state, continuous, peak and transient, losses, and what each figure sizes. Gemini's"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P370-008"
+  },
+  {
+   "qid": "Q-2490",
+   "question": "Is emergency medical capability defined?",
+   "context": [
+    "E. Refuge and compartment isolation",
+    "F. Crew and medical survival",
+    "Yes No Clear"
+   ],
+   "answer": "N/A",
+   "basis": "Medical care belongs to the habitat, which is outside the food system's boundary (D-100: HAB by others), so the food system design does not size it. [Re-checked against the Rev EQ drawings in E-360 (the copies reviewers read had stopped at Rev EG); still holds.] [Re-recorded for release 2026-12-10-RevER-E-363: D-100's light-schedule note now labels 0.036 kg/h as the peak O2 to remove, net of crew use and residue oxidation, and gives the light start times as 06:00 and 18:00 (Rev ER); this answer does not rest on the changed wording, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFV-E-485: D-100 (Rev FV) changes only numbers: the room table, the peak heat of 315.2 kW and the radiator area (E-485). What this answer reads from the sheet, who provides what and where the boundary lies, is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFW-E-488: D-100 (Rev FW) adds the two CO2 lines of the commons and raises the CO2 store to 370 kg (E-487). This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "D-100"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "D-100": "Sheet D-100 System block diagram and interfaces: HOLD 1 / HOLD 3 / 86.7 / 12.8 / 25.5 / 34.9 / 47.6 / 322 / 2.54 / 88.6 / 12.7 / 23.4 / 32.9 / 43.6 / 246 / 3.34 / 90.6 / 46.4 / 58.0 / 99.2 / 110.8 / 888 / 4.67 / 89.5 / 55.2 / 66.2 / 116.4 / 127.4 / 1,056 / 5.01 / 355.3 / 127.1 / 173.1 / 283.4 / 329.4 / 2,512 / 15.56 / / / / 5.00 / 5.00 / / / / / / 288.4 / 334.4 / / / E-G1-01, E-G1-02, E-G1-03 / W-G1-01 / A-G1-03 / A-G1-04 / CW-G1-03 / CW-G1-04 / CO2-G1-01 / E-G2-01, E-G2-02, E-G2-03 / W-G2-01 / A-G2-03 / A-G2-04 / CW-G2-03 / CW-G2-04 / CO2-G2-01 / E-G3-01, E-G3-02, E-G3-03 / W-G3-01 / A-G3-03 / A-G3-04 / CW-G3-03 / CW-G3-04 / CO2-G3-01 / E-G4-01, E-G4-02, E-G4-03 / W-G4-01 / A-G4-03 / A-G4-0 [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-442": "OI-442 UNITS, CONDITIONS AND CONTEXT SWEEP (E-341): check every number and table on the published pages for its unit, the operating condition or boundary it holds for, and the crop plan or revision it belongs to. The power totals now have these (E-340); no sweep has checked the rest Claude Open (202",
+    "OI-409": "OI-409 P10 RESIZE PRIORITY AND ADDITIONS (R-09): both outside reviewers rate the P9 basis still on D-100, D-200, D-202, D-300, D-310, D-320 and D-402 critical, so OI-262's resize is the recommended next engineering release. Add to it: D-501 on the P10 residue basis (HOLD 158), an equipment-by-equipm",
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P370-009"
+  },
+  {
+   "qid": "Q-3077",
+   "question": "Can the system fail safely following loss of control power?",
+   "context": [
+    "G2 — Atmosphere and life support",
+    "G3 — Fire and explosion",
+    "G4 — Electrical safety"
+   ],
+   "answer": "No",
+   "basis": "~~Fail positions are noted for valves generally on D-600 (gas fail-closed; coolant TCV-EM-506, OI-125; water mist fail open; self-acting drain valves), not for all loads.~~ Fail positions are stated for final elements on D-600 (note 4: CO2 valves and dampers fail closed, light and shed contactors open, coolant valves fail open, TCV-EM-506 fails closed, OI-125; self-acting drain valves, SF-31) and for the water mist valve on D-620 (XV-WM-Gn fails open, SF-36), not for all loads. [Basis corrected; evidence updated after ledger blind review of E-314 stage 1 (Writer is right: D-600 note 4 lists CO2 valves, dampers, contactors and coolant valves, while the mist valve's fail-open position (XV-WM-Gn FO, SF-36) is on D-620; self-acting drain valves are on D-600 (SF-31). Basis corrected; fix and follow-up stand); chosen by Claude [CL].] [Re-checked against the Rev EQ drawings in E-360 (the copies reviewers read had stopped at Rev EG); still holds.] [Re-recorded for release 2026-12-28-RevFT-E-483: D-600 now lists all three analyzers and the 2-of-3 vote for SF-02, SF-18 and SF-46, and corrects two notes (HX-EM-01; 22.4 to 60.2 kW). D-620 now uses one tag, F-TC-Gn, for the ethylene filter. This answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFV-E-485: D-600 (Rev FV) changes one note, the heat left after load shed and the capacity to carry it (E-485); its sensors, voting, trips and fail positions are unchanged; checked against the record; chosen by Claude [CL].] [Re-answered for release 2026-12-29-RevFW-E-488: the answer is unchanged. Its last blind review (P360) is set aside, because the first reader's working file had been left where the second reader could have opened it; it is read again from scratch; chosen by Claude [CL].]",
+   "evidence": [
+    "D-600",
+    "D-620",
+    "OI-125"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-292",
+   "evidence_text": {
+    "D-600": "Sheet D-600 Safety functions and cause and effect matrix: O2 high (fire risk) / AT-Gn-108, AT-Gn-143, AT-Gn-144 voted / O2 high-high (percent or ppO2) / open K-LED-Gn and K-LED2-Gn / SIS-01 / lights off / calculated / CO2 high for crew / AT-Gn-111, -153, -154 (2 of 3) / CO2 high-high / close XV-CO2-Gn / SIS-01 / FC / calculated / Overheating / LS-Gn-305, LS-Gn-315, TT-Gn-110 / level low-low; temp. high-high / open K-LED-Gn and K-SHD-Gn / SIS-01 / lights off, shed / calculated / Smoke spread (module) / AT-Gn-109 / smoke in return duct / dampers shut; fans, lights, heaters off / SIS-01 / FC / specified / Loss of coolant flow / FS-Gn-307, FS-Gn-317 / half-loop flow low-low / as SF-03 (lights of [...]",
+    "D-620": "Sheet D-620 Fire, pressure and explosion protection: Fire in a room / AT-Gn-361 to AT-Gn-363; AT-C1-415 to AT-C1-417 / two of three / lights, K-HTR-Gn, CO2 off; dampers shut; nozzles by heat / SIS-01 / FC; mist FO / Heater with no airflow / FS-Gn-135, TSH-Gn-136 / no flow or element hot / K-HTR-Gn opens; flow: auto reset; hot: manual / own switch / heater off / Mill dust ignition / TSH-C1-411, FS-C1-406 / bearing hot or extraction lost / stop ML-C1; EIV-C1-01 shut; ESS-C1-01 fires on pressure rise / SIS-01 / stops / Flammable off-gas / AT-C1-412 / off-gas near flammable / close XV-OG-C1; stop BR-C1 feed; alarm / SIS-01 / FC / Mill not inert / AT-C1-418 / O2 above the inert limit / stop ML-C1 [...]",
+    "OI-125": "OpenItems row: OI-125 | Rev P2 drawing residual (E-065 round 2): radiator bypass TCV-EM-506 has no failure position marked and is missing from the D-600 fail-position note; if it fails open it bypasses the emergency radiator | Claude | [struck: Open] CLOSED 2026-11-24 (E-067, Rev Q): TCV-EM-506 fails closed, listed in D-600 note 3"
+   },
+   "named_fix_text": "OpenItems row: OI-292 | CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the-loop tests | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-138": "OI-138 H25 residual (E-067 hazard reviewer): freeze protection for lines and tanks that works with no power at all (insulation and thermal mass with a proven hold time, or freeze-tolerant drain-down) Claude Open; PARTLY 2026-11-24 (E-068, Rev R): passive 100 h hold not reachable on Mars (needs 0.6 t",
+    "OI-177": "OI-177 SAFETY (E-078, design-closable Catastrophic): habitat O2-high signal and surplus control drawn; dc wet-room shock and arc protection that trips (not alarm only); gas bank stand-off and fragment shield set (HOLD 59); cooking power interlock while a fire channel is bypassed; SF-35 crew-clear de",
+    "OI-276": "OI-276 MANUAL CHECKS WHEN SENSORS FAIL (R-05 F35): portable checks of O2, CO2, pressure and water quality; isolating bad water in one room without stopping the rest; procedure and kit Claude Open (R-05, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P370-010"
+  },
+  {
+   "qid": "Q-1205",
+   "question": "Are external-provider dependencies documented?",
+   "context": [
+    "SECTION 15 — EXTERNAL INTERFACES, STANDARDS, AND DEPLOYMENT"
+   ],
+   "answer": "Yes",
+   "basis": "External providers are listed as dependencies (reactors, flights, habitat services). [Re-checked against the Rev EQ drawings in E-360 (the copies reviewers read had stopped at Rev EG); still holds.] [Re-recorded for release 2026-12-10-RevER-E-363: D-100's light-schedule note now labels 0.036 kg/h as the peak O2 to remove, net of crew use and residue oxidation, and gives the light start times as 06:00 and 18:00 (Rev ER); this answer does not rest on the changed wording, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFV-E-485: D-100 (Rev FV) changes only numbers: the room table, the peak heat of 315.2 kW and the radiator area (E-485). What this answer reads from the sheet, who provides what and where the boundary lies, is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFW-E-488: D-100 (Rev FW) adds the two CO2 lines of the commons and raises the CO2 store to 370 kg (E-487). This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "D-100",
+    "question-ledger/projects/mars-to-table/evidence/Moon_load_shed_plan_v8.md",
+    "E-198"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "D-100": "Sheet D-100 System block diagram and interfaces: HOLD 1 / HOLD 3 / 86.7 / 12.8 / 25.5 / 34.9 / 47.6 / 322 / 2.54 / 88.6 / 12.7 / 23.4 / 32.9 / 43.6 / 246 / 3.34 / 90.6 / 46.4 / 58.0 / 99.2 / 110.8 / 888 / 4.67 / 89.5 / 55.2 / 66.2 / 116.4 / 127.4 / 1,056 / 5.01 / 355.3 / 127.1 / 173.1 / 283.4 / 329.4 / 2,512 / 15.56 / / / / 5.00 / 5.00 / / / / / / 288.4 / 334.4 / / / E-G1-01, E-G1-02, E-G1-03 / W-G1-01 / A-G1-03 / A-G1-04 / CW-G1-03 / CW-G1-04 / CO2-G1-01 / E-G2-01, E-G2-02, E-G2-03 / W-G2-01 / A-G2-03 / A-G2-04 / CW-G2-03 / CW-G2-04 / CO2-G2-01 / E-G3-01, E-G3-02, E-G3-03 / W-G3-01 / A-G3-03 / A-G3-04 / CW-G3-03 / CW-G3-04 / CO2-G3-01 / E-G4-01, E-G4-02, E-G4-03 / W-G4-01 / A-G4-03 / A-G4-0 [...]",
+    "question-ledger/projects/mars-to-table/evidence/Moon_load_shed_plan_v8.md": "File question-ledger/projects/mars-to-table/evidence/Moon_load_shed_plan_v8.md (first lines): # Moon load-shed plan v8 (DR-31, DR-51, DR-54, E-156, E-157, E-162, E-173, E-177, DR-67, E-199, DR-78, E-200) Date 2026-11-29 (v8, about 10:50 PT). Replaces v7 (E-177), kept unchanged in E177/. AI safety gate not passed; human review required (DR-25). ## Plain-language summary - **What changed.** With one reactor out, the harvest robots now stay on (DR-78) instead of pausing for hand harvest. - **The cost.** Crop light drops from 90.0% to about 86.5 to 88.8% on the Moon (86.4 to 88.7% on Mars), with every conversion loss counted (E-200). - **The gain.** About 8.4 crew hours a day of hand harvest are [...]",
+    "E-198": "Experiments row: E-198 | Shorter separate vessels against bolted halves for Starship (HOLD 148, DR-76/DR-77) | prereg, inputs, script hashed in FROZEN_HASHES_E198.txt; post hoc halves script hashed after the run | K1 each vessel inside the E-197 envelope; K2 fewest separate vessels per room that fit on the floor, floor area kept; K3 adapter hold if the choice fails on a 1 m adapter; K4 spine segment; decoy: today's whole vessel fails | Two separate vessels fit by 0.035 m on the floor, fail on a 1 m adapter, +28% shell; three fit by 0.15 m, +56%; spine needs two segments. POST HOC: DR-39 bolted halves fit by 0.15 m on floor and adapter. About 12 vessel flights (8 growth halves, 2 commons halv [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla",
+    "OI-409": "OI-409 P10 RESIZE PRIORITY AND ADDITIONS (R-09): both outside reviewers rate the P9 basis still on D-100, D-200, D-202, D-300, D-310, D-320 and D-402 critical, so OI-262's resize is the recommended next engineering release. Add to it: D-501 on the P10 residue basis (HOLD 158), an equipment-by-equipm",
+    "OI-442": "OI-442 UNITS, CONDITIONS AND CONTEXT SWEEP (E-341): check every number and table on the published pages for its unit, the operating condition or boundary it holds for, and the crop plan or revision it belongs to. The power totals now have these (E-340); no sweep has checked the rest Claude Open (202"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P370-011"
+  },
+  {
+   "qid": "Q-0023",
+   "question": "Are activities outside the project's current scope explicitly identified?",
+   "context": [
+    "SECTION 1 — PROJECT IDENTITY, PURPOSE & SCOPE"
+   ],
+   "answer": "Yes",
+   "basis": "Out-of-scope items are defined in one list, Scope statement v1 (E-304, OI-341): it separates what the food system covers, what others provide (habitat systems including the power plant, medical care, the safe haven, cargo, crew and food flights, transit dose), what the design does not use (parts made on site, meshed models) and what applies only once hardware exists; each line cites its record and a checker confirmed every citation exists. [Re-checked against the Rev EQ drawings in E-360 (the copies reviewers read had stopped at Rev EG); still holds.] [Re-recorded for release 2026-12-10-RevER-E-363: D-001's revision table now lists Rev ER; D-100's light-schedule note now labels 0.036 kg/h as the peak O2 to remove, net of crew use and residue oxidation, and gives the light start times as 06:00 and 18:00 (Rev ER); this answer does not rest on the changed wording, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevES-E-365: D-001's revision table now lists Rev ES (Rev ES); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevET-E-366: D-001's revision table now lists Rev ET; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevEU-E-368: D-001's revision table now lists Rev EU; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevEV-E-370: D-001's revision table now lists Rev EV; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevEW-E-372: D-001's revision table now lists Rev EW; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevEX-E-373: D-001's revision table now lists Rev EX; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevEY-E-374: D-001's revision table now lists Rev EY; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevEZ-E-375: D-001's revision table now lists Rev EZ; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevFA-E-376: D-001's revision table now lists Rev FA; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevFB-E-378: D-001's revision table now lists Rev FB; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFC-E-384: D-001's revision table now lists Rev FC; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFD-E-385: D-001's revision table now lists Rev FD; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFE-E-388: D-001's revision table now lists Rev FE; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFF-E-391: D-001's revision table now lists Rev FF; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFG-E-393: D-001's revision table now lists Rev FG; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFH-E-394: D-001's revision table now lists Rev FH; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFI-E-395: D-001's revision table now lists Rev FI; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-13-RevFJ-E-400: D-001's revision table now lists Rev FJ; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-13-RevFK-E-402: D-001's revision table now lists Rev FK; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-15-RevFL-E-406: Rev FL added a night boost note and HOLD 168 to D-310 and a night entry check and portable O2 monitor note to D-612 (DR-138, E-406), and updated the register and history sheets; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-16-RevFM-E-408: D-001's revision table now lists Rev FM; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-17-RevFN-E-416: D-001's revision table now lists Rev FN; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-17-RevFO-E-418: D-001's revision table now lists Rev FO; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-18-RevFP-E-420: D-001's revision table now lists Rev FP; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-18-RevFQ-E-424: Rev FQ renamed D-400 HOLD 167 to name polyethylene panels with no silver (DR-154, E-424) and updated the register and history sheets; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-18-RevFR-E-427: Rev FR added the thermal-mass UV loop to D-300 (DR-156, E-427) and updated the history sheets; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFS-E-476: Rev FS changed only the revision rows, dates and check name on D-001 (E-476); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFT-E-483: D-001 lists 54 sheets with the new D-404 and the new revision row (Rev FT). This answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFU-E-484: D-001 lists 55 sheets with the new D-801 and the new revision row (Rev FU). This answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFV-E-485: D-001 has a new revision row (Rev FV) and D-100 changes only room numbers (E-485). This answer does not rest on either, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFV-E-485: D-001's Rev FV row is now dated 2026-12-28, the same day as the release. This answer does not rest on the date, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFW-E-488: D-001 has a new revision row (Rev FW), one more sentence on units and two shorter abbreviations; D-100 (Rev FW) adds the two CO2 lines of the commons and raises the CO2 store to 370 kg (E-487). This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "question-ledger/projects/mars-to-table/evidence/E304/Scope_statement_v1.md",
+    "E-304",
+    "D-001",
+    "D-100",
+    "OI-42"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "question-ledger/projects/mars-to-table/evidence/E304/Scope_statement_v1.md": "File question-ledger/projects/mars-to-table/evidence/E304/Scope_statement_v1.md (first lines): # Scope statement v1: what the Mars to Table food system covers, and what it does not AI safety gate not yet passed; human review required (DR-25). Written by Claude [CL] on 2026-12-05 from the existing records (E-304, OI-341). It sets no new boundary: every line points to the drawing, decision or answer that already set it. Where this list and a drawing disagree, the drawing governs until this list is corrected. ## Plain-language summary - **The food system:** the four growth modules, the commons (galley, dining, stores, mushroom room, residue loop), the spine that joins them, their power distribu [...]",
+    "E-304": "Experiments row: E-304 | Scope statement v1 (OI-341) and a sheet-card title check in the release gate | prereg_E304.md 0248f429; scope_check_e304.py 77af0014 (every bullet cites an existing record; every scope-type N/A answer cited; section 4 cites DR-25); release_gate.py T1 | Publish the statement only if all three checks pass and both controls (made-up E-999; removed Q-2627) are caught; T1 must fail on a copy of drawings.html with the D-006 title removed and pass on the current build | 18 bullets all sourced; 14 of 14 scope-type N/A answers cited (115 others are not-yet); both controls caught; T1 fails on the known-bad page and passes on all current pages | PASS | Statement sets no new bou [...]",
+    "D-001": "Sheet D-001 Drawing index, general notes and abbreviations: Drawing index, general notes and abbreviations / FW / Concept / Symbols, line types and tag formats / FW / Concept / Hold and open item register / FW / Concept / Revision history (complete) / FW / Concept / Hold register continued and open items / FW / Concept / Revision history (continued) / FW / Concept / System block diagram and interfaces / FW / Concept / Electrical one-line diagram and load schedule / FW / Concept / Essential buses ESB-01 and ESB-02 one-line / FW / Concept / Moon power one-line (fission, lunar south pole) / FW / Concept / Earth twin power one-line (Fresno area) / FW / Concept / Mars power one-line (fission, nor [...]",
+    "D-100": "Sheet D-100 System block diagram and interfaces: HOLD 1 / HOLD 3 / 86.7 / 12.8 / 25.5 / 34.9 / 47.6 / 322 / 2.54 / 88.6 / 12.7 / 23.4 / 32.9 / 43.6 / 246 / 3.34 / 90.6 / 46.4 / 58.0 / 99.2 / 110.8 / 888 / 4.67 / 89.5 / 55.2 / 66.2 / 116.4 / 127.4 / 1,056 / 5.01 / 355.3 / 127.1 / 173.1 / 283.4 / 329.4 / 2,512 / 15.56 / / / / 5.00 / 5.00 / / / / / / 288.4 / 334.4 / / / E-G1-01, E-G1-02, E-G1-03 / W-G1-01 / A-G1-03 / A-G1-04 / CW-G1-03 / CW-G1-04 / CO2-G1-01 / E-G2-01, E-G2-02, E-G2-03 / W-G2-01 / A-G2-03 / A-G2-04 / CW-G2-03 / CW-G2-04 / CO2-G2-01 / E-G3-01, E-G3-02, E-G3-03 / W-G3-01 / A-G3-03 / A-G3-04 / CW-G3-03 / CW-G3-04 / CO2-G3-01 / E-G4-01, E-G4-02, E-G4-03 / W-G4-01 / A-G4-03 / A-G4-0 [...]",
+    "OI-42": "OpenItems row: OI-42 | Mars mission dose exceeds the 600 mSv career limit in every case (C-151), driven by transit. Outside the food system's scope: flag for mission architecture (transit vehicle shielding and storm shelter, faster transit, mission timing in the solar cycle, NASA waiver path). Food-system consequence to track: crew-time and specialist assignments if dose budgets force fewer people or shorter surface time | Claude (flag); mission architecture | Open (flag) | UPDATED 2026-11-25: Confirmed by RAD (Hassler et al. 2014): 1.84 mSv/d cruise, 662 mSv for 2 x 180 d. Flag stays with mission architecture."
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-442": "OI-442 UNITS, CONDITIONS AND CONTEXT SWEEP (E-341): check every number and table on the published pages for its unit, the operating condition or boundary it holds for, and the crop plan or revision it belongs to. The power totals now have these (E-340); no sweep has checked the rest Claude Open (202",
+    "OI-422": "OI-422 DESIGN GAP CHECK AGAINST THE STANDARDS (E-314 stage 3): for each standard in the OI-287 register, check the design against its requirements and list the gaps; OI-287 lists the standards but does not check the design against them Claude Open (2026-12-07), from E-314 stage 3 writers",
+    "OI-451": "OI-451 WORKFORCE WALKTHROUGH (WW-N-0018, E-353; tagged for traceability under DR-109): the Earth twin test campaign needs who may change a clogged filter during a scored week, and how the change is recorded. Raised by: Test technician. A blind reviewer found the record silent on it. Claude Open (202"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P370-012"
+  },
+  {
+   "qid": "Q-0243",
+   "question": "Are external interface requirements identified?",
+   "context": [
+    "SECTION 11 — EXTERNAL TARGETS, STANDARDS & DEPLOYMENT CLAIMS"
+   ],
+   "answer": "Yes",
+   "basis": "External interfaces are identified on the interface register (habitat O2, CO2, water, power, nutrients; E-217). [Re-checked against the Rev EQ drawings in E-360 (the copies reviewers read had stopped at Rev EG); still holds.] [Re-recorded for release 2026-12-10-RevER-E-363: D-100's light-schedule note now labels 0.036 kg/h as the peak O2 to remove, net of crew use and residue oxidation, and gives the light start times as 06:00 and 18:00 (Rev ER); this answer does not rest on the changed wording, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFV-E-485: D-100 (Rev FV) changes only numbers: the room table, the peak heat of 315.2 kW and the radiator area (E-485). What this answer reads from the sheet, who provides what and where the boundary lies, is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFW-E-488: D-100 (Rev FW) adds the two CO2 lines of the commons and raises the CO2 store to 370 kg (E-487). This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "E-217",
+    "D-100"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-217": "Experiments row: E-217 | Habitat interfaces with the P10 crops (DR-87, DR-88; OI-262 step 4) | prereg, e217_run.py (E-049 fill and rates; E-211 case() unchanged) and inputs hashed in FROZEN_HASHES_E217.txt | R1 worst room loss at most 10.0 kg/d O2 (DR-78); R2 IR-01 peak at most 0.1 kg/h; R3 new values reported | O2 makeup 5.19 to 4.70 kg/d; worst room loss 9.74 (G3) to 9.42 (G4) kg/d, E-199 basis; IR-01 peak 0.036 kg/h; CO2 store 300 kg; water 172.5 (bound 373.4) kg/d; vapour 64.1 kg/d; nutrients 378 to 757 kg per rotation; phase 1 within 1 to 16%. K1, K2 pass; K3 (E-211 room loss 7.73 vs E-199 9.74) disclosed, change added to E-199. R1, R2 pass. P1 right, P2 and P3 wrong | New interface val [...]",
+    "D-100": "Sheet D-100 System block diagram and interfaces: HOLD 1 / HOLD 3 / 86.7 / 12.8 / 25.5 / 34.9 / 47.6 / 322 / 2.54 / 88.6 / 12.7 / 23.4 / 32.9 / 43.6 / 246 / 3.34 / 90.6 / 46.4 / 58.0 / 99.2 / 110.8 / 888 / 4.67 / 89.5 / 55.2 / 66.2 / 116.4 / 127.4 / 1,056 / 5.01 / 355.3 / 127.1 / 173.1 / 283.4 / 329.4 / 2,512 / 15.56 / / / / 5.00 / 5.00 / / / / / / 288.4 / 334.4 / / / E-G1-01, E-G1-02, E-G1-03 / W-G1-01 / A-G1-03 / A-G1-04 / CW-G1-03 / CW-G1-04 / CO2-G1-01 / E-G2-01, E-G2-02, E-G2-03 / W-G2-01 / A-G2-03 / A-G2-04 / CW-G2-03 / CW-G2-04 / CO2-G2-01 / E-G3-01, E-G3-02, E-G3-03 / W-G3-01 / A-G3-03 / A-G3-04 / CW-G3-03 / CW-G3-04 / CO2-G3-01 / E-G4-01, E-G4-02, E-G4-03 / W-G4-01 / A-G4-03 / A-G4-0 [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-158": "OI-158 SAFETY: size restriction orifice RO-CO2-Gn (HOLD 41) so a fully open CO2 supply cannot raise crew-level CO2 above 3 mmHg; second CO2 trip channel on its own analyzer (E-071) Claude Open | UPDATED 2026-11-25: E-084: RO-CO2-Gn 0.91 mm at 150 kPa supply drawn on Rev AF (3 mmHg not reached within",
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla",
+    "OI-593": "OI-593 WATER IN CROP RESIDUE AT HARVEST (HOLD 181, E-487): 16 to 66 kg a day, because the record used 90% for everything (NASA BVAD Rev 2, Table 4-90) and 30% for wheat with 85% for the rest (E-186). Weigh residue of each crop fresh and oven-dry. It also sets the bins on D-302 (wheat 6.9 or 48.1 kg "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P370-013"
+  },
+  {
+   "qid": "Q-1492",
+   "question": "Is the proposed facility location defined?",
+   "context": [
+    "SECTION 14 — FACILITIES, INFRASTRUCTURE, AND PROTOTYPES"
+   ],
+   "answer": "Yes",
+   "basis": "The Earth twin is sited near Fresno (DR-33, E-094, D-402 site plan). [Re-checked against the Rev EQ drawings in E-360 (the copies reviewers read had stopped at Rev EG); still holds.] [Re-recorded for release 2026-12-29-RevFW-E-488: D-402 (Rev FW) changes the heat to reject and the water figure and labels one crop area as the earlier plan (E-488). This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "DR-33",
+    "D-402"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "DR-33": "Decision: AI safety gate not passed; human review required (DR-25). Basis: DR-28 (Earth: ground twin first, then a community version). Options offered with tradeoffs; Christopher chose the recommended option [CL] in all three. ## Plain-language summary The Earth twin will be built near Fresno. Only one growth room runs at the real Moon and Mars air (thin, oxygen-rich); the commons and the other rooms run in normal Earth air with the same crops, racks and loops. That tests what matters without building five giant vacuum chambers. The spin-off that feeds people will first be designed for remote northern towns, where fresh food is flown in and very expensive. ## Decisions 1. Pressure (hybrid):  [...]",
+    "D-402": "Sheet D-402 Earth twin site plan (Fresno area): HOLD 85 / HOLD 86 / HOLD 87 / 104 / E-094 / 40 / E-094 / 100.1 / E-094 / 56.5 / REQ-011 / 43.6 / E-094 / 100.1 / E-094 / 10.3 / E-118 / 7.64 / E-118 / 13.7 / E-331 / 80.6 / C-225 / 3.18 / E-094 / 3.93 / E-094 / 296.1 / E-488 / 10.5 / E-488 / On Earth the outside air pushes in on the true-pressure room, so it is built as a ring-stiffened vacuum chamber, / not as the flight shell; it tests the inside of the base (E-094). / The commons and the other three growth rooms run at normal air with the same crops, racks and loops (DR-33). / Air-cooled chillers with a dry cooler bank, not a cooling tower, so no water is drawn in the Central Valley / (DR-34 [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-597": "OI-597 HOLD REGISTER (finding A7 of the D-400 review, E-488): most of the 101 open holds give no range, and none says what changes if the value moves. Add both, most dangerous first Claude Open (2026-12-29), from E-488",
+    "OI-358": "OI-358 EARTH TWIN SITE SELECTION AND STUDY (E-311): Choose an Earth twin parcel and its permitting authority and complete a full site study (ground, climate, utilities, access) beyond the D-402 reference plan. Claude Open (2026-12-06), from the E-311 pointer sweep",
+    "OI-536": "OI-536 WATER STATES TO STUDY (E-402): (1) a semiclathrate hydrate thermal store melting at about 9 to 12 degC as a lighter alternative or complement to TK-TM-Gn (first pass 1.3 to 1.4 t per Moon room against about 4 t of water; loses the reserve role, needs nucleation against supercooling, salts fro"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P370-014"
+  },
+  {
+   "qid": "Q-0388",
+   "question": "Are dimensions, mass properties, material specifications, and interface definitions synchronized?",
+   "context": [
+    "SECTION 3 — CONFIGURATION, BASELINES AND CHANGE PROPAGATION"
+   ],
+   "answer": "No",
+   "basis": "The mass totals were restated on P10 (E-231), the hardware added after E-181 and the spares costed as ranges (E-233, E-238, E-239), the base split by subsystem with an independent second look (E-234, E-235) and the bookkeeping slips fixed and traced (E-240, E-241: Moon about 207.0 to 208.6 t, Mars 215.7 to 217.3 t), ~~but per-room re-sizing (HOLD 151, tracked under OI-262) is not done.~~ ~~but per-room equipment re-sizing is not done:~~ per-room equipment re-sizing is now done: the room loads are now on the bigger crop plan (HOLD 151 resolved, E-340), ~~while room air, coolant, water, feeders and panels, harvest, galley, residue and heater holds (152 to 159, tracked under OI-262) remain.~~ ~~while room air, coolant, water, harvest, galley, residue and heater holds (152 to 154 and 156 to 159, tracked under OI-262) remain; feeders and panels are re-sized (HOLD 155 resolved, E-349).~~ ~~while the heater gas hold (HOLD 159, tracked under OI-262) remains;~~ and the heater gas is now re-sized too (HOLD 159, E-375), so every per-room re-size hold is resolved; ~~but dimensions are still not synchronized everywhere: E-375 found the early pre-DR-46 room (radius 4.2 m, 15.5 m long) still read by E-060, E-061, E-062, E-068, E-071 and E-105, whose results reach drawings such as D-100's radiator note (OI-517);~~ and the older models are now on the current room too (OI-517 closed, E-376, E-378); ~~but one dimension is still not synchronized: D-100's radiator area, about 767 to 1,390 m2, is still scaled from E-060 at the earlier 297.5 kW peak and is not rescaled to the bigger plan (OI-101);~~ D-100's radiator area is now scaled to today's 315.2 kW peak, 813 to 1,473 m2 (E-485), and the room tables match the crops on the racks (HOLD 173 resolved, E-485); ~~but two sets of figures are still on older plans: the freeze-protection water of each room uses the first plan's crop areas (E-401, OI-592), and D-205 states that heat-rejection losses and the other ESM lines are still on the earlier plan (OI-270);~~ and each room's freeze-protection water now matches its own crops (E-486); but D-205 states that heat-rejection losses and the other ESM lines are still on the earlier plan (OI-270), and the interfaces still use two values for the water in crop residue (HOLD 181, OI-593); feeders and panels (HOLD 155, E-349), coolant (HOLD 153, E-366), harvest (HOLD 156, E-369, E-370), water and galley (HOLDs 154 and 157, E-371, E-372), residue (HOLD 158, E-373) and room air (HOLD 152, E-374) are now re-sized on the bigger plan. [Re-recorded for release 2026-12-08-RevEM-E-340: HOLD 151 is now resolved, but the equipment re-size holds remain, so the No holds; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-08-RevEM-E-340: E-340's catalog row now says OI-263 is partly addressed (blind review P249); this answer rests on HOLD 151 and the equipment holds, which are unchanged, so the answer is unchanged; chosen by Claude [CL].] [Re-recorded for release 2026-12-09-RevEQ-E-349: feeders and panels are now re-sized (HOLD 155 resolved, E-349), but the other equipment holds remain, so the No holds; checked against the record; chosen by Claude [CL].] [Re-checked against the Rev EQ drawings in E-360 (the copies reviewers read had stopped at Rev EG); still holds.] [Re-answered for release 2026-12-10-RevEY-E-374: the list of open re-size holds had been out of date since E-366 (coolant), because this answer's evidence did not change when later holds closed; corrected now that HOLD 152 is resolved too; heater gas remains, so the No stands; chosen by Claude [CL].] [Re-answered for release 2026-12-10-RevEZ-E-375: with HOLD 159 resolved the per-room re-size reason is gone, but E-375 found an older dimension source still in use, so the No stands on that; fix changed from OI-262 to OI-517, which names the gap; chosen by Claude [CL].] [Re-answered for release 2026-12-10-RevFB-E-378: OI-517 closed by E-376 and E-378, so that reason is struck; the No stands on D-100's unrescaled radiator area; fix changed from OI-517 to OI-101 (heat rejection and radiator capacity); chosen by Claude [CL].] [Re-answered for release 2026-12-28-RevFV-E-485: the radiator reason is gone, but E-485 found E-401 still on the first plan's room areas, and D-205 still names mass lines on the earlier plan, so the No stands; fix changed from OI-101 to OI-270, which owns the mass lines; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFV-E-485: the records of E-485 now carry the date 2026-12-28, the same day as the release; nothing else in them changed, so this answer is unchanged; checked against the record; chosen by Claude [CL].] [Re-answered for release 2026-12-29-RevFW-E-488: E-486 resized the freeze water room by room (OI-592 closed), so that reason is struck; E-487 found the record holds two residue moistures. The No stands on OI-270 and HOLD 181; chosen by Claude [CL].]",
+   "evidence": [
+    "E-222",
+    "E-231",
+    "E-235",
+    "E-241",
+    "HOLD 151",
+    "OI-262",
+    "E-340",
+    "E-349",
+    "E-366",
+    "E-370",
+    "E-372",
+    "E-373",
+    "E-374",
+    "E-375",
+    "OI-517",
+    "E-376",
+    "E-378",
+    "D-100",
+    "E-485",
+    "OI-270",
+    "D-205",
+    "E-486",
+    "E-487",
+    "HOLD 181"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "CF"
+   ],
+   "fix": "OI-270",
+   "evidence_text": {
+    "E-222": "Experiments row: E-222 | Stale values and overstatements found by ledger review packets P005 to P018: pre-P10 one-unit-out light on D-201 and D-203, pre-Rev DZ room size and mass on D-400, the test-procedure count, the adopt page headline and an unlabelled external date, a P9 claim card, the Moon page's one-left light without the reserve, TP-26's P9 treatments, REQ-028 and REQ-032, blank source statuses, and two ledger facts | check_language_e222.py (E-221 rules, S4 to the 35 count, plus S18 to S27) and check_records_e222.py (C1 to C6) with prereg_E222.md hashed in FROZEN_HASHES_E222.txt before any fix; POST HOC v2 of both after the frozen control failed (disclosed) | Pass if S18 to S27 each [...]",
+    "E-231": "Experiments row: E-231 | Corrected P10 restatement of the mass totals (replaces E-230 after review P079): latest P9 chain (E-181) plus P10 differences, power-share removal scaled | prereg_E231.md, e231_run.py (FROZEN_HASHES_E231.txt, before running); expected value from the review disclosed | PASS only if C1 (start equals E-181's 201.2 and 209.1 t), C2 (same steps on E-230's start reproduce E-230 within 0.1 t) and the decoy (50%-grown below start) pass | C1, C2 and decoy pass. P10: Moon 204.8 t (+3.6 t, 1.8%), Mars 213.4 t (+4.4 t, 2.1%); 1.0 and 0.9 t below E-230. Hardware added after E-181 (E-189, E-194, DR-79, E-203 and others) not yet costed | PASS | Post-E-181 hardware not costed (true  [...]",
+    "E-235": "Experiments row: E-235 | Independent second look at the M-01 subsystem split (OI-270; E-234 was VOID) | prereg_E235.md, agent_prompt_E235.md (names and definitions only, no values), e235_compare.py, copy of E-234 results (FROZEN_HASHES_E235.txt, before the second analyst ran) | R1 independent split adds to M-01 within 0.10 t; R2 AGREE if every subsystem within 0.5 t of E-234 on both bodies; R3 maturity raised only if R1, R2 and controls pass. C1 base reproduces E-046; C2 chain rounds to the published 201.0 / 208.6 t; C3 decoy (power counted twice) must disagree | AGREE. R1 0.0001 t; largest gaps thermal -0.07 / -0.08 t, power generation +0.06 t (E-168 never entered the totals; fan power spli [...]",
+    "E-241": "Experiments row: E-241 | Trace the last OI-308 slip (commons power) and restate | prereg_E241.md, e241_run.py, E-021 and E-240 results (FROZEN_HASHES_E241.txt); sign and rough size known while tracing (disclosed) | R1 replace E-240's item 2 with the traced correction (known errors fixed whatever their size). C1 loop line charged power recomputed from E-021 = 2.187 kW; C2 old bracket returns E-240's range (arithmetic consistency only) | PASS. Commons 4.92 kW = galley 3.27 (charged in kitchen line) + residue loop 1.29 (charged in loop line, which charges 2.19 kW) + mushroom 0.36 (not found). Loop line's other 0.90 kW still charged after the fixed fleet: -0.07 t Moon, -0.08 Mars; mushroom 0 to  [...]",
+    "HOLD 151": "Hold: D-006: HOLD 151 on D-201; second connector length held, not sourced (E-338); D-006: Power chain on the bigger crop plan: module table, peaks, load schedule, feeders; HOLD 151 resolved (E-340); D-005: HOLD 151; D-005: module table, peaks and panel loads (D-100, D-200, D-310) now re-sized, HOLD 151 resolved (E-340); room air",
+    "OI-262": "OpenItems row: OI-262 | P10 FOLLOW-ON (DR-87): place about 15 m2 more lit area in the four rooms (D-310, D-400); re-solve the menu and nutrition on the P10 harvest incl. the potato toxin margin (REQ-038, TP-25); rerun the Moon and Mars load-shed tiers with 16 kW more load; recompute transpiration, IR-01, IR-10, IR-13, IR-14 and E-211's phase-1 values; reset TP-20's pass mark | Claude | Open | steps 1 to 5 done (E-214 to E-217, test procedures v7); Rev DZ drawn 2026-12-01 (E-218); [struck: re-size holds 151 to 159 and Earth chamber HOLD 160 remain] HOLD 151 resolved (E-340, Rev EM); HOLD 160 and HOLD 164 resolved earlier; holds 152 to 159 remain, HOLD 155 narrowed. HOLD 155 RESOLVED 2026-12-0 [...]",
+    "E-340": "Experiments row: E-340 | Is the power chain (room split, peaks, allowance split, light schedule, feeders, main bus, as-drawn layout, commons feeders) still sound on the bigger crop plan (DR-87), and what do all the reported power totals mean side by side (HOLD 151, HOLD 155, OI-263)? | prereg_E340.md 7759a6be; FROZEN_HASHES_E340.txt; the original scripts E-049, E-058 rule, E-062, E-205, E-150, E-151 (layout C), E-177 run byte for byte with only inputs swapped; amendment 1 (E-049 hash guard removed) and amendment 2 (rebuilt aluminium inputs, sha bab97e1e) both before the runs they cover | Each script must first reproduce its published output on its original inputs; decoy: doubled crop areas m [...]",
+    "E-349": "Experiments row: E-349 | Re-total D-205's electrical mass and the Moon and Mars totals on the bigger crop plan, the last piece of HOLD 155 | prereg_E349.md; E-179's converter rule (1.8 kg/kW above 337.1 kW) on E-344's bigger-plan rows; Rev EP hardware less the DR-68 and DR-69 converter additions; E-182 totals plus the change since | HOLD 155 resolved if every electrical row traces to bigger-plan or later results, totals re-totalled by the rule, drawing checks pass, and the sheet says the totals are electrical only | Converters 915 to 958 kg; electrical hardware 15,556 kg; totals Moon 201.2 to 201.6 t, Mars 209.1 to 209.5 t (+441 kg: strings 346, converters 44, cable 51). Scoping sum reproduc [...]",
+    "E-366": "Experiments row: E-366 | Module coolant loops re-sized on the bigger crop plan (HOLD 153, D-320, D-321): does plain water still pass every E-195 rule with the bigger rooms' heat? | evidence/E366/prereg_E366.md (a4ab7d2b) frozen first; E-195's script unchanged (hash matches); only the heat inputs replaced by E-340's bigger-plan peaks; control: the unchanged script on E-195's inputs reproduced E-195's results exactly | HOLD 153 resolved only if water passes K48, K49 (pump at most 2% of duty, speed at most 1.5 m/s) and K50 in all four rooms and every bore is a listed size; four predictions scored | Water passes every rule in all four rooms on the bigger plan (K48, K49: pump 1.3% of duty at most [...]",
+    "E-370": "Experiments row: E-370 | Harvest sheets redrawn on the bigger crop plan (Rev EV, DR-117), with E-143's two hard-coded earlier-plan inputs corrected | evidence/E370/prereg_E370.md (2457b75b) frozen first; E-143 re-run with crop area 334.8 m2 (was 320.4) and rail length 3.13 m (was 3.11), nothing else changed; control reproduced E-369's E-143 files exactly; harvest_model_v4 (only traced values changed); Rev EV by counted patch; control rebuild of Rev EU identical | E-143: no passing must-keep rule may fail (DR-117 template); drawings: differing sheets a subset of D-003, D-004, D-005, D-200, D-410 to D-415; checker D1 to D20 pass | E-143 PASS: no rule changed outcome; lean version L 10.25 to 14 [...]",
+    "E-372": "Experiments row: E-372 | Galley timing, crew hours, power and water on the bigger crop plan's menu (HOLD 157); water run repeated with the galley's figures and the drain-down checked (HOLD 154); Rev EV to Rev EW | evidence/E372/prereg_E372.md (5a7e5018) frozen first; amendments A1 (c4dca95b: totals script corrected to E-145's check_e145g.py after the control caught it; void outputs kept unread) and A2 (8a37e7a9: E-196 drain-down added, which HOLD 154 names); portion-weighted galley models for both menus built the same way (fair baseline); controls reproduced the v4 model, timing, totals (G8 aside) and E-196 exactly | DR-117 template: no passing must-keep rule may fail, fail-to-pass reported; [...]",
+    "E-373": "Experiments row: E-373 | Residue loop and nutrient return on the bigger crop plan (HOLD 158); Rev EW to Rev EX | evidence/E373/prereg_E373.md (8276f5e5) frozen first; E-193 and E-194 scripts unchanged (hashes checked); controls reproduced both results files; residue 7.32 kg/d (E-372) and crop O2 15.56 kg/d (E-340); E-194 inputs rebuilt from this E-193 run with the original rounding; crop N 348 g/d from E-190's 13.2 kg/d scaled by crop O2 [CL] | DR-117 template: no passing must-keep rule may fail; E-193 C2.within_E020_range judged on the control only; differing sheets a subset of D-001, D-003 to D-006, D-100, D-300, D-500, D-501, D-610 | No rule changed. Methane 1.24 to 1.32 m3/d, containment [...]",
+    "E-374": "Experiments row: E-374 | Growth room air, humidity and fan coils on the bigger crop plan (HOLD 152); Rev EX to Rev EY | evidence/E374/prereg_E374.md (080b56cb) frozen first; E-166, E-188 and the E-188 knock-on scripts unchanged (hashes checked); controls reproduced all three results files; inputs from E-340 (heat, light, transpiration, crop O2, lit area, room volume) and E-344 (room equipment and fans), each mapping checked against the originals before the freeze | DR-117 template: no passing must-keep rule may fail; E-166 C1 judged on the control only; recommended option must stay; differing sheets a subset of D-001, D-003 to D-006, D-100, D-310, D-311 | No rule changed; option B (cold plat [...]",
+    "E-375": "Experiments row: E-375 | Power-free heater gas on the current growth room (DR-88) and the bigger crop plan (HOLD 159); Rev EY to Rev EZ | evidence/E375/prereg_E375.md (550db4a6) frozen first, amendment A1 (a2981743: E-069's tank-mass script added for D-340's one hard-coded row); E-069 heat, explore and A1 scripts unchanged (hashes checked); controls reproduced all three outputs; leg G swaps the room shape only (E-069 had used the pre-DR-46 room, sizing_e059), leg P adds the bigger crop plan | DR-117 template: no passing must-keep rule may fail; K3 judged on the control only; a changed choice is reported to Christopher; differing sheets a subset of D-001, D-003 to D-006, D-100, D-200, D-340,  [...]",
+    "OI-517": "OpenItems row: OI-517 | PRE-DR-46 ROOM GEOMETRY STILL IN USE (found in E-375): sizing_e059.json, the early growth room (radius 4.2 m, 15.5 m long, about 1,013 m3), is still read by E-060, E-061, E-062, E-068, E-071 and E-105, and their results reach the drawings (for example D-100's radiator note and the E-068 egress and freeze figures on D-310 and D-700). E-069 was re-run on the current room in E-375 and needed about a fifth less heater gas. Trace which drawn values rest on sizing_e059, re-run each on sizing_dr88 (DR-88), and redraw what changes (DR-116). | Claude | [struck: Open (2026-12-10), from E-375] CLOSED 2026-12-10: the six models re-run on the current room and drawn (E-376, Rev FA) [...]",
+    "E-376": "Experiments row: E-376 | Older models moved from the pre-DR-46 room to the current room (OI-517): E-060, E-061, E-062, E-068 egress and freeze, E-071; Rev EZ to Rev FA | evidence/E376/prereg_E376.md (a87fd392) frozen first; six scripts unchanged (hashes checked); controls reproduced all six published outputs exactly; only the room geometry file differs (sizing_dr88 for sizing_e059); E-105 excluded (it derives the DR-46 room from the old one) | DR-117 template: no passing must-keep rule may fail; E-068 matches_E061 and K3 judged on the control only; predictions records excluded | No pass-to-fail; one fail-to-pass: the Moon module now holds 5 degC for 100 h on insulation alone (E-068 freeze, 1 [...]",
+    "E-378": "Experiments row: E-378 | Escape-set margins on the current room's longest escape route (closes OI-517); Rev FA to Rev FB | evidence/E378/prereg_E378.md (6490a939) frozen first; E-073 with one counted change (route 24.0 to 23.7 min; new hash f4df5562); E-071 unchanged in E-376's current-room sandbox with route_min 23.7; controls reproduced both outputs | DR-117 template: no passing rule may fail | No rule changed. EAN36 60 min sets 2.24 to 2.27 (case A) and 1.91 to 1.94 (case B) times the route; filtering respirator 3.75 to 3.80; the 40% O2 45 min set stays below 1.5 in case B (1.45). D-610 and D-700 redrawn. Checker PASS. Predictions 2 of 2 held | Pass: OI-517 closed | | 1 | 2026-12-10",
+    "D-100": "Sheet D-100 System block diagram and interfaces: HOLD 1 / HOLD 3 / 86.7 / 12.8 / 25.5 / 34.9 / 47.6 / 322 / 2.54 / 88.6 / 12.7 / 23.4 / 32.9 / 43.6 / 246 / 3.34 / 90.6 / 46.4 / 58.0 / 99.2 / 110.8 / 888 / 4.67 / 89.5 / 55.2 / 66.2 / 116.4 / 127.4 / 1,056 / 5.01 / 355.3 / 127.1 / 173.1 / 283.4 / 329.4 / 2,512 / 15.56 / / / / 5.00 / 5.00 / / / / / / 288.4 / 334.4 / / / E-G1-01, E-G1-02, E-G1-03 / W-G1-01 / A-G1-03 / A-G1-04 / CW-G1-03 / CW-G1-04 / CO2-G1-01 / E-G2-01, E-G2-02, E-G2-03 / W-G2-01 / A-G2-03 / A-G2-04 / CW-G2-03 / CW-G2-04 / CO2-G2-01 / E-G3-01, E-G3-02, E-G3-03 / W-G3-01 / A-G3-03 / A-G3-04 / CW-G3-03 / CW-G3-04 / CO2-G3-01 / E-G4-01, E-G4-02, E-G4-03 / W-G4-01 / A-G4-03 / A-G4-0 [...]",
+    "E-485": "Experiments row: E-485 | Do the room tables (light, heat, air, water, coolant, feeders, stock, harvest) still hold with the refitted crop plan of E-482, and can the lost scripts be rebuilt well enough to say so? (OI-583, HOLD 173) | prereg_E485.md; rebuilt.py (12 lost calculations, frozen before the held-out test); chain.py; run_E485.py; gate_a.py; amendments A1 to A4; FROZEN_E485.txt | Gate A: each rebuilt script matches the plan it was built from and, unseen, the other plan, at printed precision; one constant 5% wrong must fail. Gate B: totals unchanged; no rule that passed may fail; canopy air 0.20 to 0.70 m/s; exchangers at 1.2 times half-loop peak; within 3% of E-482's own estimate; dec [...]",
+    "OI-270": "OpenItems row: OI-270 | P10 MASS ROLL-UP (R-05 F23): every mass line with boundary, source sheet or calculation, maturity, uncertainty basis, owner and change links; 121 t stays history. Gemini's 153.6 to 160.4 t is unverified input | Claude | Open (R-05, 2026-12-01) [struck: PENDING 2026-12-02: add DR-91's 30-day Earth food margin (about 369 kg per Moon crew flight) to the roll-up.] DR-91's 30-day Earth food margin (about 369 kg per Moon crew flight) is food carried, outside the ESM boundary; it belongs in the flight manifests, listed beside the roll-up. [struck: PROGRESS 2026-12-02 (E-230): totals restated on P10, Moon 205.8 t and Mars 214.3 t;] PROGRESS 2026-12-02 (E-231, replacing E-230) [...]",
+    "D-205": "Sheet D-205 Feeder, breaker and main bus schedule: PWR-HAB / MDP-01 / 357.0 / 2349 / 4000 / 16 x 500 kcmil / 4,216 / 5.0 / 0.12 / 137.1 / MDP-01 / ATS-01 / 156.3 / 1028 / 1600 / 7 x 400 kcmil / 1,606 / 7.6 / 0.24 / 73.0 / MDP-01 / ATS-02 / 156.3 / 1028 / 1600 / 7 x 400 kcmil / 1,606 / 28.5 / 0.89 / 273.0 / BKP-HAB / ATS-01 / 156.3 / 1028 / 1600 / 7 x 400 kcmil / 1,606 / 10.2 / 0.32 / 98.0 / BKP-HAB / ATS-02 / 156.3 / 1028 / 1600 / 7 x 400 kcmil / 1,606 / 5.0 / 0.16 / 48.0 / MDP-01 / PNL-G1 normal / 28.0 / 184 / 300 / 2 x 4/0 AWG / 306 / 8.6 / 0.32 / 12.5 / ESB-01 / PNL-G1 essential A / 24.7 / 162 / 250 / 1 x 500 kcmil / 264 / 8.6 / 0.24 / 14.7 / ESB-02 / PNL-G1 essential B / 24.7 / 162 / 250 [...]",
+    "E-486": "Experiments row: E-486 | How much freeze-protection water does each room need on the refitted crop plan, counting its own trays, and does the water on the record still hold? (OI-592) | prereg_E486.md; run_E486.py; amendment A1; FROZEN_E486.txt | R1: the recorded water holds every refitted room above 5 C for 100 h on the Moon at 3x lab blanket flux, own trays counted. R2: so does the resized water. R3: it fits in 10% of the underfloor space. Controls: E-401 and E-400 reproduced; decoy with the potato trays in G4 must be rejected | Recorded water holds 101.3 h (G4) to 130.2 h (G1). Resized: 2,972 / 3,783 / 3,877 / 3,828 L for G1 to G4, 14.46 t a base (15.2 to 17.8 t with tanks); holds 117 to 1 [...]",
+    "E-487": "Experiments row: E-487 | What services does the commons need that no sheet carries, and what do they change? (OI-569, drawing findings F2, F7, F21, F25, F29) | prereg_E487.md; run_E487.py; amendment A1; check_drawings_E487.py; FROZEN_E487.txt | R1: the reserve lasts 7 days with the water in crop residue counted. R2: lightest fix that does not rest on a held test (decoy: rely on the return line). R3: 300 kg of CO2 covers crops, mill and one stuck valve. R4: a line stuck open keeps the room under the crew CO2 limit and the mill still fills in 30 min. R5: a script finds each drawing fix on the new sheets and not on the old | Residue takes out 66.0 kg of water a day on the BVAD value (90%) or 16 [...]",
+    "HOLD 181": "Hold: D-300 owner OI-593; D-300: covers water leaving in crop residue (HOLD 181); D-300: HOLD 181; D-005: HOLD 181; D-301: Make-up by room, without residue water (HOLD 36, HOLD 181)"
+   },
+   "named_fix_text": "OpenItems row: OI-270 | P10 MASS ROLL-UP (R-05 F23): every mass line with boundary, source sheet or calculation, maturity, uncertainty basis, owner and change links; 121 t stays history. Gemini's 153.6 to 160.4 t is unverified input | Claude | Open (R-05, 2026-12-01) [struck: PENDING 2026-12-02: add DR-91's 30-day Earth food margin (about 369 kg per Moon crew flight) to the roll-up.] DR-91's 30-day Earth food margin (about 369 kg per Moon crew flight) is food carried, outside the ESM boundary; i [...]",
+   "closest_open_items": {
+    "OI-502": "OI-502 EARLIER-BASIS SHEETS NOT MARKED WHERE READ (E-362 to E-364): the sheets under open re-size holds (room air D-311, HOLD 152; coolant D-320 and D-321, HOLD 153; water D-301 and D-302, HOLD 154; harvest D-410, HOLD 156; galley D-510, HOLD 157; residue D-500 and D-501, HOLD 158; heater gas D-340,",
+    "OI-409": "OI-409 P10 RESIZE PRIORITY AND ADDITIONS (R-09): both outside reviewers rate the P9 basis still on D-100, D-200, D-202, D-300, D-310, D-320 and D-402 critical, so OI-262's resize is the recommended next engineering release. Add to it: D-501 on the P10 residue basis (HOLD 158), an equipment-by-equipm",
+    "OI-497": "OI-497 D-300 MODULE WATER SCHEDULE ON THE EARLIER CROP PLAN (E-362 register rows 1 to 7): lit areas 85.6, 88.5, 88.5, 77.5 m2 and water transpired 315, 245, 864, 913 kg/d are earlier-plan (E-049) values shown as current; the bigger plan (E-340) gives 88.4, 91.3, 91.3, 84.3 m2 and 327, 253, 937, 994 "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P370-015"
+  },
+  {
+   "qid": "Q-1565",
+   "question": "Are correlations between uncertain inputs considered?",
+   "context": [
+    "SECTION 18 — UNCERTAINTY AND SENSITIVITY"
+   ],
+   "answer": "No",
+   "basis": "Correlations between uncertain inputs (for example light and yield) are not considered.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MO"
+   ],
+   "fix": "OI-291",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-291 | MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independent method, and the reason to trust it for that decision | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-314": "OI-314 DRAWING BUILD INPUTS (AQ-0003, after blind review P102): the drawing build writes its own inputs next to each revision (options such as M2T_INK, the label-nudge file, the value registry, script and data hashes, software versions), so any revision can be rebuilt exactly; Rev DZ's nudge file wa",
+    "OI-280": "OI-280 LOW-LIGHT YIELD CURVE (E-220): measure yield against light down to 10% and crop survival over 0 to 4 days of darkness (extend TP-26), so the one-unit-left reserve range (157 to 206 days) can narrow Claude Open (E-220, 2026-12-01)",
+    "OI-368": "OI-368 REQUIREMENTS AND FUNCTIONAL BASELINE (E-311): Give every requirement a type (functional, performance, safety, interface, environmental, operational, regulatory), an owner, a rationale, a necessity check and a trace to an approved source and a stakeholder need; move design baselines out of the"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P370-016"
+  },
+  {
+   "qid": "Q-3137",
+   "question": "Who registers the habitat and related space objects?",
+   "context": [
+    "D. Electrical architecture",
+    "E. Food and water systems",
+    "F. Lunar and Mars deployment"
+   ],
+   "answer": "No",
+   "basis": "Registration of the habitat and food-system vessels as space objects is not addressed; it falls to the launching state once a launch partner exists.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "accepted: registration is the launching state's duty under the Registration Convention and cannot be set before a launch partner exists [CL]",
+   "evidence_text": {},
+   "named_fix_text": "accepted: registration is the launching state's duty under the Registration Convention and cannot be set before a launch partner exists [CL]",
+   "closest_open_items": {
+    "OI-329": "OI-329 RESPONSIBLE STATE (question ledger review, P126): identify the responsible State, and the launching State(s), for each proposed space activity (precursor greenhouse, crew stay, cargo), as the Outer Space Treaty Article VI requires; not covered by the standards register (OI-287) or the engagem",
+    "OI-514": "OI-514 EARLIER ROOM LENGTH IN THE ADOPTION AND PARTNER STUDIES (found in E-369): E-131 (adoption variants), E-139 (partner interface facts) and E-140 (slim route under the lunar cargo interface) read sizing_dr46.json, the room geometry before DR-88 lengthened each growth room by 0.13 m. Re-run them ",
+    "OI-226": "OI-226 From E-131: habitat hatch HT-SP-01 size for partner docking (IDSS 800 mm passage or a larger surface hatch); carts, bins and trays must fit (D-800 HOLD 93) Claude Open, narrowed (E-139): trays (0.56 m diagonal) and crew pass an 800 mm IDSS hatch with 50 mm clearance; a 0.6 x 0.9 m cart does n"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P370-017"
+  },
+  {
+   "qid": "Q-0011",
+   "question": "Which values are provisional?",
+   "context": [
+    "AI-originated proposal or recommendation",
+    "Unresolved assumption or decision",
+    "One deeper systems-engineering recommendation"
+   ],
+   "answer": "No",
+   "basis": "Provisional values are marked in places (holds on the drawings, [CL] choices, planning values such as 98% water recovery) but there is no single list of every provisional value. [Fix changed from OI-274 to OI-350 after the E-311 pointer sweep (both blind reviewers: does not fit) (reviewers did not agree on the better item; chosen by Claude [CL]).] [Re-recorded for release 2026-12-10-RevER-E-363: D-300's water schedule title, which cites HOLD 36, now also marks the schedule as earlier plan (HOLD 154) (Rev ER); this answer does not rest on the changed wording, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevEW-E-372: D-300's water schedule title, which cites HOLD 36, now reads bigger crop plan and no longer marks HOLD 154 (Rev EW); HOLD 36 and its 98% planning value are unchanged; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFV-E-485: D-301's reserve note, which cites HOLD 36, now gives 8.8 days at 98% recovery and about 2.1 days at 90% (E-485; it read 9.4 and about 2). HOLD 36 and its 98% planning value are unchanged, so this answer is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFW-E-488: HOLD 36 is now also cited beside the make-up table of D-301; the hold itself is unchanged. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "site/drawings.html",
+    "HOLD 36"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-350",
+   "evidence_text": {
+    "site/drawings.html": "File site/drawings.html (first lines): <!DOCTYPE html> <html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"> <meta name=\"robots\" content=\"index,follow\"> <title>Drawings · Feeding Potential Futures</title> <meta name=\"description\" content=\"All 29 engineering drawings of the Feeding Potential Futures food system, each explained in plain language.\"> <meta name=\"theme-color\" content=\"#05070c\"> <link rel=\"icon\" href=\"data:image/svg+xml,<svg viewBox='0 0 32 32' aria-hidden='true'><polygon points='16,2 28,9 28,23 16,30 4,23 4,9' fill='none' stroke='%23c9d1da' stroke-width='1.6'/><path d='M16,2 V30 M4,9 L28,23 M28,9 L4,23' stroke='%23c9d1da'  [...]",
+    "HOLD 36": "Hold: D-300 owner OI-84; D-300: Module water schedule, bigger crop plan (E-340, E-372; * rests on HOLD 36); D-300: HOLD 36; D-300: Water and solids balance, bigger crop plan (daily means; * rests on HOLD 36); D-300: HOLD 36; D-003: HOLD 36; D-301: Make-up by room, without residue water (HOLD 36, HOLD 181)"
+   },
+   "named_fix_text": "OpenItems row: OI-350 | ASSUMPTION AND PROVISIONAL VALUE REGISTER (E-311): Keep one list of every provisional value and unresolved assumption (holds, planning values, outside-provider assumptions such as vehicle fit and flight lead time), rank them by impact on feasibility, and give each outside-provider assumption a second independent check. | Claude | Open (2026-12-06), from the E-311 pointer sweep",
+   "closest_open_items": {
+    "OI-497": "OI-497 D-300 MODULE WATER SCHEDULE ON THE EARLIER CROP PLAN (E-362 register rows 1 to 7): lit areas 85.6, 88.5, 88.5, 77.5 m2 and water transpired 315, 245, 864, 913 kg/d are earlier-plan (E-049) values shown as current; the bigger plan (E-340) gives 88.4, 91.3, 91.3, 84.3 m2 and 327, 253, 937, 994 ",
+    "OI-502": "OI-502 EARLIER-BASIS SHEETS NOT MARKED WHERE READ (E-362 to E-364): the sheets under open re-size holds (room air D-311, HOLD 152; coolant D-320 and D-321, HOLD 153; water D-301 and D-302, HOLD 154; harvest D-410, HOLD 156; galley D-510, HOLD 157; residue D-500 and D-501, HOLD 158; heater gas D-340,",
+    "OI-242": "OI-242 From E-137: Earth-twin throttling for gravity-driven tests (heater loop, drains) ~~HOLD 110~~ HOLD 111; Moon freeze-valve opening point against drain time ~~HOLD 111~~ HOLD 112; dust lock structure, hatch sizes and cart fit (with OI-226) ~~HOLD 112~~ HOLD 113; HEPA filter change interval and "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P370-018"
+  },
+  {
+   "qid": "Q-0018",
+   "question": "Are the project's physical, technical, and operational boundaries defined?",
+   "context": [
+    "SECTION 1 — PROJECT IDENTITY, PURPOSE & SCOPE"
+   ],
+   "answer": "No",
+   "basis": "The food-system boundary is drawn on the interface register (D-100, IR rows) and the mass total now has a per-line boundary column (E-232 register v1.1), ~~but the power-total boundary is not defined (OI-263) and there are no interface control sheets (OI-278).~~ and each power total now states what it covers (E-340 roll-up, ~~OI-263 addressed~~ OI-263 partly addressed), but there are no interface control sheets (OI-278). [Re-recorded for release 2026-12-08-RevEL-E-339: OI-263 now notes E-339's P10 loads on one basis (design 283.4, connected 288.4, peak connected 334.4 kW), but the reconciliation with the 337 kW main bus and the block diagram is still open, so the answer is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-08-RevEM-E-340: ~~OI-263 is now addressed by E-340~~ OI-263 is now partly addressed by E-340: all 11 reported power totals are in one table for both crop plans, each with its definition, operating state and what it sizes, and one gap was opened as OI-439; the power boundary is now stated, but the interface control sheets are still missing, so the No holds; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-08-RevEM-E-340 after blind review P249: OI-263 corrected from addressed to partly addressed (equipment breakdown, transient peaks and losses still open); this answer rests only on the totals' definitions and states, which E-340 does give, so the answer is unchanged; chosen by Claude [CL].] [Re-checked against the Rev EQ drawings in E-360 (the copies reviewers read had stopped at Rev EG); still holds.] [Re-recorded for release 2026-12-10-RevER-E-363: D-100's light-schedule note now labels 0.036 kg/h as the peak O2 to remove, net of crew use and residue oxidation, and gives the light start times as 06:00 and 18:00 (Rev ER); this answer does not rest on the changed wording, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFV-E-485: D-100 (Rev FV) changes only numbers: the room table, the peak heat of 315.2 kW and the radiator area (E-485). What this answer reads from the sheet, who provides what and where the boundary lies, is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFW-E-488: D-100 (Rev FW) adds the two CO2 lines of the commons and raises the CO2 store to 370 kg (E-487). This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "D-100",
+    "E-217",
+    "E-232",
+    "OI-263",
+    "E-340"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "IF"
+   ],
+   "fix": "OI-278",
+   "evidence_text": {
+    "D-100": "Sheet D-100 System block diagram and interfaces: HOLD 1 / HOLD 3 / 86.7 / 12.8 / 25.5 / 34.9 / 47.6 / 322 / 2.54 / 88.6 / 12.7 / 23.4 / 32.9 / 43.6 / 246 / 3.34 / 90.6 / 46.4 / 58.0 / 99.2 / 110.8 / 888 / 4.67 / 89.5 / 55.2 / 66.2 / 116.4 / 127.4 / 1,056 / 5.01 / 355.3 / 127.1 / 173.1 / 283.4 / 329.4 / 2,512 / 15.56 / / / / 5.00 / 5.00 / / / / / / 288.4 / 334.4 / / / E-G1-01, E-G1-02, E-G1-03 / W-G1-01 / A-G1-03 / A-G1-04 / CW-G1-03 / CW-G1-04 / CO2-G1-01 / E-G2-01, E-G2-02, E-G2-03 / W-G2-01 / A-G2-03 / A-G2-04 / CW-G2-03 / CW-G2-04 / CO2-G2-01 / E-G3-01, E-G3-02, E-G3-03 / W-G3-01 / A-G3-03 / A-G3-04 / CW-G3-03 / CW-G3-04 / CO2-G3-01 / E-G4-01, E-G4-02, E-G4-03 / W-G4-01 / A-G4-03 / A-G4-0 [...]",
+    "E-217": "Experiments row: E-217 | Habitat interfaces with the P10 crops (DR-87, DR-88; OI-262 step 4) | prereg, e217_run.py (E-049 fill and rates; E-211 case() unchanged) and inputs hashed in FROZEN_HASHES_E217.txt | R1 worst room loss at most 10.0 kg/d O2 (DR-78); R2 IR-01 peak at most 0.1 kg/h; R3 new values reported | O2 makeup 5.19 to 4.70 kg/d; worst room loss 9.74 (G3) to 9.42 (G4) kg/d, E-199 basis; IR-01 peak 0.036 kg/h; CO2 store 300 kg; water 172.5 (bound 373.4) kg/d; vapour 64.1 kg/d; nutrients 378 to 757 kg per rotation; phase 1 within 1 to 16%. K1, K2 pass; K3 (E-211 room loss 7.73 vs E-199 9.74) disclosed, change added to E-199. R1, R2 pass. P1 right, P2 and P3 wrong | New interface val [...]",
+    "E-232": "Experiments row: E-232 | Mass register v1 reconciliation (OI-270 step 2): 19 lines behind E-231 with boundary, source, maturity, uncertainty and owner | prereg_E232.md, e232_check.py, mass_register_v1.csv (FROZEN_HASHES_E232.txt, before running); post hoc v1.1 disclosed | R1 M-01 to M-06 reconcile to E-231 within 0.05 t; R2 all fields filled; R3 no mass on uncosted lines and every mass cites a record; R4 report uncosted in-boundary lines. C2 decoy line (no source) must fail R3; C3 sign flip must fail R1 | R1 pass (204.76 / 213.44 t). R2 and R3 FAIL on the summary row mixed into the file. Controls caught (decoy and sign flip). 9 in-boundary lines not costed (M-08 to M-15, M-19). Post hoc v1.1 [...]",
+    "OI-263": "OpenItems row: OI-263 | POWER ROLL-UP (R-05 F07, F22): one load reconciliation for every reported total (317 kW P9 connected peak, 337 kW D-205 main bus, 316.7 kW Rev DY block diagram, 283.4 kW P10 design E-213): equipment, operating state, continuous, peak and transient, losses, and what each figure sizes. Gemini's 335.5 kW is unverified input | Claude | Open (R-05, 2026-12-01); P10 loads on one basis in E-339 (design 283.4, connected 288.4, peak connected 334.4 kW, methods reproduced on P9 first); reconciliation with the 337 kW main bus and the block diagram still open (2026-12-08) [struck: ADDRESSED 2026-12-08 (E-340):] PARTLY ADDRESSED 2026-12-08 (E-340): all 11 reported totals in one ta [...]",
+    "E-340": "Experiments row: E-340 | Is the power chain (room split, peaks, allowance split, light schedule, feeders, main bus, as-drawn layout, commons feeders) still sound on the bigger crop plan (DR-87), and what do all the reported power totals mean side by side (HOLD 151, HOLD 155, OI-263)? | prereg_E340.md 7759a6be; FROZEN_HASHES_E340.txt; the original scripts E-049, E-058 rule, E-062, E-205, E-150, E-151 (layout C), E-177 run byte for byte with only inputs swapped; amendment 1 (E-049 hash guard removed) and amendment 2 (rebuilt aluminium inputs, sha bab97e1e) both before the runs they cover | Each script must first reproduce its published output on its original inputs; decoy: doubled crop areas m [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-278 | INTERFACE CONTROL SHEETS (R-05 F34): one per by-others connection: physical, electrical, fluid, thermal, data, control, maintenance and verification | Claude | Open (R-05, 2026-12-01)",
+   "closest_open_items": {
+    "OI-263": "OI-263 POWER ROLL-UP (R-05 F07, F22): one load reconciliation for every reported total (317 kW P9 connected peak, 337 kW D-205 main bus, 316.7 kW Rev DY block diagram, 283.4 kW P10 design E-213): equipment, operating state, continuous, peak and transient, losses, and what each figure sizes. Gemini's",
+    "OI-442": "OI-442 UNITS, CONDITIONS AND CONTEXT SWEEP (E-341): check every number and table on the published pages for its unit, the operating condition or boundary it holds for, and the crop plan or revision it belongs to. The power totals now have these (E-340); no sweep has checked the rest Claude Open (202",
+    "OI-409": "OI-409 P10 RESIZE PRIORITY AND ADDITIONS (R-09): both outside reviewers rate the P9 basis still on D-100, D-200, D-202, D-300, D-310, D-320 and D-402 critical, so OI-262's resize is the recommended next engineering release. Add to it: D-501 on the P10 residue basis (HOLD 158), an equipment-by-equipm"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P370-019"
+  },
+  {
+   "qid": "Q-2195",
+   "question": "Is the backup channel independently monitored?",
+   "context": [
+    "3. A separate fault occurs.",
+    "4. The protective action does not occur.",
+    "5. The crew discovers the failure only after a hazardous condition develops."
+   ],
+   "answer": "No",
+   "basis": "~~Independent monitoring of backup channels is not designed.~~ Some backup channels are watched: paired O2 and CO2 analyzers alarm when a pair disagrees (D-310, D-600), SIS-01 has its own sensors and watchdogs (D-600), and protection relays self-test with loss-of-health alarms (D-002); no record checks every backup channel this way or shows how a hidden failure is found before demand [CL]. [Basis corrected after ledger blind review P204 (one reviewer: the answer overstated the absence); fix changed from OI-292 to OI-389, which asks how hidden failures are found; chosen by Claude [CL].] [Re-checked against the Rev EQ drawings in E-360 (the copies reviewers read had stopped at Rev EG); still holds.] [Re-recorded for release 2026-12-10-RevER-E-363: D-310's oxygen note now gives the bigger-plan crop O2 (15.56 kg/d) in place of the earlier-plan 14.76 (Rev ER); this answer does not rest on the changed wording, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-15-RevFL-E-406: Rev FL added a night boost note and HOLD 168 to D-310 and a night entry check and portable O2 monitor note to D-612 (DR-138, E-406), and updated the register and history sheets; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFT-E-483: D-310 carries HOLD 173 (room figures from before the E-482 crop move), and its CO2 note now points to the 1,200 ppm set point on D-311. D-600 now lists all three analyzers and the 2-of-3 vote for SF-02, SF-18 and SF-46, and corrects two notes (HX-EM-01; 22.4 to 60.2 kW). This answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFV-E-485: D-600 (Rev FV) changes one note, the heat left after load shed and the capacity to carry it (E-485); its sensors, voting, trips and fail positions are unchanged, and D-310 changes only its heat and gas table; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFW-E-488: D-310 (Rev FW) moves eight safety sensors to the room they measure (finding F29); its voting, inputs and tables are unchanged; D-002 (Rev FW) updates its list of loop number ranges. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "D-310",
+    "D-600",
+    "D-002"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-389",
+   "evidence_text": {
+    "D-310": "Sheet D-310 Air, CO2, O2 and heat P&ID (typical growth module): D-330 / D-330 / D-320 / D-320 / D-320 / D-320 / D-300 / D-100 / D-100 / D-100 / 56.5 / 66.2 / REQ-011, REQ-036 / 34 / 28.5 / REQ-011, REQ-036 / 19.2 / 18.9 / derived / 18 to 27 / 18 to 27 / REQ-011 / 25 / 30 to 60 / 25 / 30 to 60 / NASA-STD-3001 / 3 / 3 / NASA-STD-3001 / 7,079 / 6,042 / derived / 34.9 / 47.6 / 9.1 / 322 / 2.54 / 32.9 / 43.6 / 7.0 / 246 / 3.34 / 99.2 / 110.8 / 25.2 / 888 / 4.67 / 116.4 / 127.4 / 29.9 / 1,056 / 5.01 / 283.4 / 329.4 / 71.2 / 2,512 / 15.56 / Heat to coolant is taken equal to module electrical input (E-049), an upper bound: some heat leaves with exchange air / A-Gn-03 and through the shell. Latent pa [...]",
+    "D-600": "Sheet D-600 Safety functions and cause and effect matrix: O2 high (fire risk) / AT-Gn-108, AT-Gn-143, AT-Gn-144 voted / O2 high-high (percent or ppO2) / open K-LED-Gn and K-LED2-Gn / SIS-01 / lights off / calculated / CO2 high for crew / AT-Gn-111, -153, -154 (2 of 3) / CO2 high-high / close XV-CO2-Gn / SIS-01 / FC / calculated / Overheating / LS-Gn-305, LS-Gn-315, TT-Gn-110 / level low-low; temp. high-high / open K-LED-Gn and K-SHD-Gn / SIS-01 / lights off, shed / calculated / Smoke spread (module) / AT-Gn-109 / smoke in return duct / dampers shut; fans, lights, heaters off / SIS-01 / FC / specified / Loss of coolant flow / FS-Gn-307, FS-Gn-317 / half-loop flow low-low / as SF-03 (lights of [...]",
+    "D-002": "Sheet D-002 Symbols, line types and tag formats: D-300 / TYPE-SERVICE-LOCATION / P-NS-G1, TK-CD-G1 / TYPE-LOCATION / AHU-G1, PNL-G1, HX-G1 / TYPE-nn / ATS-01, MDP-01, ESB-01 / TYPE[-SERVICE]-HAB / PWR-HAB, BKP-HAB, SK-CO2-HAB / LETTERS-LOCATION-loop / AT-G1-101 / SERVICE-LOCATION-nn / NS-G1-01, E-ATS-01 / CB-EQUIPMENT-nn / CB-MDP-03, CB-ATS-01 / location Gn for G1 to G4 / TK-NS-Gn / module, panel or equipment served / G1, MDP, ATS / analyzer transmitter (property noted) / TCV / temperature control valve / moisture (humidity) transmitter / XV / shutoff valve (safety layer) / temperature transmitter / PSV / pressure safety (relief) valve / pressure transmitter / C / controller function (CTL-Gn [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-389 | PROOF TESTING OF LATENT SAFEGUARDS (E-311): For every backup and emergency path, analyse the proof-test interval and coverage that detect a hidden failure before demand, and whether each can be tested on line without disturbing normal operation. | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+   "closest_open_items": {
+    "OI-542": "OI-542 NIGHT WORK FOLLOW-UP (E-406): choose the night boost damper, the branch duct (at least 0.18 m, now 0.06 m) and the boost fan (0.05 to 0.28 kW); pick a portable O2 monitor that displays partial pressure and is rated for 56.5 kPa, <s>and decide whether its alarm sits one sensor error above 142.",
+    "OI-303": "OI-303 HAZARD REGISTER COMPLETION (question ledger review, 2026-12-01): assess the 122 Critical groups not assessed at Rev Z; add likelihood scoring to hazards; a startup and shutdown hazard sweep; a systematic search of each optimization for new failure modes Claude Open (question ledger review, 20",
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P370-020"
+  },
+  {
+   "qid": "Q-2491",
+   "question": "Are medical supplies and consumables accounted for?",
+   "context": [
+    "E. Refuge and compartment isolation",
+    "F. Crew and medical survival",
+    "Yes No Clear"
+   ],
+   "answer": "N/A",
+   "basis": "Medical care belongs to the habitat, which is outside the food system's boundary (D-100: HAB by others), so the food system design does not size it. [Re-checked against the Rev EQ drawings in E-360 (the copies reviewers read had stopped at Rev EG); still holds.] [Re-recorded for release 2026-12-10-RevER-E-363: D-100's light-schedule note now labels 0.036 kg/h as the peak O2 to remove, net of crew use and residue oxidation, and gives the light start times as 06:00 and 18:00 (Rev ER); this answer does not rest on the changed wording, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFV-E-485: D-100 (Rev FV) changes only numbers: the room table, the peak heat of 315.2 kW and the radiator area (E-485). What this answer reads from the sheet, who provides what and where the boundary lies, is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFW-E-488: D-100 (Rev FW) adds the two CO2 lines of the commons and raises the CO2 store to 370 kg (E-487). This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "D-100"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "D-100": "Sheet D-100 System block diagram and interfaces: HOLD 1 / HOLD 3 / 86.7 / 12.8 / 25.5 / 34.9 / 47.6 / 322 / 2.54 / 88.6 / 12.7 / 23.4 / 32.9 / 43.6 / 246 / 3.34 / 90.6 / 46.4 / 58.0 / 99.2 / 110.8 / 888 / 4.67 / 89.5 / 55.2 / 66.2 / 116.4 / 127.4 / 1,056 / 5.01 / 355.3 / 127.1 / 173.1 / 283.4 / 329.4 / 2,512 / 15.56 / / / / 5.00 / 5.00 / / / / / / 288.4 / 334.4 / / / E-G1-01, E-G1-02, E-G1-03 / W-G1-01 / A-G1-03 / A-G1-04 / CW-G1-03 / CW-G1-04 / CO2-G1-01 / E-G2-01, E-G2-02, E-G2-03 / W-G2-01 / A-G2-03 / A-G2-04 / CW-G2-03 / CW-G2-04 / CO2-G2-01 / E-G3-01, E-G3-02, E-G3-03 / W-G3-01 / A-G3-03 / A-G3-04 / CW-G3-03 / CW-G3-04 / CO2-G3-01 / E-G4-01, E-G4-02, E-G4-03 / W-G4-01 / A-G4-03 / A-G4-0 [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-442": "OI-442 UNITS, CONDITIONS AND CONTEXT SWEEP (E-341): check every number and table on the published pages for its unit, the operating condition or boundary it holds for, and the crop plan or revision it belongs to. The power totals now have these (E-340); no sweep has checked the rest Claude Open (202",
+    "OI-409": "OI-409 P10 RESIZE PRIORITY AND ADDITIONS (R-09): both outside reviewers rate the P9 basis still on D-100, D-200, D-202, D-300, D-310, D-320 and D-402 critical, so OI-262's resize is the recommended next engineering release. Add to it: D-501 on the P10 residue basis (HOLD 158), an equipment-by-equipm",
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P370-021"
+  },
+  {
+   "qid": "Q-0130",
+   "question": "Are recovery rates supported by measurements or clearly labeled assumptions?",
+   "context": [
+    "SECTION 6 — TECHNICAL CALCULATIONS & SYSTEM INTEGRATION"
+   ],
+   "answer": "Yes",
+   "basis": "Recovery rates are labelled as planning values or sourced (98% condensate from ISS data, HOLD 36, until TP-16). [Re-recorded for release 2026-12-10-RevER-E-363: D-300's water schedule title, which cites HOLD 36, now also marks the schedule as earlier plan (HOLD 154) (Rev ER); this answer does not rest on the changed wording, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevEW-E-372: D-300's water schedule title, which cites HOLD 36, now reads bigger crop plan and no longer marks HOLD 154 (Rev EW); the 98% recovery is still labelled a planning value under HOLD 36; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFV-E-485: D-301's reserve note, which cites HOLD 36, now gives 8.8 days at 98% recovery and about 2.1 days at 90% (E-485; it read 9.4 and about 2). HOLD 36 and its 98% planning value are unchanged, so this answer is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFW-E-488: HOLD 36 is now also cited beside the make-up table of D-301; the hold itself is unchanged. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "HOLD 36",
+    "OI-84"
+   ],
+   "facts": [
+    "FACT-01"
+   ],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "HOLD 36": "Hold: D-300 owner OI-84; D-300: Module water schedule, bigger crop plan (E-340, E-372; * rests on HOLD 36); D-300: HOLD 36; D-300: Water and solids balance, bigger crop plan (daily means; * rests on HOLD 36); D-300: HOLD 36; D-003: HOLD 36; D-301: Make-up by room, without residue water (HOLD 36, HOLD 181)",
+    "OI-84": "OpenItems row: OI-84 | Condensate recovery fraction (98% assumed in E-048) and make-up water source: set during ECLSS integration (REQ-022) | Claude | Open | UPDATED 2026-11-25: Research 2026-11-25: ISS 93 to 94% before the Brine Processor, 98% after. Proposed 98% as the habitat interface target (REQ-022); make-up source needs a habitat agreement."
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-497": "OI-497 D-300 MODULE WATER SCHEDULE ON THE EARLIER CROP PLAN (E-362 register rows 1 to 7): lit areas 85.6, 88.5, 88.5, 77.5 m2 and water transpired 315, 245, 864, 913 kg/d are earlier-plan (E-049) values shown as current; the bigger plan (E-340) gives 88.4, 91.3, 91.3, 84.3 m2 and 327, 253, 937, 994 ",
+    "OI-502": "OI-502 EARLIER-BASIS SHEETS NOT MARKED WHERE READ (E-362 to E-364): the sheets under open re-size holds (room air D-311, HOLD 152; coolant D-320 and D-321, HOLD 153; water D-301 and D-302, HOLD 154; harvest D-410, HOLD 156; galley D-510, HOLD 157; residue D-500 and D-501, HOLD 158; heater gas D-340,",
+    "OI-242": "OI-242 From E-137: Earth-twin throttling for gravity-driven tests (heater loop, drains) ~~HOLD 110~~ HOLD 111; Moon freeze-valve opening point against drain time ~~HOLD 111~~ HOLD 112; dust lock structure, hatch sizes and cart fit (with OI-226) ~~HOLD 112~~ HOLD 113; HEPA filter change interval and "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P370-022"
+  },
+  {
+   "qid": "Q-3202",
+   "question": "Can the control system isolate the affected subsystem?",
+   "context": [
+    "R(t)=e^{-\\\\lambda t}",
+    "A=\\\\frac{MTBF}{MTBF+MTTR}",
+    "11. Fault Detection, Isolation, and Recovery (FDIR)"
+   ],
+   "answer": "No",
+   "basis": "Some automatic isolation is drawn (spine segment isolation on a fast pressure fall, C-349; make-up shutoff LCV-Gn-205, DR-79; O2-high lights-off trip, D-610), not for every subsystem. [Re-recorded for release 2026-12-10-RevES-E-365: D-610 gains an oxygen balance table (bigger crop plan, from E-217 and E-340); its requirements, set points and voting are unchanged (Rev ES); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevFB-E-378: D-610's escape-set ratios now use the current room's 23.7 min route (E-378: 2.27 and 1.94 times, was 2.24 and 1.91); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFS-E-476: Rev FS gave level 2 to every function D-600 credits against a catastrophic hazard (six moved up from level 1; three relay functions, SF-09, SF-10 and SF-24, had none) and put the escape set margins on the 23.7 min route (E-476); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFW-E-488: D-610 (Rev FW) changes four interface figures, on CO2 store, vapour, water supply and first phase (E-487, E-488); its safety requirements and integrity levels are unchanged. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "C-349",
+    "DR-79",
+    "D-610"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-292",
+   "evidence_text": {
+    "C-349": "Claims row: C-349 | Rev T draws the galley cooking line for 34% O2 (induction hob, enclosed oven, hood with fire damper, power contactor, fixed water mist, two detectors), an inside no-power gas shutoff with fusible links, spine segment isolation on a fast pressure fall with a crew-clear delay, refuge kits, escape respirators and cylinder caches; checker PASS | E-071 | revT, revT2, chkT2_5.json | 2.0 | Concept level",
+    "DR-79": "Decision: AI safety gate not passed; human review required (DR-25). Basis: E-201. Decided by Christopher Blake Head on 2026-11-29 (chose the recommended options). Options drafted by Claude [CL]. Plain-language summary: one room's condensate pump stopping could drain the shared growth-room water in 14 to 45 h, so each room gets a standby P-CD-Gn and a make-up shutoff (LCV-Gn-205) if return is not restored (D-301, D-600 SF-13, Rev DS). Double failures need up to about 15 kg/d of habitat O2; design basis stays single failure and doubles are a recorded residual risk. Options not chosen: flow trip only; standby pump only; raise IR-10 to 15 kg/d.",
+    "D-610": "Sheet D-610 Safety requirements, set points and interfaces: 15.56 / kg/d / 13.4 / kg/d / 4.7 / kg/d / 9.4 / kg/d / 10 / kg/d / 0.036 / kg/h / 0.50 / kg/h / 79.1 / 94.4 / 26.9 / 23.0 / 1.14 / 0.97 / 79.1 / 94.4 / 53.8 / 45.9 / 2.27 / 1.94 / 135.6 / 161.8 / 53.8 / 45.9 / 2.27 / 1.94 / 150.7 / 179.8 / 53.8 / 45.9 / 2.27 / 1.94 / integrity level 2 equivalent / 0.001 to 0.01 / 6 months / integrity level 2 equivalent / 0.001 to 0.01 / 6 months / integrity level 1 equivalent / 0.01 to 0.1 / 12 months / type test plus function test / not applicable / 12 months / Habitat O2 removal at least 0.1 kg/h, the hourly surplus with the DR-82 light schedule plus margin (E-204); the habitat sends an O2-high si [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-292 | CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the-loop tests | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-165": "OI-165 SAFETY WP2 Safety layer and power (8 groups) Claude Open; integrity targets on D-610 (E-073); residuals: single K-HTR-Gn contactor, level 1 grading of some catastrophic-hazard functions, habitat O2 input as a common trip, items to carry into D-310 and D-600",
+    "OI-576": "OI-576 PROOF-TEST CREW TIME FOR SAFETY FUNCTIONS (E-476): Rev FS moves six functions (SF-07, SF-19, SF-26, SF-28, SF-42, SF-46) from a yearly to a half-yearly proof test and gives three relay functions (SF-09, SF-10, SF-24) their first one. Nobody has counted the crew hours of any proof test. Estima",
+    "OI-447": "OI-447 MOON BASE HABITAT MODULE (E-350, SRC-174): when NASA or ASI publishes the Multi-Purpose Habitation module's interface specifications, check D-610's habitat interface requirements (power, backup power, coolant, life support, data, hatches) against them and record what matches, what differs and"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P370-023"
+  }
+ ]
+}

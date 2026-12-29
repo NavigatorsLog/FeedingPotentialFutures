@@ -104,7 +104,8 @@ def cmd_cut(P, NP, SIZE, SEED):
     looks = jload(f"{P}/reviews/looks.json", {})
     second = [a for a in cur if reviewed_ok(cl, a)]; rng.shuffle(second)
     second.sort(key=lambda a: (len(looks.get(a["qid"], [])), (looks.get(a["qid"]) or [{"date": ""}])[-1]["date"]))
-    start = len(glob.glob(f"{P}/reviews/packets/P*.json"))
+    used = [os.path.basename(x)[1:-5] for x in glob.glob(f"{P}/reviews/packets/P*.json")] + [k[1:] for k in jload(f"{kd}/packet_keys_{r}.json", {}) if k.startswith("P")]
+    start = max([int(x) for x in used if x.isdigit()] or [0])   # E-488: was the number of files, so a deleted packet let a used number come back
     plan = []
     for n in range(NP):   # fix 2: a short run of first looks is topped up with second looks, so no packet is tiny
         f, first = first[:SIZE], first[SIZE:]
