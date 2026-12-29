@@ -32,3 +32,5 @@ Plain-language summary: every night one coordinator re-checks the question ledge
 - Never change `check_ledger.py`, `nightly.py`, `reviewer_prompt.md` or the decoy method during the E-246 window. A fault in them is reported and stops publishing; it is fixed in an attended session.
 - Never spend money, create accounts, or contact anyone.
 - If a usage limit stops the run part way, publish nothing; the next night starts over.
+- **Search before saying "missing" (E-489, amendment A7).** Before a record says that something is not on record, search the whole catalog for it by several words and write down what was searched. Blind readers found twice in one night that a mass I had called missing was in our own record.
+- **Times come from the clock.** Preregistrations give the time from `date`, never from memory (E-489 and E-490, time_note.md).
