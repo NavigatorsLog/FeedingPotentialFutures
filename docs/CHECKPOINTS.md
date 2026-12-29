@@ -3,6 +3,7 @@ AI safety gate not yet passed; human review required (DR-25). Newest first. To s
 
 | Commit | Date | What it holds |
 |---|---|---|
+| 0d24e26dd | 2026-12-29 | Release 2026-12-29-RevFY-E-501: what half a metre of soil does to a room |
 | d9d6736b2 | 2026-12-29 | Release 2026-12-29-RevFX-E-490: what the base really weighs, and the last sizes from the drawing review |
 | c2449ed68 | 2026-12-29 | Release 2026-12-29-RevFW-E-488: the last drawing review findings, freeze water by room, reserve water, CO2 store |
 | 57c5e7b74 | 2026-12-29 | Release 2026-12-28-RevFV-E-485: room tables on the refitted crop plan, and the walkthrough fixed for phones |

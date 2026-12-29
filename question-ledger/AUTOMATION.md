@@ -34,3 +34,4 @@ Plain-language summary: every night one coordinator re-checks the question ledge
 - If a usage limit stops the run part way, publish nothing; the next night starts over.
 - **Search before saying "missing" (E-489, amendment A7).** Before a record says that something is not on record, search the whole catalog for it by several words and write down what was searched. Blind readers found twice in one night that a mass I had called missing was in our own record.
 - **Times come from the clock.** Preregistrations give the time from `date`, never from memory (E-489 and E-490, time_note.md).
+- **Start readers from a neutral folder (2026-12-29).** A reader inherits the folder my shell is in. The second reader of P391 started in the folder that holds finished verdicts and one of its commands was blocked there. Nothing showed that it had read them, and nothing could prove that it had not, so P391 was set aside and its four answers were read again by two new readers in P392.

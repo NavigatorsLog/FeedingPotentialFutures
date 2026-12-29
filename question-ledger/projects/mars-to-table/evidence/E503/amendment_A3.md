@@ -1,0 +1,9 @@
+# E-503 amendment A3 (2026-12-29 06:54 PT)
+AI safety gate not yet passed; human review required (DR-25). Written after the results and after a blind reader's objection.
+**The plan was not fully carried out.** Its load table says launch means 6 g along the room and 2 g across. The script gave the racks both, but the floor only the 2 g across. A blind ledger reader (packet P390) found it by reading the script. run_E503_A3.py now does the missing part, with the same factor of two and the same frame model.
+1. **In its own plane the floor is fine:** standing on end, its panels carry the dry gear to the shell at 43 MPa (limit 139) and are far from buckling.
+2. **The ends of the rack runs are not.** At launch the racks try to tip along the room, and the last pair of feet of each run pushes with 2.7 kN, not 2.0. With all of that on one beam the 120 x 50 mm beam reaches 353 MPa at twice the load. The limit is 241, so **it fails there**.
+3. **Fix [CL]:** the four beams under the ends of the runs (1.5 and 6.5 m each way from the middle joint) get 5 mm flanges instead of 3. Height, width and web stay (120 x 50 mm, 1.5 mm), and the stress comes down to 234 MPa. Their eight posts get a 2.5 mm wall instead of 2, because the thinner post failed too. The foot tracks go from 0.63 to 0.78 kg a metre. The other ten beams stay.
+4. **First try, kept:** a 150 x 60 mm beam also passed, but in the 3D model it came within 36 mm of the CO2 tank, under E-504's 50 mm rule (results_E503_A3_v0_beam_too_deep.json). Thicker flanges keep the old outline, so nothing under the floor moves.
+5. **Weight:** 50 kg a room, about 0.25 t for the base. That is under the 0.5% rule for what counts as material (E-489), so the totals stay as they are until the next register version. The catalog row of E-503 stands as written; this file, DR-203, sheet D-803 and the row of E-504 carry the correction.
+6. The control (the same slice with the 2 g alone) gives 103 MPa both ways.
