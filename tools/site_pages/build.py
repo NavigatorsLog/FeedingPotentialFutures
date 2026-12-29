@@ -25,7 +25,7 @@ BASE = {"revision": _re.search(r"Rev([A-Z]+)\.pdf", _pk[0]).group(1), "sheets": 
 json.dump(BASE, open(os.path.join(S, "assets/data/baseline.json"), "w"), indent=1)
 
 NAV = [("index.html", "Home"), ("why.html", "Why grow food"), ("moon.html", "The Moon"), ("mars.html", "Mars"), ("earth.html", "Earth"), ("menus.html", "Menus"), ("harvest.html", "Robot harvest"),
-       ("drawings.html", "Drawings"), ("walkthrough/structures.html", "3D walkthrough"), ("adopt.html", "Adopt it"), ("safety.html", "Safety and status"), ("claims.html", "Claims and evidence"), ("quality.html", "Quality control"), ("answers.html", "Questions"), ("library.html", "Library"), ("sitemap.html", "Site map")]
+       ("drawings.html", "Drawings"), ("walkthrough/base.html", "3D walkthrough"), ("adopt.html", "Adopt it"), ("safety.html", "Safety and status"), ("claims.html", "Claims and evidence"), ("quality.html", "Quality control"), ("answers.html", "Questions"), ("library.html", "Library"), ("sitemap.html", "Site map")]
 
 LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 28,9 28,23 16,30 4,23 4,9" fill="none" stroke="#c9d1da" stroke-width="1.6"/>'
         '<path d="M16,2 V30 M4,9 L28,23 M28,9 L4,23" stroke="#c9d1da" stroke-opacity=".45" stroke-width="1"/><circle cx="16" cy="16" r="4.2" fill="#f3c98f"/></svg>')

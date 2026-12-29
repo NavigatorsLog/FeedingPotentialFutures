@@ -3,6 +3,7 @@ AI safety gate not yet passed; human review required (DR-25). Newest first. To s
 
 | Commit | Date | What it holds |
 |---|---|---|
+| 4376dd64e | 2026-12-28 | Release 2026-12-28-RevFS-E-476: drawing program rebuilt; D-611, D-400 and D-610 corrected as Rev FS |
 | 7a915055f | 2026-12-28 | Release 2026-12-28-RevFR-E-475: escape times at the drawn room sizes; the 3 minute rule struck (DR-93, DR-194); December drawing reviews logged |
 | e3f691e4e | 2026-12-28 | DR-193: recovered early files stay private; live site may run behind; private-details check of the public repository clean |
 | 0df5aad54 | 2026-12-28 | OI-566: live site is behind (Netlify credits used up); skip site updates when site/ is unchanged; failed deploy check recorded |

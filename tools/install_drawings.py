@@ -22,7 +22,7 @@ n = 0
 for p in glob.glob("site/*.html"):
     t = open(p, encoding="utf-8").read(); u = t
     u = re.sub(rf"Drawings Rev {OLD} \(53 sheets\), \d{{4}}-\d\d-\d\d", f"Drawings Rev {NEW} (53 sheets), {DAY}", u)
-    for x in ("drawings now Rev %s", "sheets (Rev %s)", "the current set is Rev %s, not yet compared", "· Rev %s<", "Inc2_Rev%s.pdf", "sheet (53, Rev %s)", "Rev CU to Rev %s,"): u = u.replace(x % OLD, x % NEW)
+    for x in ("drawings now Rev %s", "sheets (Rev %s)", "the current set is Rev %s, not yet compared", "· Rev %s<", "· REV %s<", "Inc2_Rev%s.pdf", "sheet (53, Rev %s)", "Rev CU to Rev %s,"): u = u.replace(x % OLD, x % NEW)
     if p.endswith("glossary.html"): u = re.sub(rf"(, {OLD})(</td>)", rf"\1, {NEW}\2", u)
     if u != t: open(p, "w", encoding="utf-8").write(u); n += 1
 r = json.load(open("site/release.json", encoding="utf-8")); r.update(drawing_revision=NEW, package_pdf=os.path.basename(b), package_sha256=hashlib.sha256(open(b, "rb").read()).hexdigest())
