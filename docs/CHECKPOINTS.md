@@ -3,6 +3,7 @@ AI safety gate not yet passed; human review required (DR-25). Newest first. To s
 
 | Commit | Date | What it holds |
 |---|---|---|
+| 822b70330 | 2026-12-29 | Release 2026-12-29-RevGC-E-518: change one number and see what follows; a hatch air valve a hand can open |
 | d1b3a6f21 | 2026-12-29 | After release E-516: send the site on every push, treat CHECKPOINTS.md as a living file, deploy check |
 | 92a805456 | 2026-12-29 | Release 2026-12-29-RevGB-E-516: 75 mm Mars insulation, a sounder walkthrough, second outside AI review |
 | 617f847cd | 2026-12-29 | Put the site on GitHub Pages while the Netlify site is down (OI-566) |

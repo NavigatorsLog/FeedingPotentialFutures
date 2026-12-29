@@ -50,7 +50,7 @@ The valve evens out the air so the hatch can be pulled open. The lever that open
 - **The gauge** keeps its scale of 5 kPa each way, for judging when the door will move. It must survive 66 kPa. The display PDT-Gn-138 shows the full range.
 
 ## Also in this release (Rev GC)
-- **Thirteen of the 20 headline claims stood too high on the 1 to 5 maturity scale.** The page said no claim could show more than its evidence supports. A blind reader found one that did, and I found twelve more. They are lowered (14 claims are now at 1, three at 2, three at 3), and a release now stops if a claim shows more than the best experiment it cites. None of the claims' numbers changed.
+- **Thirteen of the 20 headline claims stood too high on the 1 to 5 maturity scale.** The page said no claim could show more than its evidence supports. A blind reader named three that did, and I found ten more. They are lowered (14 claims are now at 1, three at 2, three at 3), and a release now stops if a claim shows more than the best experiment it cites. None of the claims' numbers changed.
 - Three experiments (E-377 to E-379) stated no limits. They do now, and a release stops if one is blank.
 - The data file behind the claims page now holds each claim's current wording, and the check compares its numbers with the sheet it names.
 - PC-13's note on the Earth generator said 32 to 43 kW of survival load; D-202 says 36 to 63.
