@@ -5,8 +5,9 @@ Date 2026-12-28. AI safety gate not yet passed; human review required (DR-25). [
 ## Plain-language summary
 
 - **Of 33 scenes, 13 can be shown now,** 12 can be shown if they carry a "not decided yet" label, 5 have to wait, and 3 belong to someone else's vehicle or building.
+- **Update 2026-12-28 (E-484, sheet D-801):** two of the five moved from "wait" to "show with a label": the 2 km trip, and first air, power and water. So it is now 13, 14, 3 and 3. The walkthrough shows the build in eight stages.
 - **The life inside is the strong part.** Planting, harvest, cooking, eating, the waste loop, air and water, a reactor failure, a fire and a lost cargo ship all have drawings and records behind them.
-- **The gap is the building of it.** From the moment a room comes off the lander until the first power comes on, no scene is ready. Nothing on record says what lifts a room, what carries it 2 km, what order the pieces go together, or how the base is started up.
+- **The gap is the building of it.** From the moment a room comes off the lander until the first power comes on, no scene is ready. Nothing on record says what lifts a room, what carries it 2 km, ~~what order the pieces go together,~~ or how the base is started up. (Corrected 2026-12-28, E-484: outlines of the order for the Moon and the Earth twin had been in Drive since 2026-11-25.)
 - **So the most useful next work for the series is one new sheet:** the build and start-up sequence. The design needs it anyway, and it has been an open item since December 1 (OI-305).
 - **The new walkthrough (E-478) can be the film set.** It is built from the drawings part by part, so when a sheet changes, the set changes with it.
 
@@ -48,11 +49,11 @@ Date 2026-12-28. AI safety gate not yet passed; human review required (DR-25). [
 
 | Scene | Today | What has to come first |
 |---|---|---|
-| A half comes off the lander (DR-39) | **Wait** | No crane, ramp or lifting points on any record (OI-305) |
-| It travels 2 km to the base (D-401, D-403) | **Wait** | No carrier, route, load or speed on any record (OI-305) |
+| A half comes off the lander (DR-39) | **Wait** | ~~No crane, ramp or lifting points on any record (OI-305)~~ Still no lander gear, crane or lifting points; the load is now known, 9.5 t (OI-585) |
+| It travels 2 km to the base (D-401, D-403) | ~~**Wait**~~ **Show with a label** | ~~No carrier, route, load or speed on any record (OI-305)~~ Load, distance and order are set (D-801); the carrier is not chosen (OI-585) |
 | Two halves meet, are bolted, sealed and checked for leaks (DR-39, DR-43, OI-496) | **Show with a label** | The joint itself: bolts, seal, preload, leak test (OI-496) |
-| Rooms are joined to the corridor, with hatches and crossovers (D-400, D-700) | **Show with a label** | The size of the hatch opening, the order of joining (OI-305) |
-| Insulation goes on, then at least half a metre of soil (DR-41, D-611, D-400) | **Show with a label** | Which machine moves the soil, how much, how long (OI-305) |
+| Rooms are joined to the corridor, with hatches and crossovers (D-400, D-700) | **Show with a label** | ~~The size of the hatch opening, the order of joining (OI-305)~~ Order and hatch size are set (D-801, D-404); who or what does the joining is not (OI-587) |
+| Insulation goes on, then at least half a metre of soil (DR-41, D-611, D-400) | **Show with a label** | ~~Which machine moves the soil, how much, how long (OI-305)~~ 848 m3 in bags, eight diggers, 118 days at a middle guess (D-801); the bags and the load they put on the shell are not worked out (OI-589) |
 | Four reactors go out 3 km and their cables come back (E-091, E-136, D-204, D-401, D-403) | **Show with a label** | Who places them, and the final sites (OI-239) |
 | Radiators are laid out (E-433, D-330, D-403) | **Show with a label** | Their place and how they unfold; the main field is by others (OI-305) |
 
@@ -60,7 +61,7 @@ Date 2026-12-28. AI safety gate not yet passed; human review required (DR-25). [
 
 | Scene | Today | What has to come first |
 |---|---|---|
-| First air, first power, first water, each step with a stop or go (OI-485, OI-285, OI-305) | **Wait** | A start-up sequence from a dead, empty base, with a check at every step (OI-305) |
+| First air, first power, first water, each step with a stop or go (OI-485, OI-285, OI-305) | ~~**Wait**~~ **Show with a label** | ~~A start-up sequence from a dead, empty base, with a check at every step (OI-305)~~ The ten steps are on D-801; three have no go number yet (OI-485, OI-586, OI-312) |
 | The empty farm is checked, then planted room by room while the lights build up over 12 weeks (E-048, E-258, C-251) | **Can show** | Nothing |
 | Mars: the farm grows for months before anyone arrives, or the crew bring a reserve (E-444, DR-166) | **Show with a label** | Two options are kept on purpose; robots to tend it alone don't exist yet |
 
