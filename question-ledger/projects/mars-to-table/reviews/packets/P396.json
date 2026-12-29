@@ -1,0 +1,229 @@
+{
+ "packet": "P396",
+ "release": "2026-12-29-RevGA-E-509",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-2885",
+   "question": "Is data acquisition independent of the control system where necessary?",
+   "context": [
+    "Required measurement record",
+    "Modifications All approved and unapproved changes",
+    "Deviations Differences from the intended test configuration"
+   ],
+   "answer": "No",
+   "basis": "Some procedures name independent measurement (P2 independent optical flame sensor; TP-16 two independent ways), but data acquisition independence from control is not designed.",
+   "evidence": [
+    "question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-292",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Some procedures name independent measurement (P2 optical flame sensor, TP-16 two methods) and D-600 gives the safety layer its own sensors, but logging independent of the control system is not designed; OI-292 is open."
+    },
+    "to_yes": "Each procedure and the plant design state which measurements are logged by a chain that shares no sensor, power or software with the control system.",
+    "next_step": {
+     "action": "Add one line to the procedure template stating the data chain is separate from control, filled for the two procedures that already name independent measurement (P2, TP-16) and marked pending for the rest [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-292",
+      "why": "controls and instrumentation"
+     },
+     {
+      "id": "D-600",
+      "why": "SIS-01 hardwired with its own sensors"
+     },
+     {
+      "id": "P2",
+      "why": "independent optical flame sensor"
+     },
+     {
+      "id": "TP-16",
+      "why": "two independent measurement ways"
+     },
+     {
+      "id": "TP-V7",
+      "why": "35 procedures"
+     },
+     {
+      "id": "Q-1446",
+      "why": "same open item: data and protocols"
+     }
+    ],
+    "recheck_when": "OI-292 is closed or procedures v8 adds the data-chain line."
+   },
+   "evidence_text": {
+    "question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md": "File question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md (first lines): --- title: \"Earth-twin test procedures v7: TP-20 and TP-21 pass marks reset for crop baseline P10 (DR-87, OI-262); otherwise as v6\" date: 2026-11-29 author: Christopher Blake Head, Navigator's Log R&D (drafted by Claude [CL]; programme order decided by Christopher, DR-83) status: AI safety gate not passed; human review required (DR-25). Paper procedures; no spending; to be reviewed by the lab or engineer who runs each test. --- # Earth-twin test procedures v7 (v6 with the TP-20 and TP-21 pass marks reset for P10; 35 written) ## Plain-language summary - **v7 resets two pass marks for the bigge [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-292 | CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the-loop tests | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-278": "OI-278 INTERFACE CONTROL SHEETS (R-05 F34): one per by-others connection: physical, electrical, fluid, thermal, data, control, maintenance and verification Claude Open (R-05, 2026-12-01)",
+    "OI-266": "OI-266 OCCUPANCY-HOLD REGISTER (R-05 F25): OH-01 to OH-06 each with required evidence, test, configuration, specialist discipline, independent reviewer, acceptance authority and closure record; rule: no software or AI result closes a hold Claude Open (R-05, 2026-12-01)",
+    "OI-356": "OI-356 HUMAN REVIEW FRAMEWORK (E-311): Write the qualifications each review discipline needs, the independent review each test needs, who other than Christopher approves a test plan before it runs, and set up a controlled evidence package that outside reviewers can access. Claude Open (2026-12-06), "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P396-001"
+  },
+  {
+   "qid": "Q-2147",
+   "question": "Are pressure and structural qualification separate from basic proof testing?",
+   "context": [
+    "S-010: An installation error produces an incorrect load path.",
+    "E2. Deployment and logistics scenarios",
+    "E3. Questions"
+   ],
+   "answer": "No",
+   "basis": "~~A proof test is written for the Earth chamber (TP-28) and the vessels (P3); qualification apart from proof testing is not defined.~~ Only for pressure, and only on paper. Procedure P3 keeps the two apart: every shell gets an acceptance proof at 112.5 kPa, and one article of each shell type is taken to 150.0 kPa, held, then burst if the lab can, and never used again. Nothing like that is defined for other structural loads, such as launch, landing, handling and soil cover, or for the Earth chamber, which has a proof test only (TP-28). None of these tests has been run. [Re-answered for release 2026-12-28-RevFV-E-485: one blind reviewer of P358 found that P3 does define a separate qualification article for pressure, which the old basis denied; chosen by Claude [CL].]",
+   "evidence": [
+    "TP-28",
+    "question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-424",
+   "evidence_text": {
+    "TP-28": "Test procedure (TP-V7): TP-28 Earth chamber outside-pressure proof. TP-20 found the headline claim's real margin: to keep Earth food at most half the menu (REQ-003) once EVA days are counted, the crops must reach 98.6% of the model's yield, a margin of about 1.4%, not the 2.5 points DR-06 set against the 3,020 kcal base. Still not written: the human-factors trial named on the Earth page (a study design, not a pass-fail test; OI-260 keeps it open). v5 adds batch 5 and completes the set: P2 power-free burner at Moon and Mars outside pressure, P3 vessel proof test and relief valves, P4 radiation on the power switches, P5 the Mars radiator cleaning robot in Mars dust, P6 Earth-twin throttling, P [...]",
+    "question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md": "File question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md (first lines): --- title: \"Earth-twin test procedures v7: TP-20 and TP-21 pass marks reset for crop baseline P10 (DR-87, OI-262); otherwise as v6\" date: 2026-11-29 author: Christopher Blake Head, Navigator's Log R&D (drafted by Claude [CL]; programme order decided by Christopher, DR-83) status: AI safety gate not passed; human review required (DR-25). Paper procedures; no spending; to be reviewed by the lab or engineer who runs each test. --- # Earth-twin test procedures v7 (v6 with the TP-20 and TP-21 pass marks reset for P10; 35 written) ## Plain-language summary - **v7 resets two pass marks for the bigge [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-424 | STRUCTURAL LAYERS FOR THE WALKTHROUGH (outside review R-12): structural layer (shell, ring frames, floor supports, rack anchoring, saddles, load paths), pressure-boundary layer (boundary, hatches, penetrations, relief valves, isolation), assembly and failure layers, section cuts, exploded views and a drawing-to-model comparison; most need HOLD 60, 61, 64 and 65 decided first (OI-102), so they wait for the design rather than inventing it | Claude | Open (2026-12-08), from  [...]",
+   "closest_open_items": {
+    "OI-273": "OI-273 HUMAN PACKET: CODE AND QUALIFICATION PATHS (R-05 F26, F27): pressure vessels and Earth chamber (code, jurisdiction, materials, welds, fatigue, buckling, supports, inspection, proof test and stored energy, authority); 160 V dc electrical qualification; process-safety review of residue loop, me",
+    "OI-389": "OI-389 PROOF TESTING OF LATENT SAFEGUARDS (E-311): For every backup and emergency path, analyse the proof-test interval and coverage that detect a hidden failure before demand, and whether each can be tested on line without disturbing normal operation. Claude Open (2026-12-06), from the E-311 pointe",
+    "OI-576": "OI-576 PROOF-TEST CREW TIME FOR SAFETY FUNCTIONS (E-476): Rev FS moves six functions (SF-07, SF-19, SF-26, SF-28, SF-42, SF-46) from a yearly to a half-yearly proof test and gives three relay functions (SF-09, SF-10, SF-24) their first one. Nobody has counted the crew hours of any proof test. Estima"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P396-002"
+  },
+  {
+   "qid": "Q-0095",
+   "question": "Are secondary sources identified as secondary sources?",
+   "context": [
+    "SECTION 5 — SOURCES, PROVENANCE & EVIDENCE QUALITY"
+   ],
+   "answer": "No",
+   "basis": "~~Most sources are marked primary or secondary in the verification column (33 primary, 59 secondary), but 24 (SRC-133 to SRC-156) are unmarked.~~ Most are, not all. Of the 388 sources in the catalog at E-509, 166 are marked primary, 114 secondary, 2 as both and 12 as third-hand. The other 94 carry another note, such as read by extract, mirror, vendor or shop listing, and 24 of those (SRC-133 to SRC-156) are not checked yet. [Re-answered for release 2026-12-29-RevGA-E-509: both readers of P395 found the old counts out of date; the No stands on the 94; chosen by Claude [CL].]",
+   "evidence": [
+    "site/assets/data/catalog.json",
+    "OI-283"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-283",
+   "evidence_text": {
+    "site/assets/data/catalog.json": "File site/assets/data/catalog.json (first lines): { \"Experiments\": { \"cols\": [ \"ID\", \"Question\", \"Frozen instrument (hashes)\", \"Decision rules (preregistered)\", \"Result\", \"Verdict\", \"Sensitivities and limits\", \"Maturity\", \"Date\" ], \"rows\": [ [ \"E-001\", \"Baseline sizing of the non-Earth calorie half: crops only vs crops plus capped SCP\", \"inputs 27278160cb680871...; prereg 63dd4246a3549316...; script 32ff06b7d10c65f1...\", \"R1 lighting > 100 kWe means power-dominated; R2 SCP included if >=10% lower energy at nominal and lower across range; R3 SCP intake vs EFSA-assessed intake\", \"Arm A 451 m2, 109 kW avg lighting. Arm B 334 m2, 82 kW (-25%). SCP supplies 13% of total calories at the nuc",
+    "OI-283": "OpenItems row: OI-283 | SOURCE QUALITY (question ledger): test every source link; mark each source primary or secondary; flag outdated sources and set a review date | Claude | Open (question ledger, 2026-12-01)"
+   },
+   "named_fix_text": "OpenItems row: OI-283 | SOURCE QUALITY (question ledger): test every source link; mark each source primary or secondary; flag outdated sources and set a review date | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-279": "OI-279 TIMELINE SOURCES (R-05 F36): re-check any spaceflight timeline on the site against dated primary sources; label flown vs planned Claude Open (R-05, 2026-12-01)",
+    "OI-17": "OI-17 Cargo cost per kg to lunar and Mars surfaces from paired primary sources (CLPS task orders and delivered mass); NTRS 20230013896 packaging ratios Claude Open",
+    "OI-12": "OI-12 Gut function at Mars gravity: no human data on GI motility or protein absorption at 0.38 g (SRC-30), and JSC-67378 covers up to 365 d vs our 500 sols. Carry as an unquantified risk; add fiber of at least 38 g/d (DV-061) as an E-004 constraint; read SRC-29 full text Claude Open | UPDATED 2026-1"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P396-003"
+  },
+  {
+   "qid": "Q-2819",
+   "question": "Are solver convergence and stability evaluated?",
+   "context": [
+    "MODEL_CREDIBILITY_REPORT Independent assessment and remaining limitations",
+    "All No Yes Unanswered",
+    "Yes No Clear"
+   ],
+   "answer": "No",
+   "basis": "~~Convergence and stability are not evaluated.~~ For some models. E-509 shows that E-491, E-499, E-503 and E-507 give the same figures within 0.06% on finer grids and shorter time steps, and E-386 and E-506 compared two time steps each. E-002's best crop mix was checked with a second script and 300,000 random mixes, E-031's with a separately written solver run, and E-084 solved its flows and times a second way. No check of the time step was found for the hourly sums (E-204, E-211), the reserve sums (E-220) or the BioSim runs (E-052). [Re-answered for release 2026-12-29-RevGA-E-509: the old wording was out of date: E-002, E-031, E-084, E-386, E-506 and E-509 hold such checks. The No stands on the models without one; chosen by Claude [CL].]",
+   "evidence": [
+    "E-509",
+    "E-386",
+    "E-506",
+    "E-002",
+    "E-031",
+    "E-084",
+    "E-204",
+    "E-211",
+    "E-220",
+    "E-052"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-291",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Checks exist for the crop plan (E-002, E-031), E-084, E-386, E-491, E-499, E-503, E-506 and E-507 (E-509). None was found for the hourly sums (E-204, E-211), the reserve sums (E-220) or the BioSim runs (E-052), and OI-291's numerical-settings sections are not written."
+    },
+    "to_yes": "Each decision model that uses a solver has a credibility file recording solver settings and showing the result does not move when a second method or tighter tolerance is used.",
+    "next_step": {
+     "action": "Run E-204's and E-211's hourly sums again with half-hour steps and E-220's reserve sums with half-day steps, by E-509's rule, and write the numerical-settings section of each OI-291 file [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-291",
+      "why": "numerical settings"
+     },
+     {
+      "id": "E-509",
+      "why": "the grid-check rule"
+     },
+     {
+      "id": "E-204",
+      "why": "hourly oxygen"
+     },
+     {
+      "id": "E-211",
+      "why": "hourly flows"
+     },
+     {
+      "id": "E-220",
+      "why": "reserve sums"
+     },
+     {
+      "id": "E-052",
+      "why": "BioSim runs"
+     }
+    ],
+    "recheck_when": "A time-step check of the hourly or reserve sums is recorded."
+   },
+   "evidence_text": {
+    "E-509": "Experiments row: E-509 | Do the answers of the grid models move when the grids get finer? (OI-291) | prereg_E509.md; amendment A1; run_E509.py; FROZEN_E509.txt | Four or five grids each for E-491, E-499, E-503 and E-507: each halving moves the answer less than the last, or under 0.1%; within 1% (hours) or 3% (stress) of the finest grid; no pass may turn into a fail | Every figure is within 0.06% of its finest grid, and no rule changes sides: Mars before its soil is 6.246 h against 6.243 h, with 6.12 h needed. Nine of ten settle. The shell stress of E-499 moves by up to 0.29% between grids and not in a steady line | Good enough: PASS on all ten. Settles: FAIL on one (shell stress) | Says noth [...]",
+    "E-386": "Experiments row: E-386 | Itemized lights-off survival load from the record's device list (E-188 on the bigger crop plan) and ride-through hours for the published order and the DR-124 battery mode, Mars and Moon (OI-520, DR-125) | prereg_E386.md, inputs_E386.json, run_E386.py (FROZEN_E386.txt, before running); device list from E-374's rerun of E-188 (fans, one nutrient and one coolant pump duty, condensate pump, controls, trace heat per room); fans at low speed 50 to 70% [CL]; outside-room essentials E-177, E-368, E-348 plus 0.5 to 1.0 kW system boards [CL]; E-068 / E-383 room model | R1 bottom-up published-order load CONSISTENT with C-253 only if every case is within 32 to 43 kW; R2 publishe [...]",
+    "E-506": "Experiments row: E-506 | With no power, does the heat in the water under the floor reach the plants in time? (OI-534, C-456) | prereg_E506.md; amendment A1; model_E506.py; run_E506.py; FROZEN_E506.txt | Coldest room, hard corner: 100 h on the Moon, 11.51 h on Mars with its soil, 6.12 h before it. Fixes tried in a fixed order. Must give the old figures with perfect mixing; a drained room must fail | As drawn: Moon 133.7 h, Mars 9.4 h with its soil and 5.3 h before it. The old one-pot sums said 106.0, 12.1 and 7.0. The shell's 8.6 t of metal, never counted before, carries most of the hold: without it 65.0 h on the Moon and 0.9 h on Mars. A dull finish and 2 m2 of floor openings each way pass e [...]",
+    "E-002": "Experiments row: E-002 | Nutrient-constrained crop mix for the non-Earth half (linear program); hand mix vs optimized crops vs optimized crops plus capped SCP | inputs c96ca72cd5c28407...; prereg 3a032b7099066560...; script fd77a7e6ea57ae83...; SciPy 1.18.1 HiGHS | R1 optimized at least 15% below hand mix; R2 constraint is a cost driver if dropping it saves 5% or more; R3 robust if no share moves more than 10 points under wheat light x0.5 or x1.5; R4 report SCP difference | Hand mix 109 kW and fails the fat floor (15.6% vs 20%). O1 54.0 kW, 366 m2: sweet potato 40, white potato 35, peanut 25. O2 with SCP 42.9 kW, 287 m2. | R1 improvement (50.5% lower). R2 only the fat range is a cost driver  [...]",
+    "E-031": "Experiments row: E-031 | Wider crop library: rice and strawberry in the LP (all 11 crops capped at 100/75/50% and a 45-30% grid); oyster mushroom on P7 wheat straw (OI-56) | inputs 43fa6a85537daf1f...; prereg 5e4f67de66ea4083...; script 3dff65eb660173607... | R1 W1 vs P7 lighting (>0.1% = different design); R2 W3 feasible?; R3 lowest feasible fraction; R4 mushrooms >= 1 serving/person/week; R5 labor vs P7 and S2 <= 90 | W1 74.9 kW (-19.1%), rice replaces wheat, 480 m2; W2 77.3 kW; W3 91.2 kW (-1.5%), 491 m2; feasible to 40%; mushrooms 29-49 g/pp/d; W1 S2 78-79 h, W3 76-90.2 h | R1 fires mechanically (lighting) but system-level check (design power +17%, area +39%) does not support a cheaper d [...]",
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]",
+    "E-204": "Experiments row: E-204 | Hour-by-hour O2 balance and the growth-room light schedule (R-03 C5) | prereg, inputs, script hashed in FROZEN_HASHES_E204.txt; run 2 correction note, inputs and script frozen before run 2; post hoc swing labelled | Hourly net = crops - crew - residue; crop dark respiration 0.2 of light rate [CL]; crew sleep 0.7 [CL]; schedules SA all together, SB pairs 12 h apart, SC rolling 6 h; IR-01 = chosen peak plus 50%; choose lowest peak removal, ties lowest supply; not SA goes to Christopher; control: hourly sums equal -5.19 kg/d; decoy: daily average shows no removal | Run 1 (16 h photoperiod everywhere, wrong): SA 0.32 / 1.10, SB 0.32 / 0.51, SC 0.04 / 0.61 kg/h removal /  [...]",
+    "E-211": "Experiments row: E-211 | Phase-1 habitat interfaces: G1 and G2, the commons, 4 to 6 crew (DR-84) | prereg, script, reused E-204 and E-206 inputs hashed in FROZEN_HASHES_E211.txt | E-204 run 2 hourly O2 model with G1 and G2 only (DR-82 schedule); residue by crop O2 share, vapour and nutrients by dry biomass share, galley by crew [CL]; K1 full design reproduces IR-10, IR-01 peak, IR-13, IR-12, IR-14 within 2%; K2 phase 1 at 15 crew needs more O2 than the full design | 4 crew: O2 makeup 0.31 kg/d, light-period removal peak 0.049 kg/h (within IR-01), CO2 surplus 0.04 kg/d; 6 crew: O2 makeup 2.10 kg/d, no removal, CO2 surplus 2.3 kg/d; one room lost up to 4.0 kg/d; CO2 store 113 kg; water 53 to 6 [...]",
+    "E-220": "Experiments row: E-220 | Day-by-day food reserve with harvest lag (OI-265): how long does the 2.0 t Moon reserve last when crops already growing still give part of a harvest, and what does losing a whole crop cost? | e220_sim.py, inputs_frozen.json, E220_preregistration.md hashed in FROZEN_HASHES_E220.txt before the run; inputs E-213, E-047, E-216, E-200, E-136 | Covered with margin if the reserve lasts >= 201.2 d (171.2-d gap + 30 d); gap only if 171.2 to 201.2; else extra flight needed. Controls: lag off reproduces E-216 days (C1), no shortfall at full power (C2), P10 1,645.5 kcal (C3); decoy: longer cycles lengthen the reserve (D1) | C1, C2, C3, D1 pass. One unit left: 206 d (was 157 shor [...]",
+    "E-052": "Experiments row: E-052 | Couple the food system to BioSim's air and water loops (OI-86): shared atmosphere, condensate return, hourly O2/CO2 controller; rerun the five benchmarks live in Colab | prereg 923527bf3ba1c3b4...; v0.2.0 fda2faed42bc691d...; A1: amendment 787605cf7de03145..., v0.2.1 98eb099c137cc683..., notebook 902418c9c028811a...; A2: amendment 6687fbfb8049cb1a..., v0.2.2 5589a29f0818a094..., params 403fb9037e2d8d9d..., notebook 2fa7f78a2b394192...; A3: amendment d45a00fda86bbafd..., notebook c2e4d672f8cd727a... (package and params as A2) | K1 to K4 must hold (K5 reported either way). A1 adds K6 (potable never zero) and K7 (FoodStore reading). A2 adds K8 (CO2 store never empties)  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-291 | MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independent method, and the reason to trust it for that decision | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-386": "OI-386 MODEL AND EXPERIMENT INVENTORY (E-311): Screen the physical processes for which ones need a model or simulation, and find duplicated calculations, redundant models and overlapping experiments. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+    "OI-346": "OI-346 ALTERNATIVE TOOLS (E-310, blind review P165): for each critical workflow (drawing build and checker, crop and food models, BioSim runs, ledger tools, site build), name a backup tool or method and how results would be cross-checked if the main one fails or is lost Claude Open (2026-12-06)",
+    "OI-509": "OI-509 DECISIONS RECORDED WITHOUT AN EXPLICIT CHOICE (blind review P278, Q-1216): DR-114 and DR-115 were recorded by Claude [CL] from a generic \"Continue\" or \"Continue with recommendations\", and nothing in the record enforces that an AI suggestion becomes a decision only when Christopher chooses it "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P396-004"
+  }
+ ]
+}

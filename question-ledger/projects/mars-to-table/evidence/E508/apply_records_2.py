@@ -1,0 +1,27 @@
+"""Second pass on the E-506 to E-509 records: E-507 and E-508 amendments A1 (the shorter liner figure), E-509 and the scope statement. Run once from the repository root, after apply_records.py."""
+import json
+P='site/assets/data/'; c=json.load(open(P+'catalog.json')); D=json.load(open(P+'decisions.json')); by={r[0]:r for t in c for r in c[t]['rows']}; T='2026-12-29'
+assert 'E-509' not in by and D[-1]['id']=='DR-204'
+def upd(k,i,a,b): r=by[k]; assert r[i].count(a)==1,(k,a,r[i].count(a)); r[i]=r[i].replace(a,b)
+upd('E-507',2,'prereg_E507.md;','prereg_E507.md; amendment A1;'); upd('E-507',4,'Moon 155.8 to 158.2 h under its soil','Moon 155.4 to 157.8 h under its soil'); upd('E-507',4,'before the soil 140.4 to 142.6 and','before the soil 140.0 to 142.1 and')
+upd('E-507',6,'With an insulating liner the Moon comes out 0.4 h shorter, 155.4 h; the plan says to use the shorter','A liner that insulates shortens the Moon\'s hold by up to 0.4 h; as planned, the shorter figure is used (A1)')
+upd('E-508',2,'prereg_E508.md;','prereg_E508.md; amendment A1;'); upd('E-508',4,'101.0 h two weeks','100.6 h two weeks'); upd('E-508',4,'82.3 h. Deck: 150.4 h','82.1 h. Deck: 150.0 h'); upd('E-508',6,'101 h passes','100.6 h passes')
+upd('C-449',1,'156 to 158 h on the Moon','155 to 158 h on the Moon')
+d=D[-1]; 
+for a,b in (('Moon 156 to 158 h under its soil and 140 to 143 h before it','Moon 155 to 158 h under its soil and 140 to 142 h before it'),): assert d['text'].count(a)==1; d['text']=d['text'].replace(a,b)
+c['Experiments']['rows'].append(['E-509','Do the answers of the grid models move when the grids get finer? (OI-291)','prereg_E509.md; amendment A1; run_E509.py; FROZEN_E509.txt','Four or five grids each for E-491, E-499, E-503 and E-507: each halving moves the answer less than the last, or under 0.1%; within 1% (hours) or 3% (stress) of the finest grid; no pass may turn into a fail','Every figure is within 0.06% of its finest grid, and no rule changes sides: Mars before its soil is 6.246 h against 6.243 h, with 6.12 h needed. Nine of ten settle. The shell stress of E-499 moves by up to 0.29% between grids and not in a steady line','Good enough: PASS on all ten. Settles: FAIL on one (shell stress)','Says nothing about whether the models are right, only that the grids are fine enough. E-498, the BioSim runs, the crop plan and the hourly reserve sums are not in it. The first run stopped while writing its file (A1)','1',T])
+# OI-291 itself is left as it is: many reviewed answers rest on its wording, and E-509 does not close it
+json.dump(c,open(P+'catalog.json','w'),indent=1,ensure_ascii=False); json.dump(D,open(P+'decisions.json','w'),indent=1,ensure_ascii=False)
+for f in ('drawings','mars'):
+    s=open(f'site/{f}.html',encoding='utf-8').read(); a='about 156 to 158 h with its soil on a deck'; assert s.count(a)==1; open(f'site/{f}.html','w',encoding='utf-8').write(s.replace(a,'about 155 to 158 h with its soil on a deck'))
+SUP='<span class="sup"> (superseded)</span>'; f='site/reports/SCOPE-1.html'; s=open(f,encoding='utf-8').read()
+for a,b in ((', or computer models that divide space into a mesh.','. It uses no fluid dynamics or solid finite element programs. A few small models cut a wall, a floor or a layer of soil into pieces.'),
+ ('no model in the project uses one; time-step and solver checks are asked separately (Q-0446, Q-3168, Q-3169, Q-3170, Q-3172).','none is used. Since 28 December 2026 a few small models that run in seconds do use a grid: soil in slices (E-491 to E-497, E-500, E-506 to E-508), waves round a shell (E-499), and beams in pieces (E-498, E-503). Four of them (E-491, E-499, E-503, E-507) were run on finer grids in E-509 (Q-0446, Q-1338).')):
+    assert s.count(a)==1,a; s=s.replace(a,f'<s>{a}</s>{SUP} {b}')
+open(f,'w',encoding='utf-8').write(s)
+E='question-ledger/projects/mars-to-table/evidence/E304/'; s=open(E+'Scope_statement_v1.md',encoding='utf-8').read()
+for a,b in (('# Scope statement v1: what','# Scope statement v1.1: what'),('Written by Claude [CL] on 2026-12-05 from the existing records (E-304, OI-341).','Written by Claude [CL] on 2026-12-05 from the existing records (E-304, OI-341). **v1.1, 2026-12-29: two lines about computer models corrected, after a blind reader found them out of date (packet P393). Nothing else changed.** v1 is kept beside this file.'),
+ ('- **This design does not use** parts made on site, or computer models that divide space into a mesh.','- **This design does not use** parts made on site~~, or computer models that divide space into a mesh~~. It uses no fluid dynamics or solid finite element programs. A few small models cut a wall, a floor or a layer of soil into pieces.'),
+ ('- High-fidelity simulation (fluid dynamics, finite element) and models with a spatial mesh: no model in the project uses one; time-step and solver checks are asked separately (Q-0446, Q-3168, Q-3169, Q-3170, Q-3172).','- High-fidelity simulation (fluid dynamics, solid finite element): none is used. ~~No model in the project uses a spatial mesh.~~ Since 28 December 2026 a few small models that run in seconds do use a grid: soil in slices (E-491 to E-497, E-500, E-506 to E-508), waves round a shell (E-499), and beams in pieces (E-498, E-503). Four of them (E-491, E-499, E-503, E-507) were run on finer grids in E-509 (Q-0446, Q-1338).')):
+    assert s.count(a)==1,a; s=s.replace(a,b)
+open(E+'Scope_statement_v1_1.md','w',encoding='utf-8').write(s); print('ok')

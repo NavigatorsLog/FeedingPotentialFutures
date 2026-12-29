@@ -1,0 +1,307 @@
+{
+ "packet": "P395",
+ "release": "2026-12-29-RevGA-E-509",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-1338",
+   "question": "Have mesh independence or time-step independence studies been performed where applicable?",
+   "context": [
+    "SECTION 5 — COMPUTATIONAL MODEL QUALITY"
+   ],
+   "answer": "No",
+   "basis": "~~No model uses a spatial mesh; time-step independence was not studied for the BioSim time-step model (E-052).~~ For some models. E-509 runs E-491, E-499, E-503 and E-507 on four or five grids or time steps each, and every figure is within 0.06% of its finest grid. Five runs compared two steps or grids: E-386 (60 s and 6 s), E-491, E-499, E-503 and E-506. It was not studied for the BioSim time-step model (E-052), the hourly sums (E-204, E-211) or the ring model of E-498. [Re-answered for release 2026-12-29-RevGA-E-509: the old wording was out of date: E-386, E-491, E-499, E-503, E-506 and E-509 hold such checks. The No stands on the models without one; chosen by Claude [CL].]",
+   "evidence": [
+    "E-052",
+    "E-509",
+    "E-386",
+    "E-491",
+    "E-499",
+    "E-503",
+    "E-506",
+    "E-204",
+    "E-211",
+    "E-498"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-291",
+   "evidence_text": {
+    "E-052": "Experiments row: E-052 | Couple the food system to BioSim's air and water loops (OI-86): shared atmosphere, condensate return, hourly O2/CO2 controller; rerun the five benchmarks live in Colab | prereg 923527bf3ba1c3b4...; v0.2.0 fda2faed42bc691d...; A1: amendment 787605cf7de03145..., v0.2.1 98eb099c137cc683..., notebook 902418c9c028811a...; A2: amendment 6687fbfb8049cb1a..., v0.2.2 5589a29f0818a094..., params 403fb9037e2d8d9d..., notebook 2fa7f78a2b394192...; A3: amendment d45a00fda86bbafd..., notebook c2e4d672f8cd727a... (package and params as A2) | K1 to K4 must hold (K5 reported either way). A1 adds K6 (potable never zero) and K7 (FoodStore reading). A2 adds K8 (CO2 store never empties)  [...]",
+    "E-509": "Experiments row: E-509 | Do the answers of the grid models move when the grids get finer? (OI-291) | prereg_E509.md; amendment A1; run_E509.py; FROZEN_E509.txt | Four or five grids each for E-491, E-499, E-503 and E-507: each halving moves the answer less than the last, or under 0.1%; within 1% (hours) or 3% (stress) of the finest grid; no pass may turn into a fail | Every figure is within 0.06% of its finest grid, and no rule changes sides: Mars before its soil is 6.246 h against 6.243 h, with 6.12 h needed. Nine of ten settle. The shell stress of E-499 moves by up to 0.29% between grids and not in a steady line | Good enough: PASS on all ten. Settles: FAIL on one (shell stress) | Says noth [...]",
+    "E-386": "Experiments row: E-386 | Itemized lights-off survival load from the record's device list (E-188 on the bigger crop plan) and ride-through hours for the published order and the DR-124 battery mode, Mars and Moon (OI-520, DR-125) | prereg_E386.md, inputs_E386.json, run_E386.py (FROZEN_E386.txt, before running); device list from E-374's rerun of E-188 (fans, one nutrient and one coolant pump duty, condensate pump, controls, trace heat per room); fans at low speed 50 to 70% [CL]; outside-room essentials E-177, E-368, E-348 plus 0.5 to 1.0 kW system boards [CL]; E-068 / E-383 room model | R1 bottom-up published-order load CONSISTENT with C-253 only if every case is within 32 to 43 kW; R2 publishe [...]",
+    "E-491": "Experiments row: E-491 | Is the 0.5 m of soil over every room worth counting in the freeze sums? (OI-600) | prereg_E491.md; inputs_E491.json; run_E491.py; time_note.md; FROZEN_E491.txt | R1: Mars with 50 mm of aerogel and its soil holds at least 11.51 h (E-417 high repair estimate plus 2 h). R2: thinnest aerogel that holds that and needs no more heat. R3: a blanket pressed flat still gives the Moon 100 h. Controls: no soil gives E-486; decoy damp soil | Mars 12.1 h in the worst corner, 23.8 h in the middle one, 7.0 h with no soil. Only 50 mm passes R2. Moon with the blanket pressed to nothing: 22.2 to 63.5 h | R1 PASS, R3 FAIL | The preregistration says soil goes on before heat; the build ch [...]",
+    "E-499": "Experiments row: E-499 | Can a closed room, with its domed ends counted, carry its soil with no air inside? | prereg_E499.md; amendment A1; run_E499.py; FROZEN_E499.txt | Twice the load: stress at most 323 MPa and gives way at 4 times the soil pressure or more. Real load: moves at most 19 mm. How far one side may be ahead. Controls: ring limit, Windenburg and Trilling, decoy | Strength passes everywhere (at most 186 MPa). On a bed 3 m wide a room on Mars moves up to 34.8 mm; on a bed 6 m wide 14.9 mm, on the Moon 6.5 mm. On a 3 m bed a bare room can roll once one side is more than 0.3 m ahead | PASS with beds 6 m wide on both worlds. With one domed end giving nothing it still does not break, [...]",
+    "E-503": "Experiments row: E-503 | How heavy is the structure beside the shells? (OI-598, HOLD 60, DR-44) | prereg_E503.md; amendments A1, A2; run_E503.py; FROZEN_E503.txt | Twice every load under yield and buckling, sag span/360 on Mars; lightest floor wins, within 10% the one with fewer posts; the sized range replaces the DR-44 charge whichever way it lands | Floor beam 120 x 50 mm every 1.0 m on two posts, 9.3 to 15.2 kg/m2. Floors 5.8 to 9.5 t, rack frames 2.9 to 3.7 t, doors, frames, necks, joints and tunnels 5.1 to 8.0 t: 13.7 to 21.2 t in all, 26.5 t with 25% for parts not thought of, against the 4.0 to 13.2 t the charge left. Shells and structure 52.5 to 74.5 t | PASS; replaces the flat 52 t ( [...]",
+    "E-506": "Experiments row: E-506 | With no power, does the heat in the water under the floor reach the plants in time? (OI-534, C-456) | prereg_E506.md; amendment A1; model_E506.py; run_E506.py; FROZEN_E506.txt | Coldest room, hard corner: 100 h on the Moon, 11.51 h on Mars with its soil, 6.12 h before it. Fixes tried in a fixed order. Must give the old figures with perfect mixing; a drained room must fail | As drawn: Moon 133.7 h, Mars 9.4 h with its soil and 5.3 h before it. The old one-pot sums said 106.0, 12.1 and 7.0. The shell's 8.6 t of metal, never counted before, carries most of the hold: without it 65.0 h on the Moon and 0.9 h on Mars. A dull finish and 2 m2 of floor openings each way pass e [...]",
+    "E-204": "Experiments row: E-204 | Hour-by-hour O2 balance and the growth-room light schedule (R-03 C5) | prereg, inputs, script hashed in FROZEN_HASHES_E204.txt; run 2 correction note, inputs and script frozen before run 2; post hoc swing labelled | Hourly net = crops - crew - residue; crop dark respiration 0.2 of light rate [CL]; crew sleep 0.7 [CL]; schedules SA all together, SB pairs 12 h apart, SC rolling 6 h; IR-01 = chosen peak plus 50%; choose lowest peak removal, ties lowest supply; not SA goes to Christopher; control: hourly sums equal -5.19 kg/d; decoy: daily average shows no removal | Run 1 (16 h photoperiod everywhere, wrong): SA 0.32 / 1.10, SB 0.32 / 0.51, SC 0.04 / 0.61 kg/h removal /  [...]",
+    "E-211": "Experiments row: E-211 | Phase-1 habitat interfaces: G1 and G2, the commons, 4 to 6 crew (DR-84) | prereg, script, reused E-204 and E-206 inputs hashed in FROZEN_HASHES_E211.txt | E-204 run 2 hourly O2 model with G1 and G2 only (DR-82 schedule); residue by crop O2 share, vapour and nutrients by dry biomass share, galley by crew [CL]; K1 full design reproduces IR-10, IR-01 peak, IR-13, IR-12, IR-14 within 2%; K2 phase 1 at 15 crew needs more O2 than the full design | 4 crew: O2 makeup 0.31 kg/d, light-period removal peak 0.049 kg/h (within IR-01), CO2 surplus 0.04 kg/d; 6 crew: O2 makeup 2.10 kg/d, no removal, CO2 surplus 2.3 kg/d; one room lost up to 4.0 kg/d; CO2 store 113 kg; water 53 to 6 [...]",
+    "E-498": "Experiments row: E-498 | Can a ring of the shell carry its soil with no air inside? (OI-589, OI-598) | prereg_E498.md; amendments A1, A2; run_E498.py; result_note.md; FROZEN_E498.txt | Loads times 2.0 (NASA-STD-5001B, analysis only); stress under yield; textbook controls | Controls within 0.3%. A loose ring folds on Mars at 1.4 to 1.7 times the load. Soil on one side only has no resting shape: the room rolls off its bed. No light arch passes | WRONG TOOL: a room is a closed drum, not loose rings; not acted on, except the rolling. Asked again in E-499 | First run had the wrong loads; kept | 1 | 2026-12-29"
+   },
+   "named_fix_text": "OpenItems row: OI-291 | MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independent method, and the reason to trust it for that decision | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-386": "OI-386 MODEL AND EXPERIMENT INVENTORY (E-311): Screen the physical processes for which ones need a model or simulation, and find duplicated calculations, redundant models and overlapping experiments. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+    "OI-316": "OI-316 AUTHORIZATION AND INDEPENDENCE (after blind review P103): an authorized-change record, so the ledger can tell an authorized change to an answer, evidence file or register from an unauthorized one (hashes show only that something changed); an evaluation of each reviewer's independence beyond n",
+    "OI-429": "OI-429 RUN TIMES (blind review P227, Q-0759): record the run time of each main computational step (experiment scripts, BioSim full-stay runs, drawing build, ledger and site build) in RUN.md and name the slowest, so any claim that computing limits nothing rests on a record Claude Open (2026-12-08), f"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P395-001"
+  },
+  {
+   "qid": "Q-0023",
+   "question": "Are activities outside the project's current scope explicitly identified?",
+   "context": [
+    "SECTION 1 — PROJECT IDENTITY, PURPOSE & SCOPE"
+   ],
+   "answer": "Yes",
+   "basis": "Out-of-scope items are defined in one list, ~~Scope statement v1 (E-304, OI-341)~~ Scope statement v1.1 (E-304, OI-341): it separates what the food system covers, what others provide (habitat systems including the power plant, medical care, the safe haven, cargo, crew and food flights, transit dose), what the design does not use ~~(parts made on site, meshed models)~~ (parts made on site, fluid dynamics and solid finite element programs) and what applies only once hardware exists; each line cites its record and a checker confirmed every citation exists. [Re-checked against the Rev EQ drawings in E-360 (the copies reviewers read had stopped at Rev EG); still holds.] [Re-recorded for release 2026-12-10-RevER-E-363: D-001's revision table now lists Rev ER; D-100's light-schedule note now labels 0.036 kg/h as the peak O2 to remove, net of crew use and residue oxidation, and gives the light start times as 06:00 and 18:00 (Rev ER); this answer does not rest on the changed wording, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevES-E-365: D-001's revision table now lists Rev ES (Rev ES); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevET-E-366: D-001's revision table now lists Rev ET; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevEU-E-368: D-001's revision table now lists Rev EU; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevEV-E-370: D-001's revision table now lists Rev EV; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevEW-E-372: D-001's revision table now lists Rev EW; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevEX-E-373: D-001's revision table now lists Rev EX; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevEY-E-374: D-001's revision table now lists Rev EY; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevEZ-E-375: D-001's revision table now lists Rev EZ; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevFA-E-376: D-001's revision table now lists Rev FA; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevFB-E-378: D-001's revision table now lists Rev FB; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFC-E-384: D-001's revision table now lists Rev FC; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFD-E-385: D-001's revision table now lists Rev FD; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFE-E-388: D-001's revision table now lists Rev FE; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFF-E-391: D-001's revision table now lists Rev FF; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFG-E-393: D-001's revision table now lists Rev FG; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFH-E-394: D-001's revision table now lists Rev FH; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFI-E-395: D-001's revision table now lists Rev FI; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-13-RevFJ-E-400: D-001's revision table now lists Rev FJ; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-13-RevFK-E-402: D-001's revision table now lists Rev FK; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-15-RevFL-E-406: Rev FL added a night boost note and HOLD 168 to D-310 and a night entry check and portable O2 monitor note to D-612 (DR-138, E-406), and updated the register and history sheets; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-16-RevFM-E-408: D-001's revision table now lists Rev FM; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-17-RevFN-E-416: D-001's revision table now lists Rev FN; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-17-RevFO-E-418: D-001's revision table now lists Rev FO; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-18-RevFP-E-420: D-001's revision table now lists Rev FP; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-18-RevFQ-E-424: Rev FQ renamed D-400 HOLD 167 to name polyethylene panels with no silver (DR-154, E-424) and updated the register and history sheets; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-18-RevFR-E-427: Rev FR added the thermal-mass UV loop to D-300 (DR-156, E-427) and updated the history sheets; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFS-E-476: Rev FS changed only the revision rows, dates and check name on D-001 (E-476); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFT-E-483: D-001 lists 54 sheets with the new D-404 and the new revision row (Rev FT). This answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFU-E-484: D-001 lists 55 sheets with the new D-801 and the new revision row (Rev FU). This answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFV-E-485: D-001 has a new revision row (Rev FV) and D-100 changes only room numbers (E-485). This answer does not rest on either, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFV-E-485: D-001's Rev FV row is now dated 2026-12-28, the same day as the release. This answer does not rest on the date, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFW-E-488: D-001 has a new revision row (Rev FW), one more sentence on units and two shorter abbreviations; D-100 (Rev FW) adds the two CO2 lines of the commons and raises the CO2 store to 370 kg (E-487). This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFX-E-490: D-001 has a new revision row (Rev FX) and nothing else. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFY-E-501: D-001's index lists the new sheet D-802 (soil cover, deck and beds) and its revision table has a row for Rev FY; nothing else changed. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFZ-E-505: D-001's index lists the new sheet D-803 (floor structure and air ducts) and its revision table has a row for Rev FZ; nothing else changed. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].] [Re-answered for release 2026-12-29-RevGA-E-509: D-001's revision table has a row for Rev GA, which changes nothing here. The scope statement still said that no model uses a grid; since E-491 a few small ones do, and v1.1 corrects its two lines. The Yes stands; chosen by Claude [CL].]",
+   "evidence": [
+    "E-304",
+    "D-001",
+    "D-100",
+    "OI-42",
+    "E-509",
+    "question-ledger/projects/mars-to-table/evidence/E304/Scope_statement_v1_1.md"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-304": "Experiments row: E-304 | Scope statement v1 (OI-341) and a sheet-card title check in the release gate | prereg_E304.md 0248f429; scope_check_e304.py 77af0014 (every bullet cites an existing record; every scope-type N/A answer cited; section 4 cites DR-25); release_gate.py T1 | Publish the statement only if all three checks pass and both controls (made-up E-999; removed Q-2627) are caught; T1 must fail on a copy of drawings.html with the D-006 title removed and pass on the current build | 18 bullets all sourced; 14 of 14 scope-type N/A answers cited (115 others are not-yet); both controls caught; T1 fails on the known-bad page and passes on all current pages | PASS | Statement sets no new bou [...]",
+    "D-001": "Sheet D-001 Drawing index, general notes and abbreviations: Drawing index, general notes and abbreviations / GA / Concept / Symbols, line types and tag formats / GA / Concept / Hold and open item register / GA / Concept / Revision history (complete) / GA / Concept / Hold register continued and open items / GA / Concept / Revision history (continued) / GA / Concept / System block diagram and interfaces / GA / Concept / Electrical one-line diagram and load schedule / GA / Concept / Essential buses ESB-01 and ESB-02 one-line / GA / Concept / Moon power one-line (fission, lunar south pole) / GA / Concept / Earth twin power one-line (Fresno area) / GA / Concept / Mars power one-line (fission, nor [...]",
+    "D-100": "Sheet D-100 System block diagram and interfaces: HOLD 1 / HOLD 3 / 86.7 / 12.8 / 25.5 / 34.9 / 47.6 / 322 / 2.54 / 88.6 / 12.7 / 23.4 / 32.9 / 43.6 / 246 / 3.34 / 90.6 / 46.4 / 58.0 / 99.2 / 110.8 / 888 / 4.67 / 89.5 / 55.2 / 66.2 / 116.4 / 127.4 / 1,056 / 5.01 / 355.3 / 127.1 / 173.1 / 283.4 / 329.4 / 2,512 / 15.56 / / / / 5.00 / 5.00 / / / / / / 288.4 / 334.4 / / / E-G1-01, E-G1-02, E-G1-03 / W-G1-01 / A-G1-03 / A-G1-04 / CW-G1-03 / CW-G1-04 / CO2-G1-01 / E-G2-01, E-G2-02, E-G2-03 / W-G2-01 / A-G2-03 / A-G2-04 / CW-G2-03 / CW-G2-04 / CO2-G2-01 / E-G3-01, E-G3-02, E-G3-03 / W-G3-01 / A-G3-03 / A-G3-04 / CW-G3-03 / CW-G3-04 / CO2-G3-01 / E-G4-01, E-G4-02, E-G4-03 / W-G4-01 / A-G4-03 / A-G4-0 [...]",
+    "OI-42": "OpenItems row: OI-42 | Mars mission dose exceeds the 600 mSv career limit in every case (C-151), driven by transit. Outside the food system's scope: flag for mission architecture (transit vehicle shielding and storm shelter, faster transit, mission timing in the solar cycle, NASA waiver path). Food-system consequence to track: crew-time and specialist assignments if dose budgets force fewer people or shorter surface time | Claude (flag); mission architecture | Open (flag) | UPDATED 2026-11-25: Confirmed by RAD (Hassler et al. 2014): 1.84 mSv/d cruise, 662 mSv for 2 x 180 d. Flag stays with mission architecture.",
+    "E-509": "Experiments row: E-509 | Do the answers of the grid models move when the grids get finer? (OI-291) | prereg_E509.md; amendment A1; run_E509.py; FROZEN_E509.txt | Four or five grids each for E-491, E-499, E-503 and E-507: each halving moves the answer less than the last, or under 0.1%; within 1% (hours) or 3% (stress) of the finest grid; no pass may turn into a fail | Every figure is within 0.06% of its finest grid, and no rule changes sides: Mars before its soil is 6.246 h against 6.243 h, with 6.12 h needed. Nine of ten settle. The shell stress of E-499 moves by up to 0.29% between grids and not in a steady line | Good enough: PASS on all ten. Settles: FAIL on one (shell stress) | Says noth [...]",
+    "question-ledger/projects/mars-to-table/evidence/E304/Scope_statement_v1_1.md": "File question-ledger/projects/mars-to-table/evidence/E304/Scope_statement_v1_1.md (first lines): # Scope statement v1.1: what the Mars to Table food system covers, and what it does not AI safety gate not yet passed; human review required (DR-25). Written by Claude [CL] on 2026-12-05 from the existing records (E-304, OI-341). **v1.1, 2026-12-29: two lines about computer models corrected, after a blind reader found them out of date (packet P393). Nothing else changed.** v1 is kept beside this file. It sets no new boundary: every line points to the drawing, decision or answer that already set it. Where this list and a drawing disagree, the drawing governs until this list is corrected. ## Plain- [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-442": "OI-442 UNITS, CONDITIONS AND CONTEXT SWEEP (E-341): check every number and table on the published pages for its unit, the operating condition or boundary it holds for, and the crop plan or revision it belongs to. The power totals now have these (E-340); no sweep has checked the rest Claude Open (202",
+    "OI-422": "OI-422 DESIGN GAP CHECK AGAINST THE STANDARDS (E-314 stage 3): for each standard in the OI-287 register, check the design against its requirements and list the gaps; OI-287 lists the standards but does not check the design against them Claude Open (2026-12-07), from E-314 stage 3 writers",
+    "OI-397": "OI-397 SCOPE CHANGE CONTROL (E-311): Write a rule for adding scope (such as the twin and community versions) that names who approves it, what it must show, and how it is recorded against the scope statement. Claude Open (2026-12-06), from the E-311 pointer sweep (amendment 1 re-route)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P395-002"
+  },
+  {
+   "qid": "Q-3172",
+   "question": "Is the mesh sufficiently refined in critical regions?",
+   "context": [
+    "G. Independent implementation",
+    "H. Regression testing",
+    "MeshResultCoarse12.4Medium11.8Fine11.6"
+   ],
+   "answer": "No",
+   "basis": "~~No model in the project uses a spatial mesh, so mesh refinement questions do not apply; time-step and solver checks are asked in Q-0455 and Q-2819 (both No).~~ Not shown. No grid is made finer where stress or heat flow is highest: soil slices of equal thickness (E-491, E-507) and, in E-503, beam pieces of 0.05 to 0.23 m whose length is set by where the rack feet and posts stand, not by where the stress is highest. Halving them moves the figures by 0.3% at most (E-509). But none of the four models has a finer grid at a post foot or where a floor beam meets the shell, and hatch and crossover openings and joints are left out of them (OI-289). [Re-answered for release 2026-12-29-RevGA-E-509: this was N/A while no model used a grid; since E-491 four decision models do. The No rests on those places; chosen by Claude [CL].]",
+   "evidence": [
+    "E-509",
+    "E-491",
+    "E-503",
+    "E-507",
+    "OI-289"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MO"
+   ],
+   "fix": "OI-289",
+   "evidence_text": {
+    "E-509": "Experiments row: E-509 | Do the answers of the grid models move when the grids get finer? (OI-291) | prereg_E509.md; amendment A1; run_E509.py; FROZEN_E509.txt | Four or five grids each for E-491, E-499, E-503 and E-507: each halving moves the answer less than the last, or under 0.1%; within 1% (hours) or 3% (stress) of the finest grid; no pass may turn into a fail | Every figure is within 0.06% of its finest grid, and no rule changes sides: Mars before its soil is 6.246 h against 6.243 h, with 6.12 h needed. Nine of ten settle. The shell stress of E-499 moves by up to 0.29% between grids and not in a steady line | Good enough: PASS on all ten. Settles: FAIL on one (shell stress) | Says noth [...]",
+    "E-491": "Experiments row: E-491 | Is the 0.5 m of soil over every room worth counting in the freeze sums? (OI-600) | prereg_E491.md; inputs_E491.json; run_E491.py; time_note.md; FROZEN_E491.txt | R1: Mars with 50 mm of aerogel and its soil holds at least 11.51 h (E-417 high repair estimate plus 2 h). R2: thinnest aerogel that holds that and needs no more heat. R3: a blanket pressed flat still gives the Moon 100 h. Controls: no soil gives E-486; decoy damp soil | Mars 12.1 h in the worst corner, 23.8 h in the middle one, 7.0 h with no soil. Only 50 mm passes R2. Moon with the blanket pressed to nothing: 22.2 to 63.5 h | R1 PASS, R3 FAIL | The preregistration says soil goes on before heat; the build ch [...]",
+    "E-503": "Experiments row: E-503 | How heavy is the structure beside the shells? (OI-598, HOLD 60, DR-44) | prereg_E503.md; amendments A1, A2; run_E503.py; FROZEN_E503.txt | Twice every load under yield and buckling, sag span/360 on Mars; lightest floor wins, within 10% the one with fewer posts; the sized range replaces the DR-44 charge whichever way it lands | Floor beam 120 x 50 mm every 1.0 m on two posts, 9.3 to 15.2 kg/m2. Floors 5.8 to 9.5 t, rack frames 2.9 to 3.7 t, doors, frames, necks, joints and tunnels 5.1 to 8.0 t: 13.7 to 21.2 t in all, 26.5 t with 25% for parts not thought of, against the 4.0 to 13.2 t the charge left. Shells and structure 52.5 to 74.5 t | PASS; replaces the flat 52 t ( [...]",
+    "E-507": "Experiments row: E-507 | How big must the floor openings be, and how much freeze water and insulation does a room really need? | prereg_E507.md; amendment A1; model_E507.py; run_E507.py; post_E507.py; FROZEN_E507.txt | Smallest openings that still pass every E-506 rule with half of each blocked; least water that gives 110 h on the Moon and passes on Mars; insulation options costed | 4 m2 each way. Moon 155.4 to 157.8 h under its soil, Mars 12.9 to 15.2 h; before the soil 140.0 to 142.1 and 6.2 to 7.9 h. Water needed under the floor: 1,000 to 1,800 L a room on the Moon, 700 to 3,300 L on Mars, so 8.1 t and 4.1 t of today's water are free as a reserve. On Mars 75 mm of aerogel with half the wa [...]",
+    "OI-289": "OpenItems row: OI-289 | STRUCTURES AND MATERIALS BEYOND CONCEPT (question ledger): load cases (static, dynamic, impact, vibration, fatigue), buckling, joints and welds, safety factors, stress concentrations, corrosion and compatibility, material properties over the temperature and oxygen range, inspection and replacement; with the human packet (OI-273) | Claude | Open (question ledger, 2026-12-01)"
+   },
+   "named_fix_text": "OpenItems row: OI-289 | STRUCTURES AND MATERIALS BEYOND CONCEPT (question ledger): load cases (static, dynamic, impact, vibration, fatigue), buckling, joints and welds, safety factors, stress concentrations, corrosion and compatibility, material properties over the temperature and oxygen range, inspection and replacement; with the human packet (OI-273) | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-275": "OI-275 COMMUNITY VERSIONS AS THREE PRODUCTS (R-05 F32): grid temperate, grid severe-climate, off-grid Arctic (blocked pending winter heat and power-loss analysis), each with its own readiness label; E-096 rerun under OI-261 Claude Open (R-05, 2026-12-01)",
+    "OI-386": "OI-386 MODEL AND EXPERIMENT INVENTORY (E-311): Screen the physical processes for which ones need a model or simulation, and find duplicated calculations, redundant models and overlapping experiments. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+    "OI-601": "OI-601 SOIL DECK ON THE MOON (E-501, HOLD 185, D-802): how the post feet stand on the shell through the blanket, how the edges and domed ends are closed, how dust is kept out of the gap, how robots set it and how many days that adds, loads while bags are being placed, and a test of a pressed and a f"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P395-003"
+  },
+  {
+   "qid": "Q-2819",
+   "question": "Are solver convergence and stability evaluated?",
+   "context": [
+    "MODEL_CREDIBILITY_REPORT Independent assessment and remaining limitations",
+    "All No Yes Unanswered",
+    "Yes No Clear"
+   ],
+   "answer": "No",
+   "basis": "~~Convergence and stability are not evaluated.~~ For some models. E-509 shows that E-491, E-499, E-503 and E-507 give the same figures within 0.06% on finer grids and shorter time steps, and E-386 and E-506 compared two time steps each. The crop plan's solver (E-002, E-003), the curve and root finding of E-084, the hourly sums (E-204, E-211) and the BioSim runs (E-052) have no such check. [Re-answered for release 2026-12-29-RevGA-E-509: the old wording was out of date: E-386, E-506 and E-509 hold such checks. The No stands on the models without one; chosen by Claude [CL].]",
+   "evidence": [
+    "E-509",
+    "E-386",
+    "E-506",
+    "E-002",
+    "E-003",
+    "E-084",
+    "E-204",
+    "E-211",
+    "E-052"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-291",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Checks exist for E-386, E-491, E-499, E-503, E-506 and E-507 (E-509). The crop plan, E-084, the hourly sums and the BioSim runs have none, and OI-291's numerical-settings sections are not written."
+    },
+    "to_yes": "Each decision model that uses a solver has a credibility file recording solver settings and showing the result does not move when a second method or tighter tolerance is used.",
+    "next_step": {
+     "action": "Record the crop LP's solver settings (E-002 and E-003 used SciPy with HiGHS) in its OI-291 file and re-solve with a second HiGHS method to show the optimum holds [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-291",
+      "why": "numerical settings"
+     },
+     {
+      "id": "E-002",
+      "why": "crop LP, SciPy HiGHS"
+     },
+     {
+      "id": "E-003",
+      "why": "crop LP, SciPy HiGHS"
+     },
+     {
+      "id": "E-084",
+      "why": "ODE and root finding"
+     },
+     {
+      "id": "Q-0969",
+      "why": "same open item"
+     }
+    ],
+    "recheck_when": "The crop LP's OI-291 file is published."
+   },
+   "evidence_text": {
+    "E-509": "Experiments row: E-509 | Do the answers of the grid models move when the grids get finer? (OI-291) | prereg_E509.md; amendment A1; run_E509.py; FROZEN_E509.txt | Four or five grids each for E-491, E-499, E-503 and E-507: each halving moves the answer less than the last, or under 0.1%; within 1% (hours) or 3% (stress) of the finest grid; no pass may turn into a fail | Every figure is within 0.06% of its finest grid, and no rule changes sides: Mars before its soil is 6.246 h against 6.243 h, with 6.12 h needed. Nine of ten settle. The shell stress of E-499 moves by up to 0.29% between grids and not in a steady line | Good enough: PASS on all ten. Settles: FAIL on one (shell stress) | Says noth [...]",
+    "E-386": "Experiments row: E-386 | Itemized lights-off survival load from the record's device list (E-188 on the bigger crop plan) and ride-through hours for the published order and the DR-124 battery mode, Mars and Moon (OI-520, DR-125) | prereg_E386.md, inputs_E386.json, run_E386.py (FROZEN_E386.txt, before running); device list from E-374's rerun of E-188 (fans, one nutrient and one coolant pump duty, condensate pump, controls, trace heat per room); fans at low speed 50 to 70% [CL]; outside-room essentials E-177, E-368, E-348 plus 0.5 to 1.0 kW system boards [CL]; E-068 / E-383 room model | R1 bottom-up published-order load CONSISTENT with C-253 only if every case is within 32 to 43 kW; R2 publishe [...]",
+    "E-506": "Experiments row: E-506 | With no power, does the heat in the water under the floor reach the plants in time? (OI-534, C-456) | prereg_E506.md; amendment A1; model_E506.py; run_E506.py; FROZEN_E506.txt | Coldest room, hard corner: 100 h on the Moon, 11.51 h on Mars with its soil, 6.12 h before it. Fixes tried in a fixed order. Must give the old figures with perfect mixing; a drained room must fail | As drawn: Moon 133.7 h, Mars 9.4 h with its soil and 5.3 h before it. The old one-pot sums said 106.0, 12.1 and 7.0. The shell's 8.6 t of metal, never counted before, carries most of the hold: without it 65.0 h on the Moon and 0.9 h on Mars. A dull finish and 2 m2 of floor openings each way pass e [...]",
+    "E-002": "Experiments row: E-002 | Nutrient-constrained crop mix for the non-Earth half (linear program); hand mix vs optimized crops vs optimized crops plus capped SCP | inputs c96ca72cd5c28407...; prereg 3a032b7099066560...; script fd77a7e6ea57ae83...; SciPy 1.18.1 HiGHS | R1 optimized at least 15% below hand mix; R2 constraint is a cost driver if dropping it saves 5% or more; R3 robust if no share moves more than 10 points under wheat light x0.5 or x1.5; R4 report SCP difference | Hand mix 109 kW and fails the fat floor (15.6% vs 20%). O1 54.0 kW, 366 m2: sweet potato 40, white potato 35, peanut 25. O2 with SCP 42.9 kW, 287 m2. | R1 improvement (50.5% lower). R2 only the fat range is a cost driver  [...]",
+    "E-003": "Experiments row: E-003 | Grown half constrained to the USDA Healthy US-Style pattern at 3,000 kcal: baseline re-scored, optimized crops, optimized crops plus SCP | inputs d04cc18b0198aee2...; prereg 9ef9e5db0b401ea6...; script 09ad226c909b662a...; SciPy 1.18.1 HiGHS | R1 score the baseline against the pattern; R2 power-expensive if 25% or more above baseline; R3 report fresh mass; R4 27-point sensitivity grid; R5 report infeasibility and name the binding group, no silent relaxation | Preregistered problem infeasible at all 27 grid points. Baseline O1 has no grains, beans or greens; starchy 404% and red/orange 495% of pattern. | R1 baseline fails the pattern. R2 not computable. R5: grain floo [...]",
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]",
+    "E-204": "Experiments row: E-204 | Hour-by-hour O2 balance and the growth-room light schedule (R-03 C5) | prereg, inputs, script hashed in FROZEN_HASHES_E204.txt; run 2 correction note, inputs and script frozen before run 2; post hoc swing labelled | Hourly net = crops - crew - residue; crop dark respiration 0.2 of light rate [CL]; crew sleep 0.7 [CL]; schedules SA all together, SB pairs 12 h apart, SC rolling 6 h; IR-01 = chosen peak plus 50%; choose lowest peak removal, ties lowest supply; not SA goes to Christopher; control: hourly sums equal -5.19 kg/d; decoy: daily average shows no removal | Run 1 (16 h photoperiod everywhere, wrong): SA 0.32 / 1.10, SB 0.32 / 0.51, SC 0.04 / 0.61 kg/h removal /  [...]",
+    "E-211": "Experiments row: E-211 | Phase-1 habitat interfaces: G1 and G2, the commons, 4 to 6 crew (DR-84) | prereg, script, reused E-204 and E-206 inputs hashed in FROZEN_HASHES_E211.txt | E-204 run 2 hourly O2 model with G1 and G2 only (DR-82 schedule); residue by crop O2 share, vapour and nutrients by dry biomass share, galley by crew [CL]; K1 full design reproduces IR-10, IR-01 peak, IR-13, IR-12, IR-14 within 2%; K2 phase 1 at 15 crew needs more O2 than the full design | 4 crew: O2 makeup 0.31 kg/d, light-period removal peak 0.049 kg/h (within IR-01), CO2 surplus 0.04 kg/d; 6 crew: O2 makeup 2.10 kg/d, no removal, CO2 surplus 2.3 kg/d; one room lost up to 4.0 kg/d; CO2 store 113 kg; water 53 to 6 [...]",
+    "E-052": "Experiments row: E-052 | Couple the food system to BioSim's air and water loops (OI-86): shared atmosphere, condensate return, hourly O2/CO2 controller; rerun the five benchmarks live in Colab | prereg 923527bf3ba1c3b4...; v0.2.0 fda2faed42bc691d...; A1: amendment 787605cf7de03145..., v0.2.1 98eb099c137cc683..., notebook 902418c9c028811a...; A2: amendment 6687fbfb8049cb1a..., v0.2.2 5589a29f0818a094..., params 403fb9037e2d8d9d..., notebook 2fa7f78a2b394192...; A3: amendment d45a00fda86bbafd..., notebook c2e4d672f8cd727a... (package and params as A2) | K1 to K4 must hold (K5 reported either way). A1 adds K6 (potable never zero) and K7 (FoodStore reading). A2 adds K8 (CO2 store never empties)  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-291 | MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independent method, and the reason to trust it for that decision | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-386": "OI-386 MODEL AND EXPERIMENT INVENTORY (E-311): Screen the physical processes for which ones need a model or simulation, and find duplicated calculations, redundant models and overlapping experiments. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+    "OI-353": "OI-353 WORK MANAGEMENT RULES (E-311): Give open items target dates and a priority that weighs available time and resources, give decisions a review date or expiry trigger, and look for common causes when the same kind of failure recurs (such as stale values in E-212, E-219, E-221). Claude Open (2026",
+    "OI-509": "OI-509 DECISIONS RECORDED WITHOUT AN EXPLICIT CHOICE (blind review P278, Q-1216): DR-114 and DR-115 were recorded by Claude [CL] from a generic \"Continue\" or \"Continue with recommendations\", and nothing in the record enforces that an AI suggestion becomes a decision only when Christopher chooses it "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P395-004"
+  },
+  {
+   "qid": "Q-0657",
+   "question": "Are independent and dependent variables identified?",
+   "context": [
+    "SECTION 17 — EXPERIMENTAL DESIGN AND PHYSICAL TEST PREPARATION"
+   ],
+   "answer": "No",
+   "basis": "27 of the 35 procedures have a Measured heading, and the rest set what is read in their method and pass rule; set variables are not listed apart.",
+   "evidence": [
+    "question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-384",
+   "evidence_text": {
+    "question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md": "File question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md (first lines): --- title: \"Earth-twin test procedures v7: TP-20 and TP-21 pass marks reset for crop baseline P10 (DR-87, OI-262); otherwise as v6\" date: 2026-11-29 author: Christopher Blake Head, Navigator's Log R&D (drafted by Claude [CL]; programme order decided by Christopher, DR-83) status: AI safety gate not passed; human review required (DR-25). Paper procedures; no spending; to be reviewed by the lab or engineer who runs each test. --- # Earth-twin test procedures v7 (v6 with the TP-20 and TP-21 pass marks reset for P10; 35 written) ## Plain-language summary - **v7 resets two pass marks for the bigge [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-384 | LEDGER HASH COVERAGE AND UNIQUE ID PREFIXES (E-311): Hash files under site/ cited by path and the ledger README so a change makes dependent answers STALE, and remove ID prefix collisions (P- for crop plans, procedure parts and predictions; G for hazard groups and growth rooms). | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+   "closest_open_items": {
+    "OI-325": "OI-325 GENERAL AUDIT LINKS (E-253): the section-heading area rule files any heading with \"required\" under Requirements (181 questions, left unplaced); fix and retest the rule, place the 618 unplaced questions, and have an outside reviewer check a blind sample of the 285 hand-linked parents. E-254: h",
+    "OI-371": "OI-371 NUMERIC PASS RULES (E-311): Set the missing pass numbers for TP-09, P4, part of P3 and TP-28 before any run, and recheck the acceptance criteria of TP-26, TP-12 and TP-14 against the P10 design. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+    "OI-351": "OI-351 TRADE STUDY STANDARD (E-311): Set one rule for design trades: at least three credible options including the current baseline and incremental improvement of an existing system, all scored by the same method and criteria (including reliability and mission-suitability evidence), covering materia"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P395-005"
+  },
+  {
+   "qid": "Q-3170",
+   "question": "Is the quantity of interest appropriate?",
+   "context": [
+    "G. Independent implementation",
+    "H. Regression testing",
+    "MeshResultCoarse12.4Medium11.8Fine11.6"
+   ],
+   "answer": "Yes",
+   "basis": "~~No model in the project uses a spatial mesh, so mesh refinement questions do not apply; time-step and solver checks are asked in Q-0455 and Q-2819 (both No).~~ Yes for the four models that E-509 checks. The figure followed from grid to grid is the one the model's own rule judges: hours until the air reaches 5 degC (E-491, E-507), stress and movement of the shell (E-499), and stress in the beam and ring (E-503). Some figures those rules also judge were not followed: the floor's sag and the load on its posts (E-503), and the pressure at which a shell gives way (E-499), which uses no grid. [Re-answered for release 2026-12-29-RevGA-E-509: this was N/A while no model used a grid; since E-491 four decision models do. Desk models only; nothing here says that the models match reality; chosen by Claude [CL].]",
+   "evidence": [
+    "E-509",
+    "E-491",
+    "E-499",
+    "E-503",
+    "E-507"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-509": "Experiments row: E-509 | Do the answers of the grid models move when the grids get finer? (OI-291) | prereg_E509.md; amendment A1; run_E509.py; FROZEN_E509.txt | Four or five grids each for E-491, E-499, E-503 and E-507: each halving moves the answer less than the last, or under 0.1%; within 1% (hours) or 3% (stress) of the finest grid; no pass may turn into a fail | Every figure is within 0.06% of its finest grid, and no rule changes sides: Mars before its soil is 6.246 h against 6.243 h, with 6.12 h needed. Nine of ten settle. The shell stress of E-499 moves by up to 0.29% between grids and not in a steady line | Good enough: PASS on all ten. Settles: FAIL on one (shell stress) | Says noth [...]",
+    "E-491": "Experiments row: E-491 | Is the 0.5 m of soil over every room worth counting in the freeze sums? (OI-600) | prereg_E491.md; inputs_E491.json; run_E491.py; time_note.md; FROZEN_E491.txt | R1: Mars with 50 mm of aerogel and its soil holds at least 11.51 h (E-417 high repair estimate plus 2 h). R2: thinnest aerogel that holds that and needs no more heat. R3: a blanket pressed flat still gives the Moon 100 h. Controls: no soil gives E-486; decoy damp soil | Mars 12.1 h in the worst corner, 23.8 h in the middle one, 7.0 h with no soil. Only 50 mm passes R2. Moon with the blanket pressed to nothing: 22.2 to 63.5 h | R1 PASS, R3 FAIL | The preregistration says soil goes on before heat; the build ch [...]",
+    "E-499": "Experiments row: E-499 | Can a closed room, with its domed ends counted, carry its soil with no air inside? | prereg_E499.md; amendment A1; run_E499.py; FROZEN_E499.txt | Twice the load: stress at most 323 MPa and gives way at 4 times the soil pressure or more. Real load: moves at most 19 mm. How far one side may be ahead. Controls: ring limit, Windenburg and Trilling, decoy | Strength passes everywhere (at most 186 MPa). On a bed 3 m wide a room on Mars moves up to 34.8 mm; on a bed 6 m wide 14.9 mm, on the Moon 6.5 mm. On a 3 m bed a bare room can roll once one side is more than 0.3 m ahead | PASS with beds 6 m wide on both worlds. With one domed end giving nothing it still does not break, [...]",
+    "E-503": "Experiments row: E-503 | How heavy is the structure beside the shells? (OI-598, HOLD 60, DR-44) | prereg_E503.md; amendments A1, A2; run_E503.py; FROZEN_E503.txt | Twice every load under yield and buckling, sag span/360 on Mars; lightest floor wins, within 10% the one with fewer posts; the sized range replaces the DR-44 charge whichever way it lands | Floor beam 120 x 50 mm every 1.0 m on two posts, 9.3 to 15.2 kg/m2. Floors 5.8 to 9.5 t, rack frames 2.9 to 3.7 t, doors, frames, necks, joints and tunnels 5.1 to 8.0 t: 13.7 to 21.2 t in all, 26.5 t with 25% for parts not thought of, against the 4.0 to 13.2 t the charge left. Shells and structure 52.5 to 74.5 t | PASS; replaces the flat 52 t ( [...]",
+    "E-507": "Experiments row: E-507 | How big must the floor openings be, and how much freeze water and insulation does a room really need? | prereg_E507.md; amendment A1; model_E507.py; run_E507.py; post_E507.py; FROZEN_E507.txt | Smallest openings that still pass every E-506 rule with half of each blocked; least water that gives 110 h on the Moon and passes on Mars; insulation options costed | 4 m2 each way. Moon 155.4 to 157.8 h under its soil, Mars 12.9 to 15.2 h; before the soil 140.0 to 142.1 and 6.2 to 7.9 h. Water needed under the floor: 1,000 to 1,800 L a room on the Moon, 700 to 3,300 L on Mars, so 8.1 t and 4.1 t of today's water are free as a reserve. On Mars 75 mm of aerogel with half the wa [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-275": "OI-275 COMMUNITY VERSIONS AS THREE PRODUCTS (R-05 F32): grid temperate, grid severe-climate, off-grid Arctic (blocked pending winter heat and power-loss analysis), each with its own readiness label; E-096 rerun under OI-261 Claude Open (R-05, 2026-12-01)",
+    "OI-386": "OI-386 MODEL AND EXPERIMENT INVENTORY (E-311): Screen the physical processes for which ones need a model or simulation, and find duplicated calculations, redundant models and overlapping experiments. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+    "OI-499": "OI-499 DEEP SHEET CHECK (Rev ER, D-310; plain-review arm; both blind judges: not covered): the record gives no pollination method for the fruiting and seed crops (pepper, dry bean, peanut, sweet potato, wheat) in the sealed growth rooms: self-pollinating or not, vibration or air movement, labour or "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P395-006"
+  },
+  {
+   "qid": "Q-0095",
+   "question": "Are secondary sources identified as secondary sources?",
+   "context": [
+    "SECTION 5 — SOURCES, PROVENANCE & EVIDENCE QUALITY"
+   ],
+   "answer": "No",
+   "basis": "Most sources are marked primary or secondary in the verification column (33 primary, 59 secondary), but 24 (SRC-133 to SRC-156) are unmarked.",
+   "evidence": [
+    "site/assets/data/catalog.json"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-283",
+   "evidence_text": {
+    "site/assets/data/catalog.json": "File site/assets/data/catalog.json (first lines): { \"Experiments\": { \"cols\": [ \"ID\", \"Question\", \"Frozen instrument (hashes)\", \"Decision rules (preregistered)\", \"Result\", \"Verdict\", \"Sensitivities and limits\", \"Maturity\", \"Date\" ], \"rows\": [ [ \"E-001\", \"Baseline sizing of the non-Earth calorie half: crops only vs crops plus capped SCP\", \"inputs 27278160cb680871...; prereg 63dd4246a3549316...; script 32ff06b7d10c65f1...\", \"R1 lighting > 100 kWe means power-dominated; R2 SCP included if >=10% lower energy at nominal and lower across range; R3 SCP intake vs EFSA-assessed intake\", \"Arm A 451 m2, 109 kW avg lighting. Arm B 334 m2, 82 kW (-25%). SCP supplies 13% of total calories at the nuc"
+   },
+   "named_fix_text": "OpenItems row: OI-283 | SOURCE QUALITY (question ledger): test every source link; mark each source primary or secondary; flag outdated sources and set a review date | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-279": "OI-279 TIMELINE SOURCES (R-05 F36): re-check any spaceflight timeline on the site against dated primary sources; label flown vs planned Claude Open (R-05, 2026-12-01)",
+    "OI-17": "OI-17 Cargo cost per kg to lunar and Mars surfaces from paired primary sources (CLPS task orders and delivered mass); NTRS 20230013896 packaging ratios Claude Open",
+    "OI-12": "OI-12 Gut function at Mars gravity: no human data on GI motility or protein absorption at 0.38 g (SRC-30), and JSC-67378 covers up to 365 d vs our 500 sols. Carry as an unquantified risk; add fiber of at least 38 g/d (DV-061) as an E-004 constraint; read SRC-29 full text Claude Open | UPDATED 2026-1"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P395-007"
+  }
+ ]
+}

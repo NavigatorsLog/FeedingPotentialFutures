@@ -1,0 +1,868 @@
+{
+ "packet": "P394",
+ "release": "2026-12-29-RevGA-E-509",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-3172",
+   "question": "Is the mesh sufficiently refined in critical regions?",
+   "context": [
+    "G. Independent implementation",
+    "H. Regression testing",
+    "MeshResultCoarse12.4Medium11.8Fine11.6"
+   ],
+   "answer": "No",
+   "basis": "~~No model in the project uses a spatial mesh, so mesh refinement questions do not apply; time-step and solver checks are asked in Q-0455 and Q-2819 (both No).~~ Not shown. The grids are even: soil slices of equal thickness (E-491, E-507), beam pieces of nearly equal length (E-503). Halving them moves the figures by 0.3% at most (E-509). But none of the four models has a finer grid at a post foot or where a floor beam meets the shell, and hatch and crossover openings and joints are left out of them (OI-289). [Re-answered for release 2026-12-29-RevGA-E-509: this was N/A while no model used a grid; since E-491 four decision models do. The No rests on those places; chosen by Claude [CL].]",
+   "evidence": [
+    "E-509",
+    "E-491",
+    "E-503",
+    "E-507",
+    "OI-289"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MO"
+   ],
+   "fix": "OI-289",
+   "evidence_text": {
+    "E-509": "Experiments row: E-509 | Do the answers of the grid models move when the grids get finer? (OI-291) | prereg_E509.md; amendment A1; run_E509.py; FROZEN_E509.txt | Four or five grids each for E-491, E-499, E-503 and E-507: each halving moves the answer less than the last, or under 0.1%; within 1% (hours) or 3% (stress) of the finest grid; no pass may turn into a fail | Every figure is within 0.06% of its finest grid, and no rule changes sides: Mars before its soil is 6.246 h against 6.243 h, with 6.12 h needed. Nine of ten settle. The shell stress of E-499 moves by up to 0.29% between grids and not in a steady line | Good enough: PASS on all ten. Settles: FAIL on one (shell stress) | Says noth [...]",
+    "E-491": "Experiments row: E-491 | Is the 0.5 m of soil over every room worth counting in the freeze sums? (OI-600) | prereg_E491.md; inputs_E491.json; run_E491.py; time_note.md; FROZEN_E491.txt | R1: Mars with 50 mm of aerogel and its soil holds at least 11.51 h (E-417 high repair estimate plus 2 h). R2: thinnest aerogel that holds that and needs no more heat. R3: a blanket pressed flat still gives the Moon 100 h. Controls: no soil gives E-486; decoy damp soil | Mars 12.1 h in the worst corner, 23.8 h in the middle one, 7.0 h with no soil. Only 50 mm passes R2. Moon with the blanket pressed to nothing: 22.2 to 63.5 h | R1 PASS, R3 FAIL | The preregistration says soil goes on before heat; the build ch [...]",
+    "E-503": "Experiments row: E-503 | How heavy is the structure beside the shells? (OI-598, HOLD 60, DR-44) | prereg_E503.md; amendments A1, A2; run_E503.py; FROZEN_E503.txt | Twice every load under yield and buckling, sag span/360 on Mars; lightest floor wins, within 10% the one with fewer posts; the sized range replaces the DR-44 charge whichever way it lands | Floor beam 120 x 50 mm every 1.0 m on two posts, 9.3 to 15.2 kg/m2. Floors 5.8 to 9.5 t, rack frames 2.9 to 3.7 t, doors, frames, necks, joints and tunnels 5.1 to 8.0 t: 13.7 to 21.2 t in all, 26.5 t with 25% for parts not thought of, against the 4.0 to 13.2 t the charge left. Shells and structure 52.5 to 74.5 t | PASS; replaces the flat 52 t ( [...]",
+    "E-507": "Experiments row: E-507 | How big must the floor openings be, and how much freeze water and insulation does a room really need? | prereg_E507.md; amendment A1; model_E507.py; run_E507.py; post_E507.py; FROZEN_E507.txt | Smallest openings that still pass every E-506 rule with half of each blocked; least water that gives 110 h on the Moon and passes on Mars; insulation options costed | 4 m2 each way. Moon 155.4 to 157.8 h under its soil, Mars 12.9 to 15.2 h; before the soil 140.0 to 142.1 and 6.2 to 7.9 h. Water needed under the floor: 1,000 to 1,800 L a room on the Moon, 700 to 3,300 L on Mars, so 8.1 t and 4.1 t of today's water are free as a reserve. On Mars 75 mm of aerogel with half the wa [...]",
+    "OI-289": "OpenItems row: OI-289 | STRUCTURES AND MATERIALS BEYOND CONCEPT (question ledger): load cases (static, dynamic, impact, vibration, fatigue), buckling, joints and welds, safety factors, stress concentrations, corrosion and compatibility, material properties over the temperature and oxygen range, inspection and replacement; with the human packet (OI-273) | Claude | Open (question ledger, 2026-12-01)"
+   },
+   "named_fix_text": "OpenItems row: OI-289 | STRUCTURES AND MATERIALS BEYOND CONCEPT (question ledger): load cases (static, dynamic, impact, vibration, fatigue), buckling, joints and welds, safety factors, stress concentrations, corrosion and compatibility, material properties over the temperature and oxygen range, inspection and replacement; with the human packet (OI-273) | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-275": "OI-275 COMMUNITY VERSIONS AS THREE PRODUCTS (R-05 F32): grid temperate, grid severe-climate, off-grid Arctic (blocked pending winter heat and power-loss analysis), each with its own readiness label; E-096 rerun under OI-261 Claude Open (R-05, 2026-12-01)",
+    "OI-386": "OI-386 MODEL AND EXPERIMENT INVENTORY (E-311): Screen the physical processes for which ones need a model or simulation, and find duplicated calculations, redundant models and overlapping experiments. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+    "OI-305": "OI-305 INSTALLATION AND DEPLOYMENT (question ledger review, 2026-12-01): build sequence, installation loads and checks, and deployment constraints per site, beyond transport (E-198), cable laying (E-136) and on-site bolting (DR-39). E-479 (2026-12-28, DR-195) needs it for the series and adds: how a "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P394-001"
+  },
+  {
+   "qid": "Q-0438",
+   "question": "Are model assumptions checked against the current configuration?",
+   "context": [
+    "SECTION 5 — MATHEMATICAL MODELS AND COMPUTATIONAL INTEGRITY"
+   ],
+   "answer": "No",
+   "basis": "Not consistently: OI-261 records E-088 and E-096 not rerun, ~~D-100 values stay on the P9 basis (HOLD 151) and~~ ConOps v1.1 is P9, ~~and D-100 is only partly brought onto the bigger crop plan: its module table now carries the bigger plan (DR-87; HOLD 151 resolved, E-340), but on Rev EQ its note 4 still says the table stays on the earlier basis until re-sized, and its note 5 says the radiator area, about 767 to 1,390 m2, was scaled from E-060 at the earlier 297.5 kW peak and is not yet rescaled;~~ ~~and E-401's freeze-protection water still uses the first plan's room areas (OI-592);~~ and the crop residue was counted at two different moistures without anyone comparing them until E-487 (HOLD 181, OI-593); the freeze-protection water is now sized on the refitted rooms (E-486); D-100 is now wholly on the refitted crop plan, its stale note 4 and radiator area included (Rev FV, E-485); ~~D-005 keeps room air, coolant, water, harvest cells, galley, residue loop and heater gas on the earlier basis (HOLDs 152 to 154 and 156 to 159).~~ ~~D-005 keeps room air, water, harvest cells, galley, residue loop and heater gas on the earlier basis (HOLDs 152, 154 and 156 to 159), and each of those sheets says so under its heading;~~ ~~D-005 keeps room air, water, galley, residue loop and heater gas on the earlier basis (HOLDs 152, 154 and 157 to 159), and each of those sheets says so under its heading;~~ ~~D-005 keeps room air, residue loop and heater gas on the earlier basis (HOLDs 152, 158 and 159), and each of those sheets says so under its heading; room water and the galley are now on the bigger plan (HOLD 154 and HOLD 157 resolved, E-371, E-372, D-300, D-510), with D-300's straw and bran line still earlier plan and labelled (HOLD 158);~~ ~~D-005 keeps room air and heater gas on the earlier basis (HOLDs 152 and 159), and each of those sheets says so under its heading;~~ ~~D-005 keeps only heater gas on the earlier basis (HOLD 159), and D-340 says so under its heading;~~ every bigger-plan re-size hold is now resolved, heater gas last (HOLD 159, E-375, D-340); ~~but E-375 found that six older experiments (E-060, E-061, E-062, E-068, E-071, E-105) still read the pre-DR-46 room geometry (OI-517);~~ the older models that read the pre-DR-46 room are now re-run on the current room (OI-517 closed, E-376, E-378); room air is now on the bigger plan (HOLD 152 resolved, E-374, D-311); room water, the galley and the residue loop are now on the bigger plan (HOLDs 154, 157 and 158 resolved, E-371, E-372, E-373, D-300, D-500, D-510); the harvest cells are now on the bigger plan (HOLD 156 resolved, E-369, E-370, DR-117, D-410); the module coolant loops are now re-sized on the bigger plan (HOLD 153 resolved, E-366, D-320, D-321). [Revised in E-360 against the Rev EQ drawings: D-100's values are no longer on the P9 basis (HOLD 151 resolved, E-340), so that reason is struck; the No stands on OI-261, D-100's stale note 4 and unrescaled radiator area, and the re-size holds still open on D-005.] [Re-recorded for release 2026-12-10-RevER-E-363: D-100's light-schedule note now labels 0.036 kg/h as the peak O2 to remove, net of crew use and residue oxidation, and gives the light start times as 06:00 and 18:00; D-005's register now lists D-300 against HOLD 154 (Rev ER); this answer does not rest on the changed wording, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-answered for release 2026-12-10-RevET-E-366: HOLD 153 (coolant) resolved by E-366, so coolant is struck from the earlier-basis list; the other re-size holds remain, so the No stands; chosen by Claude [CL].] [Re-answered for release 2026-12-10-RevEV-E-370: HOLD 156 (harvest cells) resolved by E-369, E-370 and DR-117, so harvest cells are struck from the earlier-basis list; the other re-size holds remain, so the No stands; chosen by Claude [CL].] [Re-answered for release 2026-12-10-RevEW-E-372: HOLD 154 and HOLD 157 resolved by E-371, E-372 and DR-118, so water and the galley are struck from the earlier-basis list; room air, the residue loop and heater gas remain, so the No stands; chosen by Claude [CL].] [Re-answered for release 2026-12-10-RevEX-E-373: HOLD 158 resolved by E-373, so the residue loop is struck from the earlier-basis list; room air and heater gas remain, so the No stands; chosen by Claude [CL].] [Re-answered for release 2026-12-10-RevEY-E-374: HOLD 152 resolved by E-374, so room air is struck from the earlier-basis list; heater gas remains, so the No stands; chosen by Claude [CL].] [Re-answered for release 2026-12-10-RevEZ-E-375: HOLD 159 resolved by E-375, so no re-size hold remains on D-005; the No stands on OI-261, D-100's notes and the pre-DR-46 room geometry still in older models (OI-517); chosen by Claude [CL].] [Re-answered for release 2026-12-10-RevFB-E-378: OI-517 closed by E-376 and E-378; the No stands on OI-261 and D-100's notes; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFC-E-384: D-005's hold register now adds HOLD 165 (battery mode switching, DR-124); D-100 and the other cited sheets are unchanged in content; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFD-E-385: D-005's hold register now shows HOLD 165 resolved (E-385); D-100 and the other cited sheets are unchanged in content; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-13-RevFJ-E-400: D-005's hold register now adds HOLD 166 (module thermal mass for the unpowered freeze hold, E-400); the P9 and P10 inconsistencies the answer names are not affected; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-13-RevFK-E-402: D-005's hold register now marks HOLD 166 resolved (DR-134) and adds HOLD 167 (E-401); the P9 and P10 inconsistencies the answer names are not affected; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-15-RevFL-E-406: Rev FL added a night boost note and HOLD 168 to D-310 and a night entry check and portable O2 monitor note to D-612 (DR-138, E-406), and updated the register and history sheets; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-16-RevFM-E-408: Rev FM added a plant-care automation note and HOLD 169 to D-302 and a tray cutter and room camera note to D-410 (DR-140, E-408), and D-005 now lists HOLD 169; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-17-RevFN-E-416: Rev FN renamed HOLD 167 on D-400 and in D-005 to carry the thermal-mass water placement under the floor (DR-145, E-416); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-17-RevFO-E-418: Rev FO added an automatic gas-bank changeover and inside gauges note to D-340 (DR-148, E-418); no hold was added or renamed; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-18-RevFQ-E-424: Rev FQ renamed D-400 HOLD 167 (DR-154) and updated the D-003 and D-005 registers; D-100 and the P9 notes are unchanged; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-18-RevFR-E-427: Rev FR added the UV loop to D-300 (DR-156); D-100 and the P9 notes are unchanged; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFS-E-476: Rev FS added HOLD 170 and HOLD 171 to D-005; the holds this answer names are unchanged (E-476); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFT-E-483: Rev FT adds HOLD 173 on seven sheets: their per-room figures are from before 15 places of wheat moved to G4 (E-482, OI-583). That is one more case of values on an earlier basis, now marked. The No stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFU-E-484: D-005 lists HOLD 175 to 179, which E-484 added; none of them concerns a model on an earlier basis. The No stands; checked against the record; chosen by Claude [CL].] [Re-answered for release 2026-12-28-RevFV-E-485: HOLD 173 is resolved: the room tables were rerun on the refitted plan (E-485, OI-583 closed), and D-100's two stale notes are fixed. The No stands on OI-261, ConOps v1.1 and E-401 (OI-592); chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFV-E-485: the records of E-485 now carry the date 2026-12-28, the same day as the release; nothing else in them changed, so this answer is unchanged; checked against the record; chosen by Claude [CL].] [Re-answered for release 2026-12-29-RevFW-E-488: E-486 closed OI-592, so E-401's old areas are struck; E-487's finding is added. The No stands on OI-261, ConOps v1.1 and HOLD 181; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFX-E-490: D-300 draws the commons' condensate line and D-005 shows HOLD 182 to 184 resolved. E-490 found one more mismatch: E-400, E-401 and E-486 had used the reserve tank's 595 L for the nutrient tanks. It is corrected. The No stands on OI-261, ConOps v1.1 and HOLD 181; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFY-E-501: D-005 (Rev FY) adds HOLD 185, the soil deck on the Moon. Work on it found one more mismatch: E-492 let soil bags press on the sides of the round shells, where E-484 had already found they cannot hang. E-500 corrects it. The No stands on OI-261, ConOps v1.1 and HOLD 181; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFZ-E-505: D-005 (Rev FZ) adds HOLD 186, the review of the floor and frames. E-502 found that the 3D walkthrough, not the drawings, still showed duct, stock tank, rack, robot, air and radiator figures from before Rev FV and Rev FX; they are corrected. The No stands on OI-261, ConOps v1.1 and HOLD 181; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevGA-E-509: D-005 (Rev GA) adds HOLD 187, the floor openings. E-506 found that our own sums for a room with no power (E-486, E-490, E-491, E-500) had treated the room as one well-mixed pot, although E-401 had warned against that for Mars; the hold times on D-400 and D-802 are corrected (E-507, DR-204). The No stands on OI-261, ConOps v1.1 and HOLD 181; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "OI-261",
+    "HOLD 151",
+    "D-100",
+    "D-005",
+    "E-340",
+    "E-366",
+    "D-320",
+    "D-321",
+    "E-369",
+    "E-370",
+    "DR-117",
+    "D-410",
+    "E-371",
+    "E-372",
+    "D-300",
+    "D-510",
+    "E-373",
+    "D-500",
+    "E-374",
+    "D-311",
+    "E-375",
+    "D-340",
+    "OI-517",
+    "E-376",
+    "E-378",
+    "E-482",
+    "OI-583",
+    "E-485",
+    "E-486",
+    "E-487",
+    "HOLD 181",
+    "E-490",
+    "E-500",
+    "E-502",
+    "E-506",
+    "E-507"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "CF"
+   ],
+   "fix": "OI-261",
+   "evidence_text": {
+    "OI-261": "OpenItems row: OI-261 | Rerun two stale computations found by E-212: E-096 community room (131 people) for the DR-46 room size, and E-088 Moon CO2 from residue after the E-190 and E-193 balance | Claude | Open",
+    "HOLD 151": "Hold: D-006: HOLD 151 on D-201; second connector length held, not sourced (E-338); D-006: Power chain on the bigger crop plan: module table, peaks, load schedule, feeders; HOLD 151 resolved (E-340); D-005: HOLD 151; D-005: module table, peaks and panel loads (D-100, D-200, D-310) now re-sized, HOLD 151 resolved (E-340); room air",
+    "D-100": "Sheet D-100 System block diagram and interfaces: HOLD 1 / HOLD 3 / 86.7 / 12.8 / 25.5 / 34.9 / 47.6 / 322 / 2.54 / 88.6 / 12.7 / 23.4 / 32.9 / 43.6 / 246 / 3.34 / 90.6 / 46.4 / 58.0 / 99.2 / 110.8 / 888 / 4.67 / 89.5 / 55.2 / 66.2 / 116.4 / 127.4 / 1,056 / 5.01 / 355.3 / 127.1 / 173.1 / 283.4 / 329.4 / 2,512 / 15.56 / / / / 5.00 / 5.00 / / / / / / 288.4 / 334.4 / / / E-G1-01, E-G1-02, E-G1-03 / W-G1-01 / A-G1-03 / A-G1-04 / CW-G1-03 / CW-G1-04 / CO2-G1-01 / E-G2-01, E-G2-02, E-G2-03 / W-G2-01 / A-G2-03 / A-G2-04 / CW-G2-03 / CW-G2-04 / CO2-G2-01 / E-G3-01, E-G3-02, E-G3-03 / W-G3-01 / A-G3-03 / A-G3-04 / CW-G3-03 / CW-G3-04 / CO2-G3-01 / E-G4-01, E-G4-02, E-G4-03 / W-G4-01 / A-G4-03 / A-G4-0 [...]",
+    "D-005": "Sheet D-005 Hold register continued and open items: RESOLVED (E-160): sized, see D-210 / OI-128 / D-210 / Arc-fault and insulation settings tested in cabin air (series and parallel arcs, aluminium joints) / OI-98 / D-207 / Space-qualified converters at this power; maker check of the switchboard build (mass) / OI-252 / D-205 / RESOLVED (E-168): five, three and three units, one spare each / OI-100 / D-206 / Fan-coil duty at cabin pressure and the coolant supply temperature in the spine (maker test) / OI-100 / D-206 / RESOLVED (DR-64, E-170): in the spine, entering at the far end / OI-121 / D-206 / RESOLVED (E-172): sized, see table on D-331 / OI-121 / D-331 / Outside fluid: HFE-7200 stock or a [...]",
+    "E-340": "Experiments row: E-340 | Is the power chain (room split, peaks, allowance split, light schedule, feeders, main bus, as-drawn layout, commons feeders) still sound on the bigger crop plan (DR-87), and what do all the reported power totals mean side by side (HOLD 151, HOLD 155, OI-263)? | prereg_E340.md 7759a6be; FROZEN_HASHES_E340.txt; the original scripts E-049, E-058 rule, E-062, E-205, E-150, E-151 (layout C), E-177 run byte for byte with only inputs swapped; amendment 1 (E-049 hash guard removed) and amendment 2 (rebuilt aluminium inputs, sha bab97e1e) both before the runs they cover | Each script must first reproduce its published output on its original inputs; decoy: doubled crop areas m [...]",
+    "E-366": "Experiments row: E-366 | Module coolant loops re-sized on the bigger crop plan (HOLD 153, D-320, D-321): does plain water still pass every E-195 rule with the bigger rooms' heat? | evidence/E366/prereg_E366.md (a4ab7d2b) frozen first; E-195's script unchanged (hash matches); only the heat inputs replaced by E-340's bigger-plan peaks; control: the unchanged script on E-195's inputs reproduced E-195's results exactly | HOLD 153 resolved only if water passes K48, K49 (pump at most 2% of duty, speed at most 1.5 m/s) and K50 in all four rooms and every bore is a listed size; four predictions scored | Water passes every rule in all four rooms on the bigger plan (K48, K49: pump 1.3% of duty at most [...]",
+    "D-320": "Sheet D-320 Heat rejection P&ID (typical growth module): D-310 / D-310 / D-310 / D-310 / D-100 / D-100 / 34.9 / 47.6 / 23.8 / 6.0 / 32.9 / 43.6 / 21.8 / 5.5 / 99.2 / 110.8 / 55.4 / 14.4 / 116.4 / 127.4 / 63.7 / 16.7 / 283.4 / 329.4 / 164.7 / / Heat to coolant is taken equal to module electrical input (E-049, non-lighting split per E-062), an upper bound, / as on D-310. / LED cold plates (DR-73): each half loop also feeds cold plates HX-Gn-L on half the LED-Gn fixtures, A through / CW-Gn-15 and CW-Gn-16, B through CW-Gn-17 and CW-Gn-18, held at 19 degC or warmer by a mixing valve (D-311, / E-188). Each module loop is closed and separated from the habitat loop by its plate exchanger, so a modu [...]",
+    "D-321": "Sheet D-321 Module coolant loop sizing: 23.8 / 57 / 35.1 / 0.98 / 166 / 0.32 / 28.6 / 1.6 / 1.14 / 106 / 21.8 / 52 / 35.1 / 0.90 / 162 / 0.28 / 26.2 / 1.5 / 1.04 / 106 / 55.4 / 132 / 52.5 / 1.02 / 157 / 0.69 / 66.5 / 3.7 / 2.64 / 164 / 63.7 / 152 / 52.5 / 1.17 / 162 / 0.82 / 76.4 / 4.2 / 3.04 / 164 / 0 / 0 / yes / 1.32 / yes / no / -17 / -51 / yes / 2.03 / no / no / -34 / -51 / yes / 2.99 / no / no / -24 / -45 / no, toxic / 2.61 / no / no / -138 / -138 / no, out of production / 19.38 / no / no / Loop temperatures / TCS-HAB supply (CW-SP-01) / 4 degC / TCS-HAB return (CW-SP-02) / 10 degC / Half loop supply to HX-Gn / 8 degC / Half loop return from HX-Gn / 14 degC / HX-CW-Gn approach / 4 degC  [...]",
+    "E-369": "Experiments row: E-369 | Harvest cells, trays and elevators re-run on the bigger crop plan (HOLD 156: E-132, E-134, E-141, E-143) | evidence/E369/prereg_E369.md (3ddd6e24) frozen first; rules classified before any bigger-plan run; scripts unchanged in a sandbox with the bigger plan's modules (E-340) and room geometry (DR-88); controls: all 6 result files reproduced exactly | HOLD 156 resolved only if every must-keep rule keeps its earlier outcome and the calibration checks pass on the control run | 47 must-keep rules: 45 unchanged; E-132 R7 (crew time at most 25% of BVAD) moved from fail to pass for G2 and G3 (25.5% to 24.7%) because the baseline scales with the larger crop area; nothing tha [...]",
+    "E-370": "Experiments row: E-370 | Harvest sheets redrawn on the bigger crop plan (Rev EV, DR-117), with E-143's two hard-coded earlier-plan inputs corrected | evidence/E370/prereg_E370.md (2457b75b) frozen first; E-143 re-run with crop area 334.8 m2 (was 320.4) and rail length 3.13 m (was 3.11), nothing else changed; control reproduced E-369's E-143 files exactly; harvest_model_v4 (only traced values changed); Rev EV by counted patch; control rebuild of Rev EU identical | E-143: no passing must-keep rule may fail (DR-117 template); drawings: differing sheets a subset of D-003, D-004, D-005, D-200, D-410 to D-415; checker D1 to D20 pass | E-143 PASS: no rule changed outcome; lean version L 10.25 to 14 [...]",
+    "DR-117": "Decision: AI safety gate not yet passed; human review required (DR-25). ## Context E-369 re-ran the harvest cell, tray and elevator sizing (E-132, E-134, E-141, E-143) on the bigger crop plan. Nothing that passed failed; the crew-time rule (E-132 R7) moved from fail to pass for G2 and G3 because the baseline scales with crop area. The frozen rule required every outcome to stay the same, so HOLD 156 stayed open as frozen. Options offered: (1) accept the re-size, close HOLD 156, redraw the harvest sheets (DR-116), then the combined water and harvest run; future rules worded as no passing rule may fail and any failing rule that passes is reported [CL]; (2) keep the hold open and re-test under a [...]",
+    "D-410": "Sheet D-410 Robotic harvest work cell (typical growth room): work area 2.73 m / HOLD 88 / floor 6.94 m / 2.32 m under the bridge / 1.90 m crew / crown 5.09 m / blocks: see table / HOLD 90 / 2.16 / 1.6 / 2.9 / 9.2 / 0.80 / 2.95 / 0.9 / 1.2 / 6.3 / 0.75 / 2.80 / 0.9 / 1.3 / 1.7 / 0.75 / 2.84 / 1.0 / 1.5 / 2.1 / 0.75 / 8 potato / 16.5 / 0.06 / 5 sweet potato, 2 bean, 1 peanut / 17, 42.5, 104 / 0.09 / 2 peanut, 6 wheat / 52, 15 / 0.08 / 8 wheat / 11.2 / 0.09 / 54.6 / 33.6 / 22.2 / 21.8 / 13.4 / 8.9 / 300 / 488 / 738 / 0.25 / 0.40 / 0.61 / 30.0 / 11.3 / 5.0 / 1.00 / 2.64 / 6.06 / 4,872 to 7,780 / 13.7 to 21.9 / 3.05 / 3,432 to 4,900 / 9.7 to 13.8 / 3.77 / 1,667 to 2,226 / 4.7 to 6.3 / 4.85 / none [...]",
+    "E-371": "Experiments row: E-371 | Combined water and harvest run on the bigger crop plan (HOLD 154; rule frozen under DR-116) | evidence/E371/prereg_E371.md (2729d264) frozen first, governed by evidence/E367/rule_for_combined_run.md (87855762); E-185, E-186, E-187 scripts unchanged (hashes checked); control leg reproduced all five result files; harvest inputs from E-369 (E-141 lumps, intervals, blocks); food water 13.0 x 10.135/9.888 kg/d [CL]; galley stress leg x1.5 | HOLD 154 resolves only if calibration controls pass on the control leg, every design rule keeps its outcome, and the galley stress leg changes no design rule and no drawn size | Calibration controls pass on control. 70 design rules: 69 [...]",
+    "E-372": "Experiments row: E-372 | Galley timing, crew hours, power and water on the bigger crop plan's menu (HOLD 157); water run repeated with the galley's figures and the drain-down checked (HOLD 154); Rev EV to Rev EW | evidence/E372/prereg_E372.md (5a7e5018) frozen first; amendments A1 (c4dca95b: totals script corrected to E-145's check_e145g.py after the control caught it; void outputs kept unread) and A2 (8a37e7a9: E-196 drain-down added, which HOLD 154 names); portion-weighted galley models for both menus built the same way (fair baseline); controls reproduced the v4 model, timing, totals (G8 aside) and E-196 exactly | DR-117 template: no passing must-keep rule may fail, fail-to-pass reported; [...]",
+    "D-300": "Sheet D-300 Water, nutrient and condensate P&ID (typical growth module): D-100 / D-500 / D-501 / D-310 / D-500 / HOLD 34 / D-500 / D-100 / 322 / 316 / 6.4 / 86.7 / 246 / 241 / 4.9 / 88.6 / 888 / 870 / 17.8 / 90.6 / 1,056 / 1,034 / 21.1 / 89.5 / 2,512 / 2,461 / 50 / 355.3 / HOLD 36 / 2,512 / E-372 / 2,461 / E-372 / 80 to 130 / E-487 / 50 / E-372 / 13 / E-372 / 16 to 66 / E-487 / 154 / E-488 / 7.3 / E-372 / Water circulates inside each room (DR-71): plants transpire to air, HX-Gn condenses the vapour (D-310), and / P-CD-Gn returns the condensate through UV-CD-Gn to the room's own TK-NS-Gn (CD-Gn-02). W-SP-01 carries only the / make-up and galley water, the net draws on the habitat. / CTL-SP ke [...]",
+    "D-510": "Sheet D-510 Galley plan and cooking-line elevation: aisle 1.58 m / 5.0 m / 3.08 m / counter 0.9 m / hood 2.0 m / Every machine is the reference unit named on D-512 or a spec for one; the recipe process book gives each dish / step by step on these tags (E-144). / Water boils at 84.5 degC at cabin pressure: beans, rice, lentils and stews cook in stock cookers PC-C1-1 and / PC-C1-2, which hold their rating above the cabin, so food reaches about 106 degC (DR-96). Beans: at least 100 / degC for 10 min, never just simmered. / No frying in open oil: hash, fried rice and chips roast in CO-C1; flatbreads and pancakes go on the HOB-C1 / griddle, pan limit 200 degC, lids on. / DW-C1 sanitizes with hot  [...]",
+    "E-373": "Experiments row: E-373 | Residue loop and nutrient return on the bigger crop plan (HOLD 158); Rev EW to Rev EX | evidence/E373/prereg_E373.md (8276f5e5) frozen first; E-193 and E-194 scripts unchanged (hashes checked); controls reproduced both results files; residue 7.32 kg/d (E-372) and crop O2 15.56 kg/d (E-340); E-194 inputs rebuilt from this E-193 run with the original rounding; crop N 348 g/d from E-190's 13.2 kg/d scaled by crop O2 [CL] | DR-117 template: no passing must-keep rule may fail; E-193 C2.within_E020_range judged on the control only; differing sheets a subset of D-001, D-003 to D-006, D-100, D-300, D-500, D-501, D-610 | No rule changed. Methane 1.24 to 1.32 m3/d, containment [...]",
+    "D-500": "Sheet D-500 Commons process P&ID: residue loop, thermal step, mill: D-300 / 2.75 m3 working / D-700 / D-620 / D-300 / D-300 / HOLD 146 / D-100 / D-700 / 2.75 / E-049 / 1.37 / E-340 / 0.36 / E-340 / 7.33 / E-372 / 5.07 / E-340 / The thermal step TOX-C1 stays in C1 inside a sealed enclosure EN-C1-01, held below room pressure by FN-C1-02 and proven / by differential pressure transmitter PDT-C1-408 (TOX-C1 trips if the enclosure is not below room pressure, SF-28), with / its own CO analyzer and trip. On CO the heater trips and the fan keeps running so the enclosure stays below room / pressure; DMP-C1-01 closes on smoke, on CO or on sulfur dioxide (SF-07); CAT-C1 polishes the routine exhaust. Exh [...]",
+    "E-374": "Experiments row: E-374 | Growth room air, humidity and fan coils on the bigger crop plan (HOLD 152); Rev EX to Rev EY | evidence/E374/prereg_E374.md (080b56cb) frozen first; E-166, E-188 and the E-188 knock-on scripts unchanged (hashes checked); controls reproduced all three results files; inputs from E-340 (heat, light, transpiration, crop O2, lit area, room volume) and E-344 (room equipment and fans), each mapping checked against the originals before the freeze | DR-117 template: no passing must-keep rule may fail; E-166 C1 judged on the control only; recommended option must stay; differing sheets a subset of D-001, D-003 to D-006, D-100, D-310, D-311 | No rule changed; option B (cold plat [...]",
+    "D-311": "Sheet D-311 Growth room air and LED cold plates: D-320 / D-320 / Supply held at 19 degC or warmer, / above the room dew point 17.2 degC, / 4.4 / 2.6 / 0.20 / 15.3 / 7.7 / 7.6 / 0.0 / 0.74 / 4.9 / 2.8 / 0.22 / 16.1 / 6.9 / 7.0 / 0.8 / 0.81 / 10.2 / 6.0 / 0.45 / 15.5 / 7.5 / 17.4 / 0.0 / 1.70 / 11.6 / 6.8 / 0.52 / 15.4 / 7.6 / 19.9 / 0.0 / 1.93 / 23 degC, 70% RH (vapour deficit 0.84 kPa) / 20 degC, 75% RH; fans slowed to 0.3 m/s in the canopy / 1,200 ppm with lights on; no supply in the dark / at most 10 K below the room / fine filter, minimum efficiency reporting value 13 / 19 degC or warmer at TT-Gn-120 / 6 m/s; supply and return each as in the table / night need under 1 kW; rated 12.5 kW fo [...]",
+    "E-375": "Experiments row: E-375 | Power-free heater gas on the current growth room (DR-88) and the bigger crop plan (HOLD 159); Rev EY to Rev EZ | evidence/E375/prereg_E375.md (550db4a6) frozen first, amendment A1 (a2981743: E-069's tank-mass script added for D-340's one hard-coded row); E-069 heat, explore and A1 scripts unchanged (hashes checked); controls reproduced all three outputs; leg G swaps the room shape only (E-069 had used the pre-DR-46 room, sizing_e059), leg P adds the bigger crop plan | DR-117 template: no passing must-keep rule may fail; K3 judged on the control only; a changed choice is reported to Christopher; differing sheets a subset of D-001, D-003 to D-006, D-100, D-200, D-340,  [...]",
+    "D-340": "Sheet D-340 Power-free heater P&ID (typical growth module): HOLD 56 / HOLD 57 / HOLD 58 / 10; warm crops 15 / 100 / 10.1 / about 5 to 5 / 1.6 / 2.4 to 2.8 / 0.7 / 0.17 / Heat comes from methane burned in stored oxygen; nothing needs external power. The pilot burner PLT-Gn is fed through / the pilot outlets of the millivolt valves (O2-Gn-02, FG-Gn-02) and lit by IGN-Gn, a spark igniter with its own sealed / primary lithium cell triggered by the thermostat contact, with a manual piezo button as backup; both are proved at the / monthly test (E-071). The thermopile in the pilot flame (TE-Gn-351) holds MVV-Gn-ME and MVV-Gn-OX open; the / self-acting thermostat TSL-Gn-350 in the tray zone switches [...]",
+    "OI-517": "OpenItems row: OI-517 | PRE-DR-46 ROOM GEOMETRY STILL IN USE (found in E-375): sizing_e059.json, the early growth room (radius 4.2 m, 15.5 m long, about 1,013 m3), is still read by E-060, E-061, E-062, E-068, E-071 and E-105, and their results reach the drawings (for example D-100's radiator note and the E-068 egress and freeze figures on D-310 and D-700). E-069 was re-run on the current room in E-375 and needed about a fifth less heater gas. Trace which drawn values rest on sizing_e059, re-run each on sizing_dr88 (DR-88), and redraw what changes (DR-116). | Claude | [struck: Open (2026-12-10), from E-375] CLOSED 2026-12-10: the six models re-run on the current room and drawn (E-376, Rev FA) [...]",
+    "E-376": "Experiments row: E-376 | Older models moved from the pre-DR-46 room to the current room (OI-517): E-060, E-061, E-062, E-068 egress and freeze, E-071; Rev EZ to Rev FA | evidence/E376/prereg_E376.md (a87fd392) frozen first; six scripts unchanged (hashes checked); controls reproduced all six published outputs exactly; only the room geometry file differs (sizing_dr88 for sizing_e059); E-105 excluded (it derives the DR-46 room from the old one) | DR-117 template: no passing must-keep rule may fail; E-068 matches_E061 and K3 judged on the control only; predictions records excluded | No pass-to-fail; one fail-to-pass: the Moon module now holds 5 degC for 100 h on insulation alone (E-068 freeze, 1 [...]",
+    "E-378": "Experiments row: E-378 | Escape-set margins on the current room's longest escape route (closes OI-517); Rev FA to Rev FB | evidence/E378/prereg_E378.md (6490a939) frozen first; E-073 with one counted change (route 24.0 to 23.7 min; new hash f4df5562); E-071 unchanged in E-376's current-room sandbox with route_min 23.7; controls reproduced both outputs | DR-117 template: no passing rule may fail | No rule changed. EAN36 60 min sets 2.24 to 2.27 (case A) and 1.91 to 1.94 (case B) times the route; filtering respirator 3.75 to 3.80; the 40% O2 45 min set stays below 1.5 in case B (1.45). D-610 and D-700 redrawn. Checker PASS. Predictions 2 of 2 held | Pass: OI-517 closed | | 1 | 2026-12-10",
+    "E-482": "Experiments row: E-482 | Does the crop plan still fit the racks once the crossover tunnels move, and does the refit overload any room? (OI-577, OI-579) | prereg_E482.md; run_E482.py; amendments A1 (exact search, two methods), A2 (room loads), A3 (air limit coded as written), each hashed before its run; FROZEN_E482.txt | Every crop placed without losing area; crops only move to rooms that grow them; Moon and Mars; no new vessel or plant-height promise; wires, fans, cooling and totals within the printed rules; least added mass wins | Plan needs 1,031 places; drawn 1,024 (7 short); tunnels moved 1,004 (27 short). Four more bays at the far end of each room give 1,036 and hold everything with 5 s [...]",
+    "OI-583": "OpenItems row: OI-583 | ROOM TABLES WITH THE REFITTED CROP PLAN (HOLD 173, E-482): rerun the room split, light, air, coolant, feeder, stock and harvest tables (E-340, E-374, E-366, E-344, E-371, E-369) with G4 at 256 places of wheat; grow HX-CW-G4 to 76.7 kW; run G1 fans at 4.5 m3/s | Claude | [struck: Open (2026-12-28), from E-482] CLOSED 2026-12-28 (E-485, DR-199, Rev FV): all tables redone; exchanger 76.4 kW; G1 fans 4.4 m3/s. One table, the running load per room, moves to OI-591 (HOLD 180)",
+    "E-485": "Experiments row: E-485 | Do the room tables (light, heat, air, water, coolant, feeders, stock, harvest) still hold with the refitted crop plan of E-482, and can the lost scripts be rebuilt well enough to say so? (OI-583, HOLD 173) | prereg_E485.md; rebuilt.py (12 lost calculations, frozen before the held-out test); chain.py; run_E485.py; gate_a.py; amendments A1 to A4; FROZEN_E485.txt | Gate A: each rebuilt script matches the plan it was built from and, unseen, the other plan, at printed precision; one constant 5% wrong must fail. Gate B: totals unchanged; no rule that passed may fail; canopy air 0.20 to 0.70 m/s; exchangers at 1.2 times half-loop peak; within 3% of E-482's own estimate; dec [...]",
+    "E-486": "Experiments row: E-486 | How much freeze-protection water does each room need on the refitted crop plan, counting its own trays, and does the water on the record still hold? (OI-592) | prereg_E486.md; run_E486.py; amendment A1; FROZEN_E486.txt | R1: the recorded water holds every refitted room above 5 C for 100 h on the Moon at 3x lab blanket flux, own trays counted. R2: so does the resized water. R3: it fits in 10% of the underfloor space. Controls: E-401 and E-400 reproduced; decoy with the potato trays in G4 must be rejected | Recorded water holds 101.3 h (G4) to 130.2 h (G1). Resized: 2,972 / 3,783 / 3,877 / 3,828 L for G1 to G4, 14.46 t a base (15.2 to 17.8 t with tanks); holds 117 to 1 [...]",
+    "E-487": "Experiments row: E-487 | What services does the commons need that no sheet carries, and what do they change? (OI-569, drawing findings F2, F7, F21, F25, F29) | prereg_E487.md; run_E487.py; amendment A1; check_drawings_E487.py; FROZEN_E487.txt | R1: the reserve lasts 7 days with the water in crop residue counted. R2: lightest fix that does not rest on a held test (decoy: rely on the return line). R3: 300 kg of CO2 covers crops, mill and one stuck valve. R4: a line stuck open keeps the room under the crew CO2 limit and the mill still fills in 30 min. R5: a script finds each drawing fix on the new sheets and not on the old | Residue takes out 66.0 kg of water a day on the BVAD value (90%) or 16 [...]",
+    "HOLD 181": "Hold: D-300 owner OI-593; D-300: covers water leaving in crop residue (HOLD 181); D-300: HOLD 181; D-005: HOLD 181; D-301: Make-up by room, without residue water (HOLD 36, HOLD 181)",
+    "E-490": "Experiments row: E-490 | What sizes do the nutrient tanks and pumps, the commons condensate path and the safety feeders need? (OI-594, OI-595, OI-596; HOLD 182, 183, 184) | prereg_E490.md; run_E490.py; amendment A1; post_mars.py; check_drawings_E490.py; drawing_system_RevFX; FROZEN_E490.txt | Tank: smallest 50 L step that keeps 2 h of daytime use and takes all that drains back, in every room; the freeze hold at its normal level stays 100 h or more on the Moon. Pumps within 2.14 kW. Condensate: the wastewater sump must take the worst hour on top of a dishwasher dump (decoy: a crop tank). Feeders: E-150 rule, drop under 3%. Drawing check must pass on Rev FX and fail on Rev FW | TK-NS-Gn 0.80 m [...]",
+    "E-500": "Experiments row: E-500 | The Moon blanket again, with the soil where it really sits | prereg_E500.md; run_E500.py; FROZEN_E500.txt | E-497 tests with corrected zones and loads, a 6 m bed, and NIST data for the posts (0.66 W/m K); reproduces E-497 with its inputs | Bags on the blanket 63 to 66 h, or 76 to 80 h with posts under the room. A deck on posts passes in every size tried, 5 MPa and 0.10 m up | Bags on the blanket FAIL; deck PASS | Pessimistic corner: the higher of two measured soil conductivities, 0.4 m of soil, 15% of the shell bare, coldest night | 1 | 2026-12-29",
+    "E-502": "Experiments row: E-502 | Does the 3D walkthrough show the soil plan of D-802? (DR-202) | prereg_E502.md; amendments A1, A2; soil_check_E502.py; verify_E502.py; stage_check_E502.py | Sizes within 2 cm, deck on the Moon only, nine build steps, drawing load at most 1.3 times the old page, older checks still pass; the old page must fail | All pass: beds 6.0 m, deck 0.19 to 0.215 m off the shell, no bag inside a shell, days to 283. The old page fails nine of ten lines. Old numbers left from before Rev FV and FX corrected on the page. A square-cornered supply duct for G4 (1.93 m2, D-311) would cut 21 mm into the upper racks | PASS; duct corner cut [CL] | The soil check read distances wrong at the  [...]",
+    "E-506": "Experiments row: E-506 | With no power, does the heat in the water under the floor reach the plants in time? (OI-534, C-456) | prereg_E506.md; amendment A1; model_E506.py; run_E506.py; FROZEN_E506.txt | Coldest room, hard corner: 100 h on the Moon, 11.51 h on Mars with its soil, 6.12 h before it. Fixes tried in a fixed order. Must give the old figures with perfect mixing; a drained room must fail | As drawn: Moon 133.7 h, Mars 9.4 h with its soil and 5.3 h before it. The old one-pot sums said 106.0, 12.1 and 7.0. The shell's 8.6 t of metal, never counted before, carries most of the hold: without it 65.0 h on the Moon and 0.9 h on Mars. A dull finish and 2 m2 of floor openings each way pass e [...]",
+    "E-507": "Experiments row: E-507 | How big must the floor openings be, and how much freeze water and insulation does a room really need? | prereg_E507.md; amendment A1; model_E507.py; run_E507.py; post_E507.py; FROZEN_E507.txt | Smallest openings that still pass every E-506 rule with half of each blocked; least water that gives 110 h on the Moon and passes on Mars; insulation options costed | 4 m2 each way. Moon 155.4 to 157.8 h under its soil, Mars 12.9 to 15.2 h; before the soil 140.0 to 142.1 and 6.2 to 7.9 h. Water needed under the floor: 1,000 to 1,800 L a room on the Moon, 700 to 3,300 L on Mars, so 8.1 t and 4.1 t of today's water are free as a reserve. On Mars 75 mm of aerogel with half the wa [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-261 | Rerun two stale computations found by E-212: E-096 community room (131 people) for the DR-46 room size, and E-088 Moon CO2 from residue after the E-190 and E-193 balance | Claude | Open",
+   "closest_open_items": {
+    "OI-502": "OI-502 EARLIER-BASIS SHEETS NOT MARKED WHERE READ (E-362 to E-364): the sheets under open re-size holds (room air D-311, HOLD 152; coolant D-320 and D-321, HOLD 153; water D-301 and D-302, HOLD 154; harvest D-410, HOLD 156; galley D-510, HOLD 157; residue D-500 and D-501, HOLD 158; heater gas D-340,",
+    "OI-497": "OI-497 D-300 MODULE WATER SCHEDULE ON THE EARLIER CROP PLAN (E-362 register rows 1 to 7): lit areas 85.6, 88.5, 88.5, 77.5 m2 and water transpired 315, 245, 864, 913 kg/d are earlier-plan (E-049) values shown as current; the bigger plan (E-340) gives 88.4, 91.3, 91.3, 84.3 m2 and 327, 253, 937, 994 ",
+    "OI-242": "OI-242 From E-137: Earth-twin throttling for gravity-driven tests (heater loop, drains) ~~HOLD 110~~ HOLD 111; Moon freeze-valve opening point against drain time ~~HOLD 111~~ HOLD 112; dust lock structure, hatch sizes and cart fit (with OI-226) ~~HOLD 112~~ HOLD 113; HEPA filter change interval and "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P394-002"
+  },
+  {
+   "qid": "Q-1338",
+   "question": "Have mesh independence or time-step independence studies been performed where applicable?",
+   "context": [
+    "SECTION 5 — COMPUTATIONAL MODEL QUALITY"
+   ],
+   "answer": "No",
+   "basis": "~~No model uses a spatial mesh; time-step independence was not studied for the BioSim time-step model (E-052).~~ Only for the newest models. E-509 runs E-491, E-499, E-503 and E-507 on four or five grids or time steps each: every figure is within 0.06% of its finest grid. It was not studied for the BioSim time-step model (E-052), the hourly sums (E-204, E-211) or the ring model of E-498. [Re-answered for release 2026-12-29-RevGA-E-509: E-509 adds the first such study; the No stands on the older models; chosen by Claude [CL].]",
+   "evidence": [
+    "E-052",
+    "E-509",
+    "E-204",
+    "E-211",
+    "E-498"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-291",
+   "evidence_text": {
+    "E-052": "Experiments row: E-052 | Couple the food system to BioSim's air and water loops (OI-86): shared atmosphere, condensate return, hourly O2/CO2 controller; rerun the five benchmarks live in Colab | prereg 923527bf3ba1c3b4...; v0.2.0 fda2faed42bc691d...; A1: amendment 787605cf7de03145..., v0.2.1 98eb099c137cc683..., notebook 902418c9c028811a...; A2: amendment 6687fbfb8049cb1a..., v0.2.2 5589a29f0818a094..., params 403fb9037e2d8d9d..., notebook 2fa7f78a2b394192...; A3: amendment d45a00fda86bbafd..., notebook c2e4d672f8cd727a... (package and params as A2) | K1 to K4 must hold (K5 reported either way). A1 adds K6 (potable never zero) and K7 (FoodStore reading). A2 adds K8 (CO2 store never empties)  [...]",
+    "E-509": "Experiments row: E-509 | Do the answers of the grid models move when the grids get finer? (OI-291) | prereg_E509.md; amendment A1; run_E509.py; FROZEN_E509.txt | Four or five grids each for E-491, E-499, E-503 and E-507: each halving moves the answer less than the last, or under 0.1%; within 1% (hours) or 3% (stress) of the finest grid; no pass may turn into a fail | Every figure is within 0.06% of its finest grid, and no rule changes sides: Mars before its soil is 6.246 h against 6.243 h, with 6.12 h needed. Nine of ten settle. The shell stress of E-499 moves by up to 0.29% between grids and not in a steady line | Good enough: PASS on all ten. Settles: FAIL on one (shell stress) | Says noth [...]",
+    "E-204": "Experiments row: E-204 | Hour-by-hour O2 balance and the growth-room light schedule (R-03 C5) | prereg, inputs, script hashed in FROZEN_HASHES_E204.txt; run 2 correction note, inputs and script frozen before run 2; post hoc swing labelled | Hourly net = crops - crew - residue; crop dark respiration 0.2 of light rate [CL]; crew sleep 0.7 [CL]; schedules SA all together, SB pairs 12 h apart, SC rolling 6 h; IR-01 = chosen peak plus 50%; choose lowest peak removal, ties lowest supply; not SA goes to Christopher; control: hourly sums equal -5.19 kg/d; decoy: daily average shows no removal | Run 1 (16 h photoperiod everywhere, wrong): SA 0.32 / 1.10, SB 0.32 / 0.51, SC 0.04 / 0.61 kg/h removal /  [...]",
+    "E-211": "Experiments row: E-211 | Phase-1 habitat interfaces: G1 and G2, the commons, 4 to 6 crew (DR-84) | prereg, script, reused E-204 and E-206 inputs hashed in FROZEN_HASHES_E211.txt | E-204 run 2 hourly O2 model with G1 and G2 only (DR-82 schedule); residue by crop O2 share, vapour and nutrients by dry biomass share, galley by crew [CL]; K1 full design reproduces IR-10, IR-01 peak, IR-13, IR-12, IR-14 within 2%; K2 phase 1 at 15 crew needs more O2 than the full design | 4 crew: O2 makeup 0.31 kg/d, light-period removal peak 0.049 kg/h (within IR-01), CO2 surplus 0.04 kg/d; 6 crew: O2 makeup 2.10 kg/d, no removal, CO2 surplus 2.3 kg/d; one room lost up to 4.0 kg/d; CO2 store 113 kg; water 53 to 6 [...]",
+    "E-498": "Experiments row: E-498 | Can a ring of the shell carry its soil with no air inside? (OI-589, OI-598) | prereg_E498.md; amendments A1, A2; run_E498.py; result_note.md; FROZEN_E498.txt | Loads times 2.0 (NASA-STD-5001B, analysis only); stress under yield; textbook controls | Controls within 0.3%. A loose ring folds on Mars at 1.4 to 1.7 times the load. Soil on one side only has no resting shape: the room rolls off its bed. No light arch passes | WRONG TOOL: a room is a closed drum, not loose rings; not acted on, except the rolling. Asked again in E-499 | First run had the wrong loads; kept | 1 | 2026-12-29"
+   },
+   "named_fix_text": "OpenItems row: OI-291 | MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independent method, and the reason to trust it for that decision | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-316": "OI-316 AUTHORIZATION AND INDEPENDENCE (after blind review P103): an authorized-change record, so the ledger can tell an authorized change to an answer, evidence file or register from an unauthorized one (hashes show only that something changed); an evaluation of each reviewer's independence beyond n",
+    "OI-386": "OI-386 MODEL AND EXPERIMENT INVENTORY (E-311): Screen the physical processes for which ones need a model or simulation, and find duplicated calculations, redundant models and overlapping experiments. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+    "OI-429": "OI-429 RUN TIMES (blind review P227, Q-0759): record the run time of each main computational step (experiment scripts, BioSim full-stay runs, drawing build, ledger and site build) in RUN.md and name the slowest, so any claim that computing limits nothing rests on a record Claude Open (2026-12-08), f"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P394-003"
+  },
+  {
+   "qid": "Q-2819",
+   "question": "Are solver convergence and stability evaluated?",
+   "context": [
+    "MODEL_CREDIBILITY_REPORT Independent assessment and remaining limitations",
+    "All No Yes Unanswered",
+    "Yes No Clear"
+   ],
+   "answer": "No",
+   "basis": "~~Convergence and stability are not evaluated.~~ For four models only: E-509 shows that E-491, E-499, E-503 and E-507 give the same figures within 0.06% on finer grids and shorter time steps. For the other models that use a solver or time steps, convergence and stability are not evaluated. [Re-answered for release 2026-12-29-RevGA-E-509: E-509 adds a first check; the No stands on the rest; chosen by Claude [CL].]",
+   "evidence": [
+    "E-509"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-291",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "E-509 checks four models (E-491, E-499, E-503, E-507). No other solver's convergence or stability is evaluated; OI-291's numerical-settings sections are not written."
+    },
+    "to_yes": "Each decision model that uses a solver has a credibility file recording solver settings and showing the result does not move when a second method or tighter tolerance is used.",
+    "next_step": {
+     "action": "Record the crop LP's solver settings (E-002 and E-003 used SciPy with HiGHS) in its OI-291 file and re-solve with a second HiGHS method to show the optimum holds [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-291",
+      "why": "numerical settings"
+     },
+     {
+      "id": "E-002",
+      "why": "crop LP, SciPy HiGHS"
+     },
+     {
+      "id": "E-003",
+      "why": "crop LP, SciPy HiGHS"
+     },
+     {
+      "id": "E-084",
+      "why": "ODE and root finding"
+     },
+     {
+      "id": "Q-0969",
+      "why": "same open item"
+     }
+    ],
+    "recheck_when": "The crop LP's OI-291 file is published."
+   },
+   "evidence_text": {
+    "E-509": "Experiments row: E-509 | Do the answers of the grid models move when the grids get finer? (OI-291) | prereg_E509.md; amendment A1; run_E509.py; FROZEN_E509.txt | Four or five grids each for E-491, E-499, E-503 and E-507: each halving moves the answer less than the last, or under 0.1%; within 1% (hours) or 3% (stress) of the finest grid; no pass may turn into a fail | Every figure is within 0.06% of its finest grid, and no rule changes sides: Mars before its soil is 6.246 h against 6.243 h, with 6.12 h needed. Nine of ten settle. The shell stress of E-499 moves by up to 0.29% between grids and not in a steady line | Good enough: PASS on all ten. Settles: FAIL on one (shell stress) | Says noth [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-291 | MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independent method, and the reason to trust it for that decision | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-292": "OI-292 CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the",
+    "OI-509": "OI-509 DECISIONS RECORDED WITHOUT AN EXPLICIT CHOICE (blind review P278, Q-1216): DR-114 and DR-115 were recorded by Claude [CL] from a generic \"Continue\" or \"Continue with recommendations\", and nothing in the record enforces that an AI suggestion becomes a decision only when Christopher chooses it ",
+    "OI-503": "OI-503 DEEP SHEET CHECK (Rev ES, D-510; both blind judges: not covered): what shows that cooking, pouring, steam release and hot-liquid handling on the galley line work at Moon (0.16 g) and Mars (0.38 g) gravity, when TP-18 times every dish at 1 g? Claude Open (2026-12-10), from E-365 sheet check"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P394-004"
+  },
+  {
+   "qid": "Q-1497",
+   "question": "Are construction and installation methods defined?",
+   "context": [
+    "SECTION 14 — FACILITIES, INFRASTRUCTURE, AND PROTOTYPES"
+   ],
+   "answer": "No",
+   "basis": "~~Some installation methods are defined (cable laying and burial E-136; bolted halves E-198, DR-77; anchors and saddles held OI-243), not complete.~~ Some methods are defined: cable laying and burial (E-136), bolted halves (E-198, DR-77), and for phase 1 the order of work, ~~soil in bags and the start-up checks (E-484, D-801)~~ soil in bags, the order of filling, the beds under the rooms and the start-up checks (E-484, E-499, D-801, D-802). Not defined: the bolted joint itself (OI-496), ~~lifting and moving (OI-585), what the rooms and corridor stand on (OI-590)~~ lifting and moving (OI-585), how the beds are packed and what the corridor stands on (OI-590), how the Moon's soil deck is set (OI-601), and anchors and saddles for the Earth chamber (OI-243). [Fix changed from OI-269 to OI-305 after the E-311 pointer sweep (both blind reviewers: does not fit).] [Re-recorded for release 2026-12-28-RevFS-E-479: OI-305 now also lists the lifting, moving, joining, soil and start-up steps the film scene review needs (E-479, DR-195); it is still open, so this answer is unchanged; checked against the record; chosen by Claude [CL].] [Re-answered for release 2026-12-28-RevFU-E-484 after E-484; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFX-E-490: D-801 (Rev FX) changes one line of the start-up list, which now names the reserve tank and the nutrient tanks apart (E-490). This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].] [Re-answered for release 2026-12-29-RevFY-E-501: E-499 and E-501 add the beds, the filling order and the deck; the No stands on OI-305; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFZ-E-505: OI-601 now also says that the 3D walkthrough shows the soil deck and beds (E-502), and E-503 sizes the floor that flies inside each half. Neither defines a new method on site. The No stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevGA-E-509: OI-601 now also says that the Moon's soil deck stays, with a lighter way kept as the backup (E-508). No new method on site is defined. The No stands; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "E-136",
+    "DR-77",
+    "E-484",
+    "D-801",
+    "E-499",
+    "E-501",
+    "D-802",
+    "OI-601",
+    "E-502",
+    "E-503",
+    "E-508"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-305",
+   "evidence_text": {
+    "E-136": "Experiments row: E-136 | Reactor-to-base power chain (OI-224 part, OI-239 HOLD 102): dc vs ac transmission, converter station ratings, cable laying on Moon and Mars, one unit out counting every conversion loss | FROZEN_HASHES_E136.txt (prereg, inputs, script); disclosure: rough penalty and burial estimate made before the 5 t and 50 K limits were set; Rev BE package 2d67061a... | R1 ac adopted if dc needs stacked switches and ac penalty for four units at most 5 t; R3 bury only where rise at most 50 K; R4 one unit out at 95% of net with every loss; control must reproduce E-091 (303 kg; 1.0, 1.0, 0.607, 0.198, 0) | Control pass. Loss limit 0.7 W/m governs (2.14%). Dc 425 kg/unit but 10 to 16 fl [...]",
+    "DR-77": "Decision: AI safety gate not passed; human review required (DR-25). Basis: E-198 (post hoc comparison of the existing DR-39 halves). Decided by Christopher Blake Head on 2026-11-29 (chose the recommended option). Options drafted by Claude [CL], who had missed DR-39 when framing DR-76. Plain-language summary: bolted halves fit Starship's bay with about 0.15 m to spare even on a 1 m adapter; separate short vessels fit by 35 mm, fail on an adapter and add about 28% shell. Commons also flies as bolted halves; spine in two segments; about 12 vessel flights. Options: bolted halves (chosen); two separate short vessels (withdrawn); three separate short vessels.",
+    "E-484": "Experiments row: E-484 | In what order does the base go together and start up, can it be lifted, who does it, and is there time on Mars before the crew launches? (OI-305) | prereg_E484.md; run_E484.py; amendments A1 to A4 with their scripts; inputs_E484.json; start_checks_E484.json; FROZEN_E484.txt | A1 each piece within a NASA crane study with 25% to spare; A2 corridor joints at least 0.3 m from any doorway, fewest flights; B least soil for 0.5 m of cover; C first fills over 100 kg need a record; D phase 1 done within 505 days with 30% to spare; E each step with no robot shown; F start order and a number for every go or stop; decoys: wrong orders, a loop, a door too small | 36 steps in an o [...]",
+    "D-801": "Sheet D-801 Build and start-up sequence: Site kit lands and is checked: crane, carriers, diggers / 0 to 10 / Survey, mark out, look for buried rock / 10 to 20 / Grade and pack the beds / 20 to 60 / Two reactors set 3 km out / 20 to 40 / Two cables laid; converter station set / 40 to 52 / Cable tests; reactors load tested / 52 to 66 / Two corridor pieces carried 2 km and set / 60 to 68 / Corridor pieces joined; leak check / 68 to 78 / C1: first half carried 2 km and set / 78 to 86 / C1: second half brought up to it / 94 to 102 / C1: 24 m joint bolted and sealed; leak check / 102 to 112 / C1: joined to the corridor; leak check / 112 to 118 / C1: power, pipes, ducts, data connected / 118 to 128 [...]",
+    "E-499": "Experiments row: E-499 | Can a closed room, with its domed ends counted, carry its soil with no air inside? | prereg_E499.md; amendment A1; run_E499.py; FROZEN_E499.txt | Twice the load: stress at most 323 MPa and gives way at 4 times the soil pressure or more. Real load: moves at most 19 mm. How far one side may be ahead. Controls: ring limit, Windenburg and Trilling, decoy | Strength passes everywhere (at most 186 MPa). On a bed 3 m wide a room on Mars moves up to 34.8 mm; on a bed 6 m wide 14.9 mm, on the Moon 6.5 mm. On a 3 m bed a bare room can roll once one side is more than 0.3 m ahead | PASS with beds 6 m wide on both worlds. With one domed end giving nothing it still does not break, [...]",
+    "E-501": "Experiments row: E-501 | How big is the deck, what does it weigh, and is more water better? (HOLD 178) | prereg_E501.md; run_E501.py; pick_note.md; post_E501.py; check_drawings_E501.py; drawing_system_RevFY; FROZEN_E501.txt | Sized at twice the load; the hanging deck doubles the push on its posts. Least mass flown wins; within 20% the fewest parts outside | Deck, posts and sole plates 6.0 t for the growth rooms, 8.1 t with the commons and corridor: 0.8 mm waved sheet, 40 mm hoops, 55 mm glass-epoxy posts 0.15 m tall. Rooms hold 106.0 to 111.1 h, 102.3 to 107.2 h two weeks after the soil goes on, 94 to 99 h before it. More water instead: 9.25 t, or 4.85 t with posts under the rooms (7.4 to 10 [...]",
+    "D-802": "Sheet D-802 Soil cover, deck and beds (Moon and Mars): vessel 7.70 outside / bed 6.00 wide, shaped to the shell / vessel 7.70 outside / bed 6.00 wide, shaped to the shell / deck on posts, 0.215 clear / 50 mm aerogel / hoop box 40 x 40 x 2 mm / waved sheet 0.8 mm, waves 25 mm / post: glass-epoxy tube 55 mm outside, 3 mm wall, 0.15 tall, 1.0 apart, over a shell ring / Bed first: packed soil 6.0 m wide and 1.44 m deep at its edges, shaped to the shell. A bed 3 m wide would let a / room on Mars sag up to 35 mm with no air inside; this one holds it to 15 mm, limit 19 (E-499). / Then the walls, both sides together, then the top from both sides to the middle. One side may never be more / than 0.5 m [...]",
+    "OI-601": "OpenItems row: OI-601 | SOIL DECK ON THE MOON (E-501, HOLD 185, D-802): how the post feet stand on the shell through the blanket, how the edges and domed ends are closed, how dust is kept out of the gap, how robots set it and how many days that adds, loads while bags are being placed, and a test of a pressed and a free blanket in vacuum (TP-33) | Claude (design); a structural engineer (review) | Open (2026-12-29), from E-501; the 3D walkthrough shows the deck and the beds since E-502; E-508 (2026-12-29): without the deck on top a room would reach 101 h, over the goal and under the 110 h margin, so the deck stays and that is the backup",
+    "E-502": "Experiments row: E-502 | Does the 3D walkthrough show the soil plan of D-802? (DR-202) | prereg_E502.md; amendments A1, A2; soil_check_E502.py; verify_E502.py; stage_check_E502.py | Sizes within 2 cm, deck on the Moon only, nine build steps, drawing load at most 1.3 times the old page, older checks still pass; the old page must fail | All pass: beds 6.0 m, deck 0.19 to 0.215 m off the shell, no bag inside a shell, days to 283. The old page fails nine of ten lines. Old numbers left from before Rev FV and FX corrected on the page. A square-cornered supply duct for G4 (1.93 m2, D-311) would cut 21 mm into the upper racks | PASS; duct corner cut [CL] | The soil check read distances wrong at the  [...]",
+    "E-503": "Experiments row: E-503 | How heavy is the structure beside the shells? (OI-598, HOLD 60, DR-44) | prereg_E503.md; amendments A1, A2; run_E503.py; FROZEN_E503.txt | Twice every load under yield and buckling, sag span/360 on Mars; lightest floor wins, within 10% the one with fewer posts; the sized range replaces the DR-44 charge whichever way it lands | Floor beam 120 x 50 mm every 1.0 m on two posts, 9.3 to 15.2 kg/m2. Floors 5.8 to 9.5 t, rack frames 2.9 to 3.7 t, doors, frames, necks, joints and tunnels 5.1 to 8.0 t: 13.7 to 21.2 t in all, 26.5 t with 25% for parts not thought of, against the 4.0 to 13.2 t the charge left. Shells and structure 52.5 to 74.5 t | PASS; replaces the flat 52 t ( [...]",
+    "E-508": "Experiments row: E-508 | Does the Moon still need its soil deck? | prereg_E508.md; amendment A1; run_E508.py; check_drawings_E508.py; drawing_system_RevGA; FROZEN_E508.txt | E-501's own tests with the new model; an option without the deck replaces it only at 110 h or more, because the figures for a pressed blanket come from one sample | No deck on top, posts and plates under the room: 100.6 h two weeks after the soil goes on. Bags straight on the blanket: 82.1 h. Deck: 150.0 h. New sheets pass 9 of 9 lines, Rev FZ 0 of 9 | DECK STAYS (DR-202); the middle way is the backup | 100.6 h passes the 100 h goal and misses the margin set in advance | 1 | 2026-12-29"
+   },
+   "named_fix_text": "OpenItems row: OI-305 | INSTALLATION AND DEPLOYMENT (question ledger review, 2026-12-01): build sequence, installation loads and checks, and deployment constraints per site, beyond transport (E-198), cable laying (E-136) and on-site bolting (DR-39). E-479 (2026-12-28, DR-195) needs it for the series and adds: how a half comes off the lander, what carries it 2 km, the order the pieces go together, what is fitted on Earth and what after landing, which machine moves the soil, how the radiators go o [...]",
+   "closest_open_items": {
+    "OI-601": "OI-601 SOIL DECK ON THE MOON (E-501, HOLD 185, D-802): how the post feet stand on the shell through the blanket, how the edges and domed ends are closed, how dust is kept out of the gap, how robots set it and how many days that adds, loads while bags are being placed, and a test of a pressed and a f",
+    "OI-590": "OI-590 GROUND SUPPORT (HOLD 179): what the rooms and corridor stand on. If rooms rest on the ground the corridor belly is 2.13 m up. Planning: rooms on packed beds, corridor on steel stands; settlement between them would strain the doorway necks Claude Open (2026-12-28), from E-484; E-499 (2026-12-2",
+    "OI-589": "OI-589 SOIL BAGS (HOLD 178): bag cloth and its mass, whether walls 3.9 m high stand, what the load on top does to the insulation and shell, and the real digging and filling rate (RASSOR 2.7 t a day against IPEx 10 t in a lunar day) Claude Open (2026-12-28), from E-484; E-499 to E-501 (2026-12-29, DR"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P394-005"
+  },
+  {
+   "qid": "Q-0023",
+   "question": "Are activities outside the project's current scope explicitly identified?",
+   "context": [
+    "SECTION 1 — PROJECT IDENTITY, PURPOSE & SCOPE"
+   ],
+   "answer": "Yes",
+   "basis": "Out-of-scope items are defined in one list, ~~Scope statement v1 (E-304, OI-341)~~ Scope statement v1.1 (E-304, OI-341): it separates what the food system covers, what others provide (habitat systems including the power plant, medical care, the safe haven, cargo, crew and food flights, transit dose), what the design does not use ~~(parts made on site, meshed models)~~ (parts made on site, fluid dynamics and solid finite element programs) and what applies only once hardware exists; each line cites its record and a checker confirmed every citation exists. [Re-checked against the Rev EQ drawings in E-360 (the copies reviewers read had stopped at Rev EG); still holds.] [Re-recorded for release 2026-12-10-RevER-E-363: D-001's revision table now lists Rev ER; D-100's light-schedule note now labels 0.036 kg/h as the peak O2 to remove, net of crew use and residue oxidation, and gives the light start times as 06:00 and 18:00 (Rev ER); this answer does not rest on the changed wording, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevES-E-365: D-001's revision table now lists Rev ES (Rev ES); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevET-E-366: D-001's revision table now lists Rev ET; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevEU-E-368: D-001's revision table now lists Rev EU; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevEV-E-370: D-001's revision table now lists Rev EV; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevEW-E-372: D-001's revision table now lists Rev EW; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevEX-E-373: D-001's revision table now lists Rev EX; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevEY-E-374: D-001's revision table now lists Rev EY; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevEZ-E-375: D-001's revision table now lists Rev EZ; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevFA-E-376: D-001's revision table now lists Rev FA; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevFB-E-378: D-001's revision table now lists Rev FB; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFC-E-384: D-001's revision table now lists Rev FC; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFD-E-385: D-001's revision table now lists Rev FD; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFE-E-388: D-001's revision table now lists Rev FE; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFF-E-391: D-001's revision table now lists Rev FF; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFG-E-393: D-001's revision table now lists Rev FG; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFH-E-394: D-001's revision table now lists Rev FH; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFI-E-395: D-001's revision table now lists Rev FI; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-13-RevFJ-E-400: D-001's revision table now lists Rev FJ; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-13-RevFK-E-402: D-001's revision table now lists Rev FK; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-15-RevFL-E-406: Rev FL added a night boost note and HOLD 168 to D-310 and a night entry check and portable O2 monitor note to D-612 (DR-138, E-406), and updated the register and history sheets; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-16-RevFM-E-408: D-001's revision table now lists Rev FM; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-17-RevFN-E-416: D-001's revision table now lists Rev FN; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-17-RevFO-E-418: D-001's revision table now lists Rev FO; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-18-RevFP-E-420: D-001's revision table now lists Rev FP; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-18-RevFQ-E-424: Rev FQ renamed D-400 HOLD 167 to name polyethylene panels with no silver (DR-154, E-424) and updated the register and history sheets; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-18-RevFR-E-427: Rev FR added the thermal-mass UV loop to D-300 (DR-156, E-427) and updated the history sheets; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFS-E-476: Rev FS changed only the revision rows, dates and check name on D-001 (E-476); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFT-E-483: D-001 lists 54 sheets with the new D-404 and the new revision row (Rev FT). This answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFU-E-484: D-001 lists 55 sheets with the new D-801 and the new revision row (Rev FU). This answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFV-E-485: D-001 has a new revision row (Rev FV) and D-100 changes only room numbers (E-485). This answer does not rest on either, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFV-E-485: D-001's Rev FV row is now dated 2026-12-28, the same day as the release. This answer does not rest on the date, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFW-E-488: D-001 has a new revision row (Rev FW), one more sentence on units and two shorter abbreviations; D-100 (Rev FW) adds the two CO2 lines of the commons and raises the CO2 store to 370 kg (E-487). This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFX-E-490: D-001 has a new revision row (Rev FX) and nothing else. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFY-E-501: D-001's index lists the new sheet D-802 (soil cover, deck and beds) and its revision table has a row for Rev FY; nothing else changed. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFZ-E-505: D-001's index lists the new sheet D-803 (floor structure and air ducts) and its revision table has a row for Rev FZ; nothing else changed. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].] [Re-answered for release 2026-12-29-RevGA-E-509: D-001's revision table has a row for Rev GA, which changes nothing here. The scope statement still said that no model uses a grid; since E-491 a few small ones do, and v1.1 corrects its two lines. The Yes stands; chosen by Claude [CL].]",
+   "evidence": [
+    "E-304",
+    "D-001",
+    "D-100",
+    "OI-42",
+    "E-509",
+    "question-ledger/projects/mars-to-table/evidence/E304/Scope_statement_v1_1.md"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-304": "Experiments row: E-304 | Scope statement v1 (OI-341) and a sheet-card title check in the release gate | prereg_E304.md 0248f429; scope_check_e304.py 77af0014 (every bullet cites an existing record; every scope-type N/A answer cited; section 4 cites DR-25); release_gate.py T1 | Publish the statement only if all three checks pass and both controls (made-up E-999; removed Q-2627) are caught; T1 must fail on a copy of drawings.html with the D-006 title removed and pass on the current build | 18 bullets all sourced; 14 of 14 scope-type N/A answers cited (115 others are not-yet); both controls caught; T1 fails on the known-bad page and passes on all current pages | PASS | Statement sets no new bou [...]",
+    "D-001": "Sheet D-001 Drawing index, general notes and abbreviations: Drawing index, general notes and abbreviations / GA / Concept / Symbols, line types and tag formats / GA / Concept / Hold and open item register / GA / Concept / Revision history (complete) / GA / Concept / Hold register continued and open items / GA / Concept / Revision history (continued) / GA / Concept / System block diagram and interfaces / GA / Concept / Electrical one-line diagram and load schedule / GA / Concept / Essential buses ESB-01 and ESB-02 one-line / GA / Concept / Moon power one-line (fission, lunar south pole) / GA / Concept / Earth twin power one-line (Fresno area) / GA / Concept / Mars power one-line (fission, nor [...]",
+    "D-100": "Sheet D-100 System block diagram and interfaces: HOLD 1 / HOLD 3 / 86.7 / 12.8 / 25.5 / 34.9 / 47.6 / 322 / 2.54 / 88.6 / 12.7 / 23.4 / 32.9 / 43.6 / 246 / 3.34 / 90.6 / 46.4 / 58.0 / 99.2 / 110.8 / 888 / 4.67 / 89.5 / 55.2 / 66.2 / 116.4 / 127.4 / 1,056 / 5.01 / 355.3 / 127.1 / 173.1 / 283.4 / 329.4 / 2,512 / 15.56 / / / / 5.00 / 5.00 / / / / / / 288.4 / 334.4 / / / E-G1-01, E-G1-02, E-G1-03 / W-G1-01 / A-G1-03 / A-G1-04 / CW-G1-03 / CW-G1-04 / CO2-G1-01 / E-G2-01, E-G2-02, E-G2-03 / W-G2-01 / A-G2-03 / A-G2-04 / CW-G2-03 / CW-G2-04 / CO2-G2-01 / E-G3-01, E-G3-02, E-G3-03 / W-G3-01 / A-G3-03 / A-G3-04 / CW-G3-03 / CW-G3-04 / CO2-G3-01 / E-G4-01, E-G4-02, E-G4-03 / W-G4-01 / A-G4-03 / A-G4-0 [...]",
+    "OI-42": "OpenItems row: OI-42 | Mars mission dose exceeds the 600 mSv career limit in every case (C-151), driven by transit. Outside the food system's scope: flag for mission architecture (transit vehicle shielding and storm shelter, faster transit, mission timing in the solar cycle, NASA waiver path). Food-system consequence to track: crew-time and specialist assignments if dose budgets force fewer people or shorter surface time | Claude (flag); mission architecture | Open (flag) | UPDATED 2026-11-25: Confirmed by RAD (Hassler et al. 2014): 1.84 mSv/d cruise, 662 mSv for 2 x 180 d. Flag stays with mission architecture.",
+    "E-509": "Experiments row: E-509 | Do the answers of the grid models move when the grids get finer? (OI-291) | prereg_E509.md; amendment A1; run_E509.py; FROZEN_E509.txt | Four or five grids each for E-491, E-499, E-503 and E-507: each halving moves the answer less than the last, or under 0.1%; within 1% (hours) or 3% (stress) of the finest grid; no pass may turn into a fail | Every figure is within 0.06% of its finest grid, and no rule changes sides: Mars before its soil is 6.246 h against 6.243 h, with 6.12 h needed. Nine of ten settle. The shell stress of E-499 moves by up to 0.29% between grids and not in a steady line | Good enough: PASS on all ten. Settles: FAIL on one (shell stress) | Says noth [...]",
+    "question-ledger/projects/mars-to-table/evidence/E304/Scope_statement_v1_1.md": "File question-ledger/projects/mars-to-table/evidence/E304/Scope_statement_v1_1.md (first lines): # Scope statement v1.1: what the Mars to Table food system covers, and what it does not AI safety gate not yet passed; human review required (DR-25). Written by Claude [CL] on 2026-12-05 from the existing records (E-304, OI-341). **v1.1, 2026-12-29: two lines about computer models corrected, after a blind reader found them out of date (packet P393). Nothing else changed.** v1 is kept beside this file. It sets no new boundary: every line points to the drawing, decision or answer that already set it. Where this list and a drawing disagree, the drawing governs until this list is corrected. ## Plain- [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-442": "OI-442 UNITS, CONDITIONS AND CONTEXT SWEEP (E-341): check every number and table on the published pages for its unit, the operating condition or boundary it holds for, and the crop plan or revision it belongs to. The power totals now have these (E-340); no sweep has checked the rest Claude Open (202",
+    "OI-422": "OI-422 DESIGN GAP CHECK AGAINST THE STANDARDS (E-314 stage 3): for each standard in the OI-287 register, check the design against its requirements and list the gaps; OI-287 lists the standards but does not check the design against them Claude Open (2026-12-07), from E-314 stage 3 writers",
+    "OI-397": "OI-397 SCOPE CHANGE CONTROL (E-311): Write a rule for adding scope (such as the twin and community versions) that names who approves it, what it must show, and how it is recorded against the scope statement. Claude Open (2026-12-06), from the E-311 pointer sweep (amendment 1 re-route)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P394-006"
+  },
+  {
+   "qid": "Q-0701",
+   "question": "Are packaging, transport, installation, and deployment constraints evaluated?",
+   "context": [
+    "SECTION 20 — EXTERNAL INTERFACES, STANDARDS AND REGULATORY PATHWAYS"
+   ],
+   "answer": "No",
+   "basis": "~~Packaging and transport are evaluated (E-198), installation in parts (cable laying E-136; on-site bolting with a leak check before planting, DR-39); deployment as a whole is not.~~ Transport fit is evaluated (E-198, and the corridor pieces in E-484), and installation is evaluated on paper for phase 1 only: ~~lifts, soil, order, days and start-up checks (E-484, D-801)~~ lifts, soil, beds, order, days and start-up checks (E-484, E-499, E-501, D-801, D-802), with cable laying in E-136. ~~Not evaluated: how a half leaves the lander,~~ Not evaluated: how the ship holds a room half in flight, floor to the pressed side (HOLD 186), how a half leaves the lander, crane reach and tipping, the landing pad, the full base and the Earth twin. [Re-recorded for release 2026-12-28-RevFS-E-479: OI-305 now also lists the lifting, moving, joining, soil and start-up steps the film scene review needs (E-479, DR-195); it is still open, so this answer is unchanged; checked against the record; chosen by Claude [CL].] [Re-answered for release 2026-12-28-RevFU-E-484 after E-484; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFX-E-490: D-801 (Rev FX) changes one line of the start-up list, which now names the reserve tank and the nutrient tanks apart (E-490). This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].] [Re-answered for release 2026-12-29-RevFY-E-501: E-499 to E-501 add how the soil sits on a room, beds 6 m wide and the order of filling, and 14 days to the build. Setting the Moon's deck by robot is not in the days yet (OI-601). The No stands on OI-305; chosen by Claude [CL].] [Re-answered for release 2026-12-29-RevFZ-E-505: E-503 sizes the floor and racks for launch and for arriving at Mars, and finds that the way a room rides in the ship matters. The No stands on OI-305; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevGA-E-509: OI-601 now also says that the Moon's soil deck stays, with a lighter way kept as the backup (E-508). Nothing about transport or setting up changes. The No stands on OI-305; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "E-198",
+    "E-136",
+    "DR-39",
+    "E-479",
+    "E-484",
+    "D-801",
+    "E-499",
+    "E-501",
+    "D-802",
+    "OI-601",
+    "E-503",
+    "E-508"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-305",
+   "evidence_text": {
+    "E-198": "Experiments row: E-198 | Shorter separate vessels against bolted halves for Starship (HOLD 148, DR-76/DR-77) | prereg, inputs, script hashed in FROZEN_HASHES_E198.txt; post hoc halves script hashed after the run | K1 each vessel inside the E-197 envelope; K2 fewest separate vessels per room that fit on the floor, floor area kept; K3 adapter hold if the choice fails on a 1 m adapter; K4 spine segment; decoy: today's whole vessel fails | Two separate vessels fit by 0.035 m on the floor, fail on a 1 m adapter, +28% shell; three fit by 0.15 m, +56%; spine needs two segments. POST HOC: DR-39 bolted halves fit by 0.15 m on floor and adapter. About 12 vessel flights (8 growth halves, 2 commons halv [...]",
+    "E-136": "Experiments row: E-136 | Reactor-to-base power chain (OI-224 part, OI-239 HOLD 102): dc vs ac transmission, converter station ratings, cable laying on Moon and Mars, one unit out counting every conversion loss | FROZEN_HASHES_E136.txt (prereg, inputs, script); disclosure: rough penalty and burial estimate made before the 5 t and 50 K limits were set; Rev BE package 2d67061a... | R1 ac adopted if dc needs stacked switches and ac penalty for four units at most 5 t; R3 bury only where rise at most 50 K; R4 one unit out at 95% of net with every loss; control must reproduce E-091 (303 kg; 1.0, 1.0, 0.607, 0.198, 0) | Control pass. Loss limit 0.7 W/m governs (2.14%). Dc 425 kg/unit but 10 to 16 fl [...]",
+    "DR-39": "Decision: Date 2026-11-26. Decided by Christopher Blake Head (answer to OI-208: \"Two rigid halves, bolted (Recommended)\"). AI safety gate not passed; human review required. Decision: each growth vessel is built as two rigid sections about 7.7 m in diameter, each flown whole with its racks installed, and joined on Mars by one bolted, sealed girth joint that is leak-checked before planting. [struck: 8.4 m growth vessel diameter (E-059 sizing).] The floor area stays 124 m2 by lengthening the cylinder to about 16.9 m (E-104 R2). Basis: E-104 (8.4 m does not fit the 8 m Starship bay; a whole 7.7 m vessel is too long for the tapering bay). Options not chosen: inflatable vessel at 8.4 m; metal pane [...]",
+    "E-479": "Experiments row: E-479 | Which scenes of a build-to-operation series can be shown truthfully from today's record? (Christopher, 2026-12-28 15:30, DR-195) | prereg_E479.md 2c356678; scenes_E479.py; amendment A1 (gaps moved to items already open) | Each scene is SHOW, LABEL, WAIT or OTHERS by fixed definitions; every record named must exist, SHOW needs two; control: the harvest cycle is SHOW; decoys: a crane unloading a room is WAIT, a planted missing record is caught | 33 scenes: 13 can be shown, 12 with a not-decided-yet label, 5 must wait, 3 belong to someone else; none between landing and first power is ready; control and decoys pass | P1 and P2 right; the build and start-up sequence (OI-3 [...]",
+    "E-484": "Experiments row: E-484 | In what order does the base go together and start up, can it be lifted, who does it, and is there time on Mars before the crew launches? (OI-305) | prereg_E484.md; run_E484.py; amendments A1 to A4 with their scripts; inputs_E484.json; start_checks_E484.json; FROZEN_E484.txt | A1 each piece within a NASA crane study with 25% to spare; A2 corridor joints at least 0.3 m from any doorway, fewest flights; B least soil for 0.5 m of cover; C first fills over 100 kg need a record; D phase 1 done within 505 days with 30% to spare; E each step with no robot shown; F start order and a number for every go or stop; decoys: wrong orders, a loop, a door too small | 36 steps in an o [...]",
+    "D-801": "Sheet D-801 Build and start-up sequence: Site kit lands and is checked: crane, carriers, diggers / 0 to 10 / Survey, mark out, look for buried rock / 10 to 20 / Grade and pack the beds / 20 to 60 / Two reactors set 3 km out / 20 to 40 / Two cables laid; converter station set / 40 to 52 / Cable tests; reactors load tested / 52 to 66 / Two corridor pieces carried 2 km and set / 60 to 68 / Corridor pieces joined; leak check / 68 to 78 / C1: first half carried 2 km and set / 78 to 86 / C1: second half brought up to it / 94 to 102 / C1: 24 m joint bolted and sealed; leak check / 102 to 112 / C1: joined to the corridor; leak check / 112 to 118 / C1: power, pipes, ducts, data connected / 118 to 128 [...]",
+    "E-499": "Experiments row: E-499 | Can a closed room, with its domed ends counted, carry its soil with no air inside? | prereg_E499.md; amendment A1; run_E499.py; FROZEN_E499.txt | Twice the load: stress at most 323 MPa and gives way at 4 times the soil pressure or more. Real load: moves at most 19 mm. How far one side may be ahead. Controls: ring limit, Windenburg and Trilling, decoy | Strength passes everywhere (at most 186 MPa). On a bed 3 m wide a room on Mars moves up to 34.8 mm; on a bed 6 m wide 14.9 mm, on the Moon 6.5 mm. On a 3 m bed a bare room can roll once one side is more than 0.3 m ahead | PASS with beds 6 m wide on both worlds. With one domed end giving nothing it still does not break, [...]",
+    "E-501": "Experiments row: E-501 | How big is the deck, what does it weigh, and is more water better? (HOLD 178) | prereg_E501.md; run_E501.py; pick_note.md; post_E501.py; check_drawings_E501.py; drawing_system_RevFY; FROZEN_E501.txt | Sized at twice the load; the hanging deck doubles the push on its posts. Least mass flown wins; within 20% the fewest parts outside | Deck, posts and sole plates 6.0 t for the growth rooms, 8.1 t with the commons and corridor: 0.8 mm waved sheet, 40 mm hoops, 55 mm glass-epoxy posts 0.15 m tall. Rooms hold 106.0 to 111.1 h, 102.3 to 107.2 h two weeks after the soil goes on, 94 to 99 h before it. More water instead: 9.25 t, or 4.85 t with posts under the rooms (7.4 to 10 [...]",
+    "D-802": "Sheet D-802 Soil cover, deck and beds (Moon and Mars): vessel 7.70 outside / bed 6.00 wide, shaped to the shell / vessel 7.70 outside / bed 6.00 wide, shaped to the shell / deck on posts, 0.215 clear / 50 mm aerogel / hoop box 40 x 40 x 2 mm / waved sheet 0.8 mm, waves 25 mm / post: glass-epoxy tube 55 mm outside, 3 mm wall, 0.15 tall, 1.0 apart, over a shell ring / Bed first: packed soil 6.0 m wide and 1.44 m deep at its edges, shaped to the shell. A bed 3 m wide would let a / room on Mars sag up to 35 mm with no air inside; this one holds it to 15 mm, limit 19 (E-499). / Then the walls, both sides together, then the top from both sides to the middle. One side may never be more / than 0.5 m [...]",
+    "OI-601": "OpenItems row: OI-601 | SOIL DECK ON THE MOON (E-501, HOLD 185, D-802): how the post feet stand on the shell through the blanket, how the edges and domed ends are closed, how dust is kept out of the gap, how robots set it and how many days that adds, loads while bags are being placed, and a test of a pressed and a free blanket in vacuum (TP-33) | Claude (design); a structural engineer (review) | Open (2026-12-29), from E-501; the 3D walkthrough shows the deck and the beds since E-502; E-508 (2026-12-29): without the deck on top a room would reach 101 h, over the goal and under the 110 h margin, so the deck stays and that is the backup",
+    "E-503": "Experiments row: E-503 | How heavy is the structure beside the shells? (OI-598, HOLD 60, DR-44) | prereg_E503.md; amendments A1, A2; run_E503.py; FROZEN_E503.txt | Twice every load under yield and buckling, sag span/360 on Mars; lightest floor wins, within 10% the one with fewer posts; the sized range replaces the DR-44 charge whichever way it lands | Floor beam 120 x 50 mm every 1.0 m on two posts, 9.3 to 15.2 kg/m2. Floors 5.8 to 9.5 t, rack frames 2.9 to 3.7 t, doors, frames, necks, joints and tunnels 5.1 to 8.0 t: 13.7 to 21.2 t in all, 26.5 t with 25% for parts not thought of, against the 4.0 to 13.2 t the charge left. Shells and structure 52.5 to 74.5 t | PASS; replaces the flat 52 t ( [...]",
+    "E-508": "Experiments row: E-508 | Does the Moon still need its soil deck? | prereg_E508.md; amendment A1; run_E508.py; check_drawings_E508.py; drawing_system_RevGA; FROZEN_E508.txt | E-501's own tests with the new model; an option without the deck replaces it only at 110 h or more, because the figures for a pressed blanket come from one sample | No deck on top, posts and plates under the room: 100.6 h two weeks after the soil goes on. Bags straight on the blanket: 82.1 h. Deck: 150.0 h. New sheets pass 9 of 9 lines, Rev FZ 0 of 9 | DECK STAYS (DR-202); the middle way is the backup | 100.6 h passes the 100 h goal and misses the margin set in advance | 1 | 2026-12-29"
+   },
+   "named_fix_text": "OpenItems row: OI-305 | INSTALLATION AND DEPLOYMENT (question ledger review, 2026-12-01): build sequence, installation loads and checks, and deployment constraints per site, beyond transport (E-198), cable laying (E-136) and on-site bolting (DR-39). E-479 (2026-12-28, DR-195) needs it for the series and adds: how a half comes off the lander, what carries it 2 km, the order the pieces go together, what is fitted on Earth and what after landing, which machine moves the soil, how the radiators go o [...]",
+   "closest_open_items": {
+    "OI-601": "OI-601 SOIL DECK ON THE MOON (E-501, HOLD 185, D-802): how the post feet stand on the shell through the blanket, how the edges and domed ends are closed, how dust is kept out of the gap, how robots set it and how many days that adds, loads while bags are being placed, and a test of a pressed and a f",
+    "OI-589": "OI-589 SOIL BAGS (HOLD 178): bag cloth and its mass, whether walls 3.9 m high stand, what the load on top does to the insulation and shell, and the real digging and filling rate (RASSOR 2.7 t a day against IPEx 10 t in a lunar day) Claude Open (2026-12-28), from E-484; E-499 to E-501 (2026-12-29, DR",
+    "OI-590": "OI-590 GROUND SUPPORT (HOLD 179): what the rooms and corridor stand on. If rooms rest on the ground the corridor belly is 2.13 m up. Planning: rooms on packed beds, corridor on steel stands; settlement between them would strain the doorway necks Claude Open (2026-12-28), from E-484; E-499 (2026-12-2"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P394-007"
+  },
+  {
+   "qid": "Q-1811",
+   "question": "Are structural reinforcements included?",
+   "context": [
+    "Dry oxygen partial pressure 19.21 kPa 18.87 kPa",
+    "Inspired oxygen partial pressure 17.07 kPa 17.08 kPa",
+    "Challenge questions"
+   ],
+   "answer": "No",
+   "basis": "~~Ring frames are in the vessel mass (DR-40, E-113); rack anchoring and launch-load structure are not.~~ Only in part. Ring frames are in the vessel mass (DR-40, E-113). Since register v1.10 (E-503, line M-38) the total also holds floors and rack frames, both sized for launch (6 g along the room, 2 g across) and for 4 g on arrival at Mars; door frames, sized for cabin pressure only; and the metal put back round the holes, by an area rule. The floor's 6 g along the room came later (E-503 amendment A3): four beams a room and their posts are thicker for it, about 0.25 t that line M-38 does not hold yet. Not included: flight loads on the door frames, anchor bolts, frames cut by the escape tunnels, and whatever holds a room in the ship (OI-598, HOLD 186). [Fix changed from OI-270 to OI-289 after the E-311 pointer sweep (both blind reviewers: does not fit).] [Re-answered for release 2026-12-29-RevFZ-E-505: E-503 adds most of what the old basis said was missing; the No stands on what is left; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevGA-E-509: D-803 (Rev GA) adds floor openings with skirts (E-507), about 0.2 to 0.5 t for the base, a guess that no line of the register holds yet; the floor and rack frames are unchanged. The No stands on what is left; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "DR-40",
+    "E-113",
+    "E-503",
+    "E-504",
+    "D-803",
+    "OI-598",
+    "question-ledger/projects/mars-to-table/evidence/mass_register/mass_register_v1_10.csv",
+    "E-507"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-598",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "E-503 sized floors and rack frames for launch (6 g along the room, 2 g across) and arrival (4 g), door frames for cabin pressure only, and hole reinforcement by an area rule. Flight loads on the door frames, anchor bolts, the ring frames cut by the escape tunnels, and the structure that holds a room in the ship are not worked out."
+    },
+    "to_yes": "Door frames are checked for flight loads, the register has lines, each with a load case and a source, for anchor bolts, reinforced frames at the escape tunnels and the flight support of a room half, and a structural engineer has reviewed E-503.",
+    "next_step": {
+     "action": "From the push at the last feet of a rack run at launch (2.7 kN before the factor of 2, E-503 amendment A3), size the rack anchor bolts, then the shell's ring frames that each escape tunnel cuts (D-404 has the places), and add them to line M-38 [CL].",
+     "who": "Claude (desk work); a structural engineer reviews",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-598",
+      "why": "the open item for this gap"
+     },
+     {
+      "id": "E-503",
+      "why": "loads and sizes"
+     },
+     {
+      "id": "E-481",
+      "why": "where the tunnels cut the wall"
+     },
+     {
+      "id": "DR-40",
+      "why": "ring frames and shell"
+     },
+     {
+      "id": "OI-289",
+      "why": "structures beyond concept"
+     }
+    ],
+    "recheck_when": "OI-598 changes, or a new register version is issued."
+   },
+   "evidence_text": {
+    "DR-40": "Decision: Date 2026-11-26. Decided by Christopher Blake Head (answer to HOLD 59: \"Al-Li 2195 (Recommended)\"). AI safety gate not passed; human review required. Planning sizes until licensed structural review (OI-203). Decision: - Shell is Al-Li 2195-T8 (Orion's crew module alloy, friction stir welded). - Wall 4.5 to 6.0 mm with outside stiffening. - T ring frames about 0.10 m deep every 1.0 m. - About 8.6 to 10.9 t of shell and rings per growth vessel (E-113). - [struck: HOLD 59: shell material (metallic or inflatable) and wall thickness, open.] Basis: E-112. The wall is set by: - flown-module practice (ISS walls are 3.3 to 5.3 times pressure-only thickness); - carrying 0.5 m of regolith if  [...]",
+    "E-113": "Experiments row: E-113 | Carry DR-40 and DR-41 into the sizing; drawing set Rev AQ | prereg e6a72915...; e113_sizing.py 1865a469...; checker = check_e111d with registry_e113 (81 values added) | R1 floor (growth 121.8, commons 88), R2 bay, R3 egress, R4 volume, R5 hole FLAG under 55 min, R6 shell, R7 changes, R8 crop floor need 480.6 m2; any FAIL to Christopher first | All pass: growth 121.9 m2 (6.94 x 17.55 m), half 10.70 m; egress worst 10.1/20.7 min; 25 mm hole 181 min; shell 8.6 to 10.9 t per growth vessel; crop floor spare 1.4% (was 3.2%). Rev AQ D1 to D17 PASS | Rev AQ issued; HOLD 59 and 62 resolved, hold numbers kept | Spine allowance deferred; resolved-hold display [CL] | 1.0 | 2026- [...]",
+    "E-503": "Experiments row: E-503 | How heavy is the structure beside the shells? (OI-598, HOLD 60, DR-44) | prereg_E503.md; amendments A1, A2; run_E503.py; FROZEN_E503.txt | Twice every load under yield and buckling, sag span/360 on Mars; lightest floor wins, within 10% the one with fewer posts; the sized range replaces the DR-44 charge whichever way it lands | Floor beam 120 x 50 mm every 1.0 m on two posts, 9.3 to 15.2 kg/m2. Floors 5.8 to 9.5 t, rack frames 2.9 to 3.7 t, doors, frames, necks, joints and tunnels 5.1 to 8.0 t: 13.7 to 21.2 t in all, 26.5 t with 25% for parts not thought of, against the 4.0 to 13.2 t the charge left. Shells and structure 52.5 to 74.5 t | PASS; replaces the flat 52 t ( [...]",
+    "E-504": "Experiments row: E-504 | Does the sized floor fit over the tanks, and is it drawn? | prereg_E504.md; amendment A1; E-503 amendment A3, run_E503_A3.py; floor_check_E504.py; D-803 (Rev FZ) | Posts 50 mm clear of tanks and pumps, 10 mm of panels and pipes; panels hold 3,877 L; a clear way 0.6 m wide; two planted layouts must fail | As first drawn a post stood in the nutrient tank and in the water panels. Tanks moved to the middle, panels hung between the beams, 91 a room, 4,047 L; nearest pump 69 mm, clear way 1.09 m. E-503 had given the racks the 6 g along the room at launch but not the floor. Done now (E-503 A3): the beams under the ends of the rack runs reach 353 MPa against 241, so those fo [...]",
+    "D-803": "Sheet D-803 Floor structure and air ducts: 2.15 between posts / vessel 7.70 outside / 1.0 / honeycomb panel 26 mm thick, two 0.5 mm aluminium faces / beam 120 x 50 mm, flanges 3 mm, web 1.5 mm, 1.0 apart / post: square tube 60 x 60 x 2 mm, 2.12 tall / 28.7 / 18.7 / 14.4 / 7.1 / 3.1 / 5.8 to 9.5 / 2.9 to 3.7 / 2.1 to 2.7 / 1.4 to 2.8 / 0.9 to 1.4 / 0.8 to 1.0 / 13.7 to 21.2 / 26.5 / 4.0 to 13.2 / Twice every load stays under the yield of aluminium 6061-T6 and under buckling. In use on Mars the floor / sags 3.2 mm, limit 6.7. It is a springy floor, about 6 beats a second. / The Earth twin at 1 g and the arrival at Mars size the beam together. The room must ride with its floor / facing the pres [...]",
+    "OI-598": "OpenItems row: OI-598 | STRUCTURE BESIDE THE SHELLS IS MOSTLY UNSIZED (E-489): floors, floor beams, door frames, passages between rooms, and rack frames ride on a flat charge (DR-44, 52 t with the shells). Shells take 38.8 to 48.0 t, so 4.0 to 13.2 t is left for all of it. Size them for the racks, the crew, and 3.0 to 3.9 t of water under each floor, then replace the charge. The doors are sized: about 84 kg each (E-480, D-404) | Claude (sizing); a structural engineer (review) | Open (2026-12-29), from E-489; SIZED 2026-12-29 (E-503, D-803, DR-203): 13.7 to 26.5 t, and the charge is replaced. Still open: a structural engineer's review, joints, fatigue, shaking and sound in flight, how the shi [...]",
+    "question-ledger/projects/mars-to-table/evidence/mass_register/mass_register_v1_10.csv": "File question-ledger/projects/mars-to-table/evidence/mass_register/mass_register_v1_10.csv (first lines): line,item,in_ESM_boundary,moon_t,mars_t,source,maturity,uncertainty_basis,owner,status,subsystem M-01,\"Last published P9 total (base system, vessels, tier, power hardware and losses, reactor fleet, panels and enclosures)\",yes,201.17,209.07,E-181 (chain E-157 to E-181),1 (desk),ESM equivalency ranges in E-034 (power 29 to 749 kg/kWe Moon); not propagated,Claude,Costed,split in the info rows below M-01.01,of which: structure and volume,yes,52.904,52.904,\"E-234, confirmed by independent E-235 (within 0.08 t)\",2 (two independent desk looks),Bookkeeping split [CL]; see OI-308 for three small  [...]",
+    "E-507": "Experiments row: E-507 | How big must the floor openings be, and how much freeze water and insulation does a room really need? | prereg_E507.md; amendment A1; model_E507.py; run_E507.py; post_E507.py; FROZEN_E507.txt | Smallest openings that still pass every E-506 rule with half of each blocked; least water that gives 110 h on the Moon and passes on Mars; insulation options costed | 4 m2 each way. Moon 155.4 to 157.8 h under its soil, Mars 12.9 to 15.2 h; before the soil 140.0 to 142.1 and 6.2 to 7.9 h. Water needed under the floor: 1,000 to 1,800 L a room on the Moon, 700 to 3,300 L on Mars, so 8.1 t and 4.1 t of today's water are free as a reserve. On Mars 75 mm of aerogel with half the wa [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-598 | STRUCTURE BESIDE THE SHELLS IS MOSTLY UNSIZED (E-489): floors, floor beams, door frames, passages between rooms, and rack frames ride on a flat charge (DR-44, 52 t with the shells). Shells take 38.8 to 48.0 t, so 4.0 to 13.2 t is left for all of it. Size them for the racks, the crew, and 3.0 to 3.9 t of water under each floor, then replace the charge. The doors are sized: about 84 kg each (E-480, D-404) | Claude (sizing); a structural engineer (review) | Open (2026-12-29) [...]",
+   "closest_open_items": {
+    "OI-102": "OI-102 Spine and structure TBD: spine interfaces, pressure shell, rack mounts, hatches and penetrations (drawings increment 2) Claude Open. UPDATED 2026-11-23 (E-057): module shape must be a pressure vessel (cylinder, domed ends or inflatable); flat 8 m walls are not credible. UPDATED 2026-11-23 (E-",
+    "OI-424": "OI-424 STRUCTURAL LAYERS FOR THE WALKTHROUGH (outside review R-12): structural layer (shell, ring frames, floor supports, rack anchoring, saddles, load paths), pressure-boundary layer (boundary, hatches, penetrations, relief valves, isolation), assembly and failure layers, section cuts, exploded vie",
+    "OI-503": "OI-503 DEEP SHEET CHECK (Rev ES, D-510; both blind judges: not covered): what shows that cooking, pouring, steam release and hot-liquid handling on the galley line work at Moon (0.16 g) and Mars (0.38 g) gravity, when TP-18 times every dish at 1 g? Claude Open (2026-12-10), from E-365 sheet check"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P394-008"
+  },
+  {
+   "qid": "Q-0455",
+   "question": "Are mesh, time-step, and discretization convergence examined where applicable?",
+   "context": [
+    "SECTION 6 — DIGITAL SIMULATION AND MODEL CREDIBILITY"
+   ],
+   "answer": "No",
+   "basis": "Time-step convergence applies (hourly steps in E-204 and E-211, ODE integration in E-084) ~~but was not examined.~~ but was not examined. For the four newest models with a grid it was: E-509 runs E-491, E-499, E-503 and E-507 on four or five grids or time steps, and every figure is within 0.06% of its finest grid. [Re-answered for release 2026-12-29-RevGA-E-509: E-509 adds the first such study; the No stands on the older models; chosen by Claude [CL].]",
+   "evidence": [
+    "E-204",
+    "E-084",
+    "E-509"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-291",
+   "evidence_text": {
+    "E-204": "Experiments row: E-204 | Hour-by-hour O2 balance and the growth-room light schedule (R-03 C5) | prereg, inputs, script hashed in FROZEN_HASHES_E204.txt; run 2 correction note, inputs and script frozen before run 2; post hoc swing labelled | Hourly net = crops - crew - residue; crop dark respiration 0.2 of light rate [CL]; crew sleep 0.7 [CL]; schedules SA all together, SB pairs 12 h apart, SC rolling 6 h; IR-01 = chosen peak plus 50%; choose lowest peak removal, ties lowest supply; not SA goes to Christopher; control: hourly sums equal -5.19 kg/d; decoy: daily average shows no removal | Run 1 (16 h photoperiod everywhere, wrong): SA 0.32 / 1.10, SB 0.32 / 0.51, SC 0.04 / 0.61 kg/h removal /  [...]",
+    "E-084": "Experiments row: E-084 | Engineering solutions for open items after the 2026-11-25 research pass: potato glycoalkaloids and lettuce nitrate at P9 intake, CO2 restriction orifice, depressurization times, hatch equalization valve claim (control), pressure cooking, warm-crop heater setpoint, mushroom substrate, Lookout dose, productivity per kWh; then drawings Rev AF | inputs 59ffa08402d1e455...; prereg af200462...; e084_run.py 73fe2c40...; check_e084.py 2e2c2f55... (numerical ODE, root finding, IAPWS-97) | R1 MOE at least 10 at EFSA mean; R2 lettuce at EU max at most 50% ADI (55 and 70 kg); R3 orifice at 1.25x peak (Cd 0.85) gives at least 60 min to 3 mmHg and nominal flow meets peak; R4 time  [...]",
+    "E-509": "Experiments row: E-509 | Do the answers of the grid models move when the grids get finer? (OI-291) | prereg_E509.md; amendment A1; run_E509.py; FROZEN_E509.txt | Four or five grids each for E-491, E-499, E-503 and E-507: each halving moves the answer less than the last, or under 0.1%; within 1% (hours) or 3% (stress) of the finest grid; no pass may turn into a fail | Every figure is within 0.06% of its finest grid, and no rule changes sides: Mars before its soil is 6.246 h against 6.243 h, with 6.12 h needed. Nine of ten settle. The shell stress of E-499 moves by up to 0.29% between grids and not in a steady line | Good enough: PASS on all ten. Settles: FAIL on one (shell stress) | Says noth [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-291 | MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independent method, and the reason to trust it for that decision | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-275": "OI-275 COMMUNITY VERSIONS AS THREE PRODUCTS (R-05 F32): grid temperate, grid severe-climate, off-grid Arctic (blocked pending winter heat and power-loss analysis), each with its own readiness label; E-096 rerun under OI-261 Claude Open (R-05, 2026-12-01)",
+    "OI-354": "OI-354 DATA WORKFLOW AND BACKUP (E-311): Map how values move between catalog, Sheet, Drive, D: drive, GitHub and site, list each manual copy step as an error source, automate the steps where practical, and write and test a backup and restore procedure. Claude Open (2026-12-06), from the E-311 pointe",
+    "OI-509": "OI-509 DECISIONS RECORDED WITHOUT AN EXPLICIT CHOICE (blind review P278, Q-1216): DR-114 and DR-115 were recorded by Claude [CL] from a generic \"Continue\" or \"Continue with recommendations\", and nothing in the record enforces that an AI suggestion becomes a decision only when Christopher chooses it "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P394-009"
+  },
+  {
+   "qid": "Q-3169",
+   "question": "Is the observed convergence monotonic?",
+   "context": [
+    "G. Independent implementation",
+    "H. Regression testing",
+    "MeshResultCoarse12.4Medium11.8Fine11.6"
+   ],
+   "answer": "No",
+   "basis": "~~No model in the project uses a spatial mesh, so mesh refinement questions do not apply; time-step and solver checks are asked in Q-0455 and Q-2819 (both No).~~ For most, not all. In E-509 seven of ten figures move one way only as the grid gets finer. The movement and stress of the shell (E-499) and the ring stress of the floor model (E-503) go up and down, by 0.3% at most. [Re-answered for release 2026-12-29-RevGA-E-509: this was N/A while no model used a grid; since E-491 four decision models do. The No rests on the three figures that go both ways; chosen by Claude [CL].]",
+   "evidence": [
+    "E-509",
+    "E-499",
+    "E-503"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-291",
+   "evidence_text": {
+    "E-509": "Experiments row: E-509 | Do the answers of the grid models move when the grids get finer? (OI-291) | prereg_E509.md; amendment A1; run_E509.py; FROZEN_E509.txt | Four or five grids each for E-491, E-499, E-503 and E-507: each halving moves the answer less than the last, or under 0.1%; within 1% (hours) or 3% (stress) of the finest grid; no pass may turn into a fail | Every figure is within 0.06% of its finest grid, and no rule changes sides: Mars before its soil is 6.246 h against 6.243 h, with 6.12 h needed. Nine of ten settle. The shell stress of E-499 moves by up to 0.29% between grids and not in a steady line | Good enough: PASS on all ten. Settles: FAIL on one (shell stress) | Says noth [...]",
+    "E-499": "Experiments row: E-499 | Can a closed room, with its domed ends counted, carry its soil with no air inside? | prereg_E499.md; amendment A1; run_E499.py; FROZEN_E499.txt | Twice the load: stress at most 323 MPa and gives way at 4 times the soil pressure or more. Real load: moves at most 19 mm. How far one side may be ahead. Controls: ring limit, Windenburg and Trilling, decoy | Strength passes everywhere (at most 186 MPa). On a bed 3 m wide a room on Mars moves up to 34.8 mm; on a bed 6 m wide 14.9 mm, on the Moon 6.5 mm. On a 3 m bed a bare room can roll once one side is more than 0.3 m ahead | PASS with beds 6 m wide on both worlds. With one domed end giving nothing it still does not break, [...]",
+    "E-503": "Experiments row: E-503 | How heavy is the structure beside the shells? (OI-598, HOLD 60, DR-44) | prereg_E503.md; amendments A1, A2; run_E503.py; FROZEN_E503.txt | Twice every load under yield and buckling, sag span/360 on Mars; lightest floor wins, within 10% the one with fewer posts; the sized range replaces the DR-44 charge whichever way it lands | Floor beam 120 x 50 mm every 1.0 m on two posts, 9.3 to 15.2 kg/m2. Floors 5.8 to 9.5 t, rack frames 2.9 to 3.7 t, doors, frames, necks, joints and tunnels 5.1 to 8.0 t: 13.7 to 21.2 t in all, 26.5 t with 25% for parts not thought of, against the 4.0 to 13.2 t the charge left. Shells and structure 52.5 to 74.5 t | PASS; replaces the flat 52 t ( [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-291 | MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independent method, and the reason to trust it for that decision | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-275": "OI-275 COMMUNITY VERSIONS AS THREE PRODUCTS (R-05 F32): grid temperate, grid severe-climate, off-grid Arctic (blocked pending winter heat and power-loss analysis), each with its own readiness label; E-096 rerun under OI-261 Claude Open (R-05, 2026-12-01)",
+    "OI-386": "OI-386 MODEL AND EXPERIMENT INVENTORY (E-311): Screen the physical processes for which ones need a model or simulation, and find duplicated calculations, redundant models and overlapping experiments. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+    "OI-349": "OI-349 MODEL VALIDATION AND RESULT CHECKS (E-311): Name the calibration and validation data each decision model will be checked against, write how a test result updates or rejects the model, test each critical result against a rival explanation, and label probabilistic results apart from determinist"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P394-010"
+  },
+  {
+   "qid": "Q-0446",
+   "question": "Have higher-fidelity models been reserved for decisions that justify their computational cost?",
+   "context": [
+    "SECTION 6 — DIGITAL SIMULATION AND MODEL CREDIBILITY"
+   ],
+   "answer": "N/A",
+   "basis": "~~No high-fidelity simulations (CFD, finite element) are used, so there is no fidelity budget to justify.~~ No high-fidelity simulation (fluid dynamics, solid finite element) is used, so there is no large computing cost to justify. The finest models are small: soil in slices, waves round a shell and beams in pieces (E-491, E-498, E-499, E-503, E-507). They run in seconds to minutes. [Re-answered for release 2026-12-29-RevGA-E-509: the old wording missed the small models with a grid used since E-491; the N/A stands; chosen by Claude [CL].]",
+   "evidence": [
+    "E-491",
+    "E-498",
+    "E-499",
+    "E-503",
+    "E-507",
+    "E-509"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-491": "Experiments row: E-491 | Is the 0.5 m of soil over every room worth counting in the freeze sums? (OI-600) | prereg_E491.md; inputs_E491.json; run_E491.py; time_note.md; FROZEN_E491.txt | R1: Mars with 50 mm of aerogel and its soil holds at least 11.51 h (E-417 high repair estimate plus 2 h). R2: thinnest aerogel that holds that and needs no more heat. R3: a blanket pressed flat still gives the Moon 100 h. Controls: no soil gives E-486; decoy damp soil | Mars 12.1 h in the worst corner, 23.8 h in the middle one, 7.0 h with no soil. Only 50 mm passes R2. Moon with the blanket pressed to nothing: 22.2 to 63.5 h | R1 PASS, R3 FAIL | The preregistration says soil goes on before heat; the build ch [...]",
+    "E-498": "Experiments row: E-498 | Can a ring of the shell carry its soil with no air inside? (OI-589, OI-598) | prereg_E498.md; amendments A1, A2; run_E498.py; result_note.md; FROZEN_E498.txt | Loads times 2.0 (NASA-STD-5001B, analysis only); stress under yield; textbook controls | Controls within 0.3%. A loose ring folds on Mars at 1.4 to 1.7 times the load. Soil on one side only has no resting shape: the room rolls off its bed. No light arch passes | WRONG TOOL: a room is a closed drum, not loose rings; not acted on, except the rolling. Asked again in E-499 | First run had the wrong loads; kept | 1 | 2026-12-29",
+    "E-499": "Experiments row: E-499 | Can a closed room, with its domed ends counted, carry its soil with no air inside? | prereg_E499.md; amendment A1; run_E499.py; FROZEN_E499.txt | Twice the load: stress at most 323 MPa and gives way at 4 times the soil pressure or more. Real load: moves at most 19 mm. How far one side may be ahead. Controls: ring limit, Windenburg and Trilling, decoy | Strength passes everywhere (at most 186 MPa). On a bed 3 m wide a room on Mars moves up to 34.8 mm; on a bed 6 m wide 14.9 mm, on the Moon 6.5 mm. On a 3 m bed a bare room can roll once one side is more than 0.3 m ahead | PASS with beds 6 m wide on both worlds. With one domed end giving nothing it still does not break, [...]",
+    "E-503": "Experiments row: E-503 | How heavy is the structure beside the shells? (OI-598, HOLD 60, DR-44) | prereg_E503.md; amendments A1, A2; run_E503.py; FROZEN_E503.txt | Twice every load under yield and buckling, sag span/360 on Mars; lightest floor wins, within 10% the one with fewer posts; the sized range replaces the DR-44 charge whichever way it lands | Floor beam 120 x 50 mm every 1.0 m on two posts, 9.3 to 15.2 kg/m2. Floors 5.8 to 9.5 t, rack frames 2.9 to 3.7 t, doors, frames, necks, joints and tunnels 5.1 to 8.0 t: 13.7 to 21.2 t in all, 26.5 t with 25% for parts not thought of, against the 4.0 to 13.2 t the charge left. Shells and structure 52.5 to 74.5 t | PASS; replaces the flat 52 t ( [...]",
+    "E-507": "Experiments row: E-507 | How big must the floor openings be, and how much freeze water and insulation does a room really need? | prereg_E507.md; amendment A1; model_E507.py; run_E507.py; post_E507.py; FROZEN_E507.txt | Smallest openings that still pass every E-506 rule with half of each blocked; least water that gives 110 h on the Moon and passes on Mars; insulation options costed | 4 m2 each way. Moon 155.4 to 157.8 h under its soil, Mars 12.9 to 15.2 h; before the soil 140.0 to 142.1 and 6.2 to 7.9 h. Water needed under the floor: 1,000 to 1,800 L a room on the Moon, 700 to 3,300 L on Mars, so 8.1 t and 4.1 t of today's water are free as a reserve. On Mars 75 mm of aerogel with half the wa [...]",
+    "E-509": "Experiments row: E-509 | Do the answers of the grid models move when the grids get finer? (OI-291) | prereg_E509.md; amendment A1; run_E509.py; FROZEN_E509.txt | Four or five grids each for E-491, E-499, E-503 and E-507: each halving moves the answer less than the last, or under 0.1%; within 1% (hours) or 3% (stress) of the finest grid; no pass may turn into a fail | Every figure is within 0.06% of its finest grid, and no rule changes sides: Mars before its soil is 6.246 h against 6.243 h, with 6.12 h needed. Nine of ten settle. The shell stress of E-499 moves by up to 0.29% between grids and not in a steady line | Good enough: PASS on all ten. Settles: FAIL on one (shell stress) | Says noth [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-386": "OI-386 MODEL AND EXPERIMENT INVENTORY (E-311): Screen the physical processes for which ones need a model or simulation, and find duplicated calculations, redundant models and overlapping experiments. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+    "OI-566": "OI-566 LIVE SITE IS BEHIND THE REPOSITORY: Netlify has skipped every update since 2026-12-28 07:42 because the account's credits are used up. The live site still shows release E-468. Every push used one site update, so many small releases used them up Christopher Open (2026-12-28): the repository, S",
+    "OI-438": "OI-438 TRADE-STUDY WEIGHTS (blind review P244, Q-1557): justify the weights used in each design trade. Today the ESM factors act as weights and rest only on the NASA source; E-032 runs weight variants but no record says why one set of weights is right for this mission. OI-351 sets the trade method b"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P394-011"
+  },
+  {
+   "qid": "Q-3170",
+   "question": "Is the quantity of interest appropriate?",
+   "context": [
+    "G. Independent implementation",
+    "H. Regression testing",
+    "MeshResultCoarse12.4Medium11.8Fine11.6"
+   ],
+   "answer": "Yes",
+   "basis": "~~No model in the project uses a spatial mesh, so mesh refinement questions do not apply; time-step and solver checks are asked in Q-0455 and Q-2819 (both No).~~ Yes for the four models that E-509 checks. The figure followed from grid to grid is the one the model's own rule judges: hours until the air reaches 5 degC (E-491, E-507), stress and movement of the shell (E-499), and stress in the beam and ring (E-503). Two figures those rules also judge were not followed: the floor's sag (E-503) and the pressure at which a shell gives way (E-499), which uses no grid. [Re-answered for release 2026-12-29-RevGA-E-509: this was N/A while no model used a grid; since E-491 four decision models do. Desk models only; nothing here says that the models match reality; chosen by Claude [CL].]",
+   "evidence": [
+    "E-509",
+    "E-491",
+    "E-499",
+    "E-503",
+    "E-507"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-509": "Experiments row: E-509 | Do the answers of the grid models move when the grids get finer? (OI-291) | prereg_E509.md; amendment A1; run_E509.py; FROZEN_E509.txt | Four or five grids each for E-491, E-499, E-503 and E-507: each halving moves the answer less than the last, or under 0.1%; within 1% (hours) or 3% (stress) of the finest grid; no pass may turn into a fail | Every figure is within 0.06% of its finest grid, and no rule changes sides: Mars before its soil is 6.246 h against 6.243 h, with 6.12 h needed. Nine of ten settle. The shell stress of E-499 moves by up to 0.29% between grids and not in a steady line | Good enough: PASS on all ten. Settles: FAIL on one (shell stress) | Says noth [...]",
+    "E-491": "Experiments row: E-491 | Is the 0.5 m of soil over every room worth counting in the freeze sums? (OI-600) | prereg_E491.md; inputs_E491.json; run_E491.py; time_note.md; FROZEN_E491.txt | R1: Mars with 50 mm of aerogel and its soil holds at least 11.51 h (E-417 high repair estimate plus 2 h). R2: thinnest aerogel that holds that and needs no more heat. R3: a blanket pressed flat still gives the Moon 100 h. Controls: no soil gives E-486; decoy damp soil | Mars 12.1 h in the worst corner, 23.8 h in the middle one, 7.0 h with no soil. Only 50 mm passes R2. Moon with the blanket pressed to nothing: 22.2 to 63.5 h | R1 PASS, R3 FAIL | The preregistration says soil goes on before heat; the build ch [...]",
+    "E-499": "Experiments row: E-499 | Can a closed room, with its domed ends counted, carry its soil with no air inside? | prereg_E499.md; amendment A1; run_E499.py; FROZEN_E499.txt | Twice the load: stress at most 323 MPa and gives way at 4 times the soil pressure or more. Real load: moves at most 19 mm. How far one side may be ahead. Controls: ring limit, Windenburg and Trilling, decoy | Strength passes everywhere (at most 186 MPa). On a bed 3 m wide a room on Mars moves up to 34.8 mm; on a bed 6 m wide 14.9 mm, on the Moon 6.5 mm. On a 3 m bed a bare room can roll once one side is more than 0.3 m ahead | PASS with beds 6 m wide on both worlds. With one domed end giving nothing it still does not break, [...]",
+    "E-503": "Experiments row: E-503 | How heavy is the structure beside the shells? (OI-598, HOLD 60, DR-44) | prereg_E503.md; amendments A1, A2; run_E503.py; FROZEN_E503.txt | Twice every load under yield and buckling, sag span/360 on Mars; lightest floor wins, within 10% the one with fewer posts; the sized range replaces the DR-44 charge whichever way it lands | Floor beam 120 x 50 mm every 1.0 m on two posts, 9.3 to 15.2 kg/m2. Floors 5.8 to 9.5 t, rack frames 2.9 to 3.7 t, doors, frames, necks, joints and tunnels 5.1 to 8.0 t: 13.7 to 21.2 t in all, 26.5 t with 25% for parts not thought of, against the 4.0 to 13.2 t the charge left. Shells and structure 52.5 to 74.5 t | PASS; replaces the flat 52 t ( [...]",
+    "E-507": "Experiments row: E-507 | How big must the floor openings be, and how much freeze water and insulation does a room really need? | prereg_E507.md; amendment A1; model_E507.py; run_E507.py; post_E507.py; FROZEN_E507.txt | Smallest openings that still pass every E-506 rule with half of each blocked; least water that gives 110 h on the Moon and passes on Mars; insulation options costed | 4 m2 each way. Moon 155.4 to 157.8 h under its soil, Mars 12.9 to 15.2 h; before the soil 140.0 to 142.1 and 6.2 to 7.9 h. Water needed under the floor: 1,000 to 1,800 L a room on the Moon, 700 to 3,300 L on Mars, so 8.1 t and 4.1 t of today's water are free as a reserve. On Mars 75 mm of aerogel with half the wa [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-275": "OI-275 COMMUNITY VERSIONS AS THREE PRODUCTS (R-05 F32): grid temperate, grid severe-climate, off-grid Arctic (blocked pending winter heat and power-loss analysis), each with its own readiness label; E-096 rerun under OI-261 Claude Open (R-05, 2026-12-01)",
+    "OI-386": "OI-386 MODEL AND EXPERIMENT INVENTORY (E-311): Screen the physical processes for which ones need a model or simulation, and find duplicated calculations, redundant models and overlapping experiments. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+    "OI-499": "OI-499 DEEP SHEET CHECK (Rev ER, D-310; plain-review arm; both blind judges: not covered): the record gives no pollination method for the fruiting and seed crops (pepper, dry bean, peanut, sweet potato, wheat) in the sealed growth rooms: self-pollinating or not, vibration or air movement, labour or "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P394-012"
+  },
+  {
+   "qid": "Q-3106",
+   "question": "Does the issuing authority have jurisdiction over this activity, equipment or location?",
+   "context": [
+    "Planetary mission",
+    "Applicability decision tree",
+    "Candidate law, code or standard identified"
+   ],
+   "answer": "No",
+   "basis": "Jurisdiction over the activities and equipment is not assessed. [Fix changed from OI-287 to OI-273 after the E-311 pointer sweep (both blind reviewers: does not fit).]",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "RC"
+   ],
+   "fix": "OI-273",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-273 | HUMAN PACKET: CODE AND QUALIFICATION PATHS (R-05 F26, F27): pressure vessels and Earth chamber (code, jurisdiction, materials, welds, fatigue, buckling, supports, inspection, proof test and stored energy, authority); 160 V dc electrical qualification; process-safety review of residue loop, methane, oxygen, oxidizer and mill dust | Claude | Open (R-05, 2026-12-01)",
+   "closest_open_items": {
+    "OI-511": "OI-511 FIX-TARGET SWEEP FOR OI-273 (blind review P276 to P280): 62 answers name OI-273 (the human code and qualification packet) as their fix; three that came up for a second look on 2026-12-10 (Q-1864, Q-1215, Q-2105) all pointed at it wrongly, and both reviewers named a better open item each time ",
+    "OI-369": "OI-369 HUMAN REVIEWERS AND THEIR AUTHORITY (E-311): Find and name qualified human reviewers, including the safety reviewer DR-25 requires, to independently review safety decisions, model outputs, test results and recovery claims, and write their rights to challenge acceptance criteria, reject a test",
+    "OI-422": "OI-422 DESIGN GAP CHECK AGAINST THE STANDARDS (E-314 stage 3): for each standard in the OI-287 register, check the design against its requirements and list the gaps; OI-287 lists the standards but does not check the design against them Claude Open (2026-12-07), from E-314 stage 3 writers"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P394-013"
+  },
+  {
+   "qid": "Q-2761",
+   "question": "Are calculations deterministic where expected?",
+   "context": [
+    "Example: crop production",
+    "A. Mathematical verification",
+    "B. Software verification"
+   ],
+   "answer": "No",
+   "basis": "Deterministic runs reproduce (independent recomputes matched to 1e-13, E-033; K1 controls reproduce earlier outputs, E-213, E-215); seeds of stochastic runs (E-002, E-066) are not shown.",
+   "evidence": [
+    "E-033",
+    "E-213",
+    "E-002"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-355",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Deterministic runs reproduce (E-033, E-213, E-215), but seeds for stochastic runs (E-002's random search, E-066) are not shown."
+    },
+    "to_yes": "Every stochastic run records its seed, and a rerun with that seed reproduces the result.",
+    "next_step": {
+     "action": "Check the E-002 and E-066 scripts for a fixed seed and write it into their records, or not in the record if none was set; both are pre-E-220 and kept on Christopher's drives [CL].",
+     "who": "Claude, with Christopher's drive copies",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-282",
+      "why": "reproducibility"
+     },
+     {
+      "id": "E-033",
+      "why": "deterministic recompute"
+     },
+     {
+      "id": "E-002",
+      "why": "random search"
+     },
+     {
+      "id": "E-066",
+      "why": "life cycle model"
+     },
+     {
+      "id": "E-309",
+      "why": "reproducibility inventory"
+     },
+     {
+      "id": "Q-0744",
+      "why": "same open item"
+     }
+    ],
+    "recheck_when": "Seeds are recorded for the stochastic runs."
+   },
+   "evidence_text": {
+    "E-033": "Experiments row: E-033 | Consistent crew-time accounting in the food-system ESM roll-up; P7 totals, verdicts, 45 h path (OI-59) | inputs a377d2d05ef9a141...; prereg 48294c7dbd8fa7a0...; script 00039dadd49acb04... | R1 consistent totals for 12 cases; R2 C-138 and U lever hold; R3 45 h path fits if S3 at Index B max <= 45; R4 totals with S3 | Moon fission design U 102.6 -> 113.2 t; Mars 116.4 -> 121.1 t; +10.5 / +4.7 t in every case; S3 38.5-44.9 h | R2 verdicts hold (U 50-69%). R3 45 h path fits for P7 (thin margin) | Nominal crew factors; S3 hardware not re-sized; ran first time | Maturity 2; bottom-up independent check matched to 1e-13 t; C1 P5 identity within 0.012 t | 2026-11-22 00:00:00",
+    "E-213": "Experiments row: E-213 | What does it cost to restore DR-06's grown-food margin once EVA days are counted? (DR-86) | prereg, e213_run.py, upstream E-045, E-046, E-047 hashed in FROZEN_HASHES_E213.txt | Recommend the least-cost option with at least a 4.5% yield margin; also put the middle option forward if total ESM rises over 5% | O1 (52.5% of the 3,134 kcal menu): 355.3 m2 (+4.5%), 127.1 kW light (+7.5%), 283.4 kW design (+5.8%), growth ESM +5.0%, total ESM +4.1 to 4.6%, margin 4.8%. O2 (51.5%): +2.2% area, +1.9 to 2.1% ESM, margin 2.9%. K1 reproduced E-046 Part A exactly; K2 decoy pass. Predictions P1, P2, P3 all wrong | O1 recommended; Christopher chose O1 (DR-87): crop baseline P10; foll [...]",
+    "E-002": "Experiments row: E-002 | Nutrient-constrained crop mix for the non-Earth half (linear program); hand mix vs optimized crops vs optimized crops plus capped SCP | inputs c96ca72cd5c28407...; prereg 3a032b7099066560...; script fd77a7e6ea57ae83...; SciPy 1.18.1 HiGHS | R1 optimized at least 15% below hand mix; R2 constraint is a cost driver if dropping it saves 5% or more; R3 robust if no share moves more than 10 points under wheat light x0.5 or x1.5; R4 report SCP difference | Hand mix 109 kW and fails the fat floor (15.6% vs 20%). O1 54.0 kW, 366 m2: sweet potato 40, white potato 35, peanut 25. O2 with SCP 42.9 kW, 287 m2. | R1 improvement (50.5% lower). R2 only the fat range is a cost driver  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-355 | CODE REVIEW AND SOFTWARE CHECKS (E-311): Have a person review project scripts and AI-written code changes, check each major calculation's code against an independent hand calculation, add input range checks to the scripts, and record the technical reason each software tool was chosen. | Claude | Open (2026-12-06), from the E-311 pointer sweep",
+   "closest_open_items": {
+    "OI-349": "OI-349 MODEL VALIDATION AND RESULT CHECKS (E-311): Name the calibration and validation data each decision model will be checked against, write how a test result updates or rejects the model, test each critical result against a rival explanation, and label probabilistic results apart from determinist",
+    "OI-270": "OI-270 P10 MASS ROLL-UP (R-05 F23): every mass line with boundary, source sheet or calculation, maturity, uncertainty basis, owner and change links; 121 t stays history. Gemini's 153.6 to 160.4 t is unverified input Claude Open (R-05, 2026-12-01) ~~PENDING 2026-12-02: add DR-91's 30-day Earth food m",
+    "OI-386": "OI-386 MODEL AND EXPERIMENT INVENTORY (E-311): Screen the physical processes for which ones need a model or simulation, and find duplicated calculations, redundant models and overlapping experiments. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P394-014"
+  },
+  {
+   "qid": "Q-2591",
+   "question": "Are passive heat-transfer paths quantified?",
+   "context": [
+    "Required gas accounting",
+    "Required calculations",
+    "Required load-shedding hierarchy"
+   ],
+   "answer": "No",
+   "basis": "~~Passive heat paths are quantified in parts (E-069 and E-196 no-power module heat loss and cooling times; E-170 outside-route leak 0.46 to 0.96 kW), not for the whole system.~~ Passive heat paths are quantified in parts: heat loss and cooling times of a room with no power (E-069, E-196), the outside-route leak of 0.46 to 0.96 kW (E-170), and since E-506 and E-507 the paths inside a growth room, from the water under the floor through still air and radiation to the plants and the shell. The commons, the corridor, hatches, pipes and cables are not in one sum. [Re-answered for release 2026-12-29-RevGA-E-509: E-506 and E-507 add the paths inside a growth room; the No stands on the rest; chosen by Claude [CL].]",
+   "evidence": [
+    "E-069",
+    "E-196",
+    "E-170",
+    "E-506",
+    "E-507"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-297",
+   "evidence_text": {
+    "E-069": "Experiments row: E-069 | Power-free module heat (DR-18): trade of methane/oxygen combustion, paraffin PCM, Li-ion battery, GPHS radioisotope units and thicker insulation for a 100 h no-power hold of the crops at 10 degC; Rev S drawings (new D-340, OI-140 fixes); DR-18 | prereg, sources, e069_heat.py (FROZEN_HASHES_E069.txt 19:42 UTC); round 1 and 2 sets and hazard packet hashed | R-A: a choice at both sites (lightest feasible power-free option, added mass at most 5 t for 4 modules and PuO2 at most 3 kg; battery only if every power-free option is more than 1.5 times its mass). R-B: checker PASS and strict blinded drawing pass, one fix round. R-C: H25, H31, H32 MEET; decoys caught. R-D: 14-sol [...]",
+    "E-196": "Experiments row: E-196 | Power-free freeze protection for the module coolant loops (HOLD 51) | prereg, inputs, script hashed in FROZEN_HASHES_E196.txt | R1 works with no power at all; R2 drain within half the room's 2 to 0 degC time (Mars 50 mm aerogel 24.8 min, Moon 371 min), slower of square-law and linear loop resistance; R3 no water in pipes below 0 degC. Options F1 gravity drain, F2 heaters (decoy), F3 insulation only, F4 gravity plus 50 kPa nitrogen push; prefer no stored gas | F1 fails on Mars (up to 158 min); passes on the Moon (up to 359 min). F2 fails R1 (decoy as predicted). F3 fails R3. F4 passes (12.2 min or less). Gas 0.32 kg N2 per half loop, 2.6 L bottle at 10 MPa; drain tank [...]",
+    "E-170": "Experiments row: E-170 | Emergency loop (TCS-EM) header route: spine or outside (HOLD 138); decided DR-64 | prereg, inputs, script hashed in FROZEN_HASHES_E170.txt; post hoc script hashed separately | R1 worst single-segment spine fire, modules with no heat path (route matches the power design if 0); R2 penetrations; R3 outside-route heat leak; study does not choose, options to Christopher. Control C1 all routes reach all modules with no fire | No heat path worst: outside 0, inside far end 2, inside habitat end 4. Post hoc powered but uncooled: 0, 0, 3. Outside heat leak 0.46 kW Moon, 0.96 kW Mars (35 to 83 kg) | DR-64: inside the spine from the far end; HOLD 138 resolved (Rev CM) | Preregis [...]",
+    "E-506": "Experiments row: E-506 | With no power, does the heat in the water under the floor reach the plants in time? (OI-534, C-456) | prereg_E506.md; amendment A1; model_E506.py; run_E506.py; FROZEN_E506.txt | Coldest room, hard corner: 100 h on the Moon, 11.51 h on Mars with its soil, 6.12 h before it. Fixes tried in a fixed order. Must give the old figures with perfect mixing; a drained room must fail | As drawn: Moon 133.7 h, Mars 9.4 h with its soil and 5.3 h before it. The old one-pot sums said 106.0, 12.1 and 7.0. The shell's 8.6 t of metal, never counted before, carries most of the hold: without it 65.0 h on the Moon and 0.9 h on Mars. A dull finish and 2 m2 of floor openings each way pass e [...]",
+    "E-507": "Experiments row: E-507 | How big must the floor openings be, and how much freeze water and insulation does a room really need? | prereg_E507.md; amendment A1; model_E507.py; run_E507.py; post_E507.py; FROZEN_E507.txt | Smallest openings that still pass every E-506 rule with half of each blocked; least water that gives 110 h on the Moon and passes on Mars; insulation options costed | 4 m2 each way. Moon 155.4 to 157.8 h under its soil, Mars 12.9 to 15.2 h; before the soil 140.0 to 142.1 and 6.2 to 7.9 h. Water needed under the floor: 1,000 to 1,800 L a room on the Moon, 700 to 3,300 L on Mars, so 8.1 t and 4.1 t of today's water are free as a reserve. On Mars 75 mm of aerogel with half the wa [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-297 | RESOURCE CLOSURE, HEAT AND UNITS (question ledger review, 2026-12-01): one closed account on the P10 crops for water, O2, CO2, nitrogen, phosphorus and trace nutrients, heat and stored inventory over the full stay ([struck: 500 days and 500 sols] [struck: 500 sols on the Moon and on Mars, DR-28] 500 sols on Mars and the same 513.75 days on the Moon, DR-90), with accumulation, losses, startup, maintenance and shutdown needs, minimum and maximum demand, heat paths and worst [...]",
+   "closest_open_items": {
+    "OI-405": "OI-405 HOURLY ENERGY AND HEAT (R-09): one hour-by-hour power and heat simulation across lighting on and off, cooking and robot peaks, pump and cooling failures, one and two reactors out, and emergency heat rejection, with water recovery taken as a range rather than a fixed 98%; daily averages cannot",
+    "OI-153": "OI-153 Harvest and tray-swap station: cart, working heights, wash point, clean and dirty paths (E-070) Claude Open",
+    "OI-418": "OI-418 WALKTHROUGH NEXT STEPS (outside review R-11): ratings, sizes and materials for parts and pipes where the record holds them ('not established' otherwise); operating modes shown as conceptual sequences; one view across water, air, heat and power; a formal data schema; tests on real phones, othe"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P394-015"
+  },
+  {
+   "qid": "Q-1368",
+   "question": "Are component masses linked to actual drawings or specifications?",
+   "context": [
+    "SECTION 7 — MASS, ENERGY, WATER, AND RESOURCE CLOSURE"
+   ],
+   "answer": "No",
+   "basis": "~~Some masses are on drawings or tied to data sheets (cables and switchboards E-150, E-158; galley machines E-148), not all components.~~ Some masses are on drawings or tied to data sheets (cables and switchboards E-150, E-158; galley machines E-148), the floor's beams, posts and panels are now tied to sizes on D-803, and rack and door frames to sizes in E-503 that no sheet shows yet. Not all: E-505 takes its counts from the sheets, but most of its unit masses are guesses with a wide band. [Re-recorded for release 2026-12-13-RevFK-E-402: OI-270 now also records that the thermal-mass water (14.4 to 16.9 t per base with tanks, E-401, OI-535) must be added to the roll-up; the roll-up is still open; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFX-E-490: E-489 checked the mass against the drawings and restated the totals (Moon 224.5 to 251.6 t, Mars 243.3 to 281.0 t; register v1.8), and OI-270 stays open for what is left. ~~E-489 lists 33 kinds of equipment that are on the drawings and in no total (OI-599).~~ E-489 listed 33 kinds of equipment in no total; E-505 has weighed them since, and OI-599 is closed. The No stands; checked against the record; chosen by Claude [CL].] [Re-answered for release 2026-12-29-RevFZ-E-505: E-503 and E-505 are added; the No stands on the guessed unit masses; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevGA-E-509: D-803 (Rev GA) adds floor openings with skirts and a dull finish (E-507); beam, post and panel sizes are unchanged, and the skirts, about 0.2 to 0.5 t for the base, are a guess in no line yet. The No stands; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "E-158",
+    "E-148",
+    "E-489",
+    "E-503",
+    "E-505",
+    "D-803",
+    "E-507"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-270",
+   "evidence_text": {
+    "E-158": "Experiments row: E-158 | Switchboards from a component build (catalog breakers, aluminium bus, thin aluminium enclosure) instead of the industrial stand-in (HOLD 135, part) | prereg, inputs and script hashed in FROZEN_HASHES_E158.txt (rough estimate before freezing, disclosed) | R1 carry build x 1.3 [CL]; R2 below 6,389 kg stand-in; R3 flag if under a quarter of the ISS MBSU per-kW look; R4 enclosure share flag above 60%; R5 new totals. Control C1: steel and copper build of MDP-01 within a factor 2 of the GE cabinet | Build 2,409 kg; carried 3,132 kg (was 6,389); ISS look 5,111 kg (no flag); enclosure share 36%; totals Moon 197.7 t, Mars 205.3 t (-3.26 t); C1 ratio 0.85 | All rules pass; con [...]",
+    "E-148": "Experiments row: E-148 | Source the spec-only galley machines to real products (OI-250) | prereg hashed in FROZEN_HASHES_E148.txt (rules frozen after some search results were seen: disclosed) | S1 named product with data sheet; S2 power within 10% or model updated and power rerun; S3 induction or brushless motor with metal housing or base; S4 runs on the galley supply. Control: CO-C1 scored by the same rules must pass | Pass: VP-C1 CL50 Ultra, BL-C1 R2 (model updated to 0.55 kW), HW-C1 Marco T10, INV-GAL-C1 Benning INVERTRONIC; partial: HOB-C1 Zanussi EVO700 372020 (voltage and fan not stated), PS-C1 open design; not found: PNL-GAL-C1, DW-C1. Control CO-C1 passes. Model v4: burst 13.0 kW, de [...]",
+    "E-489": "Experiments row: E-489 | What does the base weigh on the current design, and is everything on the drawings in the total? (OI-270) | prereg_E489.md; run_E489.py; amendments A1 to A5; FROZEN_E489.txt; mass_register_v1_8.csv | R1: every kind of equipment on the sheets is counted, left to others, or missing. R2: the published totals are struck if the low end of the additions passes 0.5%. R3: where a NASA factor or a set charge may already cover a part, the low end assumes it does. R4: the structure charge (DR-44) still has room beside the shells. Controls: the register adds back to E-239, E-121 and the shell area of E-375 are reproduced, three decoys | 159 kinds of equipment: 77 counted, 9 by ot [...]",
+    "E-503": "Experiments row: E-503 | How heavy is the structure beside the shells? (OI-598, HOLD 60, DR-44) | prereg_E503.md; amendments A1, A2; run_E503.py; FROZEN_E503.txt | Twice every load under yield and buckling, sag span/360 on Mars; lightest floor wins, within 10% the one with fewer posts; the sized range replaces the DR-44 charge whichever way it lands | Floor beam 120 x 50 mm every 1.0 m on two posts, 9.3 to 15.2 kg/m2. Floors 5.8 to 9.5 t, rack frames 2.9 to 3.7 t, doors, frames, necks, joints and tunnels 5.1 to 8.0 t: 13.7 to 21.2 t in all, 26.5 t with 25% for parts not thought of, against the 4.0 to 13.2 t the charge left. Shells and structure 52.5 to 74.5 t | PASS; replaces the flat 52 t ( [...]",
+    "E-505": "Experiments row: E-505 | What does the equipment in no mass total weigh? (OI-599) | prereg_E505.md; amendment A1; run_E505.py; check_drawings_E505.py; drawing_system_RevFZ; FROZEN_E505.txt | Every group OI-599 names gets a line or a reason; counts from the sheets by script; a line over 2.3 t is material; the sum is added to the totals | 9.7 to 26.2 t on the Moon, 9.4 to 25.3 t on Mars. Soil-bag cloth 3.1 to 9.4 t, inside liner 2.6 to 6.6 t, ducts and pipes 1.4 to 3.3 t; the rest 2.2 to 6.9 t. Base now 238.7 to 307.5 t (Moon) and 251.2 to 327.9 t (Mars) | ADDED to the totals (register v1.10) | Most unit masses are guesses with a wide band [CL]; no vendor asked. One control compared unlike are [...]",
+    "D-803": "Sheet D-803 Floor structure and air ducts: 2.15 between posts / vessel 7.70 outside / 1.0 / honeycomb panel 26 mm thick, two 0.5 mm aluminium faces / beam 120 x 50 mm, flanges 3 mm, web 1.5 mm, 1.0 apart / post: square tube 60 x 60 x 2 mm, 2.12 tall / 28.7 / 18.7 / 14.4 / 7.1 / 3.1 / 5.8 to 9.5 / 2.9 to 3.7 / 2.1 to 2.7 / 1.4 to 2.8 / 0.9 to 1.4 / 0.8 to 1.0 / 13.7 to 21.2 / 26.5 / 4.0 to 13.2 / Twice every load stays under the yield of aluminium 6061-T6 and under buckling. In use on Mars the floor / sags 3.2 mm, limit 6.7. It is a springy floor, about 6 beats a second. / The Earth twin at 1 g and the arrival at Mars size the beam together. The room must ride with its floor / facing the pres [...]",
+    "E-507": "Experiments row: E-507 | How big must the floor openings be, and how much freeze water and insulation does a room really need? | prereg_E507.md; amendment A1; model_E507.py; run_E507.py; post_E507.py; FROZEN_E507.txt | Smallest openings that still pass every E-506 rule with half of each blocked; least water that gives 110 h on the Moon and passes on Mars; insulation options costed | 4 m2 each way. Moon 155.4 to 157.8 h under its soil, Mars 12.9 to 15.2 h; before the soil 140.0 to 142.1 and 6.2 to 7.9 h. Water needed under the floor: 1,000 to 1,800 L a room on the Moon, 700 to 3,300 L on Mars, so 8.1 t and 4.1 t of today's water are free as a reserve. On Mars 75 mm of aerogel with half the wa [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-270 | P10 MASS ROLL-UP (R-05 F23): every mass line with boundary, source sheet or calculation, maturity, uncertainty basis, owner and change links; 121 t stays history. Gemini's 153.6 to 160.4 t is unverified input | Claude | Open (R-05, 2026-12-01) [struck: PENDING 2026-12-02: add DR-91's 30-day Earth food margin (about 369 kg per Moon crew flight) to the roll-up.] DR-91's 30-day Earth food margin (about 369 kg per Moon crew flight) is food carried, outside the ESM boundary; i [...]",
+   "closest_open_items": {
+    "OI-598": "OI-598 STRUCTURE BESIDE THE SHELLS IS MOSTLY UNSIZED (E-489): floors, floor beams, door frames, passages between rooms, and rack frames ride on a flat charge (DR-44, 52 t with the shells). Shells take 38.8 to 48.0 t, so 4.0 to 13.2 t is left for all of it. Size them for the racks, the crew, and 3.0 ",
+    "OI-102": "OI-102 Spine and structure TBD: spine interfaces, pressure shell, rack mounts, hatches and penetrations (drawings increment 2) Claude Open. UPDATED 2026-11-23 (E-057): module shape must be a pressure vessel (cylinder, domed ends or inflatable); flat 8 m walls are not credible. UPDATED 2026-11-23 (E-",
+    "OI-503": "OI-503 DEEP SHEET CHECK (Rev ES, D-510; both blind judges: not covered): what shows that cooking, pouring, steam release and hot-liquid handling on the galley line work at Moon (0.16 g) and Mars (0.38 g) gravity, when TP-18 times every dish at 1 g? Claude Open (2026-12-10), from E-365 sheet check"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P394-016"
+  },
+  {
+   "qid": "Q-3168",
+   "question": "Does the sequence converge?",
+   "context": [
+    "G. Independent implementation",
+    "H. Regression testing",
+    "MeshResultCoarse12.4Medium11.8Fine11.6"
+   ],
+   "answer": "No",
+   "basis": "~~No model in the project uses a spatial mesh, so mesh refinement questions do not apply; time-step and solver checks are asked in Q-0455 and Q-2819 (both No).~~ Read as: do the grid checks settle? [CL] Nine of the ten figures in E-509 do: each finer grid moves them less than the last, or by less than 0.1%. One does not: the shell stress of E-499 moves by up to 0.29% between grids, with no steady trend. The ring model of E-498 has no such check. [Re-answered for release 2026-12-29-RevGA-E-509: this was N/A while no model used a grid; since E-491 four decision models do. The No rests on the one figure that does not settle and on E-498; chosen by Claude [CL].]",
+   "evidence": [
+    "E-509",
+    "E-499",
+    "E-498"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-291",
+   "evidence_text": {
+    "E-509": "Experiments row: E-509 | Do the answers of the grid models move when the grids get finer? (OI-291) | prereg_E509.md; amendment A1; run_E509.py; FROZEN_E509.txt | Four or five grids each for E-491, E-499, E-503 and E-507: each halving moves the answer less than the last, or under 0.1%; within 1% (hours) or 3% (stress) of the finest grid; no pass may turn into a fail | Every figure is within 0.06% of its finest grid, and no rule changes sides: Mars before its soil is 6.246 h against 6.243 h, with 6.12 h needed. Nine of ten settle. The shell stress of E-499 moves by up to 0.29% between grids and not in a steady line | Good enough: PASS on all ten. Settles: FAIL on one (shell stress) | Says noth [...]",
+    "E-499": "Experiments row: E-499 | Can a closed room, with its domed ends counted, carry its soil with no air inside? | prereg_E499.md; amendment A1; run_E499.py; FROZEN_E499.txt | Twice the load: stress at most 323 MPa and gives way at 4 times the soil pressure or more. Real load: moves at most 19 mm. How far one side may be ahead. Controls: ring limit, Windenburg and Trilling, decoy | Strength passes everywhere (at most 186 MPa). On a bed 3 m wide a room on Mars moves up to 34.8 mm; on a bed 6 m wide 14.9 mm, on the Moon 6.5 mm. On a 3 m bed a bare room can roll once one side is more than 0.3 m ahead | PASS with beds 6 m wide on both worlds. With one domed end giving nothing it still does not break, [...]",
+    "E-498": "Experiments row: E-498 | Can a ring of the shell carry its soil with no air inside? (OI-589, OI-598) | prereg_E498.md; amendments A1, A2; run_E498.py; result_note.md; FROZEN_E498.txt | Loads times 2.0 (NASA-STD-5001B, analysis only); stress under yield; textbook controls | Controls within 0.3%. A loose ring folds on Mars at 1.4 to 1.7 times the load. Soil on one side only has no resting shape: the room rolls off its bed. No light arch passes | WRONG TOOL: a room is a closed drum, not loose rings; not acted on, except the rolling. Asked again in E-499 | First run had the wrong loads; kept | 1 | 2026-12-29"
+   },
+   "named_fix_text": "OpenItems row: OI-291 | MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independent method, and the reason to trust it for that decision | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-275": "OI-275 COMMUNITY VERSIONS AS THREE PRODUCTS (R-05 F32): grid temperate, grid severe-climate, off-grid Arctic (blocked pending winter heat and power-loss analysis), each with its own readiness label; E-096 rerun under OI-261 Claude Open (R-05, 2026-12-01)",
+    "OI-349": "OI-349 MODEL VALIDATION AND RESULT CHECKS (E-311): Name the calibration and validation data each decision model will be checked against, write how a test result updates or rejects the model, test each critical result against a rival explanation, and label probabilistic results apart from determinist",
+    "OI-386": "OI-386 MODEL AND EXPERIMENT INVENTORY (E-311): Screen the physical processes for which ones need a model or simulation, and find duplicated calculations, redundant models and overlapping experiments. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P394-017"
+  },
+  {
+   "qid": "Q-0510",
+   "question": "Are pressure boundaries and pressure-relief provisions identified?",
+   "context": [
+    "SECTION 8 — THERMAL, FLUID AND PRESSURE SYSTEMS"
+   ],
+   "answer": "Yes",
+   "basis": "~~Pressure boundaries and relief are identified on the drawings: the growth vessels and their 66.2 kPa design case with relief valves (D-400), relief sizing (E-063), and the Earth chamber VC-E-01 with its emergency repress valve RV-E-01 (D-407).~~ Pressure boundaries and relief are identified on the drawings. D-400 shows the growth vessels, their 66.2 kPa pressure case and two relief valves per vessel. D-611 gives the relief lift (73.0 kPa) and D-620 lists the relief valves on every vessel and spine segment. D-407 shows the Earth chamber VC-E-01 with its emergency repress valve RV-E-01. E-063 drew the bioreactor relief path. Identified only, not proven: the vessel design pressure margin and proof test pressure (HOLD 65) and relief lift against design pressure (OI-166) are open, and neither proof test has run: P3 for the flight vessels and TP-28 for the Earth chamber are written procedures. Relief is still to be chosen for the Moon CO2 buffer tank (HOLD 82, D-401) and set pressures for the coolant loops (OI-512). [Corrected after blind review P347: E-063 drew the bioreactor relief path and sized no vessel relief; checked against the Rev FS sheets; earlier re-recording notes are in this question's history; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFT-E-483: D-400 moves the crossovers to clear places and sends the hatch detail to D-404 (E-481, E-482); vessels, pressure case and relief valves are unchanged. D-620 now uses one tag, F-TC-Gn, for the ethylene filter. This answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFU-E-484: one note on D-400 now says the corridor flies as three pieces (E-484); vessels, pressure case and relief valves are unchanged. This answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFW-E-488: D-400 (Rev FW) updates the freeze-water figures and adds a note on tolerances and spine movement (E-486, E-488); vessels and relief valves are unchanged; D-401 (Rev FW) draws the Lookout on the commons and names the emergency radiator RAD-EM-01. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFX-E-490: D-400 (Rev FX) updates the freeze hold and the weight of the shells per cubic metre (E-489, E-490); vessels, pressure case and relief valves are unchanged. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFY-E-501: D-400 (Rev FY) quotes how long an unpowered room stays warm with its soil on and before it, and D-401 says the soil on the Moon lies on a deck (D-802, E-501); vessels, pressure case and relief valves are unchanged. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFZ-E-505: D-400 (Rev FZ) changes one row of its cost table and one note, both about the weight of floors and frames (E-503); vessels, pressure case and relief valves are unchanged. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevGA-E-509: D-400 (Rev GA) changes one note, on how long a room stays warm with no power (E-507); vessels, pressure case and relief valves are unchanged. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "D-400",
+    "D-611",
+    "D-620",
+    "D-407",
+    "D-401",
+    "E-063",
+    "TP-28",
+    "OI-166",
+    "OI-512",
+    "question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "D-400": "Sheet D-400 Pressure vessel arrangement and module section: HOLD 163 / HOLD 76 / spine 26.1 m (3 bays of 8.70 m) / bay 8.70 m / cylinder 13.67 m / overall 17.52 m / section scale bar: 2 m / upper tier / outside diameter 7.70 m / floor 6.94 m wide / 2.55 m clear / 5.09 m to skin / 4.97 m to liner / 2.54 m / HOLD 60 / HOLD 61 / plan scale bar: 10 m / 7.70 / 13.67 / 1.925 / 17.52 / 743 / 7.70 / 12.67 / 1.925 / 16.52 / 697 / 3.44 / 26.10 / 0.859 / 26.96 / 234 / 1,612 / E-049 / 3,903 / E-333 / 11.6 / E-034 / 52 to 74 / E-503 / 42.0 / DR-46 / 35.9 / DR-44 / Growth and commons vessels are 7.70 m outside, the largest that fits the cargo bay with clearance (E-104, DR-39). Ring / frames, wall, liner a [...]",
+    "D-611": "Sheet D-611 Design basis, materials and enriched-oxygen test plan: NASA-STD-6001 Test 1 maximum oxygen concentration at least 36% at 56.5 kPa, tested at 37% (screen to 40% near O2 sources), or metal-enclosed and vented (NASA configuration analysis) / LED fixtures in metal housings, drivers in closed aluminum boxes; metal trays; mineral grow media; dry residue and straw in closed metal bins / NASA-STD-6001 Test 4 at 36% O2; insulation and tapes replaced where they fail (NASA list) / own power, independent of other caution and warning; annunciates its own failure; manual alarm at each hatch / fine water mist (mean droplet about 0.03 mm, the size proven at 34% O2); no CO2 or inert-gas discharge [...]",
+    "D-620": "Sheet D-620 Fire, pressure and explosion protection: Fire in a room / AT-Gn-361 to AT-Gn-363; AT-C1-415 to AT-C1-417 / two of three / lights, K-HTR-Gn, CO2 off; dampers shut; nozzles by heat / SIS-01 / FC; mist FO / Heater with no airflow / FS-Gn-135, TSH-Gn-136 / no flow or element hot / K-HTR-Gn opens; flow: auto reset; hot: manual / own switch / heater off / Mill dust ignition / TSH-C1-411, FS-C1-406 / bearing hot or extraction lost / stop ML-C1; EIV-C1-01 shut; ESS-C1-01 fires on pressure rise / SIS-01 / stops / Flammable off-gas / AT-C1-412 / off-gas near flammable / close XV-OG-C1; stop BR-C1 feed; alarm / SIS-01 / FC / Mill not inert / AT-C1-418 / O2 above the inert limit / stop ML-C1 [...]",
+    "D-407": "Sheet D-407 Earth twin chamber and saddles: HOLD 115 / HOLD 116 / 7.64 / E-118 / 10.3 / E-118 / 8.00 / E-118 / 13.7 / E-331 / 160 x 8, 100 x 12 / E-118 / 1.0 / E-098 / 73.35 / E-331 / 751 / E-331 / 60.0 / E-331 / 72 / E-098 / 482 / E-331 / 43.6 / E-094 / 37 / E-098 / 15 / E-098 / The chamber holds a whole growth room, racks, work area and tier (E-138). DR-88 lengthened the room to 13.67 m, so / the chamber is now 13.7 m by E-138's rule (room rounded up to 0.1 m), 0.24 t heavier, ground load 60.0 kPa against / a 72 kPa limit (E-331, E-098). / Outside air crushes this shell, so it is ring-stiffened steel; flight rooms hold the same air from inside with / thin aluminium (E-094). / Every hatch o [...]",
+    "D-401": "Sheet D-401 Moon site plan (lunar south pole): HOLD 79 / HOLD 80 / HOLD 81 / HOLD 82 / 3.06 / E-091 / 2,000 / E-089 / 140 to 144 / E-174 / 50.4 / E-173 / 270 / E-089 / 0.35 / E-089 / 89 / E-088 / 75 / E-088 / -10 / E-089 / 12 / E-089 / 171.2 / DR-29 / 135 / E-089 / Everything inside the base, from crops and racks to the safety functions, is the D-300 to D-700 design unchanged; / this sheet adds only what differs at the lunar south pole (E-088). / The residue loop on D-500 runs in carbon-balance mode every day: its thermal step oxidizes crop waste to supply / crop CO2, since the Moon has no atmosphere (E-088). / The Lookout faces Earth, which stays near the horizon at the pole; the cupola win [...]",
+    "E-063": "Experiments row: E-063 | Bioreactor relief path (OI-119), coolant failure coverage and habitat cooling interface (OI-120), distribution voltage options (OI-98); Rev M | prereg, round 1 note; e063_coverage.py, draw_m.py, check_e063.py, review packets (hashes in FROZEN_HASHES_E063.txt) | Coverage PASS if every coolant failure mode has an SIS sensor and drawn action; seeded control without flow switches must show 2 uncovered; voltage options for decision (no pass rule); drawing PASS rule as E-058 with decoy, one fix round; hazard OI-107 rule with decoy and seeded claim | Coverage PASS, control 2 uncovered. Voltage: G4 feeder 936 / 702 / 416 / 171 A at 120 / 160 / 270 V dc / 400 V ac; Christophe [...]",
+    "TP-28": "Test procedure (TP-V7): TP-28 Earth chamber outside-pressure proof. TP-20 found the headline claim's real margin: to keep Earth food at most half the menu (REQ-003) once EVA days are counted, the crops must reach 98.6% of the model's yield, a margin of about 1.4%, not the 2.5 points DR-06 set against the 3,020 kcal base. Still not written: the human-factors trial named on the Earth page (a study design, not a pass-fail test; OI-260 keeps it open). v5 adds batch 5 and completes the set: P2 power-free burner at Moon and Mars outside pressure, P3 vessel proof test and relief valves, P4 radiation on the power switches, P5 the Mars radiator cleaning robot in Mars dust, P6 Earth-twin throttling, P [...]",
+    "OI-166": "OpenItems row: OI-166 | SAFETY WP3 Pressure, hatches, egress, breathing (11 groups) | Claude | Open; EAN36 escape gas done (E-073); residuals: vessel design pressure above relief lift, relief isolation valves locked open, D-700 still credits the second connector, 15-person queue and C1 refuge time | UPDATED 2026-11-25: E-084: MPEV-Gn-01 bore was too small for its claim (2.3 kPa at 0.20 m); 0.25 m drawn on Rev AF (C-375).",
+    "OI-512": "OpenItems row: OI-512 | DEEP SHEET CHECK (Rev EU, D-330 and D-331; both blind judges: not covered): the design pressure, relief valve set pressure (PSV-EM-505, PSV-EM-515) and discharge destination, and the proof and leak-test pressures, for the TCS-EM inside glycol loop (pipes, P-EM-01A and B, TK-EM-01, HX-EM-01, module HX-Gn-E coils) and the outside HFE loop (pipes, TK-EM-02, pumps, radiator banks; loss of fluid to vacuum or Mars air). | Claude | Open (2026-12-10), from E-368 sheet check",
+    "question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md": "File question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md (first lines): --- title: \"Earth-twin test procedures v7: TP-20 and TP-21 pass marks reset for crop baseline P10 (DR-87, OI-262); otherwise as v6\" date: 2026-11-29 author: Christopher Blake Head, Navigator's Log R&D (drafted by Claude [CL]; programme order decided by Christopher, DR-83) status: AI safety gate not passed; human review required (DR-25). Paper procedures; no spending; to be reviewed by the lab or engineer who runs each test. --- # Earth-twin test procedures v7 (v6 with the TP-20 and TP-21 pass marks reset for P10; 35 written) ## Plain-language summary - **v7 resets two pass marks for the bigge [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-102": "OI-102 Spine and structure TBD: spine interfaces, pressure shell, rack mounts, hatches and penetrations (drawings increment 2) Claude Open. UPDATED 2026-11-23 (E-057): module shape must be a pressure vessel (cylinder, domed ends or inflatable); flat 8 m walls are not credible. UPDATED 2026-11-23 (E-",
+    "OI-512": "OI-512 DEEP SHEET CHECK (Rev EU, D-330 and D-331; both blind judges: not covered): the design pressure, relief valve set pressure (PSV-EM-505, PSV-EM-515) and discharge destination, and the proof and leak-test pressures, for the TCS-EM inside glycol loop (pipes, P-EM-01A and B, TK-EM-01, HX-EM-01, m",
+    "OI-77": "OI-77 Cooking at 56.5 kPa: water boils at about 84 C, so legumes, grains and rice need pressure cooking or longer times; vitamin C losses may differ from Earth data; include in ConOps and galley design Claude Open | UPDATED 2026-11-25: E-084: cabin boiling 84.5 C; pressure cooker at cabin plus 103 k"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P394-018"
+  }
+ ]
+}
