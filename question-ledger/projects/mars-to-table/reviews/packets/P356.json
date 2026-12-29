@@ -1,0 +1,239 @@
+{
+ "packet": "P356",
+ "release": "2026-12-28-RevFT-E-483",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-1434",
+   "question": "Are sensor errors and calibration drift considered?",
+   "context": [
+    "SECTION 10 — ELECTRICAL, POWER, AND CONTROL SYSTEMS"
+   ],
+   "answer": "No",
+   "basis": "Sensor error is set per alarm and trip on D-612, and the written (not yet run) procedure P7 would test trips within one sensor error. Analyser drift is ranked as a desk result (E-066) and drifted sensors are a hazard group (G009), ~~but drift monitoring and calibration intervals are not defined.~~ and its report asks for gas analyzers to be checked against reference gas every 14 days or backed by a different kind of sensor (E-066, D10; OI-132). That interval was set for the older electrochemical and infrared sensors. No drift limit is set for any analyzer, no interval is set for the paramagnetic O2 analyzers now drawn (DR-75), and no drift check is part of a test that has run. [Reworded after blind reviews P147 and P148; fix OI-292.] [Follow-up corrected after ledger blind review P214 (one reviewer: G002's 0.5 point error is superseded by the paramagnetic 0.1 point analyzers (D-612, DR-75; OI-321)); checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-15-RevFL-E-406: Rev FL added a night boost note and HOLD 168 to D-310 and a night entry check and portable O2 monitor note to D-612 (DR-138, E-406), and updated the register and history sheets; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-18-RevFP-E-420: Rev FP added one operating-rule note to D-612, the heater gas-bank refill rule (refill the empty bank within the same sol when reserve-in-use shows; read every bank gauge once a sol; DR-150, E-420); no alarm or trip set point, sensor or sensor error changed; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFT-E-483: D-612 gained set points for 14 trips, each with its sensor error and limit (E-483, HOLD 172 for five maker values), and the room heater trip moved from 15.0 to 16.0 degC. This answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Corrected after blind review P355: one of two reviewers found the 14-day check in E-066; the No stands; chosen by Claude [CL].]",
+   "evidence": [
+    "D-612",
+    "E-066",
+    "G009",
+    "OI-132",
+    "DR-75"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-292",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Sensor error is set per alarm and trip (D-612, E-192, E-483), and E-066 asks for a check against reference gas every 14 days. That was for the older sensors; the paramagnetic O2 analyzers (DR-75) have no interval of their own, no analyzer has a drift limit, and OI-292 is open."
+    },
+    "to_yes": "Each safety analyzer has a stated calibration interval and drift limit, and a drift check is part of a proof test (P7).",
+    "next_step": {
+     "action": "Start from the 14-day reference-gas check in E-066 and see whether it still fits the paramagnetic O2 analyzers: look up the maker's drift rate, cite it, and set an interval and a drift limit that keep the error inside the 0.1 point used for the 35.0% trip (D-612) [CL].",
+     "who": "Claude (desk research)",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-292",
+      "why": "controls and instrumentation incl. drift"
+     },
+     {
+      "id": "OI-132",
+      "why": "condition monitoring and inspection intervals"
+     },
+     {
+      "id": "E-192",
+      "why": "sensor errors and set points"
+     },
+     {
+      "id": "D-612",
+      "why": "alarm and trip table"
+     },
+     {
+      "id": "P7",
+      "why": "SIS-01 proof test would test trips within one sensor error"
+     },
+     {
+      "id": "E-066",
+      "why": "analyzer drift ranked first"
+     },
+     {
+      "id": "Q-2246",
+      "why": "same open item: sensor failures"
+     },
+     {
+      "id": "OI-321",
+      "why": "G002 text superseded"
+     }
+    ],
+    "recheck_when": "OI-292 or OI-132 is updated, or P7 is run."
+   },
+   "evidence_text": {
+    "D-612": "Sheet D-612 Alarm and trip set points: paramagnetic, 0.1 point / up to 34.7% / 34.8% / 35.0%: lights off (SF-01) / 36% (materials, DR-26) / paramagnetic, 0.1 point / down to 33.7% (night) / 33.6% / 33.1%: CO2 supply shut (SF-46) / escape floor 100 mmHg (26.5%, DR-93) / paramagnetic, 0.1 point / down to 33.7% (meals, 670 m3/h) / 33.6% / 33.1%: SF-46 / escape floor 100 mmHg (26.5%, DR-93) / paramagnetic, 0.1 point / down to 33.8% / 33.7% / 33.2%: SF-46 / escape floor 100 mmHg (26.5%, DR-93) / infrared, 30 ppm + 3% / up to 1,500 ppm / 2.00 mmHg / 2.50 mmHg: supply shut (SF-02) / 3 mmHg 1 h (crew) / infrared, 30 ppm + 3% / up to 3,883 ppm (meals, 670 m3/h) / 2.35 mmHg / 2.85 mmHg: SF-45 / 3 mmHg [...]",
+    "E-066": "Experiments row: E-066 | Life cycle, spares, replacement impact, crop-cycle effect and degradation map for Rev P (Christopher request 2026-11-24 09:04 PT); Lifecycle and Maintenance Plan v1; Component Register v1 | prereg, register_e066 (58 lines), sources, degradation map, e066_life.py (FROZEN_HASHES_E066.txt) | R1 completeness; R2 POS >= 0.95 for survival lines at a stated per-line level; R3 no single replacement stops a survival function; R4 maintenance fits crew slack (17.4 h nominal, 1.6 h conservative); R5 outage crop loss <= 0.35 points expected, <= 0.7 at p99; R6 L x C >= 12 has prevention and warning lead >= repair. Controls K1 seeded errors, K2 single-bus design, K3 zero spares; in [...]",
+    "G009": "Master_validation_register_v2_1.csv: G009 | Hazard | Single SIS sensors defeat safety functions | Critical | Register entry | no | no | Human reviewer | Controls drawn, blinded check, then human safety review (DR-25) | P1 | not assessed (Critical) | fixed by type / hazard_register_E079.csv: G009 | Single SIS sensors defeat safety functions | Critical | A safety trip (O2, CO2, smoke, pressure) fails to act when needed. | SIS-01 trips rely on single sensors without diagnostics, so one drifted or failed sensor is an unrevealed fault that defeats the function. | E072 E074 E076 E077 | 6 | not assessed (Critical)",
+    "OI-132": "OpenItems row: OI-132 | Inspection intervals inside warning leads; automate condition monitoring (vibration, flow, current, connector temperature, coil approach, line DP) so maintenance fits crew slack (19.4 h/wk otherwise) (E-066 review) | Claude | Open; PARTLY 2026-11-24 (E-067, Rev Q): condition monitoring sensors drawn (VT-Gn-131, TT-Gn-133, PDT-Gn-341, currents, connector temperatures); intervals in Plan v1.1; crew time still about 19 h/wk with tight intervals",
+    "DR-75": "Decision: AI safety gate not passed; human review required (DR-25). Basis: E-192. Decided by Christopher Blake Head on 2026-11-28 (chose the recommended option). Options drafted by Claude [CL]. Plain-language summary: as first drawn, growth-room O2 could run up to 35.2% in normal operation, past the 35.0% lights-off trip. Paramagnetic analyzers (0.1 point) and doubled room exchange air (29 to 52 m3/h) keep rooms at most 34.7%, alarm 34.8%, trip unchanged at 35.0%. Options: paramagnetic with doubled air (chosen); electrochemical cells with five times the air (trip moves to 35.4%)."
+   },
+   "named_fix_text": "OpenItems row: OI-292 | CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the-loop tests | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-542": "OI-542 NIGHT WORK FOLLOW-UP (E-406): choose the night boost damper, the branch duct (at least 0.18 m, now 0.06 m) and the boost fan (0.05 to 0.28 kW); pick a portable O2 monitor that displays partial pressure and is rated for 56.5 kPa, <s>and decide whether its alarm sits one sensor error above 142.",
+    "OI-582": "OI-582 TRIP VALUES FROM THE MAKER (HOLD 172, E-483): methane and H2S trip in the digester gas (SF-19), what the off-gas analyzer reads (SF-39), mill bearing temperature (SF-38), heater element temperature (SF-37), normal CO and sulfur dioxide in the thermal step exhaust (SF-07) Claude (ask when unit",
+    "OI-321": "OI-321 REGISTER AND FACT TEXT DRIFT (blind reviews P115, P116 and P111, 2026-12-03): records whose text no longer matches the design: hazard G002 still gives the superseded O2 trip (35.5 to 36.5%) and 0.5-point analyzers, now 35.0% and paramagnetic 0.1 point (D-612, DR-75); hazard G080 says no local"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P356-001"
+  },
+  {
+   "qid": "Q-0543",
+   "question": "Are biological models checked against relevant experiments?",
+   "context": [
+    "SECTION 10 — BIOLOGICAL, AGRICULTURAL AND ECOLOGICAL SYSTEMS"
+   ],
+   "answer": "No",
+   "basis": "Biological models are checked against literature analogs (Lunar Palace, BioSim), not this project's experiments.",
+   "evidence": [
+    "E-039"
+   ],
+   "facts": [
+    "FACT-01"
+   ],
+   "maturity": null,
+   "codes": [
+    "NT"
+   ],
+   "fix": "OI-297",
+   "follow_up": {
+    "why_not": {
+     "kind": "cannot be done at this stage",
+     "text": "No test has run (FACT-01, tp_runs.json empty), so the crop models can only be compared with literature analogs (E-039) and BioSim, not with this project's own data."
+    },
+    "to_yes": "At least one crop model output (yield or O2) is compared with this project's measured result from TP-20 or TP-21, with the agreement rule set before the run.",
+    "next_step": {
+     "action": "Write into procedures v8 the model predictions TP-20 and TP-21 will be compared with (P10 yield and O2 per room, E-217) and fix the agreement tolerance now [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-293",
+      "why": "yield data at base pressure"
+     },
+     {
+      "id": "TP-20",
+      "why": "yield test"
+     },
+     {
+      "id": "TP-21",
+      "why": "O2 output test"
+     },
+     {
+      "id": "E-039",
+      "why": "Lunar Palace check"
+     },
+     {
+      "id": "OI-349",
+      "why": "model validation data"
+     },
+     {
+      "id": "OI-407",
+      "why": "TP-20 as production test"
+     }
+    ],
+    "recheck_when": "TP-20 or TP-21 runs (a record in tp_runs.json)."
+   },
+   "evidence_text": {
+    "E-039": "Experiments row: E-039 | Lunar Palace 365 records vs pre-stated TRL upgrade criteria for CTE-1, CTE-4, CTE-5 (OI-66) | inputs 97a7634f061196762...; prereg fcfd11d5316bab28...; script df46baf231517f03... | Pre-stated upgrade criteria for CTE-1, CTE-4, CTE-5 checked against Lunar Palace 365 records | CTE-4: crops sole O2 source, 120 m2 for 4 crew; CTE-5: fermentation route meets TRL 5; CTE-1: LED lighting not stated | CTE-4 to 6, CTE-5 to 5 (Lunar Palace route only, design route stays 4), CTE-1 stays 4 | Contested by E-041 blinded regrade (CTE-4 at 5; C-221 marked CONTESTED) | Maturity 2 | 2026-11-22 00:00:00"
+   },
+   "named_fix_text": "OpenItems row: OI-297 | RESOURCE CLOSURE, HEAT AND UNITS (question ledger review, 2026-12-01): one closed account on the P10 crops for water, O2, CO2, nitrogen, phosphorus and trace nutrients, heat and stored inventory over the full stay ([struck: 500 days and 500 sols] [struck: 500 sols on the Moon and on Mars, DR-28] 500 sols on Mars and the same 513.75 days on the Moon, DR-90), with accumulation, losses, startup, maintenance and shutdown needs, minimum and maximum demand, heat paths and worst [...]",
+   "closest_open_items": {
+    "OI-386": "OI-386 MODEL AND EXPERIMENT INVENTORY (E-311): Screen the physical processes for which ones need a model or simulation, and find duplicated calculations, redundant models and overlapping experiments. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+    "OI-85": "OI-85 Oyster mushroom biological efficiency on wheat straw and bran: P9 assumes 36% (SPX strain on ISS waste); wheat straw studies give 15 to 26%, at which straw supports only about 74 g/pp/d of the 80 g planned (C-257); find sources or add a demonstrator test Claude Open | UPDATED 2026-11-25: E-084",
+    "OI-346": "OI-346 ALTERNATIVE TOOLS (E-310, blind review P165): for each critical workflow (drawing build and checker, crop and food models, BioSim runs, ledger tools, site build), name a backup tool or method and how results would be cross-checked if the main one fails or is lost Claude Open (2026-12-06)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P356-002"
+  },
+  {
+   "qid": "Q-2371",
+   "question": "Can the crew leave the refuge without entering the hazardous area?",
+   "context": [
+    "R2. Multiple refuge-capable compartments",
+    "R3. Compartmentalized habitat with relocation capability",
+    "Adversarial questions"
+   ],
+   "answer": "No",
+   "basis": "A second way out is designed (DR-15, E-061), and on paper every single fire leaves each module a clear exit (E-068, D-700). In 5 of those 15 cases the exit is a crossover (E-061 with the second connector alone). As first drawn, all six crossover ends opened onto racks or machines (E-481). Rev FT moves them to clear places, checked in the 3D model only (E-482, D-400, D-404). The route times were not rerun one by one: D-700 adds the extra walk to the longest route (at most 24.0 min of 30, E-481). Leaving a refuge in a leak, bad air or a storm is not traced. [Updated for release 2026-12-28-RevFT-E-483 after Rev FT moved the crossovers; the answer stays the same; chosen by Claude [CL].] [Follow-up corrected after blind review P355: it still waited for OI-579, which is done; chosen by Claude [CL].]",
+   "evidence": [
+    "DR-15",
+    "E-061",
+    "E-068",
+    "D-700",
+    "E-481",
+    "E-482",
+    "D-404"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-311",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "On paper every single fire leaves each module a clear exit (E-068, D-700), and Rev FT moves the crossovers to clear places (E-482). The route table is not rerun case by case with them, and exits for refuges used in a leak, bad air or a storm are not traced (OI-311)."
+    },
+    "to_yes": "The D-700 route table is rerun case by case with the crossovers at their Rev FT places, and a traced exit exists for each refuge in a leak, bad air and a storm as well as a fire.",
+    "next_step": {
+     "action": "Rerun the route table on D-700 with the crossovers at their Rev FT places and add the leak, bad-air and storm cases (OI-311).",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "E-482",
+      "why": "crossovers at clear places, checked in the model"
+     },
+     {
+      "id": "OI-311",
+      "why": "fire and escape scenarios incl. leaving a refuge"
+     },
+     {
+      "id": "E-481",
+      "why": "what blocks each crossover end"
+     },
+     {
+      "id": "E-061",
+      "why": "which fire cases need the crossovers"
+     },
+     {
+      "id": "E-068",
+      "why": "routes and times for the 15 fire cases"
+     }
+    ],
+    "recheck_when": "OI-311 is closed, or the route table on D-700 is rerun with the crossovers at their Rev FT places."
+   },
+   "evidence_text": {
+    "DR-15": "Decision: Second habitat connector at the spine's far end plus crossovers, so trapped crew always have a route out.",
+    "E-061": "Experiments row: E-061 | Spine fire, smoke isolation and a second way out (OI-111, OI-112; H21, H28); Rev K drawings and blinded review | prereg, A1 (adds O4), A2 (O1 chosen; review plan; no fix rounds); e061_options.py, draw_k.py, check_e061.py, review packets (hashes in FROZEN_HASHES_E061.txt) | Cheapest option giving every module a fire-free route or 4 h refuge for 4 crew, inside egress limits; control without segment hatches (15 cut cases); independent recompute within 0.5%; drawing PASS = both reviewers, every real sheet can start work, comfortable, no material issue; hazard rule OI-107 with 2 decoy claims | O1 chosen (0.6 t); O4 only full-route option (6.4 t). Refuge 21.9 h growth, 16. [...]",
+    "E-068": "Experiments row: E-068 | Rev R: freeze protection with no power (OI-138) and E-067 drawing residuals (OI-139): self-acting freeze valves, pump suction valves, fan backdraft dampers, spine and commons pressure, fire-case egress times, SF-26 per module, arc-fault credit, condensate planning value, PNL-C1 system board | prereg, sources, e068_freeze.py, e068_egress.py (FROZEN_HASHES_E068.txt); round 1 and 2 sets and packets hashed | R-A: shell heat flux for a 100 h no-power hold above 5 degC achievable at both sites (Mars aerogel at most 100 mm; Moon at least 1.5 W/m2). R-B: checker PASS and strict blinded drawing pass, one fix round. R-C: H25, H13, H21 MEET and at least 2 of 3 gaps closed. R-D: [...]",
+    "D-700": "Sheet D-700 Spine air and safety devices, alarms, egress routes and storm path: D-100 / HOLD 73 / HOLD 74 / 51.6 / 9.5 / 19.7 / 9.2 / 19.7 / yes / 52.7 / 9.5 / 19.8 / 9.2 / 19.8 / yes / 64.0 / 9.7 / 20.1 / 9.3 / 20.1 / yes / 64.0 / 9.7 / 20.1 / 9.3 / 20.1 / yes / 75.3 / 10.0 / 20.5 / 9.5 / 20.5 / yes / 1 route; 111 m; 11.6 / 23.7 min / 1 route; 52 m; 9.5 / 19.7 min / 2 routes; 52 m; 9.5 / 19.7 min / 1 route; 112 m; 11.7 / 23.7 min / 1 route; 53 m; 9.5 / 19.8 min / 2 routes; 53 m; 9.5 / 19.8 min / 2 routes; 90 m; 10.7 / 22.0 min / 2 routes; 73 m; 10.4 / 21.4 min / 2 routes; 64 m; 10.2 / 21.1 min / 1 route; 90 m; 10.7 / 22.0 min / 1 route; 74 m; 10.4 / 21.5 min / 2 routes; 64 m; 10.2 / 21.1 mi [...]",
+    "E-481": "Experiments row: E-481 | Where can the crossover tunnels XO-01 to XO-03 really go? (from E-480) | prereg_E481.md; room_solids.json read from the E-478 model; run_E481.py; amendment A1 (all movable commons items, as the rule says) | As drawn listed; straight wall clear of the joint; clear box at both ends with fewest trays lost; half the room diagonal from the main hatch; smallest recognized exit size that passes a breathing set (decoy 0.61 m fails); escape time still within 30 min | As drawn, 6 of 6 ends open onto a rack, shelf, bin or the digester. Clear places exist for all three, 13.0 to 14.3 m from the main hatch, for 20 of 1,024 tray places; hatch 0.76 x 1.22 m opening into the room | S [...]",
+    "E-482": "Experiments row: E-482 | Does the crop plan still fit the racks once the crossover tunnels move, and does the refit overload any room? (OI-577, OI-579) | prereg_E482.md; run_E482.py; amendments A1 (exact search, two methods), A2 (room loads), A3 (air limit coded as written), each hashed before its run; FROZEN_E482.txt | Every crop placed without losing area; crops only move to rooms that grow them; Moon and Mars; no new vessel or plant-height promise; wires, fans, cooling and totals within the printed rules; least added mass wins | Plan needs 1,031 places; drawn 1,024 (7 short); tunnels moved 1,004 (27 short). Four more bays at the far end of each room give 1,036 and hold everything with 5 s [...]",
+    "D-404": "Sheet D-404 Hatch and crossover detail: opening 1.02 / opening 2.032 / neck radius 1.27 / lever, 0.65 long / gauge, no power / 5 sprung bolts / window 0.22 / 3 hinges, 0.11 out / 5 fixed hooks / valve, bore 0.25 / ramp down 1 in 8 / 1.929 / 1.56 / 1.02 / With the door open, 1.88 m of corridor stays clear. The room floor is 0.195 m below the corridor floor. / HOLD 174 / 0.76 / 1.22 / HT-XO-01A, -01B / C1 and G2 / 4.91 in C1; 4.41 in G2 / HT-XO-02A, -02B / G2 and G4 / 5.63 in both / HT-XO-03A, -03B / G1 and G3 / 5.63 in both / For escape only: normally shut, hand lever each side, open into the room, 0.76 x 1.22 m / clear. A crew member in a breathing set passes; a stretcher does not. / Beside  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-311 | FIRE AND ESCAPE SCENARIOS (E-244): fire scenarios across every compartment, including places no crew member can reach; reignition; side effects of the water mist on people and life support and the water it needs under failure conditions; post-fire cleanup and recovery and keeping essential functions after fire damage; refuge and evacuation drills (DV-162), leaving a refuge without crossing the hazard, abandoning a compartment; a test of fire isolation from the crop rooms  [...]",
+   "closest_open_items": {
+    "OI-157": "OI-157 SAFETY: escape from a module or spine segment falling toward vacuum (no pressure garments or pressure-isolated route); time for each volume to reach a crew limit by hole size; second connector route still HOLD 64 (E-071 hazard reviewer round 2) Claude Open | UPDATED 2026-11-25: E-084: times t",
+    "OI-364": "OI-364 REFUGE SUPPLIES AND HABITAT RECOVERY (E-311): Plan what crew carry or find in a refuge (medical supplies included) and write how the whole habitat atmosphere is recovered after an event without exposing crew to unsafe air. Claude Open (2026-12-06), from the E-311 pointer sweep",
+    "OI-381": "OI-381 REFUGE INDEPENDENT UTILITIES (E-311): Analyse refuge power, air handling and heat rejection on a main bus failure and give the refuge utilities that do not share the essential buses or the common emergency loop, or state the limit. Claude Open (2026-12-06), from the E-311 pointer sweep (stage"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P356-003"
+  }
+ ]
+}

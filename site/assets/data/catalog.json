@@ -5264,7 +5264,7 @@
     "Can the Mars and Moon base be shown in 3D in detail, with every size taken from the record? (Christopher, 2026-12-28 14:55)",
     "prereg_E478.md 4290daf8, amendment A1 a rule for which parts belong on which world; build_base.py, src/, verify_E478.py",
     "W1 printed sizes measured in the running model within 1%; W2 every part sourced and printed text found on its sheet; W3 256 trays per room and each crop within 2 trays of E-340; W4 no solid parts overlap; W5 panels say when a place is Claude's choice; W6 no errors, under 1.5 M triangles and 500 draw calls on a desktop, 600,000 triangles on a phone; W7 every view looked at; W8 planted wrong size and unsourced part caught; W9 (A1) the right harvest parts on the right world",
-    "114 of 114 sizes within 1% (first run 104 of 110); 86 parts, all sourced; no overlaps; at most 928,279 triangles and 486 draw calls on a desktop, 589,343 triangles on a phone; decoys caught. W3 fails on two crops: G1 potato 205 of 208 trays, G3 wheat 212 of 215. The first checked version showed four harvest robots on Mars where D-415 gives one; it fails W9 with 33 faults",
+    "114 of 114 sizes within 1% (first run 104 of 110); 86 parts, all sourced; no overlaps; at most 928,279 triangles and 486 draw calls on a desktop, 589,343 triangles on a phone; decoys caught. ~~W3 fails on two crops: G1 potato 205 of 208 trays, G3 wheat 212 of 215~~ W3 fails (counts corrected by E-482: 7 places short in all). The first checked version showed four harvest robots on Mars where D-415 gives one; it fails W9 with 33 faults",
     "W1, W2, W4 to W9 PASS; W3 FAIL (a finding about the racks, OI-577)",
     "A picture of the drawings, not evidence the design works; looked at by its builder only, on phone screen size, not a phone; draw calls leave out shadows; plant shapes, ground, colours and directions are illustrations",
     "1",
@@ -5298,8 +5298,30 @@
     "prereg_E481.md; room_solids.json read from the E-478 model; run_E481.py; amendment A1 (all movable commons items, as the rule says)",
     "As drawn listed; straight wall clear of the joint; clear box at both ends with fewest trays lost; half the room diagonal from the main hatch; smallest recognized exit size that passes a breathing set (decoy 0.61 m fails); escape time still within 30 min",
     "As drawn, 6 of 6 ends open onto a rack, shelf, bin or the digester. Clear places exist for all three, 13.0 to 14.3 m from the main hatch, for 20 of 1,024 tray places; hatch 0.76 x 1.22 m opening into the room",
-    "Second way out blocked as drawn; a fix exists and costs 2.0% of the trays (plan then 9 trays short)",
+    "Second way out blocked as drawn; a fix exists and costs 2.0% of the trays (~~plan then 9 trays short~~ plan then 27 places short, E-482)",
     "X0 was half seen before the rules; shelves and commons machines partly stand where Claude put them, racks and tunnels as D-400; tunnel structure, ducts and drill not checked; not redrawn",
+    "1",
+    "2026-12-28"
+   ],
+   [
+    "E-482",
+    "Does the crop plan still fit the racks once the crossover tunnels move, and does the refit overload any room? (OI-577, OI-579)",
+    "prereg_E482.md; run_E482.py; amendments A1 (exact search, two methods), A2 (room loads), A3 (air limit coded as written), each hashed before its run; FROZEN_E482.txt",
+    "Every crop placed without losing area; crops only move to rooms that grow them; Moon and Mars; no new vessel or plant-height promise; wires, fans, cooling and totals within the printed rules; least added mass wins",
+    "Plan needs 1,031 places; drawn 1,024 (7 short); tunnels moved 1,004 (27 short). Four more bays at the far end of each room give 1,036 and hold everything with 5 spare. G4 +15 places of wheat: wires and fans pass, exchanger to grow from 72.2 to 76.7 kW; G1 fans to 4.5 m3/s",
+    "PASS after amendments; drawn on Rev FT (D-400, D-404) and in the walkthrough, whose tray count now passes. E-478 and E-481 had counted from floor area with aisles (3 and 9 short): corrected",
+    "Bay mass a guess; coil size, light and water to the new bays not checked; first run (greedy search) found no winner; options agree under two exact methods",
+    "1",
+    "2026-12-28"
+   ],
+   [
+    "E-483",
+    "What values should the 14 safety trips without a set point have, and what should the room heater trip be? (drawing review F10, F19)",
+    "prereg_E483.md; run_E483.py; amendment A1 (two limits corrected: methane 11.1% O2, battery 60 degC); FROZEN_E483.txt",
+    "E-192 rule: alarm at least one sensor error past normal, trip one error past alarm, trip plus one error inside the limit; every limit sourced or [CL]; values only the chosen unit can give go to HOLD 172",
+    "18 of 18 lines keep the order; nine functions complete, five wait for one maker value; heater on at 16.0 degC instead of 15.0; no alarm or trip changed in A1",
+    "PASS; drawn on D-612 Rev FT. Controls and three decoys behaved; prediction (ten complete) slightly wrong",
+    "Values drafted while reading the limits; paper values, no hardware; human safety review required (OI-103)",
     "1",
     "2026-12-28"
    ]
@@ -8057,7 +8079,23 @@
     "DERIVED",
     "E-481",
     1.0,
-    "Model check, partly seen beforehand; not redrawn; crop plan would be 9 trays short"
+    "Model check, partly seen beforehand; ~~not redrawn;~~ ~~crop plan would be 9 trays short~~ crop plan then 27 places short until four bays are added to each room (E-482); redrawn on Rev FT"
+   ],
+   [
+    "C-444",
+    "With the crossovers at clear places, the racks of G1 to G4 hold the whole crop plan (1,031 places) once four rack bays are added at the far end of each growth room; 5 places stay free",
+    "DERIVED",
+    "E-482",
+    1.0,
+    "One model, two exact search methods; no hardware; room load tables still to be rerun (HOLD 173)"
+   ],
+   [
+    "C-445",
+    "Every safety function on D-600 and D-620 that trips on a measured level now has a set point that keeps one sensor error inside its limit, or a numbered HOLD naming the maker value it waits for",
+    "DERIVED",
+    "E-483",
+    1.0,
+    "Checked for the 14 functions the 2026-12-21 review listed, and SF-12; not reviewed by a person"
    ]
   ]
  },
@@ -8745,7 +8783,7 @@
     "OI-113",
     "Hatch and penetration detail sheet (HT-Gn-01, vestibule across the 1.0 m gap, service crossings)",
     "Claude",
-    "Open | UPDATED 2026-12-28: E-480 works out opening, door, lever, valve, bolts, jack, closer, neck and ramp; the sheet comes with Rev FT"
+    "~~Open | UPDATED 2026-12-28: E-480 works out opening, door, lever, valve, bolts, jack, closer, neck and ramp; the sheet comes with Rev FT~~ DONE 2026-12-28 (Rev FT): D-404, Hatch and crossover detail. Service crossings stay HOLD 75"
    ],
    [
     "OI-114",
@@ -11475,7 +11513,7 @@
     "OI-568",
     "DRAWING FIXES, BATCH 2, STOPS AND TRIPS: D-600, D-612, D-620, D-340, D-411, D-412, D-413 (F3 emergency stop misses three stations, F10 14 trips with no set point, F18, F19, parts of F20, F24, F26)",
     "Claude",
-    "Open (2026-12-28), from OI-567"
+    "Open (2026-12-28), from OI-567 | DONE 2026-12-28 (E-483, Rev FT): F3, F10, F18, F19, F24 and F26; F20 for the ethylene filter; its other tags stay with batches 3 and 5"
    ],
    [
     "OI-569",
@@ -11527,9 +11565,9 @@
    ],
    [
     "OI-577",
-    "RACKS THREE TRAYS SHORT (E-478): the drawn racks hold 256 trays a room (84.5 m2), but the crop plan (E-340) needs 259 in G1 and in G3 (85.3 m2). Either find three more places (the work area is the only free floor), move three trays of potato and three of wheat to G4's 17 empty places, or trim the plan, and rerun the food balance",
+    "~~RACKS THREE TRAYS SHORT (E-478)~~ RACKS SHORT OF THE CROP PLAN (E-478; corrected by E-482: 7 places short in all, not three in each of two rooms): ~~the drawn racks hold 256 trays a room (84.5 m2), but the crop plan (E-340) needs 259 in G1 and in G3 (85.3 m2).~~ Either find three more places (the work area is the only free floor), move three trays of potato and three of wheat to G4's 17 empty places, or trim the plan, and rerun the food balance",
     "Claude",
-    "Open (2026-12-28), from E-478 | UPDATED 2026-12-28: moving the crossovers (E-481, OI-579) takes 20 more places, which would leave the plan nine short"
+    "~~Open (2026-12-28), from E-478 | UPDATED 2026-12-28: moving the crossovers (E-481, OI-579) takes 20 more places, which would leave the plan nine short~~ ANSWERED 2026-12-28 (E-482): the plan needs 1,031 places; four more bays at the far end of each room give 1,036; drawn on Rev FT"
    ],
    [
     "OI-578",
@@ -11539,9 +11577,9 @@
    ],
    [
     "OI-579",
-    "CROSSOVERS OPEN ONTO RACKS (E-481, safety): move XO-01, XO-02 and XO-03 to the clear places found (or better ones), take out two rack bays at each growth-room end, move four items in the commons a little, and settle the crop plan, which would then be nine trays short (with OI-577). Then redraw D-400, D-410, D-700, rerun the egress times and the walkthrough",
+    "CROSSOVERS OPEN ONTO RACKS (E-481, safety): move XO-01, XO-02 and XO-03 to the clear places found (or better ones), take out two rack bays at each growth-room end, move four items in the commons a little, and settle the crop plan, which would then be ~~nine trays short~~ 27 places short (E-482) (with OI-577). Then redraw D-400, D-410, D-700, rerun the egress times and the walkthrough",
     "Claude",
-    "Open (2026-12-28), from E-481"
+    "~~Open (2026-12-28), from E-481~~ DONE 2026-12-28 (E-482, Rev FT): moved on D-400, detailed on D-404, noted on D-700 (at most 24.0 min of the 30), shown in the walkthrough. Tunnel structure: OI-581"
    ],
    [
     "OI-580",
@@ -11554,6 +11592,24 @@
     "BIG OPENINGS IN THE CORRIDOR (E-480): each room neck cuts a hole 2.54 m across in a corridor 3.44 m across, and two pairs face each other (C1 with G1, G2 with G3). The reinforcement, the neck welds and the room end-cap opening need a pressure-vessel engineer",
     "Human pressure-vessel engineer; Claude prepares",
     "Open (2026-12-28), from E-480"
+   ],
+   [
+    "OI-582",
+    "TRIP VALUES FROM THE MAKER (HOLD 172, E-483): methane and H2S trip in the digester gas (SF-19), what the off-gas analyzer reads (SF-39), mill bearing temperature (SF-38), heater element temperature (SF-37), normal CO and sulfur dioxide in the thermal step exhaust (SF-07)",
+    "Claude (ask when units are chosen); maker",
+    "Open (2026-12-28), from E-483"
+   ],
+   [
+    "OI-583",
+    "ROOM TABLES WITH THE REFITTED CROP PLAN (HOLD 173, E-482): rerun the room split, light, air, coolant, feeder, stock and harvest tables (E-340, E-374, E-366, E-344, E-371, E-369) with G4 at 256 places of wheat; grow HX-CW-G4 to 76.7 kW; run G1 fans at 4.5 m3/s",
+    "Claude",
+    "Open (2026-12-28), from E-482"
+   ],
+   [
+    "OI-584",
+    "FAR-END BAYS AND ESCAPE HATCHES IN DETAIL (E-482): real size and air path of the cooling coil beside the new bays; light, water and drain connections to them; whether their mass is near 250 kg; and let the walkthrough climb through a crossover",
+    "Claude",
+    "Open (2026-12-28), from E-482"
    ]
   ]
  },
@@ -15147,6 +15203,46 @@
     "https://www.law.cornell.edu/cfr/text/14/25.807",
     "E-481: 0.61 x 1.22, 0.81 x 1.83 and 0.76 x 1.22 m exits",
     "PRIMARY, search extract only",
+    "2026-12-28"
+   ],
+   [
+    "SRC-360",
+    "NASA's Contributions to Vertical Farming (NASA/TM-20205008832)",
+    "R. M. Wheeler, NASA KSC",
+    "2020",
+    "https://ntrs.nasa.gov/api/citations/20205008832/downloads/NASA%20TM-2020-5008832%20NASA's%20Contributions%20to%20Vertical%20Farming.pdf",
+    "E-482: chamber growing area 20 m2 over 64 trays (0.31 m2 each); potato paper from the same chamber gives 0.25 m2 of rooting area a tray and counts the gaps",
+    "PRIMARY, search extract only",
+    "2026-12-28"
+   ],
+   [
+    "SRC-361",
+    "NIOSH Pocket Guide to Chemical Hazards: sulfur dioxide",
+    "US CDC / NIOSH",
+    "2019",
+    "https://www.cdc.gov/niosh/npg/npgd0575.html",
+    "E-483: 2 ppm workday, 5 ppm short term, 100 ppm immediately dangerous",
+    "PRIMARY, search extract only",
+    "2026-12-28"
+   ],
+   [
+    "SRC-362",
+    "The limiting oxygen concentration and flammability limits of gases and gas mixtures",
+    "I. A. Zlochower and G. M. Green, NIOSH",
+    "2009",
+    "https://cdc.gov/NIOSH/mining/UserFiles/works/pdfs/tloca.pdf",
+    "E-483: methane 11.1% O2 in nitrogen (120 L sphere), older tube value 12; lower limit 5.0% methane in air",
+    "PRIMARY, read through a page reader",
+    "2026-12-28"
+   ],
+   [
+    "SRC-363",
+    "Sandia battery cell comparison (LFP, NCA, NMC) with maker operating limits",
+    "Sandia National Laboratories, OSTI 1764778",
+    "2021",
+    "https://www.osti.gov/servlets/purl/1764778",
+    "E-483: LFP cell working range -30 to 60 degC",
+    "SECONDARY for the maker limit, search extract only",
     "2026-12-28"
    ]
   ]

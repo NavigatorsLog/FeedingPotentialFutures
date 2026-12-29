@@ -12,14 +12,14 @@ Two AI reviews of the Rev FR drawings were made on 2026-12-20 (sheet D-400, 10 f
 |---|---|---|---|
 | F1 | Escape times on D-611 use rooms larger than D-400 draws | 1 | **Done** (E-475, Rev FS) |
 | F2 | The switch that proves dust extraction sits on the purge branch, not the milling loop (D-500) | 3 | Reported |
-| F3 | The emergency stop misses three powered stations; D-412 and D-413 disagree | 2 | Reported |
+| F3 | The emergency stop misses three powered stations; D-412 and D-413 disagree | 2 | **Checked, right. Done** (E-483, Rev FT): own hardwired contactor K-STO2-HV-Gn |
 | F4 | Safety functions credited against catastrophic hazards have the lower level on D-610 (SF-46, SF-19, SF-42; Duet adds SF-07, SF-28, SF-26) | 1 | **Done** (Rev FS); SF-09, SF-10 and SF-24 had no level either and got one |
 | F5 | The G4 feeder needs a 700 A breaker; D-206 names a range that stops at 630 A | 5 | Reported |
 | F6 | Four coolant line numbers each name two pipes (D-320, D-311) | 4 | Reported; part was already in OI-417 |
 | F7 | CO2 to the commons has no source on any sheet | 3 | Reported |
 | F8 | The thermal-mass water loop is not carried through the set | 1, 4, 5 | Panels labelled on D-400 (Rev FS); the rest reported |
 | F9 | The Earth twin supplies 10 C coolant where the loop needs 4 C | 5 | **Checked, right** (E-138 used 10 C, E-195 set 4 C) |
-| F10 | 14 trips have no set point and no HOLD | 2 | Reported |
+| F10 | 14 trips have no set point and no HOLD | 2 | **Checked, right. Done** (E-483, Rev FT, D-612); five wait for one maker value, HOLD 172 |
 | F11 | The title blocks name a check from 43 revisions ago | 1 | **Done** (Rev FS) |
 | F12 | The Mars power sheet carries earlier loads (D-203) | 5 | Reported |
 | F13 | Three resolved HOLDs are still used as open | 3, 4, 5, 6 | Reported |
@@ -27,15 +27,15 @@ Two AI reviews of the Rev FR drawings were made on 2026-12-20 (sheet D-400, 10 f
 | F15 | The battery's one hour is described two ways | 5, 6 | Reported |
 | F16 | Safety feeders are drawn but not in the schedule (D-205) | 5 | Reported |
 | F17 | The one-line drawings leave out devices other sheets need | 5 | Reported |
-| F18 | D-600 shows one sensor where other sheets show voting | 2 | Reported |
-| F19 | The room heater trip breaks the sheet's own rule (D-612) | 2 | Reported |
-| F20 | Four tags name more than one item, or one item has two tags | 2, 3, 5 | Reported |
+| F18 | D-600 shows one sensor where other sheets show voting | 2 | **Checked, right. Done** (Rev FT) |
+| F19 | The room heater trip breaks the sheet's own rule (D-612) | 2 | **Checked, right. Done** (E-483, Rev FT): 16.0 degC |
+| F20 | Four tags name more than one item, or one item has two tags | 2, 3, 5 | Ethylene filter done (F-TC-Gn, Rev FT); the rest reported |
 | F21 | Three commons services are described but not drawn | 3, 4 | Reported |
 | F22 | Galley water differs by about a third (148 against 109) | 4 | Reported |
 | F23 | Radiator area is given twice, from two old loads | 3, 5 | Reported |
-| F24 | Five notes contradict work that is now drawn | 2, 3, 5 | Reported |
+| F24 | Five notes contradict work that is now drawn | 2, 3, 5 | **Checked, right. Done**, all five (Rev FT) |
 | F25 | The Lookout is drawn on the wrong vessel (D-401) | 3 | Reported |
-| F26 | Heater gas gauges have two reading intervals | 1, 2 | **Done** on D-611 (Rev FS); D-340 in batch 2 |
+| F26 | Heater gas gauges have two reading intervals | 1, 2 | **Done** on D-611 (Rev FS) and D-340 (Rev FT) |
 | F27 | Galley light dimming goes to a controller not shown to dim lights | 5 | Reported |
 | F28 | Earth heat rejection leaves out the commons' 5 kW | 5 | Reported |
 | F29 | Eight safety sensors are drawn outside the room they measure | 3 | Reported |

@@ -3,6 +3,7 @@ AI safety gate not yet passed; human review required (DR-25). Newest first. To s
 
 | Commit | Date | What it holds |
 |---|---|---|
+| 7959874bf | 2026-12-28 | Release 2026-12-28-RevFS-E-481: hatches worked out and the walkthrough given real doors; crossover tunnels found blocked as drawn |
 | e6121bef4 | 2026-12-28 | Release 2026-12-28-RevFS-E-479: detailed 3D walkthrough of the Mars and Moon base; seed cassette priced; series scene list |
 | 4376dd64e | 2026-12-28 | Release 2026-12-28-RevFS-E-476: drawing program rebuilt; D-611, D-400 and D-610 corrected as Rev FS |
 | 7a915055f | 2026-12-28 | Release 2026-12-28-RevFR-E-475: escape times at the drawn room sizes; the 3 minute rule struck (DR-93, DR-194); December drawing reviews logged |

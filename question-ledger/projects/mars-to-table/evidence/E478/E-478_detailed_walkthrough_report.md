@@ -7,7 +7,7 @@ Date 2026-12-28. AI safety gate not yet passed; human review required (DR-25). [
 - **You can now walk through the base.** Four growth rooms with their racks, trays, crops and lights, the harvest robot at work, the tanks under the floor, the corridor, the galley, the stores, the waste loop, the Lookout, and the ground outside on both worlds.
 - **Tap any part** to see what it does, its size, which drawing the size came from, and whether its place is on a drawing or is my choice.
 - **All 114 sizes I measured in the running model match the record** within 1%, and nothing solid runs into anything else.
-- **One rule failed, and it is a finding about the design:** the racks hold 256 trays a room. The crop plan needs 259 in G1 and in G3. So G1 is three potato trays short and G3 is three wheat trays short.
+- **One rule failed, and it is a finding about the design:** ~~the racks hold 256 trays a room. The crop plan needs 259 in G1 and in G3. So G1 is three potato trays short and G3 is three wheat trays short.~~ **Corrected 2026-12-28 (E-482):** I counted from the wrong column. The racks as drawn are 7 places short in all, and Rev FT fixes that with four more bays at the far end of each room.
 - **My rules missed something.** The first checked version put a harvest robot in all four rooms on Mars. The drawings give Mars one, in G1, shared by all four (D-415). I found it after the first pictures had gone out, fixed it, and added a rule for it.
 
 ## Against the old page
@@ -39,7 +39,7 @@ The old page stays as the record view, and is still the only one for the Earth t
 
 ## What building it showed about the drawings
 
-1. **G1 and G3 are three trays short.** 256 trays give 84.5 m2 against 85.3 m2 in the crop plan (E-340). It is under 2% of either crop, but the plan and the racks should agree. G4 has 17 empty places, so moving six trays there may be the fix (OI-577).
+1. ~~**G1 and G3 are three trays short.** 256 trays give 84.5 m2 against 85.3 m2 in the crop plan (E-340). It is under 2% of either crop, but the plan and the racks should agree. G4 has 17 empty places, so moving six trays there may be the fix (OI-577).~~ **Corrected (E-482):** 7 places short in all; see that report.
 2. **D-206 shows the cabinets in two places.** Its section puts them where they fit, with the top corner at the wall. Its plan view draws them hard against the widest part of the wall, about 0.54 m further out, where they could not stand (added to OI-571).
 3. **The two floors don't meet.** The corridor floor is 0.195 m above the room floors, so every room door needs a ramp or step. None is drawn. Carts and tray carries cross it (OI-578).
 4. **Nobody has drawn the joint between the two halves of a room** (DR-39, OI-496). The walkthrough shows a plain ring there.
