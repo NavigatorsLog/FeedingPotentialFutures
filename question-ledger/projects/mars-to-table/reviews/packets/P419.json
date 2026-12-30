@@ -1,0 +1,158 @@
+{
+ "packet": "P419",
+ "release": "2026-12-29-RevGD-E-525",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-2678",
+   "question": "Can the crew survive the defined agriculture-shutdown duration?",
+   "context": [
+    "Unanswered",
+    "All Unanswered No Yes",
+    "Yes No Clear"
+   ],
+   "answer": "No",
+   "basis": "No agriculture-shutdown duration is defined, so survival of it is not shown; the reserve covers about 136 days (E-220).",
+   "evidence": [
+    "E-220"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-258",
+   "evidence_text": {
+    "E-220": "Experiments row: E-220 | Day-by-day food reserve with harvest lag (OI-265): how long does the 2.0 t Moon reserve last when crops already growing still give part of a harvest, and what does losing a whole crop cost? | e220_sim.py, inputs_frozen.json, E220_preregistration.md hashed in FROZEN_HASHES_E220.txt before the run; inputs E-213, E-047, E-216, E-200, E-136 | Covered with margin if the reserve lasts >= 201.2 d (171.2-d gap + 30 d); gap only if 171.2 to 201.2; else extra flight needed. Controls: lag off reproduces E-216 days (C1), no shortfall at full power (C2), P10 1,645.5 kcal (C3); decoy: longer cycles lengthen the reserve (D1) | C1, C2, C3, D1 pass. One unit left: 206 d (was 157 shor [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-258 | OPERATING STATES (R-04): define the food system's operating states (nominal, single failure, double failure, beyond design basis) and the conditions that end crop work, or the stay, with the habitat team; the safety page lists E-199 and E-201 results by state, but no evacuation or mission-end criteria exist yet | Claude | Open | opened 2026-11-29 from R-04 finding 3; needs the habitat team for the end-of-stay criteria",
+   "closest_open_items": {
+    "OI-378": "OI-378 SURVIVAL DURATION ACROSS RESOURCES (E-311): Work out one longest defensible survival duration under degraded conditions across food, water, oxygen and power, and show life is preserved for that whole duration when production, recycling or resupply fails. Claude Open (2026-12-06), from the E-3",
+    "OI-280": "OI-280 LOW-LIGHT YIELD CURVE (E-220): measure yield against light down to 10% and crop survival over 0 to 4 days of darkness (extend TP-26), so the one-unit-left reserve range (157 to 206 days) can narrow Claude Open (E-220, 2026-12-01)",
+    "OI-377": "OI-377 FOOD RESERVE READINESS AND CROP RESTART (E-311): State whether the reserve food is ready to eat and how it is prepared without the galley, check nutrient adequacy (not only calories) in partial crop failures, and plan how agriculture restarts without using food, power or nutrients held for su"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P419-001"
+  },
+  {
+   "qid": "Q-2710",
+   "question": "Are critical calculations independently reproducible?",
+   "context": [
+    "Unanswered",
+    "All Unanswered No Yes",
+    "Yes No Clear"
+   ],
+   "answer": "No",
+   "basis": "~~Critical calculations are not reproducible from the repository.~~ Only some of them. From E-220 on, most experiments keep their scripts and frozen inputs in the repository. Of the 469 experiments then on record, 148 had every file they name there, about 88 of those look able to run on their own, and one of five sampled gave its result again; the others lacked a program or a file (E-470). With files recovered from private storage, 59 of 65 reruns came out exactly the same and none different (E-471), but those files are not public (DR-193). Nobody outside the project has rerun any critical calculation. [Corrected for release 2026-12-29-RevGD-E-525 after blind review P418: both readers found that the old text overstated it and ignored the rerun checks; the No stands; chosen by Claude [CL].]",
+   "evidence": [
+    "E-470",
+    "E-471",
+    "DR-193"
+   ],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "evidence_text": {
+    "E-470": "Experiments row: E-470 | Rerun check of past experiments after the workspace reset (OI-282, DR-191) | inputs_E470.json, run_E470.py, results_E470.json, explore_E470.py (exploratory), explore_E470.json, E-470_rerun_check_report.md; FROZEN_E470.txt | Static scan of repository evidence and the experiment files each run script names; classes A, C, D, N fixed before the run; control C1 reruns 5 class-A experiments (seed 470) in a scratch copy; C2 the E-453 chain must be class C; decoy D1 planted missing file; predictions P1, P2; exploratory post hoc scan for hidden dependencies | Class A 148, C 49, D 36, N 236 of 469; only 1 of 5 sampled reruns reproduced (E-444); the others needed the BioSim Jav [...]",
+    "E-471": "Experiments row: E-471 | Do the recovered files let past experiments be rerun? (OI-563, DR-192) | prereg_E471.md, inputs_E471.json, run_E471.py, amendment_A1_E471.md, pass3_E471.py; FROZEN_E471*.txt; recovered files checked against fingerprints frozen with each experiment | Rule A: the E-220 chain (E-220, E-453, E-456, E-462) counts as recovered only if all four rerun exactly or within 0.1%; decoy A wrong food value; census of every early experiment with a run script and recorded result; control B1 E-444; decoy B2 inputs raised 10%; P1 chain reproduces, P2 at least 70% of census | Chain 4 of 4 exact, decoy A 4 of 4 caught, B1 exact; census run 1 43 of 62 exact, final 59 of 65 exact, 0 differ [...]",
+    "DR-193": "Decision: AI safety gate not yet passed; human review required (DR-25). Christopher's reply (2026-12-28 12:59), summarized: anything private stays private, and the website may be a little behind for a while. ## Decision 1. The recovered E-001 to E-219 files are not published. Results and reports drawn from them can still be published after a check for personal details. 2. The live site waits for the hosting account's credits; no other host is set up. GitHub, the Sheet and Drive stay current. ## Check made the same day [CL] The public repository, its full history (58 commits), its commit messages and the text of its 159 PDFs were searched for family names, home address, private email and acce [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-563": "OI-563 REPOSITORY RECOVERY AFTER THE WORKSPACE RESET (E-470; progress on OI-282, recorded here so the 98 answers citing OI-282 stay unchanged): copy the surviving files into the repository so more experiments can be rerun: from Drive the BioSim Python client (m2t_biosim_v0.1.0.zip), the drawing libr",
+    "OI-396": "OI-396 FULL CONSISTENCY AUDIT (E-311): Run one complete pass across pages, registers, drawings and catalog to find every critical inconsistency, not only those found by the checks run so far. Claude Open (2026-12-06), from the E-311 pointer sweep (amendment 1 re-route)",
+    "OI-314": "OI-314 DRAWING BUILD INPUTS (AQ-0003, after blind review P102): the drawing build writes its own inputs next to each revision (options such as M2T_INK, the label-nudge file, the value registry, script and data hashes, software versions), so any revision can be rebuilt exactly; Rev DZ's nudge file wa"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P419-002"
+  },
+  {
+   "qid": "Q-2076",
+   "question": "Are undocumented configuration changes prohibited?",
+   "context": [
+    "Baseline revision Exact configuration under examination",
+    "Drawing manifest Frozen drawing versions",
+    "Baseline integrity questions"
+   ],
+   "answer": "No",
+   "basis": "Undocumented changes are not technically prevented; the release gate catches known values only. [Fix changed from OI-274 to OI-316 after the E-311 pointer sweep (both blind reviewers: does not fit).]",
+   "evidence": [
+    "site/release.json"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "CF"
+   ],
+   "fix": "OI-316",
+   "evidence_text": {
+    "site/release.json": "File site/release.json (first lines): { \"project\": \"Feeding Potential Futures (Mars to Table), Navigator's Log R&D\", \"release\": \"2026-12-29-RevGD-E-525\", \"built_utc\": \"2026-12-30T05:39:15Z\", \"drawing_revision\": \"GD\", \"drawing_sheets\": 57, \"package_pdf\": \"Mars_to_Table_Drawing_Package_Inc2_RevGD.pdf\", \"package_sha256\": \"8385519d256bf351d13ea044ad6cac820f7f72760c6a7f2496f358fece3b2790\", \"catalog_sha256\": \"94464e575e84bb2b12a893504254ce04d99e89e71c6f0af598d83412a7ac4f75\", \"latest_experiment\": \"E-525\", \"experiment_records\": 525, \"experiment_counting_rule\": \"one per catalog row, E-001 to E-525; numbers skipped: none; corrected and withdrawn results stay in the count\", \"holds\": { \"numbered\": 190,  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-316 | AUTHORIZATION AND INDEPENDENCE (after blind review P103): an authorized-change record, so the ledger can tell an authorized change to an answer, evidence file or register from an unauthorized one (hashes show only that something changed); an evaluation of each reviewer's independence beyond not being the answerer (same model family or shared context count against it); and test-run records that name an approver who did not run the test; the checker enforces all three | Cla [...]",
+   "closest_open_items": {
+    "OI-444": "OI-444 FIX-TARGET DRIFT, REST OF THE SWEEP (E-341): 124 No answers name a fix whose status contains a closed, done or fixed word; E-341 re-answered a seed-341 sample of 30 (1 answer changed, 1 fix changed). Check the other 94, starting with those whose fix is OI-274 (80 in all) Claude Open (2026-12-",
+    "OI-379": "OI-379 CONFIGURATION LINKS AND CHANGE PROPAGATION (E-311): Tie every calculation to the drawing revision and crop plan it uses, route each test result to the engineering records it changes, assign who revalidates after a change, and check whether switching the atmosphere case invalidates earlier qua",
+    "OI-372": "OI-372 CLAIM AND FIX VERIFICATION RULES (E-311): Cap every public claim's maturity at its cited evidence (not only the 20 headline claims), recompute it when the evidence changes, and require every adopted fix to pass the same preregistered checks as the original design (E-198 bolted halves and E-21"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P419-003"
+  },
+  {
+   "qid": "Q-2635",
+   "question": "Can critical maintenance be performed while the habitat is in survival mode?",
+   "context": [
+    "Nutrient closure",
+    "New metric: resource debt",
+    "Required accounting"
+   ],
+   "answer": "No",
+   "basis": "Maintenance in survival mode is not analysed.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-295",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-295 | HUMAN FACTORS AND OPERATIONS (question ledger review, 2026-12-01): crew skills and training for each role (REQ-001), fatigue and shift effects, a human-error analysis beyond the crew-error hazard groups, displays, alarms and controls, written operating, maintenance and repair procedures, emergency task workload, safety of manual workarounds (S8 hand mode, hand harvest), and a crew-time rerun on the P10 crops (E-030 and E-033 are P7) | Claude | Open (question ledger, 2026- [...]",
+   "closest_open_items": {
+    "OI-146": "OI-146 Crew-visit light mode in growth modules: a white or green channel in LED-Gn so crop rooms are seen in natural colour while tended; spectrum, power, crop effect (E-070) Claude Open | UPDATED 2026-11-29 (DR-82): now needed, not optional: with the rooms lit in two pairs 12 h apart, G2 and G4 (or",
+    "OI-363": "OI-363 COMPONENT TEMPERATURE LIMITS (E-311): Set temperature limits for every critical component, not only crops, and check that each degraded operating mode keeps them within those limits. Claude Open (2026-12-06), from the E-311 pointer sweep",
+    "OI-147": "OI-147 Sol lighting for spine, commons and galley on the ISS three-mode pattern (6500 K wake, 4500 K day, 2700 K at 50 lux or less before sleep); fixtures, controls, power (E-070) Claude Open | UPDATED 2026-11-25: Research 2026-11-25: SSLA melatonin and colour-vision results. Proposed: adopt three-m"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P419-004"
+  },
+  {
+   "qid": "Q-0079",
+   "question": "Are requirements linked to appropriate verification methods?",
+   "context": [
+    "SECTION 4 — REQUIREMENTS, TRACEABILITY & DEPENDENCIES"
+   ],
+   "answer": "No",
+   "basis": "No verification method (test, analysis, inspection, demonstration) is assigned per requirement.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-269",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-269 | EARTH TWIN REPRESENTATIVENESS AND COMMISSIONING (R-05 F28): matrix of what the twin can test directly, partly, only in another facility, or only by analysis (gravity, dust, radiation); staged plan: proposed, built, commissioned, test done, independently accepted | Claude | Open (R-05, 2026-12-01)",
+   "closest_open_items": {
+    "OI-284": "OI-284 REQUIREMENTS VERIFICATION MATRIX (question ledger): for every REQ, the design element that meets it, the analysis behind it, the verification method (test, analysis, inspection, demonstration), its current status, and whether it can be verified now; flag requirements not written in measurable",
+    "OI-352": "OI-352 REQUIREMENTS CLASSIFICATION (E-311): Class every requirement as mandatory or preference and as safety-critical or performance, list objectives that conflict, add inspection, repair and replacement requirements, and write a rule that cost or mass savings may not weaken safety-critical or verif",
+    "OI-437": "OI-437 REQUIREMENT VALUE BANDS (blind review P243, Q-0368): each quantitative requirement states its minimum, nominal, maximum and allowable transient values separately; today the requirements give ranges for a few values only, and no open item named this gap (OI-284 is the verification matrix, OI-2"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P419-005"
+  }
+ ]
+}

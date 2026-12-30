@@ -1,0 +1,3 @@
+O=/home/claude/e502_walk/out_e525c; W=/home/claude/e525w; C=$W/chk; cd /home/claude/e519w; python3 /home/claude/e523w/sweep_E523.py /tmp/dl_new $W/sweep.json > $C/sweep.log 2>&1
+python3 dump_model.py $O /tmp/dump_e525c > $C/dump.log 2>&1; python3 /home/claude/e524w/sound_E524.py /tmp/dump_e525c $W/sound.json > $C/sound.log 2>&1; python3 /home/claude/e524w/ground.py /tmp/dump_e525c $W/ground.json > $C/ground.log 2>&1
+cd /home/claude/e502_walk; python3 verify_E523.py /home/claude/feedingpotentialfutures $O $C/verify.json > $C/verify.log 2>&1; python3 floor_check_E504.py $O $C/floor.json > $C/floor.log 2>&1; cd $W; python3 /home/claude/e523w/robot_round_E523.py $O robot_round.json > $C/round2.log 2>&1; date > $C/done2

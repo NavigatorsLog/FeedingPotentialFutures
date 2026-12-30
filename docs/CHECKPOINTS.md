@@ -3,6 +3,7 @@ AI safety gate not yet passed; human review required (DR-25). Newest first. To s
 
 | Commit | Date | What it holds |
 |---|---|---|
+| 0f47231b7 | 2026-12-29 | After release E-524: live check, all files equal, a hatch opened on the live page |
 | aa18b9679 | 2026-12-29 | Release 2026-12-29-RevGD-E-524: a top shelf nobody has to climb to, every crop from seed to store, and hatches that open by tap |
 | fc810b651 | 2026-12-29 | After release E-518: live check, and the drawing package's checksum in release.json |
 | 822b70330 | 2026-12-29 | Release 2026-12-29-RevGC-E-518: change one number and see what follows; a hatch air valve a hand can open |
