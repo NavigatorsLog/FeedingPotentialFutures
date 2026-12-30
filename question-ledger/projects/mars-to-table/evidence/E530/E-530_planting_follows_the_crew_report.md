@@ -1,6 +1,8 @@
 # E-530: planting that follows the crew
 Navigator's Log R&D, 2026-12-30. AI safety gate not yet passed; human review required (DR-25). [CL] marks Claude's choices.
 
+**Update, 2026-12-30 (E-534, E-535).** The forecast below failed its fresh test and was repaired. The repaired rule feeds people less, about a third of the need. This study also left out the CO2 intake that the Mars plan has had since DR-50; with it the garden meets about half. The text below is kept as it was.
+
 **Why.** Christopher: fifteen people will hardly all land at once, so the growing may have to be staggered to match the crew that will really be there.
 
 ## In short
