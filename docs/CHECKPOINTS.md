@@ -3,6 +3,7 @@ AI safety gate not yet passed; human review required (DR-25). Newest first. To s
 
 | Commit | Date | What it holds |
 |---|---|---|
+| 2db6016fb | 2026-12-30 | After release E-528: live check, all files equal |
 | cf3cc6bb7 | 2026-12-30 | Release 2026-12-30-RevGD-E-528: both views of the base show the same base; what extra wheat straw does |
 | 091186aeb | 2026-12-29 | After release E-525: live check, all files equal, the aisle behind the fans is clear |
 | 4e9e614b3 | 2026-12-29 | Release 2026-12-29-RevGD-E-525: every pipe in the walkthrough goes somewhere |
