@@ -3,6 +3,7 @@ AI safety gate not yet passed; human review required (DR-25). Newest first. To s
 
 | Commit | Date | What it holds |
 |---|---|---|
+| 091186aeb | 2026-12-29 | After release E-525: live check, all files equal, the aisle behind the fans is clear |
 | 4e9e614b3 | 2026-12-29 | Release 2026-12-29-RevGD-E-525: every pipe in the walkthrough goes somewhere |
 | 0f47231b7 | 2026-12-29 | After release E-524: live check, all files equal, a hatch opened on the live page |
 | aa18b9679 | 2026-12-29 | Release 2026-12-29-RevGD-E-524: a top shelf nobody has to climb to, every crop from seed to store, and hatches that open by tap |

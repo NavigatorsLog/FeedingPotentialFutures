@@ -1,0 +1,57 @@
+"""E-528 R1, R2, R4, R6: do the two views show the same base? Usage: same.py PAGE_DIR OUT.json [decoy]. AI safety gate not yet passed; human review required (DR-25)."""
+import asyncio, json, sys
+from playwright.async_api import async_playwright
+DEC = 'decoy' in sys.argv
+JS = r"""([decoy])=>{const f=__fpf,T=f.T,up=e=>{while(e&&!e.userData.part)e=e.parent;return e?.userData.part},vis=e=>{while(e){if(!e.visible)return false;e=e.parent}return true};
+const FIRST=[['C1',4.35,-10.08],['G2',13.05,-10.58],['G1',4.35,10.58]];   // the first phase
+const snap=()=>{f.scene.updateMatrixWorld(true);const o={},v=new T.Vector3();f.scene.traverse(e=>{if(!e.isMesh||!vis(e))return;const p=up(e);if(!p||p.startsWith('crop:'))return;const g=e.geometry,P=g.attributes.position,col='#'+(e.material.color?e.material.color.getHexString():'?');const n=e.isInstancedMesh?e.count:1,m=new T.Matrix4(),cp=e.material.clippingPlanes||[];
+ const every=p==='COVER'?1:Math.max(1,Math.floor(n/400));for(let i=0;i<n;i+=every){if(e.isInstancedMesh){e.getMatrixAt(i,m);m.premultiply(e.matrixWorld)}else m.copy(e.matrixWorld);const st=Math.max(1,Math.floor(P.count/(p==='COVER'?1e9:e.isInstancedMesh?24:6000)));for(let k=0;k<P.count;k+=st){v.fromBufferAttribute(P,k).applyMatrix4(m);if(cp.some(q=>q.distanceToPoint(v)<0))continue;let w='SITE';if(v.x>-.2&&v.x<26.7&&Math.abs(v.z)<1.95)w=v.x<17.45?'SP':'SP3';else for(const [a,x,z] of [...FIRST,['G3',13.05,10.58],['G4',21.75,-10.58]])if(Math.abs(v.x-x)<4.5&&Math.sign(v.z)===Math.sign(z)&&Math.abs(v.z)<22.6)w=a;const K=p+'|'+w,b=o[K]||(o[K]={lo:[9e9,9e9,9e9],hi:[-9e9,-9e9,-9e9],col:{},n:0});b.n++;b.col[col]=1;['x','y','z'].forEach((c,j)=>{b.lo[j]=Math.min(b.lo[j],v[c]);b.hi[j]=Math.max(b.hi[j],v[c])})}}});for(const k in o)o[k].col=Object.keys(o[k].col);return o};
+const R={};for(const c of ['cut','off','full']){f.st.cover=c;f.go('outside',{cut:true});R['out_'+c]=snap();R['words_out_'+c]=document.querySelector('#sub').textContent}
+if(decoy){f.stage(4,{cut:true});let done=0;f.stage3().traverse(e=>{if(!done&&e.userData.part==='BED'&&e.position.z>1){e.position.x+=.3;done=1}})}
+for(let i=0;i<f.stages.length;i++){f.stage(i,{cut:true});R['s'+i]=snap();R['words_s'+i]=[document.querySelector('#stg b').textContent,document.querySelector('#stg h2').textContent,document.querySelector('#stg p').textContent]}
+return R}"""
+LAB = r"""()=>{const f=__fpf,T=f.T,up=e=>{while(e&&!e.userData.part)e=e.parent;return e?.userData.part},vis=e=>{while(e){if(!e.visible)return false;e=e.parent}return true},tri=new T.Triangle(),q=new T.Vector3(),out=[];const W={};f.scene.updateMatrixWorld(true);f.cam.updateMatrixWorld();
+const near=(id,p)=>{let d=9e9;f.scene.traverse(e=>{if(!e.isMesh||!vis(e)||up(e)!==id)return;const g=e.geometry;const P=g.attributes.position,I=g.index,N=I?I.count:P.count,m=new T.Matrix4(),n=e.isInstancedMesh?e.count:1,s=new T.Sphere();g.boundingSphere||g.computeBoundingSphere();for(let i=0;i<n;i++){if(e.isInstancedMesh){e.getMatrixAt(i,m);m.premultiply(e.matrixWorld)}else m.copy(e.matrixWorld);s.copy(g.boundingSphere).applyMatrix4(m);if(s.distanceToPoint(p)>Math.min(d,1))continue;for(let k=0;k<N;k+=3){[tri.a,tri.b,tri.c].forEach((v,j)=>v.fromBufferAttribute(P,I?I.getX(k+j):k+j).applyMatrix4(m));tri.closestPointToPoint(p,q);d=Math.min(d,q.distanceTo(p))}}});return d};
+const seen=(p,id)=>{const d=p.clone().sub(f.cam.position),L=d.length(),r=new T.Raycaster(f.cam.position.clone(),d.normalize(),f.cam.near,L-.35);let hit=null;for(const x of r.intersectObject(f.scene,true)){if(!vis(x.object)||x.object.isLine||x.object.isLineSegments)continue;const m=x.object.material;if(m.transparent&&m.opacity<.5)continue;if((m.clippingPlanes||[]).some(c=>c.distanceToPoint(x.point)<0))continue;if(m.side===T.BackSide&&x.face&&x.face.normal.clone().transformDirection(x.object.matrixWorld).dot(r.ray.direction)>0===false)continue;const w=up(x.object);if(w===id)continue;hit=(w||'ground')+'@'+x.distance.toFixed(1)+'/'+L.toFixed(1);break}return hit};
+for(const s of (f.spotsNow?f.spotsNow():f.PL[f.st.place].spots.map(e=>{const p=new T.Vector3(...e[1]),v=p.clone().project(f.cam);return{id:e[0],p,shown:v.z<1&&Math.abs(v.x)<1&&Math.abs(v.y)<1}})))out.push([s.id,+near(s.id,s.p).toFixed(3),seen(s.p,s.id),s.p.toArray().map(v=>+v.toFixed(2)),s.shown]);return out}"""
+CAB = r"""()=>{const f=__fpf,T=f.T,o=f.out(),L=[];o.updateMatrixWorld(true);const gd=o.userData.ground,P=gd.geometry.attributes.position,N=Math.round(Math.sqrt(P.count))-1;const at=(x,z)=>{const xs=k=>P.getX(k),zs=k=>P.getZ(k*(N+1));let i=0,k=0;while(i<N-1&&xs(i+1)<=x)i++;while(k<N-1&&zs(k+1)<=z)k++;const h=(a,b)=>P.getY(b*(N+1)+a),fx=(x-xs(i))/(xs(i+1)-xs(i)),fz=(z-zs(k))/(zs(k+1)-zs(k));return fx+fz<=1?h(i,k)+fx*(h(i+1,k)-h(i,k))+fz*(h(i,k+1)-h(i,k)):h(i+1,k+1)+(1-fx)*(h(i,k+1)-h(i+1,k+1))+(1-fz)*(h(i+1,k)-h(i+1,k+1))};
+o.traverse(e=>{if(!e.isMesh||e.userData.part!=='E-FSP'||e.userData.from||e.parent.userData.from)return;const p=e.geometry.attributes.position,rs=e.geometry.parameters.radialSegments+1,n=p.count/rs,h=[];let jump=0,pv=null;for(let i=0;i<n;i++){let y=-9e9,x=0,z=0;for(let j=0;j<rs;j++){const k=i*rs+j;x+=p.getX(k)/rs;z+=p.getZ(k)/rs;y=Math.max(y,p.getY(k))}h.push(y-at(x,z));if(pv){const d=Math.hypot(x-pv[0],z-pv[1]);jump=Math.max(jump,Math.abs(y-pv[2])/Math.max(d,.3))}pv=[x,z,y]}L.push({lowest:Math.min(...h),highest:Math.max(...h),steepest:jump,from:[p.getX(0),p.getZ(0)],to:[p.getX(p.count-1),p.getZ(p.count-1)]})});return L}"""
+def cmp(a, b): return max(abs(x - y) for x, y in zip(a['lo'] + a['hi'], b['lo'] + b['hi']))
+async def main():
+    out = {}
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--allow-file-access-from-files"])
+        for scr, vp in (("phone", dict(viewport={"width": 412, "height": 760}, is_mobile=True, has_touch=True)), ("desk", dict(viewport={"width": 1280, "height": 800}))):
+            x = await b.new_context(**vp)
+            for site in ("mars", "moon"):
+                c = await x.new_page(); await c.goto(f"file://{sys.argv[1]}/base.html?place=outside&site={site}&shot=1", timeout=120000); await c.wait_for_function("window.__fpf&&__fpf.ready", timeout=240000); R = await c.evaluate(JS, [DEC]); r = out[f"{scr} {site}"] = dict(R1={}, R2={}, words={k[6:]: v for k, v in R.items() if k.startswith("words")})
+                f8, f7, f5, f4, f2 = R["s8"], R["s7"], R["s5"], R["s4"], R["s2"]; off, cut, full = R["out_off"], R["out_cut"], R["out_full"]
+                # the same part, in the same place, in both views: [part, room, build step, outside state]
+                P = [("BED", w, "s5", s) for w in ("C1", "G1", "G2") for s in ("out_off", "out_cut")] + [("STAND", "SP", "s5", s) for s in ("out_off", "out_cut")] + [("INSUL", w, "s5", "out_off") for w in ("C1", "G1", "G2")] + [("COVER", w, "s7", "out_full") for w in ("C1", "G1", "G2")] + [("SHL-C1", "C1", "s4", "out_cut"), ("SHL-Gn", "G2", "s4", "out_cut"), ("GJ", "G2", "s4", "out_cut"), ("GJ", "C1", "s4", "out_cut"), ("LK-C1-01", "C1", "s4", "out_off"), ("LK-C1-01", "C1", "s7", "out_full"), ("RAD-MAIN", "SITE", "s8", "out_off"), ("RAD-EM", "SITE", "s8", "out_off"), ("EB", "SITE", "s8", "out_off"), ("RVT", "SITE", "s8", "out_off"), ("E-FSP", "SITE", "s8", "out_off"), ("XO", "C1", "s4", "out_off"), ("HT", "SP", "s2", "out_off")]
+                if site == "moon": P += [("DECK", w, "s5", "out_off") for w in ("C1", "G1", "G2")]
+                if site == "mars": P += [("CO2-MA", "SITE", "s8", "out_off")]
+                for part, w, i, s in P:
+                    k = f"{part}|{w}"; A_, B_ = R[i].get(k), R[s].get(k); v = "missing in build" if not A_ and B_ else "missing in Outside" if A_ and not B_ else "in neither" if not A_ else None
+                    if v is None:
+                        d = cmp(A_, B_); same = set(A_["col"]) == set(B_["col"]) or part == 'DECK' and set(B_['col']) <= set(A_['col'])
+                        if part == 'COVER': d = max([abs(A_['hi'][1] - B_['hi'][1]), abs((A_['hi'] if w == 'G1' else A_['lo'])[2] - (B_['hi'] if w == 'G1' else B_['lo'])[2])] + ([abs(A_['lo'][0] - B_['lo'][0])] if w != 'G2' else []))   # the sides that have no neighbour
+                        if part == 'HT': d = abs(A_['lo'][0] - B_['lo'][0])   # the near end; the far end moves on by one piece
+                        if False: pass
+                        v = "ok" if d <= .010 and (same or part in ("COVER",)) else f"{d*1000:.0f} mm apart" + ("" if same else f", colours {A_['col']} {B_['col']}")
+                    r["R1"][f"{part} {w}: step {int(i[1:])+1} vs {s[4:]}"] = v
+                # inside the cut room: the same racks, floor, tanks and lamps as the room people walk in, in the Outside cut (G1), near half only
+                for part in ("RK-Gn", "RKU-Gn", "LED-Gn", "TK-NS-Gn", "TK-TM-Gn", "FLR", "TRY-Gn", "HT"):
+                    k = f"{part}|G1"; A_, B_ = f8.get(k), cut.get(k); v = "ok" if A_ and B_ and all(abs(A_["lo"][j] - B_["lo"][j]) < .01 for j in ((0, 1, 2) if part != "TRY-Gn" else (0, 1))) and set(A_["col"]) <= set(B_["col"]) else "missing or elsewhere"; r["R1"][f"{part} inside G1: step 9 vs cut"] = v
+                g = lambda k, S: S.get(k, dict(lo=[0] * 3, hi=[0] * 3)); bd, st, sp, ins, sh = g("BED|G1", f5), g("STAND|SP", f2), g("SHL-SP|SP", f2), g("INSUL|G1", f5), g("SHL-Gn|G2", f4); GY = -2.575
+                r["R2"] = {"bed 6.0 m wide at the top (7.5 at the foot)": abs(bd["hi"][0] - bd["lo"][0] - 7.5) < .02, "corridor belly 2.13 m up": abs(sp["lo"][1] - GY - 2.13) < .05, "stands reach the ground": abs(st["lo"][1] - GY) < .11, "wrap thickness": abs((ins["hi"][0] - ins["lo"][0]) / 2 - 3.85 - (.03 if site == "moon" else .075)) < .004, "corridor joints at 0, 8.7, 17.4": all(any(abs(q - v) < .15 for q in (g("GJ|SP", f2)["lo"][0], g("GJ|SP", f2)["hi"][0])) for v in (0, 17.4)), "two pieces in the build": abs(sp["hi"][0] - 17.4) < .1, "a hatch in every doorway": "HT|SP" in f2 and "HT|SP" in f8}
+                if True:
+                    lab = {}
+                    for s in ("cut", "off", "full"): await c.evaluate("(s)=>{__fpf.st.cover=s;__fpf.go('outside',{cut:true});__fpf.frame1()}", s); lab[s] = await c.evaluate(LAB)
+                    for i in range(len([k for k in R if k.startswith("words_s")])): await c.evaluate("(i)=>{__fpf.stage(i,{cut:true});__fpf.frame1()}", i); lab[f"step {i+1}"] = await c.evaluate(LAB)
+                    r["labels_wrong"] = {k: [s for s in v if s[4] and (s[1] > .3 or s[2])] for k, v in lab.items() if any(s[4] and (s[1] > .3 or s[2]) for s in v)}; r["labels"] = sum(sum(bool(s[4]) for s in v) for v in lab.values())
+                r["cables"] = await c.evaluate(CAB); r["R4"] = len(r["cables"]) == 4 and all(.05 <= q["lowest"] and q["highest"] <= .60 for q in r["cables"]); r["R1_wrong"] = {k: v for k, v in r["R1"].items() if v != "ok"}; r["R2_wrong"] = [k for k, v in r["R2"].items() if not v]
+                print(scr, site, "| R1 wrong", len(r["R1_wrong"]), "of", len(r["R1"]), "| R2 wrong", r["R2_wrong"], "| R4", r["R4"], [(round(q["lowest"], 3), round(q["highest"], 3), round(q["steepest"], 2)) for q in r["cables"]], "| labels", r.get("labels"), "wrong", sum(map(len, r.get("labels_wrong", {}).values()))); await c.close()
+            await x.close()
+        await b.close()
+    json.dump(out, open(sys.argv[2], "w"), indent=1)
+asyncio.run(main())

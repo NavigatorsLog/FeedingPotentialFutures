@@ -1,0 +1,2 @@
+# E-527 amendment A1 (2026-12-29 22:30 PT)
+The control failed with the first formula. Manning's sum, with speed going as the square root of gravity, gave 0.0271 L/s for D-301's 1 in tube on the Moon against 0.024 on record, 13% too much. It leaves out that a slow, thin stream is held back more by its own thickness. Replaced by one law for all gravities (Colebrook-White): 0.0242, 0.0392 and 0.0687 L/s against 0.024, 0.039 and 0.069. Nothing else had been judged yet. Drains are then sized ten times rougher than new tube (0.15 mm) for slime and roots [CL].
