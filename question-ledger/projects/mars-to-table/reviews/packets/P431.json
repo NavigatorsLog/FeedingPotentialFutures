@@ -1,0 +1,1129 @@
+{
+ "packet": "P431",
+ "release": "2026-12-30-RevGF-E-532",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-0254",
+   "question": "Are data sources and collection methods identified?",
+   "context": [
+    "SECTION 12 — DATA, EXPERIMENTS & RESEARCH INTEGRITY"
+   ],
+   "answer": "Yes",
+   "basis": "Data sources are named in frozen inputs and the Sources table. This was shown in a recorded test.",
+   "evidence": [
+    "site/assets/data/catalog.json"
+   ],
+   "facts": [],
+   "maturity": "E4",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "site/assets/data/catalog.json": "File site/assets/data/catalog.json (first lines): { \"Experiments\": { \"cols\": [ \"ID\", \"Question\", \"Frozen instrument (hashes)\", \"Decision rules (preregistered)\", \"Result\", \"Verdict\", \"Sensitivities and limits\", \"Maturity\", \"Date\" ], \"rows\": [ [ \"E-001\", \"Baseline sizing of the non-Earth calorie half: crops only vs crops plus capped SCP\", \"inputs 27278160cb680871...; prereg 63dd4246a3549316...; script 32ff06b7d10c65f1...\", \"R1 lighting > 100 kWe means power-dominated; R2 SCP included if >=10% lower energy at nominal and lower across range; R3 SCP intake vs EFSA-assessed intake\", \"Arm A 451 m2, 109 kW avg lighting. Arm B 334 m2, 82 kW (-25%). SCP supplies 13% of total calories at the nuc"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-279": "OI-279 TIMELINE SOURCES (R-05 F36): re-check any spaceflight timeline on the site against dated primary sources; label flown vs planned Claude Open (R-05, 2026-12-01)",
+    "OI-314": "OI-314 DRAWING BUILD INPUTS (AQ-0003, after blind review P102): the drawing build writes its own inputs next to each revision (options such as M2T_INK, the label-nudge file, the value registry, script and data hashes, software versions), so any revision can be rebuilt exactly; Rev DZ's nudge file wa",
+    "OI-283": "OI-283 SOURCE QUALITY (question ledger): test every source link; mark each source primary or secondary; flag outdated sources and set a review date Claude Open (question ledger, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P431-001"
+  },
+  {
+   "qid": "Q-3056",
+   "question": "Are fatigue, buckling, imperfections, welds and penetrations addressed?",
+   "context": [
+    "9. A configuration identifier.",
+    "10. A record of acceptance or rejection.",
+    "G1 — Pressure integrity"
+   ],
+   "answer": "No",
+   "basis": "~~Buckling is checked for the Earth chamber (E-094); fatigue, imperfections, welds and penetrations are not.~~ Buckling is checked by hand methods for the Earth chamber (E-094) and for a flight shell under its soil with no air inside (E-499), where half the strength is taken off for dents and welds are taken at 0.6 of the metal's strength. Fatigue, the welds themselves, ~~and penetrations (hatches, crossovers) are not checked.~~ and the hatch openings are not checked. The escape tunnels and the shell beside them now have a hand check at twice the pressure: 307 and 228 of 323 MPa (E-531). [Re-answered for release 2026-12-29-RevFY-E-501: E-499 adds the flight shell; the No stands on OI-289; chosen by Claude [CL].] [Re-answered for release 2026-12-30-RevGF-E-532: E-531 checked the escape tunnels; the No stands; chosen by Claude [CL].] [Re-recorded for release 2026-12-30-RevGF-E-532: E-531's row gained a rule on the width of the way to each door, which changes nothing here; the No stands; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "E-094",
+    "E-499",
+    "E-531"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-289",
+   "evidence_text": {
+    "E-094": "Experiments row: E-094 | DR-33: Earth plan basis and design deltas (Fresno hybrid ground twin; northern community version) | inputs_frozen.json 375a067a...; E094_preregistration.md d276bcaa...; e094_run.py 66b83061... | R1 true room as vacuum chamber, ring-stiffened 8.4 m cylinder, frames 1.0 m [CL], buckling factor 3 [CL], FLAG steel over 25 mm at full vacuum; R2 heat and evaporative water, FLAG over 5 t/day; R3 energy and PV; R4 metabolic simulator flows; R5 calories per room vs 1,000-person town, FLAG under 1%. Control: same pressure as internal load on Mars and Moon | R1 load 43.6 kPa operating, 100.1 full vacuum; steel 7.8 / 10.8 mm, aluminium 11.8 / 16.2 mm (rings extra); control 2.4 m [...]",
+    "E-499": "Experiments row: E-499 | Can a closed room, with its domed ends counted, carry its soil with no air inside? | prereg_E499.md; amendment A1; run_E499.py; FROZEN_E499.txt | Twice the load: stress at most 323 MPa and gives way at 4 times the soil pressure or more. Real load: moves at most 19 mm. How far one side may be ahead. Controls: ring limit, Windenburg and Trilling, decoy | Strength passes everywhere (at most 186 MPa). On a bed 3 m wide a room on Mars moves up to 34.8 mm; on a bed 6 m wide 14.9 mm, on the Moon 6.5 mm. On a 3 m bed a bare room can roll once one side is more than 0.3 m ahead | PASS with beds 6 m wide on both worlds. With one domed end giving nothing it still does not break, [...]",
+    "E-531": "Experiments row: E-531 | Do the shell ribs run through the escape doors, and where can the doors go? (Christopher, 2026-12-30: \"I see a problem\") | prereg_E531.md; amendments A1, A2, A3; inputs_E531.json; run_E531.py; results_E531.json; rib_check.py; rib_new.json; rib_old.json; door_clear.py; way_check.py; way_new.json; way_old.json; walkthrough_src; FROZEN_E531.txt | The opening and its tunnel clear every rib flange by 10 mm at both ends (Y1); no more than 20 trays lost, lanes and escape time kept (Y2, Y3); tunnel and shell hold twice the pressure (Y4); in the 3D model no rib stands in an opening (Y5) and the page looks right (Y6); no pipe in the way and no tray without water (Y7); at least [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-289 | STRUCTURES AND MATERIALS BEYOND CONCEPT (question ledger): load cases (static, dynamic, impact, vibration, fatigue), buckling, joints and welds, safety factors, stress concentrations, corrosion and compatibility, material properties over the temperature and oxygen range, inspection and replacement; with the human packet (OI-273) | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-626": "OI-626 THE STRIP AT THE HATCH END OF A GROWTH ROOM IS 0.72 TO 0.75 M WIDE (E-531 A3, rule Y8): it is where a person crosses from the middle lane to a side lane to reach the escape door. The lanes are 1.0 m and the escape door 0.76 m. Decide a least width for a person in a breathing set, then move th",
+    "OI-273": "OI-273 HUMAN PACKET: CODE AND QUALIFICATION PATHS (R-05 F26, F27): pressure vessels and Earth chamber (code, jurisdiction, materials, welds, fatigue, buckling, supports, inspection, proof test and stored energy, authority); 160 V dc electrical qualification; process-safety review of residue loop, me",
+    "OI-625": "OI-625 WOULD MARS DO BETTER WITH NO ROBOT (E-532): by crew time and weight, harvesting by hand in each room beats one shared robot if a tray takes under about half an hour. Time real hand harvests of each crop (TP-30, TP-31), then ask Christopher whether DR-53 and DR-56 stand. Hand harvest also keep"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P431-002"
+  },
+  {
+   "qid": "Q-0473",
+   "question": "Are material substitutions assessed for performance and safety impacts?",
+   "context": [
+    "SECTION 7 — MATERIALS, STRUCTURES AND MECHANICAL DESIGN"
+   ],
+   "answer": "No",
+   "basis": "~~No material substitution has been assessed yet.~~ No: material swaps have been assessed for mass and sizing (aluminium feeders and switchboards in place of copper and steel, E-150, E-158), ~~but not for safety, and no process~~ and E-529 checked its own swaps for fire, roots and oxygen, but no process controls material substitutions (OI-360). [Re-answered for release 2026-12-10-RevET-E-366 after blind review P278 (both reviewers: the basis overstated, and OI-360, not OI-289, names material-substitution control); agreed; chosen by Claude [CL].] [Re-answered for release 2026-12-30-RevGF-E-532: E-529 looked at safety for the swaps it made; the No stands; chosen by Claude [CL].] [Re-recorded for release 2026-12-30-RevGF-E-532: E-529's row now names the right flame test (TP-01), which changes nothing here; the No stands; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "E-150",
+    "E-158",
+    "OI-360",
+    "E-529"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-360",
+   "evidence_text": {
+    "E-150": "Experiments row: E-150 | Feeder cables, breakers and main bus at 160 V dc in the 56.5 kPa cabin: what sizes, mass and voltage drop? (OI-98, part) | prereg, inputs, script and load sources hashed in FROZEN_HASHES_E150.txt (frozen before running) | S1 current at 152 V; S2 next NEC 240.6 breaker at 125% with thin-air factor 0.886; S3 copper conductor (NEC Table 310.16 x 0.85) at least the breaker; S4 voltage drop at most 2%; S5 report copper mass. Controls: C1 reproduce D-200 currents (358 A, 702 A); C2 decoy single 4/0 on G4 normal must fail S3 | Run 1 failed C1 (571 A; wrong load split, disclosed); run 2: all 13 feeders sized, worst voltage drop 0.65%, copper 2,053.6 kg; main bus 2,217 A, 4,0 [...]",
+    "E-158": "Experiments row: E-158 | Switchboards from a component build (catalog breakers, aluminium bus, thin aluminium enclosure) instead of the industrial stand-in (HOLD 135, part) | prereg, inputs and script hashed in FROZEN_HASHES_E158.txt (rough estimate before freezing, disclosed) | R1 carry build x 1.3 [CL]; R2 below 6,389 kg stand-in; R3 flag if under a quarter of the ISS MBSU per-kW look; R4 enclosure share flag above 60%; R5 new totals. Control C1: steel and copper build of MDP-01 within a factor 2 of the GE cabinet | Build 2,409 kg; carried 3,132 kg (was 6,389); ISS look 5,111 kg (no flag); enclosure share 36%; totals Moon 197.7 t, Mars 205.3 t (-3.26 t); C1 ratio 0.85 | All rules pass; con [...]",
+    "OI-360": "OpenItems row: OI-360 | TOLERANCES AND MATERIAL CONTROL (E-311): Run a manufacturing and transport tolerance stack for the 0.15 m clearance and other tight fits, include material variability in the analyses, and set a process that controls material substitutions. | Claude | Open (2026-12-06), from the E-311 pointer sweep",
+    "E-529": "Experiments row: E-529 | What is every pipe, duct, wire, tank, frame, cover and seal made of, and does the base still hold and weigh what we said? (Christopher, 2026-12-30) | prereg_E529.md; amendments A1, A2, A3, correction A4; inputs_E529.json; items.py; run_E529.py; results_E529.json; new/ (pipe checks on the new sizes); TP-35_amendment_1.md; drawing_system_RevGF; FROZEN_E529.txt | Every kind of part must end with a material, a grade or limits for its maker, a standard, a wall and joints (R1). No plastic in the cabin that keeps burning at 37% oxygen, no copper, zinc or nickel in plant food, no silver-stripping metal on drinking water, nothing titanium in pure oxygen (R2). Every pipe holds [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-360 | TOLERANCES AND MATERIAL CONTROL (E-311): Run a manufacturing and transport tolerance stack for the 0.15 m clearance and other tight fits, include material variability in the analyses, and set a process that controls material substitutions. | Claude | Open (2026-12-06), from the E-311 pointer sweep",
+   "closest_open_items": {
+    "OI-624": "OI-624 MATERIALS NOT YET PROVEN (E-529, HOLD 193): titanium, PTFE and 316L in our own plant food (TP-35 amendment 1, arm N); a flame test at 37% oxygen for the robot cable jacket and for door seals of silicone rubber; and 22 kinds of part a maker must supply to our limits (D-805, D-806). A materials",
+    "OI-611": "OI-611 OUTSIDE MATERIALS AND THEIR EXPOSURE (question ledger, Q-0472): list every material left outside or in vacuum (soil-bag cloth, aerogel and its cover, foil blanket, deck posts, seals, cables, coatings) with what ultraviolet light, vacuum, radiation, atomic wear and dust do to it over the stay,",
+    "OI-426": "OI-426 SAFETY MARGIN JUSTIFICATION (E-314 stage 4): for each safety margin (trip points, reserves, relief settings, structural factors), the basis it is set against and why that margin is enough; some are justified (the 35.0% O2 trip against the 36% material basis, D-612, DR-75) and others are not ("
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P431-003"
+  },
+  {
+   "qid": "Q-0056",
+   "question": "Is the revision date displayed consistently?",
+   "context": [
+    "SECTION 3 — CONFIGURATION MANAGEMENT & REVISION CONTROL"
+   ],
+   "answer": "Yes",
+   "basis": "~~The revision date (2026-12-01) is in release.json and the drawing title blocks.~~ ~~Yes within the drawing set and release record: release.json names the release 2026-12-10-RevFA-E-376 and drawing revision FA, and every sheet of the set carries Rev FA dated 2026-12-10 in its title block.~~ Yes within the drawing set and release record: release.json names the current release and its drawing revision, and every sheet of the set carries that revision letter and one date in its title block ~~(at this release, Rev FC dated 2026-12-11).~~ (release.json gives the current letter and date). Two things a reader may take as different dates: D-450, the marked review decoy that is not part of the set, keeps its own 2026-11-24 date by design; and release.json's build time is given in UTC (built_utc), which can fall on the next calendar day. [Re-answered for release 2026-12-10-RevFA-E-376 (E-377): after blind review P288 (both reviewers: the date 2026-12-01 in the basis was stale); checked against the Rev FA sheet records and release.json; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevFB-E-378: D-001's revision table now lists Rev FB; every sheet of the set now carries Rev FB dated 2026-12-10; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-answered for release 2026-12-11-RevFC-E-384: the struck sentence named Rev FA, stale since Rev FB; reworded so it does not depend on one revision letter; checked against the Rev FC sheet records; chosen by Claude [CL].] [Re-answered for release 2026-12-11-RevFD-E-385: the struck clause named Rev FC, stale at Rev FD; the answer now names no revision letter; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFE-E-388: D-001's revision table now lists Rev FE; the answer names no revision letter; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFF-E-391: D-001's revision table now lists Rev FF; the answer names no revision letter; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFG-E-393: D-001's revision table now lists Rev FG; the answer names no revision letter; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFH-E-394: D-001's revision table now lists Rev FH; the answer names no revision letter; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFI-E-395: D-001's revision table now lists Rev FI; the answer names no revision letter; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-13-RevFJ-E-400: D-001's revision table now lists Rev FJ; the answer names no revision letter; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-13-RevFK-E-402: D-001's revision table now lists Rev FK; the answer names no revision letter; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-15-RevFL-E-406: Rev FL added a night boost note and HOLD 168 to D-310 and a night entry check and portable O2 monitor note to D-612 (DR-138, E-406), and updated the register and history sheets; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-16-RevFM-E-408: D-001's revision table now lists Rev FM and every sheet of the set now carries Rev FM dated 2026-12-16; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-17-RevFN-E-416: D-001's revision table now lists Rev FN and every sheet of the set now carries Rev FN dated 2026-12-17; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-17-RevFO-E-418: D-001's revision table now lists Rev FO and every sheet of the set now carries Rev FO dated 2026-12-17; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-18-RevFP-E-420: D-001's revision table now lists Rev FP and every sheet of the set now carries Rev FP dated 2026-12-18; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-18-RevFQ-E-424: D-001's revision table now lists Rev FQ and every sheet of the set now carries Rev FQ dated 2026-12-18; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-18-RevFR-E-427: D-001's revision table now lists Rev FR and every sheet of the set now carries Rev FR dated 2026-12-18; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFS-E-476: Rev FS changed only the revision rows, dates and check name on D-001 (E-476); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFT-E-483: D-001 lists 54 sheets with the new D-404 and the new revision row (Rev FT). This answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFU-E-484: D-001 lists 55 sheets with the new D-801 and the new revision row (Rev FU). This answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFV-E-485: D-001 has a new revision row (Rev FV). This answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFV-E-485: both blind reviewers of P359 found that the sheets were dated 2026-12-29 while the release was named 2026-12-28. They were right. All 55 sheets and the E-485 records are now dated 2026-12-28, so the Yes holds again; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFV-E-485: both blind reviewers of P361 found the page footers still said 2026-12-29. They were right again. The footers now say 2026-12-28, the same as the sheets and the release, and the release check (tools/release_kit.py) now fails if the sheets carry more than one date, are dated after the release, or a footer differs from them; it caught a planted wrong footer. The Yes holds; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFW-E-488: D-001 has a new revision row (Rev FW), one more sentence on units and two shorter abbreviations. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFX-E-490: D-001 has a new revision row (Rev FX) and nothing else. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFY-E-501: D-001's index lists the new sheet D-802 (soil cover, deck and beds) and its revision table has a row for Rev FY; nothing else changed. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFZ-E-505: D-001's index lists the new sheet D-803 (floor structure and air ducts) and its revision table has a row for Rev FZ; nothing else changed. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevGA-E-508: D-001's revision table has a row for Rev GA; its sheet index and the rest are unchanged. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevGB-E-516: every sheet of Rev GB carries that letter and the date 2026-12-29. The release tool now also writes the revision and sheet count into the site's data file from the installed package, after an outside AI review found it still said Rev FR (E-516); the date check is unchanged. The Yes stands; checked against the record; chosen by Claude [CL].] [Re-recorded the same day after a blind reader's finding on P401: the release tool's count check now uses the one list that gives a reason for each accepted count; it also checks the revision on every sheet record; its date check is unchanged, and so is the answer; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevGC-E-518: every sheet of Rev GC carries that letter and the date 2026-12-29. The release tool now also compares typed room numbers with their tables has each main page's footer name the release, and stops if an experiment states no limits; its date check is unchanged. The Yes stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevGD-E-522: every sheet of Rev GD carries that letter and the date 2026-12-29. The release tool now also compares the hash of the drawing package with the one in release.json; its date check is unchanged. The Yes stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevGD-E-522: the row for Rev GD in D-001's revision table now also names the hooked top rows and the crop table (E-523); nothing else on the sheet changed, and the Yes stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-30-RevGE-E-528: D-001's revision table now lists Rev GE, and all 59 sheets carry Rev GE and the date 2026-12-30; the Yes stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-30-RevGF-E-532: D-001's revision table now lists Rev GF, and all 61 sheets carry Rev GF and the date 2026-12-30; the Yes stands; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "site/release.json",
+    "site/drawings.html",
+    "D-001",
+    "tools/release_kit.py",
+    "E-516"
+   ],
+   "facts": [
+    "FACT-05"
+   ],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "site/release.json": "File site/release.json (first lines): { \"project\": \"Feeding Potential Futures (Mars to Table), Navigator's Log R&D\", \"release\": \"2026-12-30-RevGF-E-532\", \"built_utc\": \"2026-12-30T16:45:45Z\", \"drawing_revision\": \"GF\", \"drawing_sheets\": 61, \"package_pdf\": \"Mars_to_Table_Drawing_Package_Inc2_RevGF.pdf\", \"package_sha256\": \"05591aae97d8d99a89302f3fce06f550662d3c000f3895e7fcf3445a925a22c1\", \"catalog_sha256\": \"b873a87ab0ff9603b108f035df135276f382bbdc7e6dcc513c9f104f93a2f35c\", \"latest_experiment\": \"E-532\", \"experiment_records\": 532, \"experiment_counting_rule\": \"one per catalog row, E-001 to E-532; numbers skipped: none; corrected and withdrawn results stay in the count\", \"holds\": { \"numbered\": 193,  [...]",
+    "site/drawings.html": "File site/drawings.html (first lines): <!DOCTYPE html> <html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"> <meta name=\"robots\" content=\"index,follow\"> <title>Drawings · Feeding Potential Futures</title> <meta name=\"description\" content=\"All 61 engineering drawings of the Feeding Potential Futures food system, each explained in plain language.\"> <meta name=\"theme-color\" content=\"#05070c\"> <link rel=\"icon\" href=\"data:image/svg+xml,<svg viewBox='0 0 32 32' aria-hidden='true'><polygon points='16,2 28,9 28,23 16,30 4,23 4,9' fill='none' stroke='%23c9d1da' stroke-width='1.6'/><path d='M16,2 V30 M4,9 L28,23 M28,9 L4,23' stroke='%23c9d1da'  [...]",
+    "D-001": "Sheet D-001 Drawing index, general notes and abbreviations: Drawing index, general notes and abbreviations / GF / Concept / Symbols, line types and tag formats / GF / Concept / Hold and open item register / GF / Concept / Revision history (complete) / GF / Concept / Hold register continued and open items / GF / Concept / Revision history (continued) / GF / Concept / System block diagram and interfaces / GF / Concept / Electrical one-line diagram and load schedule / GF / Concept / Essential buses ESB-01 and ESB-02 one-line / GF / Concept / Moon power one-line (fission, lunar south pole) / GF / Concept / Earth twin power one-line (Fresno area) / GF / Concept / Mars power one-line (fission, nor [...]",
+    "tools/release_kit.py": "File tools/release_kit.py (first lines): \"\"\"Release kit (rebuilt 2026-12-28 after the workspace reset; replaces the lost local site builder for routine releases). The full site builder (fpf.py and its local data folder) was lost with the workspace, so a routine release now edits the data files in site/assets/data directly and runs this kit, which updates every place a release touches: release.json (release name, build time, catalog hash, latest experiment, counting rules, document list), baseline.json counts, the counts on answers.html, index.html and glossary.html, the build line on audit.html, and the file sizes on sitemap.html. Then it checks (the gate): every page and release.json agree  [...]",
+    "E-516": "Experiments row: E-516 | Do the site's 20 headline claims, its counts and its older pages match the current drawings? (R-12) | prereg_E516.md; tools/check_claims.py; tools/claims_vs_drawings.json; before.json; FROZEN_E516.txt | Each drawn claim must find its own words on its sheet and list no settled hold; counts come from the installed package; runs at every release. Decoys: wrong number, settled hold, wrong count | 14 of 20 claims stand or are not drawn. Six corrected: crop water 2,340 to 2,512 kg a day; walk out with a fire 11.7 and 23.7 min; cooling water saved 9.5 to 10.5 t a day; generator sized at 100 kW; 9 kg of CO2 on no sheet; 7.7 m is the metal shell. Data file said Rev FR, 53 she [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-442": "OI-442 UNITS, CONDITIONS AND CONTEXT SWEEP (E-341): check every number and table on the published pages for its unit, the operating condition or boundary it holds for, and the crop plan or revision it belongs to. The power totals now have these (E-340); no sweep has checked the rest Claude Open (202",
+    "OI-254": "OI-254 DRAWINGS (Rev DU): the D-004 revision history is nearly full. Rows were tightened to 0.125 in at 6 pt to fit Rev DU (capacity about 129 rows, 122 used). Before it overflows, add a second revision-history sheet (index and checker sheet count updated) rather than shrinking the text again Claude",
+    "OI-303": "OI-303 HAZARD REGISTER COMPLETION (question ledger review, 2026-12-01): assess the 122 Critical groups not assessed at Rev Z; add likelihood scoring to hazards; a startup and shutdown hazard sweep; a systematic search of each optimization for new failure modes Claude Open (question ledger review, 20"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P431-004"
+  },
+  {
+   "qid": "Q-2192",
+   "question": "Are alternative disposal or storage pathways available?",
+   "context": [
+    "3. Storage and environmental controls become more demanding.",
+    "4. A secondary equipment failure increases maintenance workload.",
+    "5. Resource-recovery assumptions no longer hold."
+   ],
+   "answer": "No",
+   "basis": "Alternative residue paths are defined (digester-outage path dries and burns residue in TOX-C1, E-203, DR-81; storing against oxidizing compared, E-021); other waste streams have none.",
+   "evidence": [
+    "E-203",
+    "DR-81",
+    "E-021"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-160",
+   "evidence_text": {
+    "E-203": "Experiments row: E-203 | Residue handling while the digester BR-C1 is down 30 days (G212, E-199 F3) | prereg, inputs, script hashed in FROZEN_HASHES_E203.txt | R1 nothing wet held over 7 d; R2 30-day store at most 1.0 m3 (commons full, DR-56) [CL]; R3 TOX-C1 heat at most 1.2 x 1.21 kW; reported: dryer duty, water to habitat, N and K kept, new equipment; choice: fewest new items then most N; to Christopher if a habitat interface is added or enlarged. Options S1 wet bins (decoy), S2 chilled, S3 press and store dry cake, S4 press and burn cake, S5 dry whole (store or burn); control reproduces E-194 drying | Wet storage 5.2 m3, rots: S1 (decoy) and S2 fail. Pass: S5c dry and burn all (dryer 61 k [...]",
+    "DR-81": "Decision: AI safety gate not passed; human review required (DR-25). Basis: E-203. Decided by Christopher Blake Head on 2026-11-29 (chose the recommended option: dry and burn it all). Options drafted by Claude [CL]. Plain-language summary: if the digester BR-C1 is down, each day's fresh crop residue (about 69 kg) is dried in the TOX-C1 dryer (rated about 61 kg/d of water, about 1.7 kW, outage only) and burned at 850 degC through CAT-C1 and the sorbent, so nothing sits wet and rots (G212). Carbon returns to the crops as CO2 and potassium in the ash; nitrogen (about 0.1 kg/d) is made up from dosing stock C. IR-12: the habitat takes up to about 61 kg/d more water vapour for up to 30 days. HOLD 1 [...]",
+    "E-021": "Experiments row: E-021 | Hardware and ESM for inedible-biomass strategies (A store, B oxidize all, C carbon-balanced) under BVAD and KSC rates, with OGA top-up, Moon CO2 import and crop-failure O2 backup; S and U | inputs da6d27c845cd715e...; prereg e6eccddbc6e6afed...; script 9498d35bab1ca9af... | R1 ESM by strategy; R2 same winner everywhere = robust; R3 cheapest < 10% of food-system ESM = minor; R4 backup OGA | Loop ESM 0.27 to 10.2 t; cheapest 0.2 to 1.0% of food system. Backup 2 OGA, 1.04 to 1.07 t ESM, 6.2 kW peak. | R2 winners differ (B with shielded storage; A/C with unshielded). R3 minor. BVAD store-all on Moon worst (6.3 t CO2 import) | Bioreactor mass/power and residue density ASS [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-160 | Galley burn and cut guarding, hot-surface limits and protective equipment (E-071) | Claude | Open",
+   "closest_open_items": {
+    "OI-300": "OI-300 WASTE BEYOND CROP RESIDUE (question ledger review, 2026-12-01): storage, containment and alternate disposal for waste other than crop residue (packaging, spent media and filters, galley waste, failed equipment), and a disposal strategy for failed equipment Claude Open (question ledger review,",
+    "OI-458": "OI-458 WORKFORCE WALKTHROUGH (WW-N-0045, E-353; tagged for traceability under DR-109): the Earth twin test campaign needs who collects, dries and records harvest residue for TP-12. Raised by: Growth technician. A blind reviewer found the record silent on it. Claude Open (2026-12-09), from the workfo",
+    "OI-593": "OI-593 WATER IN CROP RESIDUE AT HARVEST (HOLD 181, E-487): 16 to 66 kg a day, because the record used 90% for everything (NASA BVAD Rev 2, Table 4-90) and 30% for wheat with 85% for the rest (E-186). Weigh residue of each crop fresh and oven-dry. It also sets the bins on D-302 (wheat 6.9 or 48.1 kg "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P431-005"
+  },
+  {
+   "qid": "Q-1040",
+   "question": "Have plausible alternative materials been compared?",
+   "context": [
+    "SECTION 6 — MATERIALS, COMPONENTS, AND PHYSICAL PROPERTIES"
+   ],
+   "answer": "No",
+   "basis": "Alternative materials were compared in places (Al-Li 2195 against 2219, DR-40; steel against aluminium, E-094; copper against aluminium cable, DR-57), not for all parts. [Fix changed from OI-289 to OI-351 after the E-311 pointer sweep (both blind reviewers: does not fit) (reviewers did not agree on the better item; chosen by Claude [CL]).] [Re-recorded for release 2026-12-30-RevGF-E-532: E-529 adds six metals compared on the same rules for 20 kinds of pipe; still not for all parts; the No stands; checked against the record; chosen by Claude [CL].] [Corrected for release 2026-12-30-RevGF-E-532 after blind review P428: no plastic was a candidate for the pipes; two were only planted as wrong choices; chosen by Claude [CL].]",
+   "evidence": [
+    "DR-40",
+    "E-094",
+    "DR-57",
+    "E-529"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-351",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Materials were compared in a few places (DR-40, E-094, DR-57), not for all parts, and no trade rule (OI-351) requires it."
+    },
+    "to_yes": "Each major part's material choice records at least three options scored by one method.",
+    "next_step": {
+     "action": "List the main parts with a material choice and mark which have a recorded comparison, starting from DR-40, E-094 and DR-57 [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-351",
+      "why": "trade study standard"
+     },
+     {
+      "id": "DR-40",
+      "why": "shell alloy"
+     },
+     {
+      "id": "DR-57",
+      "why": "feeder metal"
+     },
+     {
+      "id": "E-094",
+      "why": "steel against aluminium"
+     },
+     {
+      "id": "OI-289",
+      "why": "materials"
+     },
+     {
+      "id": "Q-1554",
+      "why": "same open item"
+     }
+    ],
+    "recheck_when": "OI-351's trade rule is written."
+   },
+   "evidence_text": {
+    "DR-40": "Decision: Date 2026-11-26. Decided by Christopher Blake Head (answer to HOLD 59: \"Al-Li 2195 (Recommended)\"). AI safety gate not passed; human review required. Planning sizes until licensed structural review (OI-203). Decision: - Shell is Al-Li 2195-T8 (Orion's crew module alloy, friction stir welded). - Wall 4.5 to 6.0 mm with outside stiffening. - T ring frames about 0.10 m deep every 1.0 m. - About 8.6 to 10.9 t of shell and rings per growth vessel (E-113). - [struck: HOLD 59: shell material (metallic or inflatable) and wall thickness, open.] Basis: E-112. The wall is set by: - flown-module practice (ISS walls are 3.3 to 5.3 times pressure-only thickness); - carrying 0.5 m of regolith if  [...]",
+    "E-094": "Experiments row: E-094 | DR-33: Earth plan basis and design deltas (Fresno hybrid ground twin; northern community version) | inputs_frozen.json 375a067a...; E094_preregistration.md d276bcaa...; e094_run.py 66b83061... | R1 true room as vacuum chamber, ring-stiffened 8.4 m cylinder, frames 1.0 m [CL], buckling factor 3 [CL], FLAG steel over 25 mm at full vacuum; R2 heat and evaporative water, FLAG over 5 t/day; R3 energy and PV; R4 metabolic simulator flows; R5 calories per room vs 1,000-person town, FLAG under 1%. Control: same pressure as internal load on Mars and Moon | R1 load 43.6 kPa operating, 100.1 full vacuum; steel 7.8 / 10.8 mm, aluminium 11.8 / 16.2 mm (rings extra); control 2.4 m [...]",
+    "DR-57": "Decision: AI safety gate not passed; human review required (DR-25). Basis: E-150, DR-14, E-136, E-062. Decided by Christopher Blake Head on 2026-11-27 (chose the recommended option). Options drafted by Claude [CL]. Plain-language summary: the cables from the main board to each module are aluminium and the system stays at 160 V dc. Aluminium feeders weigh about 716 kg against about 2,054 kg in copper, and 160 V keeps the switch range checked in E-136. Aluminium joints need care: compression lugs rated for aluminium, oxide-inhibiting compound, torque checks, nothing smaller than 4 AWG, and qualification for the thin oxygen-rich cabin is held (HOLD 126, OI-98). Not chosen: copper at 160 V (heav [...]",
+    "E-529": "Experiments row: E-529 | What is every pipe, duct, wire, tank, frame, cover and seal made of, and does the base still hold and weigh what we said? (Christopher, 2026-12-30) | prereg_E529.md; amendments A1, A2, A3, correction A4; inputs_E529.json; items.py; run_E529.py; results_E529.json; new/ (pipe checks on the new sizes); TP-35_amendment_1.md; drawing_system_RevGF; FROZEN_E529.txt | Every kind of part must end with a material, a grade or limits for its maker, a standard, a wall and joints (R1). No plastic in the cabin that keeps burning at 37% oxygen, no copper, zinc or nickel in plant food, no silver-stripping metal on drinking water, nothing titanium in pure oxygen (R2). Every pipe holds [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-351 | TRADE STUDY STANDARD (E-311): Set one rule for design trades: at least three credible options including the current baseline and incremental improvement of an existing system, all scored by the same method and criteria (including reliability and mission-suitability evidence), covering materials, processes and operating conditions, with an independent challenge of the result. | Claude | Open (2026-12-06), from the E-311 pointer sweep",
+   "closest_open_items": {
+    "OI-624": "OI-624 MATERIALS NOT YET PROVEN (E-529, HOLD 193): titanium, PTFE and 316L in our own plant food (TP-35 amendment 1, arm N); a flame test at 37% oxygen for the robot cable jacket and for door seals of silicone rubber; and 22 kinds of part a maker must supply to our limits (D-805, D-806). A materials",
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla",
+    "OI-516": "OI-516 NEAR-FIT DECOYS AND AN UNRECORDED SHARED FINDING (blind review P284, E-370): the planted item in P284 swapped Q-1319's fix OI-280 for OI-398, which both reviewers judged a reasonable fit (each noted OI-280 also fits), so both 'missed' it and the packet was not accepted. Decoy fix swaps should"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P431-006"
+  },
+  {
+   "qid": "Q-1185",
+   "question": "Are task times measured rather than assumed?",
+   "context": [
+    "SECTION 13 — HUMAN FACTORS, OPERATIONS, AND MAINTAINABILITY"
+   ],
+   "answer": "No",
+   "basis": "Task times are assumed from literature, not measured. [Re-answered for release 2026-12-10-RevFA-E-376 (E-377): after blind review P283 (one reviewer: OI-260 is mostly done and is about writing tests); checked: OI-249 (timed trial of all 36 dishes to replace the assumed crew minutes) is the open item that measures task times, with OI-251 for the harvest tray carry; fix changed from OI-260 to OI-249; the No stands; chosen by Claude [CL].] [Re-recorded for release 2026-12-19-RevFR-E-468: OI-249 gained E-468 (TP-39 home galley trial and TP-40 home garden-assistant pilot, written and frozen, not yet run). E-468's TP-39 home trial measures only the share of serving time family-style saves, not per-dish or carry minutes. This answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFR-E-469: OI-249 gained the DR-187 note (TP-39 and TP-40 are optional study paths, not planned runs; crew clean their own dishes, which moves time to each person and credits none). This answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFS-E-481: OI-251 gained E-480's estimate of 27 s for an ordinary hatch and 42 s in a leak. They are estimates, not timings, so the No stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-30-RevGF-E-532: OI-251 now also asks for a timed trial of the four-tray cart; E-532 found that the earlier carry figure left out the way back. Its times are estimates, not timings; the No stands; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "E-030",
+    "E-480",
+    "OI-249",
+    "OI-251",
+    "E-532"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "NT"
+   ],
+   "fix": "OI-249",
+   "evidence_text": {
+    "E-030": "Experiments row: E-030 | Per-crop labor rates for the P7 crew-time estimate: P7/P5 plant-labor ratio with sourced labor per kg by crop; does S2 fit 90 h? (OI-58) | inputs 5e99baf09d4708fd...; prereg cab73e1cc88b849d...; script 5d85907efb579e3e... | R1 ratio and S2 per index (nominal, worst); R2 fits if worst S2 <= 90 under both indices; R3 mass estimate pessimistic if worst r < 1.463 under both; R4 rank agreement rho >= 0.7; page-image check if verdict depends on Index A alone | Index B r 1.01-1.13 (S2 72.7-76.7 h); Index A r 0.56-0.73 (S2 57.5-63.4 h); rho 0.9; controls C1 1.4631, C2 within 2% | R2 P7 fits 90 h. R3 labor-follows-kg estimate pessimistic. R4 indices agree. Page check not requ [...]",
+    "E-480": "Experiments row: E-480 | How do the pressure hatches open, close, latch and seal, and can the walkthrough show it without walking through a wall? (Christopher, 2026-12-28 17:15 and 17:16) | prereg_E480.md d00291b7; inputs c25d88bd; run_E480.py with amendments A1 and A2 (longer jack stroke and lever after the first run failed); layout_E480.py with A3 and A4 (door set back; hinge error of mine corrected); prereg_walk_E480.md; walk_check_E480.py | H0 reproduces the recorded 0.20 m and 0.25 m valve pressures; smallest opening that passes a must-pass list; lever 58 N and door 40 N at most (NASA crew strength, criticality 1; [CL] foot grip on the Moon); closes itself; holds the reverse load; 60 s; [...]",
+    "OI-249": "OpenItems row: OI-249 | From E-144: timed trial of all 36 dishes in the Earth twin kitchen at 56.5 kPa to replace the [CL] crew minutes (E-144 gives 4.05 h per sol against the 7.5 h BVAD basis) and low-pressure cooking times | Claude | Open, [struck: HOLD 79] HOLD 123 on D-510 (Rev BN; Rev BM had the number twice); add plate-surface 71 degC test for the hot-water dishwasher (DR-55); DR-96 (E-306): times are for stock cookers at about 106 degC; DR-186 / E-468 (2026-12-19): TP-39 home trial measures the serving-time share saved by family-style at sea level (carries over); low-pressure cooking times still need this trial; DR-187 (2026-12-19): TP-39 kept as an optional study path, not a planned  [...]",
+    "OI-251": "OpenItems row: OI-251 | From E-149: timed tray carry and hatch trial for the Mars shared cell (walking speeds, hatch times, tote design, set-down rules) to replace the [CL] planning values; HOLD 125 on D-415 | Claude | Open | UPDATED 2026-12-28: E-480 estimates 27 s for an ordinary hatch and 42 s in a leak; still to be timed UPDATED 2026-12-30 (E-532): now a trial of the four-tray cart as well as of a tray in the hands, with the 1 in 8 ramp and a full round there and back.",
+    "E-532": "Experiments row: E-532 | How is a tray harvested in a Mars room that has no robot? (Christopher, 2026-12-30) | prereg_E532.md; amendment A1; inputs_E532.json; run_E532.py; results_E532.json; cart_check.py; check_cart.json; walkthrough_src/cart.js; FROZEN_E532.txt | Every step has someone who does it (T1); fits doors, ramp and corridor (T2); works with the hooked row of 8 (T3); at most 102.4 crew minutes a sol (T4); clears a door in 10 s on an alarm (T5); touches nothing on its way round in the 3D model (T6). Among those that pass, the least mass with crew time counted. Control: the old figures must give the sheet. Decoy: a deck too low for potato plants | Mars has one robot, in G1. The sheet [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-249 | From E-144: timed trial of all 36 dishes in the Earth twin kitchen at 56.5 kPa to replace the [CL] crew minutes (E-144 gives 4.05 h per sol against the 7.5 h BVAD basis) and low-pressure cooking times | Claude | Open, [struck: HOLD 79] HOLD 123 on D-510 (Rev BN; Rev BM had the number twice); add plate-surface 71 degC test for the hot-water dishwasher (DR-55); DR-96 (E-306): times are for stock cookers at about 106 degC; DR-186 / E-468 (2026-12-19): TP-39 home trial measur [...]",
+   "closest_open_items": {
+    "OI-251": "OI-251 From E-149: timed tray carry and hatch trial for the Mars shared cell (walking speeds, hatch times, tote design, set-down rules) to replace the [CL] planning values; HOLD 125 on D-415 Claude Open | UPDATED 2026-12-28: E-480 estimates 27 s for an ordinary hatch and 42 s in a leak; still to be ",
+    "OI-543": "OI-543 PLANT-CARE CREW TIME OVER BUDGET (E-407): central 84.8 h a week (49 to 166) against a 47.4 h allowance at the nominal REQ-007 reading (9.0 h conservative); whole food system about 127 h against 90. Largest lines: daily check 17.6 h, nutrient stock mixing 15.3 h, wheat straw clearing 9.1 h. Th",
+    "OI-539": "OI-539 CREW TIME FOR PLANT CARE (E-404): the design budgets 33.6 h a week (0.095 h per m2 per week, E-016/E-018 S2) where EDEN ISS needed 1.7 to 2.2 h per m2 per week by hand (18 to 24 times more); at that rate P10 would need 600 to 800 h a week, about all the crew's working time. Needs a sourced pe"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P431-007"
+  },
+  {
+   "qid": "Q-1323",
+   "question": "Are numerical approximations documented?",
+   "context": [
+    "SECTION 4 — PHYSICS, MATHEMATICS, AND ENGINEERING FIRST PRINCIPLES"
+   ],
+   "answer": "No",
+   "basis": "~~Numerical approximations such as daily time steps and rounding are not documented as such.~~ Some are. D-001 note 5 says that printed values are rounded and columns may not add up exactly, and E-509 lists the grid steps of four models (E-491, E-499, E-503, E-507) and shows that every figure lies within 0.06% of the finest grid; one shell stress does not settle steadily and moves by up to 0.29% from grid to grid. E-509 says that E-498, the BioSim runs, the crop plan and the hourly reserve sums are not in it. The food model's daily step is described as an approximation nowhere that this answer found (searched the catalog for step, daily and rounding). [Re-answered for release 2026-12-29-RevGD-E-522 after blind review P413: the old basis said nothing was documented; the No stands on the models E-509 leaves out; wording corrected after blind review P414, whose reader found that E-509 does not mention the food model's step; chosen by Claude [CL].] [Re-recorded for release 2026-12-30-RevGE-E-528: D-001 now lists two new sheets and Rev GE; note 5 on rounding is unchanged; the No stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-30-RevGF-E-532: D-001 now lists two new sheets and Rev GF; note 5 on rounding is unchanged; the No stands; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "D-001",
+    "E-509"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-291",
+   "evidence_text": {
+    "D-001": "Sheet D-001 Drawing index, general notes and abbreviations: Drawing index, general notes and abbreviations / GF / Concept / Symbols, line types and tag formats / GF / Concept / Hold and open item register / GF / Concept / Revision history (complete) / GF / Concept / Hold register continued and open items / GF / Concept / Revision history (continued) / GF / Concept / System block diagram and interfaces / GF / Concept / Electrical one-line diagram and load schedule / GF / Concept / Essential buses ESB-01 and ESB-02 one-line / GF / Concept / Moon power one-line (fission, lunar south pole) / GF / Concept / Earth twin power one-line (Fresno area) / GF / Concept / Mars power one-line (fission, nor [...]",
+    "E-509": "Experiments row: E-509 | Do the answers of the grid models move when the grids get finer? (OI-291) | prereg_E509.md; amendment A1; run_E509.py; FROZEN_E509.txt | Four or five grids each for E-491, E-499, E-503 and E-507: each halving moves the answer less than the last, or under 0.1%; within 1% (hours) or 3% (stress) of the finest grid; no pass may turn into a fail | Every figure is within 0.06% of its finest grid, and no rule changes sides: Mars before its soil is 6.246 h against 6.243 h, with 6.12 h needed. Nine of ten settle. The shell stress of E-499 moves by up to 0.29% between grids and not in a steady line | Good enough: PASS on all ten. Settles: FAIL on one (shell stress) | Says noth [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-291 | MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independent method, and the reason to trust it for that decision | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-275": "OI-275 COMMUNITY VERSIONS AS THREE PRODUCTS (R-05 F32): grid temperate, grid severe-climate, off-grid Arctic (blocked pending winter heat and power-loss analysis), each with its own readiness label; E-096 rerun under OI-261 Claude Open (R-05, 2026-12-01)",
+    "OI-509": "OI-509 DECISIONS RECORDED WITHOUT AN EXPLICIT CHOICE (blind review P278, Q-1216): DR-114 and DR-115 were recorded by Claude [CL] from a generic \"Continue\" or \"Continue with recommendations\", and nothing in the record enforces that an AI suggestion becomes a decision only when Christopher chooses it ",
+    "OI-619": "OI-619 WHAT THE BUILD PLAN LEAVES OUT (E-528): D-801 does not say when the Lookout goes on, nor the Moon's dust lock; the doorway that waits for G3 needs soil over it that must come off again; and G3, G4 and the third corridor piece have no steps or days at all. Add them to D-801, count the soil and"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P431-008"
+  },
+  {
+   "qid": "Q-0483",
+   "question": "Are thermal expansion and contraction considered?",
+   "context": [
+    "SECTION 7 — MATERIALS, STRUCTURES AND MECHANICAL DESIGN"
+   ],
+   "answer": "No",
+   "basis": "Fluid expansion is handled (coolant expansion tank with relief; E-196 fills drain tanks two thirds for freezing); ~~structural thermal expansion is not considered.~~ structural movement is counted in two places: the corridor shortens 72 mm left cold on Mars and 114 mm on the Moon, so its stands must let it slide (E-488, D-400), and a 6.5 m titanium main moves about 3 mm against the aluminium floor, so its clamps slide (E-529). The rest is not worked out. [Fix changed from OI-289 to OI-425 during E-314 stage 4 writing: OI-289 does not name this gap; checked against the open item texts; the follow-up was written for OI-425; chosen by Claude [CL].] [Re-answered for release 2026-12-30-RevGF-E-532: two cases have been worked out since; the No stands; chosen by Claude [CL].] [Corrected for release 2026-12-30-RevGF-E-532 after blind review P428: the follow-up said that no record works out any structural movement; chosen by Claude [CL].]",
+   "evidence": [
+    "E-196",
+    "E-488",
+    "E-529"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-425",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Fluid expansion is handled (expansion tank, E-196 drain tanks filled two thirds), and two structural cases are worked out: the corridor (72 mm on Mars, 114 mm on the Moon, E-488) and a titanium main against the floor (3 mm, E-529). Shells, racks, cooling pipes and ducts are not; OI-425 asks for them."
+    },
+    "to_yes": "A desk calculation gives the thermal growth of the main structures and long pipe runs over their stated temperature range, and shows each joint, support or clearance takes it.",
+    "next_step": {
+     "action": "Work out the free movement of the cooling half loops on D-321, a rack run and a duct run over E-196's freeze range, as E-529 did for the plant food main [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-425",
+      "why": "the open item for this gap"
+     },
+     {
+      "id": "OI-289",
+      "why": "structural load cases, without a thermal one"
+     },
+     {
+      "id": "E-196",
+      "why": "freeze cases and temperature range"
+     },
+     {
+      "id": "OI-363",
+      "why": "component temperature limits"
+     },
+     {
+      "id": "OI-360",
+      "why": "tolerance stack"
+     },
+     {
+      "id": "Q-1408",
+      "why": "thermal stresses"
+     },
+     {
+      "id": "D-321",
+      "why": "coolant half loop drawing"
+     },
+     {
+      "id": "E-488",
+      "why": "how far the corridor shortens when cold"
+     },
+     {
+      "id": "E-529",
+      "why": "a titanium main against the floor"
+     }
+    ],
+    "recheck_when": "OI-425 adds a thermal load case, or a structural reviewer comments."
+   },
+   "evidence_text": {
+    "E-196": "Experiments row: E-196 | Power-free freeze protection for the module coolant loops (HOLD 51) | prereg, inputs, script hashed in FROZEN_HASHES_E196.txt | R1 works with no power at all; R2 drain within half the room's 2 to 0 degC time (Mars 50 mm aerogel 24.8 min, Moon 371 min), slower of square-law and linear loop resistance; R3 no water in pipes below 0 degC. Options F1 gravity drain, F2 heaters (decoy), F3 insulation only, F4 gravity plus 50 kPa nitrogen push; prefer no stored gas | F1 fails on Mars (up to 158 min); passes on the Moon (up to 359 min). F2 fails R1 (decoy as predicted). F3 fails R3. F4 passes (12.2 min or less). Gas 0.32 kg N2 per half loop, 2.6 L bottle at 10 MPa; drain tank [...]",
+    "E-488": "Experiments row: E-488 | Can every remaining finding of the December drawing review be closed or held, and what are galley water, the G4 feeder and the Earth twin cooling really? (OI-570, OI-571, OI-572) | prereg_E488.md; run_E488.py; amendments A1 to A3; battery_A3.py; check_drawings_E488.py; drawing_system_RevFW; FROZEN_E488.txt | Galley: the sheet that leaves out a real use is corrected. G4: smallest standard breaker at 1.25 x current / 0.886 that fits the named range, the 2.35 m slot and the checked coordination, without cutting light; lightest wins (two decoys). Twin: 4 C supply if three half-load chillers still leave one spare. Drawing check must pass on Rev FW and fail on Rev FV | Gal [...]",
+    "E-529": "Experiments row: E-529 | What is every pipe, duct, wire, tank, frame, cover and seal made of, and does the base still hold and weigh what we said? (Christopher, 2026-12-30) | prereg_E529.md; amendments A1, A2, A3, correction A4; inputs_E529.json; items.py; run_E529.py; results_E529.json; new/ (pipe checks on the new sizes); TP-35_amendment_1.md; drawing_system_RevGF; FROZEN_E529.txt | Every kind of part must end with a material, a grade or limits for its maker, a standard, a wall and joints (R1). No plastic in the cabin that keeps burning at 37% oxygen, no copper, zinc or nickel in plant food, no silver-stripping metal on drinking water, nothing titanium in pure oxygen (R2). Every pipe holds [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-425 | THERMAL LOADS ON STRUCTURE (E-314 stage 4): thermal expansion and contraction of shells, spine, racks and long pipe runs over their temperature range, and the thermal stresses they cause, as a load case alongside OI-289's static, dynamic and fatigue cases; fluid expansion is already handled (expansion tank, E-196) | Claude | Open (2026-12-08), from E-314 stage 4 writers",
+   "closest_open_items": {
+    "OI-510": "OI-510 DEEP SHEET CHECK (Rev ET, D-320; method arm; both blind judges: not covered): what volume and pre-charge each expansion tank TK-CW-Gn-A and TK-CW-Gn-B needs (fill level, thermal expansion range, loss margin before the level switch trips), and what capacity the closed catch tank TK-CT-Gn must ",
+    "OI-513": "OI-513 DEEP SHEET CHECK (Rev EU, D-330; both blind judges: not covered): the volumes of the TCS-EM inside loop and tank TK-EM-01 (with thermal expansion and the LS-EM-504 low level), and how the loop is filled, vented of air and topped up (fill, vent and drain points, as D-320 shows for the module l",
+    "OI-622": "OI-622 HOW FULL MAY A NUTRIENT TANK BE (E-527): when a freeze empties every line, 440 to 511 L run back. The levels are now set by room (G2 225 L, G3 228 L, G1 and G4 265 L), and G3 would still spill about 3 L. The freeze hold was worked out in E-490 at 121 to 256 L, so it stands; a level alarm by r"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P431-009"
+  },
+  {
+   "qid": "Q-0482",
+   "question": "Are joints, fasteners, welds, supports, and connections evaluated?",
+   "context": [
+    "SECTION 7 — MATERIALS, STRUCTURES AND MECHANICAL DESIGN"
+   ],
+   "answer": "No",
+   "basis": "~~Joints, welds and supports not evaluated.~~ In part. Every kind of pipe, duct and frame has a named joint (D-805, D-806); clamp spacing is worked out for the pipes (E-529), the handrail tube for a person's pull, though not its brackets (E-527, HOLD 192) and welds in the shell are counted at 0.6 of the plate (E-503). No joint, seal or fastener has been sized in detail or tested. [Re-answered for release 2026-12-30-RevGF-E-532: E-503, E-527 and E-529 did parts of it; the No stands; chosen by Claude [CL].] [Corrected for release 2026-12-30-RevGF-E-532 after blind review P428: E-527 checked the rail tube between its brackets, not the brackets (HOLD 192); chosen by Claude [CL].]",
+   "evidence": [
+    "E-503",
+    "E-527",
+    "E-529"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-289",
+   "evidence_text": {
+    "E-503": "Experiments row: E-503 | How heavy is the structure beside the shells? (OI-598, HOLD 60, DR-44) | prereg_E503.md; amendments A1, A2; run_E503.py; FROZEN_E503.txt | Twice every load under yield and buckling, sag span/360 on Mars; lightest floor wins, within 10% the one with fewer posts; the sized range replaces the DR-44 charge whichever way it lands | Floor beam 120 x 50 mm every 1.0 m on two posts, 9.3 to 15.2 kg/m2. Floors 5.8 to 9.5 t, rack frames 2.9 to 3.7 t, doors, frames, necks, joints and tunnels 5.1 to 8.0 t: 13.7 to 21.2 t in all, 26.5 t with 25% for parts not thought of, against the 4.0 to 13.2 t the charge left. Shells and structure 52.5 to 74.5 t | PASS; replaces the flat 52 t ( [...]",
+    "E-527": "Experiments row: E-527 | Where do the pipes run, how does the water get back to its tank, and can a person hold the rails? (OI-617, OI-618) | prereg_E527.md; amendment A1; routes_E527.py; hyd_E527.py; clash_E527.py; pump_E527.py; rails_E527.py; run_E527.py; results_E527.json; drawing_system_RevGE; walkthrough_src; FROZEN_E527.txt | P1 pumped lines at most 1.2 m/s; P2 pump power; D1 and D2 drains by gravity, at most half full on the Moon, and they fit; H1 and H2 rails to NASA and OSHA figures; S page checks. Control: D-301's own drain line | [struck: NO RESULT YET] Nothing brought the water back: up to 8.27 L/s went up and no return was drawn. New routes, 536 in one list for the sheet and the [...]",
+    "E-529": "Experiments row: E-529 | What is every pipe, duct, wire, tank, frame, cover and seal made of, and does the base still hold and weigh what we said? (Christopher, 2026-12-30) | prereg_E529.md; amendments A1, A2, A3, correction A4; inputs_E529.json; items.py; run_E529.py; results_E529.json; new/ (pipe checks on the new sizes); TP-35_amendment_1.md; drawing_system_RevGF; FROZEN_E529.txt | Every kind of part must end with a material, a grade or limits for its maker, a standard, a wall and joints (R1). No plastic in the cabin that keeps burning at 37% oxygen, no copper, zinc or nickel in plant food, no silver-stripping metal on drinking water, nothing titanium in pure oxygen (R2). Every pipe holds [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-289 | STRUCTURES AND MATERIALS BEYOND CONCEPT (question ledger): load cases (static, dynamic, impact, vibration, fatigue), buckling, joints and welds, safety factors, stress concentrations, corrosion and compatibility, material properties over the temperature and oxygen range, inspection and replacement; with the human packet (OI-273) | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-622": "OI-622 HOW FULL MAY A NUTRIENT TANK BE (E-527): when a freeze empties every line, 440 to 511 L run back. The levels are now set by room (G2 225 L, G3 228 L, G1 and G4 265 L), and G3 would still spill about 3 L. The freeze hold was worked out in E-490 at 121 to 256 L, so it stands; a level alarm by r",
+    "OI-496": "OI-496 BOLTED-HALF VESSEL JOINT (outside review R-14 R14-07, R14-09): DR-39 flies each growth room and the commons as two bolted halves, but no hold or open item defines the joint: bolt pattern, flange stiffness, seal type, preload, assembly tolerance, leak test, inspection access, and the joint's b",
+    "OI-623": "OI-623 EXPERIMENTS WITHOUT A SOURCE FILE (blind review P424): since E-404 every input number must stand in an inputs or sources file with its source text (DR-136). Of 121 evidence folders from E-404 on, 40 had none when the readers looked, all from E-478 on. E-527 has one now, written after the run,"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P431-010"
+  },
+  {
+   "qid": "Q-1350",
+   "question": "Are material properties measured or sourced under relevant environmental conditions?",
+   "context": [
+    "SECTION 6 — MATERIALS AND MANUFACTURING"
+   ],
+   "answer": "No",
+   "basis": "~~Material properties are not sourced under base pressure and 36% oxygen;~~ For plastics, how much oxygen keeps them burning at 56.5 kPa is now sourced from NASA (E-529, SRC-422). Other properties are not sourced under base pressure and 36% oxygen; tests are planned (TP-01). [Re-answered for release 2026-12-30-RevGF-E-532: E-529 sourced the fire figures; the No stands; chosen by Claude [CL].] [Re-recorded for release 2026-12-30-RevGF-E-532: E-529's row now names the right flame test (TP-01), which changes nothing here; the No stands; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "TP-01",
+    "E-529",
+    "SRC-422"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "NT"
+   ],
+   "fix": "OI-289",
+   "evidence_text": {
+    "TP-01": "Test procedure (TP-V7): TP-01 materials at 34 to 37% oxygen (occupancy hold OH-01). Every test has the same parts: what is measured, and with what; a pass rule tied to the design value it closes; a fair comparison or a decoy that must fail; how many repeats; safety; what the design does on a pass and on a fail. The pass rules are fixed now and hashed, so a result cannot move them later. Values marked [CL] are my planning choices; the lab may tighten them before testing, never after. The index at the end lists every test the design needs: 26 in all. 5 are written here and 15 are still to write 32 entries (corrected in v2): 26 procedures, 10 written and 16 still to write 15 written and 11 stil [...]",
+    "E-529": "Experiments row: E-529 | What is every pipe, duct, wire, tank, frame, cover and seal made of, and does the base still hold and weigh what we said? (Christopher, 2026-12-30) | prereg_E529.md; amendments A1, A2, A3, correction A4; inputs_E529.json; items.py; run_E529.py; results_E529.json; new/ (pipe checks on the new sizes); TP-35_amendment_1.md; drawing_system_RevGF; FROZEN_E529.txt | Every kind of part must end with a material, a grade or limits for its maker, a standard, a wall and joints (R1). No plastic in the cabin that keeps burning at 37% oxygen, no copper, zinc or nickel in plant food, no silver-stripping metal on drinking water, nothing titanium in pure oxygen (R2). Every pipe holds [...]",
+    "SRC-422": "Sources row: SRC-422 | NASA white paper on oxygen limits for materials: how much oxygen lets each plastic keep burning (Hirsch and others) | NASA | 2016 | https://ntrs.nasa.gov/citations/20160001047 | E-529: PTFE 51.4, PVDF foam 45.5, PTFE-coated glass 47.7, PVDF 34, polyethylene 18, EPDM 17.6, silicone 26.9 (% oxygen at 56.5 kPa) | PRIMARY (read by extract) | 2026-12-30"
+   },
+   "named_fix_text": "OpenItems row: OI-289 | STRUCTURES AND MATERIALS BEYOND CONCEPT (question ledger): load cases (static, dynamic, impact, vibration, fatigue), buckling, joints and welds, safety factors, stress concentrations, corrosion and compatibility, material properties over the temperature and oxygen range, inspection and replacement; with the human packet (OI-273) | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-624": "OI-624 MATERIALS NOT YET PROVEN (E-529, HOLD 193): titanium, PTFE and 316L in our own plant food (TP-35 amendment 1, arm N); a flame test at 37% oxygen for the robot cable jacket and for door seals of silicone rubber; and 22 kinds of part a maker must supply to our limits (D-805, D-806). A materials",
+    "OI-625": "OI-625 WOULD MARS DO BETTER WITH NO ROBOT (E-532): by crew time and weight, harvesting by hand in each room beats one shared robot if a tray takes under about half an hour. Time real hand harvests of each crop (TP-30, TP-31), then ask Christopher whether DR-53 and DR-56 stand. Hand harvest also keep",
+    "OI-360": "OI-360 TOLERANCES AND MATERIAL CONTROL (E-311): Run a manufacturing and transport tolerance stack for the 0.15 m clearance and other tight fits, include material variability in the analyses, and set a process that controls material substitutions. Claude Open (2026-12-06), from the E-311 pointer swee"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P431-011"
+  },
+  {
+   "qid": "Q-0492",
+   "question": "Have material substitutions been evaluated for secondary consequences?",
+   "context": [
+    "SECTION 7 — MATERIALS, STRUCTURES AND MECHANICAL DESIGN"
+   ],
+   "answer": "No",
+   "basis": "~~No material substitution has been evaluated for its side effects.~~ Only a few. Changing the feeders from copper to aluminium was checked for what it does to the joints: rated lugs, joint compound, torque checks, and a test in our air that is still to come (DR-57, HOLD 126, TP-08). Changing the water panels from polyethylene to titanium was checked for fire, silver, mass and seals, and changing the pipes to thin titanium was checked for what it does to flow, clamps and the freeze run-back, which it upset and which was then put right. The other earlier substitutions were not looked at this way. [Re-answered for release 2026-12-30-RevGF-E-532: E-529 checked its own changes; the No stands; chosen by Claude [CL].] [Corrected for release 2026-12-30-RevGF-E-532 after blind review P428: control of material changes is OI-360, and the follow-up left out what E-529 checked; chosen by Claude [CL].] [Corrected for release 2026-12-30-RevGF-E-532 after blind review P429: DR-57 and TP-08 had already looked at what changing the feeders to aluminium does to their joints; chosen by Claude [CL].]",
+   "evidence": [
+    "E-529",
+    "DR-216",
+    "OI-360",
+    "DR-57",
+    "TP-08"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-360",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "The side effects of the aluminium feeders (DR-57, TP-08) and of the titanium water panels and pipes (E-529) were looked at. The other substitutions (PFPE grease, ETFE cable and sealed contactors in E-142 and OI-237) were chosen for one property with no list of side effects, and no process asks for one (OI-360)."
+    },
+    "to_yes": "For each material substitution in the record, a table lists the side effects checked (compatibility, fire, wear, corrosion, mass) and the result.",
+    "next_step": {
+     "action": "List the substitutions the record already names and, for each, write what changed besides the target property, taking answers from TP-08, TP-10 and TP-11 where they test it and writing not in the record elsewhere [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-289",
+      "why": "structures and materials incl. corrosion and compatibility"
+     },
+     {
+      "id": "E-142",
+      "why": "oxygen-compatible materials chosen"
+     },
+     {
+      "id": "OI-237",
+      "why": "harvest cell materials"
+     },
+     {
+      "id": "TP-08",
+      "why": "aluminium joints in cabin air"
+     },
+     {
+      "id": "TP-11",
+      "why": "moving-machine nonmetals"
+     },
+     {
+      "id": "Q-1353",
+      "why": "same gap: material compatibility"
+     },
+     {
+      "id": "E-529",
+      "why": "side effects of the panel and pipe changes"
+     },
+     {
+      "id": "OI-360",
+      "why": "process that controls material substitutions"
+     },
+     {
+      "id": "DR-57",
+      "why": "side effects of the aluminium feeders"
+     }
+    ],
+    "recheck_when": "OI-289 or OI-360 is closed, or a substitution is made in a new drawing revision."
+   },
+   "evidence_text": {
+    "E-529": "Experiments row: E-529 | What is every pipe, duct, wire, tank, frame, cover and seal made of, and does the base still hold and weigh what we said? (Christopher, 2026-12-30) | prereg_E529.md; amendments A1, A2, A3, correction A4; inputs_E529.json; items.py; run_E529.py; results_E529.json; new/ (pipe checks on the new sizes); TP-35_amendment_1.md; drawing_system_RevGF; FROZEN_E529.txt | Every kind of part must end with a material, a grade or limits for its maker, a standard, a wall and joints (R1). No plastic in the cabin that keeps burning at 37% oxygen, no copper, zinc or nickel in plant food, no silver-stripping metal on drinking water, nothing titanium in pure oxygen (R2). Every pipe holds [...]",
+    "DR-216": "Decision: AI safety gate not yet passed; human review required (DR-25). Decided by Claude under DR-192 [CL], from E-529, after Christopher asked on 2026-12-30 for material specs so that \"very little if any guessing\" is left. (1) Sheets D-805 and D-806 give a material, standard, wall and joint for every kind of pipe, duct, wire, tank, frame, cover and seal. An agency may choose otherwise; our weights and strengths rest on these. (2) No plastic goes into the cabin unless it stops burning at 37% oxygen, or sits buried in a metal groove, or passes the flame test TP-01. (3) THIS REPLACES PART OF DR-154, WHICH WAS CHRISTOPHER'S CHOICE: the freeze-water panels change from polyethylene to welded tit [...]",
+    "OI-360": "OpenItems row: OI-360 | TOLERANCES AND MATERIAL CONTROL (E-311): Run a manufacturing and transport tolerance stack for the 0.15 m clearance and other tight fits, include material variability in the analyses, and set a process that controls material substitutions. | Claude | Open (2026-12-06), from the E-311 pointer sweep",
+    "DR-57": "Decision: AI safety gate not passed; human review required (DR-25). Basis: E-150, DR-14, E-136, E-062. Decided by Christopher Blake Head on 2026-11-27 (chose the recommended option). Options drafted by Claude [CL]. Plain-language summary: the cables from the main board to each module are aluminium and the system stays at 160 V dc. Aluminium feeders weigh about 716 kg against about 2,054 kg in copper, and 160 V keeps the switch range checked in E-136. Aluminium joints need care: compression lugs rated for aluminium, oxide-inhibiting compound, torque checks, nothing smaller than 4 AWG, and qualification for the thin oxygen-rich cabin is held (HOLD 126, OI-98). Not chosen: copper at 160 V (heav [...]",
+    "TP-08": "Test procedure (TP-V7): TP-08 dc arcs and aluminium joints. It also corrects the index: v1 missed six test holds. What this is. Christopher chose Earth-first (DR-83): before more desk work on the Moon and Mars, turn the design's untested claims into written tests that a lab or partner could run. Nothing here has been run, and nothing here costs money. Batch 1 covers the five tests that block the most: TP-12 nutrient recovery (HOLD 146); TP-13 coolant drain-down (HOLD 147); TP-14 burning raw residue (HOLD 149); TP-15 the silver and iodine cartridge (HOLD 150); TP-01 materials at 34 to 37% oxygen (occupancy hold OH-01). Every test has the same parts: what is measured, and with what; a pass rul [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-360 | TOLERANCES AND MATERIAL CONTROL (E-311): Run a manufacturing and transport tolerance stack for the 0.15 m clearance and other tight fits, include material variability in the analyses, and set a process that controls material substitutions. | Claude | Open (2026-12-06), from the E-311 pointer sweep",
+   "closest_open_items": {
+    "OI-625": "OI-625 WOULD MARS DO BETTER WITH NO ROBOT (E-532): by crew time and weight, harvesting by hand in each room beats one shared robot if a tray takes under about half an hour. Time real hand harvests of each crop (TP-30, TP-31), then ask Christopher whether DR-53 and DR-56 stand. Hand harvest also keep",
+    "OI-624": "OI-624 MATERIALS NOT YET PROVEN (E-529, HOLD 193): titanium, PTFE and 316L in our own plant food (TP-35 amendment 1, arm N); a flame test at 37% oxygen for the robot cable jacket and for door seals of silicone rubber; and 22 kinds of part a maker must supply to our limits (D-805, D-806). A materials",
+    "OI-547": "OI-547 THERMAL-MASS TANK CONSTRUCTION (E-416, DR-145): TK-TM-Gn panels for P1 (and P2 if used) carry no foam, sponge or fibre fill; each has a sample port and a low-point drain; each passes the 0.56 m hatch and is bolted, not welded or bonded; liner and seal materials named for long water contact an"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P431-012"
+  },
+  {
+   "qid": "Q-1028",
+   "question": "Are material compatibility issues investigated?",
+   "context": [
+    "SECTION 6 — MATERIALS, COMPONENTS, AND PHYSICAL PROPERTIES"
+   ],
+   "answer": "No",
+   "basis": "Compatibility is screened in places (oxygen, E-142; TP-01 seals and insulation; sanitizer E-147; coolants E-195; aluminium lugs TP-08); ~~corrosion and galvanic compatibility are not.~~ E-529 now keeps unlike metals apart with plastic bushes and keeps copper, zinc and nickel out of plant food (D-805); corrosion itself has not been worked out or tested (OI-624). [Re-answered for release 2026-12-30-RevGF-E-532: E-529 did part of it; the No stands; chosen by Claude [CL].] [Re-recorded for release 2026-12-30-RevGF-E-532: E-529's row now names the right flame test (TP-01), which changes nothing here; the No stands; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "E-142",
+    "E-147",
+    "E-195",
+    "E-529",
+    "OI-624"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-289",
+   "evidence_text": {
+    "E-142": "Experiments row: E-142 | Do the harvest cell records give every powered or moving part a safe route in 34% O2 at 56.5 kPa, with no banned materials, and tests that exist in the plan (OI-237)? | harvest_model_v2.json, check_e142f.py (E-133 F1 to F7 plus F8), research_notes_E142.md (FROZEN_HASHES_E142.txt) | F8: every moving or powered part has an o2 route; motors brushless and sealed; banned words absent; switching parts state sealed or non-contact contacts; tested routes name tests that exist on D-611; route table on D-411. C1 E-133 decoy fails F8; C2 drum-only content-matched decoy (brushed, nylon, hydrocarbon grease) fails F8 on TSD-Gn only; F1 to F7 still pass | Before drawing change: F8  [...]",
+    "E-147": "Experiments row: E-147 | Dishwasher sanitizing for a closed water loop: which Food Code method suits the habitat water recycler and the cabin? (OI-248) | prereg, inputs and script hashed in FROZEN_HASHES_E147.txt (frozen before scoring) | G1 legal under Food Code; G2 heated rinse at least 5 K below cabin boiling; G3 no persistent biocide or halogen by-products into the water loop; G4 flags; rank by added mass, then energy. Control: chlorine baseline scored by the same rules; decoy 82 degC must fail G2 | Hot water 74 degC passes (10.5 K margin, nothing into the loop, 1.9 kWh a sol); iodine and peracetic acid pass (1.1 and 19 kg over 500 days); chlorine 50 ppm and quaternary ammonium fail G3;  [...]",
+    "E-195": "Experiments row: E-195 | Module half-loop coolant, pump and exchanger (HOLDs 48, 49, 50, 51) | prereg, inputs, script hashed in FROZEN_HASHES_E195.txt | K48 freeze at least 3 K below the 4 degC habitat supply, non-toxic, in production; choose lowest burst temperature, ties to lower pump power. K49 pump at most 2% of duty, velocity at most 1.5 m/s. K50 5 K coil gap to 13 degC supply air; exchanger 1.2 x half peak at 4 K approach. K51 burst-safe at the cold-soak sink (Mars -100, Moon -170 degC). Options water, PG 35%, PG 50%, EG 40% (decoy), HFE-7200 | Water chosen (only fluid passing K48 and K49; pump 1.32% of duty). PG 35% failed K49 narrowly (2.02% on G1). EG fails K48 (toxic, decoy as pred [...]",
+    "E-529": "Experiments row: E-529 | What is every pipe, duct, wire, tank, frame, cover and seal made of, and does the base still hold and weigh what we said? (Christopher, 2026-12-30) | prereg_E529.md; amendments A1, A2, A3, correction A4; inputs_E529.json; items.py; run_E529.py; results_E529.json; new/ (pipe checks on the new sizes); TP-35_amendment_1.md; drawing_system_RevGF; FROZEN_E529.txt | Every kind of part must end with a material, a grade or limits for its maker, a standard, a wall and joints (R1). No plastic in the cabin that keeps burning at 37% oxygen, no copper, zinc or nickel in plant food, no silver-stripping metal on drinking water, nothing titanium in pure oxygen (R2). Every pipe holds [...]",
+    "OI-624": "OpenItems row: OI-624 | MATERIALS NOT YET PROVEN (E-529, HOLD 193): titanium, PTFE and 316L in our own plant food (TP-35 amendment 1, arm N); a flame test at 37% oxygen for the robot cable jacket and for door seals of silicone rubber; and 22 kinds of part a maker must supply to our limits (D-805, D-806). A materials engineer must read the list | Claude (test text); a materials engineer; Christopher or a maker (build) | Open (2026-12-30), from E-529; no spending approved"
+   },
+   "named_fix_text": "OpenItems row: OI-289 | STRUCTURES AND MATERIALS BEYOND CONCEPT (question ledger): load cases (static, dynamic, impact, vibration, fatigue), buckling, joints and welds, safety factors, stress concentrations, corrosion and compatibility, material properties over the temperature and oxygen range, inspection and replacement; with the human packet (OI-273) | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-624": "OI-624 MATERIALS NOT YET PROVEN (E-529, HOLD 193): titanium, PTFE and 316L in our own plant food (TP-35 amendment 1, arm N); a flame test at 37% oxygen for the robot cable jacket and for door seals of silicone rubber; and 22 kinds of part a maker must supply to our limits (D-805, D-806). A materials",
+    "OI-622": "OI-622 HOW FULL MAY A NUTRIENT TANK BE (E-527): when a freeze empties every line, 440 to 511 L run back. The levels are now set by room (G2 225 L, G3 228 L, G1 and G4 265 L), and G3 would still spill about 3 L. The freeze hold was worked out in E-490 at 121 to 256 L, so it stands; a level alarm by r",
+    "OI-625": "OI-625 WOULD MARS DO BETTER WITH NO ROBOT (E-532): by crew time and weight, harvesting by hand in each room beats one shared robot if a tray takes under about half an hour. Time real hand harvests of each crop (TP-30, TP-31), then ask Christopher whether DR-53 and DR-56 stand. Hand harvest also keep"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P431-013"
+  },
+  {
+   "qid": "Q-1301",
+   "question": "Is the complete system architecture documented?",
+   "context": [
+    "SECTION 3 — SYSTEM ARCHITECTURE AND CONFIGURATION"
+   ],
+   "answer": "Yes",
+   "basis": "The architecture is documented ~~in the 52-sheet drawing package (Rev DZ)~~ in the drawing package ~~(57 sheets at Rev GB; D-100 is the system block diagram)~~ ~~(57 sheets; release.json names its revision;~~ ~~(59 sheets; release.json names its revision;~~ (61 sheets; release.json names its revision; D-100 is the system block diagram) and the site pages. [Re-answered for release 2026-12-29-RevGB-E-516: the sheet count and revision were out of date. The Yes stands; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevGD-E-522: the revision letter is taken out so that it cannot go stale; the Yes stands; chosen by Claude [CL].] [Re-answered for release 2026-12-30-RevGE-E-528: two sheets were added, D-303 for pipe routes and D-804 for handrails; the Yes stands; chosen by Claude [CL].] [Re-answered for release 2026-12-30-RevGF-E-532: two sheets were added, D-805 and D-806, which say what everything is made of; the Yes stands; chosen by Claude [CL].] [Re-recorded for release 2026-12-30-RevGF-E-532: D-805 now names the right flame test; the sheet count is the same; the Yes stands; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "site/drawings.html",
+    "E-218",
+    "site/release.json",
+    "D-303",
+    "D-804",
+    "D-805",
+    "D-806"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "site/drawings.html": "File site/drawings.html (first lines): <!DOCTYPE html> <html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"> <meta name=\"robots\" content=\"index,follow\"> <title>Drawings · Feeding Potential Futures</title> <meta name=\"description\" content=\"All 61 engineering drawings of the Feeding Potential Futures food system, each explained in plain language.\"> <meta name=\"theme-color\" content=\"#05070c\"> <link rel=\"icon\" href=\"data:image/svg+xml,<svg viewBox='0 0 32 32' aria-hidden='true'><polygon points='16,2 28,9 28,23 16,30 4,23 4,9' fill='none' stroke='%23c9d1da' stroke-width='1.6'/><path d='M16,2 V30 M4,9 L28,23 M28,9 L4,23' stroke='%23c9d1da'  [...]",
+    "E-218": "Experiments row: E-218 | Drawings Rev DZ: the bigger crop plan and longer growth rooms drawn, per-room re-sizing held (DR-87, DR-88, DR-89) | standing drawing checks (check_e218d.py, registry_e218.json with 12 added values) and builder files hashed in FROZEN_HASHES_E218.txt; no separate preregistration (disclosed) | All drawing checks pass (D1 to D20, frame, holds, galley, harvest) | PASS on every check; 52 sheets; holds 160 (151 to 159 re-size, 160 Earth chamber length). Stale D-201, D-203, D-204 power figures (E-156 era) replaced with E-216 values. Site release gate fixed to ignore struck text | Rev DZ published; OI-262 now tracks holds 151 to 160 | Per-room values on the earlier basis unt [...]",
+    "site/release.json": "File site/release.json (first lines): { \"project\": \"Feeding Potential Futures (Mars to Table), Navigator's Log R&D\", \"release\": \"2026-12-30-RevGF-E-532\", \"built_utc\": \"2026-12-30T16:45:45Z\", \"drawing_revision\": \"GF\", \"drawing_sheets\": 61, \"package_pdf\": \"Mars_to_Table_Drawing_Package_Inc2_RevGF.pdf\", \"package_sha256\": \"05591aae97d8d99a89302f3fce06f550662d3c000f3895e7fcf3445a925a22c1\", \"catalog_sha256\": \"b873a87ab0ff9603b108f035df135276f382bbdc7e6dcc513c9f104f93a2f35c\", \"latest_experiment\": \"E-532\", \"experiment_records\": 532, \"experiment_counting_rule\": \"one per catalog row, E-001 to E-532; numbers skipped: none; corrected and withdrawn results stay in the count\", \"holds\": { \"numbered\": 193,  [...]",
+    "D-303": "Sheet D-303 Plant food pipe routes in a growth room: 102 / 100 / 8.27 / one pump carries it all / 89 / 87 / 4.71 / over the water panels / 60 / 59 / 2.32 / over the water panels / 32 / 30 / 0.84 / over the water panels / 29 / 27 / 0.63 / in the 85 mm gap / 19 / 18 / 0.21 / behind the posts / 80 / 74 / 0.21 / 1% fall, open on top / 51 / 49 / 0.63 / between two water panels / 51 / 49 / 0.21 / 4% fall under the floor / 114 / 112 / 2.32 / 2% fall, under the panels / 89 / 87 / 0.84 / 2% fall / 127 / 125 / 3.16 / 2% fall, ends in the tank / 4.40 / 8.27 / 6.61 / 4.53 / 0.56 / 1.09 / 1.17 / 0.58 / 0.43 / 0.85 / 0.89 / 0.42 / 0.68 / 1.42 / 1.14 / 0.70 / 0.44 / 0.35 / 0.97 / 0.81 / 0.78 / 0.65 / 0.45  [...]",
+    "D-804": "Sheet D-804 Handrails and grips: 0.91 / rail: tube 38 mm across, wall 3 mm / 57 mm clear of the wall / 0.13 / 0.26 free for a hand / 1.02 x 2.03 / 57 or more / 57 / 0.76 to 0.97 / 0.91 / 1,370 / holds / 1.00 at most / 0.56 / 1.00 at most / 0.74 / 0.90 / 0.84 / / 25.2, 39 / 305 at most / 126 / 57 or more / 58 and 58 / 150 or more / 263 / 1.00 at most / 0.65 / The gap, the pull and the distance from a hatch are NASA figures for suited people in low or partial / gravity; the height is OSHA's for handrails on Earth (SRC-419 to SRC-421) [CL]. / Rails stop where a cabinet, hatch or gas cylinder stands against the wall (E-527) [CL]. / The first rails in the 3D model came from no standard. They were [...]",
+    "D-805": "Sheet D-805 Materials: pipes, ducts, wires and tanks: titanium grade 2 / ASTM B338 tube, 0.71 to 1.24 / clamps, PTFE gaskets / titanium grade 2 / ASTM B265 sheet, 0.5 / slip joints, PTFE / PTFE / food grade, 8 / 6 mm / barbs, wire clips / titanium grade 2 / ASTM B338 tube, 0.71 / clamps, PTFE gaskets / PTFE / food grade, 6 / 4 mm / flared, PTFE / titanium grade 2 / ASTM B338 tube, 0.71 / clamps, PTFE gaskets / stainless steel 316L / ASTM A269 tube, 0.71 / face-seal fittings / stainless steel 316L / ASTM A269 tube, 0.71 / clamps, PTFE gaskets / titanium grade 2 / ASTM B338 tube, 0.71 to 0.89 / clamps, PTFE gaskets / titanium grade 2 / ASTM B338 tube, 0.71 / clamps, PTFE gaskets / stainless st [...]",
+    "D-806": "Sheet D-806 Materials: structure, cover, seals and crop hardware: Al-Li 2195-T8 / plate, 4.5 to 6 mm; friction stir / bolted halves / Al-Li 2195-T8 / as the rooms; tunnels 3 mm / welded, bolted / aluminium 6061-T6 / ASTM B221; never welded / A-286 bolts / aluminium 6061-T6 / 6061 faces, 5052 honeycomb / bonded, edge closed / aluminium 6061-T6 / ASTM B221, 40 and 30 mm tube / bolted / aluminium 6061-T6 / ASTM B209 plate, ribbed / A-286 pins / aluminium 5052-H32 / ASTM B209, 0.4 and 0.5 mm / clips / aluminium 6061-T6 / ASTM B221, 38 mm, wall 3 mm / bolted / aluminium 6061-T6 / ASTM B221, glass-epoxy pads / A-286 bolts / aluminium 6061-T6 / 0.8 mm; 40 x 40 x 2 mm / bolted / glass-epoxy G-10CR / [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-254": "OI-254 DRAWINGS (Rev DU): the D-004 revision history is nearly full. Rows were tightened to 0.125 in at 6 pt to fit Rev DU (capacity about 129 rows, 122 used). Before it overflows, add a second revision-history sheet (index and checker sheet count updated) rather than shrinking the text again Claude",
+    "OI-298": "OI-298 QUESTION LEDGER PROCESS (question ledger review, 2026-12-01): a test-run record schema with raw-data hashes, the procedure hash, article and configuration IDs, expected data files, exclusions with reasons, and duplicate and reuse detection; an authorization record for human reviewers with sco",
+    "OI-314": "OI-314 DRAWING BUILD INPUTS (AQ-0003, after blind review P102): the drawing build writes its own inputs next to each revision (options such as M2T_INK, the label-nudge file, the value registry, script and data hashes, software versions), so any revision can be rebuilt exactly; Rev DZ's nudge file wa"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P431-014"
+  },
+  {
+   "qid": "Q-1353",
+   "question": "Are coatings, adhesives, seals, lubricants, and fasteners included in compatibility analysis?",
+   "context": [
+    "SECTION 6 — MATERIALS AND MANUFACTURING"
+   ],
+   "answer": "No",
+   "basis": "~~Coatings, adhesives, seals, lubricants and fasteners are not in any compatibility analysis.~~ Only the harvest cells' powered and moving parts are checked for 34% oxygen (E-142: sealed brushless motors, no banned materials, hydrocarbon grease fails the check); ~~coatings, adhesives, seals, lubricants and fasteners elsewhere are in no compatibility analysis.~~ E-529 adds seals, bolts and lubricants for the whole base, for fire, oxygen and roots only: rubber is buried in metal grooves, bolts are A-286 without cadmium or zinc, lubricants are fluorinated or dry. Coatings and adhesives are in no compatibility analysis. [Basis corrected during E-314 stage 2 writing: the writer's flag was checked against the record; the No holds; chosen by Claude [CL].] [Re-answered for release 2026-12-30-RevGF-E-532: E-529 did part of it; the No stands; chosen by Claude [CL].] [Corrected for release 2026-12-30-RevGF-E-532 after blind review P428: the follow-up left out what E-529 now covers; chosen by Claude [CL].] [Corrected for release 2026-12-30-RevGF-E-532 after blind review P429: the follow-up pointed at OI-102 for the hatch seal, whose material and flame test are now on D-806 and in OI-624; chosen by Claude [CL].]",
+   "evidence": [
+    "E-142",
+    "E-529",
+    "D-806"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-289",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "E-142 covers the harvest cells, and E-529 now covers seals, bolts and lubricants for the whole base for fire, oxygen and roots. Coatings and adhesives are in no compatibility analysis, and cold, dust and wear are not looked at for any of them (OI-289)."
+    },
+    "to_yes": "A table lists every coating, adhesive, seal, lubricant and fastener in the drawings with the compatibility source or test for oxygen, temperature and dust.",
+    "next_step": {
+     "action": "Add coatings and adhesives (radiator paint, duct and floor panel bonds, tray finishes) to E-529's list with a source or a test for oxygen, cold and dust [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-289",
+      "why": "the open item for this gap"
+     },
+     {
+      "id": "E-142",
+      "why": "covers harvest-cell lubricants and seals"
+     },
+     {
+      "id": "OI-237",
+      "why": "oxygen qualification of harvest parts"
+     },
+     {
+      "id": "TP-01",
+      "why": "materials list includes seals and gaskets"
+     },
+     {
+      "id": "Q-0535",
+      "why": "ledger answer says oxygen compatibility is screened"
+     },
+     {
+      "id": "Q-1930",
+      "why": "oxygen qualification of materials"
+     },
+     {
+      "id": "E-529",
+      "why": "seals, bolts and lubricants for the whole base"
+     },
+     {
+      "id": "OI-624",
+      "why": "flame test of the silicone door seals"
+     }
+    ],
+    "recheck_when": "The materials table exists or TP-01 and TP-10 results are recorded."
+   },
+   "evidence_text": {
+    "E-142": "Experiments row: E-142 | Do the harvest cell records give every powered or moving part a safe route in 34% O2 at 56.5 kPa, with no banned materials, and tests that exist in the plan (OI-237)? | harvest_model_v2.json, check_e142f.py (E-133 F1 to F7 plus F8), research_notes_E142.md (FROZEN_HASHES_E142.txt) | F8: every moving or powered part has an o2 route; motors brushless and sealed; banned words absent; switching parts state sealed or non-contact contacts; tested routes name tests that exist on D-611; route table on D-411. C1 E-133 decoy fails F8; C2 drum-only content-matched decoy (brushed, nylon, hydrocarbon grease) fails F8 on TSD-Gn only; F1 to F7 still pass | Before drawing change: F8  [...]",
+    "E-529": "Experiments row: E-529 | What is every pipe, duct, wire, tank, frame, cover and seal made of, and does the base still hold and weigh what we said? (Christopher, 2026-12-30) | prereg_E529.md; amendments A1, A2, A3, correction A4; inputs_E529.json; items.py; run_E529.py; results_E529.json; new/ (pipe checks on the new sizes); TP-35_amendment_1.md; drawing_system_RevGF; FROZEN_E529.txt | Every kind of part must end with a material, a grade or limits for its maker, a standard, a wall and joints (R1). No plastic in the cabin that keeps burning at 37% oxygen, no copper, zinc or nickel in plant food, no silver-stripping metal on drinking water, nothing titanium in pure oxygen (R2). Every pipe holds [...]",
+    "D-806": "Sheet D-806 Materials: structure, cover, seals and crop hardware: Al-Li 2195-T8 / plate, 4.5 to 6 mm; friction stir / bolted halves / Al-Li 2195-T8 / as the rooms; tunnels 3 mm / welded, bolted / aluminium 6061-T6 / ASTM B221; never welded / A-286 bolts / aluminium 6061-T6 / 6061 faces, 5052 honeycomb / bonded, edge closed / aluminium 6061-T6 / ASTM B221, 40 and 30 mm tube / bolted / aluminium 6061-T6 / ASTM B209 plate, ribbed / A-286 pins / aluminium 5052-H32 / ASTM B209, 0.4 and 0.5 mm / clips / aluminium 6061-T6 / ASTM B221, 38 mm, wall 3 mm / bolted / aluminium 6061-T6 / ASTM B221, glass-epoxy pads / A-286 bolts / aluminium 6061-T6 / 0.8 mm; 40 x 40 x 2 mm / bolted / glass-epoxy G-10CR / [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-289 | STRUCTURES AND MATERIALS BEYOND CONCEPT (question ledger): load cases (static, dynamic, impact, vibration, fatigue), buckling, joints and welds, safety factors, stress concentrations, corrosion and compatibility, material properties over the temperature and oxygen range, inspection and replacement; with the human packet (OI-273) | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-624": "OI-624 MATERIALS NOT YET PROVEN (E-529, HOLD 193): titanium, PTFE and 316L in our own plant food (TP-35 amendment 1, arm N); a flame test at 37% oxygen for the robot cable jacket and for door seals of silicone rubber; and 22 kinds of part a maker must supply to our limits (D-805, D-806). A materials",
+    "OI-611": "OI-611 OUTSIDE MATERIALS AND THEIR EXPOSURE (question ledger, Q-0472): list every material left outside or in vacuum (soil-bag cloth, aerogel and its cover, foil blanket, deck posts, seals, cables, coatings) with what ultraviolet light, vacuum, radiation, atomic wear and dust do to it over the stay,",
+    "OI-284": "OI-284 REQUIREMENTS VERIFICATION MATRIX (question ledger): for every REQ, the design element that meets it, the analysis behind it, the verification method (test, analysis, inspection, demonstration), its current status, and whether it can be verified now; flag requirements not written in measurable"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P431-015"
+  },
+  {
+   "qid": "Q-2590",
+   "question": "Is thermal storage capacity modeled?",
+   "context": [
+    "Required gas accounting",
+    "Required calculations",
+    "Required load-shedding hierarchy"
+   ],
+   "answer": "No",
+   "basis": "~~Thermal storage is modelled for the emergency sink options (E-064: ice 149 t) and power-free heat (E-069), not as a habitat buffer.~~ For the growth rooms, not for the whole base. The heat held by each growth room's water, trays and 8.6 t of shell metal is modelled as it cools with no power (E-506, E-507, E-510), and its hold hours are on D-400 and D-802. Storage is also modelled for the emergency sink options (E-064: ice 149 t) and the power-free heater (E-069). The commons and the corridor have no such sum; for the corridor only the air was counted, for warming up (E-169). [Re-answered for release 2026-12-29-RevGD-E-522 after blind review P413: the old basis left out the room sums made since E-401; the No stands on the commons and the corridor; chosen by Claude [CL].] [Re-recorded for release 2026-12-30-RevGF-E-532: D-400's water panels are now named as titanium, not polyethylene (E-529, DR-216); the water, and so the heat it holds, is the same; the No stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-30-RevGF-E-532: E-529's row now names the right flame test (TP-01), which changes nothing here; the No stands; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "E-064",
+    "E-069",
+    "E-169",
+    "E-506",
+    "E-507",
+    "E-510",
+    "D-400",
+    "D-802",
+    "E-529"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-297",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "The growth rooms' stored heat is modelled (E-506, E-507, E-510), and so are the emergency sink (E-064) and the power-free heater (E-069). The commons and the corridor are not: E-169 counted only the corridor's air."
+    },
+    "to_yes": "A calculation gives the heat capacity of the commons and the corridor (air, water, equipment, structure) and how fast each cools without power and warms without cooling, checked against its limits.",
+    "next_step": {
+     "action": "Run E-507's room model for the commons and the corridor with their own masses from the drawings and the mass register [CL].",
+     "who": "Claude (desk work)",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-297",
+      "why": "heat paths and stored inventory"
+     },
+     {
+      "id": "OI-382",
+      "why": "time to unacceptable temperature after cooling loss"
+     },
+     {
+      "id": "E-064",
+      "why": "emergency sink ice 149 t"
+     },
+     {
+      "id": "E-169",
+      "why": "spine warm-up 34 min"
+     },
+     {
+      "id": "Q-2342",
+      "why": "same gap: time to limits"
+     },
+     {
+      "id": "E-507",
+      "why": "room model with water, trays and shell metal"
+     }
+    ],
+    "recheck_when": "The commons and the corridor have been worked out, or OI-382 or OI-297 is closed."
+   },
+   "evidence_text": {
+    "E-064": "Experiments row: E-064 | Emergency heat sink independent of the habitat loop for H12 (OI-121); O4 egress drawn for H21 (DR-15); Rev M detail gaps (OI-122); Rev N / N2 | prereg, e064_sink.py, inputs, draw_n.py, check_e064.py, review packets (FROZEN_HASHES_E064.txt); round 2 set and amendment A1 frame_check.py (FROZEN_HASHES_E064_round2.txt) | Sink: lightest option meeting 14 sols at 47.5 kW, no shared part with TCS-HAB, rooms at or below 30 C, one-pump-failure tolerant, Moon and Mars; controls S0 must fail and seeded S1x must fail on sharing; independent recompute within 1%. Drawing PASS rule as E-058 with decoy, one fix round; hazard OI-107 rule with decoys and seeded claim | S1 shared emerg [...]",
+    "E-069": "Experiments row: E-069 | Power-free module heat (DR-18): trade of methane/oxygen combustion, paraffin PCM, Li-ion battery, GPHS radioisotope units and thicker insulation for a 100 h no-power hold of the crops at 10 degC; Rev S drawings (new D-340, OI-140 fixes); DR-18 | prereg, sources, e069_heat.py (FROZEN_HASHES_E069.txt 19:42 UTC); round 1 and 2 sets and hazard packet hashed | R-A: a choice at both sites (lightest feasible power-free option, added mass at most 5 t for 4 modules and PuO2 at most 3 kg; battery only if every power-free option is more than 1.5 times its mass). R-B: checker PASS and strict blinded drawing pass, one fix round. R-C: H25, H31, H32 MEET; decoys caught. R-D: 14-sol [...]",
+    "E-169": "Experiments row: E-169 | Spine cooling when the habitat loop TCS-HAB is lost (fan coils on TCS-EM) | prereg, inputs, script, E-062/E-064/E-167/E-168 results hashed in FROZEN_HASHES_E169.txt | R1 survival spine heat, cable losses scaled by (47.5/337)^2, allowances kept [CL]; R2 air-only warm-up to 40 degC, reported; R3 units on TCS-EM = ceil(1.25 x heat / E-168 unit), no spare [CL]; R4 carried in radiator range if at most 5% of sizing load [CL]; R5 TCS-EM headers in spine, conditional; R6 mass. Control C1 reproduces 47.5 kW | Survival heat 0.59 / 0.08 / 0.27 kW (0.94 kW); air-only warm-up about 34 min; TCS-EM units 2 / 1 / 2; 2.0% of sizing load, in range; headers DN25 add 0.056 m2, need 0.28 [...]",
+    "E-506": "Experiments row: E-506 | With no power, does the heat in the water under the floor reach the plants in time? (OI-534, C-456) | prereg_E506.md; amendment A1; model_E506.py; run_E506.py; FROZEN_E506.txt | Coldest room, hard corner: 100 h on the Moon, 11.51 h on Mars with its soil, 6.12 h before it. Fixes tried in a fixed order. Must give the old figures with perfect mixing; a drained room must fail | As drawn: Moon 133.7 h, Mars 9.4 h with its soil and 5.3 h before it. The old one-pot sums said 106.0, 12.1 and 7.0. The shell's 8.6 t of metal, never counted before, carries most of the hold: without it 65.0 h on the Moon and 0.9 h on Mars. A dull finish and 2 m2 of floor openings each way pass e [...]",
+    "E-507": "Experiments row: E-507 | How big must the floor openings be, and how much freeze water and insulation does a room really need? | prereg_E507.md; amendment A1; model_E507.py; run_E507.py; post_E507.py; FROZEN_E507.txt | Smallest openings that still pass every E-506 rule with half of each blocked; least water that gives 110 h on the Moon and passes on Mars; insulation options costed | 4 m2 each way. Moon 155.4 to 157.8 h under its soil, Mars 12.9 to 15.2 h; before the soil 140.0 to 142.1 and 6.2 to 7.9 h. Water needed under the floor: 1,000 to 1,800 L a room on the Moon, 700 to 3,300 L on Mars, so 8.1 t and 4.1 t of today's water are free as a reserve. On Mars 75 mm of aerogel with half the wa [...]",
+    "E-510": "Experiments row: E-510 | What do 75 mm of Mars aerogel and half the freeze water give, room by room, and how should the panels be laid out? (OI-534, OI-548) | prereg_E510.md; amendment A1; run_E510.py; post_E510.py; model_E507.py; FROZEN_E510.txt | Coldest room, half of every floor opening blocked: at least 11.51 h with soil and 6.12 h before it (R1); the same with a closed floor (R2); no state worse than today (R3). Pick between 91 thin and 46 deep panels | 91 panels 50 mm deep: 14.7 h with soil and 9.1 h before it in the coldest room, 17.1 and 11.1 in the warmest; closed floor 12.0 and 7.8 h. Water 1,486 to 1,939 L a room; reserve water 5.43 t (was 4.06). Middle case 27 to 31 h against 31  [...]",
+    "D-400": "Sheet D-400 Pressure vessel arrangement and module section: HOLD 163 / HOLD 76 / spine 26.1 m (3 bays of 8.70 m) / bay 8.70 m / cylinder 13.67 m / overall 17.52 m / section scale bar: 2 m / upper tier / outside diameter 7.70 m / floor 6.94 m wide / 2.55 m clear / 5.09 m to skin / 4.97 m to liner / 2.54 m / HOLD 60 / HOLD 61 / plan scale bar: 10 m / 7.70 / 13.67 / 1.925 / 17.52 / 743 / 7.70 / 12.67 / 1.925 / 16.52 / 697 / 3.44 / 26.10 / 0.859 / 26.96 / 234 / 1,612 / E-049 / 3,903 / E-333 / 11.6 / E-034 / 52 to 74 / E-503 / 42.0 / DR-46 / 35.9 / DR-44 / Growth and commons vessels are 7.70 m outside, the largest that fits the cargo bay with clearance (E-104, DR-39). Ring / frames, wall, liner a [...]",
+    "D-802": "Sheet D-802 Soil cover, deck and beds (Moon and Mars): vessel 7.70 outside / bed 6.00 wide, shaped to the shell / vessel 7.70 outside / bed 6.00 wide, shaped to the shell / deck on posts, 0.215 clear / 75 mm aerogel / hoop box 40 x 40 x 2 mm / waved sheet 0.8 mm, waves 25 mm / post: glass-epoxy tube 55 mm outside, 3 mm wall, 0.15 tall, 1.0 apart, over a shell ring / Bed first: packed soil 6.0 m wide and 1.44 m deep at its edges, shaped to the shell. A bed 3 m wide would let a / room on Mars sag up to 35 mm with no air inside; this one holds it to 15 mm, limit 19 (E-499). / Then the walls, both sides together, then the top from both sides to the middle. One side may never be more / than 0.5 m [...]",
+    "E-529": "Experiments row: E-529 | What is every pipe, duct, wire, tank, frame, cover and seal made of, and does the base still hold and weigh what we said? (Christopher, 2026-12-30) | prereg_E529.md; amendments A1, A2, A3, correction A4; inputs_E529.json; items.py; run_E529.py; results_E529.json; new/ (pipe checks on the new sizes); TP-35_amendment_1.md; drawing_system_RevGF; FROZEN_E529.txt | Every kind of part must end with a material, a grade or limits for its maker, a standard, a wall and joints (R1). No plastic in the cabin that keeps burning at 37% oxygen, no copper, zinc or nickel in plant food, no silver-stripping metal on drinking water, nothing titanium in pure oxygen (R2). Every pipe holds [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-297 | RESOURCE CLOSURE, HEAT AND UNITS (question ledger review, 2026-12-01): one closed account on the P10 crops for water, O2, CO2, nitrogen, phosphorus and trace nutrients, heat and stored inventory over the full stay ([struck: 500 days and 500 sols] [struck: 500 sols on the Moon and on Mars, DR-28] 500 sols on Mars and the same 513.75 days on the Moon, DR-90), with accumulation, losses, startup, maintenance and shutdown needs, minimum and maximum demand, heat paths and worst [...]",
+   "closest_open_items": {
+    "OI-590": "OI-590 GROUND SUPPORT (HOLD 179): what the rooms and corridor stand on. If rooms rest on the ground the corridor belly is 2.13 m up. Planning: rooms on packed beds, corridor on steel stands; settlement between them would strain the doorway necks Claude Open (2026-12-28), from E-484; E-499 (2026-12-2",
+    "OI-167": "OI-167 SAFETY WP4 Heat, power-free heater, emergency heat sink (18 groups) Claude Open; gas bank stand-off held (D-620); berm geometry to draw",
+    "OI-405": "OI-405 HOURLY ENERGY AND HEAT (R-09): one hour-by-hour power and heat simulation across lighting on and off, cooking and robot peaks, pump and cooling failures, one and two reactors out, and emergency heat rejection, with water recovery taken as a range rather than a fixed 98%; daily averages cannot"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P431-016"
+  },
+  {
+   "qid": "Q-0388",
+   "question": "Are dimensions, mass properties, material specifications, and interface definitions synchronized?",
+   "context": [
+    "SECTION 3 — CONFIGURATION, BASELINES AND CHANGE PROPAGATION"
+   ],
+   "answer": "No",
+   "basis": "The mass totals were restated on P10 (E-231), the hardware added after E-181 and the spares costed as ranges (E-233, E-238, E-239), the base split by subsystem with an independent second look (E-234, E-235) and the bookkeeping slips fixed and traced (E-240, E-241: ~~Moon about 207.0 to 208.6 t, Mars 215.7 to 217.3 t~~ ~~E-489 then raised them to 224.5 to 251.6 t on the Moon and 243.3 to 281.0 t on Mars~~ E-489 then raised them to ~~224.5 to 251.6 t~~ ~~230.5 to 259.7 t on the Moon, with the soil deck of E-501, and 243.3 to 281.0 t on Mars~~ ~~238.7 to 307.5 t on the Moon and 251.2 to 327.9 t on Mars, with the soil deck, sized floors and frames, and the equipment that had never been weighed (E-501, E-503, E-505)~~ ~~237.6 to 296.5 t on the Moon and 248.2 to 314.3 t on Mars,~~ ~~239.7 to 298.5 t on the Moon and 250.3 to 316.4 t on Mars (plant food pipes, rails and the water in the pipes added by E-527, register v1.12),~~ 240.8 to 296.8 t on the Moon and 251.3 to 314.7 t on Mars (materials chosen for every part by E-529, register v1.13), with the soil deck, sized floors and frames, and the equipment that had never been weighed (E-501, E-503, E-505), the liner, soil bags and ducts chosen (E-512) and thicker Mars insulation (E-510, E-511)), ~~but per-room re-sizing (HOLD 151, tracked under OI-262) is not done.~~ ~~but per-room equipment re-sizing is not done:~~ per-room equipment re-sizing is now done: the room loads are now on the bigger crop plan (HOLD 151 resolved, E-340), ~~while room air, coolant, water, feeders and panels, harvest, galley, residue and heater holds (152 to 159, tracked under OI-262) remain.~~ ~~while room air, coolant, water, harvest, galley, residue and heater holds (152 to 154 and 156 to 159, tracked under OI-262) remain; feeders and panels are re-sized (HOLD 155 resolved, E-349).~~ ~~while the heater gas hold (HOLD 159, tracked under OI-262) remains;~~ and the heater gas is now re-sized too (HOLD 159, E-375), so every per-room re-size hold is resolved; ~~but dimensions are still not synchronized everywhere: E-375 found the early pre-DR-46 room (radius 4.2 m, 15.5 m long) still read by E-060, E-061, E-062, E-068, E-071 and E-105, whose results reach drawings such as D-100's radiator note (OI-517);~~ and the older models are now on the current room too (OI-517 closed, E-376, E-378); ~~but one dimension is still not synchronized: D-100's radiator area, about 767 to 1,390 m2, is still scaled from E-060 at the earlier 297.5 kW peak and is not rescaled to the bigger plan (OI-101);~~ D-100's radiator area is now scaled to today's 315.2 kW peak, 813 to 1,473 m2 (E-485), and the room tables match the crops on the racks (HOLD 173 resolved, E-485); ~~but two sets of figures are still on older plans: the freeze-protection water of each room uses the first plan's crop areas (E-401, OI-592), and D-205 states that heat-rejection losses and the other ESM lines are still on the earlier plan (OI-270);~~ and each room's freeze-protection water now matches its own crops (E-486); but D-205 states that heat-rejection losses and the other ESM lines are still on the earlier plan (OI-270), and the interfaces still use two values for the water in crop residue (HOLD 181, OI-593); feeders and panels (HOLD 155, E-349), coolant (HOLD 153, E-366), harvest (HOLD 156, E-369, E-370), water and galley (HOLDs 154 and 157, E-371, E-372), residue (HOLD 158, E-373) and room air (HOLD 152, E-374) are now re-sized on the bigger plan. [Re-recorded for release 2026-12-08-RevEM-E-340: HOLD 151 is now resolved, but the equipment re-size holds remain, so the No holds; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-08-RevEM-E-340: E-340's catalog row now says OI-263 is partly addressed (blind review P249); this answer rests on HOLD 151 and the equipment holds, which are unchanged, so the answer is unchanged; chosen by Claude [CL].] [Re-recorded for release 2026-12-09-RevEQ-E-349: feeders and panels are now re-sized (HOLD 155 resolved, E-349), but the other equipment holds remain, so the No holds; checked against the record; chosen by Claude [CL].] [Re-checked against the Rev EQ drawings in E-360 (the copies reviewers read had stopped at Rev EG); still holds.] [Re-answered for release 2026-12-10-RevEY-E-374: the list of open re-size holds had been out of date since E-366 (coolant), because this answer's evidence did not change when later holds closed; corrected now that HOLD 152 is resolved too; heater gas remains, so the No stands; chosen by Claude [CL].] [Re-answered for release 2026-12-10-RevEZ-E-375: with HOLD 159 resolved the per-room re-size reason is gone, but E-375 found an older dimension source still in use, so the No stands on that; fix changed from OI-262 to OI-517, which names the gap; chosen by Claude [CL].] [Re-answered for release 2026-12-10-RevFB-E-378: OI-517 closed by E-376 and E-378, so that reason is struck; the No stands on D-100's unrescaled radiator area; fix changed from OI-517 to OI-101 (heat rejection and radiator capacity); chosen by Claude [CL].] [Re-answered for release 2026-12-28-RevFV-E-485: the radiator reason is gone, but E-485 found E-401 still on the first plan's room areas, and D-205 still names mass lines on the earlier plan, so the No stands; fix changed from OI-101 to OI-270, which owns the mass lines; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFV-E-485: the records of E-485 now carry the date 2026-12-28, the same day as the release; nothing else in them changed, so this answer is unchanged; checked against the record; chosen by Claude [CL].] [Re-answered for release 2026-12-29-RevFW-E-488: E-486 resized the freeze water room by room (OI-592 closed), so that reason is struck; E-487 found the record holds two residue moistures. The No stands on OI-270 and HOLD 181; chosen by Claude [CL].] [Re-answered for release 2026-12-29-RevFX-E-490: E-489 replaced the totals. D-205 (Rev FX) quotes the new ones and still says that heat-rejection losses and the other ESM lines are on the earlier plan. The No stands on OI-270 and HOLD 181; chosen by Claude [CL].] [Re-answered for release 2026-12-29-RevFY-E-501: E-501 adds a deck of 6.0 to 8.1 t that keeps the soil off the Moon's foil blanket, and D-205 (Rev FY) quotes the new total. Heat-rejection losses and the other ESM lines on D-205 are still on the earlier plan. The No stands on OI-270 and HOLD 181; chosen by Claude [CL].] [Re-answered for release 2026-12-29-RevFZ-E-505: E-503 and E-505 raise the totals again and D-205 (Rev FZ) quotes them. Heat-rejection losses and the other ESM lines on D-205 are still on the earlier plan. The No stands on OI-270 and HOLD 181; chosen by Claude [CL].] [Re-answered for release 2026-12-29-RevGB-E-516: D-205 (Rev GB) quotes the new totals. The No stands on OI-270 and HOLD 181; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevGC-E-518: E-378 now states its limits, which were blank; nothing this answer takes from it changed; checked against the record; chosen by Claude [CL].] [Re-answered for release 2026-12-30-RevGE-E-528: the totals moved with register v1.12; the No stands; chosen by Claude [CL].] [Re-answered for release 2026-12-30-RevGF-E-532: the totals moved with register v1.13; materials, walls and weights now come from one list (D-805, D-806); the No stands; chosen by Claude [CL].] [Re-recorded for release 2026-12-30-RevGF-E-532: E-529's row now names the right flame test (TP-01), which changes nothing here; the No stands; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "E-222",
+    "E-231",
+    "E-235",
+    "E-241",
+    "HOLD 151",
+    "OI-262",
+    "E-340",
+    "E-349",
+    "E-366",
+    "E-370",
+    "E-372",
+    "E-373",
+    "E-374",
+    "E-375",
+    "OI-517",
+    "E-376",
+    "E-378",
+    "D-100",
+    "E-485",
+    "OI-270",
+    "D-205",
+    "E-486",
+    "E-487",
+    "HOLD 181",
+    "E-489",
+    "E-501",
+    "E-503",
+    "E-505",
+    "E-510",
+    "E-511",
+    "E-512",
+    "E-527",
+    "question-ledger/projects/mars-to-table/evidence/mass_register/mass_register_v1_12.csv",
+    "E-529",
+    "question-ledger/projects/mars-to-table/evidence/mass_register/mass_register_v1_13.csv"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "CF"
+   ],
+   "fix": "OI-270",
+   "evidence_text": {
+    "E-222": "Experiments row: E-222 | Stale values and overstatements found by ledger review packets P005 to P018: pre-P10 one-unit-out light on D-201 and D-203, pre-Rev DZ room size and mass on D-400, the test-procedure count, the adopt page headline and an unlabelled external date, a P9 claim card, the Moon page's one-left light without the reserve, TP-26's P9 treatments, REQ-028 and REQ-032, blank source statuses, and two ledger facts | check_language_e222.py (E-221 rules, S4 to the 35 count, plus S18 to S27) and check_records_e222.py (C1 to C6) with prereg_E222.md hashed in FROZEN_HASHES_E222.txt before any fix; POST HOC v2 of both after the frozen control failed (disclosed) | Pass if S18 to S27 each [...]",
+    "E-231": "Experiments row: E-231 | Corrected P10 restatement of the mass totals (replaces E-230 after review P079): latest P9 chain (E-181) plus P10 differences, power-share removal scaled | prereg_E231.md, e231_run.py (FROZEN_HASHES_E231.txt, before running); expected value from the review disclosed | PASS only if C1 (start equals E-181's 201.2 and 209.1 t), C2 (same steps on E-230's start reproduce E-230 within 0.1 t) and the decoy (50%-grown below start) pass | C1, C2 and decoy pass. P10: Moon 204.8 t (+3.6 t, 1.8%), Mars 213.4 t (+4.4 t, 2.1%); 1.0 and 0.9 t below E-230. Hardware added after E-181 (E-189, E-194, DR-79, E-203 and others) not yet costed | PASS | Post-E-181 hardware not costed (true  [...]",
+    "E-235": "Experiments row: E-235 | Independent second look at the M-01 subsystem split (OI-270; E-234 was VOID) | prereg_E235.md, agent_prompt_E235.md (names and definitions only, no values), e235_compare.py, copy of E-234 results (FROZEN_HASHES_E235.txt, before the second analyst ran) | R1 independent split adds to M-01 within 0.10 t; R2 AGREE if every subsystem within 0.5 t of E-234 on both bodies; R3 maturity raised only if R1, R2 and controls pass. C1 base reproduces E-046; C2 chain rounds to the published 201.0 / 208.6 t; C3 decoy (power counted twice) must disagree | AGREE. R1 0.0001 t; largest gaps thermal -0.07 / -0.08 t, power generation +0.06 t (E-168 never entered the totals; fan power spli [...]",
+    "E-241": "Experiments row: E-241 | Trace the last OI-308 slip (commons power) and restate | prereg_E241.md, e241_run.py, E-021 and E-240 results (FROZEN_HASHES_E241.txt); sign and rough size known while tracing (disclosed) | R1 replace E-240's item 2 with the traced correction (known errors fixed whatever their size). C1 loop line charged power recomputed from E-021 = 2.187 kW; C2 old bracket returns E-240's range (arithmetic consistency only) | PASS. Commons 4.92 kW = galley 3.27 (charged in kitchen line) + residue loop 1.29 (charged in loop line, which charges 2.19 kW) + mushroom 0.36 (not found). Loop line's other 0.90 kW still charged after the fixed fleet: -0.07 t Moon, -0.08 Mars; mushroom 0 to  [...]",
+    "HOLD 151": "Hold: D-006: HOLD 151 on D-201; second connector length held, not sourced (E-338); D-006: Power chain on the bigger crop plan: module table, peaks, load schedule, feeders; HOLD 151 resolved (E-340); D-005: HOLD 151; D-005: module table, peaks and panel loads (D-100, D-200, D-310) now re-sized, HOLD 151 resolved (E-340); room air",
+    "OI-262": "OpenItems row: OI-262 | P10 FOLLOW-ON (DR-87): place about 15 m2 more lit area in the four rooms (D-310, D-400); re-solve the menu and nutrition on the P10 harvest incl. the potato toxin margin (REQ-038, TP-25); rerun the Moon and Mars load-shed tiers with 16 kW more load; recompute transpiration, IR-01, IR-10, IR-13, IR-14 and E-211's phase-1 values; reset TP-20's pass mark | Claude | Open | steps 1 to 5 done (E-214 to E-217, test procedures v7); Rev DZ drawn 2026-12-01 (E-218); [struck: re-size holds 151 to 159 and Earth chamber HOLD 160 remain] HOLD 151 resolved (E-340, Rev EM); HOLD 160 and HOLD 164 resolved earlier; holds 152 to 159 remain, HOLD 155 narrowed. HOLD 155 RESOLVED 2026-12-0 [...]",
+    "E-340": "Experiments row: E-340 | Is the power chain (room split, peaks, allowance split, light schedule, feeders, main bus, as-drawn layout, commons feeders) still sound on the bigger crop plan (DR-87), and what do all the reported power totals mean side by side (HOLD 151, HOLD 155, OI-263)? | prereg_E340.md 7759a6be; FROZEN_HASHES_E340.txt; the original scripts E-049, E-058 rule, E-062, E-205, E-150, E-151 (layout C), E-177 run byte for byte with only inputs swapped; amendment 1 (E-049 hash guard removed) and amendment 2 (rebuilt aluminium inputs, sha bab97e1e) both before the runs they cover | Each script must first reproduce its published output on its original inputs; decoy: doubled crop areas m [...]",
+    "E-349": "Experiments row: E-349 | Re-total D-205's electrical mass and the Moon and Mars totals on the bigger crop plan, the last piece of HOLD 155 | prereg_E349.md; E-179's converter rule (1.8 kg/kW above 337.1 kW) on E-344's bigger-plan rows; Rev EP hardware less the DR-68 and DR-69 converter additions; E-182 totals plus the change since | HOLD 155 resolved if every electrical row traces to bigger-plan or later results, totals re-totalled by the rule, drawing checks pass, and the sheet says the totals are electrical only | Converters 915 to 958 kg; electrical hardware 15,556 kg; totals Moon 201.2 to 201.6 t, Mars 209.1 to 209.5 t (+441 kg: strings 346, converters 44, cable 51). Scoping sum reproduc [...]",
+    "E-366": "Experiments row: E-366 | Module coolant loops re-sized on the bigger crop plan (HOLD 153, D-320, D-321): does plain water still pass every E-195 rule with the bigger rooms' heat? | evidence/E366/prereg_E366.md (a4ab7d2b) frozen first; E-195's script unchanged (hash matches); only the heat inputs replaced by E-340's bigger-plan peaks; control: the unchanged script on E-195's inputs reproduced E-195's results exactly | HOLD 153 resolved only if water passes K48, K49 (pump at most 2% of duty, speed at most 1.5 m/s) and K50 in all four rooms and every bore is a listed size; four predictions scored | Water passes every rule in all four rooms on the bigger plan (K48, K49: pump 1.3% of duty at most [...]",
+    "E-370": "Experiments row: E-370 | Harvest sheets redrawn on the bigger crop plan (Rev EV, DR-117), with E-143's two hard-coded earlier-plan inputs corrected | evidence/E370/prereg_E370.md (2457b75b) frozen first; E-143 re-run with crop area 334.8 m2 (was 320.4) and rail length 3.13 m (was 3.11), nothing else changed; control reproduced E-369's E-143 files exactly; harvest_model_v4 (only traced values changed); Rev EV by counted patch; control rebuild of Rev EU identical | E-143: no passing must-keep rule may fail (DR-117 template); drawings: differing sheets a subset of D-003, D-004, D-005, D-200, D-410 to D-415; checker D1 to D20 pass | E-143 PASS: no rule changed outcome; lean version L 10.25 to 14 [...]",
+    "E-372": "Experiments row: E-372 | Galley timing, crew hours, power and water on the bigger crop plan's menu (HOLD 157); water run repeated with the galley's figures and the drain-down checked (HOLD 154); Rev EV to Rev EW | evidence/E372/prereg_E372.md (5a7e5018) frozen first; amendments A1 (c4dca95b: totals script corrected to E-145's check_e145g.py after the control caught it; void outputs kept unread) and A2 (8a37e7a9: E-196 drain-down added, which HOLD 154 names); portion-weighted galley models for both menus built the same way (fair baseline); controls reproduced the v4 model, timing, totals (G8 aside) and E-196 exactly | DR-117 template: no passing must-keep rule may fail, fail-to-pass reported; [...]",
+    "E-373": "Experiments row: E-373 | Residue loop and nutrient return on the bigger crop plan (HOLD 158); Rev EW to Rev EX | evidence/E373/prereg_E373.md (8276f5e5) frozen first; E-193 and E-194 scripts unchanged (hashes checked); controls reproduced both results files; residue 7.32 kg/d (E-372) and crop O2 15.56 kg/d (E-340); E-194 inputs rebuilt from this E-193 run with the original rounding; crop N 348 g/d from E-190's 13.2 kg/d scaled by crop O2 [CL] | DR-117 template: no passing must-keep rule may fail; E-193 C2.within_E020_range judged on the control only; differing sheets a subset of D-001, D-003 to D-006, D-100, D-300, D-500, D-501, D-610 | No rule changed. Methane 1.24 to 1.32 m3/d, containment [...]",
+    "E-374": "Experiments row: E-374 | Growth room air, humidity and fan coils on the bigger crop plan (HOLD 152); Rev EX to Rev EY | evidence/E374/prereg_E374.md (080b56cb) frozen first; E-166, E-188 and the E-188 knock-on scripts unchanged (hashes checked); controls reproduced all three results files; inputs from E-340 (heat, light, transpiration, crop O2, lit area, room volume) and E-344 (room equipment and fans), each mapping checked against the originals before the freeze | DR-117 template: no passing must-keep rule may fail; E-166 C1 judged on the control only; recommended option must stay; differing sheets a subset of D-001, D-003 to D-006, D-100, D-310, D-311 | No rule changed; option B (cold plat [...]",
+    "E-375": "Experiments row: E-375 | Power-free heater gas on the current growth room (DR-88) and the bigger crop plan (HOLD 159); Rev EY to Rev EZ | evidence/E375/prereg_E375.md (550db4a6) frozen first, amendment A1 (a2981743: E-069's tank-mass script added for D-340's one hard-coded row); E-069 heat, explore and A1 scripts unchanged (hashes checked); controls reproduced all three outputs; leg G swaps the room shape only (E-069 had used the pre-DR-46 room, sizing_e059), leg P adds the bigger crop plan | DR-117 template: no passing must-keep rule may fail; K3 judged on the control only; a changed choice is reported to Christopher; differing sheets a subset of D-001, D-003 to D-006, D-100, D-200, D-340,  [...]",
+    "OI-517": "OpenItems row: OI-517 | PRE-DR-46 ROOM GEOMETRY STILL IN USE (found in E-375): sizing_e059.json, the early growth room (radius 4.2 m, 15.5 m long, about 1,013 m3), is still read by E-060, E-061, E-062, E-068, E-071 and E-105, and their results reach the drawings (for example D-100's radiator note and the E-068 egress and freeze figures on D-310 and D-700). E-069 was re-run on the current room in E-375 and needed about a fifth less heater gas. Trace which drawn values rest on sizing_e059, re-run each on sizing_dr88 (DR-88), and redraw what changes (DR-116). | Claude | [struck: Open (2026-12-10), from E-375] CLOSED 2026-12-10: the six models re-run on the current room and drawn (E-376, Rev FA) [...]",
+    "E-376": "Experiments row: E-376 | Older models moved from the pre-DR-46 room to the current room (OI-517): E-060, E-061, E-062, E-068 egress and freeze, E-071; Rev EZ to Rev FA | evidence/E376/prereg_E376.md (a87fd392) frozen first; six scripts unchanged (hashes checked); controls reproduced all six published outputs exactly; only the room geometry file differs (sizing_dr88 for sizing_e059); E-105 excluded (it derives the DR-46 room from the old one) | DR-117 template: no passing must-keep rule may fail; E-068 matches_E061 and K3 judged on the control only; predictions records excluded | No pass-to-fail; one fail-to-pass: the Moon module now holds 5 degC for 100 h on insulation alone (E-068 freeze, 1 [...]",
+    "E-378": "Experiments row: E-378 | Escape-set margins on the current room's longest escape route (closes OI-517); Rev FA to Rev FB | evidence/E378/prereg_E378.md (6490a939) frozen first; E-073 with one counted change (route 24.0 to 23.7 min; new hash f4df5562); E-071 unchanged in E-376's current-room sandbox with route_min 23.7; controls reproduced both outputs | DR-117 template: no passing rule may fail | No rule changed. EAN36 60 min sets 2.24 to 2.27 (case A) and 1.91 to 1.94 (case B) times the route; filtering respirator 3.75 to 3.80; the 40% O2 45 min set stays below 1.5 in case B (1.45). D-610 and D-700 redrawn. Checker PASS. Predictions 2 of 2 held | Pass: OI-517 closed | The 23.7 min route is  [...]",
+    "D-100": "Sheet D-100 System block diagram and interfaces: HOLD 1 / HOLD 3 / 86.7 / 12.8 / 25.5 / 34.9 / 47.6 / 322 / 2.54 / 88.6 / 12.7 / 23.4 / 32.9 / 43.6 / 246 / 3.34 / 90.6 / 46.4 / 58.0 / 99.2 / 110.8 / 888 / 4.67 / 89.5 / 55.2 / 66.2 / 116.4 / 127.4 / 1,056 / 5.01 / 355.3 / 127.1 / 173.1 / 283.4 / 329.4 / 2,512 / 15.56 / / / / 5.00 / 5.00 / / / / / / 288.4 / 334.4 / / / E-G1-01, E-G1-02, E-G1-03 / W-G1-01 / A-G1-03 / A-G1-04 / CW-G1-03 / CW-G1-04 / CO2-G1-01 / E-G2-01, E-G2-02, E-G2-03 / W-G2-01 / A-G2-03 / A-G2-04 / CW-G2-03 / CW-G2-04 / CO2-G2-01 / E-G3-01, E-G3-02, E-G3-03 / W-G3-01 / A-G3-03 / A-G3-04 / CW-G3-03 / CW-G3-04 / CO2-G3-01 / E-G4-01, E-G4-02, E-G4-03 / W-G4-01 / A-G4-03 / A-G4-0 [...]",
+    "E-485": "Experiments row: E-485 | Do the room tables (light, heat, air, water, coolant, feeders, stock, harvest) still hold with the refitted crop plan of E-482, and can the lost scripts be rebuilt well enough to say so? (OI-583, HOLD 173) | prereg_E485.md; rebuilt.py (12 lost calculations, frozen before the held-out test); chain.py; run_E485.py; gate_a.py; amendments A1 to A4; FROZEN_E485.txt | Gate A: each rebuilt script matches the plan it was built from and, unseen, the other plan, at printed precision; one constant 5% wrong must fail. Gate B: totals unchanged; no rule that passed may fail; canopy air 0.20 to 0.70 m/s; exchangers at 1.2 times half-loop peak; within 3% of E-482's own estimate; dec [...]",
+    "OI-270": "OpenItems row: OI-270 | P10 MASS ROLL-UP (R-05 F23): every mass line with boundary, source sheet or calculation, maturity, uncertainty basis, owner and change links; 121 t stays history. Gemini's 153.6 to 160.4 t is unverified input | Claude | Open (R-05, 2026-12-01) [struck: PENDING 2026-12-02: add DR-91's 30-day Earth food margin (about 369 kg per Moon crew flight) to the roll-up.] DR-91's 30-day Earth food margin (about 369 kg per Moon crew flight) is food carried, outside the ESM boundary; it belongs in the flight manifests, listed beside the roll-up. [struck: PROGRESS 2026-12-02 (E-230): totals restated on P10, Moon 205.8 t and Mars 214.3 t;] PROGRESS 2026-12-02 (E-231, replacing E-230) [...]",
+    "D-205": "Sheet D-205 Feeder, breaker and main bus schedule: PWR-HAB / MDP-01 / 357.0 / 2349 / 4000 / 16 x 500 kcmil / 4,216 / 5.0 / 0.12 / 137.1 / MDP-01 / ATS-01 / 156.3 / 1028 / 1600 / 7 x 400 kcmil / 1,606 / 7.6 / 0.24 / 73.0 / MDP-01 / ATS-02 / 156.3 / 1028 / 1600 / 7 x 400 kcmil / 1,606 / 28.5 / 0.89 / 273.0 / BKP-HAB / ATS-01 / 156.3 / 1028 / 1600 / 7 x 400 kcmil / 1,606 / 10.2 / 0.32 / 98.0 / BKP-HAB / ATS-02 / 156.3 / 1028 / 1600 / 7 x 400 kcmil / 1,606 / 5.0 / 0.16 / 48.0 / MDP-01 / PNL-G1 normal / 28.0 / 184 / 300 / 2 x 4/0 AWG / 306 / 8.6 / 0.32 / 12.5 / ESB-01 / PNL-G1 essential A / 24.7 / 162 / 250 / 1 x 500 kcmil / 264 / 8.6 / 0.24 / 14.7 / ESB-02 / PNL-G1 essential B / 24.7 / 162 / 250 [...]",
+    "E-486": "Experiments row: E-486 | How much freeze-protection water does each room need on the refitted crop plan, counting its own trays, and does the water on the record still hold? (OI-592) | prereg_E486.md; run_E486.py; amendment A1; FROZEN_E486.txt | R1: the recorded water holds every refitted room above 5 C for 100 h on the Moon at 3x lab blanket flux, own trays counted. R2: so does the resized water. R3: it fits in 10% of the underfloor space. Controls: E-401 and E-400 reproduced; decoy with the potato trays in G4 must be rejected | Recorded water holds 101.3 h (G4) to 130.2 h (G1). Resized: 2,972 / 3,783 / 3,877 / 3,828 L for G1 to G4, 14.46 t a base (15.2 to 17.8 t with tanks); holds 117 to 1 [...]",
+    "E-487": "Experiments row: E-487 | What services does the commons need that no sheet carries, and what do they change? (OI-569, drawing findings F2, F7, F21, F25, F29) | prereg_E487.md; run_E487.py; amendment A1; check_drawings_E487.py; FROZEN_E487.txt | R1: the reserve lasts 7 days with the water in crop residue counted. R2: lightest fix that does not rest on a held test (decoy: rely on the return line). R3: 300 kg of CO2 covers crops, mill and one stuck valve. R4: a line stuck open keeps the room under the crew CO2 limit and the mill still fills in 30 min. R5: a script finds each drawing fix on the new sheets and not on the old | Residue takes out 66.0 kg of water a day on the BVAD value (90%) or 16 [...]",
+    "HOLD 181": "Hold: D-300 owner OI-593; D-300: covers water leaving in crop residue (HOLD 181); D-300: HOLD 181; D-005: HOLD 181; D-301: Make-up by room, without residue water (HOLD 36, HOLD 181)",
+    "E-489": "Experiments row: E-489 | What does the base weigh on the current design, and is everything on the drawings in the total? (OI-270) | prereg_E489.md; run_E489.py; amendments A1 to A5; FROZEN_E489.txt; mass_register_v1_8.csv | R1: every kind of equipment on the sheets is counted, left to others, or missing. R2: the published totals are struck if the low end of the additions passes 0.5%. R3: where a NASA factor or a set charge may already cover a part, the low end assumes it does. R4: the structure charge (DR-44) still has room beside the shells. Controls: the register adds back to E-239, E-121 and the shell area of E-375 are reproduced, three decoys | 159 kinds of equipment: 77 counted, 9 by ot [...]",
+    "E-501": "Experiments row: E-501 | How big is the deck, what does it weigh, and is more water better? (HOLD 178) | prereg_E501.md; run_E501.py; pick_note.md; post_E501.py; check_drawings_E501.py; drawing_system_RevFY; FROZEN_E501.txt | Sized at twice the load; the hanging deck doubles the push on its posts. Least mass flown wins; within 20% the fewest parts outside | Deck, posts and sole plates 6.0 t for the growth rooms, 8.1 t with the commons and corridor: 0.8 mm waved sheet, 40 mm hoops, 55 mm glass-epoxy posts 0.15 m tall. Rooms hold 106.0 to 111.1 h, 102.3 to 107.2 h two weeks after the soil goes on, 94 to 99 h before it. More water instead: 9.25 t, or 4.85 t with posts under the rooms (7.4 to 10 [...]",
+    "E-503": "Experiments row: E-503 | How heavy is the structure beside the shells? (OI-598, HOLD 60, DR-44) | prereg_E503.md; amendments A1, A2; run_E503.py; FROZEN_E503.txt | Twice every load under yield and buckling, sag span/360 on Mars; lightest floor wins, within 10% the one with fewer posts; the sized range replaces the DR-44 charge whichever way it lands | Floor beam 120 x 50 mm every 1.0 m on two posts, 9.3 to 15.2 kg/m2. Floors 5.8 to 9.5 t, rack frames 2.9 to 3.7 t, doors, frames, necks, joints and tunnels 5.1 to 8.0 t: 13.7 to 21.2 t in all, 26.5 t with 25% for parts not thought of, against the 4.0 to 13.2 t the charge left. Shells and structure 52.5 to 74.5 t | PASS; replaces the flat 52 t ( [...]",
+    "E-505": "Experiments row: E-505 | What does the equipment in no mass total weigh? (OI-599) | prereg_E505.md; amendment A1; run_E505.py; check_drawings_E505.py; drawing_system_RevFZ; FROZEN_E505.txt | Every group OI-599 names gets a line or a reason; counts from the sheets by script; a line over 2.3 t is material; the sum is added to the totals | 9.7 to 26.2 t on the Moon, 9.4 to 25.3 t on Mars. Soil-bag cloth 3.1 to 9.4 t, inside liner 2.6 to 6.6 t, ducts and pipes 1.4 to 3.3 t; the rest 2.2 to 6.9 t. Base now 238.7 to 307.5 t (Moon) and 251.2 to 327.9 t (Mars) | ADDED to the totals (register v1.10) | Most unit masses are guesses with a wide band [CL]; no vendor asked. One control compared unlike are [...]",
+    "E-510": "Experiments row: E-510 | What do 75 mm of Mars aerogel and half the freeze water give, room by room, and how should the panels be laid out? (OI-534, OI-548) | prereg_E510.md; amendment A1; run_E510.py; post_E510.py; model_E507.py; FROZEN_E510.txt | Coldest room, half of every floor opening blocked: at least 11.51 h with soil and 6.12 h before it (R1); the same with a closed floor (R2); no state worse than today (R3). Pick between 91 thin and 46 deep panels | 91 panels 50 mm deep: 14.7 h with soil and 9.1 h before it in the coldest room, 17.1 and 11.1 in the warmest; closed floor 12.0 and 7.8 h. Water 1,486 to 1,939 L a room; reserve water 5.43 t (was 4.06). Middle case 27 to 31 h against 31  [...]",
+    "E-511": "Experiments row: E-511 | How much heat may leak past the Mars insulation before a growth room fails, and is that likely? (HOLD 188) | prereg_E511.md; amendment A1; run_E511.py; heater_E511.py; FROZEN_E511.txt | Largest steady leak that still passes E-510's rules, set beside an itemised estimate; PASS only if the top of the estimate is under it | Limit 8.0 W/K a room with 75 mm; 0.5 with 50 mm. Estimate 3.0 to 11.4 (door neck, tunnels, seams, squeezed blanket, valves, pipes). Heater sized for the full leak: 7.61 kW a room, 1.29 t of gas, 1.93 to 2.24 t in composite tanks, 5.24 t in steel. Net change of the insulation decision 2.0 to 2.6 t lighter | NOT SHOWN: a budget on the sheets, to be mea [...]",
+    "E-512": "Experiments row: E-512 | What are the inside liner, the soil bags and the ducts made of, and how heavy are they? (OI-602) | prereg_E512.md; amendment A1; run_E512.py; post_E512.py; check_drawings_E512.py; drawing_system_RevGB; FROZEN_E512.txt | Liner: thinnest pressed sheet under yield at a 685 N crew push where people pass and 165 N behind racks. Bags: lightest in cloth with ten times margin that a crane lifts and that fits. Ducts: sheet gauge from a building code | Liner aluminium 0.5 and 0.4 mm, above the floor only, 2.25 to 2.56 t. Bags 1.0 x 0.5 x 0.5 m, 375 kg, woven aramid, 5,804, 2.18 to 3.05 t. Ducts aluminium 0.64 mm, with pipes 1.72 to 2.68 t. Together 6.15 to 8.29 t against 7.20  [...]",
+    "E-527": "Experiments row: E-527 | Where do the pipes run, how does the water get back to its tank, and can a person hold the rails? (OI-617, OI-618) | prereg_E527.md; amendment A1; routes_E527.py; hyd_E527.py; clash_E527.py; pump_E527.py; rails_E527.py; run_E527.py; results_E527.json; drawing_system_RevGE; walkthrough_src; FROZEN_E527.txt | P1 pumped lines at most 1.2 m/s; P2 pump power; D1 and D2 drains by gravity, at most half full on the Moon, and they fit; H1 and H2 rails to NASA and OSHA figures; S page checks. Control: D-301's own drain line | [struck: NO RESULT YET] Nothing brought the water back: up to 8.27 L/s went up and no return was drawn. New routes, 536 in one list for the sheet and the [...]",
+    "question-ledger/projects/mars-to-table/evidence/mass_register/mass_register_v1_12.csv": "File question-ledger/projects/mars-to-table/evidence/mass_register/mass_register_v1_12.csv (first lines): line,item,in_ESM_boundary,moon_t,mars_t,source,maturity,uncertainty_basis,owner,status,subsystem M-01,\"Last published P9 total (base system, vessels, tier, power hardware and losses, reactor fleet, panels and enclosures)\",yes,201.17,209.07,E-181 (chain E-157 to E-181),1 (desk),ESM equivalency ranges in E-034 (power 29 to 749 kg/kWe Moon); not propagated,Claude,Costed,split in the info rows below M-01.01,of which: structure and volume,yes,52.904,52.904,\"E-234, confirmed by independent E-235 (within 0.08 t)\",2 (two independent desk looks),Bookkeeping split [CL]; see OI-308 for three small  [...]",
+    "E-529": "Experiments row: E-529 | What is every pipe, duct, wire, tank, frame, cover and seal made of, and does the base still hold and weigh what we said? (Christopher, 2026-12-30) | prereg_E529.md; amendments A1, A2, A3, correction A4; inputs_E529.json; items.py; run_E529.py; results_E529.json; new/ (pipe checks on the new sizes); TP-35_amendment_1.md; drawing_system_RevGF; FROZEN_E529.txt | Every kind of part must end with a material, a grade or limits for its maker, a standard, a wall and joints (R1). No plastic in the cabin that keeps burning at 37% oxygen, no copper, zinc or nickel in plant food, no silver-stripping metal on drinking water, nothing titanium in pure oxygen (R2). Every pipe holds [...]",
+    "question-ledger/projects/mars-to-table/evidence/mass_register/mass_register_v1_13.csv": "File question-ledger/projects/mars-to-table/evidence/mass_register/mass_register_v1_13.csv (first lines): line,item,in_ESM_boundary,moon_t,mars_t,source,maturity,uncertainty_basis,owner,status,subsystem M-01,\"Last published P9 total (base system, vessels, tier, power hardware and losses, reactor fleet, panels and enclosures)\",yes,201.17,209.07,E-181 (chain E-157 to E-181),1 (desk),ESM equivalency ranges in E-034 (power 29 to 749 kg/kWe Moon); not propagated,Claude,Costed,split in the info rows below M-01.01,of which: structure and volume,yes,52.904,52.904,\"E-234, confirmed by independent E-235 (within 0.08 t)\",2 (two independent desk looks),Bookkeeping split [CL]; see OI-308 for three small  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-270 | P10 MASS ROLL-UP (R-05 F23): every mass line with boundary, source sheet or calculation, maturity, uncertainty basis, owner and change links; 121 t stays history. Gemini's 153.6 to 160.4 t is unverified input | Claude | Open (R-05, 2026-12-01) [struck: PENDING 2026-12-02: add DR-91's 30-day Earth food margin (about 369 kg per Moon crew flight) to the roll-up.] DR-91's 30-day Earth food margin (about 369 kg per Moon crew flight) is food carried, outside the ESM boundary; i [...]",
+   "closest_open_items": {
+    "OI-502": "OI-502 EARLIER-BASIS SHEETS NOT MARKED WHERE READ (E-362 to E-364): the sheets under open re-size holds (room air D-311, HOLD 152; coolant D-320 and D-321, HOLD 153; water D-301 and D-302, HOLD 154; harvest D-410, HOLD 156; galley D-510, HOLD 157; residue D-500 and D-501, HOLD 158; heater gas D-340,",
+    "OI-409": "OI-409 P10 RESIZE PRIORITY AND ADDITIONS (R-09): both outside reviewers rate the P9 basis still on D-100, D-200, D-202, D-300, D-310, D-320 and D-402 critical, so OI-262's resize is the recommended next engineering release. Add to it: D-501 on the P10 residue basis (HOLD 158), an equipment-by-equipm",
+    "OI-497": "OI-497 D-300 MODULE WATER SCHEDULE ON THE EARLIER CROP PLAN (E-362 register rows 1 to 7): lit areas 85.6, 88.5, 88.5, 77.5 m2 and water transpired 315, 245, 864, 913 kg/d are earlier-plan (E-049) values shown as current; the bigger plan (E-340) gives 88.4, 91.3, 91.3, 84.3 m2 and 327, 253, 937, 994 "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P431-017"
+  },
+  {
+   "qid": "Q-0472",
+   "question": "Are radiation, ultraviolet, vacuum, and dust exposure considered where applicable?",
+   "context": [
+    "SECTION 7 — MATERIALS, STRUCTURES AND MECHANICAL DESIGN"
+   ],
+   "answer": "No",
+   "basis": "~~Crew dose is assessed (E-013, E-014), radiation on power electronics has a written test (P4), and dust is addressed (E-137, TP-22); UV, vacuum and material degradation are not.~~ For some things, not for every material left outside. Considered: crew dose (E-013, E-014), radiation on power electronics (a written test, P4), radiation on the plastic first chosen for the water tanks (a margin of 12 270 times on paper, E-423; those tanks are now titanium with PTFE seals, E-529, and the seals' own margin is not worked out), the Moon insulation blanket in vacuum (E-500, with its test TP-33 written), and dust in the lock (E-137, TP-22). Sunlight on the woven soil bags is named as weakening them, and D-806 says to keep them shaded, but how much they lose is not worked out (OI-589). Not considered: ultraviolet light on anything else, and what vacuum, radiation and dust do over the stay to seals, coatings, cables and covers. [Corrected after blind review P406: one reader showed that E-423 and E-500 cover part of what this answer said was missing, and that OI-289 does not name the gap; OI-611 now does; the answer is unchanged; chosen by Claude [CL].] [Re-recorded for release 2026-12-30-RevGF-E-532: OI-611 now says that every material is on one list (E-529, D-805, D-806); what sunlight, vacuum and dust do to the outside ones is still to be gathered; the No stands; checked against the record; chosen by Claude [CL].] [Corrected for release 2026-12-30-RevGF-E-532 after blind review P428: sunlight on the soil bags has been considered, though not worked out; chosen by Claude [CL].] [Corrected for release 2026-12-30-RevGF-E-532 after blind review P429: E-423's radiation margin was for polyethylene, which E-529 has since replaced with titanium; chosen by Claude [CL].]",
+   "evidence": [
+    "E-013",
+    "E-014",
+    "E-137",
+    "E-423",
+    "E-500",
+    "TP-22",
+    "question-ledger/projects/mars-to-table/evidence/E415/TP-33_blanket_workmanship_test.md",
+    "OI-589",
+    "E-529",
+    "D-806"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-611",
+   "evidence_text": {
+    "E-013": "Experiments row: E-013 | Crew and crop radiation dose trade for shielded (S), unshielded (U) and hybrid (H) greenhouse volume on the Moon and Mars, with determinations for each option (both shown per Christopher) | inputs b184ea20b10fdd37...; prereg 9ef6cd1b3dad0a6e...; script 7b3b3590ef545c86... | R1 baseline surface dose context; R2 U added specialist dose <= 10% of career limit = acceptable; R3 fixed SPE condition; R4 crop dose per cycle <= 0.1 Gy = no acute effects; R5 ESM and dose by option; R6 determination table and lowest-ESM passing option | U adds 28.3 mSv (Moon) and 13.8 mSv (Mars) to a 45 h/week specialist; crops 0.03 to 0.07 Gy per cycle; ESM at 310.8 kW S 328/396, U 124/131, H  [...]",
+    "E-014": "Experiments row: E-014 | Mission-level crew dose budget: Moon maximum stay and rotation count for 15 seats over 513.75 days; Mars transit plus surface dose vs the 600 mSv limit; effect of shielded (S) and unshielded (U) greenhouse options (both shown per Christopher) | inputs 8c103e9221f5d2cb...; prereg c3dfd4cf0f69ffcb...; script 7b07fb2eb8ff5629... | R1 Moon stay per case; R2 rotation required if nominal stay < 513.75 d; R3 Mars exceeds if nominal total > 600 mSv; R4 greenhouse share < 5% at both sites = second-order; R5 determination table S vs U | Moon nominal stay 500 d; 16 people for 15 seats (19 with 100 mSv prior); other solar phase 1,015 d. Mars nominal 955 mSv (transit 662, surface [...]",
+    "E-137": "Experiments row: E-137 | Moon at one-sixth gravity (structure, racks and every gravity-driven function) and the Moon dust lock (OI-224 remainder) | FROZEN_HASHES_E137.txt (prereg, inputs with search terms, script, builder); Rev BF package 48a15c4c...; disclosure: register items written into the frozen script by Claude, search confirms 9 of 10 in the drawings | R1 any function losing more than 10% on the Moon vs Mars gets a response or hold; R2 Mars structure stands if Moon static load is lower; R3 thermosiphon diameter factor; R4 dust lock routine purge 5 min to 0.3 mg/m3; control must reproduce Green 2022 67 min within 2 | Control 66.2 min (pass). 10 of 10 functions flagged (factors 0.44 or [...]",
+    "E-423": "Experiments row: E-423 | Thermal-mass tank construction (OI-547, DR-153): can cosmic rays activate the stored water; which wall and seal materials meet the E-416 rules within E-401's tank mass; how the water is kept clean and what checking costs | prereg_E423.md, inputs_E423.json, run_E423.py; FROZEN_E423.txt | A: two independent routes (lunar soil tritium x3; cosmic-ray flux x cross section x3 x3); PASS if tritium/10 000 + Be-7/5 000 at most 0.01 at saturation, MARGINAL to 0.1; control C1 routes within 10x; decoy fusion-coolant flux must fail. B: 0.5 x 1.2 m panels; G1 no fill, G2 radiation margin 100x, G3 silver loss at most 5% (if silver kept), G4 hatch, G5 at most 3.17 t per base; decoys [...]",
+    "E-500": "Experiments row: E-500 | The Moon blanket again, with the soil where it really sits | prereg_E500.md; run_E500.py; FROZEN_E500.txt | E-497 tests with corrected zones and loads, a 6 m bed, and NIST data for the posts (0.66 W/m K); reproduces E-497 with its inputs | Bags on the blanket 63 to 66 h, or 76 to 80 h with posts under the room. A deck on posts passes in every size tried, 5 MPa and 0.10 m up | Bags on the blanket FAIL; deck PASS | Pessimistic corner: the higher of two measured soil conductivities, 0.4 m of soil, 15% of the shell bare, coldest night | 1 | 2026-12-29",
+    "TP-22": "Test procedure (TP-V7): TP-22 Moon dust lock, TP-23 timed escape walk, TP-24 tasting panel, TP-25 potato toxin and lettuce nitrate lab method, TP-26 Moon low-light crops, TP-27 Earth standby generator, TP-28 Earth chamber outside-pressure proof. TP-20 found the headline claim's real margin: to keep Earth food at most half the menu (REQ-003) once EVA days are counted, the crops must reach 98.6% of the model's yield, a margin of about 1.4%, not the 2.5 points DR-06 set against the 3,020 kcal base. Still not written: the human-factors trial named on the Earth page (a study design, not a pass-fail test; OI-260 keeps it open). v5 adds batch 5 and completes the set: P2 power-free burner at Moon an [...]",
+    "question-ledger/projects/mars-to-table/evidence/E415/TP-33_blanket_workmanship_test.md": "File question-ledger/projects/mars-to-table/evidence/E415/TP-33_blanket_workmanship_test.md (first lines): # TP-33: how much worse than the lab is a blanket fitted the way the Moon base would fit it? AI safety gate not yet passed; human review required (DR-25). Written under DR-144 for OI-534 (HOLD 167). Frozen before any test hardware exists; hash in FROZEN_E415.txt. [CL] marks Claude's choices. ## Plain-language summary - The Moon growth rooms are wrapped in a multilayer insulation blanket. In the lab such a blanket leaks about 0.5 W/m2 (E-068). Blankets fitted on real hardware leak more, through seams, fixings and penetrations. The design assumes 3 times the lab leak (E-068). - E-401 foun [...]",
+    "OI-589": "OpenItems row: OI-589 | SOIL BAGS (HOLD 178): bag cloth and its mass, whether walls 3.9 m high stand, what the load on top does to the insulation and shell, and the real digging and filling rate (RASSOR 2.7 t a day against IPEx 10 t in a lunar day) | Claude | Open (2026-12-28), from E-484; E-499 to E-501 (2026-12-29, DR-202, D-802): the load on the shell is fine on beds 6 m wide, and on the Moon a deck keeps the soil off the blanket. Still open: bag cloth and its mass, whether a 3.9 m wall of bags stands, and the digging and filling rate | E-505 (2026-12-29): one-cubic-foot bags need 3.1 to 9.4 t of cloth for the base; quarter-cubic-metre bags 1.6 to 4.8 t | E-512 (2026-12-29): bags are 1.0  [...]",
+    "E-529": "Experiments row: E-529 | What is every pipe, duct, wire, tank, frame, cover and seal made of, and does the base still hold and weigh what we said? (Christopher, 2026-12-30) | prereg_E529.md; amendments A1, A2, A3, correction A4; inputs_E529.json; items.py; run_E529.py; results_E529.json; new/ (pipe checks on the new sizes); TP-35_amendment_1.md; drawing_system_RevGF; FROZEN_E529.txt | Every kind of part must end with a material, a grade or limits for its maker, a standard, a wall and joints (R1). No plastic in the cabin that keeps burning at 37% oxygen, no copper, zinc or nickel in plant food, no silver-stripping metal on drinking water, nothing titanium in pure oxygen (R2). Every pipe holds [...]",
+    "D-806": "Sheet D-806 Materials: structure, cover, seals and crop hardware: Al-Li 2195-T8 / plate, 4.5 to 6 mm; friction stir / bolted halves / Al-Li 2195-T8 / as the rooms; tunnels 3 mm / welded, bolted / aluminium 6061-T6 / ASTM B221; never welded / A-286 bolts / aluminium 6061-T6 / 6061 faces, 5052 honeycomb / bonded, edge closed / aluminium 6061-T6 / ASTM B221, 40 and 30 mm tube / bolted / aluminium 6061-T6 / ASTM B209 plate, ribbed / A-286 pins / aluminium 5052-H32 / ASTM B209, 0.4 and 0.5 mm / clips / aluminium 6061-T6 / ASTM B221, 38 mm, wall 3 mm / bolted / aluminium 6061-T6 / ASTM B221, glass-epoxy pads / A-286 bolts / aluminium 6061-T6 / 0.8 mm; 40 x 40 x 2 mm / bolted / glass-epoxy G-10CR / [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-611 | OUTSIDE MATERIALS AND THEIR EXPOSURE (question ledger, Q-0472): list every material left outside or in vacuum (soil-bag cloth, aerogel and its cover, foil blanket, deck posts, seals, cables, coatings) with what ultraviolet light, vacuum, radiation, atomic wear and dust do to it over the stay, from published test data. Done so far: tank plastics and radiation (E-423), the Moon blanket in vacuum (E-500, TP-33), dust in the lock (E-137, TP-22). Sunlight on the aramid bags is [...]",
+   "closest_open_items": {
+    "OI-137": "OI-137 Radiation upsets on controllers give no warning (D18): radiation-tolerant controllers or a hot standby (E-066 R6) Claude Open: held on D-310 (Rev Q hold); hardware choice pending",
+    "OI-624": "OI-624 MATERIALS NOT YET PROVEN (E-529, HOLD 193): titanium, PTFE and 316L in our own plant food (TP-35 amendment 1, arm N); a flame test at 37% oxygen for the robot cable jacket and for door seals of silicone rubber; and 22 kinds of part a maker must supply to our limits (D-805, D-806). A materials",
+    "OI-547": "OI-547 THERMAL-MASS TANK CONSTRUCTION (E-416, DR-145): TK-TM-Gn panels for P1 (and P2 if used) carry no foam, sponge or fibre fill; each has a sample port and a low-point drain; each passes the 0.56 m hatch and is bolted, not welded or bonded; liner and seal materials named for long water contact an"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P431-018"
+  },
+  {
+   "qid": "Q-0023",
+   "question": "Are activities outside the project's current scope explicitly identified?",
+   "context": [
+    "SECTION 1 — PROJECT IDENTITY, PURPOSE & SCOPE"
+   ],
+   "answer": "Yes",
+   "basis": "Out-of-scope items are defined in one list, ~~Scope statement v1 (E-304, OI-341)~~ Scope statement v1.1 (E-304, OI-341): it separates what the food system covers, what others provide (habitat systems including the power plant, medical care, the safe haven, cargo, crew and food flights, transit dose), what the design does not use ~~(parts made on site, meshed models)~~ (parts made on site, fluid dynamics and solid finite element programs) and what applies only once hardware exists; each line cites its record and a checker confirmed every citation exists. [Re-checked against the Rev EQ drawings in E-360 (the copies reviewers read had stopped at Rev EG); still holds.] [Re-recorded for release 2026-12-10-RevER-E-363: D-001's revision table now lists Rev ER; D-100's light-schedule note now labels 0.036 kg/h as the peak O2 to remove, net of crew use and residue oxidation, and gives the light start times as 06:00 and 18:00 (Rev ER); this answer does not rest on the changed wording, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevES-E-365: D-001's revision table now lists Rev ES (Rev ES); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevET-E-366: D-001's revision table now lists Rev ET; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevEU-E-368: D-001's revision table now lists Rev EU; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevEV-E-370: D-001's revision table now lists Rev EV; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevEW-E-372: D-001's revision table now lists Rev EW; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevEX-E-373: D-001's revision table now lists Rev EX; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevEY-E-374: D-001's revision table now lists Rev EY; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevEZ-E-375: D-001's revision table now lists Rev EZ; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevFA-E-376: D-001's revision table now lists Rev FA; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-10-RevFB-E-378: D-001's revision table now lists Rev FB; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFC-E-384: D-001's revision table now lists Rev FC; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFD-E-385: D-001's revision table now lists Rev FD; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFE-E-388: D-001's revision table now lists Rev FE; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFF-E-391: D-001's revision table now lists Rev FF; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFG-E-393: D-001's revision table now lists Rev FG; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFH-E-394: D-001's revision table now lists Rev FH; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-11-RevFI-E-395: D-001's revision table now lists Rev FI; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-13-RevFJ-E-400: D-001's revision table now lists Rev FJ; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-13-RevFK-E-402: D-001's revision table now lists Rev FK; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-15-RevFL-E-406: Rev FL added a night boost note and HOLD 168 to D-310 and a night entry check and portable O2 monitor note to D-612 (DR-138, E-406), and updated the register and history sheets; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-16-RevFM-E-408: D-001's revision table now lists Rev FM; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-17-RevFN-E-416: D-001's revision table now lists Rev FN; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-17-RevFO-E-418: D-001's revision table now lists Rev FO; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-18-RevFP-E-420: D-001's revision table now lists Rev FP; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-18-RevFQ-E-424: Rev FQ renamed D-400 HOLD 167 to name polyethylene panels with no silver (DR-154, E-424) and updated the register and history sheets; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-18-RevFR-E-427: Rev FR added the thermal-mass UV loop to D-300 (DR-156, E-427) and updated the history sheets; this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFS-E-476: Rev FS changed only the revision rows, dates and check name on D-001 (E-476); this answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFT-E-483: D-001 lists 54 sheets with the new D-404 and the new revision row (Rev FT). This answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFU-E-484: D-001 lists 55 sheets with the new D-801 and the new revision row (Rev FU). This answer does not rest on the change, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFV-E-485: D-001 has a new revision row (Rev FV) and D-100 changes only room numbers (E-485). This answer does not rest on either, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-28-RevFV-E-485: D-001's Rev FV row is now dated 2026-12-28, the same day as the release. This answer does not rest on the date, so it is unchanged; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFW-E-488: D-001 has a new revision row (Rev FW), one more sentence on units and two shorter abbreviations; D-100 (Rev FW) adds the two CO2 lines of the commons and raises the CO2 store to 370 kg (E-487). This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFX-E-490: D-001 has a new revision row (Rev FX) and nothing else. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFY-E-501: D-001's index lists the new sheet D-802 (soil cover, deck and beds) and its revision table has a row for Rev FY; nothing else changed. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevFZ-E-505: D-001's index lists the new sheet D-803 (floor structure and air ducts) and its revision table has a row for Rev FZ; nothing else changed. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].] [Re-answered for release 2026-12-29-RevGA-E-509: D-001's revision table has a row for Rev GA, which changes nothing here. The scope statement still said that no model uses a grid; since E-491 a few small ones do, and v1.1 corrects its two lines. The Yes stands; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevGB-E-516: D-001's revision table has a row for Rev GB; its sheet index and the rest are unchanged. This answer does not rest on the change, so it stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevGC-E-518: D-001's revision table has a row for Rev GC; its sheet index and abbreviations are unchanged, and the Yes stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevGD-E-522: D-001's revision table has a row for Rev GD; its sheet index and abbreviations are unchanged, and the Yes stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevGD-E-522: the row for Rev GD in D-001's revision table now also names the hooked top rows and the crop table (E-523); nothing else on the sheet changed, and the Yes stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-30-RevGE-E-528: D-001 now lists sheets D-303 and D-804 and Rev GE; no line about scope changed; the Yes stands; checked against the record; chosen by Claude [CL].] [Re-recorded for release 2026-12-30-RevGF-E-532: D-001 now lists the material sheets D-805 and D-806 and Rev GF; no line about scope changed; the Yes stands; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "E-304",
+    "D-001",
+    "D-100",
+    "OI-42",
+    "E-509",
+    "question-ledger/projects/mars-to-table/evidence/E304/Scope_statement_v1_1.md"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-304": "Experiments row: E-304 | Scope statement v1 (OI-341) and a sheet-card title check in the release gate | prereg_E304.md 0248f429; scope_check_e304.py 77af0014 (every bullet cites an existing record; every scope-type N/A answer cited; section 4 cites DR-25); release_gate.py T1 | Publish the statement only if all three checks pass and both controls (made-up E-999; removed Q-2627) are caught; T1 must fail on a copy of drawings.html with the D-006 title removed and pass on the current build | 18 bullets all sourced; 14 of 14 scope-type N/A answers cited (115 others are not-yet); both controls caught; T1 fails on the known-bad page and passes on all current pages | PASS | Statement sets no new bou [...]",
+    "D-001": "Sheet D-001 Drawing index, general notes and abbreviations: Drawing index, general notes and abbreviations / GF / Concept / Symbols, line types and tag formats / GF / Concept / Hold and open item register / GF / Concept / Revision history (complete) / GF / Concept / Hold register continued and open items / GF / Concept / Revision history (continued) / GF / Concept / System block diagram and interfaces / GF / Concept / Electrical one-line diagram and load schedule / GF / Concept / Essential buses ESB-01 and ESB-02 one-line / GF / Concept / Moon power one-line (fission, lunar south pole) / GF / Concept / Earth twin power one-line (Fresno area) / GF / Concept / Mars power one-line (fission, nor [...]",
+    "D-100": "Sheet D-100 System block diagram and interfaces: HOLD 1 / HOLD 3 / 86.7 / 12.8 / 25.5 / 34.9 / 47.6 / 322 / 2.54 / 88.6 / 12.7 / 23.4 / 32.9 / 43.6 / 246 / 3.34 / 90.6 / 46.4 / 58.0 / 99.2 / 110.8 / 888 / 4.67 / 89.5 / 55.2 / 66.2 / 116.4 / 127.4 / 1,056 / 5.01 / 355.3 / 127.1 / 173.1 / 283.4 / 329.4 / 2,512 / 15.56 / / / / 5.00 / 5.00 / / / / / / 288.4 / 334.4 / / / E-G1-01, E-G1-02, E-G1-03 / W-G1-01 / A-G1-03 / A-G1-04 / CW-G1-03 / CW-G1-04 / CO2-G1-01 / E-G2-01, E-G2-02, E-G2-03 / W-G2-01 / A-G2-03 / A-G2-04 / CW-G2-03 / CW-G2-04 / CO2-G2-01 / E-G3-01, E-G3-02, E-G3-03 / W-G3-01 / A-G3-03 / A-G3-04 / CW-G3-03 / CW-G3-04 / CO2-G3-01 / E-G4-01, E-G4-02, E-G4-03 / W-G4-01 / A-G4-03 / A-G4-0 [...]",
+    "OI-42": "OpenItems row: OI-42 | Mars mission dose exceeds the 600 mSv career limit in every case (C-151), driven by transit. Outside the food system's scope: flag for mission architecture (transit vehicle shielding and storm shelter, faster transit, mission timing in the solar cycle, NASA waiver path). Food-system consequence to track: crew-time and specialist assignments if dose budgets force fewer people or shorter surface time | Claude (flag); mission architecture | Open (flag) | UPDATED 2026-11-25: Confirmed by RAD (Hassler et al. 2014): 1.84 mSv/d cruise, 662 mSv for 2 x 180 d. Flag stays with mission architecture.",
+    "E-509": "Experiments row: E-509 | Do the answers of the grid models move when the grids get finer? (OI-291) | prereg_E509.md; amendment A1; run_E509.py; FROZEN_E509.txt | Four or five grids each for E-491, E-499, E-503 and E-507: each halving moves the answer less than the last, or under 0.1%; within 1% (hours) or 3% (stress) of the finest grid; no pass may turn into a fail | Every figure is within 0.06% of its finest grid, and no rule changes sides: Mars before its soil is 6.246 h against 6.243 h, with 6.12 h needed. Nine of ten settle. The shell stress of E-499 moves by up to 0.29% between grids and not in a steady line | Good enough: PASS on all ten. Settles: FAIL on one (shell stress) | Says noth [...]",
+    "question-ledger/projects/mars-to-table/evidence/E304/Scope_statement_v1_1.md": "File question-ledger/projects/mars-to-table/evidence/E304/Scope_statement_v1_1.md (first lines): # Scope statement v1.1: what the Mars to Table food system covers, and what it does not AI safety gate not yet passed; human review required (DR-25). Written by Claude [CL] on 2026-12-05 from the existing records (E-304, OI-341). **v1.1, 2026-12-29: two lines about computer models corrected, after a blind reader found them out of date (packet P393). Nothing else changed.** v1 is kept beside this file. It sets no new boundary: every line points to the drawing, decision or answer that already set it. Where this list and a drawing disagree, the drawing governs until this list is corrected. ## Plain- [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-442": "OI-442 UNITS, CONDITIONS AND CONTEXT SWEEP (E-341): check every number and table on the published pages for its unit, the operating condition or boundary it holds for, and the crop plan or revision it belongs to. The power totals now have these (E-340); no sweep has checked the rest Claude Open (202",
+    "OI-397": "OI-397 SCOPE CHANGE CONTROL (E-311): Write a rule for adding scope (such as the twin and community versions) that names who approves it, what it must show, and how it is recorded against the scope statement. Claude Open (2026-12-06), from the E-311 pointer sweep (amendment 1 re-route)",
+    "OI-422": "OI-422 DESIGN GAP CHECK AGAINST THE STANDARDS (E-314 stage 3): for each standard in the OI-287 register, check the design against its requirements and list the gaps; OI-287 lists the standards but does not check the design against them Claude Open (2026-12-07), from E-314 stage 3 writers"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P431-019"
+  },
+  {
+   "qid": "Q-2475",
+   "question": "Is a refuge or equivalent survival strategy defined?",
+   "context": [
+    "D. Life support, power and thermal",
+    "Yes No Clear",
+    "E. Refuge and compartment isolation"
+   ],
+   "answer": "Yes",
+   "basis": "Refuge strategies are defined: room refuge in the dark (E-071), the habitat storm shelter within reach (E-023, REQ-025), a second way out (DR-15). Defined only, not proven. As first drawn, all six crossover ends opened onto racks or machines (E-481). ~~Rev FT moves them to clear places, checked in the 3D model only (E-482, D-400, D-404).~~ Rev FT moved them to clear floor, but a shell rib then stood in all six openings. Rev GF moves them between the ribs, on paper and checked in the 3D model only (E-531, D-404). [Updated for release 2026-12-28-RevFT-E-483 after Rev FT moved the crossovers; the answer stays the same; chosen by Claude [CL].] [Re-recorded for release 2026-12-29-RevGC-E-518: D-404 adds the air valve's section, its table and a note on the gauge (E-518); the crossover hatch and its places are unchanged, and the Yes stands; checked against the record; chosen by Claude [CL].] [Re-answered for release 2026-12-30-RevGF-E-532: E-531 found the ribs and moved the doors; the Yes stands; chosen by Claude [CL].] [Re-recorded for release 2026-12-30-RevGF-E-532: E-531's row gained a rule on the width of the way to each door, which changes nothing here; the wider question, a 0.75 m strip that crew cross in a growth room on the way, is OI-626; the Yes stands; checked against the record; chosen by Claude [CL].]",
+   "evidence": [
+    "E-071",
+    "E-023",
+    "REQ-025",
+    "DR-15",
+    "E-481",
+    "E-482",
+    "D-404",
+    "E-531",
+    "OI-626"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-071": "Experiments row: E-071 | Safety resolutions from E-069 and E-070 (escape breathing, module refuge in the dark, galley at 34% O2, inside gas shutoff, spine leak isolation, heater ignition) and Rev T drawings with DR-19 sizing | prereg, sources_e071.json, e071_safety.py (FROZEN_HASHES_E071.txt); round 1 and round 2 sets, packets and keys hashed | R-A: adopted escape set margin at least 1.5 at 80 L/min (25 min control below 1.5). R-B: dark refuge at least 4 h, with kit at least 24 h. R-C: checker PASS and strict blinded drawing pass, one fix round. R-D: H21, H07, H16, H31, H13 MEET; decoys and seeded claim rejected | R-A PASS: 25 min control 0.52 (12.5 min at 80 L/min); 90 min filtering respira [...]",
+    "E-023": "Experiments row: E-023 | Solar-storm shelter for the unshielded greenhouse: can greenhouse crew reach the habitat shelter in 30 min with acceptable dose; dedicated shelter cost; no-entry duration; no-shelter control (OI-49) | inputs f9ccd35e5c0bafc5...; prereg 8b7266d2c578a8d8...; script ba5636f4a001a71a... | R1 conservative 150 m within 30 min = habitat shelter usable; R2 design dose at most 25% of every 30-day limit; R3 both pass = no dedicated shelter; R4 no-entry duration and shelter time; R5 no-shelter control | Evac 24.0 min (cons, 150 m), L_max 330 m; design dose skin 14%, lens 13%, BFO 5%; bound skin 37% (16.1 min to 25%); dedicated shelter 1.9 / 3.1 / 6.2 t; no-entry 13 d; Moon up t [...]",
+    "REQ-025": "Requirements row: REQ-025 | Greenhouse in unshielded pressurized volume, with a solar-storm shelter (at least 10 g/cm2, reachable within warning time) and automation of routine plant care | Christopher (decision DR-01) | Decision record DR-01, 2026-11-22 | REQ (adopted) | DECIDED 2026-11-22 by Christopher (OI-41). Basis: E-012 to E-022 (C-145 to C-168). Conditions: storm warning and evacuation, shelter sizing (OI-49), robots that fit 1 m aisles, dosimetry, crop monitoring. Baseline food-system ESM 138 / 201 / 150 t at 311 kW (Moon fission / Moon solar / Mars) [CL note, E-222] This row records a design baseline, not a mission requirement; to be separated in the requirements matrix (OI-284).",
+    "DR-15": "Decision: Second habitat connector at the spine's far end plus crossovers, so trapped crew always have a route out.",
+    "E-481": "Experiments row: E-481 | Where can the crossover tunnels XO-01 to XO-03 really go? (from E-480) | prereg_E481.md; room_solids.json read from the E-478 model; run_E481.py; amendment A1 (all movable commons items, as the rule says) | As drawn listed; straight wall clear of the joint; clear box at both ends with fewest trays lost; half the room diagonal from the main hatch; smallest recognized exit size that passes a breathing set (decoy 0.61 m fails); escape time still within 30 min | As drawn, 6 of 6 ends open onto a rack, shelf, bin or the digester. Clear places exist for all three, 13.0 to 14.3 m from the main hatch, for 20 of 1,024 tray places; hatch 0.76 x 1.22 m opening into the room | S [...]",
+    "E-482": "Experiments row: E-482 | Does the crop plan still fit the racks once the crossover tunnels move, and does the refit overload any room? (OI-577, OI-579) | prereg_E482.md; run_E482.py; amendments A1 (exact search, two methods), A2 (room loads), A3 (air limit coded as written), each hashed before its run; FROZEN_E482.txt | Every crop placed without losing area; crops only move to rooms that grow them; Moon and Mars; no new vessel or plant-height promise; wires, fans, cooling and totals within the printed rules; least added mass wins | Plan needs 1,031 places; drawn 1,024 (7 short); tunnels moved 1,004 (27 short). Four more bays at the far end of each room give 1,036 and hold everything with 5 s [...]",
+    "D-404": "Sheet D-404 Hatch and crossover detail: opening 1.02 / opening 2.032 / neck radius 1.27 / lever, 0.65 long / gauge, no power / 5 sprung bolts / window 0.22 / 3 hinges, 0.11 out / 5 fixed hooks / air valve, bore 0.25, / behind a wire guard / ramp down 1 in 8 / 1.929 / 1.56 / 1.02 / With the door open, 1.88 m of corridor stays clear. The room floor is 0.195 m below the corridor floor. / HOLD 174 / 0.76 / 1.22 / HT-XO-01A, -01B / C1 and G2 / 5.5 in C1; 5.0 in G2 / HT-XO-02A, -02B / G2 and G4 / 6.0 in both / HT-XO-03A, -03B / G1 and G3 / 6.0 in both / Each sits midway between two shell ribs, 1.0 m apart, 20 mm clear of both. Tunnel 0.90 x / 1.36 m outside, 3 mm skin, ribbed. The places used befo [...]",
+    "E-531": "Experiments row: E-531 | Do the shell ribs run through the escape doors, and where can the doors go? (Christopher, 2026-12-30: \"I see a problem\") | prereg_E531.md; amendments A1, A2, A3; inputs_E531.json; run_E531.py; results_E531.json; rib_check.py; rib_new.json; rib_old.json; door_clear.py; way_check.py; way_new.json; way_old.json; walkthrough_src; FROZEN_E531.txt | The opening and its tunnel clear every rib flange by 10 mm at both ends (Y1); no more than 20 trays lost, lanes and escape time kept (Y2, Y3); tunnel and shell hold twice the pressure (Y4); in the 3D model no rib stands in an opening (Y5) and the page looks right (Y6); no pipe in the way and no tray without water (Y7); at least [...]",
+    "OI-626": "OpenItems row: OI-626 | THE STRIP AT THE HATCH END OF A GROWTH ROOM IS 0.72 TO 0.75 M WIDE (E-531 A3, rule Y8): it is where a person crosses from the middle lane to a side lane to reach the escape door. The lanes are 1.0 m and the escape door 0.76 m. Decide a least width for a person in a breathing set, then move the first rack bay, the panels or the rule; time it in the escape walk (TP-23) | Claude (first pass); a human-factors reviewer | Open (2026-12-30), from E-531"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-626": "OI-626 THE STRIP AT THE HATCH END OF A GROWTH ROOM IS 0.72 TO 0.75 M WIDE (E-531 A3, rule Y8): it is where a person crosses from the middle lane to a side lane to reach the escape door. The lanes are 1.0 m and the escape door 0.76 m. Decide a least width for a person in a breathing set, then move th",
+    "OI-609": "OI-609 AIR VALVE BESIDE EACH HATCH NEEDS A GUARD, A BODY AND ITS OWN HANDLE ON THE SHEET (E-513 A2, D-404): D-404 gives only a 0.25 m bore. A disc that size turns through 0.12 m to each side, so it needs a pipe about 0.26 m long through the plate, a guard on both mouths so no hand or sleeve gets in,",
+    "OI-381": "OI-381 REFUGE INDEPENDENT UTILITIES (E-311): Analyse refuge power, air handling and heat rejection on a main bus failure and give the refuge utilities that do not share the essential buses or the common emergency loop, or state the limit. Claude Open (2026-12-06), from the E-311 pointer sweep (stage"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P431-020"
+  },
+  {
+   "qid": "Q-0118",
+   "question": "Are uncertainty and sensitivity considered?",
+   "context": [
+    "SECTION 6 — TECHNICAL CALCULATIONS & SYSTEM INTEGRATION"
+   ],
+   "answer": "Yes",
+   "basis": "Sensitivities are reported in each experiment's limits column (for example E-216 residual scaling, E-220 processing loss).",
+   "evidence": [
+    "site/assets/data/catalog.json",
+    "E-216",
+    "E-220"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "site/assets/data/catalog.json": "File site/assets/data/catalog.json (first lines): { \"Experiments\": { \"cols\": [ \"ID\", \"Question\", \"Frozen instrument (hashes)\", \"Decision rules (preregistered)\", \"Result\", \"Verdict\", \"Sensitivities and limits\", \"Maturity\", \"Date\" ], \"rows\": [ [ \"E-001\", \"Baseline sizing of the non-Earth calorie half: crops only vs crops plus capped SCP\", \"inputs 27278160cb680871...; prereg 63dd4246a3549316...; script 32ff06b7d10c65f1...\", \"R1 lighting > 100 kWe means power-dominated; R2 SCP included if >=10% lower energy at nominal and lower across range; R3 SCP intake vs EFSA-assessed intake\", \"Arm A 451 m2, 109 kW avg lighting. Arm B 334 m2, 82 kW (-25%). SCP supplies 13% of total calories at the nuc",
+    "E-216": "Experiments row: E-216 | Moon and Mars load-shed tiers with the P10 crop load (DR-87, DR-88; OI-262 step 3) | prereg, e216_run.py (E-200 tier function unchanged) and every input hashed in FROZEN_HASHES_E216.txt | v8 rules: R1 one out, robots on, reserve at least 201.2 d; R2 one left reported against 171.2 d (DR-52 flight); R3 light above zero at the 10 kW peak; R4 full load fits with four units | Moon one out 84.0% paused, 80.8 to 82.9% robots on (was 90.0, 86.5 to 88.8); two out 48.8% (was 52.6); one left 13.5%, 157 d against 171.2 (was 15.2%, 166 d); Mars within 0.2 points. R1 (at least 702 d), R3, R4 pass; R2 covered by DR-52. K1 as frozen FAILED: my target was a superseded v6 table row ( [...]",
+    "E-220": "Experiments row: E-220 | Day-by-day food reserve with harvest lag (OI-265): how long does the 2.0 t Moon reserve last when crops already growing still give part of a harvest, and what does losing a whole crop cost? | e220_sim.py, inputs_frozen.json, E220_preregistration.md hashed in FROZEN_HASHES_E220.txt before the run; inputs E-213, E-047, E-216, E-200, E-136 | Covered with margin if the reserve lasts >= 201.2 d (171.2-d gap + 30 d); gap only if 171.2 to 201.2; else extra flight needed. Controls: lag off reproduces E-216 days (C1), no shortfall at full power (C2), P10 1,645.5 kcal (C3); decoy: longer cycles lengthen the reserve (D1) | C1, C2, C3, D1 pass. One unit left: 206 d (was 157 shor [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-363": "OI-363 COMPONENT TEMPERATURE LIMITS (E-311): Set temperature limits for every critical component, not only crops, and check that each degraded operating mode keeps them within those limits. Claude Open (2026-12-06), from the E-311 pointer sweep",
+    "OI-280": "OI-280 LOW-LIGHT YIELD CURVE (E-220): measure yield against light down to 10% and crop survival over 0 to 4 days of darkness (extend TP-26), so the one-unit-left reserve range (157 to 206 days) can narrow Claude Open (E-220, 2026-12-01)",
+    "OI-506": "OI-506 DEEP SHEET CHECK (Rev ES, D-610; both blind judges: not covered): where the safety actions SA-027, SA-049 and SA-056 named in the Action column for IR-01 to IR-05 are defined, and who owns each. Claude Open (2026-12-10), from E-365 sheet check"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P431-021"
+  },
+  {
+   "qid": "Q-1356",
+   "question": "Are material substitutions controlled?",
+   "context": [
+    "SECTION 6 — MATERIALS AND MANUFACTURING"
+   ],
+   "answer": "No",
+   "basis": "Materials are specified ~~(Al-Li 2195-T8 shell, DR-40; ETFE insulation; water coolant, E-195)~~ (D-805 and D-806 list one for every kind of part, E-529), but no substitution control process exists. [Fix changed from OI-289 to OI-360 after the E-311 pointer sweep (both blind reviewers: does not fit) (reviewers did not agree on the better item; chosen by Claude [CL]).] [Re-answered for release 2026-12-30-RevGF-E-532: ETFE is only on the robot's cables (D-411), and only if it passes TP-01; feeder cables had no insulation named, and E-529 chose PTFE tape under glass braid; the No stands; chosen by Claude [CL].] [Corrected for release 2026-12-30-RevGF-E-532 after blind review P428: the cable jacket's test is TP-01, not TP-03, which is about flour dust; chosen by Claude [CL].]",
+   "evidence": [
+    "DR-40",
+    "E-195",
+    "E-529",
+    "D-805",
+    "TP-01"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-360",
+   "evidence_text": {
+    "DR-40": "Decision: Date 2026-11-26. Decided by Christopher Blake Head (answer to HOLD 59: \"Al-Li 2195 (Recommended)\"). AI safety gate not passed; human review required. Planning sizes until licensed structural review (OI-203). Decision: - Shell is Al-Li 2195-T8 (Orion's crew module alloy, friction stir welded). - Wall 4.5 to 6.0 mm with outside stiffening. - T ring frames about 0.10 m deep every 1.0 m. - About 8.6 to 10.9 t of shell and rings per growth vessel (E-113). - [struck: HOLD 59: shell material (metallic or inflatable) and wall thickness, open.] Basis: E-112. The wall is set by: - flown-module practice (ISS walls are 3.3 to 5.3 times pressure-only thickness); - carrying 0.5 m of regolith if  [...]",
+    "E-195": "Experiments row: E-195 | Module half-loop coolant, pump and exchanger (HOLDs 48, 49, 50, 51) | prereg, inputs, script hashed in FROZEN_HASHES_E195.txt | K48 freeze at least 3 K below the 4 degC habitat supply, non-toxic, in production; choose lowest burst temperature, ties to lower pump power. K49 pump at most 2% of duty, velocity at most 1.5 m/s. K50 5 K coil gap to 13 degC supply air; exchanger 1.2 x half peak at 4 K approach. K51 burst-safe at the cold-soak sink (Mars -100, Moon -170 degC). Options water, PG 35%, PG 50%, EG 40% (decoy), HFE-7200 | Water chosen (only fluid passing K48 and K49; pump 1.32% of duty). PG 35% failed K49 narrowly (2.02% on G1). EG fails K48 (toxic, decoy as pred [...]",
+    "E-529": "Experiments row: E-529 | What is every pipe, duct, wire, tank, frame, cover and seal made of, and does the base still hold and weigh what we said? (Christopher, 2026-12-30) | prereg_E529.md; amendments A1, A2, A3, correction A4; inputs_E529.json; items.py; run_E529.py; results_E529.json; new/ (pipe checks on the new sizes); TP-35_amendment_1.md; drawing_system_RevGF; FROZEN_E529.txt | Every kind of part must end with a material, a grade or limits for its maker, a standard, a wall and joints (R1). No plastic in the cabin that keeps burning at 37% oxygen, no copper, zinc or nickel in plant food, no silver-stripping metal on drinking water, nothing titanium in pure oxygen (R2). Every pipe holds [...]",
+    "D-805": "Sheet D-805 Materials: pipes, ducts, wires and tanks: titanium grade 2 / ASTM B338 tube, 0.71 to 1.24 / clamps, PTFE gaskets / titanium grade 2 / ASTM B265 sheet, 0.5 / slip joints, PTFE / PTFE / food grade, 8 / 6 mm / barbs, wire clips / titanium grade 2 / ASTM B338 tube, 0.71 / clamps, PTFE gaskets / PTFE / food grade, 6 / 4 mm / flared, PTFE / titanium grade 2 / ASTM B338 tube, 0.71 / clamps, PTFE gaskets / stainless steel 316L / ASTM A269 tube, 0.71 / face-seal fittings / stainless steel 316L / ASTM A269 tube, 0.71 / clamps, PTFE gaskets / titanium grade 2 / ASTM B338 tube, 0.71 to 0.89 / clamps, PTFE gaskets / titanium grade 2 / ASTM B338 tube, 0.71 / clamps, PTFE gaskets / stainless st [...]",
+    "TP-01": "Test procedure (TP-V7): TP-01 materials at 34 to 37% oxygen (occupancy hold OH-01). Every test has the same parts: what is measured, and with what; a pass rule tied to the design value it closes; a fair comparison or a decoy that must fail; how many repeats; safety; what the design does on a pass and on a fail. The pass rules are fixed now and hashed, so a result cannot move them later. Values marked [CL] are my planning choices; the lab may tighten them before testing, never after. The index at the end lists every test the design needs: 26 in all. 5 are written here and 15 are still to write 32 entries (corrected in v2): 26 procedures, 10 written and 16 still to write 15 written and 11 stil [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-360 | TOLERANCES AND MATERIAL CONTROL (E-311): Run a manufacturing and transport tolerance stack for the 0.15 m clearance and other tight fits, include material variability in the analyses, and set a process that controls material substitutions. | Claude | Open (2026-12-06), from the E-311 pointer sweep",
+   "closest_open_items": {
+    "OI-624": "OI-624 MATERIALS NOT YET PROVEN (E-529, HOLD 193): titanium, PTFE and 316L in our own plant food (TP-35 amendment 1, arm N); a flame test at 37% oxygen for the robot cable jacket and for door seals of silicone rubber; and 22 kinds of part a maker must supply to our limits (D-805, D-806). A materials",
+    "OI-611": "OI-611 OUTSIDE MATERIALS AND THEIR EXPOSURE (question ledger, Q-0472): list every material left outside or in vacuum (soil-bag cloth, aerogel and its cover, foil blanket, deck posts, seals, cables, coatings) with what ultraviolet light, vacuum, radiation, atomic wear and dust do to it over the stay,",
+    "OI-625": "OI-625 WOULD MARS DO BETTER WITH NO ROBOT (E-532): by crew time and weight, harvesting by hand in each room beats one shared robot if a tray takes under about half an hour. Time real hand harvests of each crop (TP-30, TP-31), then ask Christopher whether DR-53 and DR-56 stand. Hand harvest also keep"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P431-022"
+  },
+  {
+   "qid": "Q-1349",
+   "question": "Does every critical material have a defined specification?",
+   "context": [
+    "SECTION 6 — MATERIALS AND MANUFACTURING"
+   ],
+   "answer": "No",
+   "basis": "~~No critical material has a written specification yet; materials are screened only.~~ Nearly every one: D-805 and D-806 give a material, standard, wall and joint for 58 kinds of part, and limits for 22 more that a maker must supply (E-529). Still missing: a figure for the robot cable jacket at our oxygen level, and the finish, cleanliness and tolerance lines a buyer would need. [Re-answered for release 2026-12-30-RevGF-E-532: E-529 wrote the list; the No stands; chosen by Claude [CL].] [Corrected for release 2026-12-30-RevGF-E-532 after blind review P428: what is still missing is named in OI-624, not in OI-289; chosen by Claude [CL].]",
+   "evidence": [
+    "E-529",
+    "D-805",
+    "D-806",
+    "OI-624",
+    "OI-360"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-624",
+   "evidence_text": {
+    "E-529": "Experiments row: E-529 | What is every pipe, duct, wire, tank, frame, cover and seal made of, and does the base still hold and weigh what we said? (Christopher, 2026-12-30) | prereg_E529.md; amendments A1, A2, A3, correction A4; inputs_E529.json; items.py; run_E529.py; results_E529.json; new/ (pipe checks on the new sizes); TP-35_amendment_1.md; drawing_system_RevGF; FROZEN_E529.txt | Every kind of part must end with a material, a grade or limits for its maker, a standard, a wall and joints (R1). No plastic in the cabin that keeps burning at 37% oxygen, no copper, zinc or nickel in plant food, no silver-stripping metal on drinking water, nothing titanium in pure oxygen (R2). Every pipe holds [...]",
+    "D-805": "Sheet D-805 Materials: pipes, ducts, wires and tanks: titanium grade 2 / ASTM B338 tube, 0.71 to 1.24 / clamps, PTFE gaskets / titanium grade 2 / ASTM B265 sheet, 0.5 / slip joints, PTFE / PTFE / food grade, 8 / 6 mm / barbs, wire clips / titanium grade 2 / ASTM B338 tube, 0.71 / clamps, PTFE gaskets / PTFE / food grade, 6 / 4 mm / flared, PTFE / titanium grade 2 / ASTM B338 tube, 0.71 / clamps, PTFE gaskets / stainless steel 316L / ASTM A269 tube, 0.71 / face-seal fittings / stainless steel 316L / ASTM A269 tube, 0.71 / clamps, PTFE gaskets / titanium grade 2 / ASTM B338 tube, 0.71 to 0.89 / clamps, PTFE gaskets / titanium grade 2 / ASTM B338 tube, 0.71 / clamps, PTFE gaskets / stainless st [...]",
+    "D-806": "Sheet D-806 Materials: structure, cover, seals and crop hardware: Al-Li 2195-T8 / plate, 4.5 to 6 mm; friction stir / bolted halves / Al-Li 2195-T8 / as the rooms; tunnels 3 mm / welded, bolted / aluminium 6061-T6 / ASTM B221; never welded / A-286 bolts / aluminium 6061-T6 / 6061 faces, 5052 honeycomb / bonded, edge closed / aluminium 6061-T6 / ASTM B221, 40 and 30 mm tube / bolted / aluminium 6061-T6 / ASTM B209 plate, ribbed / A-286 pins / aluminium 5052-H32 / ASTM B209, 0.4 and 0.5 mm / clips / aluminium 6061-T6 / ASTM B221, 38 mm, wall 3 mm / bolted / aluminium 6061-T6 / ASTM B221, glass-epoxy pads / A-286 bolts / aluminium 6061-T6 / 0.8 mm; 40 x 40 x 2 mm / bolted / glass-epoxy G-10CR / [...]",
+    "OI-624": "OpenItems row: OI-624 | MATERIALS NOT YET PROVEN (E-529, HOLD 193): titanium, PTFE and 316L in our own plant food (TP-35 amendment 1, arm N); a flame test at 37% oxygen for the robot cable jacket and for door seals of silicone rubber; and 22 kinds of part a maker must supply to our limits (D-805, D-806). A materials engineer must read the list | Claude (test text); a materials engineer; Christopher or a maker (build) | Open (2026-12-30), from E-529; no spending approved",
+    "OI-360": "OpenItems row: OI-360 | TOLERANCES AND MATERIAL CONTROL (E-311): Run a manufacturing and transport tolerance stack for the 0.15 m clearance and other tight fits, include material variability in the analyses, and set a process that controls material substitutions. | Claude | Open (2026-12-06), from the E-311 pointer sweep"
+   },
+   "named_fix_text": "OpenItems row: OI-624 | MATERIALS NOT YET PROVEN (E-529, HOLD 193): titanium, PTFE and 316L in our own plant food (TP-35 amendment 1, arm N); a flame test at 37% oxygen for the robot cable jacket and for door seals of silicone rubber; and 22 kinds of part a maker must supply to our limits (D-805, D-806). A materials engineer must read the list | Claude (test text); a materials engineer; Christopher or a maker (build) | Open (2026-12-30), from E-529; no spending approved",
+   "closest_open_items": {
+    "OI-360": "OI-360 TOLERANCES AND MATERIAL CONTROL (E-311): Run a manufacturing and transport tolerance stack for the 0.15 m clearance and other tight fits, include material variability in the analyses, and set a process that controls material substitutions. Claude Open (2026-12-06), from the E-311 pointer swee",
+    "OI-611": "OI-611 OUTSIDE MATERIALS AND THEIR EXPOSURE (question ledger, Q-0472): list every material left outside or in vacuum (soil-bag cloth, aerogel and its cover, foil blanket, deck posts, seals, cables, coatings) with what ultraviolet light, vacuum, radiation, atomic wear and dust do to it over the stay,",
+    "OI-625": "OI-625 WOULD MARS DO BETTER WITH NO ROBOT (E-532): by crew time and weight, harvesting by hand in each room beats one shared robot if a tray takes under about half an hour. Time real hand harvests of each crop (TP-30, TP-31), then ask Christopher whether DR-53 and DR-56 stand. Hand harvest also keep"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P431-023"
+  }
+ ]
+}
