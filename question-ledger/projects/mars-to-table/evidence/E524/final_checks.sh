@@ -1,0 +1,4 @@
+cd /home/claude/e519w; O=/home/claude/e502_walk/out_e524; W=/home/claude/e524w; C=$W/chk; REPO=/home/claude/feedingpotentialfutures
+python3 dump_model.py $O /tmp/dump_e524 > $C/dump.log 2>&1; python3 $W/sound_E524.py /tmp/dump_e524 $W/sound_final.json > $C/sound.log 2>&1; python3 /home/claude/e523w/sweep_E523.py /tmp/dump_e524 $W/sweep_final.json > $C/sweep.log 2>&1
+cd /home/claude/e502_walk; python3 verify_E523.py $O $C/verify.json > $C/verify.log 2>&1; python3 $W/ground.py /tmp/dump_e524 $W/ground_final.json > $C/ground.log 2>&1
+python3 walk_check_E480.py $O $C/walk.json > $C/walk.log 2>&1; python3 xo_check_E482.py $O $C/xo.json > $C/xo.log 2>&1; python3 floor_check_E504.py $O $C/floor.json > $C/floor.log 2>&1; python3 stage_check_E502.py $O $C/stage.json > $C/stage.log 2>&1; python3 soil_check_E502.py $O $C/soil.json > $C/soil.log 2>&1; cd $W; python3 /home/claude/e523w/robot_round_E523.py $O robot_round.json > $C/round.log 2>&1; date > $C/done

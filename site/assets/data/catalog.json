@@ -5649,8 +5649,8 @@
     "Is the 3D walkthrough sound: no floating parts, no flicker, no robot passing through things? (Christopher, 2026-12-29)",
     "prereg_E513.md; amendments A1 and A2; dump_model.py; sound.py; flicker.py; FROZEN_E513.txt; results of both versions",
     "Measured on the triangles the page draws. F1 no loose lump over 5 cm; F2 no two faces of different colour in one place; F3 no robot point more than 5 mm inside anything over its whole round; F4 flicker ten times less. The released version must fail",
-    "Released: loose lumps 135, 133, 128, 127 in the growth rooms, 41 commons, 17 corridor, 5 outside; faces in one place 32, 33, 32, 32, 24, 1, 4; robot clashes 77, 61, 56, 63. New: none of any. Flickering patches from 0.26 and 0.69% of the picture to under 0.001%; single points 3 to 7 times fewer. Cause of the flicker: white lamp housings in the same plane as the dark rack tops",
-    "F1 to F3 PASS; F4 as written FAIL (thin edges still jump), patches gone",
+    "Released: loose lumps 135, 133, 128, 127 in the growth rooms, 41 commons, 17 corridor, 5 outside; faces in one place 32, 33, 32, 32, 24, 1, 4; robot clashes 77, 61, 56, 63. ~~New: none of any.~~ New: none found of any, but the check had a hole: E-524 found 27 loose pieces indoors that it had passed (6 handrails, 21 lamps). Flickering patches from 0.26 and 0.69% of the picture to under 0.001%; single points 3 to 7 times fewer. Cause of the flicker: white lamp housings in the same plane as the dark rack tops",
+    "~~F1 to F3 PASS;~~ F1 PASS as run, wrong in fact (E-524); F2 and F3 PASS; F4 as written FAIL (thin edges still jump), patches gone",
     "Christopher then saw that the hatch's air valve reads as a gauge: redrawn, and the gauge got a moving needle (A2). Design faults found: the valve's disc had no guard (OI-609); the lifting arm must telescope (D-410, D-414); the harvest cell does not fit the tray (OI-605). Shows that parts do not overlap, not that they work",
     "1",
     "2026-12-29"
@@ -5707,6 +5707,72 @@
     "A single round disc may be twisted with up to 59 N m at 17 kPa, 16 times all the lever has left; two half discs 8 times. A sleeve sliding 75 mm over ports takes 1.7 J of the 2.9 J allowed, 5.5 of 5.8 J at 56.5 kPa. Bore stays 0.25 m; 0.87 kPa left on the door; 25 N on a hand; seals at most 480 N/m; 0.19 m deep on the room side",
     "Disc and half discs FAIL, sleeve PASS; both decoys fail as they must; control exact (0.93 kPa)",
     "Hand calculation. The disc figures are upper bounds; at a quarter of them both still fail. Friction, seal force and loss are assumed or from tables. The cam from the door to the fixed plate is not designed",
+    "1",
+    "2026-12-29"
+   ],
+   [
+    "E-519",
+    "What one set of sizes for tray, rack, lift, stations and robot lets every tray leave its place and come back? (OI-605)",
+    "prereg_E519.md; amendments A1 and A2; fit_E519.py; fit_E519_A1.py; endbeam_E519.py; sound.py (E-513, unchanged); sweep_E519.py; walkthrough_src; drawing_system_RevGD; FROZEN_E519.txt",
+    "13 fit rules (5 mm beside each tray, 1.0 m lanes, lift 10 mm longer than the tray, no place lost, racks at most 10% heavier, floor beam still passes) and 3 checks in the 3D model: no robot clash, every tray can leave, and the old model must fail. Least added mass wins. Control: the cell as drawn must fail. Decoys: 0.90 m lanes; a lift 0.45 m deep",
+    "Of six layouts two pass every rule: trays turned a quarter (racks 24 kg heavier) and posts only at the backs of the racks (87 kg lighter over four rooms). The second is adopted: tray unchanged, 0.55 x 0.60 m; posts at 1.105 and 3.30 m from the middle; lifts in pairs on one mast, one down at a time, waiting at 2.82 m; two handoff shelves instead of four; light curtains look down. ~~In the 3D model all 1,023 trays can leave (none of 1,023 before) and the robot touches nothing.~~ In the 3D model the 767 lower trays can leave into a lane; the 256 upper ones were moved along their shelf to a lift by a way nobody had designed (settled in E-523), and only the lifts by the wash station were tested with the robot. Floor beam 222 MPa of 241",
+    "PASS (F1 to F13, S1 to S3); control and both decoys fail as they must; E-503 repeated exactly (0.717 t a room, 234 MPa)",
+    "Rigid boxes in a model, steady loads by hand: no bending of a loaded tray, tolerances, leaves, joints, shaking or sway. Lift mast not sized. The robot needs a wrist that turns 180 degrees. Outer rack feet cover 30% of the wall slots (E-507 allowed half). Options were shaped by sums done before the freeze",
+    "1",
+    "2026-12-29"
+   ],
+   [
+    "E-520",
+    "Raise the water given off by G3's crops by 10%: which tables, sheets and pages follow? (OI-606)",
+    "prereg_E520.md; run_chain_E520.py; tables_diff_E520.py; sheets_diff_E520.py; stale_E520.py; water_nodes_E520.py; tools/room_numbers.json; FROZEN_E520.txt",
+    "12 links written down first. R1 all move; R2 no sheet keeps an old number after redrawing; R3 old numbers on the site are caught by a standing check; R4 changed tables raise an alarm; R5 a null change changes nothing. Decoys: other rooms, light, oxygen, harvest and plant food do not move",
+    "8 of 12 links exist: 401 values in 28 tables and 12 sheets follow. Condensate tank, nutrient tank time, nutrient pumps and the pages do not. Notes on D-300, D-301 and D-801 kept old numbers, and no check watched water. Already wrong today: the claims and safety pages said the water reserve lasts 9.4 or 2.3 days where D-301 gives 11.1 and 2.2",
+    "R1 to R3 FAIL, R4 and R5 PASS (5,660 values and 57 sheets exact); decoys hold except 9 values of the shared make-up line. After the fix no note is left behind and typed water numbers are checked at every release",
+    "One input tested. Tank weights and pump sizes from E-490 are still worked out apart. G3's essential feeders carry 490 A on a 500 A breaker, so more water from G3 would need the next size",
+    "1",
+    "2026-12-29"
+   ],
+   [
+    "E-521",
+    "Join air, humidity, coolant and CO2 of one growth room in one model, then lose one of its two coolant loops: does it hold? (OI-606, R-12)",
+    "prereg_E521.md; amendments A1 and A2; room_E521.py; room_E521_A1.py; room_E521_A2.py; posthoc_A2.py; FROZEN_E521.txt",
+    "Controls: the sheets' day and night, no cooling at all, CO2 time from E-188. J1 lights off and load shed: at most 26.5 degC and 90% humidity; J2 the loop left is not at its limit; J3 half the lights back after 15 min: at most 24.5 degC and 80%; J4 the trip fails: time to act; J5 CO2 valve stuck: at least 1 h. Ten cases a room",
+    "Heat is held in every room (at most 24.1 degC), but with lights and loads off the coil stops drying and humidity reaches 90 to 93%. With the room heater drying the air, on from 72% and full at 76%, it stays at 83% or less. Half the lights: G1 and G2 pass; G3 and G4 reach 81 to 82% in some cases, left over from the first minutes. If the trip fails, G4 passes 26.5 degC in 1.8 minutes. A stuck CO2 valve leaves 2.2 h or more",
+    "J1 FAILS as designed, PASSES with the heater; J2, J4 and J5 PASS; J3 FAILS in G3 and G4 in single cases, none of three fixes passes all. After the fact: letting the lights back only once humidity is under 80% takes 15 to 38 minutes and keeps it at 82% or less",
+    "One well-mixed room, no wall heat. The night line of D-311 (75% humidity) holds at running load, not at design load in G3 and G4 (50 to 55%). My first run had a slip of 1,000 in the CO2 sum, found by J5 and corrected; first results kept",
+    "1",
+    "2026-12-29"
+   ],
+   [
+    "E-522",
+    "How much oxygen do measured wheat stands make at our light, and can the rooms take it? (OI-610)",
+    "prereg_E522.md; amendments A1 to A4; room_o2_E522.py; dampers_E522.py; dampers_A4_E522.py; run_chain_E522.py; diff_E522.py; side_effects_E522.py; FROZEN_E522.txt",
+    "CO2 taken up per mole of light in published whole stands, times our 115 mol a day. Range holds 56 and not 96: keep 56; holds 96 and not 56: our plan is too low; else keep and say uncertain. Then oxygen in each room by the hour: at most 0.5 point above the corridor and at most 494 m3/h together. Control: E-166's 0.50 point. Decoy: today's flows",
+    "Stands measured by NASA (86 days, 20 m2) and Utah State (79 days) took up 0.93 to 1.40 g of CO2 a mole: 78 to 129 g of oxygen a m2 a day at our light, where we plan 56; BioSim gives 96. The difference is straw, not grain. Found on the way: room air was sized on the day's average, but crops make their oxygen in 12 to 20 hours, so all four rooms would pass 34.7%, up to 35.0%, whichever wheat rate is right. Dampers that follow the oxygen reading, up to 180 m3/h a room, hold 23 of 24 cases; the worst reaches 34.74%",
+    "Our plan is too low for gas (rule); fixed flows and the first damper rule FAIL; the second damper rule FAILS one corner of 24 by 0.04 point, adopted with the lamps' own dimming behind it. Control exact after A2; decoy fails as it must. With light tied to growth, 10% more light gives 7.5% more gas and 8% more grain, and nothing moves at today's light",
+    "One figure was seen before the freeze. Papers read by extract, sea-level pressure, other varieties. Dark rooms dip up to 0.2 point deeper, so the entry check matters more (D-612). Extra straw of 3 to 10 kg a day dry is not in the waste unit's size (OI-613). 29 to 59 kg a day of water vapour goes to the corridor, against 24 now",
+    "1",
+    "2026-12-29"
+   ],
+   [
+    "E-523",
+    "How does every crop get from seed to store, and how does a tray leave the upper shelf? (Christopher, 2026-12-29)",
+    "prereg_E523.md; amendment A1; inputs_E523.json; run_E523.py; crop_steps.py; sweep_E523.py; robot_round_E523.py; walkthrough_src; drawing_system_RevGD; FROZEN_E523.txt",
+    "Upper shelf: every place reaches the lift, nobody works above 1.2 m, pull at most half the drive's, nothing to climb to, no runaway, water at every place, fits, at most a tenth of a day; least added mass wins. Control: crew on a platform; decoy: tilted shelf. A crop may stand there only if nothing needs a hand on it. Ten steps for each of 8 crops: none missing without a named fix; no tray over 20 kg; stores match the crop; peanuts dry in 3 days; crew time added. A1: the arm must reach all 8 lifts and 2 shelves",
+    "No sheet moved a tray along the upper shelf (256 of 1,023). Adopted: 8 trays hooked in a row, drawn one place at a time by a drive on the lift; pull 392 N on Earth, 148 Mars, 65 Moon; 237 kg for 32 rows; new trays wait on the other 7 lifts. The robot's fork could not let go of a tray and would have cut 35 mm into the drum at two lifts; it now holds the side wall from the lane. G2's upper rows become 6 bean and 2 peanut, no sweet potato. Potato tray 20.3 to 22.6 kg wet, 17.6 to 19.9 kg after about two days without water. New: drying cabinet, thresher, root store at 14 degC. Of 58 steps 29 were settled today",
+    "PASS after A1; control and decoy fail as they must; five kinds of step were missing (at least three predicted); wet potato tray FAILS the 20 kg limit",
+    "Desk work and a rigid model; no bench or grow test. Friction, handling times and the mass of dryer and root store are planning values [CL]; curing and drying figures from farm guides at Earth pressure; drained potato tray passes by 0.1 kg at worst; adds 0.44 t and 2.4 to 8.9 crew hours a week (guesses)",
+    "1",
+    "2026-12-29"
+   ],
+   [
+    "E-524",
+    "Does the walkthrough work under a thumb, and does anything float? (Christopher, 2026-12-29)",
+    "prereg_E524.md; amendment A1; tap_E524.py; sound_E524.py; ground.py; walkthrough_src; FROZEN_E524.txt",
+    "Emulated phone, taps only. T1 every hatch opens from both sides where a person can stand; T2 every other control does something; T3 nothing floats when only the shell or the ground counts as fixed; T4 the checks of E-523 still pass. Control: the version online must fail T1 and T3",
+    "Online version: 0 of 19 taps opened a hatch (the button had no tap handler, only the E key); 27 loose pieces indoors (6 handrails, 21 lamps); outside 111 of 850 rocks in the air, and the ground ended at 1.6 km, short of the reactors at 3 km and the landing pad. New: 18 of 18 taps open the hatch, on every side of the 10 hatches that has a floor; 136 taps on the other controls, none dead; 0 loose pieces in any room, the corridor or outside",
+    "T1 PASS; T2 PASS (136 taps); T3 PASS; T4 PASS; the control fails T1 and T3 as it must",
+    "An emulated phone, not a real one. Handrails and lamp cords are on no drawing (OI-617); their sizes are guesses. Hills, rocks and cable route are for viewing only. E-513 and E-523 had passed the same faults: the old checks pressed a key and trusted the name of a piece",
     "1",
     "2026-12-29"
    ]
@@ -8673,6 +8739,46 @@
     "E-518; E-480; D-404",
     1.0,
     "Hand calculation with assumed friction; no valve built"
+   ],
+   [
+    "C-470",
+    "In the 3D model ~~every one of 1,023 trays in the four growth rooms can be lifted out of its rack with 1.0 m lanes kept clear, once the rack posts stand only at the backs of the racks; as drawn before, none could~~ all 1,023 trays in the four growth rooms can come out with 1.0 m lanes kept clear: 767 slide into a lane once the rack posts stand only at the backs, and 256 on the upper shelf are drawn along it to a lift; as drawn before, none could",
+    "DERIVED",
+    "~~E-519; D-410; D-414~~ E-519; E-523; D-410; D-414",
+    1.0,
+    "Model of rigid parts; nothing built"
+   ],
+   [
+    "C-471",
+    "Wheat stands measured by NASA and Utah State took up 0.93 to 1.40 g of CO2 per mole of light, which at our light means 78 to 129 g of oxygen per m2 a day against the 56 g we plan; the extra growth is mostly straw",
+    "DERIVED",
+    "E-522; SRC-38; SRC-399",
+    1.0,
+    "Papers read by extract; other varieties, lamps and pressure; worked with 42% carbon"
+   ],
+   [
+    "C-472",
+    "By calculation, a growth room that loses one of its two coolant loops stays under 26.5 degC once lights and other loads are off, but needs its heater to keep the air dry, and half its lights can return after 15 to 38 minutes",
+    "DERIVED",
+    "E-521; D-320",
+    1.0,
+    "One well-mixed room; the return time was worked out after the planned test failed in two rooms"
+   ],
+   [
+    "C-473",
+    "By calculation, a full wet potato tray weighs 20.3 to 22.6 kg at harvest, over the 20 kg limit, and 17.6 to 19.9 kg after about 1.3 to 2.2 days with the water off and the lights on",
+    "DERIVED",
+    "E-523; E-400",
+    1.0,
+    "Harvest index, root mat and water use are planning ranges; not weighed"
+   ],
+   [
+    "C-474",
+    "One root store at 13 to 15.6 degC suits both healing white potatoes (10 to 15.6 degC for 10 to 14 days) and stored sweet potatoes (13 to 15.6 degC, injured below about 12 degC)",
+    "DERIVED",
+    "E-523; SRC-400; SRC-401",
+    1.0,
+    "Farm guides on Earth; white potatoes kept for months want it colder"
    ]
   ]
  },
@@ -8766,7 +8872,7 @@
     "OI-14",
     "Source per-crop intake ceilings beyond potato: lettuce nitrate (EFSA ADI, EU 2023/915), legume antinutrients after cooking, peanut aflatoxin and allergy, celiac prevalence, menu fatigue limits. Until then the 40% single-crop cap stays ASSUMED",
     "Claude",
-    "Open | UPDATED 2026-11-25: E-084: lettuce nitrate at the EU 5,000 mg/kg limit is 50% of ADI at 70 kg, 63% at 55 kg; proposed lettuce acceptance limit 2,400 mg/kg (Rev AF D-611). Potato: see C-373 and new OI-188. Legume antinutrients, aflatoxin, celiac and kale still unsourced."
+    "Open | UPDATED 2026-11-25: E-084: lettuce nitrate at the EU 5,000 mg/kg limit is 50% of ADI at 70 kg, 63% at 55 kg; proposed lettuce acceptance limit 2,400 mg/kg (Rev AF D-611). Potato: see C-373 and new OI-188. Legume antinutrients, aflatoxin, celiac and kale still unsourced. | E-523 (2026-12-29): peanuts go into the drying cabinet the day they are harvested, at 35 degC at most, to 10% water; testing for aflatoxin is still open"
    ],
    [
     "OI-15",
@@ -9300,7 +9406,7 @@
     "OI-103",
     "Safety controls for the 11 Catastrophic hazards in E-057 register v2 that lack two independent designed controls; each control drawn in increment 2 (D-600 controls, D-700 storm path and alarms) and re-scored",
     "Claude",
-    "~~Open~~ MOSTLY DONE 2026-11-23 (E-059): safety layer SIS-01 and 24 safety functions drawn (D-600); 10 of the 11 short Catastrophic hazards now meet the amended rule; H28, H15, H21 remain (OI-111, OI-112); set points, SIS integrity and suppression held. UPDATED 2026-11-24: ~~ESB-01 redundancy (single ATS and single bus)~~ decided DR-16, second essential bus ESB-02 drawn and checked (E-065) | UPDATED 2026-11-28 (E-192, DR-75): alarm and trip set points derived on new D-612 (HOLD 43 resolved, Rev DI); smoke sensitivity and case B set points held as HOLD 145. | UPDATED 2026-11-29: hazard register addendum A1 drafted (G210 nitrogen bottles, G211 inadvertent drain-down, G212 stored wet residue, G213 shared water drain, now guarded by DR-79, G214 double failures beyond basis); all need human review. ~~Rows G179 to G209 exist only as drafts and are to be gathered in the master validation register.~~ | CORRECTION 2026-11-29: rows G179 to G209 are in the live register tab 'Status Rev AE (DR-25)'; G186 to G209 now gathered in master validation register v2.1 as Catastrophic, not severity-scored (P0). All 57 P0 rows are in the P0 human safety review packet v1."
+    "~~Open~~ MOSTLY DONE 2026-11-23 (E-059): safety layer SIS-01 and 24 safety functions drawn (D-600); 10 of the 11 short Catastrophic hazards now meet the amended rule; H28, H15, H21 remain (OI-111, OI-112); set points, SIS integrity and suppression held. UPDATED 2026-11-24: ~~ESB-01 redundancy (single ATS and single bus)~~ decided DR-16, second essential bus ESB-02 drawn and checked (E-065) | UPDATED 2026-11-28 (E-192, DR-75): alarm and trip set points derived on new D-612 (HOLD 43 resolved, Rev DI); smoke sensitivity and case B set points held as HOLD 145. | UPDATED 2026-11-29: hazard register addendum A1 drafted (G210 nitrogen bottles, G211 inadvertent drain-down, G212 stored wet residue, G213 shared water drain, now guarded by DR-79, G214 double failures beyond basis); all need human review. ~~Rows G179 to G209 exist only as drafts and are to be gathered in the master validation register.~~ | CORRECTION 2026-11-29: rows G179 to G209 are in the live register tab 'Status Rev AE (DR-25)'; G186 to G209 now gathered in master validation register v2.1 as Catastrophic, not severity-scored (P0). All 57 P0 rows are in the P0 human safety review packet v1. | E-522 (2026-12-29): room oxygen now holds at 34.7% by dampers that follow the reading; as sized on the day's average it could have reached 35.0%, the trip"
    ],
    [
     "OI-104",
@@ -11154,7 +11260,7 @@
     "OI-412",
     "SEED STOCK AND REPLACEMENT SEED (ledger blind review P204, E-314): for each P10 crop, the seed carried, its viability over the stay at the stored conditions (sourced germination data), the replacement route (seed saved from the crop, or resupply) and how replacement seed is qualified before planting",
     "Claude",
-    "Open (2026-12-06), from ledger blind review P204 (Q-2095)"
+    "Open (2026-12-06), from ledger blind review P204 (Q-2095) | E-523 (2026-12-29): starting stock per crop worked out: wheat 47 g of own grain a day, bean 16 and peanut 5 own seeds a day, sweet potato 7 tips a day from the vines being cut, white potato 1.6 small tubers a day with about 143 resting, lettuce about 626 and kale about 438 seeds a year from Earth, pepper about 56 of its own. Still open: disease carried by saved potato tubers, and how long seed keeps"
    ],
    [
     "OI-413",
@@ -11676,7 +11782,7 @@
     "OI-499",
     "DEEP SHEET CHECK (Rev ER, D-310; plain-review arm; both blind judges: not covered): the record gives no pollination method for the fruiting and seed crops (pepper, dry bean, peanut, sweet potato, wheat) in the sealed growth rooms: self-pollinating or not, vibration or air movement, labour or robot time, and the effect on yield if it is not done.",
     "Claude",
-    "Open (2026-12-10), from E-363 sheet check"
+    "~~Open (2026-12-10), from E-363 sheet check~~ ANSWERED IN PART 2026-12-29 (E-523): wheat, dry bean and peanut pollinate themselves in moving air (0.20 to 0.70 m/s in the rooms); sweet potato and white potato need no pollen; pepper pollinates itself but sets better when shaken, so crew tap the plants at each visit. Still open: the yield if a flower crop is not shaken at 56.5 kPa, for the grow test"
    ],
    [
     "OI-500",
@@ -11868,7 +11974,7 @@
     "OI-531",
     "POTATO TRAY MASS (E-400): the loaded white potato tray is at least 18.1 kg (19.1 kg with a 3 kg tray body) before haulm, roots and root-mat water, against the 20 kg limit (D-415); options: 2 cm media (low end of SRC-182), a two-lift harvest, or a potato-only limit",
     "Claude",
-    "Open (2026-12-13), from E-400"
+    "~~Open (2026-12-13), from E-400~~ SETTLED ON PAPER 2026-12-29 (E-523, DR-210): water off about two days before harvest with the lights on; 17.6 to 19.9 kg. Only 0.1 kg to spare at worst, so weigh real trays in the first grow test"
    ],
    [
     "OI-532",
@@ -12012,7 +12118,7 @@
     "OI-555",
     "FOOD PRESERVATION AND SPOILAGE (DR-170): Christopher: \"I do not want to add an unreasonable amount of mass - I do think we would be foolish not to work out food preservation methods and processes to reduce unnecessary spoilage\"; screen preservation methods for grown food (pickling and fermentation, drying, freezing, sealed storage and others) for spoilage avoided, nutrient retention, mass, power, water, crew time and food safety; preserved surplus also builds the food cover that lets a crew leave the collapse reserve behind (E-448)",
     "Claude (analysis); Christopher (direction)",
-    "Open (2026-12-18), from DR-170; not started; links OI-301 (storage losses), OI-398 (spoiled food in days of cover), E-448; E-450 (2026-12-18): first screen: ADOPT plan-to-eat, dry storage, salt fermentation, drying, freezing; CHECK two-zone tuber storage; REJECT vinegar pickling (mass) and low-acid canning; next: size against the crop plan; DR-172 / E-451, E-452 (2026-12-18): cover as dried wheat 38 to 715 kg by tier; full cover takes 622 to 3,110 d to build, longer than a stay; vinaigrette vinegar ADOPT (57 to 91 g starch a week, cultures only imported), not for pickling; next: per-crop surplus, fermentation safety, alcohol policy; DR-173 / E-454 (2026-12-18): fermentation rule set (2.0 to 2.5% salt, 18 to 23 C, pH below 4.6 within 7 days or discard, logged); vinegar: closed or submerged vessel ADOPT (0 to 0.4 g/day ethanol), open crock REJECT (3.7 g/day); intermediate 4.9 to 9.7% alcohol; alcohol policy awaiting Christopher's decision; vessel test OI-557; DR-174 (2026-12-18): alcohol acknowledged as a capability and an operator's choice; default process-only; open questions in OI-558; E-455 screen done"
+    "Open (2026-12-18), from DR-170; not started; links OI-301 (storage losses), OI-398 (spoiled food in days of cover), E-448; E-450 (2026-12-18): first screen: ADOPT plan-to-eat, dry storage, salt fermentation, drying, freezing; CHECK two-zone tuber storage; REJECT vinegar pickling (mass) and low-acid canning; next: size against the crop plan; DR-172 / E-451, E-452 (2026-12-18): cover as dried wheat 38 to 715 kg by tier; full cover takes 622 to 3,110 d to build, longer than a stay; vinaigrette vinegar ADOPT (57 to 91 g starch a week, cultures only imported), not for pickling; next: per-crop surplus, fermentation safety, alcohol policy; DR-173 / E-454 (2026-12-18): fermentation rule set (2.0 to 2.5% salt, 18 to 23 C, pH below 4.6 within 7 days or discard, logged); vinegar: closed or submerged vessel ADOPT (0 to 0.4 g/day ethanol), open crock REJECT (3.7 g/day); intermediate 4.9 to 9.7% alcohol; alcohol policy awaiting Christopher's decision; vessel test OI-557; DR-174 (2026-12-18): alcohol acknowledged as a capability and an operator's choice; default process-only; open questions in OI-558; E-455 screen done | E-523 (2026-12-29): one root store at 14 degC serves healing potatoes and stored sweet potatoes, so two zones are not needed for the first weeks; potatoes kept for months still want 4 to 10 degC. A drying cabinet at 35 degC at most serves wheat, beans and peanuts"
    ],
    [
     "OI-556",
@@ -12312,19 +12418,19 @@
     "OI-605",
     "THE HARVEST CELL DOES NOT FIT THE TRAY (E-513, D-410, D-414): the tray lift is drawn 0.30 m deep for a tray 0.60 m long, the rack posts leave 0.503 m for a tray 0.55 m wide, and two 0.60 m trays do not fit in 1.18 m. The lifting arm must also telescope in four parts to clear the return duct at 2.80 m, and no air outlet may stand in its path. Settle one set of sizes for tray, rack, lift and arm, then redraw",
     "Claude",
-    "Open (2026-12-29), from E-513"
+    "~~Open (2026-12-29), from E-513~~ DONE 2026-12-29 (E-519, Rev GD): posts only at the backs of the racks, lifts in pairs, two handoff shelves; drawn on D-400, D-410, D-411, D-413, D-414 and D-803 and in the walkthrough. Real hardware stays under OI-232 | E-523 (2026-12-29): the upper shelf's way out and the robot's reach at all 8 lifts are now settled too"
    ],
    [
     "OI-606",
     "CHANGE ONE NUMBER, SEE WHAT MOVES (R-12): raise G4's light by 10% and list every sheet, table and model value that should move and does not; then the same for a water flow and for one coolant loop lost. Also from R-12: join air, coolant and CO2 of one room in one model, and check that people can reach and swap each part",
     "Claude",
-    "Open (2026-12-29), from E-516; next in line. R-12 also asks whether the two nutrient pumps of a room are truly separate: they are on separate buses (E-067), shared suction, filter and controller come under OI-267. The power totals are now on the claims page with what each covers; losses and a list of real machines stay under OI-263 and OI-591 | E-517 (2026-12-29): the light case is done; power and heat follow, plants do not (OI-610), typed copies are now tied to their tables. Still to do: a water flow, one coolant loop lost, one joint model of air, coolant and CO2, and reach for repair"
+    "Open (2026-12-29), from E-516; next in line. R-12 also asks whether the two nutrient pumps of a room are truly separate: they are on separate buses (E-067), shared suction, filter and controller come under OI-267. The power totals are now on the claims page with what each covers; losses and a list of real machines stay under OI-263 and OI-591 | E-517 (2026-12-29): the light case is done; power and heat follow, plants do not (OI-610), typed copies are now tied to their tables. Still to do: a water flow, one coolant loop lost, one joint model of air, coolant and CO2, and reach for repair | E-520 and E-521 (2026-12-29): a water flow, one coolant loop lost and one joint model of a room are done. Left: can people reach and swap each part, and the tank weights and pump sizes of E-490 that no table drives"
    ],
    [
     "OI-607",
     "NO ALLOWANCE FOR FOOD LOST AFTER HARVEST (E-515): the menu uses every gram of the planned harvest. The crop plan keeps 4.8% in hand against the rule that Earth food is at most half (E-213), but no food is set aside to replace a loss. Set a loss figure with sources for each crop (trimming, spoilage, spilled grain, failed trays), then choose: grow more, cut the grown grams, or fill from Earth food; check how much of the reserve a normal year of losses would use",
     "Claude (figures, options); Christopher (the choice, because of DR-06)",
-    "Open (2026-12-29), from E-515; feeds the food model's failure cases (OI-398)"
+    "Open (2026-12-29), from E-515; feeds the food model's failure cases (OI-398) | E-522 (2026-12-29): Utah State's wheat gave 0.40 g of grain a mole of light against our 0.17, so spare yield may cover part of a loss, if a grow test at our pressure shows it"
    ],
    [
     "OI-608",
@@ -12342,7 +12448,7 @@
     "OI-610",
     "LIGHT DOES NOT REACH THE PLANTS IN OUR TABLES (E-517): oxygen, CO2, water, plant food and harvest are taken per square metre at one light level, and lamp count and the light left with a reactor out (E-216) stand alone. BioSim's wheat model gives +6.3% oxygen, +6.5% grain and +4.1% water for +10% light, but makes 96 g of oxygen per m2 a day at normal light where we plan 56. Find out which is nearer the truth, from measured wheat stands, then add the link",
     "Claude",
-    "Open (2026-12-29), from E-517"
+    "~~Open (2026-12-29), from E-517~~ ANSWERED 2026-12-29 (E-522): measured stands make 78 to 129 g where we plan 56, so BioSim's 96 is nearer. The food plan and the crew's oxygen stay on 56, the careful side; room air is now sized for 129. The link from light to growth is in run_chain_E522.py and is used in every what-if from now on. The waste loop is OI-613"
    ],
    [
     "OI-611",
@@ -12355,6 +12461,36 @@
     "WHO MAY CHANGE WHAT (question ledger, Q-1454): write down who can change the repository, the catalog Sheet, the Drive folder, the D: drive copies and the site, with what rights, how access is given, reviewed and taken away, and whether the repository's main branch should be protected against direct changes (on 2026-12-29 it is not)",
     "Claude",
     "Open (2026-12-29), from blind review P411 of Q-1454"
+   ],
+   [
+    "OI-613",
+    "A REAL WHEAT STAND GROWS MORE STRAW THAN WE PLAN (E-522): at the measured rates wheat would add 3 to 10 kg of dry straw a day to the 7.33 kg the waste unit is sized for, and lock up the CO2 it holds until the straw is burned. Work out the carbon and oxygen loop hour by hour at 78, 96 and 129 g of oxygen, the waste unit's size, and what the crop does if CO2 runs short. Also: Utah State got 60 g of grain a day at 150 mol, more than twice our planning yield per mole, so the wheat area may be larger than needed; only a grow test at 56.5 kPa can say (DV-191)",
+    "Claude (sums); Christopher or a lab (grow test)",
+    "Open (2026-12-29), from E-522; next in line"
+   ],
+   [
+    "OI-614",
+    "WHAT FOLLOWS FROM ROOM AIR THAT FOLLOWS OXYGEN (E-522, DR-209, D-310): choose the dampers (36 to 180 m3/h) and the fan that moves the air; tell the habitat it gets 29 to 59 kg of water vapour a day from the rooms instead of about 24; decide who works in a dark room that dips up to 0.4 point below the corridor; put the rule in the control schedule and fold the 0.09 t lighter racks of E-519 into the mass table at its next update",
+    "Claude (first pass); a maker",
+    "Open (2026-12-29), from E-522"
+   ],
+   [
+    "OI-615",
+    "THE DRYING CABINET, THRESHER AND ROOT STORE HAVE NO PLACE YET (E-523, HOLD 189): find room for them in the commons (D-510), feed and control them (D-200, D-512), put them on the parts and mass lists with the row drives and hooks (0.44 t in all, less the 0.09 t of E-519), and keep grain dust safe in air at up to 34% oxygen, as the mill already is (D-500, SF-38)",
+    "Claude (first pass); a fire-safety reviewer",
+    "Open (2026-12-29), from E-523"
+   ],
+   [
+    "OI-616",
+    "BENCH TEST OF THE HOOKED UPPER ROW (E-523, HOLD 190): eight trays at 20 kg on runners, clean and dirty: pull, a hook that breaks, letting go when the tray is lowered, a stranded row fetched with an empty tray, leaves tangled between trays, and the drip and open gutter; then the drip in low gravity. The row also needs its own water valve within reach",
+    "Claude (procedure); Christopher or a maker (build)",
+    "Open (2026-12-29), from E-523; no spending approved"
+   ],
+   [
+    "OI-617",
+    "HANDRAILS AND LAMP MOUNTS ARE ON NO DRAWING (E-524): put handrails for the corridor, the hatches and the rooms on D-206, D-400 and D-510 with height, gap for a gloved hand, bracket spacing and the pull they must take in low gravity, from a sourced standard; show how ceiling lamps are held; then set the 3D model to them",
+    "Claude (first pass); a human-factors reviewer",
+    "Open (2026-12-29), from E-524"
    ]
   ]
  },
@@ -16338,6 +16474,166 @@
     "https://xp20.ashrae.org/SupplementalFiles/PHVAC9/Fitting_Loss_Coefficients.pdf",
     "E-518: intake hood loss 1.53 at 0.3 of a bore and 1.39 at 0.4",
     "SECONDARY (handbook table, read by search extract)",
+    "2026-12-29"
+   ],
+   [
+    "SRC-399",
+    "Carbon Dioxide and Water Exchange Rates by a Wheat Crop in NASA's Biomass Production Chamber: Results from an 86-Day Study (NASA TM 102788)",
+    "Wheeler R.M., Sager J.C. (Bionetics; NASA KSC)",
+    "1990",
+    "https://ntrs.nasa.gov/citations/19900016137",
+    "E-522: 20 m2, 534 umol/m2/s for 20 h, net 860 g CO2 a day, about 40 kg dry at harvest, 4.5 L/m2/d of water",
+    "PRIMARY (read by extract)",
+    "2026-12-29"
+   ],
+   [
+    "SRC-400",
+    "Potato, Harvest and Storage",
+    "University of Massachusetts Extension",
+    "current",
+    "https://www.umass.edu/agriculture-food-environment/vegetable/fact-sheets/potato-harvest-storage",
+    "E-523: skins heal at 10 to 15.6 degC and 95% humidity for 10 to 14 days",
+    "SECONDARY (farm guide, read by extract)",
+    "2026-12-29"
+   ],
+   [
+    "SRC-401",
+    "Harvesting and Curing Sweet Potatoes (ANR-1111)",
+    "Alabama Cooperative Extension System",
+    "2020",
+    "https://www.aces.edu/wp-content/uploads/2019/03/ANR-1111-Harvesting-Curing-Sweet-Potatoes_093020L-A.pdf",
+    "E-523: cure at 29.4 degC and 90 to 95% humidity for 4 to 7 days, unwashed; store at 13 to 15.6 degC; injury below 12.2 degC",
+    "SECONDARY (farm guide, read by extract)",
+    "2026-12-29"
+   ],
+   [
+    "SRC-402",
+    "Peanut drying and curing (BSE-246, publication 442-062)",
+    "Virginia Cooperative Extension",
+    "current",
+    "https://accomack.ext.vt.edu/content/dam/pubs_ext_vt_edu/442/442-062/BSE-246.pdf",
+    "E-523: about 50% water when dug, 10% to keep; no warmer than 35 degC, 27 degC for seed",
+    "SECONDARY (farm guide, read by extract)",
+    "2026-12-29"
+   ],
+   [
+    "SRC-403",
+    "Small-scale Dry Bean Post-Harvest",
+    "Washington State University",
+    "current",
+    "https://vegetables.wsu.edu/small-scale-dry-bean-post-harvest/",
+    "E-523: whole plants must be dry before threshing; about three days in hot sun",
+    "SECONDARY (farm guide, read by extract)",
+    "2026-12-29"
+   ],
+   [
+    "SRC-404",
+    "Dry Bean Harvest",
+    "Saskatchewan Pulse Growers",
+    "current",
+    "https://saskpulse.com/growing-pulses/dry-beans/dry-bean-harvest/",
+    "E-523: harvest at 16 to 22% seed water; below 14% beans crack",
+    "SECONDARY (farm guide, read by extract)",
+    "2026-12-29"
+   ],
+   [
+    "SRC-405",
+    "Wheat test weight and delayed harvest (Crop and Soil Environmental News)",
+    "Virginia Cooperative Extension",
+    "2006",
+    "https://www.sites.ext.vt.edu/newsletter-archive/cses/2006-06/wheattestweight.html",
+    "E-523: grain about 37% water when ripe, harvested at 13 to 15%",
+    "SECONDARY (farm guide, read by extract)",
+    "2026-12-29"
+   ],
+   [
+    "SRC-406",
+    "Grain Quality Fact Sheet 11: wheat equilibrium moisture (GQ-11)",
+    "Purdue University Extension",
+    "1993",
+    "https://www.extension.purdue.edu/extmedia/GQ/GQ-11.pdf",
+    "E-523: water left in soft wheat by air of a given humidity",
+    "SECONDARY (farm guide, read by extract)",
+    "2026-12-29"
+   ],
+   [
+    "SRC-407",
+    "Bell Pepper: Postharvest Handling and Storage",
+    "University of California, Davis",
+    "current",
+    "https://postharvest.ucdavis.edu/node/8026",
+    "E-523: 7.5 degC is best; 5 degC marks the fruit after two weeks",
+    "SECONDARY (farm guide, read by extract)",
+    "2026-12-29"
+   ],
+   [
+    "SRC-408",
+    "LD 180 laboratory thresher",
+    "Wintersteiger Seedmech (manufacturer)",
+    "current",
+    "https://www.wintersteiger.com/seedmech/en/products/laboratory-machines/laboratory-threshers/ld-180",
+    "E-523: about 60 kg, 0.75 kW, 0.75 m long; cereals and peas",
+    "PRIMARY (maker's data, read by extract)",
+    "2026-12-29"
+   ],
+   [
+    "SRC-409",
+    "Pollination and Fertilization in the Vegetable Garden",
+    "Iowa State University Extension",
+    "current",
+    "https://yardandgarden.extension.iastate.edu/how-to/pollination-and-fertilization-vegetable-garden",
+    "E-523: beans and peppers pollinate themselves",
+    "SECONDARY (farm guide, read by extract)",
+    "2026-12-29"
+   ],
+   [
+    "SRC-410",
+    "Possible Reproductive Factors Contributing to Outcrossing in Peanut",
+    "Knauft D.A., Chiyembekeza A.J., Gorbet D.W. (Peanut Science 19:29-31)",
+    "1992",
+    "https://doi.org/10.3146/i0095-3679-19-1-7",
+    "E-523: 1.5 to 8% of seed from other plants, so peanut mostly pollinates itself",
+    "PRIMARY (abstract)",
+    "2026-12-29"
+   ],
+   [
+    "SRC-411",
+    "Apparatus and method for transporting growing plants (US patent 4,476,651)",
+    "US Patent and Trademark Office",
+    "1984",
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4476651",
+    "E-523: plant channels that move past fixed drips and an open gutter, with nothing to unplug",
+    "PRIMARY (patent, read by extract)",
+    "2026-12-29"
+   ],
+   [
+    "SRC-412",
+    "Growth of sweet potato in the Tuskegee film system with shoot tip harvests (NTRS 19910018751)",
+    "Tuskegee University; NASA",
+    "1991",
+    "https://ntrs.nasa.gov/citations/19910018751",
+    "E-523: 15 cm vine tips; tips cut every two weeks did not lower root yield",
+    "PRIMARY (read by extract)",
+    "2026-12-29"
+   ],
+   [
+    "SRC-413",
+    "Bumble bees in greenhouse vegetable production",
+    "Michigan State University Extension",
+    "current",
+    "https://www.canr.msu.edu/news/bumble-bees-in-greenhouse-vegetable-production",
+    "E-523: shaking helps peppers set fruit",
+    "SECONDARY (farm guide, read by extract)",
+    "2026-12-29"
+   ],
+   [
+    "SRC-414",
+    "Movable gutter system for lettuce and herb production",
+    "Codema (manufacturer), in FloraCulture International",
+    "current",
+    "https://aiph.org/floraculture/news/codema-launches-movable-gutter-system-for-lettuce-and-herb-production/",
+    "E-523: rows of plants moved to the harvest end by machine in working farms",
+    "PRIMARY (maker's data, read by extract)",
     "2026-12-29"
    ]
   ]

@@ -1,0 +1,8 @@
+# E-519 amendment A1 (2026-12-29 14:55 PT)
+AI safety gate not yet passed; human review required (DR-25). Written after the first run (results_fit_E519.json) and before the runs named here.
+
+**What the first run said.** A fails F1, F2 and F6 as it must; both decoys fail as they must. B fails F8, E fails F4, F7 and F12, F fails F1, F2 and F7. C and D hold every rule. D is lighter (87 kg less rack than today over the base, against 24 kg more for C) and a tray lies the same way everywhere, so by the frozen rule D is chosen.
+
+1. **D2 [CL]: D with the inner pair 1.21 m wide instead of 1.18.** With 1.18 the drum's housing (1.2 m) cannot be turned, so three stations must change column. With 1.21 it can, and none has to. Same rules, no change to any of them. If D2 fails a rule, D stands.
+2. **F13b, a check I had left out:** the ends of the rack runs at launch (E-503 amendment A3: 6 g along the room and 2 g across). Rule: the end beams (120 x 50 mm, 5 mm flanges) and their posts (60 mm, 2.5 mm wall) as drawn on D-803 still pass, or the thicker section they need is reported and drawn. Control: with today's racks the script gives 353 MPa on the thin beam and 234 on the thick one.
+3. **S2 in detail.** Lower racks: the tray rises 20 mm off its shelf, moves sideways until it is wholly over the lane, in 10 mm steps, with 5 mm of slack taken off its outline. Upper tier: the tray moves along the row, over the places in front of it (its block is emptied from the lift end), onto the lift platform, which then goes down to 0.90 m. A clash is any triangle of the model inside the tray's box, other than trays and crops. The box is 0.55 x 0.60 x 0.11 m.

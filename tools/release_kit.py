@@ -122,6 +122,8 @@ def gate():
     for p in ("audit.html", "ledger.html", "quality.html"):
         if name not in R(p): fails.append(f"{p} does not show release {name}")
     if rel["catalog_sha256"] != sha("assets/data/catalog.json"): fails.append("catalog hash differs from release.json")
+    pk = [f for f in glob.glob(os.path.join(S, "files", "Mars_to_Table_Drawing_Package_*.pdf"))]   # E-519: release.json once kept the hash of a package that had been rebuilt
+    if len(pk) != 1 or rel.get("package_sha256") != hashlib.sha256(open(pk[0], "rb").read()).hexdigest(): fails.append("package_sha256 in release.json is not the hash of the drawing package served")
     for d in rel["documents"]:
         if not os.path.exists(os.path.join(S, d["path"])) or sha(d["path"]) != d["sha256"]: fails.append(f"document changed or missing: {d['path']}")
     if {d["path"] for d in rel["documents"]} != {d["path"] for d in documents()}: fails.append("document list differs from the files served")

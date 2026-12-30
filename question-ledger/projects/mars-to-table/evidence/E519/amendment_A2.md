@@ -1,0 +1,6 @@
+# E-519 amendment A2 (2026-12-29 15:15 PT)
+AI safety gate not yet passed; human review required (DR-25). Written while building the model, after S1 passed once and before the sweep (S2, S3) was run on anything.
+1. **Two faults found while writing the sweep, fixed in the model before it was run:** the light curtains (LC-HV-Gn) stood on posts inside the lanes, leaving 0.90 m, not the 1.0 m D-410 promises. They now look down from a bar 2.13 m up. The lift's bracket stood 0.5 mm beside the tray; it now hangs below the platform. S1 is run again on the final model.
+2. **The lift waits above the robot.** The robot's arm, at stations near the lift, passes through the place of a lowered platform. So only the platform in use is down; the others wait at 2.82 m, above the robot's carriage (2.76 m). An interlock has to hold that (D-413).
+3. **The turning wrist (F9)** cannot be shown to `sound.py`, which only knows straight moves. The sweep therefore also tests: the arm and carriage at the far lift with the wrist turned, and the tray swinging half a turn round the arm over the middle lane at 1.6 m. Pass: nothing inside those shapes.
+4. **Far bays:** the tray moves 0.56 m out toward the room, then sideways to the lane.

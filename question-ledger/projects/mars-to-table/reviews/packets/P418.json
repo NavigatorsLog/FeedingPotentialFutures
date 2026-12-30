@@ -1,0 +1,251 @@
+{
+ "packet": "P418",
+ "release": "2026-12-29-RevGD-E-524",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-1762",
+   "question": "Are pollination, pruning, harvesting, and processing labor included?",
+   "context": [
+    "5. Work package 69.4 — Engineering assumption challenge",
+    "Challenge questions"
+   ],
+   "answer": "No",
+   "basis": "~~Harvest labour (E-132, E-149) and processing labour (E-015, E-144, TP-18) are estimated separately; pollination and pruning are not, and nothing is rerun for P10.~~ Pruning, harvest and clearing are timed crop by crop (E-407), on the plan of 1,080 trays from E-400; the racks have held fewer since E-482, with proxies from the EDEN ISS greenhouse, and processing labour is estimated (E-015, E-144, TP-18). Pollination is not: seven of the eight crops need no help, and the shaking of pepper flowers at each visit has no time against it (E-523). Threshing, peanut picking, moving trays in and out of the dryer, root handling and seed handling add 2.4 to 8.9 hours a week by guess (E-523). [Follow-up corrected: pruning and pollination are named as not modelled in E-132, not E-133 after ledger blind review P204 (both reviewers); chosen by Claude [CL].] [Re-answered for release 2026-12-29-RevGD-E-522: E-407 and E-523 postdate the old basis; the No stands; chosen by Claude [CL].] [Corrected for release 2026-12-29-RevGD-E-522 after blind review P415: the note on what is missing still described the older crop plan; the No stands; chosen by Claude [CL].] [Corrected for release 2026-12-29-RevGD-E-524 after blind review P416: its reader found that the added hours are for handling, not for drying or curing time; the No stands; chosen by Claude [CL].] [Corrected for release 2026-12-29-RevGD-E-524 after blind review P417: its reader found that E-407 rests on the older tray plan; the No stands; chosen by Claude [CL].]",
+   "evidence": [
+    "E-407",
+    "E-015",
+    "E-144",
+    "E-523",
+    "OI-499",
+    "E-400",
+    "E-482"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "CF"
+   ],
+   "fix": "OI-295",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Pruning, harvest and clearing are timed on the older plan of 1,080 trays (E-407) and processing is estimated apart (E-015, E-144, TP-18). The time to shake pepper flowers is not counted, and the time for threshing, peanut picking, dryer trays, roots and seed is a guess (E-523). No one estimate holds them all."
+    },
+    "to_yes": "Crew time includes pollination, pruning, inspection, harvest and processing on the P10 crops, in one estimate.",
+    "next_step": {
+     "action": "Move the crew-time model of E-407 to the current trays, then add pepper shaking and the handling hours of E-523 (threshing, peanut picking, dryer trays, roots, seed) and processing, so that one estimate holds every task; time the guesses in the first grow test [CL].",
+     "who": "Claude (desk research)",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-295",
+      "why": "crew-time rerun on P10"
+     },
+     {
+      "id": "E-132",
+      "why": "robotic harvesting; pruning and pollination not modelled"
+     },
+     {
+      "id": "E-144",
+      "why": "galley processing labour"
+     },
+     {
+      "id": "TP-18",
+      "why": "timed cooking trial"
+     },
+     {
+      "id": "Q-0217",
+      "why": "same open item: workload"
+     }
+    ],
+    "recheck_when": "OI-295 changes status, or a P10 crew-time estimate with these tasks is recorded."
+   },
+   "evidence_text": {
+    "E-407": "Experiments row: E-407 | How much crew time does P10 plant care take when built up task by task from measured EDEN ISS times, and does it fit REQ-007 (OI-539)? | prereg_E407.md, inputs_E407.json (every number sourced, DR-136), run_E407.py, FROZEN_E407.txt; tray events from the E-400 plan; task times SRC-206 Table 2; maintenance SRC-206 Table 3 scaled per item [CL] | D1 central total within the nominal plant-care allowance (90 h minus cooking minus processing); D2 the same at 45 h; D3 share to automate and three largest lines; D4 consistency: central between the plant-factory low and the small-analog high; D5 decoy (min:s read as h:min) must fail D4; controls C1 Table 3 sum, C2 E-016 S2 repro [...]",
+    "E-015": "Experiments row: E-015 | Food processing, galley and storage for P5 (15 crew, 513.75 d): volume, mass, power, crew time and ESM added to the growth system; shielded (S) vs unshielded stores (U) | inputs 3672a8f9dd8d0d90...; prereg 143c5f6619001167...; script 42599b7270b29d0d... | R1 volume >= 10% of 1,648 m3 = material; R2 ESM addition >= 10% of growth ESM at any site/case = material, dominant term; R3 total crew time > 90 h/wk = over budget; R4 power < 5% of 310.8 kW = second-order; R5 ranking; R6 S vs U; R7 logistics cross-check | Volume 44.7 m3 nominal (7.4 to 74.2; Moon 4 deliveries 21.0); mass 11.3 t; power 3.3 kW; food crew 58.5 h/wk. ESM addition S 26.9 / 27.5 / 23.7 t, U 22.4 / 23.1  [...]",
+    "E-144": "Experiments row: E-144 | Can every one of the 36 recipes be walked from harvest bin or Earth package to plate on named, specified galley machines, and what does that galley really need (power, energy, water, crew time, floor)? (OI-245 part 1) | make_food_model_e144.py, food_process_model.json, e144_run.py, two decoys (FROZEN_HASHES_E144.txt, run 1 and run 2) | G1 machines listed; G2 sources and prep; G3 specs, reference unit, O2 route; G4 no open-oil frying; G5 low-pressure rules (beans pressure-cooked, no steam or boil above 84.5 degC, absolute-pressure cookers); G6 wash-up and waste; G7 machines used. Decoys must fail. Totals T1 to T4 reported either way | Run 1: G5 fail (PC-C1-2 record);  [...]",
+    "E-523": "Experiments row: E-523 | How does every crop get from seed to store, and how does a tray leave the upper shelf? (Christopher, 2026-12-29) | prereg_E523.md; amendment A1; inputs_E523.json; run_E523.py; crop_steps.py; sweep_E523.py; robot_round_E523.py; walkthrough_src; drawing_system_RevGD; FROZEN_E523.txt | Upper shelf: every place reaches the lift, nobody works above 1.2 m, pull at most half the drive's, nothing to climb to, no runaway, water at every place, fits, at most a tenth of a day; least added mass wins. Control: crew on a platform; decoy: tilted shelf. A crop may stand there only if nothing needs a hand on it. Ten steps for each of 8 crops: none missing without a named fix; no tray [...]",
+    "OI-499": "OpenItems row: OI-499 | DEEP SHEET CHECK (Rev ER, D-310; plain-review arm; both blind judges: not covered): the record gives no pollination method for the fruiting and seed crops (pepper, dry bean, peanut, sweet potato, wheat) in the sealed growth rooms: self-pollinating or not, vibration or air movement, labour or robot time, and the effect on yield if it is not done. | Claude | [struck: Open (2026-12-10), from E-363 sheet check] ANSWERED IN PART 2026-12-29 (E-523): wheat, dry bean and peanut pollinate themselves in moving air (0.20 to 0.70 m/s in the rooms); sweet potato and white potato need no pollen; pepper pollinates itself but sets better when shaken, so crew tap the plants at each vi [...]",
+    "E-400": "Experiments row: E-400 | Tray root-zone specification (OI-529, DR-133): for each P10 crop, what root zone goes in the 0.55 x 0.60 m tray; does it fit, stay under the 20 kg limit, rest on a source that grew that crop to harvest that way, and hold the 50 L/m2 of water the freeze models assume (C-268)? | prereg_E400.md (sha256 3041a7ab), inputs_E400.json (96248e0d), run_E400.py (9059ff5b), FROZEN_E400.txt; sources SRC-181 to SRC-192; E-376's freeze model rerun in a sandbox with only the water value changed | R1 channels fit 0.55 m and the hatch; R2 loaded lower bound at most 20 kg (flag over 16 kg); R3 every method graded direct and density inside the source band; R4 trays cover each P10 area;  [...]",
+    "E-482": "Experiments row: E-482 | Does the crop plan still fit the racks once the crossover tunnels move, and does the refit overload any room? (OI-577, OI-579) | prereg_E482.md; run_E482.py; amendments A1 (exact search, two methods), A2 (room loads), A3 (air limit coded as written), each hashed before its run; FROZEN_E482.txt | Every crop placed without losing area; crops only move to rooms that grow them; Moon and Mars; no new vessel or plant-height promise; wires, fans, cooling and totals within the printed rules; least added mass wins | Plan needs 1,031 places; drawn 1,024 (7 short); tunnels moved 1,004 (27 short). Four more bays at the far end of each room give 1,036 and hold everything with 5 s [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-295 | HUMAN FACTORS AND OPERATIONS (question ledger review, 2026-12-01): crew skills and training for each role (REQ-001), fatigue and shift effects, a human-error analysis beyond the crew-error hazard groups, displays, alarms and controls, written operating, maintenance and repair procedures, emergency task workload, safety of manual workarounds (S8 hand mode, hand harvest), and a crew-time rerun on the P10 crops (E-030 and E-033 are P7) | Claude | Open (question ledger, 2026- [...]",
+   "closest_open_items": {
+    "OI-499": "OI-499 DEEP SHEET CHECK (Rev ER, D-310; plain-review arm; both blind judges: not covered): the record gives no pollination method for the fruiting and seed crops (pepper, dry bean, peanut, sweet potato, wheat) in the sealed growth rooms: self-pollinating or not, vibration or air movement, labour or ",
+    "OI-543": "OI-543 PLANT-CARE CREW TIME OVER BUDGET (E-407): central 84.8 h a week (49 to 166) against a 47.4 h allowance at the nominal REQ-007 reading (9.0 h conservative); whole food system about 127 h against 90. Largest lines: daily check 17.6 h, nutrient stock mixing 15.3 h, wheat straw clearing 9.1 h. Th",
+    "OI-412": "OI-412 SEED STOCK AND REPLACEMENT SEED (ledger blind review P204, E-314): for each P10 crop, the seed carried, its viability over the stay at the stored conditions (sourced germination data), the replacement route (seed saved from the crop, or resupply) and how replacement seed is qualified before p"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P418-001"
+  },
+  {
+   "qid": "Q-0045",
+   "question": "Are public claims consistent across the homepage, technical pages, reports, and downloadable documents?",
+   "context": [
+    "SECTION 2 — PUBLIC CLAIMS & COMMUNICATION"
+   ],
+   "answer": "No",
+   "basis": "~~Pages disagreed (oxygen surplus, 50.7% versus 52.6%, D-100 at 339.9 m2 versus 355 m2) until E-221; only the release identity, counts and 20 headline claims are checked across pages, so consistency is not shown.~~ Not shown for all of them. Pages disagreed until E-221. Each release now stops unless the main pages agree on the release, the drawing package and the counts, the 20 headline claims match their records (E-516), and typed room numbers, water among them, match the room tables (tools/check_room_numbers.py, E-517 and E-520). Those checks find only what they look for: E-516, E-517 and E-520 each found numbers on pages or sheets that no check had caught. No full pass over every page, report and download has been made (OI-396). [Corrected for release 2026-12-29-RevGD-E-524 after blind review P417: its reader found that the checks described were out of date and that OI-396 is the item for this gap; the No stands; chosen by Claude [CL].]",
+   "evidence": [
+    "OI-274",
+    "E-221",
+    "E-516",
+    "E-517",
+    "E-520",
+    "site/release.json"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "CT"
+   ],
+   "fix": "OI-396",
+   "evidence_text": {
+    "OI-274": "OpenItems row: OI-274 | RELEASE RECONCILIATION (R-05 F15, F31, F38, F41): written counting rule for every public count; generated diff between releases; impact list when an assumption changes (check 50.7% and 40.8% food shares against P10); manifest adds crop model, area, mission basis, mass and power basis, tests written vs run, reviewers, known mismatches; also (question ledger review, P129): list every included document in the release (about 290 report pages, recipe book, meal plans, registers) and link the report pages the library does not index (MVR-1, MVR-2, HZ-A1, P0-REVIEW-1, TP-V1 to V5, R-05-loop) | Claude | Open (R-05, 2026-12-01) DOCUMENT LIST DONE 2026-12-05 (E-295): release.jso [...]",
+    "E-221": "Experiments row: E-221 | Stale values found by the question ledger's first blind review: P9 menu and startup shares, a reversed daily O2 surplus, the old one-unit-left light level, D-100 module table values without their basis, and decision records DR-01 to DR-27 with no decider | check_language_e221.py (E-219 v2 rules S1 to S12 plus S13 to S17) and prereg_E221.md hashed in FROZEN_HASHES_E221.txt before any fix; control = pre-fix site copy | Pass if S13 to S17 each hit the pre-fix site, 0 hits on S1 to S17 after the fixes, and the release gate passes | Control: S13 to S17 all hit (9 hits). After fixes: 0 hits on S1 to S17; release gate passed. DR-01 to DR-27: decided_by and decider_evidence  [...]",
+    "E-516": "Experiments row: E-516 | Do the site's 20 headline claims, its counts and its older pages match the current drawings? (R-12) | prereg_E516.md; tools/check_claims.py; tools/claims_vs_drawings.json; before.json; FROZEN_E516.txt | Each drawn claim must find its own words on its sheet and list no settled hold; counts come from the installed package; runs at every release. Decoys: wrong number, settled hold, wrong count | 14 of 20 claims stand or are not drawn. Six corrected: crop water 2,340 to 2,512 kg a day; walk out with a fire 11.7 and 23.7 min; cooling water saved 9.5 to 10.5 t a day; generator sized at 100 kW; 9 kg of CO2 on no sheet; 7.7 m is the metal shell. Data file said Rev FR, 53 she [...]",
+    "E-517": "Experiments row: E-517 | Raise G4's light by 10%: which tables, sheets and pages follow, and does any check notice what does not? (OI-606, R-12) | prereg_E517.md; amendment A1; run_chain_E517.py; sheets_diff_E517.py; after_E517.py; wheat_light_E517.py; tools/check_room_numbers.py; tools/room_numbers.json; FROZEN_E517.txt | 14 links written down first. R1 all move; R2 no sheet keeps an old number after redrawing; R3 old numbers on the site are caught by a standing check; R4 changed tables with sheets not redrawn raise an alarm; R5 a null change changes nothing. Decoy: G1 to G3 do not move | 8 of 14 links exist (power and heat); oxygen, CO2, water, plant food, harvest, lamp mass and the light  [...]",
+    "E-520": "Experiments row: E-520 | Raise the water given off by G3's crops by 10%: which tables, sheets and pages follow? (OI-606) | prereg_E520.md; run_chain_E520.py; tables_diff_E520.py; sheets_diff_E520.py; stale_E520.py; water_nodes_E520.py; tools/room_numbers.json; FROZEN_E520.txt | 12 links written down first. R1 all move; R2 no sheet keeps an old number after redrawing; R3 old numbers on the site are caught by a standing check; R4 changed tables raise an alarm; R5 a null change changes nothing. Decoys: other rooms, light, oxygen, harvest and plant food do not move | 8 of 12 links exist: 401 values in 28 tables and 12 sheets follow. Condensate tank, nutrient tank time, nutrient pumps and the pag [...]",
+    "site/release.json": "File site/release.json (first lines): { \"project\": \"Feeding Potential Futures (Mars to Table), Navigator's Log R&D\", \"release\": \"2026-12-29-RevGD-E-524\", \"built_utc\": \"2026-12-30T04:11:56Z\", \"drawing_revision\": \"GD\", \"drawing_sheets\": 57, \"package_pdf\": \"Mars_to_Table_Drawing_Package_Inc2_RevGD.pdf\", \"package_sha256\": \"8385519d256bf351d13ea044ad6cac820f7f72760c6a7f2496f358fece3b2790\", \"catalog_sha256\": \"4b78deadfffe37f125eb76e25ad3f2d158ff2725695b7767ee71697782a2a549\", \"latest_experiment\": \"E-524\", \"experiment_records\": 524, \"experiment_counting_rule\": \"one per catalog row, E-001 to E-524; numbers skipped: none; corrected and withdrawn results stay in the count\", \"holds\": { \"numbered\": 190,  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-396 | FULL CONSISTENCY AUDIT (E-311): Run one complete pass across pages, registers, drawings and catalog to find every critical inconsistency, not only those found by the checks run so far. | Claude | Open (2026-12-06), from the E-311 pointer sweep (amendment 1 re-route)",
+   "closest_open_items": {
+    "OI-430": "OI-430 COUNT CHECK COVERAGE (blind review P233, CQ-02): the count check (tools/check_counts.py) reads only the top-level pages, not the 281 report pages, and subset counts (the 45 and 89 experiments) are checked by hand; extend the check to every served page and generate subset counts from a written",
+    "OI-271": "OI-271 CHECKER FAULT INJECTION (R-05 F30, F43): attack our release gate, drawing checker, claims check, hold checker and language checker with missing files, bad hashes, right hash on the wrong file, stale manifest, duplicate run as replicate, omitted value, failed-then-passed retest, unauthorized s",
+    "OI-372": "OI-372 CLAIM AND FIX VERIFICATION RULES (E-311): Cap every public claim's maturity at its cited evidence (not only the 20 headline claims), recompute it when the evidence changes, and require every adopted fix to pass the same preregistered checks as the original design (E-198 bolted halves and E-21"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P418-002"
+  },
+  {
+   "qid": "Q-1030",
+   "question": "Are unavailable or uncertain properties explicitly identified?",
+   "context": [
+    "SECTION 6 — MATERIALS, COMPONENTS, AND PHYSICAL PROPERTIES"
+   ],
+   "answer": "No",
+   "basis": "Unknown properties are named where tests exist for them (flammability at 37% O2 TP-01, flour limiting oxygen TP-03, methane limits TP-06), not listed for all materials.",
+   "evidence": [
+    "TP-01",
+    "TP-03"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-289",
+   "evidence_text": {
+    "TP-01": "Test procedure (TP-V7): TP-01 materials at 34 to 37% oxygen (occupancy hold OH-01). Every test has the same parts: what is measured, and with what; a pass rule tied to the design value it closes; a fair comparison or a decoy that must fail; how many repeats; safety; what the design does on a pass and on a fail. The pass rules are fixed now and hashed, so a result cannot move them later. Values marked [CL] are my planning choices; the lab may tighten them before testing, never after. The index at the end lists every test the design needs: 26 in all. 5 are written here and 15 are still to write 32 entries (corrected in v2): 26 procedures, 10 written and 16 still to write 15 written and 11 stil [...]",
+    "TP-03": "Test procedure (TP-V7): TP-03 flour dust, TP-04 battery cells, TP-06 methane, TP-08 dc arcs and aluminium joints. It also corrects the index: v1 missed six test holds. What this is. Christopher chose Earth-first (DR-83): before more desk work on the Moon and Mars, turn the design's untested claims into written tests that a lab or partner could run. Nothing here has been run, and nothing here costs money. Batch 1 covers the five tests that block the most: TP-12 nutrient recovery (HOLD 146); TP-13 coolant drain-down (HOLD 147); TP-14 burning raw residue (HOLD 149); TP-15 the silver and iodine cartridge (HOLD 150); TP-01 materials at 34 to 37% oxygen (occupancy hold OH-01). Every test has the s [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-289 | STRUCTURES AND MATERIALS BEYOND CONCEPT (question ledger): load cases (static, dynamic, impact, vibration, fatigue), buckling, joints and welds, safety factors, stress concentrations, corrosion and compatibility, material properties over the temperature and oxygen range, inspection and replacement; with the human packet (OI-273) | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-393": "OI-393 FIRE TEST MATERIALS DATA (E-311): List every cabin material, document its flammability, smoke, toxicity and off-gassing data, and show the fire tests (TP-01, TP-02, TP-17) represent all materials and assemblies of the design. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+    "OI-363": "OI-363 COMPONENT TEMPERATURE LIMITS (E-311): Set temperature limits for every critical component, not only crops, and check that each degraded operating mode keeps them within those limits. Claude Open (2026-12-06), from the E-311 pointer sweep",
+    "OI-387": "OI-387 SOFTWARE TESTS AND TOOL LIMITS (E-311): Add unit tests for mathematical functions, integration tests across connected scripts and set numerical tolerances in every comparison, and document each outside tool's limits and known incompatibilities with a periodic reassessment for obsolescence or "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P418-003"
+  },
+  {
+   "qid": "Q-1923",
+   "question": "Can the system provide adequate food during a prolonged lighting or power interruption?",
+   "context": [
+    "A4. Reduced crop-production architecture with larger stored-food reserve",
+    "A5. Modular crop-production architecture",
+    "Questions that must be answered"
+   ],
+   "answer": "No",
+   "basis": "Food during long power loss is covered by the 2.0 t reserve as a desk case (E-216, E-220); crop survival at low light is unknown (E-099).",
+   "evidence": [
+    "E-220",
+    "E-099"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "NT"
+   ],
+   "fix": "OI-328",
+   "evidence_text": {
+    "E-220": "Experiments row: E-220 | Day-by-day food reserve with harvest lag (OI-265): how long does the 2.0 t Moon reserve last when crops already growing still give part of a harvest, and what does losing a whole crop cost? | e220_sim.py, inputs_frozen.json, E220_preregistration.md hashed in FROZEN_HASHES_E220.txt before the run; inputs E-213, E-047, E-216, E-200, E-136 | Covered with margin if the reserve lasts >= 201.2 d (171.2-d gap + 30 d); gap only if 171.2 to 201.2; else extra flight needed. Controls: lag off reproduces E-216 days (C1), no shortfall at full power (C2), P10 1,645.5 kcal (C3); decoy: longer cycles lengthen the reserve (D1) | C1, C2, C3, D1 pass. One unit left: 206 d (was 157 shor [...]",
+    "E-099": "Experiments row: E-099 | Moon reserve follow-ups (OI-199): launch-on-need lead time, reserve rotation, crops at 20% light | prereg b2e26fbe... (before search); e099_calc.py hashed before running | R1 SUPPORTED if a documented uncrewed response launched within 60 days; FLAG if no lunar launch-on-need service; R2 smallest rotation share within shelf life; R3 PASS per crop with a documented minimum, else UNKNOWN | Soyuz MS-23 72 days (existing vehicle); CLPS average 44 months to launch; shelf life 1 to 3 yr: 3 yr items rotate 20% per handover; light: no crop sources | R1 NOT SUPPORTED + FLAG; R2 workable with 3-year foods; R3 UNKNOWN all crops | One search pass per question | 1.0 | 2026-11-25 0 [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-328 | PRECURSOR GREENHOUSE ([struck: DR-93] DR-107): show the greenhouse can run unattended for 90 to 132 days before crew arrival (planting cohorts, lighting and climate, nutrient and water, harvest into storage, fault handling, power); today only a 14-day no-entry test (DV-188) and tray-harvest automation (DV-189) are planned; until shown, the whole-stay 50% rule passes on paper only; CO2 supply added 2026-12-04 (E-290): the unattended greenhouse needs about 10.5 to 11 kg of  [...]",
+   "closest_open_items": {
+    "OI-280": "OI-280 LOW-LIGHT YIELD CURVE (E-220): measure yield against light down to 10% and crop survival over 0 to 4 days of darkness (extend TP-26), so the one-unit-left reserve range (157 to 206 days) can narrow Claude Open (E-220, 2026-12-01)",
+    "OI-199": "OI-199 Moon reserve follow-ups (DR-32): confirm a launch-on-need lead time of 60 days or less for an extra food flight (assumed [CL]); plan the rotation of the 1.0 t reserve through the menu at each handover; confirm crops survive weeks at about 20% light Claude to research; Christopher to confirm O",
+    "OI-377": "OI-377 FOOD RESERVE READINESS AND CROP RESTART (E-311): State whether the reserve food is ready to eat and how it is prepared without the galley, check nutrient adequacy (not only calories) in partial crop failures, and plan how agriculture restarts without using food, power or nutrients held for su"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P418-004"
+  },
+  {
+   "qid": "Q-2961",
+   "question": "Are test hazards separately assessed?",
+   "context": [
+    "Decision authority Accept, reject or restrict the engineering claim",
+    "Special rule for safety-critical testing",
+    "Additional questions for every hold"
+   ],
+   "answer": "No",
+   "basis": "Test hazards are assessed for 11 of the 35 procedures in the v7 set. Of the twelve written since (TP-29 to TP-40), only TP-29 and TP-35 have a part on safety, and none has a written risk assessment. [Fix changed from OI-268 to OI-348 after the E-311 pointer sweep (both blind reviewers: does not fit) (reviewers did not agree on the better item; chosen by Claude [CL]).] [Corrected for release 2026-12-29-RevGD-E-524 after blind review P417: its reader found that the count left out the procedures written since; the No stands; chosen by Claude [CL].]",
+   "evidence": [
+    "question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md",
+    "question-ledger/projects/mars-to-table/evidence/E382/TP-29_pump_stop_test_procedure.md",
+    "question-ledger/projects/mars-to-table/evidence/E424/TP-35_tank_wall_soak_test.md"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-348",
+   "evidence_text": {
+    "question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md": "File question-ledger/projects/mars-to-table/evidence/Earth_twin_test_procedures_v7.md (first lines): --- title: \"Earth-twin test procedures v7: TP-20 and TP-21 pass marks reset for crop baseline P10 (DR-87, OI-262); otherwise as v6\" date: 2026-11-29 author: Christopher Blake Head, Navigator's Log R&D (drafted by Claude [CL]; programme order decided by Christopher, DR-83) status: AI safety gate not passed; human review required (DR-25). Paper procedures; no spending; to be reviewed by the lab or engineer who runs each test. --- # Earth-twin test procedures v7 (v6 with the TP-20 and TP-21 pass marks reset for P10; 35 written) ## Plain-language summary - **v7 resets two pass marks for the bigge [...]",
+    "question-ledger/projects/mars-to-table/evidence/E382/TP-29_pump_stop_test_procedure.md": "File question-ledger/projects/mars-to-table/evidence/E382/TP-29_pump_stop_test_procedure.md (first lines): # TP-29 Nutrient pump stop in the dark: crop tolerance to loss of flow (OI-519; E-380, E-381; DR-122) AI safety gate not yet passed; human review required (DR-25). Written and frozen (sha256 in FROZEN_TP29.txt) on 2026-12-11, before any planting. No test has been run. [CL] marks Claude's choices. ## Plain-language summary - **What it tests:** whether each crop survives 6 hours with its nutrient pumps stopped, lights off and fans off. Those are the conditions after the ride-through batteries run out in a power loss. - **Why 6 hours:** a Mars module stays warm for 5.6 hours once the batte [...]",
+    "question-ledger/projects/mars-to-table/evidence/E424/TP-35_tank_wall_soak_test.md": "File question-ledger/projects/mars-to-table/evidence/E424/TP-35_tank_wall_soak_test.md (first lines): # TP-35: tank wall soak test (silver, leaching, growth) AI safety gate not yet passed; human review required (DR-25). **Decision:** DR-154. Christopher, 2026-12-18 13:28: \"no silver, with HDPE panels as the main wall and film bags as the lighter fallback - but running the soak test would provide more considerable rigor so it may be worth it to run it\" **Status:** written and frozen (FROZEN_E424.txt). Not run. Spending is not approved, so the coupons, the outside lab analyses and the supplies need Christopher's approval first. ## What it settles 1. **Silver (arm S):** does HDPE or the film ke [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-348 | TEST PROCEDURE DESIGN RULES (E-311): Add to every test procedure a justified sample size and repeat count tied to the decision it serves, a written rule for when a test is repeated, a check that the test matrix has no unneeded combinations, and a safety risk assessment before the test runs. | Claude | Open (2026-12-06), from the E-311 pointer sweep",
+   "closest_open_items": {
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla",
+    "OI-516": "OI-516 NEAR-FIT DECOYS AND AN UNRECORDED SHARED FINDING (blind review P284, E-370): the planted item in P284 swapped Q-1319's fix OI-280 for OI-398, which both reviewers judged a reasonable fit (each noted OI-280 also fits), so both 'missed' it and the packet was not accepted. Decoy fix swaps should",
+    "OI-511": "OI-511 FIX-TARGET SWEEP FOR OI-273 (blind review P276 to P280): 62 answers name OI-273 (the human code and qualification packet) as their fix; three that came up for a second look on 2026-12-10 (Q-1864, Q-1215, Q-2105) all pointed at it wrongly, and both reviewers named a better open item each time "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P418-005"
+  },
+  {
+   "qid": "Q-2710",
+   "question": "Are critical calculations independently reproducible?",
+   "context": [
+    "Unanswered",
+    "All Unanswered No Yes",
+    "Yes No Clear"
+   ],
+   "answer": "No",
+   "basis": "Critical calculations are not reproducible from the repository.",
+   "evidence": [],
+   "facts": [
+    "FACT-11"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-282",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-282 | REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions | Claude | Open (question ledger, 2026-12-01); E-309 (2026-12-06): archive guide, manifest and reproducibility inventory; 2 of 10 recent scripts rerun cleanly; BioSim program and run commands were miss [...]",
+   "closest_open_items": {
+    "OI-386": "OI-386 MODEL AND EXPERIMENT INVENTORY (E-311): Screen the physical processes for which ones need a model or simulation, and find duplicated calculations, redundant models and overlapping experiments. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+    "OI-352": "OI-352 REQUIREMENTS CLASSIFICATION (E-311): Class every requirement as mandatory or preference and as safety-critical or performance, list objectives that conflict, add inspection, repair and replacement requirements, and write a rule that cost or mass savings may not weaken safety-critical or verif",
+    "OI-396": "OI-396 FULL CONSISTENCY AUDIT (E-311): Run one complete pass across pages, registers, drawings and catalog to find every critical inconsistency, not only those found by the checks run so far. Claude Open (2026-12-06), from the E-311 pointer sweep (amendment 1 re-route)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P418-006"
+  }
+ ]
+}

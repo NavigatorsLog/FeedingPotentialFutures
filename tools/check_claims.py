@@ -1,6 +1,6 @@
 """E-516: headline claims, sheet counts and older pages against the installed drawings. Usage: python3 tools/check_claims.py [--decoy]
 Called by release_kit.py. AI safety gate not yet passed; human review required (DR-25)."""
-import html, json, os, re, sys
+import glob, html, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = os.path.join(ROOT, "question-ledger/projects/mars-to-table/evidence/drawings"); S = os.path.join(ROOT, "site")
 def sheet(s):
     out = []
@@ -63,6 +63,10 @@ def counts(rev, n):
         for m in [re.search(pat, R(p))]:
             if not m: f.append(f"{p}: sheet count not found")
             elif int(m.group(1)) != n: f.append(f"{p} says {m.group(1)} sheets, the package has {n}")
+    for q in sorted(glob.glob(os.path.join(ROOT, "site", "*.html"))):   # blind review P414 (E-522): readiness.html still gave Rev GB two revisions later
+        u = re.sub(r"<s>.*?</s>", " ", open(q, encoding="utf-8").read(), flags=re.S)
+        for k, v in re.findall(r"(\d+)-sheet drawing package \(?Rev ([A-Z]+)", u) + [(k, rev) for k in re.findall(r"current drawing package(?:,| \() ?(\d+) sheets", u)]:
+            if (int(k), v) != (n, rev): f.append(f"{os.path.basename(q)} names a drawing package of {k} sheets, Rev {v}; it is {n} sheets, Rev {rev}")
     if f"Compared with Rev {rev}" not in R("claims.html"): f.append(f"claims.html is not compared with Rev {rev}")
     t = R("claims.html"); rows = {}   # the count of corrected claims against the labels in the table
     for x in re.findall(r"<tr>.*?</tr>", t, re.S):
