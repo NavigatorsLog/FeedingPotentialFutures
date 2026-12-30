@@ -1,0 +1,1383 @@
+{
+ "note": "E-533 inputs. AI safety gate not yet passed; human review required (DR-25). Counts of swaps come from the spares study E-066 (one Mars stay, 500 sols); only its results are repeated here.",
+ "cabin": {
+  "o2_pct": {
+   "v": 34,
+   "src": "E-529, D-611: highest normal oxygen share"
+  },
+  "o2_test_pct": {
+   "v": 37,
+   "src": "D-611 rule"
+  },
+  "kPa": {
+   "v": 56.5,
+   "src": "record"
+  },
+  "air_factor": {
+   "v": 0.886,
+   "src": "D-205 note 2: thin-air factor for breakers, used here for contacts too [CL]"
+  },
+  "volts": {
+   "v": {
+    "feeders": 160,
+    "loads": 120
+   },
+   "src": "D-205, DR-14"
+  }
+ },
+ "rules": {
+  "hand_if_opens": {
+   "v": 1.0,
+   "src": "[CL] a joint opened once or more a stay must open by hand; NASA-STD-3001 Vol 2 Rev D V2 9031 asks for tool-free connectors"
+  },
+  "hand_if_hours": {
+   "v": 6,
+   "src": "[CL] or when the thing must be back inside 6 h"
+  },
+  "spill_L": {
+   "v": {
+    "roots": 0.05,
+    "silver": 0.05,
+    "water": 0.05,
+    "waste": 0.02,
+    "acid": 0.001,
+    "glycol": 0.02,
+    "gas": 9000000000.0,
+    "pure oxygen": 9000000000.0,
+    "air": 9000000000.0
+   },
+   "src": "[CL] most liquid that may reach the room per opening; more must go through a drain point into a bag. NASA-STD-3001 V2 9026 asks that spills be contained"
+  },
+  "friction_kPa": {
+   "v": {
+    "NS": 2.0,
+    "CW": 5.0,
+    "W": 10.0,
+    "WW": 5.0,
+    "CD": 5.0,
+    "DOS": 10.0,
+    "LED": 5.0
+   },
+   "src": "[CL] most extra pressure loss the joints of one line may add; NS lines lose 2.8 to 12.1 kPa in all (E-529), CW pumps lift 157 to 166 (D-321)"
+  },
+  "contact_margin": {
+   "v": 1.25,
+   "src": "[CL], as the breaker rule on D-205"
+  },
+  "largest_plug_A": {
+   "v": 150,
+   "src": "MIL-DTL-38999 size 0 contact, Amphenol table (SRC-432)"
+  },
+  "carry_kg": {
+   "v": 15,
+   "src": "[CL] most a part swapped by one person may weigh (E-532 used 18 kg for two hands on a tray)"
+  },
+  "leak_tie_h": {
+   "v": 0.25,
+   "src": "[CL] two kinds within 0.25 crew h a stay count as equal; then fewer seals wins, then less mass"
+  }
+ },
+ "kinds": {
+  "none": {
+   "what": "no joint: a hose bends out of the way",
+   "hand": 1,
+   "seals": 0,
+   "spill": "none",
+   "min": 0.2,
+   "kg1": 0,
+   "live_ok": 1,
+   "src": "D-303 drips [CL]"
+  },
+  "weld": {
+   "what": "weld",
+   "hand": 0,
+   "seals": 0,
+   "spill": "all",
+   "min": 9000000000.0,
+   "kg1": 0,
+   "src": "NASA bars machining titanium inside a module (SRC-425); ISS lines are mostly welded steel (SRC-433)"
+  },
+  "bolt": {
+   "what": "face-seal fitting or bolted flange, wrench",
+   "hand": 0,
+   "seals": 1,
+   "spill": "all",
+   "min": 10,
+   "kg1": 0.15,
+   "src": "[CL] times and mass"
+  },
+  "clamp": {
+   "what": "hand clamp, wing nut, PTFE gasket",
+   "hand": 1,
+   "seals": 1,
+   "spill": "all",
+   "min": 2,
+   "kg1": 0.25,
+   "max_od": 170,
+   "src": "tri-clamps close by hand; 1,380 to 3,450 kPa by size (SRC-434); times and mass [CL]"
+  },
+  "clampv": {
+   "what": "hand clamp with a shut-off valve on each side and a drain point",
+   "hand": 1,
+   "seals": 3,
+   "spill": "drained",
+   "min": 6,
+   "kg1": 1.4,
+   "max_od": 170,
+   "src": "[CL] times and mass; valve on each side: V2 9025"
+  },
+  "dry": {
+   "what": "dry-break quick disconnect, both halves shut themselves",
+   "hand": 1,
+   "seals": 3,
+   "spill": "dry",
+   "min": 0.5,
+   "kg1": 0.55,
+   "max_od": 25.4,
+   "wetted": [
+    "steel",
+    "fluoroelastomer"
+   ],
+   "src": "Parker FS series, 316 steel, fluorocarbon seals, 1/4 to 1 in (SRC-431)"
+  },
+  "dryti": {
+   "what": "the same dry-break with titanium body and PTFE or perfluoroelastomer seal, made to order",
+   "hand": 1,
+   "seals": 3,
+   "spill": "dry",
+   "min": 0.5,
+   "kg1": 0.35,
+   "max_od": 25.4,
+   "wetted": [
+    "titanium",
+    "PTFE"
+   ],
+   "src": "[CL] no catalogue part read; a maker limit"
+  },
+  "drybig": {
+   "what": "cam-type dry disconnect for bigger lines",
+   "hand": 1,
+   "seals": 3,
+   "spill": "dry",
+   "min": 0.7,
+   "kg1": 1.6,
+   "max_od": 102,
+   "wetted": [
+    "steel",
+    "fluoroelastomer"
+   ],
+   "src": "Dixon Mann Tek, 1-1/2 in half 2.75 lb in 316 steel (SRC-431); K of 3 [CL]"
+  },
+  "lid": {
+   "what": "housing with a hand lid; the pipe stays shut",
+   "hand": 1,
+   "seals": 1,
+   "spill": "drained",
+   "min": 3,
+   "kg1": 0.6,
+   "max_od": 170,
+   "src": "[CL]"
+  },
+  "yoke": {
+   "what": "pin-keyed yoke for gas bottles, hand screw",
+   "hand": 1,
+   "seals": 1,
+   "spill": "gas",
+   "min": 2,
+   "kg1": 0.4,
+   "max_od": 13,
+   "src": "as medical cylinder yokes [CL]"
+  },
+  "band": {
+   "what": "band clamp with a hand lever",
+   "hand": 1,
+   "seals": 1,
+   "spill": "air",
+   "min": 2,
+   "kg1": 0.2,
+   "max_od": 1000,
+   "src": "[CL]"
+  },
+  "plug": {
+   "what": "keyed plug connector, round metal shell, power off first",
+   "hand": 1,
+   "seals": 1,
+   "spill": "power",
+   "min": 0.5,
+   "kg1": 0.15,
+   "src": "MIL-DTL-38999 type; 500 joinings (SRC-432)"
+  },
+  "lug": {
+   "what": "bolted lug, torque marked",
+   "hand": 0,
+   "seals": 0,
+   "spill": "power",
+   "min": 15,
+   "kg1": 0.2,
+   "src": "DR-57, D-205 note 7; time [CL]"
+  }
+ },
+ "dry_sizes": {
+  "v": [
+   [
+    6.35,
+    0.9,
+    0.01
+   ],
+   [
+    9.53,
+    1.8,
+    0.02
+   ],
+   [
+    12.7,
+    3.0,
+    0.07
+   ],
+   [
+    19.05,
+    7.0,
+    0.1
+   ],
+   [
+    25.4,
+    10.1,
+    0.182
+   ]
+  ],
+  "src": "tube mm, Cv (US gal a minute at 1 psi), ml spilled a parting: Parker FS (SRC-431)"
+ },
+ "big_K": {
+  "v": 3.0,
+  "src": "[CL] loss factor of a cam-type dry disconnect"
+ },
+ "trap_m": {
+  "v": 0.1,
+  "src": "[CL] pipe between a valve and the clamp, each side"
+ },
+ "breaks": [
+  {
+   "id": "J01",
+   "what": "plant food pumps A and B, in and out",
+   "line": "NS",
+   "fluid": "roots",
+   "od": 101.6,
+   "q": 8.27,
+   "P": 200,
+   "n": 16,
+   "opens": 1.0,
+   "behind_L": 265,
+   "hours": 5.6,
+   "src": "pumps E-066 0.25 failures for 4 single pumps, now 8 (E-067); flow and tank D-303; hours E-381 (no harm shown before)"
+  },
+  {
+   "id": "J02",
+   "what": "plant food filter cartridge F-NS",
+   "line": "NS",
+   "fluid": "roots",
+   "od": 101.6,
+   "q": 8.27,
+   "P": 200,
+   "n": 4,
+   "opens": 68.5,
+   "behind_L": 20,
+   "hours": 1,
+   "src": "E-066: every 30 d; bypass 10 min"
+  },
+  {
+   "id": "J03",
+   "what": "mains, risers, collectors: where pipe lengths meet",
+   "line": "NS",
+   "fluid": "roots",
+   "od": 88.9,
+   "q": 4.71,
+   "P": 200,
+   "n": 900,
+   "opens": 2,
+   "behind_L": 80,
+   "hours": 24,
+   "src": "E-527 routes, about one joint each 1.5 m [CL]; swaps [CL]"
+  },
+  {
+   "id": "J04",
+   "what": "trays: the drip to each tray",
+   "line": "NS",
+   "fluid": "roots",
+   "od": 8,
+   "q": 0.05,
+   "P": 20,
+   "n": 1024,
+   "opens": 5800,
+   "behind_L": 0.1,
+   "hours": 24,
+   "src": "256 a room (E-527); each tray leaves about every 90 d (E-066 crop cycle)"
+  },
+  {
+   "id": "J05",
+   "what": "condensate pumps",
+   "line": "CD",
+   "fluid": "roots",
+   "od": 38.1,
+   "q": 0.3,
+   "P": 150,
+   "n": 16,
+   "opens": 1,
+   "behind_L": 30,
+   "hours": 12,
+   "src": "E-066 0.25; D-301 buffer 12 h; flow [CL]"
+  },
+  {
+   "id": "J06",
+   "what": "dosing pumps, three thin lines each",
+   "line": "DOS",
+   "fluid": "acid",
+   "od": 6.35,
+   "q": 0.01,
+   "P": 200,
+   "n": 24,
+   "opens": 9,
+   "behind_L": 5,
+   "hours": 24,
+   "src": "E-066 1.5 swaps of 6 joints; D-302"
+  },
+  {
+   "id": "J07",
+   "what": "stock and acid cans at the dosing board",
+   "line": "DOS",
+   "fluid": "acid",
+   "od": 9.53,
+   "q": 0.05,
+   "P": 50,
+   "n": 12,
+   "opens": 200,
+   "behind_L": 20,
+   "hours": 24,
+   "src": "D-302: refill every 30 d, 12 tanks"
+  },
+  {
+   "id": "J08",
+   "what": "pH and salt probes",
+   "line": "NS",
+   "fluid": "roots",
+   "od": 25.4,
+   "q": 0.2,
+   "P": 200,
+   "n": 12,
+   "opens": 17,
+   "behind_L": 265,
+   "hours": 24,
+   "src": "E-066: yearly"
+  },
+  {
+   "id": "J09",
+   "what": "cooling pumps A and B, G1 and G2",
+   "line": "CW",
+   "fluid": "water",
+   "od": 38.1,
+   "q": 0.95,
+   "P": 500,
+   "n": 8,
+   "opens": 0.5,
+   "behind_L": 106,
+   "hours": 24,
+   "src": "D-321; E-066 0.5 swaps of 8 pumps; pair"
+  },
+  {
+   "id": "J10",
+   "what": "cooling pumps A and B, G3 and G4",
+   "line": "CW",
+   "fluid": "water",
+   "od": 57.2,
+   "q": 2.53,
+   "P": 500,
+   "n": 8,
+   "opens": 0.5,
+   "behind_L": 164,
+   "hours": 24,
+   "src": "D-321; E-066; pair"
+  },
+  {
+   "id": "J11",
+   "what": "cooling filter cartridge F-CW",
+   "line": "CW",
+   "fluid": "water",
+   "od": 38.1,
+   "q": 2.53,
+   "P": 500,
+   "n": 8,
+   "opens": 22.8,
+   "behind_L": 20,
+   "hours": 24,
+   "src": "E-066: every 180 d"
+  },
+  {
+   "id": "J12",
+   "what": "plate exchangers and room coils",
+   "line": "CW",
+   "fluid": "water",
+   "od": 57.2,
+   "q": 2.53,
+   "P": 500,
+   "n": 52,
+   "opens": 0.3,
+   "behind_L": 164,
+   "hours": 24,
+   "src": "E-066 0.084 and 0.052 failures; 8 x 4 and 5 x 4 joints"
+  },
+  {
+   "id": "J13",
+   "what": "cold plates behind half the lamps",
+   "line": "LED",
+   "fluid": "water",
+   "od": 12.7,
+   "q": 0.03,
+   "P": 500,
+   "n": 184,
+   "opens": 7,
+   "behind_L": 40,
+   "hours": 24,
+   "src": "92 of 184 lamps (D-311), 2 joints; E-066 3.4 lamp failures; 51.9 kW over 92 plates at 5 K [CL]"
+  },
+  {
+   "id": "J14",
+   "what": "make-up water valves, level valves, solenoids",
+   "line": "W",
+   "fluid": "silver",
+   "od": 12.7,
+   "q": 0.1,
+   "P": 350,
+   "n": 40,
+   "opens": 4,
+   "behind_L": 50,
+   "hours": 24,
+   "src": "E-066 1.8 solenoids and 0.2 level valves, 2 joints"
+  },
+  {
+   "id": "J15",
+   "what": "galley machines: water in",
+   "line": "W",
+   "fluid": "silver",
+   "od": 12.7,
+   "q": 0.15,
+   "P": 350,
+   "n": 8,
+   "opens": 1.5,
+   "behind_L": 50,
+   "hours": 24,
+   "src": "E-066 0.74 failures, 2 joints"
+  },
+  {
+   "id": "J16",
+   "what": "galley machines: waste out",
+   "line": "WW",
+   "fluid": "waste",
+   "od": 25.4,
+   "q": 0.4,
+   "P": 200,
+   "n": 8,
+   "opens": 0.8,
+   "behind_L": 20,
+   "hours": 24,
+   "src": "as J15"
+  },
+  {
+   "id": "J17",
+   "what": "digester lid and mixer",
+   "line": "WW",
+   "fluid": "waste",
+   "od": 150,
+   "q": 0,
+   "P": 20,
+   "n": 3,
+   "opens": 5.6,
+   "behind_L": 0,
+   "hours": 72,
+   "src": "E-066 diffusers yearly; lid above the liquid [CL]"
+  },
+  {
+   "id": "J18",
+   "what": "gas bottles: carbon dioxide, nitrogen, breathing air",
+   "line": "GAS",
+   "fluid": "gas",
+   "od": 12.7,
+   "q": 0,
+   "P": 10000,
+   "n": 20,
+   "opens": 20,
+   "behind_L": 0,
+   "hours": 24,
+   "src": "[CL] each changed about once a stay"
+  },
+  {
+   "id": "J19",
+   "what": "mist water bottles and pipes",
+   "line": "MIST",
+   "fluid": "water",
+   "od": 19.05,
+   "q": 1.0,
+   "P": 1600,
+   "n": 24,
+   "opens": 0,
+   "behind_L": 120,
+   "hours": 9000000000.0,
+   "src": "D-620; never opened in service"
+  },
+  {
+   "id": "J20",
+   "what": "outside heater: oxygen and methane bottles",
+   "line": "OX",
+   "fluid": "pure oxygen",
+   "od": 12.7,
+   "q": 0,
+   "P": 30000,
+   "n": 8,
+   "opens": 0,
+   "behind_L": 0,
+   "hours": 9000000000.0,
+   "src": "D-340; suited hands; used only in a freeze"
+  },
+  {
+   "id": "J21",
+   "what": "emergency cooling, inside",
+   "line": "EM",
+   "fluid": "glycol",
+   "od": 38.1,
+   "q": 1.6,
+   "P": 400,
+   "n": 8,
+   "opens": 0.1,
+   "behind_L": 60,
+   "hours": 24,
+   "src": "D-331; E-066 0.076"
+  },
+  {
+   "id": "J22",
+   "what": "emergency cooling, outside",
+   "line": "EM",
+   "fluid": "glycol",
+   "od": 44.45,
+   "q": 1.6,
+   "P": 400,
+   "n": 4,
+   "opens": 0,
+   "behind_L": 60,
+   "hours": 9000000000.0,
+   "src": "D-331; no rubber outside (E-529)"
+  },
+  {
+   "id": "J23",
+   "what": "lines through a room's shell at the hatch end",
+   "line": "CW",
+   "fluid": "water",
+   "od": 57.2,
+   "q": 2.53,
+   "P": 500,
+   "n": 36,
+   "opens": 0,
+   "behind_L": 164,
+   "hours": 9000000000.0,
+   "src": "HOLD 75, D-404; opened only to take a room away [CL]"
+  },
+  {
+   "id": "A01",
+   "what": "fans and their sleeves",
+   "line": "AIR",
+   "fluid": "air",
+   "od": 600,
+   "q": 0,
+   "P": 1,
+   "n": 20,
+   "opens": 2.5,
+   "behind_L": 0,
+   "hours": 24,
+   "src": "E-066 1.2 swaps, 2 sleeves"
+  },
+  {
+   "id": "A02",
+   "what": "air filters: fine, coarse, charcoal",
+   "line": "AIR",
+   "fluid": "air",
+   "od": 600,
+   "q": 0,
+   "P": 1,
+   "n": 15,
+   "opens": 50,
+   "behind_L": 0,
+   "hours": 24,
+   "src": "E-066 7 + 28.5 + 14.3"
+  },
+  {
+   "id": "A03",
+   "what": "main duct lengths",
+   "line": "AIR",
+   "fluid": "air",
+   "od": 1500,
+   "q": 0,
+   "P": 1,
+   "n": 120,
+   "opens": 0,
+   "behind_L": 0,
+   "hours": 9000000000.0,
+   "src": "D-803, about one flange a bay [CL]"
+  }
+ ],
+ "power": [
+  {
+   "id": "P01",
+   "what": "module feeders, 116 to 403 A",
+   "group": "feeder",
+   "A": 403,
+   "src": "D-205",
+   "n": 68,
+   "opens": 0.3,
+   "hours": 24
+  },
+  {
+   "id": "P02",
+   "what": "feeders at the main bus, 1,028 to 2,349 A",
+   "group": "feeder",
+   "A": 2349,
+   "src": "D-205",
+   "n": 20,
+   "opens": 0,
+   "hours": 24
+  },
+  {
+   "id": "P03",
+   "what": "panel converters, 24.5 to 68.7 kW a section",
+   "group": "load",
+   "A": 572.5,
+   "src": "D-205; E-066 0.93 swaps; 958 kg for 15 (D-205)",
+   "n": 60,
+   "opens": 3.7,
+   "hours": 5
+  },
+  {
+   "id": "P04",
+   "what": "lamps, two drivers to a breaker",
+   "group": "load",
+   "A": 12.5,
+   "src": "D-200: G4 55.2 kW average over 46 lamps, 1.25 for peak [CL]",
+   "n": 368,
+   "opens": 75,
+   "hours": 24
+  },
+  {
+   "id": "P05",
+   "what": "fans 2.6 to 6.8 kW",
+   "group": "load",
+   "A": 56.666666666666664,
+   "src": "D-311",
+   "n": 20,
+   "opens": 2.4,
+   "hours": 24
+  },
+  {
+   "id": "P06",
+   "what": "pumps, up to 2.14 kW",
+   "group": "load",
+   "A": 17.833333333333332,
+   "src": "E-490, D-303",
+   "n": 60,
+   "opens": 3,
+   "hours": 5.6
+  },
+  {
+   "id": "P07",
+   "what": "supply-air heater 12.5 kW",
+   "group": "load",
+   "A": 104.16666666666667,
+   "src": "D-311: freeze and drying case",
+   "n": 8,
+   "opens": 0.2,
+   "hours": 24
+  },
+  {
+   "id": "P08",
+   "what": "harvest robot feed 2.5 kW",
+   "group": "load",
+   "A": 20.833333333333332,
+   "src": "D-412",
+   "n": 8,
+   "opens": 0.2,
+   "hours": 24
+  },
+  {
+   "id": "P09",
+   "what": "robot arm and tool parts",
+   "group": "load",
+   "A": 12.5,
+   "src": "D-412; E-066 3.7 swaps",
+   "n": 24,
+   "opens": 7.4,
+   "hours": 24
+  },
+  {
+   "id": "P10",
+   "what": "sensors, valves, controllers, alarms",
+   "group": "signal",
+   "A": 2,
+   "src": "E-066: about 170 devices [CL]",
+   "n": 340,
+   "opens": 12,
+   "hours": 24
+  },
+  {
+   "id": "P11",
+   "what": "circuit breakers",
+   "group": "load",
+   "A": 63,
+   "src": "E-066 0.3; plug-in frames [CL]",
+   "n": 150,
+   "opens": 0.6,
+   "hours": 24
+  }
+ ],
+ "contacts": {
+  "v": [
+   [
+    20,
+    7.5
+   ],
+   [
+    16,
+    13
+   ],
+   [
+    12,
+    23
+   ],
+   [
+    10,
+    33
+   ],
+   [
+    8,
+    46
+   ],
+   [
+    4,
+    80
+   ],
+   [
+    0,
+    150
+   ]
+  ],
+  "src": "contact size, amps: MIL-DTL-38999, Amphenol table (SRC-432)"
+ },
+ "swap": {
+  "v": {
+   "isolate_tag_min": 15,
+   "mount_min": 20,
+   "leak_check_min": 10,
+   "prime_restart_min": 15
+  },
+  "src": "[CL] minutes for one pump swap besides the joints"
+ },
+ "places": {
+  "under the floor and at the pumps": [
+   "J01",
+   "J02",
+   "J05",
+   "J06",
+   "J09",
+   "J10",
+   "J11",
+   "J12",
+   "J21"
+  ],
+  "dosing board": [
+   "J06",
+   "J07"
+  ],
+  "lamp rail": [
+   "J13"
+  ],
+  "galley": [
+   "J15",
+   "J16"
+  ],
+  "bottle rack": [
+   "J18"
+  ],
+  "hatch end": [
+   "J23",
+   "J21",
+   "J14",
+   "J19"
+  ],
+  "outside": [
+   "J20",
+   "J22"
+  ]
+ },
+ "fluids_at": {
+  "J01": [
+   "plant food"
+  ],
+  "J02": [
+   "plant food"
+  ],
+  "J05": [
+   "condensate"
+  ],
+  "J06": [
+   "stock A",
+   "stock B",
+   "acid C"
+  ],
+  "J07": [
+   "stock A",
+   "stock B",
+   "acid C"
+  ],
+  "J09": [
+   "cooling half loop A",
+   "cooling half loop B"
+  ],
+  "J10": [
+   "cooling half loop A",
+   "cooling half loop B"
+  ],
+  "J11": [
+   "cooling half loop A",
+   "cooling half loop B"
+  ],
+  "J12": [
+   "cooling half loop A",
+   "cooling half loop B"
+  ],
+  "J13": [
+   "cooling half loop A",
+   "cooling half loop B"
+  ],
+  "J14": [
+   "make-up water"
+  ],
+  "J15": [
+   "make-up water"
+  ],
+  "J16": [
+   "galley waste"
+  ],
+  "J18": [
+   "carbon dioxide",
+   "nitrogen",
+   "breathing air"
+  ],
+  "J19": [
+   "mist water"
+  ],
+  "J20": [
+   "oxygen",
+   "methane"
+  ],
+  "J21": [
+   "emergency glycol"
+  ],
+  "J22": [
+   "emergency outside fluid"
+  ],
+  "J23": [
+   "cooling half loop A",
+   "cooling half loop B"
+  ]
+ },
+ "small_parts": [
+  {
+   "id": "K01",
+   "what": "clamp rings on pipes",
+   "n": 1500,
+   "kg": 0.15,
+   "mm": 130,
+   "p": 0.001,
+   "now": "316L",
+   "role": "holds pressure",
+   "hours": 24
+  },
+  {
+   "id": "K02",
+   "what": "pipe joint gaskets",
+   "n": 3000,
+   "kg": 0.005,
+   "mm": 120,
+   "p": 0.02,
+   "now": "PTFE",
+   "role": "seals",
+   "hours": 24
+  },
+  {
+   "id": "K03",
+   "what": "pipe hangers and brackets",
+   "n": 1500,
+   "kg": 0.08,
+   "mm": 90,
+   "p": 0.001,
+   "now": "6061-T6",
+   "role": "carries a load",
+   "hours": 168
+  },
+  {
+   "id": "K04",
+   "what": "tray runner rollers and guides",
+   "n": 4000,
+   "kg": 0.02,
+   "mm": 60,
+   "p": 0.005,
+   "now": "316L",
+   "role": "carries a load",
+   "hours": 168
+  },
+  {
+   "id": "K05",
+   "what": "tray cover clips",
+   "n": 4000,
+   "kg": 0.01,
+   "mm": 50,
+   "p": 0.01,
+   "now": "316L",
+   "role": "plain",
+   "hours": 720
+  },
+  {
+   "id": "K06",
+   "what": "valve handles and knobs",
+   "n": 300,
+   "kg": 0.05,
+   "mm": 80,
+   "p": 0.01,
+   "now": "316L",
+   "role": "plain",
+   "hours": 168
+  },
+  {
+   "id": "K07",
+   "what": "drip barbs and nozzles",
+   "n": 1024,
+   "kg": 0.005,
+   "mm": 30,
+   "p": 0.01,
+   "now": "titanium",
+   "role": "touches plant food",
+   "hours": 24
+  },
+  {
+   "id": "K08",
+   "what": "gutter ends and hooks",
+   "n": 200,
+   "kg": 0.1,
+   "mm": 90,
+   "p": 0.002,
+   "now": "titanium",
+   "role": "touches plant food",
+   "hours": 24
+  },
+  {
+   "id": "K09",
+   "what": "duct and filter latches",
+   "n": 160,
+   "kg": 0.1,
+   "mm": 90,
+   "p": 0.005,
+   "now": "316L",
+   "role": "plain",
+   "hours": 168
+  },
+  {
+   "id": "K10",
+   "what": "lamp hooks and brackets",
+   "n": 368,
+   "kg": 0.15,
+   "mm": 150,
+   "p": 0.002,
+   "now": "6061-T6",
+   "role": "carries a load",
+   "hours": 168
+  },
+  {
+   "id": "K11",
+   "what": "fan guards",
+   "n": 10,
+   "kg": 0.8,
+   "mm": 600,
+   "p": 0.005,
+   "now": "5052",
+   "role": "guards people",
+   "hours": 24
+  },
+  {
+   "id": "K12",
+   "what": "handrail brackets",
+   "n": 195,
+   "kg": 0.3,
+   "mm": 110,
+   "p": 0.001,
+   "now": "6061-T6",
+   "role": "holds a person",
+   "hours": 24
+  },
+  {
+   "id": "K13",
+   "what": "door latch and hinge parts",
+   "n": 72,
+   "kg": 0.5,
+   "mm": 200,
+   "p": 0.002,
+   "now": "A-286",
+   "role": "holds a door shut",
+   "hours": 6
+  },
+  {
+   "id": "K14",
+   "what": "robot fingers and guides",
+   "n": 24,
+   "kg": 0.1,
+   "mm": 120,
+   "p": 0.5,
+   "now": "316L",
+   "role": "touches food",
+   "hours": 24
+  },
+  {
+   "id": "K15",
+   "what": "robot and lift rollers",
+   "n": 48,
+   "kg": 0.2,
+   "mm": 80,
+   "p": 0.1,
+   "now": "316L",
+   "role": "carries a load",
+   "hours": 24
+  },
+  {
+   "id": "K16",
+   "what": "tray cart wheels and catches",
+   "n": 12,
+   "kg": 0.5,
+   "mm": 150,
+   "p": 0.1,
+   "now": "316L",
+   "role": "carries a load",
+   "hours": 72
+  },
+  {
+   "id": "K17",
+   "what": "plant food pump wheels",
+   "n": 8,
+   "kg": 0.3,
+   "mm": 150,
+   "p": 0.05,
+   "now": "titanium",
+   "role": "touches plant food",
+   "hours": 24
+  },
+  {
+   "id": "K18",
+   "what": "galley hooks, knobs, hinge pins",
+   "n": 200,
+   "kg": 0.05,
+   "mm": 80,
+   "p": 0.01,
+   "now": "316L",
+   "role": "touches food",
+   "hours": 720
+  },
+  {
+   "id": "K19",
+   "what": "connector shells and strain reliefs",
+   "n": 600,
+   "kg": 0.02,
+   "mm": 60,
+   "p": 0.003,
+   "now": "316L",
+   "role": "holds a live wire",
+   "hours": 24
+  },
+  {
+   "id": "K20",
+   "what": "screws, nuts and bolts",
+   "n": 5000,
+   "kg": 0.02,
+   "mm": 60,
+   "p": 0.002,
+   "now": "A-286",
+   "role": "fastener",
+   "hours": 24
+  },
+  {
+   "id": "K21",
+   "what": "spanners, jigs, one-off tools",
+   "n": 30,
+   "kg": 0.25,
+   "mm": 200,
+   "p": 0.1,
+   "now": "316L",
+   "role": "plain",
+   "hours": 168
+  },
+  {
+   "id": "K22",
+   "what": "rack and floor panel feet, shims",
+   "n": 800,
+   "kg": 0.05,
+   "mm": 80,
+   "p": 0.002,
+   "now": "6061-T6",
+   "role": "carries a load",
+   "hours": 720
+  },
+  {
+   "id": "K23",
+   "what": "stool, table and locker parts",
+   "n": 60,
+   "kg": 0.2,
+   "mm": 150,
+   "p": 0.02,
+   "now": "6061-T6",
+   "role": "plain",
+   "hours": 720
+  },
+  {
+   "id": "K24",
+   "what": "sensor holders",
+   "n": 170,
+   "kg": 0.05,
+   "mm": 80,
+   "p": 0.005,
+   "now": "316L",
+   "role": "plain",
+   "hours": 168
+  }
+ ],
+ "small_parts_src": "counts from D-300 to D-415, E-527, E-529, E-532 and [CL]; masses, sizes and chances of breaking are Claude's guesses [CL], tried ten times lower and higher",
+ "pos": {
+  "v": 0.999,
+  "src": "chance of enough spares for each kind, as E-066"
+ },
+ "ways": {
+  "fly": {
+   "box_mm": 1000000000.0,
+   "kg": 0,
+   "src": "a shelf of finished parts"
+  },
+  "print": {
+   "box_mm": 90,
+   "kg": 180,
+   "h": 40,
+   "mats": [
+    "316L"
+   ],
+   "sealed": 1,
+   "melt_g": 0.5,
+   "src": "ESA metal printer: stainless wire and laser in a sealed box of nitrogen, about 180 kg, parts to 9 x 5 cm, about 40 h a part (SRC-435); melt pool size [CL]"
+  },
+  "print_big": {
+   "box_mm": 200,
+   "kg": 250,
+   "h": 60,
+   "mats": [
+    "316L"
+   ],
+   "sealed": 1,
+   "melt_g": 0.5,
+   "src": "[CL] the same kind of machine with a 200 mm box; none has flown"
+  },
+  "plastic": {
+   "box_mm": 150,
+   "kg": 40,
+   "h": 8,
+   "mats": [
+    "ABS",
+    "HDPE",
+    "PEI"
+   ],
+   "sealed": 0,
+   "melt_g": 0,
+   "src": "ISS plastic printers (SRC-436); mass [CL]"
+  },
+  "machine": {
+   "box_mm": 200,
+   "kg": 90,
+   "h": 4,
+   "mats": [
+    "316L",
+    "6061-T6",
+    "A-286",
+    "PTFE"
+   ],
+   "sealed": 1,
+   "melt_g": 0,
+   "src": "[CL] small closed mill and lathe with chip catcher; no titanium: NASA bars machining it inside a module (SRC-425)"
+  },
+  "cast": {
+   "box_mm": 200,
+   "kg": 70,
+   "h": 6,
+   "mats": [
+    "6061-T6"
+   ],
+   "sealed": 0,
+   "melt_g": 500,
+   "src": "[CL] small furnace and moulds, aluminium at about 750 degC"
+  }
+ },
+ "gates": {
+  "melt_g": {
+   "v": 5,
+   "src": "[CL] most molten metal that may be in the open cabin at 34% oxygen; more needs a sealed box of inert gas"
+  },
+  "fire_pct": {
+   "v": 37,
+   "src": "D-611, E-529: plastics that stop burning below this are out; ABS 17 to 19 taken as burning, HDPE 18, PEI 24"
+  },
+  "cast_factor": {
+   "v": 2.0,
+   "src": "14 CFR 25.621: a casting checked by eye alone counts for half its strength (SRC-437)"
+  },
+  "no_cast_roles": {
+   "v": [
+    "holds pressure",
+    "holds a person",
+    "holds a door shut",
+    "guards people",
+    "holds a live wire"
+   ],
+   "src": "14 CFR 25.621: a casting whose failure hurts people needs X-ray as well, which the base lacks (SRC-437)"
+  },
+  "no_print_roles": {
+   "v": [
+    "fastener",
+    "holds a person",
+    "holds a door shut"
+   ],
+   "src": "NASA-STD-6030, as told in SRC-438: no printed fasteners or threads; [CL] nothing that holds a person or a door"
+  },
+  "no_machine_roles": {
+   "v": [],
+   "src": ""
+  }
+ },
+ "stock": {
+  "v": {
+   "waste": {
+    "print": 1.3,
+    "print_big": 1.3,
+    "machine": 3.0,
+    "cast": 2.2,
+    "plastic": 1.2
+   },
+   "kinds": 3
+  },
+  "src": "[CL] kg of stock used for one kg of part; cast parts are twice as heavy (factor 2)"
+ },
+ "e066": {
+  "v": [
+   [
+    "lamp boards and lamp power units",
+    196.2,
+    0,
+    "electronics, glass"
+   ],
+   [
+    "fans",
+    54,
+    0.1,
+    "guards, brackets; not motors or bearings"
+   ],
+   [
+    "coils and plate exchangers",
+    110.5,
+    0,
+    "thin brazed or bonded titanium"
+   ],
+   [
+    "air filters",
+    139,
+    0.1,
+    "frames, if they are used again"
+   ],
+   [
+    "water filters",
+    65,
+    0,
+    "cartridges"
+   ],
+   [
+    "pumps",
+    116.6,
+    0.1,
+    "wheels and covers; not motors or seals"
+   ],
+   [
+    "valves",
+    25.3,
+    0.2,
+    "bodies and handles"
+   ],
+   [
+    "sensors, controllers, breakers",
+    60.5,
+    0,
+    "electronics"
+   ],
+   [
+    "converters and switches",
+    105.5,
+    0,
+    "electronics"
+   ],
+   [
+    "growing granules",
+    191.2,
+    0,
+    "mineral"
+   ],
+   [
+    "digester parts",
+    29,
+    0,
+    "membranes, motor"
+   ],
+   [
+    "mill parts",
+    15,
+    0.5,
+    "screens; the hard grinding rings not proven"
+   ],
+   [
+    "galley machines",
+    28,
+    0.1,
+    "knobs, brackets"
+   ],
+   [
+    "robot parts",
+    155,
+    0.15,
+    "fingers, brackets; not motors"
+   ],
+   [
+    "door seals",
+    6,
+    0,
+    "rubber"
+   ]
+  ],
+  "src": "E-066 spares sums by group, rounded; share that could be made on the base [CL]"
+ },
+ "owens": {
+  "v": {
+   "all_flown": 17232,
+   "third_made": 12323,
+   "with_recycling": 11254,
+   "those_items": 5318,
+   "feedstock": 1156
+  },
+  "src": "Owens and de Weck, NTRS 20160011570, 1,100-day Mars habitat (SRC-439)"
+ },
+ "stays": {
+  "v": 7,
+  "src": "[CL] stays in a 10 to 15 year base life"
+ }
+}
