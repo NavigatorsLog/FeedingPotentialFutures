@@ -3,6 +3,7 @@ AI safety gate not yet passed; human review required (DR-25). Newest first. To s
 
 | Commit | Date | What it holds |
 |---|---|---|
+| dc5039420 | 2026-12-31 | Home page label corrected (Rev GP), label check, live check of 2026-12-31-RevGP-E-552 |
 | 3b4419fa8 | 2026-12-31 | Release 2026-12-31-RevGP-E-552: ways out really open, fire water into every room, corridor coolers and galley drains, the habitat next door |
 | bd6f0e782 | 2026-12-31 | Release 2026-12-31-RevGO-E-548: corridor services, soil beds, safe openings, escape lights, a way out on to the surface |
 | de24ba8a4 | 2026-12-31 | Release 2026-12-31-RevGN-E-543: a thresher that cannot spark, a dryer that cannot overheat, and smoke valves that shut without the safety box |
