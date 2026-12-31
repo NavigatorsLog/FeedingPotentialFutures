@@ -3,6 +3,7 @@ AI safety gate not yet passed; human review required (DR-25). Newest first. To s
 
 | Commit | Date | What it holds |
 |---|---|---|
+| 8f216ccf3 | 2026-12-30 | Rev GH, release 2026-12-30-RevGH-E-535: the sowing rule after its fresh test, and what the Mars CO2 intake is worth |
 | 220c51721 | 2026-12-30 | Rev GG, release 2026-12-30-RevGG-E-533: joints that open by hand, parts made on site, planting that follows the crew |
 | 677529a8d | 2026-12-30 | Rev GF, release 2026-12-30-RevGF-E-532: materials for everything, escape doors between the ribs, a tray cart |
 | 6fb4599be | 2026-12-30 | After release RevGE-E-528: live check, all files equal |
