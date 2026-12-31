@@ -3,6 +3,7 @@ AI safety gate not yet passed; human review required (DR-25). Newest first. To s
 
 | Commit | Date | What it holds |
 |---|---|---|
+| 026cd307c | 2026-12-30 | Release 2026-12-30-RevGL-E-540: every power load in the totals, and two things that shut on smoke in every air duct |
 | 6aa8d2397 | 2026-12-30 | Release 2026-12-30-RevGK-E-538: a stair cover that shuts itself, and fire water counted for the first time |
 | ec4d01fc4 | 2026-12-30 | Release 2026-12-30-RevGJ-E-537: the cellar under the commons, built from the start |
 | 36f166bf2 | 2026-12-30 | Rev GI, release 2026-12-30-RevGI-E-536: a place for every machine in the commons, and how many people's food fits |

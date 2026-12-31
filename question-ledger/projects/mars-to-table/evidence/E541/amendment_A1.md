@@ -1,0 +1,7 @@
+# E-541, amendment A1
+2026-12-30 23:13 PST, after the first run, before the runs below. AI safety gate not yet passed; human review required (DR-25).
+
+1. **Pipe and pressure together.** The first run allowed 10 bar of loss and got 25 mm pipe everywhere, 0.44 t. That limit was my own guess. Now the set pressure may lie anywhere from 60 to 70 bar (70 is the most the nozzle's data sheet allows), and the lightest whole system wins: bottles, gas and pipe. This is chosen after seeing the first result.
+2. **A set stands near the hatch wall,** so the pipe from it to the header is 6 m, not 16. I looked in the 3D model where the space under the floors of G1 and G4 is free: between the drains, z -6.7 to -5.1 m.
+3. **Nozzle cover tested in the 3D model.** In the first program the verdict on the eight drawn nozzles was typed in, not worked out. That is not a test. Now rays are drawn through the model's own triangles in all four growth rooms (cover.py). A place counts as reached if a nozzle at most 2.83 m away (half the diagonal of a 4 x 4 m square) sees it with nothing between. Plants and moving parts are left out. **Rule:** every point 1 m above the floor in the three aisles, at least 90% of the points above the upper trays, at least 80% of those at the pumps. The eight drawn nozzles go through the same test.
+4. **The corridor's cold sum leaves out the soil and the cabinets,** so it is a little too harsh. It is kept and said so.
