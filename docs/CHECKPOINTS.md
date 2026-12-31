@@ -3,6 +3,7 @@ AI safety gate not yet passed; human review required (DR-25). Newest first. To s
 
 | Commit | Date | What it holds |
 |---|---|---|
+| bd6f0e782 | 2026-12-31 | Release 2026-12-31-RevGO-E-548: corridor services, soil beds, safe openings, escape lights, a way out on to the surface |
 | de24ba8a4 | 2026-12-31 | Release 2026-12-31-RevGN-E-543: a thresher that cannot spark, a dryer that cannot overheat, and smoke valves that shut without the safety box |
 | 20319c4dc | 2026-12-31 | Release 2026-12-31-RevGM-E-541: fire water worked out, two sets under G1 and G4, 159 nozzles, high pressure |
 | 026cd307c | 2026-12-30 | Release 2026-12-30-RevGL-E-540: every power load in the totals, and two things that shut on smoke in every air duct |
