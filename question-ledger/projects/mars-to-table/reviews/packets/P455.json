@@ -1,0 +1,480 @@
+{
+ "packet": "P455",
+ "release": "2026-12-30-RevGL-E-540",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-2174",
+   "question": "How many days remain before food becomes inadequate?",
+   "context": [
+    "4. Crew workload increases as production is repaired.",
+    "5. The repair delays other maintenance tasks.",
+    "6. A second subsystem begins to degrade because maintenance was deferred."
+   ],
+   "answer": "Yes",
+   "basis": "Read as: can the project answer this for the items it applies to? [CL] Yes for the modelled cases: ~~with one reactor left the reserve lasts about 157 days (157 to 206 in E-220);~~ with one reactor left the Moon reserve lasts about 155 days, or ~~203~~ 204 if the crops already growing are counted (E-539 and its amendment A2; 157 to 206 in E-220 with fewer loads); with none left 136 days. [Re-answered for release 2026-12-30-RevGL-E-540: E-539 counts every load; the Yes stands; chosen by Claude [CL].] [Corrected for release 2026-12-30-RevGL-E-540: a blind reader of P453 or P454 found that 203 days is the Mars figure; amendment A2 of E-539 worked out the Moon's, 204; the Yes stands; chosen by Claude [CL].]",
+   "evidence": [
+    "E-220",
+    "E-539",
+    "question-ledger/projects/mars-to-table/evidence/E539/results_moon_days_E539_A2.json"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-220": "Experiments row: E-220 | Day-by-day food reserve with harvest lag (OI-265): how long does the 2.0 t Moon reserve last when crops already growing still give part of a harvest, and what does losing a whole crop cost? | e220_sim.py, inputs_frozen.json, E220_preregistration.md hashed in FROZEN_HASHES_E220.txt before the run; inputs E-213, E-047, E-216, E-200, E-136 | Covered with margin if the reserve lasts >= 201.2 d (171.2-d gap + 30 d); gap only if 171.2 to 201.2; else extra flight needed. Controls: lag off reproduces E-216 days (C1), no shortfall at full power (C2), P10 1,645.5 kcal (C3); decoy: longer cycles lengthen the reserve (D1) | C1, C2, C3, D1 pass. One unit left: 206 d (was 157 shor [...]",
+    "E-539": "Experiments row: E-539 | Which electrical loads are in no total, and what do they do to power, heat, crop light with a reactor out and the food reserve? (OI-633) | prereg_E539.md; amendment A1; inputs_E539.json; run_E539.py; run_E539_A1.py; run_food_E539.py; results_E539_first.json; results_E539_A1.json; results_food_E539.json; FROZEN_E539.txt | Every machine name on the 66 sheets gets one class, none left over (decoy: one class taken out). E-216's shedding sum and E-453's reserve model unchanged. Four reactors: worst hour within 95%, with a cooking burst within 100%. Light moving 0.5 points or more is redrawn. One out for a whole Mars stay within 2.0 t; Moon 2.0 t lasts 201.2 days. Breakers [...]",
+    "question-ledger/projects/mars-to-table/evidence/E539/results_moon_days_E539_A2.json": "File question-ledger/projects/mars-to-table/evidence/E539/results_moon_days_E539_A2.json (first lines): { \"control_same\": true, \"before\": { \"moon\": { \"paused\": [ 898, 314, 206, 185 ], \"avg_high\": [ 756, 299, 201, 185 ] }, \"mars\": { \"paused\": [ 892, 314, 206, 185 ], \"avg_high\": [ 751, 298, 200, 185 ] } }, \"static_before\": { \"moon\": [ 849, 265, 157, 135 ], \"mars\": [ 842, 264, 156, 135 ] }, \"high_loads\": { \"day_by_day\": { \"moon\": { \"paused\": [ 834, 308, 204, 185 ], \"avg_high\": [ 711, 293, 198, 185 ] }, \"mars\": { \"paused\": [ 802, 305, 203, 185 ], \"avg_high\": [ 688"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-280": "OI-280 LOW-LIGHT YIELD CURVE (E-220): measure yield against light down to 10% and crop survival over 0 to 4 days of darkness (extend TP-26), so the one-unit-left reserve range (157 to 206 days) can narrow Claude Open (E-220, 2026-12-01)",
+    "OI-199": "OI-199 Moon reserve follow-ups (DR-32): confirm a launch-on-need lead time of 60 days or less for an extra food flight (assumed [CL]); plan the rotation of the 1.0 t reserve through the menu at each handover; confirm crops survive weeks at about 20% light Claude to research; Christopher to confirm O",
+    "OI-297": "OI-297 RESOURCE CLOSURE, HEAT AND UNITS (question ledger review, 2026-12-01): one closed account on the P10 crops for water, O2, CO2, nitrogen, phosphorus and trace nutrients, heat and stored inventory over the full stay (~~500 days and 500 sols~~ ~~500 sols on the Moon and on Mars, DR-28~~ 500 sols"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P455-001"
+  },
+  {
+   "qid": "Q-2756",
+   "question": "Are missing values handled safely?",
+   "context": [
+    "Example: crop production",
+    "A. Mathematical verification",
+    "B. Software verification"
+   ],
+   "answer": "No",
+   "basis": "Missing values are not handled safely by the scripts generally.",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-271",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-271 | CHECKER FAULT INJECTION (R-05 F30, F43): attack our release gate, drawing checker, claims check, hold checker and language checker with missing files, bad hashes, right hash on the wrong file, stale manifest, duplicate run as replicate, omitted value, failed-then-passed retest, unauthorized sign-off, unflagged dependency change; add mass, carbon, water and energy closure checks to model runs | Claude | Open (R-05, 2026-12-01) FINDING 2026-12-03 (E-245): the drawing checke [...]",
+   "closest_open_items": {
+    "OI-490": "OI-490 DEEP SHEET CHECK (D-302; J-004; E-357, DR-113; tagged for traceability): How are BIN-R-Gn bins cleaned or sanitized and how are spills or leachate handled between the growth room, spine and C1 hatch? Found by: plain review. A blind judge with the full record, drawings included, found the reco",
+    "OI-282": "OI-282 REPRODUCIBILITY IN THE REPOSITORY (question ledger): experiment scripts, frozen inputs, hash files and results live on Drive and D:, not in the GitHub repository, so nobody outside can rerun them; publish them in the repository with run instructions and environment versions Claude Open (quest",
+    "OI-385": "OI-385 CATALOG DATA QUALITY (E-311): Tag every DataValue's kind (fix the 14 untagged and 6 mixed), attach conditions such as temperature, pressure, gravity and composition to each source datum, screen data for outliers, missing values and units, check each source supports the exact claim it is cited"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P455-002"
+  },
+  {
+   "qid": "Q-2481",
+   "question": "Has refuge duration been calculated?",
+   "context": [
+    "D. Life support, power and thermal",
+    "Yes No Clear",
+    "E. Refuge and compartment isolation"
+   ],
+   "answer": "Yes",
+   "basis": "~~Refuge duration is calculated: module refuge 21.9 h in growth rooms and 16.5 h in the commons (E-061), 10.4 to 11.7 h dark and warm with a kit to 24 h (E-071, C-348), and storm shelter days (E-023).~~ Yes, on paper. In the present room size four people have air for 16.0 h in a growth room by volume alone, 7.6 h in the worst case with the lights off, and 24 h with a kit of lithium hydroxide (E-376, which moved E-061 and E-071 to the current rooms); 4 h are needed. The commons is given as 16.5 h (E-061). Storm shelter is counted in days (E-023). Nobody has tried any of it. [Corrected for release 2026-12-30-RevGL-E-540: both blind readers of P454, judging a planted copy, noticed that E-376 had replaced the growth room figures; chosen by Claude [CL].]",
+   "evidence": [
+    "E-061",
+    "E-071",
+    "C-348",
+    "E-023",
+    "E-376"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-061": "Experiments row: E-061 | Spine fire, smoke isolation and a second way out (OI-111, OI-112; H21, H28); Rev K drawings and blinded review | prereg, A1 (adds O4), A2 (O1 chosen; review plan; no fix rounds); e061_options.py, draw_k.py, check_e061.py, review packets (hashes in FROZEN_HASHES_E061.txt) | Cheapest option giving every module a fire-free route or 4 h refuge for 4 crew, inside egress limits; control without segment hatches (15 cut cases); independent recompute within 0.5%; drawing PASS = both reviewers, every real sheet can start work, comfortable, no material issue; hazard rule OI-107 with 2 decoy claims | O1 chosen (0.6 t); O4 only full-route option (6.4 t). Refuge 21.9 h growth, 16. [...]",
+    "E-071": "Experiments row: E-071 | Safety resolutions from E-069 and E-070 (escape breathing, module refuge in the dark, galley at 34% O2, inside gas shutoff, spine leak isolation, heater ignition) and Rev T drawings with DR-19 sizing | prereg, sources_e071.json, e071_safety.py (FROZEN_HASHES_E071.txt); round 1 and round 2 sets, packets and keys hashed | R-A: adopted escape set margin at least 1.5 at 80 L/min (25 min control below 1.5). R-B: dark refuge at least 4 h, with kit at least 24 h. R-C: checker PASS and strict blinded drawing pass, one fix round. R-D: H21, H07, H16, H31, H13 MEET; decoys and seeded claim rejected | R-A PASS: 25 min control 0.52 (12.5 min at 80 L/min); 90 min filtering respira [...]",
+    "C-348": "Claims row: C-348 | Module refuge with 4 crew: 21.9 h counting air volume only (E-061 method); with crop lights off, crop dark respiration cuts it to 10.4 to 11.7 h in a warm room (above the 4 h need); a lithium hydroxide kit of at most 6.4 kg per module extends it to 24 h; with lights on the crops take up net CO2 | E-071 | e071_safety_out.json | 2.0 | Lumped; wheat dark respiration for all crops; LiOH usable 0.75 [CL]",
+    "E-023": "Experiments row: E-023 | Solar-storm shelter for the unshielded greenhouse: can greenhouse crew reach the habitat shelter in 30 min with acceptable dose; dedicated shelter cost; no-entry duration; no-shelter control (OI-49) | inputs f9ccd35e5c0bafc5...; prereg 8b7266d2c578a8d8...; script ba5636f4a001a71a... | R1 conservative 150 m within 30 min = habitat shelter usable; R2 design dose at most 25% of every 30-day limit; R3 both pass = no dedicated shelter; R4 no-entry duration and shelter time; R5 no-shelter control | Evac 24.0 min (cons, 150 m), L_max 330 m; design dose skin 14%, lens 13%, BFO 5%; bound skin 37% (16.1 min to 25%); dedicated shelter 1.9 / 3.1 / 6.2 t; no-entry 13 d; Moon up t [...]",
+    "E-376": "Experiments row: E-376 | Older models moved from the pre-DR-46 room to the current room (OI-517): E-060, E-061, E-062, E-068 egress and freeze, E-071; Rev EZ to Rev FA | evidence/E376/prereg_E376.md (a87fd392) frozen first; six scripts unchanged (hashes checked); controls reproduced all six published outputs exactly; only the room geometry file differs (sizing_dr88 for sizing_e059); E-105 excluded (it derives the DR-46 room from the old one) | DR-117 template: no passing must-keep rule may fail; E-068 matches_E061 and K3 judged on the control only; predictions records excluded | No pass-to-fail; one fail-to-pass: the Moon module now holds 5 degC for 100 h on insulation alone (E-068 freeze, 1 [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-381": "OI-381 REFUGE INDEPENDENT UTILITIES (E-311): Analyse refuge power, air handling and heat rejection on a main bus failure and give the refuge utilities that do not share the essential buses or the common emergency loop, or state the limit. Claude Open (2026-12-06), from the E-311 pointer sweep (stage",
+    "OI-378": "OI-378 SURVIVAL DURATION ACROSS RESOURCES (E-311): Work out one longest defensible survival duration under degraded conditions across food, water, oxygen and power, and show life is preserved for that whole duration when production, recycling or resupply fails. Claude Open (2026-12-06), from the E-3",
+    "OI-364": "OI-364 REFUGE SUPPLIES AND HABITAT RECOVERY (E-311): Plan what crew carry or find in a refuge (medical supplies included) and write how the whole habitat atmosphere is recovered after an event without exposing crew to unsafe air. Claude Open (2026-12-06), from the E-311 pointer sweep"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P455-003"
+  },
+  {
+   "qid": "Q-0036",
+   "question": "Are preliminary calculations distinguished from validated calculations?",
+   "context": [
+    "SECTION 2 — PUBLIC CLAIMS & COMMUNICATION"
+   ],
+   "answer": "No",
+   "basis": "Calculations are labelled by maturity level on the claims page, ~~but the word 'validated' is still the name for levels 4 and 5, which can read as physical validation; separate ladders are open (OI-272).~~ and since E-225 no level is called validated; showing separate ladders for documented, reviewed and tested is still open (OI-272). [Basis corrected during E-314 stage 3 writing: the writer's flag was checked against the record; the answer holds; chosen by Claude [CL].]",
+   "evidence": [
+    "site/claims.html",
+    "E-225"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "CT"
+   ],
+   "fix": "OI-453",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "The three scales (desk maturity, human review, hardware test) are not shown separately; E-212 counted 0 of 20 headline claims reviewed by a person; OI-272 is open."
+    },
+    "to_yes": "The claims page shows each headline claim on three separate scales (desk maturity, human review, hardware test) and no word implies a physical check where none was made.",
+    "next_step": {
+     "action": "Add the other two scales to the claims dashboard for the 20 headline claims using E-212's counts (9 with no physical test, 4 partly, 0 reviewed by a person) so the page has all three columns.",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-272",
+      "why": "separate public ladders"
+     },
+     {
+      "id": "E-212",
+      "why": "claim-to-evidence dashboard with test and reviewer counts"
+     },
+     {
+      "id": "E-225",
+      "why": "removed 'validated' from levels 4 and 5"
+     },
+     {
+      "id": "site/claims.html",
+      "why": "claims page with maturity levels"
+     },
+     {
+      "id": "FACT-09",
+      "why": "headline claims checked"
+     },
+     {
+      "id": "Q-1844",
+      "why": "same open item: claim words"
+     }
+    ],
+    "recheck_when": "The claims page shows the three scales."
+   },
+   "evidence_text": {
+    "site/claims.html": "File site/claims.html (first lines): <!DOCTYPE html> <html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"> <meta name=\"robots\" content=\"index,follow\"> <title>Claims and evidence · Feeding Potential Futures</title> <meta name=\"description\" content=\"Each headline design claim traced to its experiment, drawing, maturity, holds, hazards, failure cases, test and reviewer.\"> <meta name=\"theme-color\" content=\"#05070c\"> <link rel=\"icon\" href=\"data:image/svg+xml,<svg viewBox='0 0 32 32' aria-hidden='true'><polygon points='16,2 28,9 28,23 16,30 4,23 4,9' fill='none' stroke='%23c9d1da' stroke-width='1.6'/><path d='M16,2 V30 M4,9 L28,23 M28,9 L4, [...]",
+    "E-225": "Experiments row: E-225 | Stay length per setting after DR-90 (Moon in Earth days, never sols; Mars 500 sols; Earth twin by campaign) and the footer that let desk levels 4 and 5 be called validated | prereg_E225.md, check_e225.py (FROZEN_HASHES_E225.txt, before control); control on git HEAD; source edits before prereg disclosed | PASS if control flags S34, S35 and fails R1 to R3, decoy (struck phrase) not flagged, and post has zero hits with R1 to R3 true; PARTIAL if control or decoy fails but post clean | Control flagged S34 and S35 (38 hits) and failed R1, R2; R3 already true (committed CQ-04 had older wording). Decoy not flagged. Post: zero hits, R1 to R3 true | PARTIAL (R3 control did not [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-453 | WORKFORCE WALKTHROUGH (WW-N-0024, E-353; tagged for traceability under DR-109): the Earth twin test campaign needs a disposal route for analysis waste and decoy liquor, and who approves it. Raised by: Analytical chemist. A blind reviewer found the record silent on it. | Claude | Open (2026-12-09), from the workforce walkthrough (WW-N-0024); blind gate: not covered",
+   "closest_open_items": {
+    "OI-272": "OI-272 SEPARATE PUBLIC LADDERS (R-05 F17, F18, F40): desk maturity, human review and hardware test shown as three scales; closure types administrative, analytical, physical; drawn vs calculated vs tested safeguards; menu calculation vs supply vs palatability; reconsider the word validated Claude Ope",
+    "OI-386": "OI-386 MODEL AND EXPERIMENT INVENTORY (E-311): Screen the physical processes for which ones need a model or simulation, and find duplicated calculations, redundant models and overlapping experiments. Claude Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+    "OI-622": "OI-622 HOW FULL MAY A NUTRIENT TANK BE (E-527): when a freeze empties every line, 440 to 511 L run back. The levels are now set by room (G2 225 L, G3 228 L, G1 and G4 265 L), and G3 would still spill about 3 L. The freeze hold was worked out in E-490 at 121 to 256 L, so it stands; a level alarm by r"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P455-004"
+  },
+  {
+   "qid": "Q-0632",
+   "question": "Are unit tests included for mathematical functions?",
+   "context": [
+    "SECTION 15 — SOFTWARE, CODE AND AUTOMATION QUALITY"
+   ],
+   "answer": "No",
+   "basis": "No unit tests for mathematical functions. [Fix changed from OI-282 to OI-387 after the E-311 pointer sweep (both blind reviewers: does not fit) (reviewers did not agree on the better item; chosen by Claude [CL]).]",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-387",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "No unit tests exist for the mathematical functions in the project scripts; OI-387 is open."
+    },
+    "to_yes": "Each decision script has a test file with known-answer cases and tolerances, and the tests run and pass.",
+    "next_step": {
+     "action": "Write unit tests first for scripts already in the repository: e220_sim.py (E-220) and e307_rank.py (E-307); other experiment scripts are on Drive and D: (FACT-11). Their frozen controls give known answers (E-220 C1 to C3, E-307 decoy).",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-387",
+      "why": "software tests and tool limits"
+     },
+     {
+      "id": "OI-355",
+      "why": "code review and software checks"
+     },
+     {
+      "id": "OI-324",
+      "why": "software register"
+     },
+     {
+      "id": "E-220",
+      "why": "script and frozen inputs in the repository"
+     },
+     {
+      "id": "OI-282",
+      "why": "reproducibility in the repository"
+     },
+     {
+      "id": "FACT-11",
+      "why": "scripts mostly outside the repository"
+     }
+    ],
+    "recheck_when": "OI-387 changes status, or a test file is added next to an experiment script."
+   },
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-387 | SOFTWARE TESTS AND TOOL LIMITS (E-311): Add unit tests for mathematical functions, integration tests across connected scripts and set numerical tolerances in every comparison, and document each outside tool's limits and known incompatibilities with a periodic reassessment for obsolescence or better alternatives. | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+   "closest_open_items": {
+    "OI-511": "OI-511 FIX-TARGET SWEEP FOR OI-273 (blind review P276 to P280): 62 answers name OI-273 (the human code and qualification packet) as their fix; three that came up for a second look on 2026-12-10 (Q-1864, Q-1215, Q-2105) all pointed at it wrongly, and both reviewers named a better open item each time ",
+    "OI-576": "OI-576 PROOF-TEST CREW TIME FOR SAFETY FUNCTIONS (E-476): Rev FS moves six functions (SF-07, SF-19, SF-26, SF-28, SF-42, SF-46) from a yearly to a half-yearly proof test and gives three relay functions (SF-09, SF-10, SF-24) their first one. Nobody has counted the crew hours of any proof test. Estima",
+    "OI-516": "OI-516 NEAR-FIT DECOYS AND AN UNRECORDED SHARED FINDING (blind review P284, E-370): the planted item in P284 swapped Q-1319's fix OI-280 for OI-398, which both reviewers judged a reasonable fit (each noted OI-280 also fits), so both 'missed' it and the packet was not accepted. Decoy fix swaps should"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P455-005"
+  },
+  {
+   "qid": "Q-1178",
+   "question": "Are manual interventions included in system performance estimates?",
+   "context": [
+    "SECTION 13 — HUMAN FACTORS, OPERATIONS, AND MAINTAINABILITY"
+   ],
+   "answer": "No",
+   "basis": "~~Plant labour is counted for the P7 plan (E-030) and hand harvest at one unit out costed (E-199); P10 is not recounted.~~ Only in part. The hours that people work are counted: plant care on the P10 plan task by task, 48.9 to 165.8 h a week, 84.8 in the middle (E-407), less what automation can take (E-408, E-421), and hand harvest with a reactor out (E-199). They do not fit the crew's allowance yet. What people have to step in for when something goes wrong, such as repairs, false alarms and restarts, is in no performance estimate (OI-285). [Corrected for release 2026-12-30-RevGL-E-540: both blind readers of P454 found that E-407 had recounted the crew hours on the P10 plan; chosen by Claude [CL].]",
+   "evidence": [
+    "E-030",
+    "E-199",
+    "E-407",
+    "E-408",
+    "E-421",
+    "OI-285"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-285",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "Planned work by hand is counted (E-407, E-421), but unplanned work, repairs, false alarms and restarts, is in no estimate of how the system performs (OI-285)."
+    },
+    "to_yes": "An estimate of the food system's output or uptime counts the hours of planned and unplanned work by hand and says what happens when they are not there.",
+    "next_step": {
+     "action": "Give each failure of E-199 its repair time and crew hours (OI-285), then carry them into E-421's weekly hours [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-285",
+      "why": "repair and restart times"
+     },
+     {
+      "id": "E-421",
+      "why": "weekly hours of planned work"
+     },
+     {
+      "id": "E-407",
+      "why": "plant care task by task"
+     }
+    ],
+    "recheck_when": "OI-285 has the times."
+   },
+   "evidence_text": {
+    "E-030": "Experiments row: E-030 | Per-crop labor rates for the P7 crew-time estimate: P7/P5 plant-labor ratio with sourced labor per kg by crop; does S2 fit 90 h? (OI-58) | inputs 5e99baf09d4708fd...; prereg cab73e1cc88b849d...; script 5d85907efb579e3e... | R1 ratio and S2 per index (nominal, worst); R2 fits if worst S2 <= 90 under both indices; R3 mass estimate pessimistic if worst r < 1.463 under both; R4 rank agreement rho >= 0.7; page-image check if verdict depends on Index A alone | Index B r 1.01-1.13 (S2 72.7-76.7 h); Index A r 0.56-0.73 (S2 57.5-63.4 h); rho 0.9; controls C1 1.4631, C2 within 2% | R2 P7 fits 90 h. R3 labor-follows-kg estimate pessimistic. R4 indices agree. Page check not requ [...]",
+    "E-199": "Experiments row: E-199 | Failure-injection campaign: single failures and what is kept; Earth-twin failure test plan v1 (R-02 1b, DR-76) | prereg, inputs, script hashed in FROZEN_HASHES_E199.txt; post hoc R4 and robots-on arithmetic hashed after | R1 reserve draw at most 2.0 t minus 30 d of grown food (1,575 kg); R2 habitat O2 makeup at most 1.5 x 5.19 kg/d; R3 crop CO2 at least 14 d; R4 added crew time at most 2 h/d. Cases: lose each room, one reactor out, digester down 30 d, no CO2 return 30 d, half loop lost 14 d; control none; decoy all rooms lost | Food passes in every single failure (worst G1: 548 kg over 146 d). O2 fails for room loss G2 to G4 (8.5 to 9.7 kg/d) and no CO2 return (13.0  [...]",
+    "E-407": "Experiments row: E-407 | How much crew time does P10 plant care take when built up task by task from measured EDEN ISS times, and does it fit REQ-007 (OI-539)? | prereg_E407.md, inputs_E407.json (every number sourced, DR-136), run_E407.py, FROZEN_E407.txt; tray events from the E-400 plan; task times SRC-206 Table 2; maintenance SRC-206 Table 3 scaled per item [CL] | D1 central total within the nominal plant-care allowance (90 h minus cooking minus processing); D2 the same at 45 h; D3 share to automate and three largest lines; D4 consistency: central between the plant-factory low and the small-analog high; D5 decoy (min:s read as h:min) must fail D4; controls C1 Table 3 sum, C2 E-016 S2 repro [...]",
+    "E-408": "Experiments row: E-408 | Automating the three largest plant-care lines (daily check, nutrient stock, wheat straw) and screening small changes for cascades either way (DR-140, OI-543): does plant care then fit REQ-007? | prereg_E408.md, inputs_E408.json (every number sourced, DR-136), run_E408.py, FROZEN_E408.txt; E-407 frozen model reused; post hoc files labelled | C1 E-407 central reproduced; R1 automation only, central within 47.4 h; R2 screen: ADOPT at 0.5 h saved with no knock-on against a record, CHECK if a knock-on is uncertain, REJECT if against a record; R3 totals with the tray washer added; R4 decoy (skip all checks) must be rejected | C1 PASS (84.8 h). R1 FAIL: 48.9 to 35.6, 84.8 t [...]",
+    "E-421": "Experiments row: E-421 | Can the plant-care crew-time gap be closed, and by what? One consolidated model (E-408 automations, harvest cell credited, E-132 watching) and a fixed set of levers (DR-151, OI-543) | prereg_E421.md, inputs_E421.json, run_E421.py (E-408 frozen model reused), results_E421.json; FROZEN_E421.txt | C1 reproduce E-408 cell case 60.5 h; CLOSABLE BY TESTS if central with the surviving small changes and watching at E-132 low (0.4 h per room per day) is 47.4 h or less; otherwise report model levers (camera review by rooms, upkeep 1.0), the cooking cut needed and break-even watching | C1 PASS. M0 27.6 / 60.5 / 147.3 h. Surviving small changes 2.04 h (stick straight in 1.39, pe [...]",
+    "OI-285": "OpenItems row: OI-285 | RECOVERY TIMES (question ledger): for each major failure in E-199 and the load-shed plan, the time to detect, isolate, repair and return to service, with the spares and crew hours it needs | Claude | Open (question ledger, 2026-12-01)"
+   },
+   "named_fix_text": "OpenItems row: OI-285 | RECOVERY TIMES (question ledger): for each major failure in E-199 and the load-shed plan, the time to detect, isolate, repair and return to service, with the spares and crew hours it needs | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-539": "OI-539 CREW TIME FOR PLANT CARE (E-404): the design budgets 33.6 h a week (0.095 h per m2 per week, E-016/E-018 S2) where EDEN ISS needed 1.7 to 2.2 h per m2 per week by hand (18 to 24 times more); at that rate P10 would need 600 to 800 h a week, about all the crew's working time. Needs a sourced pe",
+    "OI-295": "OI-295 HUMAN FACTORS AND OPERATIONS (question ledger review, 2026-12-01): crew skills and training for each role (REQ-001), fatigue and shift effects, a human-error analysis beyond the crew-error hazard groups, displays, alarms and controls, written operating, maintenance and repair procedures, emer",
+    "OI-543": "OI-543 PLANT-CARE CREW TIME OVER BUDGET (E-407): central 84.8 h a week (49 to 166) against a 47.4 h allowance at the nominal REQ-007 reading (9.0 h conservative); whole food system about 127 h against 90. Largest lines: daily check 17.6 h, nutrient stock mixing 15.3 h, wheat straw clearing 9.1 h. Th"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P455-006"
+  },
+  {
+   "qid": "Q-2535",
+   "question": "How many days can it survive with only partial agricultural production?",
+   "context": [
+    "Apply accessibility and preparation",
+    "C. Agricultural continuity",
+    "D. Emergency food endurance"
+   ],
+   "answer": "Yes",
+   "basis": "Read as: can the project answer this for the items it applies to? [CL] Yes for the power tiers: ~~one reactor left about 157 days (157 to 206, E-220); one out at least 702 days with robots on (E-216).~~ on the Moon, one reactor left about 155 days, or ~~203~~ 204 if the crops already growing are counted; one out about 662 days with the robots on (E-539 and its amendment A2; E-216 and E-220 gave 157 to 206 and 702 with fewer loads). [Re-answered for release 2026-12-30-RevGL-E-540: E-539 counts every load; the Yes stands; chosen by Claude [CL].] [Corrected for release 2026-12-30-RevGL-E-540: a blind reader of P453 or P454 found that 203 days is the Mars figure; amendment A2 of E-539 worked out the Moon's, 204; the Yes stands; chosen by Claude [CL].]",
+   "evidence": [
+    "E-216",
+    "E-220",
+    "E-539",
+    "question-ledger/projects/mars-to-table/evidence/E539/results_moon_days_E539_A2.json"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-216": "Experiments row: E-216 | Moon and Mars load-shed tiers with the P10 crop load (DR-87, DR-88; OI-262 step 3) | prereg, e216_run.py (E-200 tier function unchanged) and every input hashed in FROZEN_HASHES_E216.txt | v8 rules: R1 one out, robots on, reserve at least 201.2 d; R2 one left reported against 171.2 d (DR-52 flight); R3 light above zero at the 10 kW peak; R4 full load fits with four units | Moon one out 84.0% paused, 80.8 to 82.9% robots on (was 90.0, 86.5 to 88.8); two out 48.8% (was 52.6); one left 13.5%, 157 d against 171.2 (was 15.2%, 166 d); Mars within 0.2 points. R1 (at least 702 d), R3, R4 pass; R2 covered by DR-52. K1 as frozen FAILED: my target was a superseded v6 table row ( [...]",
+    "E-220": "Experiments row: E-220 | Day-by-day food reserve with harvest lag (OI-265): how long does the 2.0 t Moon reserve last when crops already growing still give part of a harvest, and what does losing a whole crop cost? | e220_sim.py, inputs_frozen.json, E220_preregistration.md hashed in FROZEN_HASHES_E220.txt before the run; inputs E-213, E-047, E-216, E-200, E-136 | Covered with margin if the reserve lasts >= 201.2 d (171.2-d gap + 30 d); gap only if 171.2 to 201.2; else extra flight needed. Controls: lag off reproduces E-216 days (C1), no shortfall at full power (C2), P10 1,645.5 kcal (C3); decoy: longer cycles lengthen the reserve (D1) | C1, C2, C3, D1 pass. One unit left: 206 d (was 157 shor [...]",
+    "E-539": "Experiments row: E-539 | Which electrical loads are in no total, and what do they do to power, heat, crop light with a reactor out and the food reserve? (OI-633) | prereg_E539.md; amendment A1; inputs_E539.json; run_E539.py; run_E539_A1.py; run_food_E539.py; results_E539_first.json; results_E539_A1.json; results_food_E539.json; FROZEN_E539.txt | Every machine name on the 66 sheets gets one class, none left over (decoy: one class taken out). E-216's shedding sum and E-453's reserve model unchanged. Four reactors: worst hour within 95%, with a cooking burst within 100%. Light moving 0.5 points or more is redrawn. One out for a whole Mars stay within 2.0 t; Moon 2.0 t lasts 201.2 days. Breakers [...]",
+    "question-ledger/projects/mars-to-table/evidence/E539/results_moon_days_E539_A2.json": "File question-ledger/projects/mars-to-table/evidence/E539/results_moon_days_E539_A2.json (first lines): { \"control_same\": true, \"before\": { \"moon\": { \"paused\": [ 898, 314, 206, 185 ], \"avg_high\": [ 756, 299, 201, 185 ] }, \"mars\": { \"paused\": [ 892, 314, 206, 185 ], \"avg_high\": [ 751, 298, 200, 185 ] } }, \"static_before\": { \"moon\": [ 849, 265, 157, 135 ], \"mars\": [ 842, 264, 156, 135 ] }, \"high_loads\": { \"day_by_day\": { \"moon\": { \"paused\": [ 834, 308, 204, 185 ], \"avg_high\": [ 711, 293, 198, 185 ] }, \"mars\": { \"paused\": [ 802, 305, 203, 185 ], \"avg_high\": [ 688"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-280": "OI-280 LOW-LIGHT YIELD CURVE (E-220): measure yield against light down to 10% and crop survival over 0 to 4 days of darkness (extend TP-26), so the one-unit-left reserve range (157 to 206 days) can narrow Claude Open (E-220, 2026-12-01)",
+    "OI-297": "OI-297 RESOURCE CLOSURE, HEAT AND UNITS (question ledger review, 2026-12-01): one closed account on the P10 crops for water, O2, CO2, nitrogen, phosphorus and trace nutrients, heat and stored inventory over the full stay (~~500 days and 500 sols~~ ~~500 sols on the Moon and on Mars, DR-28~~ 500 sols",
+    "OI-619": "OI-619 WHAT THE BUILD PLAN LEAVES OUT (E-528): D-801 does not say when the Lookout goes on, nor the Moon's dust lock; the doorway that waits for G3 needs soil over it that must come off again; and G3, G4 and the third corridor piece have no steps or days at all. Add them to D-801, count the soil and"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P455-007"
+  },
+  {
+   "qid": "Q-1777",
+   "question": "What happens if the remaining reactor loses power during the recovery period?",
+   "context": [
+    "Feeding Potential Futures — Complete Iterations 50–68 Export.txt",
+    "Required investigation"
+   ],
+   "answer": "Yes",
+   "basis": "Read as: can the project answer this for the items it applies to? [CL] Yes: ~~with one reactor left, crop light is about 13.5% and the reserve lasts about 157 days (157 to 206 in E-220) against the 171.2-day gap~~ with one reactor left, crop light is about 12 to 13% and on the Moon the reserve lasts about 155 days, or ~~203~~ 204 if the crops already growing are counted (E-539 and its amendment A2; 157 to 206 in E-220 with fewer loads), against the 171.2-day gap, so an extra food flight is planned (DR-52); with none left the floor is 136 days. [Re-answered for release 2026-12-30-RevGL-E-540: E-539 counts every load; the Yes stands; chosen by Claude [CL].] [Corrected for release 2026-12-30-RevGL-E-540: a blind reader of P453 or P454 found that 203 days is the Mars figure; amendment A2 of E-539 worked out the Moon's, 204; the Yes stands; chosen by Claude [CL].]",
+   "evidence": [
+    "E-216",
+    "E-220",
+    "DR-52",
+    "E-539",
+    "question-ledger/projects/mars-to-table/evidence/E539/results_moon_days_E539_A2.json"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-216": "Experiments row: E-216 | Moon and Mars load-shed tiers with the P10 crop load (DR-87, DR-88; OI-262 step 3) | prereg, e216_run.py (E-200 tier function unchanged) and every input hashed in FROZEN_HASHES_E216.txt | v8 rules: R1 one out, robots on, reserve at least 201.2 d; R2 one left reported against 171.2 d (DR-52 flight); R3 light above zero at the 10 kW peak; R4 full load fits with four units | Moon one out 84.0% paused, 80.8 to 82.9% robots on (was 90.0, 86.5 to 88.8); two out 48.8% (was 52.6); one left 13.5%, 157 d against 171.2 (was 15.2%, 166 d); Mars within 0.2 points. R1 (at least 702 d), R3, R4 pass; R2 covered by DR-52. K1 as frozen FAILED: my target was a superseded v6 table row ( [...]",
+    "E-220": "Experiments row: E-220 | Day-by-day food reserve with harvest lag (OI-265): how long does the 2.0 t Moon reserve last when crops already growing still give part of a harvest, and what does losing a whole crop cost? | e220_sim.py, inputs_frozen.json, E220_preregistration.md hashed in FROZEN_HASHES_E220.txt before the run; inputs E-213, E-047, E-216, E-200, E-136 | Covered with margin if the reserve lasts >= 201.2 d (171.2-d gap + 30 d); gap only if 171.2 to 201.2; else extra flight needed. Controls: lag off reproduces E-216 days (C1), no shortfall at full power (C2), P10 1,645.5 kcal (C3); decoy: longer cycles lengthen the reserve (D1) | C1, C2, C3, D1 pass. One unit left: 206 d (was 157 shor [...]",
+    "DR-52": "Decision: AI safety gate not passed; human review required (DR-25). Basis: OI-241, E-136, Moon load-shed plan v2, DR-36, DR-32. Decided by Christopher Blake Head on 2026-11-27 (answer to OI-241: \"Extra food flight (Recommended)\"). Option proposed by Claude [CL]. Plain-language summary If only one reactor (or none) is left on the Moon, an extra food flight is called up. The 2.0 t reserve would otherwise run out just as the next crew flight arrives, with no margin at all. Decision 1. An extra food flight on need is called up when one unit or none is left running. - [struck: DR-36: extra flight only if all four reactors fail.] - This restores the margin DR-32 had for the one-unit-left case. 2.  [...]",
+    "E-539": "Experiments row: E-539 | Which electrical loads are in no total, and what do they do to power, heat, crop light with a reactor out and the food reserve? (OI-633) | prereg_E539.md; amendment A1; inputs_E539.json; run_E539.py; run_E539_A1.py; run_food_E539.py; results_E539_first.json; results_E539_A1.json; results_food_E539.json; FROZEN_E539.txt | Every machine name on the 66 sheets gets one class, none left over (decoy: one class taken out). E-216's shedding sum and E-453's reserve model unchanged. Four reactors: worst hour within 95%, with a cooking burst within 100%. Light moving 0.5 points or more is redrawn. One out for a whole Mars stay within 2.0 t; Moon 2.0 t lasts 201.2 days. Breakers [...]",
+    "question-ledger/projects/mars-to-table/evidence/E539/results_moon_days_E539_A2.json": "File question-ledger/projects/mars-to-table/evidence/E539/results_moon_days_E539_A2.json (first lines): { \"control_same\": true, \"before\": { \"moon\": { \"paused\": [ 898, 314, 206, 185 ], \"avg_high\": [ 756, 299, 201, 185 ] }, \"mars\": { \"paused\": [ 892, 314, 206, 185 ], \"avg_high\": [ 751, 298, 200, 185 ] } }, \"static_before\": { \"moon\": [ 849, 265, 157, 135 ], \"mars\": [ 842, 264, 156, 135 ] }, \"high_loads\": { \"day_by_day\": { \"moon\": { \"paused\": [ 834, 308, 204, 185 ], \"avg_high\": [ 711, 293, 198, 185 ] }, \"mars\": { \"paused\": [ 802, 305, 203, 185 ], \"avg_high\": [ 688"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-280": "OI-280 LOW-LIGHT YIELD CURVE (E-220): measure yield against light down to 10% and crop survival over 0 to 4 days of darkness (extend TP-26), so the one-unit-left reserve range (157 to 206 days) can narrow Claude Open (E-220, 2026-12-01)",
+    "OI-199": "OI-199 Moon reserve follow-ups (DR-32): confirm a launch-on-need lead time of 60 days or less for an extra food flight (assumed [CL]); plan the rotation of the 1.0 t reserve through the menu at each handover; confirm crops survive weeks at about 20% light Claude to research; Christopher to confirm O",
+    "OI-561": "OI-561 MARS PER-FLIGHT FOOD MARGIN (DR-183, E-464): left open for other researchers: whether each Mars ship carries a food margin, and how big (options G0 none; G1 30 days, 369 kg; G2 sized to the full-power wait with wheat lost, M4 +1.8 t, M2 +0.3 t; G3 sized for a reactor out as well, 1.1 to 4.0 t"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P455-008"
+  },
+  {
+   "qid": "Q-2676",
+   "question": "Is the 157-day Tier 3 reserve reconciled against the 171.2-day rotation gap?",
+   "context": [
+    "Unanswered",
+    "All Unanswered No Yes",
+    "Yes No Clear"
+   ],
+   "answer": "Yes",
+   "basis": "~~Yes: the 157 days with one reactor left fall short of the 171.2-day gap, which DR-52 covers with an extra food flight; E-220 gives 157 to 206 days.~~ Yes. The 157 days with one reactor left, 155 since E-539 counted every load, fall short of the 171.2-day gap, and DR-52 covers that with an extra food flight. With the crops already growing counted it is ~~203 days (E-539; E-220 gave 206)~~ 204 days on the Moon (E-539, amendment A2; E-220 gave 206). [Re-answered for release 2026-12-30-RevGL-E-540: E-539 counts every load; the Yes stands; chosen by Claude [CL].] [Corrected for release 2026-12-30-RevGL-E-540: a blind reader of P453 or P454 found that 203 days is the Mars figure; amendment A2 of E-539 worked out the Moon's, 204; the Yes stands; chosen by Claude [CL].]",
+   "evidence": [
+    "E-216",
+    "E-220",
+    "DR-52",
+    "E-539",
+    "question-ledger/projects/mars-to-table/evidence/E539/results_moon_days_E539_A2.json"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "E-216": "Experiments row: E-216 | Moon and Mars load-shed tiers with the P10 crop load (DR-87, DR-88; OI-262 step 3) | prereg, e216_run.py (E-200 tier function unchanged) and every input hashed in FROZEN_HASHES_E216.txt | v8 rules: R1 one out, robots on, reserve at least 201.2 d; R2 one left reported against 171.2 d (DR-52 flight); R3 light above zero at the 10 kW peak; R4 full load fits with four units | Moon one out 84.0% paused, 80.8 to 82.9% robots on (was 90.0, 86.5 to 88.8); two out 48.8% (was 52.6); one left 13.5%, 157 d against 171.2 (was 15.2%, 166 d); Mars within 0.2 points. R1 (at least 702 d), R3, R4 pass; R2 covered by DR-52. K1 as frozen FAILED: my target was a superseded v6 table row ( [...]",
+    "E-220": "Experiments row: E-220 | Day-by-day food reserve with harvest lag (OI-265): how long does the 2.0 t Moon reserve last when crops already growing still give part of a harvest, and what does losing a whole crop cost? | e220_sim.py, inputs_frozen.json, E220_preregistration.md hashed in FROZEN_HASHES_E220.txt before the run; inputs E-213, E-047, E-216, E-200, E-136 | Covered with margin if the reserve lasts >= 201.2 d (171.2-d gap + 30 d); gap only if 171.2 to 201.2; else extra flight needed. Controls: lag off reproduces E-216 days (C1), no shortfall at full power (C2), P10 1,645.5 kcal (C3); decoy: longer cycles lengthen the reserve (D1) | C1, C2, C3, D1 pass. One unit left: 206 d (was 157 shor [...]",
+    "DR-52": "Decision: AI safety gate not passed; human review required (DR-25). Basis: OI-241, E-136, Moon load-shed plan v2, DR-36, DR-32. Decided by Christopher Blake Head on 2026-11-27 (answer to OI-241: \"Extra food flight (Recommended)\"). Option proposed by Claude [CL]. Plain-language summary If only one reactor (or none) is left on the Moon, an extra food flight is called up. The 2.0 t reserve would otherwise run out just as the next crew flight arrives, with no margin at all. Decision 1. An extra food flight on need is called up when one unit or none is left running. - [struck: DR-36: extra flight only if all four reactors fail.] - This restores the margin DR-32 had for the one-unit-left case. 2.  [...]",
+    "E-539": "Experiments row: E-539 | Which electrical loads are in no total, and what do they do to power, heat, crop light with a reactor out and the food reserve? (OI-633) | prereg_E539.md; amendment A1; inputs_E539.json; run_E539.py; run_E539_A1.py; run_food_E539.py; results_E539_first.json; results_E539_A1.json; results_food_E539.json; FROZEN_E539.txt | Every machine name on the 66 sheets gets one class, none left over (decoy: one class taken out). E-216's shedding sum and E-453's reserve model unchanged. Four reactors: worst hour within 95%, with a cooking burst within 100%. Light moving 0.5 points or more is redrawn. One out for a whole Mars stay within 2.0 t; Moon 2.0 t lasts 201.2 days. Breakers [...]",
+    "question-ledger/projects/mars-to-table/evidence/E539/results_moon_days_E539_A2.json": "File question-ledger/projects/mars-to-table/evidence/E539/results_moon_days_E539_A2.json (first lines): { \"control_same\": true, \"before\": { \"moon\": { \"paused\": [ 898, 314, 206, 185 ], \"avg_high\": [ 756, 299, 201, 185 ] }, \"mars\": { \"paused\": [ 892, 314, 206, 185 ], \"avg_high\": [ 751, 298, 200, 185 ] } }, \"static_before\": { \"moon\": [ 849, 265, 157, 135 ], \"mars\": [ 842, 264, 156, 135 ] }, \"high_loads\": { \"day_by_day\": { \"moon\": { \"paused\": [ 834, 308, 204, 185 ], \"avg_high\": [ 711, 293, 198, 185 ] }, \"mars\": { \"paused\": [ 802, 305, 203, 185 ], \"avg_high\": [ 688"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-280": "OI-280 LOW-LIGHT YIELD CURVE (E-220): measure yield against light down to 10% and crop survival over 0 to 4 days of darkness (extend TP-26), so the one-unit-left reserve range (157 to 206 days) can narrow Claude Open (E-220, 2026-12-01)",
+    "OI-199": "OI-199 Moon reserve follow-ups (DR-32): confirm a launch-on-need lead time of 60 days or less for an extra food flight (assumed [CL]); plan the rotation of the 1.0 t reserve through the menu at each handover; confirm crops survive weeks at about 20% light Claude to research; Christopher to confirm O",
+    "OI-398": "OI-398 FOOD MODEL FAILURE CASES (E-311): Extend the day-by-day food model to run crop losses by cause and growth stage, robot downtime, repeat failures, two staple crops underperforming, delayed and early harvest, the worst credible harvest interval, and spoiled, contaminated, unreachable or process"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P455-009"
+  },
+  {
+   "qid": "Q-2103",
+   "question": "P-002 Storage capacity is reduced How long can critical loads operate?",
+   "context": [
+    "4. Cooling recovers, but restarting all crop lights exceeds available power.",
+    "5. A false temperature reading delays the response until thermal damage occurs.",
+    "ID Scenario Investigation"
+   ],
+   "answer": "No",
+   "basis": "~~Ride-through batteries are sized for nominal duty up to 1 hour (E-154) and the survival loads are set (D-201), but how long critical loads run when storage is reduced (a failed string, cold or aged cells) is not worked.~~ Only in part. With one of the two batteries gone, the other carries the survival loads for about 1.3 to 1.4 h, with cells at the end of their life (E-380: 1.41 h at 43 kW; D-210 prints about 1.3 h at the itemized 48 kW, E-386). Not worked out are a single failed string and cold cells; OI-302 asks for both. [Corrected for release 2026-12-30-RevGL-E-540: both blind readers of P454 found that E-380 had worked out one battery alone and aged cells; chosen by Claude [CL].]",
+   "evidence": [
+    "E-154",
+    "D-201",
+    "E-380",
+    "E-386",
+    "D-210",
+    "OI-302"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-302",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "One battery alone and aged cells are worked out (E-380, E-386); a failed string and cold cells are not (OI-302)."
+    },
+    "to_yes": "The hours are worked out for a failed string and for cells at the coldest bay temperature, with aged cells, and D-210 prints them.",
+    "next_step": {
+     "action": "Rerun E-386 with nine of ten strings and with the cell maker's capacity at the coldest bay temperature [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-302",
+      "why": "battery derating"
+     },
+     {
+      "id": "E-380",
+      "why": "one battery alone"
+     },
+     {
+      "id": "E-386",
+      "why": "itemized loads"
+     }
+    ],
+    "recheck_when": "OI-302 has the two cases."
+   },
+   "evidence_text": {
+    "E-154": "Experiments row: E-154 | How big must each ride-through battery be, for which duty, and how should it connect? (OI-128) | prereg, inputs, script and E-153 results hashed in FROZEN_HASHES_E154.txt (frozen before running) | R1 power for the 149.5 kW pre-shed load; R2 energy for the duration at end of life; R3 straight-on-bus fault (upper bound) at most 80% of 85 kA, else converter required; R4 report mass and volume. Controls: C1 one string 6,400 A; C2 single-string decoy refused | Power sets the size up to 1 h: high-rate cells 8 strings, 84.5 kWh, about 1,053 kg per unit (standard cells 11 strings, 1,532 kg); 4 h needs 28 strings, about 3,685 kg. Straight on the bus up to about 59 kA. DR-60 c [...]",
+    "D-201": "Sheet D-201 Moon power one-line (fission, lunar south pole): D-200 / HOLD 77 / HOLD 78 / 4 / DR-31 / 100 / DR-30 / 400 / DR-31 / 274.9 / E-136 / 288.4 / E-339 / 35 to 43 / E-386 / 3,000 / E-136 / 44.8 / E-136 / 1,109 / E-136 / 4,438 / E-136 / 3.06 / E-091 / 296 to 302 / E-539 / 79.5 to 82.3 / E-539 / 47.4 to 48.1 / E-539 / 12.2 to 12.9 / E-539 / Each unit is a NASA-class fission surface power system whose shield keeps dose low in its shadow toward the base; / the stand-off is set so the four units together add little dose per crew shift (E-091). / Once every conversion loss is counted, including the panel converters and cables inside the base, one unit out / keeps the harvest cells running ( [...]",
+    "E-380": "Experiments row: E-380 | Both essential-bus sources (MDP-01 and BKP-HAB) lost together: do the two ride-through batteries keep every growth module's survival functions running, and for how long? (OI-128, DR-120) | prereg_E380.md, inputs_E380.json, run_E380.py and E-065's e065_power.py unchanged (FROZEN_E380.txt, sha256 before running); E-065 topology with its bus rule wrapped so a bus with a charged ride-through battery stays live | R1 PASS only if every module passes E-065's survival check with both batteries and with either battery alone, and the two units last at least 1.0 h in the worst bracket (43 kW, 60 s pre-shed, Mars heater, end of life); R2 to R4 report hours, time to freezing and  [...]",
+    "E-386": "Experiments row: E-386 | Itemized lights-off survival load from the record's device list (E-188 on the bigger crop plan) and ride-through hours for the published order and the DR-124 battery mode, Mars and Moon (OI-520, DR-125) | prereg_E386.md, inputs_E386.json, run_E386.py (FROZEN_E386.txt, before running); device list from E-374's rerun of E-188 (fans, one nutrient and one coolant pump duty, condensate pump, controls, trace heat per room); fans at low speed 50 to 70% [CL]; outside-room essentials E-177, E-368, E-348 plus 0.5 to 1.0 kW system boards [CL]; E-068 / E-383 room model | R1 bottom-up published-order load CONSISTENT with C-253 only if every case is within 32 to 43 kW; R2 publishe [...]",
+    "D-210": "Sheet D-210 Essential buses ESB-01 and ESB-02 one-line: D-200 / D-200 / D-200 / D-200 / D-200 / D-200 / D-330 / D-200 / D-200 / D-200 / D-200 / D-200 / D-330 / HOLD 1 / HOLD 22 / HOLD 132 / FN-Gn-A, P-CW-Gn-A, P-NS-Gn-A / FN-Gn-B, P-CW-Gn-B, P-NS-Gn-B / CTL-Gn, HTR-Gn, HTT-Gn, P-CD-Gn / P-DOS-Gn, P-TM-Gn and UV-TM-Gn, 30 W (not survival loads) / HTR-EB-01 on ESB-01, HTR-EB-02 on ESB-02 (battery bays) / FN-C1-02, CTL-C1 / SIS-01, ANN-01, CTL-EM, CTL-SP, P-W-RES, spine detectors, dampers and duct valves / P-EM-01A on ESB-01, P-EM-01B on ESB-02 / 67 / E-067 / 0 / E-067 / 16 / E-067 / 14 / E-065 / 0.17 to 0.49 / E-065 / 0.24 to 0.61 / E-067 / Each bus has its own transfer switch, its own feeder  [...]",
+    "OI-302": "OpenItems row: OI-302 | ELECTRICAL TRANSIENTS AND BATTERY DERATING (question ledger review, 2026-12-01): switching transients on transfer and restart (E-184); deliverable ride-through energy across temperature and with a failed string (E-154, E-161) | Claude | Open (question ledger review, 2026-12-01)"
+   },
+   "named_fix_text": "OpenItems row: OI-302 | ELECTRICAL TRANSIENTS AND BATTERY DERATING (question ledger review, 2026-12-01): switching transients on transfer and restart (E-184); deliverable ride-through energy across temperature and with a failed string (E-154, E-161) | Claude | Open (question ledger review, 2026-12-01)",
+   "closest_open_items": {
+    "OI-519": "OI-519 DUAL-SOURCE LOSS RESTORE TIME (E-380): if MDP-01 and BKP-HAB are lost together, the two ride-through batteries carry the growth modules' survival loads about 2.9 h (worst case), and a Mars module then holds 5 degC about 5.6 h more, so a source must return within about 8.5 h on Mars (about 108",
+    "OI-382": "OI-382 THERMAL SURVIVAL AND BACKUP COOLING (E-311): Show the crew can hold a survival thermal state at reduced power, work out the time to an unacceptable temperature in every space after cooling loss, and show the backup cooling starts and has the capacity claimed. Claude Open (2026-12-06), from th",
+    "OI-622": "OI-622 HOW FULL MAY A NUTRIENT TANK BE (E-527): when a freeze empties every line, 440 to 511 L run back. The levels are now set by room (G2 225 L, G3 228 L, G1 and G4 265 L), and G3 would still spill about 3 L. The freeze hold was worked out in E-490 at 121 to 256 L, so it stands; a level alarm by r"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P455-010"
+  }
+ ]
+}
