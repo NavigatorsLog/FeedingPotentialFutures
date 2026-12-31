@@ -10852,6 +10852,60 @@
    },
    "carried_from": "2026-12-29-RevGD-E-522",
    "carried_on": "2026-12-30"
+  },
+  {
+   "qid": "CQ-10",
+   "answer": "No",
+   "basis": "The ledger checker fails closed on missing files and bad hashes (L6, L7), ~~but the site checkers are not tested against missing files or stale manifests.~~ but the site checkers have been tested only in part. The release gate has met one kind of stale manifest: in E-295 a file was changed after release.json was written, and the gate refused it (control C2). Since E-519 it also refuses a drawing package whose hash differs from the one in release.json. They have not been attacked with a missing file or an old release.json. [Re-answered for release 2026-12-29-RevGD-E-522: a blind reader of P412 pointed to E-295's control; the No stands on the attacks not yet made (OI-271); chosen by Claude [CL].]",
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-271",
+   "evidence": [
+    "question-ledger/tools/check_ledger.py",
+    "E-295",
+    "tools/release_kit.py"
+   ],
+   "release": "2026-12-30-RevGK-E-538",
+   "answered_by": "Claude (answering)",
+   "date": "2026-12-29",
+   "evidence_hashes": {
+    "question-ledger/tools/check_ledger.py": "2f157df9cf8bcf29",
+    "E-295": "bbc838935bb6b573",
+    "tools/release_kit.py": "46d2f494209597d8",
+    "OI-271": "842cebd188063c02"
+   },
+   "fact_values": {},
+   "review_voided": {
+    "date": "2026-12-29",
+    "why": "answer or its pinned evidence changed after review",
+    "old_review": {
+     "reviewer": "Automated blind review, two models (opus + sonnet)",
+     "verdict": "agree",
+     "reason": "Ledger L6/L7 fail closed, but the only site-checker fault test on record (E-245 C2) planted a wrong value, not missing files or stale manifests; OI-271 lists precisely missing files, bad hashes and stale manifest for those checkers. | Ledger checker fails on missing files (L6) and bad hashes (L7), but OI-271 (open) records that the release gate, hold and other site checkers were never fault-injected; No with MI and OI-271 fits.",
+     "date": "2026-12-06",
+     "packet": "P191",
+     "models": [
+      "opus",
+      "sonnet"
+     ],
+     "answer_hash": "5729741004c7d363"
+    }
+   },
+   "review": {
+    "reviewer": "Automated blind review, two models (opus + sonnet)",
+    "verdict": "agree",
+    "reason": "check_ledger.py fails on missing evidence (L6) and changed hashes (L7); the site gate has met only E-295's changed file and the package hash check, so the No is right. | Checkers are shown attacked only in part, matching the record, and OI-271 is the fix.",
+    "date": "2026-12-29",
+    "packet": "P413",
+    "models": [
+     "opus",
+     "sonnet"
+    ],
+    "answer_hash": "7af887bb43feebc2"
+   },
+   "carried_from": "2026-12-29-RevGD-E-522",
+   "carried_on": "2026-12-30"
   }
  ]
 }

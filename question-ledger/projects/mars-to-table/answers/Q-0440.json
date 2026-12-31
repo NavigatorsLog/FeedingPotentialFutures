@@ -17811,6 +17811,87 @@
    },
    "carried_from": "2026-12-29-RevGD-E-524",
    "carried_on": "2026-12-30"
+  },
+  {
+   "qid": "Q-0440",
+   "answer": "No",
+   "basis": "~~Not shown: E-084 and E-052 are numerical, and E-008 version 1's iteration diverged, so numerical failure is possible and is not separately checked.~~ In some models, not in all. Four models were run on four or five grids each, from coarse to fine, and none of their passes or fails changed (E-509: E-491, E-499, E-503, E-507), so a failure in those does not come from the grid. The heat models of E-491 and E-506 were also run at half the time step, and their answers moved by less than 1%. E-084's numerical results were recomputed by a second script. The BioSim runs, the crop plan and the hourly reserve sums are not in E-509, as it says itself. E-008's first version did diverge, and its rerun was disclosed. In a model without such a check, a numerical failure could still pass for a physical one. [Corrected for release 2026-12-29-RevGD-E-524 after blind review P416: both readers found the checks made since; the old text said that nothing was checked; the No stands; chosen by Claude [CL].]",
+   "codes": [
+    "MO"
+   ],
+   "fix": "OI-291",
+   "evidence": [
+    "E-509",
+    "E-491",
+    "E-506",
+    "E-084",
+    "E-008"
+   ],
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "E-509 covers four of the numerical models. The BioSim runs, the crop plan and the hourly reserve sums have no step or grid check, so a numerical failure there could pass for a physical one."
+    },
+    "to_yes": "Each numerical model has a check (step or tolerance halving, limiting case) that separates a numerical failure from a physical one.",
+    "next_step": {
+     "action": "Run the hourly reserve sums and one BioSim case at half the step, and say how far the answers move; stop any run that does not settle [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-291",
+      "why": "numerical settings and limiting-case checks"
+     },
+     {
+      "id": "E-008",
+      "why": "version 1 diverged, kept"
+     },
+     {
+      "id": "E-084",
+      "why": "numerical ODE and root finding"
+     },
+     {
+      "id": "E-306",
+      "why": "calibration case before the run"
+     },
+     {
+      "id": "Q-0444",
+      "why": "same open item: model limits"
+     },
+     {
+      "id": "E-509",
+      "why": "four models on finer grids"
+     }
+    ],
+    "recheck_when": "OI-291 changes status, or a step check of the BioSim runs, the crop plan or the reserve sums is recorded."
+   },
+   "release": "2026-12-30-RevGK-E-538",
+   "answered_by": "Claude (answering)",
+   "date": "2026-12-29",
+   "evidence_hashes": {
+    "E-509": "bfda95498793f753",
+    "E-491": "a10a02e19a2f9442",
+    "E-506": "9828c80a62f4f8d1",
+    "E-084": "b3c9bc29c1e261f3",
+    "E-008": "45514a596fb68472",
+    "OI-291": "8a57b5378d96f529"
+   },
+   "fact_values": {},
+   "review": {
+    "reviewer": "Automated blind review, two models (opus + sonnet)",
+    "verdict": "agree",
+    "reason": "E-509 ran four models on four or five grids with no rule changing sides and names the BioSim runs, crop plan and reserve sums as left out; the half-step controls in E-491 and E-506 passed under 1%; E-008 v1 diverged and was disclosed; OI-291 covers numerical settings. | The grid and half-step checks are as stated, the unchecked models are the ones E-509 names, and OI-291 covers numerical settings and limiting-case checks.",
+    "date": "2026-12-29",
+    "packet": "P417",
+    "models": [
+     "opus",
+     "sonnet"
+    ],
+    "answer_hash": "901b36a24290e387"
+   },
+   "carried_from": "2026-12-29-RevGD-E-524",
+   "carried_on": "2026-12-30"
   }
  ]
 }
