@@ -27,7 +27,7 @@ A thermostat keeps it from getting that cold in daily use.
 
 ## What else came out
 - **Foam:** the 4 °C pipes need 13 mm in the growth rooms and 17 to 19 mm on the big ones. Ten to fourteen is enough in the corridor.
-- **Air:** two people at work need 48 m³/h in each piece. The ducts have that to spare, except during a meal or a night boost. Then the air in the corridor lasts an hour and a half.
+- **Air:** two people at work need 48 m³/h in each piece. The ducts have that to spare, except during a meal or a night boost. ~~Then the air in the corridor lasts an hour and a half.~~ That was too kind: see E-556, which gives the openings small dampers and lets them stay open.
 - **Weight:** the coolers weigh no more than before. Drains, pumps and openings add 0.03 to 0.05 t (register M-63).
 
 ## How it was checked
@@ -35,7 +35,7 @@ Rules, inputs and programs were fixed and hashed before each run. Five amendment
 - The first set put a cooler too close to a switchboard. The second was too weak on the Moon at the lowest setting. The third passed.
 - The layout passed at the third try. Before that two pipes shared one name, and the hole in the deck edge was cut beside the pipe.
 - **Then the finished 3D page showed a fault that my judge could not see.** At eight places a cold pipe ran straight through a warm one. The judge counted all pipes of one group as joined and never compared them. I added the rule, the old layout failed it, I moved the warm pipes 60 mm aside, and the new layout passes (amendment A5).
-- The same check found an older fault of this kind: in each growth room three fire water pipes are drawn through an air duct. It is in OI-641.
+- ~~The same check found an older fault of this kind: in each growth room three fire water pipes are drawn through an air duct. It is in OI-641.~~ Wrong: E-541 put those pipes inside the ducts on purpose, because the harvest robot passes just below (corrected 2026-12-31, E-558).
 - The coolers as drawn fail, as they must. All six planted faults were caught.
 - My guesses: two right, two wrong. I had expected dry coolers to win.
 
