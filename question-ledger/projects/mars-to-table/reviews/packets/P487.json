@@ -1,0 +1,235 @@
+{
+ "packet": "P487",
+ "release": "2027-01-01-RevGS-E-561",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-1376",
+   "question": "Is the water budget closed?",
+   "context": [
+    "SECTION 7 — MASS, ENERGY, WATER, AND RESOURCE CLOSURE"
+   ],
+   "answer": "No",
+   "basis": "The water budget is not closed: interface flows are set (E-217) on planning recovery fractions awaiting TP-16.",
+   "evidence": [
+    "E-217",
+    "TP-16"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "NT"
+   ],
+   "fix": "OI-291",
+   "follow_up": {
+    "why_not": {
+     "kind": "blocked by another item",
+     "text": "Interface flows (E-217) assume a planning recovery fraction of 98%, and the measured value waits for TP-16, which needs growth rooms that do not exist (FACT-03)."
+    },
+    "to_yes": "A water table closes within a stated tolerance with recovery taken as a range and, later, as the measured TP-16 value.",
+    "next_step": {
+     "action": "Write the table now with recovery as a variable: TP-16's pass mark of 97.1% (558.9 kg usable reserve over 7 days, 79.8 kg/d make-up) against the plan's 98%, using E-217's flows; show where it fails to close.",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-297",
+      "why": "one closed account for water, O2, CO2 and nutrients"
+     },
+     {
+      "id": "OI-405",
+      "why": "hourly model with recovery as a range"
+     },
+     {
+      "id": "TP-16",
+      "why": "measures condensate recovery"
+     },
+     {
+      "id": "E-217",
+      "why": "water interface flows"
+     },
+     {
+      "id": "E-201",
+      "why": "7-day reserve rule W1"
+     },
+     {
+      "id": "Q-2555",
+      "why": "same gap: water reserve"
+     }
+    ],
+    "recheck_when": "TP-16 is run or OI-297's closed account is published."
+   },
+   "evidence_text": {
+    "E-217": "Experiments row: E-217 | Habitat interfaces with the P10 crops (DR-87, DR-88; OI-262 step 4) | prereg, e217_run.py (E-049 fill and rates; E-211 case() unchanged) and inputs hashed in FROZEN_HASHES_E217.txt | R1 worst room loss at most 10.0 kg/d O2 (DR-78); R2 IR-01 peak at most 0.1 kg/h; R3 new values reported | O2 makeup 5.19 to 4.70 kg/d; worst room loss 9.74 (G3) to 9.42 (G4) kg/d, E-199 basis; IR-01 peak 0.036 kg/h; CO2 store 300 kg; water 172.5 (bound 373.4) kg/d; vapour 64.1 kg/d; nutrients 378 to 757 kg per rotation; phase 1 within 1 to 16%. K1, K2 pass; K3 (E-211 room loss 7.73 vs E-199 9.74) disclosed, change added to E-199. R1, R2 pass. P1 right, P2 and P3 wrong | New interface val [...]",
+    "TP-16": "Test procedure (TP-V7): TP-16 condensate recovery, TP-17 smoke detection at cabin pressure, TP-05 escape mask offgassing, TP-07 produce microbiology on recycled water, TP-10 harvest motors run to fault. TP-16's pass mark is the 97.1% the 7-day water reserve needs, not the 98% plan value. v2 adds batch 2: the tests behind the crew occupancy holds. TP-02 water mist, TP-03 flour dust, TP-04 battery cells, TP-06 methane, TP-08 dc arcs and aluminium joints. It also corrects the index: v1 missed six test holds. What this is. Christopher chose Earth-first (DR-83): before more desk work on the Moon and Mars, turn the design's untested claims into written tests that a lab or partner could run. Nothin [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-291 | MODEL CREDIBILITY FILES (question ledger): for each model used for a decision (crop LP, heat balance, load-shed tiers, reserve, BioSim surrogate): governing equations, valid domain, checks against limiting cases, input uncertainty propagation, numerical settings, comparison with an independent method, and the reason to trust it for that decision | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-539": "OI-539 CREW TIME FOR PLANT CARE (E-404): the design budgets 33.6 h a week (0.095 h per m2 per week, E-016/E-018 S2) where EDEN ISS needed 1.7 to 2.2 h per m2 per week by hand (18 to 24 times more); at that rate P10 would need 600 to 800 h a week, about all the crew's working time. Needs a sourced pe",
+    "OI-383": "OI-383 EMERGENCY WATER SUPPLY, ACCESS AND CONTAMINATION (E-311): Provide or show an independent water supply when recovery is down, check that emergency and stored water can be reached when a compartment is isolated, and map water contamination pathways across the whole system. Claude Open (2026-12-",
+    "OI-84": "OI-84 Condensate recovery fraction (98% assumed in E-048) and make-up water source: set during ECLSS integration (REQ-022) Claude Open | UPDATED 2026-11-25: Research 2026-11-25: ISS 93 to 94% before the Brine Processor, 98% after. Proposed 98% as the habitat interface target (REQ-022); make-up sourc"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P487-001"
+  },
+  {
+   "qid": "Q-3182",
+   "question": "Does the backup system have sufficient capacity?",
+   "context": [
+    "5. Failure Mode, Effects, and Criticality Analysis (FMECA)",
+    "6. Fault Tree Analysis (FTA)",
+    "7. Event Tree Analysis (ETA)"
+   ],
+   "answer": "No",
+   "basis": "~~Backup cooling capacity is sized by desk (E-064), not shown.~~ Backup cooling is sized on a desk, not shown by a test. E-368 worked it out on the current crop plan: 50.4 kW to carry away with the base in survival mode, and a radiator of 142 to 312 m2. Heat counted since then, in small machines and in cables (E-557, E-561), is not in that figure. [Re-answered for release 2027-01-01-RevGS-E-561 after blind review P486: the next step still asked for a check that E-368 had done; the fix stays OI-382; the No stands; chosen by Claude [CL].]",
+   "evidence": [
+    "E-064",
+    "E-368",
+    "E-557",
+    "E-561"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "NT"
+   ],
+   "fix": "OI-382",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "The emergency loop TCS-EM is sized on a desk (E-368: 50.4 kW, radiator 142 to 312 m2), and no procedure tests its start or capacity (OI-382)."
+    },
+    "to_yes": "A test, or a reviewed analysis on the current heat loads, shows the backup cooling starts and removes the survival heat load with margin.",
+    "next_step": {
+     "action": "Add the small loads (E-557) and the heat in cables (E-561) that stay on in survival mode to the 50.4 kW of E-368 and see whether the radiator still fits; then write a start-and-capacity test for TCS-EM in the next issue of the test procedures [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-382",
+      "why": "backup cooling"
+     },
+     {
+      "id": "E-368",
+      "why": "sizing on the current crop plan"
+     },
+     {
+      "id": "E-064",
+      "why": "first sizing"
+     },
+     {
+      "id": "OI-363",
+      "why": "temperature limits"
+     },
+     {
+      "id": "Q-3195",
+      "why": "transition time"
+     }
+    ],
+    "recheck_when": "OI-382 is reported."
+   },
+   "evidence_text": {
+    "E-064": "Experiments row: E-064 | Emergency heat sink independent of the habitat loop for H12 (OI-121); O4 egress drawn for H21 (DR-15); Rev M detail gaps (OI-122); Rev N / N2 | prereg, e064_sink.py, inputs, draw_n.py, check_e064.py, review packets (FROZEN_HASHES_E064.txt); round 2 set and amendment A1 frame_check.py (FROZEN_HASHES_E064_round2.txt) | Sink: lightest option meeting 14 sols at 47.5 kW, no shared part with TCS-HAB, rooms at or below 30 C, one-pump-failure tolerant, Moon and Mars; controls S0 must fail and seeded S1x must fail on sharing; independent recompute within 1%. Drawing PASS rule as E-058 with decoy, one fix round; hazard OI-107 rule with decoys and seeded claim | S1 shared emerg [...]",
+    "E-368": "Experiments row: E-368 | Emergency heat sink TCS-EM on the bigger crop plan (OI-508, D-330), redrawn under DR-116 | evidence/E368/prereg_E368.md (16d1d6ec) frozen first; amendment A1 after a void first run that replaced the wrong inputs (disclosed); E-173's script unchanged, run in a sandbox; control: the sandbox reproduced E-173's results exactly | Redraw D-330 and any sheet whose drawn values change; report any change in pump, exchanger or pipe selection | Survival heat 50.35 to 50.43 kW (+0.16%; base 47.48 to 47.56 kW); radiator area unchanged (142 to 312 m2), mass 4.36 to 4.37 t at the upper end; no selection changes; outside pump 1.26 to 1.27 kW. Rev EU: D-330 on the bigger plan, D-331' [...]",
+    "E-557": "Experiments row: E-557 | Does every small load of E-547 to E-556 fit in the power total? (OI-638, OI-641) | prereg_E556.md (second part); run_E557.py; inputs_E539.json; results_E557.json; FROZEN_E556.txt | Every machine name on the sheets has a class; worst hour with all small loads at once at most 95% of four reactors on both worlds, with a cooking burst at most 100%; crop light with a reactor out moves less than 0.5 point; printed totals changed where they round differently. Control: E-539 exactly. Decoy: one class taken out | The small loads add 0.1 to 0.5 kW. Worst hour 334.2 kW on the Moon and 336.3 on Mars, where 336.8 is allowed; with a cooking burst 343.8 of 354.5. Light falls by at  [...]",
+    "E-561": "Experiments row: E-561 | Where does every cable in a growth room run? (DR-12, REQ-035, OI-642) | prereg_E561.md; amendments A1 to A7; inputs_E561.json, inputs_A1.json, inputs_A2.json, inputs_A3.json; parts561.py; run_E561.py; heat_E561.py; stage2.py, stage3.py; layout.json; judge561.py; judge_E561.json, judge_planted.json; final_E561.json; power_E561.json; results_food_E561.json; mass_GS.json; FROZEN_E561.txt | Every part that the sheets give power or a signal has a cable; sizes by NEC, drop at most 3%; trays at most three quarters full; section A and B never share a tray, nor do two of three sensors that vote; one failed cable darkens at most an eighth of the lamps; 10 mm to everything else [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-382 | THERMAL SURVIVAL AND BACKUP COOLING (E-311): Show the crew can hold a survival thermal state at reduced power, work out the time to an unacceptable temperature in every space after cooling loss, and show the backup cooling starts and has the capacity claimed. | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+   "closest_open_items": {
+    "OI-643": "OI-643 REACHING HIGH THINGS IN A GROWTH ROOM (from E-561): lamps of the top shelf (4.0 m), cable trays (4.3), air and smoke sensors (3.9 to 4.6), plugs of the lifts (3.1) and valves by the hatch (2.6 to 3.0) are higher than a hand reaches, and no sheet has a ladder, step or platform for the rooms. W",
+    "OI-642": "OI-642 SUPPORTS, SECOND STEP (from E-558): shaking at launch, landing and by pumps; racks beside the doors are not sized for a person who steps on them; wear of the PTFE bushes; supports of ducts, pipes and cables inside the growth rooms, the commons and the cellar, which the 3D model shows without ",
+    "OI-405": "OI-405 HOURLY ENERGY AND HEAT (R-09): one hour-by-hour power and heat simulation across lighting on and off, cooking and robot peaks, pump and cooling failures, one and two reactors out, and emergency heat rejection, with water recovery taken as a range rather than a fixed 98%; daily averages cannot"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P487-002"
+  },
+  {
+   "qid": "Q-1138",
+   "question": "Are external dependencies compared?",
+   "context": [
+    "SECTION 11 — REDESIGN, ALTERNATIVES, AND ENGINEERING TRADE STUDIES"
+   ],
+   "answer": "Yes",
+   "basis": "~~External dependencies are compared (extra flight lead time against reserve size, DR-36, DR-52; launch vehicles, E-198).~~ Two are compared. Waiting time for an extra food flight against the size of the food reserve: DR-36, and DR-52 on when to call that flight. Rockets and landers of different makers against the size and weight of our rooms: E-131, checked against the makers' own papers in E-139. Both are desk comparisons, and E-131's finding that the full-length rooms fit Starship was withdrawn later (E-197, E-198). [Re-answered for release 2027-01-01-RevGS-E-561 after blind review P486: E-198 compares ways to split a room inside one ship, not launch vehicles; the Yes stands on E-131 and E-139; chosen by Claude [CL].]",
+   "evidence": [
+    "DR-36",
+    "DR-52",
+    "E-131",
+    "E-139",
+    "E-197",
+    "E-198"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "DR-36": "Decision: AI safety gate not passed; human review required. Decided by Christopher Blake Head (answer to OI-205: \"Reserve about 2.0 t (Recommended)\"). Decision: the Moon base carries about 2.0 t of Earth food in reserve. [struck: DR-32: 1.0 t reserve plus an extra food flight on need for three or four units out.] The 1.0 t of DR-32 is superseded; [struck: the extra food flight is now needed only if all four reactors fail.] [Superseded, E-223: DR-52 calls the extra food flight at one unit left.] Basis: E-099 R1 (no service backs a 60-day extra flight; best documented case 72 days with an existing vehicle; no lunar launch-on-need service) and E-093 shortfall rates. What 2.0 t covers (E-093 rat [...]",
+    "DR-52": "Decision: AI safety gate not passed; human review required (DR-25). Basis: OI-241, E-136, Moon load-shed plan v2, DR-36, DR-32. Decided by Christopher Blake Head on 2026-11-27 (answer to OI-241: \"Extra food flight (Recommended)\"). Option proposed by Claude [CL]. Plain-language summary If only one reactor (or none) is left on the Moon, an extra food flight is called up. The 2.0 t reserve would otherwise run out just as the next crew flight arrives, with no margin at all. Decision 1. An extra food flight on need is called up when one unit or none is left running. - [struck: DR-36: extra flight only if all four reactors fail.] - This restores the margin DR-32 had for the one-unit-left case. 2.  [...]",
+    "E-131": "Experiments row: E-131 | Adoption variants: does the design fit each partner's vehicles, power, cabin air, racks, software and links? | notes, prereg, script hashed before run (FROZEN_HASHES_E131.txt) | R1 dry mass; R2 vehicle fit (D + 0.30 m <= usable, mass <= cargo); R3 6.0 m slim variant; R4 PIO2 >= 128 mmHg; R5 120 V dc; R6 2.5 kW seed; R7 ISPR rack; decoy vehicle control | Starship native, 6 flights; 7 m fairing needs 7 slim vessels, no tier, shell -6.5%; small landers kits only (3 to 21 flights); 70.3 kPa 26.5% fails PIO2 (127.3, needs 26.7%); loads already 120 V dc; seed 4.3 m2 on 2.5 kW, 204 to 387 kg; rack 2.55 m2, 193 kg, 1.5 kW. Dry food-system hardware 55.3 to 76.5 t. D-800 added [...]",
+    "E-139": "Experiments row: E-139 | Do the E-131 adoption variants still fit when checked against published partner documents: New Glenn usable envelope (OI-227), ISS rack power (OI-229), IDSS 800 mm hatch traffic (OI-226)? | inputs_frozen.json, E139_preregistration.md, e139_run.py (FROZEN_HASHES_E139.txt); sizing_dr46.json unchanged | R1 E-131 frozen fit rule D + 0.30 m <= narrowest published envelope; if 6.0 m fails, resize to largest 0.1 m step and rerun E-131 R3 unchanged. R2 rack variant kW <= smallest ISPR location. R3 smallest cross-section diagonal <= 0.75 m (800 mm less 50 mm). Control: E-131 R3 at 6.0 m reproduces 7 vessels, -6.52% | R1: 6.0 m fails (max 5.928 m); resized 5.9 m: 7 vessels, 67 [...]",
+    "E-197": "Experiments row: E-197 | Growth vessel against the Starship payload envelope along its full length (from R-03, Grok) | prereg, inputs, script hashed in FROZEN_HASHES_E197.txt | F1 every point of the vessel inside the published envelope radius at its height (Starship Users Guide v1 Figure 4), on the floor and on a 1 m adapter; F2 longest native cylinder that fits; decoys: short wide drum passes, 20 m pole fails | Native 7.7 m x 17.4 m fails (first touch at 9.0 m, worst overlap 2.5 m); slim 5.9 m x 16.5 m fails (touch at 13.4 m). Longest native cylinder that fits 7.0 m (floor) or 6.0 m (1 m adapter): 2 or 3 sections per vessel. Decoys behave | E-131 'native vessels fly on Starship' (diameter o [...]",
+    "E-198": "Experiments row: E-198 | Shorter separate vessels against bolted halves for Starship (HOLD 148, DR-76/DR-77) | prereg, inputs, script hashed in FROZEN_HASHES_E198.txt; post hoc halves script hashed after the run | K1 each vessel inside the E-197 envelope; K2 fewest separate vessels per room that fit on the floor, floor area kept; K3 adapter hold if the choice fails on a 1 m adapter; K4 spine segment; decoy: today's whole vessel fails | Two separate vessels fit by 0.035 m on the floor, fail on a 1 m adapter, +28% shell; three fit by 0.15 m, +56%; spine needs two segments. POST HOC: DR-39 bolted halves fit by 0.15 m on floor and adapter. About 12 vessel flights (8 growth halves, 2 commons halv [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-199": "OI-199 Moon reserve follow-ups (DR-32): confirm a launch-on-need lead time of 60 days or less for an extra food flight (assumed [CL]); plan the rotation of the 1.0 t reserve through the menu at each handover; confirm crops survive weeks at about 20% light Claude to research; Christopher to confirm O",
+    "OI-296": "OI-296 RESERVE RECOVERY (question ledger review, 2026-12-01): after a failure draws down the 2.0 t Earth food reserve, how and when it is rebuilt (restock on the next crew or extra flight, crop surplus, shelf-life rotation, E-099), and what cover the crew has meanwhile Claude Open (question ledger, ",
+    "OI-261": "OI-261 Rerun two stale computations found by E-212: E-096 community room (131 people) for the DR-46 room size, and E-088 Moon CO2 from residue after the E-190 and E-193 balance Claude Open"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P487-003"
+  },
+  {
+   "qid": "Q-0056",
+   "question": "Is the revision date displayed consistently?",
+   "context": [
+    "SECTION 3 — CONFIGURATION MANAGEMENT & REVISION CONTROL"
+   ],
+   "answer": "Yes",
+   "basis": "Yes within the drawing set, the release record and the site: release.json names the current release and its drawing revision, every sheet of the set carries that revision letter and one date in its title block, and since this release every page that shows a sheet, and the site map, name the same revision. Two things a reader may take as different dates: D-450, the marked review decoy that is not part of the set, keeps its own 2026-11-24 date by design; and release.json's build time (built_utc) is given in UTC, so its day can differ by one from the date on the sheets. [Re-answered for release 2027-01-01-RevGS-E-561 after blind reviews P484 and P486: one reader found 72 of 77 captions on the drawings page still on Rev GO, the next found the same on the Moon, Mars and Earth pages and in the site map; all are mended, and tools/set_page_labels.py now sets and checks every such label; all 77 sheets carry Rev GS and the date 2027-01-01; the Yes stands; chosen by Claude [CL].]",
+   "evidence": [
+    "site/release.json",
+    "site/drawings.html",
+    "site/moon.html",
+    "site/mars.html",
+    "site/earth.html",
+    "site/sitemap.html",
+    "D-001",
+    "tools/release_kit.py",
+    "tools/check_page_labels.py",
+    "tools/set_page_labels.py",
+    "D-424"
+   ],
+   "facts": [
+    "FACT-05"
+   ],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "site/release.json": "File site/release.json (first lines): { \"project\": \"Feeding Potential Futures (Mars to Table), Navigator's Log R&D\", \"release\": \"2027-01-01-RevGS-E-561\", \"built_utc\": \"2026-12-31T22:27:29Z\", \"drawing_revision\": \"GS\", \"drawing_sheets\": 77, \"package_pdf\": \"Mars_to_Table_Drawing_Package_Inc2_RevGS.pdf\", \"package_sha256\": \"f79d987d1cd7d29e7bd04958c24e12432535890358e68b40dcb90d7c212b1327\", \"catalog_sha256\": \"e3ffccf9cf390efc8c636893bfc799648084b24f658eb774f8972fd1cb67e2d7\", \"latest_experiment\": \"E-561\", \"experiment_records\": 561, \"experiment_counting_rule\": \"one per catalog row, E-001 to E-561; numbers skipped: none; corrected and withdrawn results stay in the count\", \"holds\": { \"numbered\": 204,  [...]",
+    "site/drawings.html": "File site/drawings.html (first lines): <!DOCTYPE html> <html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"> <meta name=\"robots\" content=\"index,follow\"> <title>Drawings · Feeding Potential Futures</title> <meta name=\"description\" content=\"All 77 engineering drawings of the Feeding Potential Futures food system, each explained in plain language.\"> <meta name=\"theme-color\" content=\"#05070c\"> <link rel=\"icon\" href=\"data:image/svg+xml,<svg viewBox='0 0 32 32' aria-hidden='true'><polygon points='16,2 28,9 28,23 16,30 4,23 4,9' fill='none' stroke='%23c9d1da' stroke-width='1.6'/><path d='M16,2 V30 M4,9 L28,23 M28,9 L4,23' stroke='%23c9d1da'  [...]",
+    "site/moon.html": "File site/moon.html (first lines): <!DOCTYPE html> <html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"> <meta name=\"robots\" content=\"index,follow\"> <title>The Moon · Feeding Potential Futures</title> <meta name=\"description\" content=\"A buried base on a sunlit ridge near the lunar south pole, where the Sun circles the horizon and Earth hangs low and never sets.\"> <meta name=\"theme-color\" content=\"#05070c\"> <link rel=\"icon\" href=\"data:image/svg+xml,<svg viewBox='0 0 32 32' aria-hidden='true'><polygon points='16,2 28,9 28,23 16,30 4,23 4,9' fill='none' stroke='%23c9d1da' stroke-width='1.6'/><path d='M16,2 V30 M4,9 L28,23 M28,9 L4,23' st [...]",
+    "site/mars.html": "File site/mars.html (first lines): <!DOCTYPE html> <html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"> <meta name=\"robots\" content=\"index,follow\"> <title>Mars · Feeding Potential Futures</title> <meta name=\"description\" content=\"Four buried growth rooms, a commons with one table, and a spine corridor lit like a sunrise, for fifteen people and five hundred sols on Mars.\"> <meta name=\"theme-color\" content=\"#05070c\"> <link rel=\"icon\" href=\"data:image/svg+xml,<svg viewBox='0 0 32 32' aria-hidden='true'><polygon points='16,2 28,9 28,23 16,30 4,23 4,9' fill='none' stroke='%23c9d1da' stroke-width='1.6'/><path d='M16,2 V30 M4,9 L28,23 M28,9 [...]",
+    "site/earth.html": "File site/earth.html (first lines): <!DOCTYPE html> <html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"> <meta name=\"robots\" content=\"index,follow\"> <title>Earth · Feeding Potential Futures</title> <meta name=\"description\" content=\"A full-scale ground twin in California&#x27;s Central Valley: the same crops, racks, loops, kitchen and menu, with one room held at true base pressure inside a steel vacuum chamber.\"> <meta name=\"theme-color\" content=\"#05070c\"> <link rel=\"icon\" href=\"data:image/svg+xml,<svg viewBox='0 0 32 32' aria-hidden='true'><polygon points='16,2 28,9 28,23 16,30 4,23 4,9' fill='none' stroke='%23c9d1da' stroke-width='1 [...]",
+    "site/sitemap.html": "File site/sitemap.html (first lines): <!DOCTYPE html> <html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"> <meta name=\"robots\" content=\"index,follow\"> <title>Site map · Feeding Potential Futures</title> <meta name=\"description\" content=\"Every page, drawing sheet, report and file on the Feeding Potential Futures site, in one list.\"> <meta name=\"theme-color\" content=\"#05070c\"> <link rel=\"icon\" href=\"data:image/svg+xml,<svg viewBox='0 0 32 32' aria-hidden='true'><polygon points='16,2 28,9 28,23 16,30 4,23 4,9' fill='none' stroke='%23c9d1da' stroke-width='1.6'/><path d='M16,2 V30 M4,9 L28,23 M28,9 L4,23' stroke='%23c9d1da' stroke-opacity [...]",
+    "D-001": "Sheet D-001 Drawing index, general notes and abbreviations: Drawing index, general notes and abbreviations / GS / Concept / Symbols, line types and tag formats / GS / Concept / Hold and open item register / GS / Concept / Revision history (complete) / GS / Concept / Hold register continued and open items / GS / Concept / Revision history (continued) / GS / Concept / System block diagram and interfaces / GS / Concept / Electrical one-line diagram and load schedule / GS / Concept / Essential buses ESB-01 and ESB-02 one-line / GS / Concept / Moon power one-line (fission, lunar south pole) / GS / Concept / Earth twin power one-line (Fresno area) / GS / Concept / Mars power one-line (fission, nor [...]",
+    "tools/release_kit.py": "File tools/release_kit.py (first lines): \"\"\"Release kit (rebuilt 2026-12-28 after the workspace reset; replaces the lost local site builder for routine releases). The full site builder (fpf.py and its local data folder) was lost with the workspace, so a routine release now edits the data files in site/assets/data directly and runs this kit, which updates every place a release touches: release.json (release name, build time, catalog hash, latest experiment, counting rules, document list), baseline.json counts, the counts on answers.html, index.html and glossary.html, the build line on audit.html, and the file sizes on sitemap.html. Then it checks (the gate): every page and release.json agree  [...]",
+    "tools/check_page_labels.py": "File tools/check_page_labels.py (first lines): \"\"\"Does the home page name the current drawing revision and the true number of sheets beside it? (2026-12-31: it still said Rev GO in the release of Rev GP; the footers were right.) Since 2027-01-01 also: does the drawings page name it in its heading and under every sheet? (A reader found 72 captions still on Rev GO in the draft of Rev GS.) python3 tools/check_page_labels.py [ROOT]. AI safety gate not yet passed; human review required (DR-25).\"\"\" import json, os, re, sys R = sys.argv[1] if len(sys.argv) > 1 else \".\"; r = json.load(open(os.path.join(R, \"site/release.json\"), encoding=\"utf-8\")); t = open(os.path.join(R, \"site/index.html\"), encoding [...]",
+    "tools/set_page_labels.py": "File tools/set_page_labels.py (first lines): \"\"\"Every place on the site that names the current drawing revision or the number of sheets, set or checked in one go. python3 tools/set_page_labels.py [ROOT] [--check] --check changes nothing and fails if something would change. Written 2026-12-31/2027-01-01 after blind readers found old labels twice: first on the home page, then on the drawings page, the three base pages and the site map. AI safety gate not yet passed; human review required (DR-25). What it sets: the heading and every caption of a sheet; \"drawings now Rev X\"; the site map's list of sheets and of reports with their counts; the glossary's last revision letter; and small cards on th [...]",
+    "D-424": "Sheet D-424 Cables and trays of a growth room: 20 A, 10 / 20 A, 10 / 40 A, 6 / 50 A, 6 / 2.1 / 10 A, 14 / 10 A, 14 / 20 A, 8 / 25 A, 8 / 2.0 / 3 A, 14 / 2 A, 14 / 6 A, 14 / 6 A, 14 / 2.5 / 32 A, 6 / 32 A, 6 / 80 A, 3 / 80 A, 2 / 1.8 / 4 A, 14 / 4 A, 14 / 10 A, 12 / 10 A, 12 / 1.2 / 10 A, 12 / 20 A, 8 / 15 A, 10 / 10 A, 10 / 1.3 / 50 A, 6 / 50 A, 6 / 50 A, 6 / 50 A, 6 / 2.5 / 6 A, 14 / 6 A, 14 / 6 A, 14 / 6 A, 14 / 1.1 / 2 A, 14 / 2 A, 14 / 2 A, 14 / 2 A, 14 / 0.3 / 32 A, 8 / 32 A, 8 / 32 A, 8 / 32 A, 8 / 1.7 / 300, then 150 / middle lamps of its side, fan A, heater, air sensors / 60 / 100 / middle lamps of its side, fan B, second air sensors / 66 / 100 / wall lamps, harvest cell, third senso [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-566": "OI-566 LIVE SITE IS BEHIND THE REPOSITORY: Netlify has skipped every update since 2026-12-28 07:42 because the account's credits are used up. The live site still shows release E-468. Every push used one site update, so many small releases used them up Christopher Open (2026-12-28): the repository, S",
+    "OI-298": "OI-298 QUESTION LEDGER PROCESS (question ledger review, 2026-12-01): a test-run record schema with raw-data hashes, the procedure hash, article and configuration IDs, expected data files, exclusions with reasons, and duplicate and reuse detection; an authorization record for human reviewers with sco",
+    "OI-353": "OI-353 WORK MANAGEMENT RULES (E-311): Give open items target dates and a priority that weighs available time and resources, give decisions a review date or expiry trigger, and look for common causes when the same kind of failure recurs (such as stale values in E-212, E-219, E-221). Claude Open (2026"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P487-004"
+  }
+ ]
+}

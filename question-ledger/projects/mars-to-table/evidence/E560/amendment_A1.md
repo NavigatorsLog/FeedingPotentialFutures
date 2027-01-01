@@ -1,0 +1,2 @@
+# E-560, amendment A1
+Written 2026-12-31, after the first count. The calls fell to 428 on a phone, but the triangles rose from 598,282 to 606,446, over the limit of 600,000. A joined piece is drawn whole when any part of it is in view. So on a phone the people get fewer faces (they take 39,000 triangles, more than all pipes). This is a small change of looks on a phone, and rule 2 still compares the same page with and without joining.

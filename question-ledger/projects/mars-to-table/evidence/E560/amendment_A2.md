@@ -1,0 +1,2 @@
+# E-560, amendment A2
+Written 2026-12-31, after the first comparison. Views with plants differed by up to 11% of the pixels, all others by 0.0 to 0.5%. The leaves sway with the clock, and the two pages were opened at different moments. The comparing program now stops the wind at the same point in both. The control (the old way twice) is run first, because it should have shown this. Limits are unchanged.

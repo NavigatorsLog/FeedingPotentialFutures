@@ -1,0 +1,69 @@
+{
+ "packet": "P488",
+ "release": "2027-01-01-RevGS-E-561",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-1138",
+   "question": "Are external dependencies compared?",
+   "context": [
+    "SECTION 11 — REDESIGN, ALTERNATIVES, AND ENGINEERING TRADE STUDIES"
+   ],
+   "answer": "Yes",
+   "basis": "~~External dependencies are compared (extra flight lead time against reserve size, DR-36, DR-52; launch vehicles, E-198).~~ Two are compared, on a desk. First, the waiting time for an extra food flight against the size of the food reserve: DR-36, and DR-52 on when to call that flight. Second, rockets and landers of different makers against the size and weight of our rooms: E-131, a planning screen. Two rockets were then checked against the maker's own guide: New Glenn in E-139, which led to a slimmer room of 5.9 m, and Starship in E-197, which found that a full-length room does not fit; the rooms fly as bolted halves, which do (E-198). [Re-answered for release 2027-01-01-RevGS-E-561 after blind reviews P486 and P487: E-198 compares ways to split a room inside one ship, not launch vehicles, and E-139 checked New Glenn only; the Yes stands on E-131, E-139 and E-197; chosen by Claude [CL].]",
+   "evidence": [
+    "DR-36",
+    "DR-52",
+    "E-131",
+    "E-139",
+    "E-197",
+    "E-198"
+   ],
+   "facts": [],
+   "maturity": "E2",
+   "codes": [],
+   "fix": null,
+   "evidence_text": {
+    "DR-36": "Decision: AI safety gate not passed; human review required. Decided by Christopher Blake Head (answer to OI-205: \"Reserve about 2.0 t (Recommended)\"). Decision: the Moon base carries about 2.0 t of Earth food in reserve. [struck: DR-32: 1.0 t reserve plus an extra food flight on need for three or four units out.] The 1.0 t of DR-32 is superseded; [struck: the extra food flight is now needed only if all four reactors fail.] [Superseded, E-223: DR-52 calls the extra food flight at one unit left.] Basis: E-099 R1 (no service backs a 60-day extra flight; best documented case 72 days with an existing vehicle; no lunar launch-on-need service) and E-093 shortfall rates. What 2.0 t covers (E-093 rat [...]",
+    "DR-52": "Decision: AI safety gate not passed; human review required (DR-25). Basis: OI-241, E-136, Moon load-shed plan v2, DR-36, DR-32. Decided by Christopher Blake Head on 2026-11-27 (answer to OI-241: \"Extra food flight (Recommended)\"). Option proposed by Claude [CL]. Plain-language summary If only one reactor (or none) is left on the Moon, an extra food flight is called up. The 2.0 t reserve would otherwise run out just as the next crew flight arrives, with no margin at all. Decision 1. An extra food flight on need is called up when one unit or none is left running. - [struck: DR-36: extra flight only if all four reactors fail.] - This restores the margin DR-32 had for the one-unit-left case. 2.  [...]",
+    "E-131": "Experiments row: E-131 | Adoption variants: does the design fit each partner's vehicles, power, cabin air, racks, software and links? | notes, prereg, script hashed before run (FROZEN_HASHES_E131.txt) | R1 dry mass; R2 vehicle fit (D + 0.30 m <= usable, mass <= cargo); R3 6.0 m slim variant; R4 PIO2 >= 128 mmHg; R5 120 V dc; R6 2.5 kW seed; R7 ISPR rack; decoy vehicle control | Starship native, 6 flights; 7 m fairing needs 7 slim vessels, no tier, shell -6.5%; small landers kits only (3 to 21 flights); 70.3 kPa 26.5% fails PIO2 (127.3, needs 26.7%); loads already 120 V dc; seed 4.3 m2 on 2.5 kW, 204 to 387 kg; rack 2.55 m2, 193 kg, 1.5 kW. Dry food-system hardware 55.3 to 76.5 t. D-800 added [...]",
+    "E-139": "Experiments row: E-139 | Do the E-131 adoption variants still fit when checked against published partner documents: New Glenn usable envelope (OI-227), ISS rack power (OI-229), IDSS 800 mm hatch traffic (OI-226)? | inputs_frozen.json, E139_preregistration.md, e139_run.py (FROZEN_HASHES_E139.txt); sizing_dr46.json unchanged | R1 E-131 frozen fit rule D + 0.30 m <= narrowest published envelope; if 6.0 m fails, resize to largest 0.1 m step and rerun E-131 R3 unchanged. R2 rack variant kW <= smallest ISPR location. R3 smallest cross-section diagonal <= 0.75 m (800 mm less 50 mm). Control: E-131 R3 at 6.0 m reproduces 7 vessels, -6.52% | R1: 6.0 m fails (max 5.928 m); resized 5.9 m: 7 vessels, 67 [...]",
+    "E-197": "Experiments row: E-197 | Growth vessel against the Starship payload envelope along its full length (from R-03, Grok) | prereg, inputs, script hashed in FROZEN_HASHES_E197.txt | F1 every point of the vessel inside the published envelope radius at its height (Starship Users Guide v1 Figure 4), on the floor and on a 1 m adapter; F2 longest native cylinder that fits; decoys: short wide drum passes, 20 m pole fails | Native 7.7 m x 17.4 m fails (first touch at 9.0 m, worst overlap 2.5 m); slim 5.9 m x 16.5 m fails (touch at 13.4 m). Longest native cylinder that fits 7.0 m (floor) or 6.0 m (1 m adapter): 2 or 3 sections per vessel. Decoys behave | E-131 'native vessels fly on Starship' (diameter o [...]",
+    "E-198": "Experiments row: E-198 | Shorter separate vessels against bolted halves for Starship (HOLD 148, DR-76/DR-77) | prereg, inputs, script hashed in FROZEN_HASHES_E198.txt; post hoc halves script hashed after the run | K1 each vessel inside the E-197 envelope; K2 fewest separate vessels per room that fit on the floor, floor area kept; K3 adapter hold if the choice fails on a 1 m adapter; K4 spine segment; decoy: today's whole vessel fails | Two separate vessels fit by 0.035 m on the floor, fail on a 1 m adapter, +28% shell; three fit by 0.15 m, +56%; spine needs two segments. POST HOC: DR-39 bolted halves fit by 0.15 m on floor and adapter. About 12 vessel flights (8 growth halves, 2 commons halv [...]"
+   },
+   "named_fix_text": "none",
+   "closest_open_items": {
+    "OI-199": "OI-199 Moon reserve follow-ups (DR-32): confirm a launch-on-need lead time of 60 days or less for an extra food flight (assumed [CL]); plan the rotation of the 1.0 t reserve through the menu at each handover; confirm crops survive weeks at about 20% light Claude to research; Christopher to confirm O",
+    "OI-102": "OI-102 Spine and structure TBD: spine interfaces, pressure shell, rack mounts, hatches and penetrations (drawings increment 2) Claude Open. UPDATED 2026-11-23 (E-057): module shape must be a pressure vessel (cylinder, domed ends or inflatable); flat 8 m walls are not credible. UPDATED 2026-11-23 (E-",
+    "OI-296": "OI-296 RESERVE RECOVERY (question ledger review, 2026-12-01): after a failure draws down the 2.0 t Earth food reserve, how and when it is rebuilt (restock on the next crew or extra flight, crop surplus, shelf-life rotation, E-099), and what cover the crew has meanwhile Claude Open (question ledger, "
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P488-001"
+  },
+  {
+   "qid": "Q-0368",
+   "question": "Are minimum, nominal, maximum, and allowable transient values distinguished?",
+   "context": [
+    "SECTION 2 — REQUIREMENTS DECOMPOSITION AND ACCEPTANCE"
+   ],
+   "answer": "No",
+   "basis": "Minimum, nominal, maximum and transient values are not separated in the requirements. [Fix changed after blind review P243: ~~OI-284~~ (the verification matrix, which does not name this gap) to OI-437, opened for it; the answer is unchanged; checked against the record; chosen by Claude [CL].]",
+   "evidence": [],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-421",
+   "evidence_text": {},
+   "named_fix_text": "OpenItems row: OI-421 | CROP ENVIRONMENT LIMITS (E-314 stage 3): acceptable humidity and CO2 ranges for each P10 crop, from sourced data, with what happens outside them; light survival is partly OI-280 and component temperatures OI-363, but humidity and CO2 limits have no item | Claude | Open (2026-12-07), from E-314 stage 3 writers",
+   "closest_open_items": {
+    "OI-437": "OI-437 REQUIREMENT VALUE BANDS (blind review P243, Q-0368): each quantitative requirement states its minimum, nominal, maximum and allowable transient values separately; today the requirements give ranges for a few values only, and no open item named this gap (OI-284 is the verification matrix, OI-2",
+    "OI-284": "OI-284 REQUIREMENTS VERIFICATION MATRIX (question ledger): for every REQ, the design element that meets it, the analysis behind it, the verification method (test, analysis, inspection, demonstration), its current status, and whether it can be verified now; flag requirements not written in measurable",
+    "OI-313": "OI-313 FIX COVERAGE AUDIT (AQ-0002, after E-244): check every No answer's fix against the gap it names, by the E-244 rule (the open item's own text must name the gap); E-244 covered only the 54 answers that used OI-266, and blind reviewers have checked fix coverage in each packet only since P098 Cla"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P488-002"
+  }
+ ]
+}

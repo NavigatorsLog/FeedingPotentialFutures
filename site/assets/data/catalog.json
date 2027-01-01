@@ -6160,6 +6160,28 @@
     "The sums know walls and furniture, not people standing in the way",
     "1",
     "2026-12-31"
+   ],
+   [
+    "E-560",
+    "Can the walkthrough be made lighter without changing what it shows, and is its checker up to date?",
+    "prereg_E560.md; amendments A1, A2; lite.js; compare.py; cmp_*.json; calls.py; load.json; verify_E560.py; verify.json; FROZEN_E560.txt",
+    "Under 500 drawing calls in every state of load.py on phone and computer, both worlds; at most 0.5% of the pixels differ from the old way of drawing; 400 taps in each view give the same part; the walk, tap, sign and way checks get no worse; the checker's sizes come from the present sheets, then its rules on sizes, counts and load read true or a real fault is named. Control: old against old. Planted: a part hidden only in the old way; a size 5% off",
+    "What stands still, lies in one group and has one material is drawn in one go. Phone: 606 calls fell to 428, computer 709 to 488, with the new cables of E-561 in. At most 0.0022% of the pixels differ, all taps are the same. Of twelve old sizes on the checker's list, all twelve were an old list or an old way to measure; none was a fault of the model. The same look found one real fault: the text of the water panels was out of date, corrected",
+    "PASS on rules 1 to 4. Rule 5: sizes (164) and counts read true, the load rule does not: on a computer the view along the corridor takes 684 calls and one view of the Moon base 516, over the 500 of E-480; on phones all stay under. Planted parts caught. P1 wrong (I had said 280 to 380), P2 and P3 right",
+    "No old phone was tried; calls are counted, not seconds",
+    "1",
+    "2027-01-01"
+   ],
+   [
+    "E-561",
+    "Where does every cable in a growth room run? (DR-12, REQ-035, OI-642)",
+    "prereg_E561.md; amendments A1 to A7; inputs_E561.json, inputs_A1.json, inputs_A2.json, inputs_A3.json; parts561.py; run_E561.py; heat_E561.py; stage2.py, stage3.py; layout.json; judge561.py; judge_E561.json, judge_planted.json; final_E561.json; power_E561.json; results_food_E561.json; mass_GS.json; FROZEN_E561.txt",
+    "Every part that the sheets give power or a signal has a cable; sizes by NEC, drop at most 3%; trays at most three quarters full; section A and B never share a tray, nor do two of three sensors that vote; one failed cable darkens at most an eighth of the lamps; 10 mm to everything else in the 3D model with robot, lifts, tray rows and people in every position; every end reached from the floor. Lamp circuits L1 to L3, ways O (overhead and under the floor), U, W. Control: the circuits of D-412. Planted: B in a tray of A, a thin lamp cable, a tray in the robot's way",
+    "No sheet and no model showed a cable behind the two cabinets. Chosen: one cable for the two lamps of a rack side at one height; trays under the ceiling, on both long walls and under the floor, 90 m a room. 101 kinds of parts, 1.0 km of power and 1.5 km of signal cable a room; 842 kg of cable and 412 kg of trays for four rooms (0.8 to 1.4 t more in the register, M-67, because E-505 had some tray and 15 m of cable for each instrument). Found: the heat in these cables, 1.7 to 4.1 kW on average and 4.4 kW at most, was in no total. The worst hour becomes 338.7 kW on the Moon and 340.7 on Mars, where 336.8 is allowed. If freezers and dryer wait in the six busiest hours, lamps dim by 1.5 kW (Moon) or 1.8 (Mars), about a third of a percent of the day's light. One reactor out: crop light 77.5 to 81.5%; Mars then needs 1.58 t of the 2.0 t reserve, two out it lasts 297 days. Heat at the peak 350 kW, 367 with the converter station",
+    "Way O with L2 PASSES size, fill, separation, darkness and room in all four rooms. NOT passed: reach (13 places are 2.5 to 4.6 m up, and no sheet has a ladder or step for the rooms: OI-643); my own line of 78% light with one reactor out (77.5); the control on one of six circuits (D-412 prints a 4 A breaker for the harvest controller, the rule gives 3; same wire). Ways U and W fail the vote rule. Planted faults caught. P1 and P2 right, P3 wrong (I had said 60 to 130 kg a room, it is 278 to 352), P4 half right, P5 wrong: nothing had to move",
+    "Places of most sensors, insulation weight and fill of narrow trays are planning values [CL]; NEC tables from memory; the high end counts heaters as if they never stopped (without them Mars dims 0.5 kW)",
+    "1",
+    "2027-01-01"
    ]
   ]
  },
@@ -9328,7 +9350,7 @@
    [
     "C-495",
     "At its peak the habitat loop must take away 345 kW from the food system, or 362 kW if it also cools the converter station, not 315 kW",
-    "DERIVED",
+    "SUPERSEDED by C-520 (E-561)",
     "E-539; D-100; D-204",
     1.0,
     "Heat taken equal to electricity; losses inside the base 3.4%, converter station 4.7% of what it delivers"
@@ -9508,6 +9530,30 @@
     "E-558; D-423; SRC-515",
     1.0,
     "Checked on the 3D model, 8 mm cells; the rooms are checked with 16 mm cells"
+   ],
+   [
+    "C-518",
+    "In a growth room one burnt tray, cabinet or cable cannot stop both halves of what keeps the room alive: fans, coolant pumps and plant food pumps A and B run in separate trays from separate cabinets",
+    "DERIVED",
+    "E-561; D-424; DR-70",
+    1.0,
+    "Checked on the 3D model; two pairs of pumps stand 0.4 m apart, so a fire at a pump pair is another case"
+   ],
+   [
+    "C-519",
+    "Heat in the cables behind the growth room panels, 1.7 to 4.1 kW on average, was in no total; with it the busiest hour asks for 339 kW on the Moon and 341 kW on Mars, so lamps must dim by up to 1.8 kW for six hours a day",
+    "DERIVED",
+    "E-561; D-200; DR-240",
+    1.0,
+    "The high end counts every heater, fan and pump as if it never stopped"
+   ],
+   [
+    "C-520",
+    "At its peak the habitat loop must take away 350 kW from the food system, or 367 kW if it also cools the converter station",
+    "DERIVED",
+    "E-561; D-100; D-204",
+    1.0,
+    "Heat taken equal to electricity; losses inside the base 3.4%, cables of the rooms counted apart"
    ]
   ]
  },
@@ -11947,7 +11993,7 @@
     "OI-405",
     "HOURLY ENERGY AND HEAT (R-09): one hour-by-hour power and heat simulation across lighting on and off, cooking and robot peaks, pump and cooling failures, one and two reactors out, and emergency heat rejection, with water recovery taken as a range rather than a fixed 98%; daily averages cannot size equipment",
     "Claude",
-    "Open (2026-12-06), from outside review R-09 UPDATED 2026-12-30 (E-539): the worst hour of the day, with every load on, is 333.8 kW on the Moon and 335.9 kW on Mars, of 336.8 allowed. Failures by the hour are still open."
+    "Open (2026-12-06), from outside review R-09 UPDATED 2026-12-30 (E-539): the worst hour of the day, with every load on, is 333.8 kW on the Moon and 335.9 kW on Mars, of 336.8 allowed. Failures by the hour are still open. | 2027-01-01 (E-561): with the heat of the room cables the worst hour is 338.7 kW on the Moon and 340.7 on Mars; DR-240 says what waits"
    ],
    [
     "OI-406",
@@ -13369,7 +13415,13 @@
     "OI-642",
     "SUPPORTS, SECOND STEP (from E-558): shaking at launch, landing and by pumps; racks beside the doors are not sized for a person who steps on them; wear of the PTFE bushes; supports of ducts, pipes and cables inside the growth rooms, the commons and the cellar, which the 3D model shows without any; drain plugs of the 21 low points under the deck are not drawn; pressure on a bellows when one piece of the corridor loses its air (about 0.5 kN on the biggest [CL]); on Mars less than 0.5 kW is left in the worst hour (E-557)",
     "Claude",
-    "Open (2026-12-31), from E-557 and E-558"
+    "Open (2026-12-31), from E-557 and E-558 | NARROWED 2027-01-01 (E-561, DR-240): cables of the growth rooms have trays and hangers now (D-424), and the worst hour has a rule. Still open: pipes and ducts of the rooms, everything in the commons and the cellar, shaking, racks as a step, wear, drain plugs, bellows when a piece loses its air"
+   ],
+   [
+    "OI-643",
+    "REACHING HIGH THINGS IN A GROWTH ROOM (from E-561): lamps of the top shelf (4.0 m), cable trays (4.3), air and smoke sensors (3.9 to 4.6), plugs of the lifts (3.1) and valves by the hatch (2.6 to 3.0) are higher than a hand reaches, and no sheet has a ladder, step or platform for the rooms. Work out one that holds on to the racks, because in low gravity a free-standing one tips when someone pushes; what a fall means in each gravity; where it is kept; whether it passes the hatch. Also open from E-561: heat and pull on plugs, makers of cable and tray, cables of the commons",
+    "Claude",
+    "Open (2027-01-01), from E-561"
    ]
   ]
  },

@@ -3,6 +3,7 @@ AI safety gate not yet passed; human review required (DR-25). Newest first. To s
 
 | Commit | Date | What it holds |
 |---|---|---|
+| 8afa40f11 | 2026-12-31 | Release 2026-12-31-RevGR-E-559: what holds the corridor's pipes, its own air, and every small load |
 | 029c0bd95 | 2026-12-31 | Live check of release 2026-12-31-RevGQ-E-555; claim C-513 says the lock's width clearly |
 | bdbc890a9 | 2026-12-31 | Release 2026-12-31-RevGQ-E-555: corridor coolers that drip, one lock at the habitat door, lines down two legs, a warm shelf for sweet potatoes |
 | 3de2b73da | 2026-12-31 | Release file: checksum of the corrected home page |
