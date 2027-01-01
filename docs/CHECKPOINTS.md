@@ -3,6 +3,7 @@ AI safety gate not yet passed; human review required (DR-25). Newest first. To s
 
 | Commit | Date | What it holds |
 |---|---|---|
+| bdbc890a9 | 2026-12-31 | Release 2026-12-31-RevGQ-E-555: corridor coolers that drip, one lock at the habitat door, lines down two legs, a warm shelf for sweet potatoes |
 | 3de2b73da | 2026-12-31 | Release file: checksum of the corrected home page |
 | dc5039420 | 2026-12-31 | Home page label corrected (Rev GP), label check, live check of 2026-12-31-RevGP-E-552 |
 | 3b4419fa8 | 2026-12-31 | Release 2026-12-31-RevGP-E-552: ways out really open, fire water into every room, corridor coolers and galley drains, the habitat next door |
