@@ -1,0 +1,3 @@
+# E-563, amendment A9 (2027-01-01, after the judging of A8)
+
+AI safety gate not yet passed; human review required (DR-25). 594 places and bodies on the finished model: 592 good, 2 refused, none unreached; the jaws find a hold at every step. Both refusals are the same place, in G2 and G4: the tall man at the lower air valves stands a few millimetres nearer to the rounded end than the 10 cm of the rule, because the search rounds its places to whole centimetres after testing them. The search asks for 12 cm now and looks for that one thing again in all four rooms; the judge keeps its rule and judges everything once more.
