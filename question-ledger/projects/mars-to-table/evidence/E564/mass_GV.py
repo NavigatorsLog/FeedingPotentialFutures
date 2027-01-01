@@ -1,0 +1,8 @@
+"""E-564: what is added to the mass register (M-71, v1.27). AI safety gate not yet passed; human review required (DR-25)."""
+import json, csv, io
+add = [round(x, 2) for x in json.load(open("mass_E564.json"))["total_t"]]
+src = open("/home/claude/e558w/mass_GR.py", encoding="utf-8").read(); exec(src[src.index("def rng(x)"):src.index('print("v1.22')]); rows = list(csv.reader(open("mass_register_v1_26.csv", encoding="utf-8"))); n0 = len(rows)
+rows.append(["M-71", "Growth rooms: cooling water of the lamps: pipes, tubes in the cold bars, jets, valves, unions, clamps, end blocks, cold walls in the cabinets, and 0.34 t of water", "yes", f"{add[0]} to {add[1]}", f"{add[0]} to {add[1]}", "E-564, D-427", "1", "Lengths from the 3D model, planning weights [CL]; high end 1.6 times what is dry. The flat bars take the place of the maker's finned profiles, which are in the lamp weight of 20 kg a kW (C-131)", "Claude", "Costed as a range (E-564)", "crop growth hardware"])
+B, T = tot(rows[:n0]), tot(rows); O = json.load(open("/home/claude/e563w/register_total.json")); off = [[round(B[w][e] - O[k][e], 1) for e in (0, 1)] for w, k in ((0, "moon_t"), (1, "mars_t"))]; N = {k: [round(T[w][e] - off[w][e], 1) for e in (0, 1)] for w, k in ((0, "moon_t"), (1, "mars_t"))}
+b = io.StringIO(); csv.writer(b, lineterminator="\n").writerows(rows[n0:]); t = open("mass_register_v1_26.csv", encoding="utf-8").read(); open("mass_register_v1_27.csv", "w", encoding="utf-8").write(t + ("" if t.endswith("\n") else "\n") + b.getvalue())
+json.dump(N, open("register_total.json", "w")); json.dump(dict(add_t=add, totals=N, before=O), open("mass_GV.json", "w"), indent=1); print(json.load(open("mass_GV.json")))

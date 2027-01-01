@@ -1,0 +1,14 @@
+"""E-564: as E-561, with what the lamp water asks of the coolant pumps (0.20 to 0.33 kW, results_heat_A4.json) and eight small fans at the cold walls (20 to 40 W each [CL]).
+E-561: the sheets' power and heat figures with the heat of the room cables in them (same layout as results_E539_A1.json). python3 power_E561.py OUT.json   AI safety gate not yet passed; human review required (DR-25)."""
+import json, os, io, sys, contextlib
+F = json.load(open("/home/claude/e561w/final_E561.json"))["totals"]; lo, hi = F["loss_kW"]["average"]; wh = F["loss_kW"]["worst_hour"]; keep = sys.argv[:]; os.chdir("/home/claude/e556w")
+s = open("run_E557.py").read().replace('I["moon_only_always_kW"]["dust lock fan"] = [0., 0., "now in the lock of both worlds"]', 'I["moon_only_always_kW"]["dust lock fan"] = [0., 0., "now in the lock of both worlds"]; I["new_always_kW"]["cables behind the room panels"] = [LO, LA, "E-561"]; I["new_always_kW"]["lamp water: pumps and cabinet fans"] = [.36, .65, "E-564"]').replace('open(outp, "w")', 'open("/dev/null", "w")'); sys.argv = ["x", "/home/claude/feedingpotentialfutures/question-ledger/projects/mars-to-table/evidence/drawings", "/dev/null"]; g = {"LA": hi, "LO": lo, "__name__": "x"}
+with contextlib.redirect_stdout(io.StringIO()): exec(compile(s, "E557", "exec"), g)
+n = g["n"]; d = wh - hi; M = json.load(open("inputs_E539.json"))["main"]; h = json.load(open("inputs_E539.json"))["heat"]
+for b in ("moon", "mars"):
+    q = n["R3"][b]; q["worst_hour"] += d; q["with_burst"] += d; q["ok_95"] = q["worst_hour"] <= q["limit_95"]; q["ok_100"] = q["with_burst"] <= q["limit_100"]; q["dim_kW"] = F["lamps_dimmed_kW"][b]
+    x = n["R6"][b]; k = (x["peak_inside"] + d) / x["peak_inside"]; x["peak_inside"] += d; x["peak_with_losses"] *= k; x["radiator_m2"] = [v * k for v in x["radiator_m2"]]; st = q["worst_hour"] * (1 + h["loss_inside_base"]) * h["station_loss_per_bus_kW"]; x["station"] = st; x["all"] = x["peak_with_losses"] + st; x["radiator_with_station_m2"] = [x["all"] * v / 316.7 for v in h["radiator_m2_at_316_7"]]
+n["lamps_all_on"] = {"worst_hour_mars": n["R3"]["mars"]["worst_hour"]}
+print("worst hour now", {b: round(n["R3"][b]["worst_hour"], 2) for b in ("moon", "mars")}, "E-561", F["worst_hour"])
+o = {"_about": "E-564: E-539's sum with the small loads of E-557, the heat of the room cables (E-561) and the lamp water. AI safety gate not yet passed; human review required (DR-25).", **{k: n[k] for k in ("tiers", "R3", "R4", "R6", "R7", "total")}, "earth": n["earth"]}; o["steps"] = F["steps"]; o["lamps_dimmed_kW"] = F["lamps_dimmed_kW"]
+json.dump(o, open(keep[1], "w"), indent=1); print(n["R3"]); print({b: (round(x["peak_with_losses"], 1), round(x["all"], 1), [round(v) for v in x["radiator_m2"]], [round(v) for v in x["radiator_with_station_m2"]]) for b, x in n["R6"].items()}); print(n["R7"], M); print(n["R4"]); print(n["earth"])

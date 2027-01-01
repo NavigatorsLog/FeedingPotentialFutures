@@ -1,0 +1,4 @@
+# E-564, amendment A3 (after the run of heat564_A2.py)
+AI safety gate not yet passed; human review required (DR-25).
+**What A2 gave** (`results_heat_A2.json`): G1 to G3 pass rule 4, **G4 fails** with 1.07 instead of 1.25: a riser of 19 mm for six lamps takes 9 of 22 kPa. In G3 and G4 the program found no flow that gives warm water at a fifth of the light with 10 degC back.
+**Changes:** risers of 22.2 mm in G3 and G4 [CL]. The search for the flow looked in halves, which is right only if colder always means more flow; at very small flows the jet stops drawing. It now looks at 400 flows and takes the largest that is warm enough. If there is none, the valve stays shut: then no water reaches the plates, they stay as warm as the room, and the lamps give their heat to the air. That is written as "shut" and counts as dry, and the air sums must allow it.

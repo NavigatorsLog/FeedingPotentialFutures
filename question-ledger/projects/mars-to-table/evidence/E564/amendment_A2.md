@@ -1,0 +1,4 @@
+# E-564, amendment A2 (after the run of heat564_A1.py)
+AI safety gate not yet passed; human review required (DR-25).
+**A mistake I saw in the result.** The best jet came out with a head ratio of 3,432. A jet cannot give out more energy than goes in: flow ratio times head ratio is at most 1. At that shape the water drawn in would have to be faster than the jet, and top and bottom of the fraction are both below zero. The two sums agreed with each other, because both say the same there; agreement is no proof. The program now refuses every shape where the lift or the drive is not above zero, and stops if flow ratio times head ratio passes 0.5. The run is void (`results_heat_A1.json`, kept) for rules 3 and 4. Rule 2 does not use the jet: 85 to 93% of a lamp's heat goes to the water, it passes, and the low end of 80% stays. So rule 1 stays as first judged.
+Nothing else changes.
