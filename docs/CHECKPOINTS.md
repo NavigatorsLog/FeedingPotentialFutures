@@ -3,6 +3,7 @@ AI safety gate not yet passed; human review required (DR-25). Newest first. To s
 
 | Commit | Date | What it holds |
 |---|---|---|
+| 1beae547b | 2027-01-02 | E-568, Rev GZ: growth rooms: a way to every place where people stand, and clips on every cable (DR-247) |
 | 1e92a4257 | 2027-01-02 | E-567, Rev GY: cables, lamps and sensors of the commons and its cellar (DR-246) |
 | ee5e760ff | 2027-01-01 | E-566, Rev GX: everything in the waste corner of the commons gets a place (DR-245) |
 | f481591ad | 2027-01-01 | E-565, Rev GW: escape lamps light every way out (OI-649 closed) |

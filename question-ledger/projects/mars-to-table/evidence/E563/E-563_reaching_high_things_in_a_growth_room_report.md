@@ -2,6 +2,8 @@
 
 2027-01-01. AI safety gate not yet passed; human review required (DR-25). [CL] marks Claude's choices. A 3D model, two programs and hand sums; no person has tried it.
 
+> **Correction, 2027-01-02 (E-569).** The reach test of this experiment skipped everything below the floor and did not say so. What it says holds for what stands above the floor. Below it, a short woman and a tall man reach 56 to 61 of 121 to 125 older joints, valves, pumps and filters of a room, in Rev HA (OI-655).
+
 ## In plain words
 - **Lamps, sensors, valves and plugs hang up to 4.6 m high, and no sheet had a ladder.** A short woman reaches 1.81 m with her feet on the floor, a tall man 2.33 m.
 - **Most of it came down instead.** Lamp drivers are about two thirds of all repairs we expect (34 of 52, C-326). They were planned at the ceiling lamps. Now they are plug-in units in the cabinet beside the hatch, between knee and eye height.

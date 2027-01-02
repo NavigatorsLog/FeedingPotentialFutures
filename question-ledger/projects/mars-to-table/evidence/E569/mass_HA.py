@@ -1,0 +1,8 @@
+"""E-569: what is added to the mass register (M-75, v1.31). AI safety gate not yet passed; human review required (DR-25)."""
+import json,csv,io
+W=json.load(open("weight569.json")); add={"moon":W["moon_t"],"mars":W["mars_t"]}
+src=open("/home/claude/e558w/mass_GR.py",encoding="utf-8").read(); exec(src[src.index("def rng(x)"):src.index('print("v1.22')]); rows=list(csv.reader(open("/home/claude/e568w/mass_register_v1_30.csv",encoding="utf-8"))); n0=len(rows); f=lambda a:f"{a[0]} to {a[1]}"
+rows.append(["M-75","Growth rooms: inside half of the heater without power (panels, pipes, glycol), small safety tanks, valves and handles that no total held, two stairs and decks under the floor","yes",f(add["moon"]),f(add["mars"]),"E-569, D-430","1","Counted in the 3D model, four rooms, planning weights [CL]; high end 1.6 times what is dry; on the Moon a quarter of the panels. The drain tanks are in M-13, the burner box and the gas in M-32","Claude","Costed as a range (E-569)","thermal"])
+B,T=tot(rows[:n0]),tot(rows); O=json.load(open("/home/claude/e568w/register_total.json")); off=[[round(B[w][e]-O[k][e],1) for e in(0,1)] for w,k in((0,"moon_t"),(1,"mars_t"))]; N={k:[round(T[w][e]-off[w][e],1) for e in(0,1)] for w,k in((0,"moon_t"),(1,"mars_t"))}
+b=io.StringIO(); csv.writer(b,lineterminator="\n").writerows(rows[n0:]); t=open("/home/claude/e568w/mass_register_v1_30.csv",encoding="utf-8").read(); open("mass_register_v1_31.csv","w",encoding="utf-8").write(t+("" if t.endswith("\n") else "\n")+b.getvalue())
+json.dump(N,open("register_total.json","w")); json.dump(dict(add_t=add,totals=N,before=O),open("mass_HA.json","w"),indent=1); print(json.load(open("mass_HA.json")))

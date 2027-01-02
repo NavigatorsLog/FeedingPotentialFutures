@@ -3,6 +3,8 @@
 
 ![Before and now](E568_way_to_the_valves_before_after.png)
 
+> **Correction, 2027-01-02 (E-569).** The reach test of this experiment skipped everything below the floor and did not say so. What it says holds for what stands above the floor. Below it, a short woman and a tall man reach 56 to 61 of 121 to 125 older joints, valves, pumps and filters of a room, in Rev HA (OI-655).
+
 ## In short
 - My reach tests of the growth rooms had the same fault as the one of the commons: they looked for a free spot to stand, and not for a way to that spot. I ran both again with the right rule.
 - **Nine things in each room could not be reached.** Eight were valves and joints of the cooling water behind the end racks: a cable crossed the way to them at 1.16 m. The ninth was the detector for the gases of the outside heater. It hung over a space that is closed on all sides.

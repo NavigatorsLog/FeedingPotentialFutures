@@ -2,6 +2,8 @@
 
 2027-01-01. AI safety gate not yet passed; human review required (DR-25). [CL] marks Claude's choices. Sums and a 3D model; nobody has built any of it.
 
+> **Correction, 2027-01-02 (E-569).** The reach test of this experiment skipped everything below the floor and did not say so. What it says holds for what stands above the floor. Below it, a short woman and a tall man reach 56 to 61 of 121 to 125 older joints, valves, pumps and filters of a room, in Rev HA (OI-655).
+
 ## In plain words
 - **The lamps of the big rooms give off so much heat that air alone can't carry it away.** That's why Christopher chose to let water take 30% of the lamp power (DR-73). The fans and ducts are drawn for that. But no pipe led to any lamp.
 - **Every lamp needs cooling, not half of them.** The record read the old sheet wrong. With bars behind half of the lamps, water takes 15 to 21% of the power. Behind all of them, and with a cold wall in the two cabinets, it's 32 to 45%.
