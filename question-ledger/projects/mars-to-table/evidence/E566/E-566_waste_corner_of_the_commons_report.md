@@ -3,6 +3,8 @@
 
 ![Before and now](E566_waste_corner_before_after.png)
 
+> **Correction, 2027-01-02 (E-567).** The reach test of this experiment looked for a free spot to stand, not for a way to it. Put right, 2 of its 48 places failed: the shut-off XV-W-C1 and the explosion stop ESS-C1-01. Both were put right in Rev GY, and all 48 pass now. The way to the breathing sets, which the refuge's CO2 kit had blocked since this experiment, is free again.
+
 ## In short
 - I wanted to work out what holds the pipes and cables of the commons. First I checked whether everything that the drawings name is in the 3D model. **Half of it was not:** 50 of 106 machines, pipes and valves were missing.
 - What was there could not have been used. The nitrifier, a tank 0.73 m wide, stood 1 cm before the door of the burner. Nobody could have got to the digester.

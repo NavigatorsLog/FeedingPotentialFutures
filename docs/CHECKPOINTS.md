@@ -3,6 +3,7 @@ AI safety gate not yet passed; human review required (DR-25). Newest first. To s
 
 | Commit | Date | What it holds |
 |---|---|---|
+| ee5e760ff | 2027-01-01 | E-566, Rev GX: everything in the waste corner of the commons gets a place (DR-245) |
 | f481591ad | 2027-01-01 | E-565, Rev GW: escape lamps light every way out (OI-649 closed) |
 | 47326e534 | 2027-01-01 | Rev GV, E-564: cooling water for the lamps |
 | 4ee0adec5 | 2027-01-01 | Release 2027-01-01-RevGU-E-563: how a person reaches the high things in a growth room |

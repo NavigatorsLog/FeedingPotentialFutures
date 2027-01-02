@@ -33,4 +33,14 @@ for p in sorted(glob.glob(os.path.join(S, "*.html"))):
         if not CHECK: open(p, "w", encoding="utf-8").write(u)
     for r in set(re.findall(r"· (?:Rev|REV) ([A-Z]{1,2})\b", re.sub(r"<s>.*?</s>", "", u, flags=re.S))) - {REV}: fails.append(f"{os.path.basename(p)}: a label still says Rev {r}")
     for n, r in set(re.findall(r"\((\d+)(?: sheets)?, Rev ([A-Z]{1,2})\)", re.sub(r"<s>.*?</s>", "", u, flags=re.S))): (n, r) == (str(N), REV) or fails.append(f"{os.path.basename(p)}: a label still says {n} sheets, Rev {r}")
+# the day: baseline.json kept 2026-12-31 through eight releases, and the footers kept the day before on a new day (blind reviews P502 and P506, 2027-01-02)
+DAY = rel["release"][:10]; p = os.path.join(S, "assets", "data", "baseline.json"); b = json.loads(read(p))
+if b.get("updated") != DAY:
+    ch.append("baseline.json"); b["updated"] = DAY
+    if not CHECK: open(p, "w", encoding="utf-8").write(json.dumps(b, indent=1, ensure_ascii=False))
+for p in sorted(glob.glob(os.path.join(S, "*.html"))):
+    t = read(p); u = re.sub(r"(Drawings Rev [A-Z]{1,2} \(\d+ sheets\), )\d{4}-\d{2}-\d{2}", rf"\g<1>{DAY}", t)
+    if u != t:
+        ch.append(os.path.basename(p) + " (day)")
+        if not CHECK: open(p, "w", encoding="utf-8").write(u)
 bad = bool(fails or CHECK and ch); print("page labels everywhere:", "FAIL" if bad else "PASS", "would change" if CHECK else "changed", ch, fails); sys.exit(bad)

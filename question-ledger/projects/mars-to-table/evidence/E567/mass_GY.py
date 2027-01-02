@@ -1,0 +1,10 @@
+"""E-567: what is added to the mass register (M-73, v1.29). AI safety gate not yet passed; human review required (DR-25)."""
+import json,csv,io
+O_=json.load(open("size_E567.json"))["options"]["S2O"]["kg"]; L=json.load(open("lamps_E567.json")); lamp=json.load(open("inputs_E567.json"))["sensor_kg"]["v"]["lamp bar"]*len(L); hold=.3
+TR=(.026,.053)   # t of tray for the commons already in M-42 (E-505: 28 of its 244 m), low and high
+low=(O_["power"]+O_["trays"]+O_["sockets"]+lamp)/1000-TR[1]; high=1.15*(O_["power"]+O_["signals"])/1000+1.3*O_["trays"]/1000+(O_["sockets"]+O_["sensors"]+1.5*lamp)/1000-TR[0]; add=[round(max(0,low),2),round(high,2)]
+src=open("/home/claude/e558w/mass_GR.py",encoding="utf-8").read(); exec(src[src.index("def rng(x)"):src.index('print("v1.22')]); rows=list(csv.reader(open("/home/claude/e566w/mass_register_v1_28.csv",encoding="utf-8"))); n0=len(rows)
+rows.append(["M-73","Commons and cellar: power and signal cables, trays, channels, hangers, kitchen sockets and room lamps","yes",f"{add[0]} to {add[1]}",f"{add[0]} to {add[1]}","E-567, D-429","1","Lengths from the 3D model with a fifth to spare; insulation, tray and lamp weights are planning values [CL]; low end without signal cables and sensors, because M-42 gives every instrument its case and 15 m of cable; high end 15% more cable, 30% more tray, lamps half as heavy again","Claude","Costed as a range (E-567)","power distribution"])
+B,T=tot(rows[:n0]),tot(rows); O=json.load(open("/home/claude/e566w/register_total.json")); off=[[round(B[w][e]-O[k][e],1) for e in(0,1)] for w,k in((0,"moon_t"),(1,"mars_t"))]; N={k:[round(T[w][e]-off[w][e],1) for e in(0,1)] for w,k in((0,"moon_t"),(1,"mars_t"))}
+b=io.StringIO(); csv.writer(b,lineterminator="\n").writerows(rows[n0:]); t=open("/home/claude/e566w/mass_register_v1_28.csv",encoding="utf-8").read(); open("mass_register_v1_29.csv","w",encoding="utf-8").write(t+("" if t.endswith("\n") else "\n")+b.getvalue())
+json.dump(N,open("register_total.json","w")); json.dump(dict(add_t=add,totals=N,before=O),open("mass_GY.json","w"),indent=1); print(json.load(open("mass_GY.json")))

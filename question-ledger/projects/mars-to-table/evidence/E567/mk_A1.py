@@ -1,0 +1,8 @@
+import json
+M={"_about":"E-567, amendment A1: numbers that the plan left open, written before the first sum. AI safety gate not yet passed; human review required (DR-25)."}
+def p(k,v,s): M[k]={"v":v,"src":s}
+p("copper_75C_A",{"2/0":175,"3/0":200,"4/0":230},"NEC table 310.16, copper, 75 degC, from memory as in E-561 [CL]"); p("ohm_km",{"2/0":.317,"3/0":.251,"4/0":.199},"NEC chapter 9 table 8 at 75 degC, from memory [CL]"); p("copper_g_m",{"2/0":599,"3/0":756,"4/0":953},"area times 8.89 g/cm3"); p("cable_od_mm",{"2/0":32,"3/0":35,"4/0":39},"[CL] as E-561"); p("breakers_A",[160,175,200,225],"next frames, D-205 uses 175")
+p("slack",1.2,"D-205 note 5, E-561"); p("link_m",2.2,"[CL] from PNL-C1 to an inverter beside it, measured on the grid"); p("cross_m",3.5,"[CL] over the door, from the right cabinet to the left"); p("fallback_m",{"INV-GAL-C1 in the kitchen":18.0},"along tray R to the kitchen cabinet, 3D model")
+p("duty",{"INV-GAL-C1":.036,"CS-C1":.5,"FCU-C1":1.0,"TOX-C1":.2,"PR-C1":.04,"kitchen":.05,"rest":.5},"mean over the day: kitchen 0.48 of 13.5 kW (D-512); press an hour a day (E-566); burner heater only in an outage [CL]; rest [CL]"); p("half_widths_mm",[25,50,75,100,125,150,200],"[CL] each side of a tray with a wall"); p("widest_mm",300,"E-561: widest tray"); p("tray_extra",1.35,"E-561 A2: hangers, bends, screws"); p("tray_kg_m_per_100mm",.8,"E-561: 100 mm, 0.8 kg/m"); p("wall_kg_m",.15,"[CL] aluminium strip 50 x 1 mm")
+S={f"LT-C1-{i+1:02d}":.100 for i in range(6)}; S["LT-C1-07"]=.075; S.update({f"LT-C1-{i+11}":v for i,v in enumerate((1.05,1.05,1.05,1.05,.72,1.0))}); p("lamp_share",S,"light of each bar by its length in the model")
+json.dump(M,open("inputs_E567_A1.json","w"),indent=1,ensure_ascii=False)

@@ -1,0 +1,17 @@
+import json
+C="[CL]"; I={"_about":"E-567: cables, sensors and lights of the commons. AI safety gate not yet passed; human review required (DR-25). [CL] marks Claude's choices. All numbers of copper, breakers, trays and insulation come from evidence/E561/inputs_E561.json unchanged."}
+def p(k,v,s): I[k]={"v":v,"src":s}
+p("volt_ac",{"one":230,"three":400},"D-512: inverter 230/400 V ac"); p("power_factor",0.95,C+" kitchen machines with heaters and small motors"); p("drop_total_pct",5,"NEC 210.19 and 215.2 notes: 3% for each part, 5% in all; 3% is D-205's rule")
+p("inverter_loss",0.05,"D-512"); p("heat_t_per_kW",0.156,"E-561 A3, low value")
+p("dc_kW",{"CS-C1":1.725,"ML-C1":.46,"FN-C1-03":.05,"FCU-C1":1.0,"TOX-C1":2.1,"BR-C1":.10,"PR-C1":1.5,"P-BR-C1":.05,"P-PR-C1":.05,"P-RN-C1":.05,"P-WW-C1":.05,"NIT-C1":.03,"MUSH-C1":.36,"DC-C1":.80,"RS-C1":.15,"TH-C1":.90,"FN-C1-05":.10,"RR-C1":.80,"FN-C1-04":.05},"CS, ML D-512; FN-C1-03 E-189 (0.05 kW); FCU-C1 E-191 (fan 1.0 kW); TOX-C1 D-501 note 1 (2.1 kW, only while the digester is down); press and pumps E-566; MUSH D-200; DC, RS, RR and the thresher with its fan (1.00 together) D-514; fan FN-C1-04 inside D-514's 0.15 kW for the cellar; stirrer BR-C1, pump P-WW-C1, air pump of NIT-C1, split of the thresher and its fan [CL]")
+p("both_kW",{"FN-C1-02":.92,"CTL-C1":.10},"D-200: A and B, 1.02 kW together; E-177 inputs"); p("galley_most_kW",13.5,"D-512, DR-54")
+p("ac_kW",{"CO-C1":[5.7,3],"HOB-C1":[7.0,3],"PC-C1-1":[2.0,1],"PC-C1-2":[2.0,1],"PL-C1":[.55,1],"VP-C1":[.55,1],"MX-C1":[.96,1],"BL-C1":[.55,1],"DH-C1":[.6,1],"HW-C1":[2.8,1],"DW-C1":[3.8,1],"WT-C1":[.01,1]},"D-512; oven and hob take three phases in the makers' kitchens, the rest one [CL]")
+p("lights_kW",{"room":.611,"cellar":.05},"E-177: 88 m2 x 500 lx / (120 lm a W x 0.6); cellar inside the 0.15 kW of D-514 [CL]"); p("lamp_lm_W",120,"E-177, confirmed by E-404 (SRC-202)"); p("escape_lamp_W",.36,"D-514: 105 lamps, 38 W")
+p("lux",{"work_mean":300,"way_mean":100,"hands_least":50},"NASA-STD-3001 technical brief OCHMO-TB-026, lighting design: 100 to 300 lux for ordinary tasks, no number for single tasks; the split and the 50 [CL]")
+p("height_m",{"CH4 below the top":[.3,.9],"H2S and CO":[1.0,1.5],"O2 and CO2":[1.0,2.0],"leak_m":5.0},"makers' guides: S&P 6002 (methane 1 to 3 feet under the ceiling; CO, H2S, O2, CO2 from 1 m up to half the height, CO 3 to 5 feet), Honeywell E3Point (methane 30 cm to 1 m under the ceiling, CO and O2 1 to 1.5 m; H2S 30 cm from the floor: the two makers differ on H2S, I take breathing height), MSA (within 5 m of a leak)")
+p("smoke","in the way of the returning air","NASA: on the ISS smoke detectors sit at the return air ducts, because smoke does not rise without weight (NTRS 20210022143; NIST). On the Moon a layer under the ceiling can be blown apart within minutes (NTRS 20230013826)")
+p("spark_free_mm",50,"NEC 504.30 (EC&M, ecmag.com): 50 mm or a grounded metal wall"); p("half_light",.5,C); p("socket_from_tap_m",.3,C)
+p("votes",[["AT-C1-415","AT-C1-416","AT-C1-417"],["AT-C1-433","AT-C1-434","AT-C1-435"]],"D-600, D-620, D-513"); p("pairs",[["AT-C1-420","AT-C1-428"],["AT-C1-421","AT-C1-429"],["AT-C1-430","AT-C1-431"]],"D-500 notes 9 and 10; not sharing a tray [CL]")
+p("sensor_kg",{"detector":.5,"in a pipe":.3,"lamp bar":2.0,"small lamp":.6,"socket":.3},C+" with bracket and plug")
+p("gap_mm",10,"E-561"); p("sensor_mm",[90,90,60],C+" case of a detector")
+json.dump(I,open("inputs_E567.json","w"),indent=1,ensure_ascii=False)
