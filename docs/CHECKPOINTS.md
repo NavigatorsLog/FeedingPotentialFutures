@@ -3,6 +3,7 @@ AI safety gate not yet passed; human review required (DR-25). Newest first. To s
 
 | Commit | Date | What it holds |
 |---|---|---|
+| f481591ad | 2027-01-01 | E-565, Rev GW: escape lamps light every way out (OI-649 closed) |
 | 47326e534 | 2027-01-01 | Rev GV, E-564: cooling water for the lamps |
 | 4ee0adec5 | 2027-01-01 | Release 2027-01-01-RevGU-E-563: how a person reaches the high things in a growth room |
 | 7dbf1760b | 2027-01-01 | Release 2027-01-01-RevGT-E-562: what holds the pipes of a growth room, in heat and cold |

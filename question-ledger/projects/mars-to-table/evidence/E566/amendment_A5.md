@@ -1,0 +1,7 @@
+# E-566, amendment A5 (2027-01-01), after the page tests
+AI safety gate not yet passed; human review required (DR-25). [CL] = Claude's choice.
+
+1. **Nobody had asked for light here.** Rule 10 says the escape light has to pass (DR-244). It passed, with the same number of points as before: the new work place was on no way, so the test never looked at it. By a sum of my own (`corner_light.py`, same lamp as in E-565) parts of it were black with the power off. Five points of the corner are on the list of ways now, and two lamps hang on the digester's box. The test passes with them: 105 lamps in all.
+2. Two signs were tried. "Burnable gas inside" hangs on the box, toward the aisle. A sign for the burner could not be seen from half of the places where people stand, so it was left out.
+3. The lamps and the sign touch the box because they are fixed to it: two pairs more in `touch_allowed_E566.json`.
+4. With the corner on the list of ways, the sign test failed for three signs: a wall stands between them and the corner. Two warn of a stair that the same wall keeps the corner away from, so nobody in the corner needs them. The third is the way-out sign, and that one was right to fail: nobody in the corner saw one. A way-out sign hangs at the mouth of the corner now. The sign test keeps the ways between rooms (E-547); a sign that none of those faces is judged from the corner (`signs566.py`). The light test keeps all.

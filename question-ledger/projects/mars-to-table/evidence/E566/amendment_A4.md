@@ -1,0 +1,7 @@
+# E-566, amendment A4 (2027-01-01), after the first run of `check566.py`
+AI safety gate not yet passed; human review required (DR-25). [CL] = Claude's choice.
+
+1. **A correction that turns a fail into a pass, so it is named here.** For the bigger crop I had multiplied the digester's gas by 10.5/7.33. D-501 sends only 8.8 of the 10.5 kg a day to the digester; the other 1.7 go straight to the burner. Right is 8.8/7.33. Before: 1.11% methane against a limit of 1.10%. After: see results. The crop as planned passed with either number.
+2. **Floor.** The run used a beam I had guessed. The real one from E-537 is 100 x 80 mm with 5 mm flanges and a 2 mm web. With it the new corner fails on the Earth twin. It turns out that **E-537 had left the nitrifier and the burner out** of its loads: the floor that it passed with 240 of 241 MPa fails (255 MPa) with them, in the old layout too. `floor566.py` looks for what holds: the lightest beam per metre that passes on all three sites, with three posts, with one more post at 1.80 m, or with two posts under the digester. The lightest is taken.
+3. At most 100 mm high: the drains run between beam and food rack, and a 120 mm beam leaves them 5 to 7 mm (rule 2 asks for 10).
+4. The scrubber touched a hoop of the digester; it goes 15 mm further into its corner. The list of touches that are allowed (`touch_allowed_E566.json`) was written by hand with a reason for each pair; the first version had been filled from the run itself, which proves nothing.

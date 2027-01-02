@@ -1,0 +1,37 @@
+"""Rev GW to Rev GX (E-566): new sheet D-428 (waste loop corner of the commons); D-500, D-501 (arrestor next to the burner, order of the exhaust, pumps), D-513 (longer corner, back row of the cellar, beams and posts), D-514 (pumps), D-205 (register v1.28). AI safety gate not yet passed; human review required (DR-25)."""
+import json, re
+DAY = "2027-01-01"; n = 0; src = open("draw_gw.py", encoding="utf-8").read()
+def edit(s, a, b, count=1):
+    global n
+    assert s.count(a) == count, (a[:140], s.count(a)); n += 1; return s.replace(a, b)
+def rep(a, b, count=1):
+    global src; src = edit(src, a, b, count)
+rep('REV = "GW"', 'REV = "GX"'); rep('s.checked = "E-565 AI checks;', 's.checked = "E-566 AI checks;')
+i = src.index('("GW", "2027-01-01", "'); j = src.index('")', i) + 2; n += 1; src = src[:j] + f', ("GX", "{DAY}", "Waste loop corner of the commons, new sheet D-428: 50 missing machines, pipes and valves placed, room to work at each; D-500, D-501, D-513, D-514 follow (E-566)")' + src[j:]
+rep('("D-427", "Cooling water of the lamps")', '("D-427", "Cooling water of the lamps"), ("D-428", "Waste loop corner of the commons")')
+k = 'NEWH["Growth rooms: trial of jet, self-acting valve and one cooled lamp; makers; nitrogen push through the lamp pipes (E-564)"] = (208, "OI-647");'; rep(k, k + ' NEWH["Waste loop corner: makers, hot fan and catalyst, trial of press and pumps (E-566)"] = (209, "OI-651");')
+rep('exec(open("d427_section_gv.py").read())', 'exec(open("d427_section_gv.py").read())\nexec(open("d428_section_gx.py").read())')
+# D-500: scrubber, analyser, check valve, shut-off, arrestor, burner
+rep('sh.sym("box", 7.0, 8.9, tag="FA-C1-01", tag_pos="below", w=0.36, h=0.22, label="FA"); sh.line("OG", [(7.18, 8.9), (7.49, 8.9)], "OG-C1-02", show_label=False, arrow=False); sh.sym("check_valve", 7.6, 8.9, tag="CV-OG-C1", tag_pos="below"); sh.line("OG", [(7.71, 8.9), (8.09, 8.9)], "OG-C1-02", show_label=False, arrow=False); sh.sym("control_valve", 8.2, 8.9, tag="XV-OG-C1", tag_pos=None); sh.t(8.2, 8.7, "XV-OG-C1 FC"', 'sh.sym("check_valve", 6.93, 8.9, tag="CV-OG-C1", tag_pos="below"); sh.line("OG", [(7.04, 8.9), (7.49, 8.9)], "OG-C1-02", show_label=False, arrow=False); sh.sym("control_valve", 7.6, 8.9, tag="XV-OG-C1", tag_pos=None); sh.line("OG", [(7.71, 8.9), (8.02, 8.9)], "OG-C1-02", show_label=False, arrow=False); sh.sym("box", 8.2, 8.9, tag="FA-C1-01", tag_pos="below", w=0.36, h=0.22, label="FA"); sh.t(7.62, 8.7, "XV-OG-C1 FC"')
+rep('sh.line("OG", [(8.31, 8.9), (9.6, 8.9)', 'sh.line("OG", [(8.38, 8.9), (9.6, 8.9)')
+rep('through FA-C1-01 to H2S scrubber SCR-C1 and oxidation in TOX-C1 (D-620)', 'through H2S scrubber SCR-C1 and then FA-C1-01, next to the burner, to oxidation in TOX-C1 (D-428, D-620)')
+rep('leaves on OG-C1-02 through flame arrestor FA-C1-01, flammability analyzer AT-C1-412 (SF-39) and check valve CV-OG-C1', 'leaves on OG-C1-02 through the scrubber, flammability analyzer AT-C1-412 (SF-39), check valve CV-OG-C1, XV-OG-C1 and flame arrestor FA-C1-01')
+rep('Exhaust A-C1-01 goes to ECLSS-HAB, never to the room (OI-105).', 'Exhaust A-C1-01 goes to ECLSS-HAB, never to the room (OI-105). Built order: fan, branch to the outside, CAT-C1, sorbent SB-C1, then the damper and valve by the hatch (D-428).')
+s = open("d501_section_go.py", encoding="utf-8").read(); s = edit(s, "PR-C1, NIT-C1 and F-RN-C1 are added here.", "PR-C1, NIT-C1 and F-RN-C1 are added here. Pumps and places: D-428."); open("d501_section_gx.py", "w", encoding="utf-8").write(s); rep('exec(open("d501_section_go.py").read())', 'exec(open("d501_section_gx.py").read())')
+# D-513
+s = open("d513_section_go.py", encoding="utf-8").read()
+s = edit(s, 'sh.t(0.45, 9.72, "1  Floor plan"', '_L6 = json.load(open("../E566/layout_E566.json"))["chosen"]["things"]; _c6 = json.load(open("../E566/check_E566.json"))["food"]; _e66 = ["E-566"]; _S["BR-C1"] = [-3.355, -1.80, .785, 2.205]; _S["TOX-C1"] = _L6["TOX-C1"]; _S["NIT-C1"] = _L6["NIT-C1"]; _S["PR-C1"] = _L6["PR-C1"]; _S["TK-RN-C1"] = _L6["TK-RN-C1"]\nsh.t(0.45, 9.72, "1  Floor plan"')
+s = edit(s, 'for _k in ("MUSH-C1", "BR-C1", "TOX-C1", "NIT-C1", "ML-C1"', 'for _k in ("MUSH-C1", "BR-C1", "TOX-C1", "NIT-C1", "PR-C1", "TK-RN-C1", "ML-C1"')
+s = edit(s, '_lb(_OY, _S["NIT-C1"], "NIT-C1")', '_lb(_OY, _S["NIT-C1"], "NIT-C1"); _lb(_OY, _S["PR-C1"], "press"); _lb(_OY, _S["TK-RN-C1"], "ash"); _bx(_OY, [-3.44, -.60, -.545, -.495], "k", 0.4)')
+s = edit(s, 'for _k, _r in _ly["up_keep_racks"].items(): _bx(_OY, _r, "#e9e2d3")', '_ly["up_keep_racks"] = {k: ([r[0], r[1], r[2], -.57] if k == "left wall" else r) for k, r in _ly["up_keep_racks"].items() if not (r[0] < -2 and r[1] > -1 and r[3] > 0)}\nfor _k, _r in _ly["up_keep_racks"].items(): _bx(_OY, _r, "#e9e2d3")')
+s = edit(s, '_ub = _w4["back_used_m"]', '_ub = json.load(open("../E566/check_E566.json"))["food"]["back_m"]')
+s = edit(s, '    if _st: _bx(_o2, [-1.98, -1.89, _z - .045, _z + .045], "k", 0.3, z=6)', '    if _st: _bx(_o2, [-1.845, -1.755, _z - .045, _z + .045], "k", 0.3, z=6); _bx(_o2, [-2.03, -1.95, _z - .045, _z + .045], "k", 0.3, z=6)')
+s = edit(s, '"digester posts, 2.58 m out"', '"digester posts, 1.80 and 2.58 m out"')
+s = edit(s, '("Racks on the commons floor", f"{_i7[\'upstairs_m3\'][\'v\']:.1f}"), ("Cellar, both sides of the aisle", f"{_w4[\'front_m3\']:.1f}"), (f"Cellar, back row, {_ub:.1f} m of it used", f"{_f[\'needed_m3\'] - _w4[\'front_m3\']:.1f}")', '("Racks on the commons floor", f"{_c6[\'upstairs_m3\']:.1f}"), ("Cellar, both sides of the aisle", f"{_c6[\'front_m3\']:.1f}"), (f"Cellar, back row, {_ub:.1f} m long", f"{_c6[\'back_m3\']:.1f}")')
+s = edit(s, '(f"Under the digester: one more post and stronger beams ({_b7[\'beam_mm\'][0]:.0f} x {_b7[\'beam_mm\'][1]:.0f} mm) at three places. Without them the floor fails on the Earth twin, cellar or not (E-537).", _e7)', '("Under the digester corner: two more posts and stronger beams (100 x 100 mm) at three places. Without them the floor fails on the Earth twin, cellar or not (E-537, E-566). The corner itself: D-428.", _e7 + _e66)')
+open("d513_section_gx.py", "w", encoding="utf-8").write(s); rep('exec(open("d513_section_go.py").read())', 'exec(open("d513_section_gx.py").read())')
+# D-514, D-205
+s = open("d418_section_gw.py", encoding="utf-8").read(); s = edit(s, "../E565/lamps_E565.json", "../E566/lamps_E566.json"); open("d418_section_gx.py", "w", encoding="utf-8").write(s); rep('exec(open("d418_section_gw.py").read())', 'exec(open("d418_section_gx.py").read())')
+s = open("d514_section_gw.py", encoding="utf-8").read(); s = edit(s, "103 escape lamps 37 W;", "105 escape lamps 38 W; three pumps of the waste loop 50 W each, some minutes a day, and its press 1.5 kW for an hour a day, in a quiet hour: part of the residue loop, which stays on (D-428);"); s = edit(s, "All but the pump stay on (Load_shed_plan_v10).", "All but the lock's pump stay on (Load_shed_plan_v10)."); open("d514_section_gx.py", "w", encoding="utf-8").write(s); rep('exec(open("d514_section_gw.py").read())', 'exec(open("d514_section_gx.py").read())')
+s5 = open("d205_section_gv.py", encoding="utf-8").read(); s5 = edit(s5, "register v1.27", "register v1.28", s5.count("register v1.27")); s5 = edit(s5, "../E564/register_total.json", "../E566/register_total.json", s5.count("../E564/register_total.json")); open("d205_section_gx.py", "w", encoding="utf-8").write(s5); rep('exec(open("d205_section_gv.py").read())', 'exec(open("d205_section_gx.py").read())')
+open("draw_gx.py", "w", encoding="utf-8").write(src); print(n, "edits")
