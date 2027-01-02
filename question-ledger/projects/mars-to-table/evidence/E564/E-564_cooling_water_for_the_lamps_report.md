@@ -59,7 +59,8 @@ Share of the lamp power, low to high. Only the last one passes at its low end. W
 ## One thing got worse, and an older fault came to light
 Eleven escape lamps had to move 75 mm for the pipes, so I ran the light sums of E-547 again. Nobody had done that since clamps, trays and straps were added.
 - **In G1 one spot on the way out stays dark when one certain lamp is dead.** Before, it had 0.57 lux; the rule asks for 0.55.
-- **The corridor, G3 and G4 have dark spots even with every lamp lit,** and had them before this work too. In the corridor the ordinary lamps hang right under the escape lamps. In G3 and G4 a clamp sits a centimeter under one.
+- ~~**The corridor, G3 and G4 have dark spots even with every lamp lit,** and had them before this work too. In the corridor the ordinary lamps hang right under the escape lamps.~~ **G3 and G4 have dark spots even with every lamp lit,** and had them before this work too. In G3 and G4 a clamp sits a centimeter under one.
+- **Correction of 2027-01-01 (E-565): the corridor was never dark.** My program had added the height of the corridor floor twice, so its lamps hung above the ordinary ones in the sum, not in the model. E-565 moved and added lamps, and every space passes now.
 - So "nothing else breaks" isn't fully met. The lamps get new places in the next piece of work (OI-649).
 
 ## My mistakes

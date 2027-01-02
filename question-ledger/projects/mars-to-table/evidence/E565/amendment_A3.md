@@ -1,0 +1,4 @@
+# E-565, amendment A3 (before any lamp is moved)
+AI safety gate not yet passed; human review required (DR-25). [CL] = Claude's choice.
+**A correction that turns a fail into a pass, so here it is by name.** The search stopped at one point a room that only one lamp can light, whatever is added: for example x 1.08 m, z 6.27 m in G1. It was the edge of the lane when E-547 set the points. Since E-564 the water pipes of the lamps stand there, 11 cm deep at the end of every rack, and the point lies between the rack and its pipes. Nobody can put a foot there. **Points between a rack end and its pipes (6.20 to 6.315 m from the middle of the room, in front of a rack) no longer count.** All others stay, also those 2 cm in front of the pipes. How many fall away is reported.
+**Two lamps are at least 0.30 m apart** (0.28 in E-547). At a rack end a second head may sit 0.15 m beside the post on the same arm.
