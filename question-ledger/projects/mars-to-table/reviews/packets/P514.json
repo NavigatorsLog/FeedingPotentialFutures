@@ -1,0 +1,216 @@
+{
+ "packet": "P514",
+ "release": "2027-01-02-RevGZ-E-568",
+ "instructions": "For each item, check the answer against the question, its context and the cited evidence in this repository. Reply with verdict agree or disagree and a one-line reason. Yes means present evidence shows it is satisfied within a stated scope; a model, plan or AI review alone is not a Yes. No needs a reason and a fix. Some items are planted wrong answers.",
+ "items": [
+  {
+   "qid": "Q-2080",
+   "question": "Does the reserve model account for unusable inventory?",
+   "context": [
+    "F-019: A food-production interruption occurs immediately before harvest.",
+    "F-020: A failed harvest coincides with a missed resupply window.",
+    "A3. Adversarial questions"
+   ],
+   "answer": "No",
+   "basis": "The model counts all of the 2.0 t as food that can be eaten: it turns missing calories into kg with 1.8 kg of Earth food per person and day (E-216, E-220). Packaging, spoiled stock or stock that cannot be reached are not taken off; OI-398 asks for that. [Corrected after blind review P511 for release 2027-01-02-RevGZ-E-568: the model works with the mass of the reserve, not with its calories, and OI-398 is the item that asks for lost and unusable food in the model; the No stands; chosen by Claude [CL].] [Shortened for release 2027-01-02-RevGZ-E-568: older notes and older struck wording stay, word for word, in this answer's history; chosen by Claude [CL].]",
+   "evidence": [
+    "E-216",
+    "E-220",
+    "OI-398"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-398",
+   "evidence_text": {
+    "E-216": "Experiments row: E-216 | Moon and Mars load-shed tiers with the P10 crop load (DR-87, DR-88; OI-262 step 3) | prereg, e216_run.py (E-200 tier function unchanged) and every input hashed in FROZEN_HASHES_E216.txt | v8 rules: R1 one out, robots on, reserve at least 201.2 d; R2 one left reported against 171.2 d (DR-52 flight); R3 light above zero at the 10 kW peak; R4 full load fits with four units | Moon one out 84.0% paused, 80.8 to 82.9% robots on (was 90.0, 86.5 to 88.8); two out 48.8% (was 52.6); one left 13.5%, 157 d against 171.2 (was 15.2%, 166 d); Mars within 0.2 points. R1 (at least 702 d), R3, R4 pass; R2 covered by DR-52. K1 as frozen FAILED: my target was a superseded v6 table row ( [...]",
+    "E-220": "Experiments row: E-220 | Day-by-day food reserve with harvest lag (OI-265): how long does the 2.0 t Moon reserve last when crops already growing still give part of a harvest, and what does losing a whole crop cost? | e220_sim.py, inputs_frozen.json, E220_preregistration.md hashed in FROZEN_HASHES_E220.txt before the run; inputs E-213, E-047, E-216, E-200, E-136 | Covered with margin if the reserve lasts >= 201.2 d (171.2-d gap + 30 d); gap only if 171.2 to 201.2; else extra flight needed. Controls: lag off reproduces E-216 days (C1), no shortfall at full power (C2), P10 1,645.5 kcal (C3); decoy: longer cycles lengthen the reserve (D1) | C1, C2, C3, D1 pass. One unit left: 206 d (was 157 shor [...]",
+    "OI-398": "OpenItems row: OI-398 | FOOD MODEL FAILURE CASES (E-311): Extend the day-by-day food model to run crop losses by cause and growth stage, robot downtime, repeat failures, two staple crops underperforming, delayed and early harvest, the worst credible harvest interval, and spoiled, contaminated, unreachable or processing-lost food in the days of cover. | Claude | Open (2026-12-06), from the E-311 pointer sweep (amendment 1 re-route)"
+   },
+   "named_fix_text": "OpenItems row: OI-398 | FOOD MODEL FAILURE CASES (E-311): Extend the day-by-day food model to run crop losses by cause and growth stage, robot downtime, repeat failures, two staple crops underperforming, delayed and early harvest, the worst credible harvest interval, and spoiled, contaminated, unreachable or processing-lost food in the days of cover. | Claude | Open (2026-12-06), from the E-311 pointer sweep (amendment 1 re-route)",
+   "closest_open_items": {
+    "OI-654": "OI-654 GROWTH ROOMS: IS EVERYTHING THAT THE SHEETS PUT THERE IN THE 3D MODEL, AND WHO GETS TO IT? (from E-568): the alarm AT-Gn-148 of D-340 was missing, and nobody has gone through the sheets of a growth room one by one as E-566 did for one corner of the commons, where half was missing. Do that for",
+    "OI-607": "OI-607 NO ALLOWANCE FOR FOOD LOST AFTER HARVEST (E-515): the menu uses every gram of the planned harvest. The crop plan keeps 4.8% in hand against the rule that Earth food is at most half (E-213), but no food is set aside to replace a loss. Set a loss figure with sources for each crop (trimming, spo",
+    "OI-377": "OI-377 FOOD RESERVE READINESS AND CROP RESTART (E-311): State whether the reserve food is ready to eat and how it is prepared without the galley, check nutrient adequacy (not only calories) in partial crop failures, and plan how agriculture restarts without using food, power or nutrients held for su"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P514-001"
+  },
+  {
+   "qid": "Q-2298",
+   "question": "Safe shutdown: Which subsystems can be shut down without damaging other systems?",
+   "context": [
+    "Iteration 73 should ask how to prevent failure from becoming irreversible."
+   ],
+   "answer": "No",
+   "basis": "Read as: can the project answer this for the items it applies to? [CL] Plan v8 sheds normal sections in a set order with survival loads kept, and E-199 and E-201 show the effects of taking subsystems down; a shutdown sequence per subsystem is not written.",
+   "evidence": [
+    "question-ledger/projects/mars-to-table/evidence/Moon_load_shed_plan_v8.md",
+    "E-199",
+    "E-201"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "MI"
+   ],
+   "fix": "OI-292",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "OI-258 (operating states) is open; plan v8 gives a shed order and a never-shed list, and E-199 and E-201 give effects of losing subsystems, but no per-subsystem shutdown sequence is written."
+    },
+    "to_yes": "A published table lists, for each food-system subsystem, whether it can be shut down alone, the steps in order, and which other systems it affects, traced to plan v8, E-199 and E-201.",
+    "next_step": {
+     "action": "Draft the per-subsystem shutdown table from what plan v8 already fixes (never-shed survival loads, D-200 shed order, restore order) and the E-199 and E-201 case results [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-258",
+      "why": "operating states"
+     },
+     {
+      "id": "E-199",
+      "why": "single-failure effects"
+     },
+     {
+      "id": "E-201",
+      "why": "double-failure effects"
+     },
+     {
+      "id": "D-200",
+      "why": "shed order of normal sections"
+     },
+     {
+      "id": "HOLD 78",
+      "why": "plan v8 set points not reviewed or tested"
+     },
+     {
+      "id": "Q-2446",
+      "why": "same gap: operating modes defined"
+     }
+    ],
+    "recheck_when": "OI-258 publishes the operating-state definitions, or plan v9 is written."
+   },
+   "evidence_text": {
+    "question-ledger/projects/mars-to-table/evidence/Moon_load_shed_plan_v8.md": "File question-ledger/projects/mars-to-table/evidence/Moon_load_shed_plan_v8.md (first lines): # Moon load-shed plan v8 (DR-31, DR-51, DR-54, E-156, E-157, E-162, E-173, E-177, DR-67, E-199, DR-78, E-200) Date 2026-11-29 (v8, about 10:50 PT). Replaces v7 (E-177), kept unchanged in E177/. AI safety gate not passed; human review required (DR-25). ## Plain-language summary - **What changed.** With one reactor out, the harvest robots now stay on (DR-78) instead of pausing for hand harvest. - **The cost.** Crop light drops from 90.0% to about 86.5 to 88.8% on the Moon (86.4 to 88.7% on Mars), with every conversion loss counted (E-200). - **The gain.** About 8.4 crew hours a day of hand harvest are [...]",
+    "E-199": "Experiments row: E-199 | Failure-injection campaign: single failures and what is kept; Earth-twin failure test plan v1 (R-02 1b, DR-76) | prereg, inputs, script hashed in FROZEN_HASHES_E199.txt; post hoc R4 and robots-on arithmetic hashed after | R1 reserve draw at most 2.0 t minus 30 d of grown food (1,575 kg); R2 habitat O2 makeup at most 1.5 x 5.19 kg/d; R3 crop CO2 at least 14 d; R4 added crew time at most 2 h/d. Cases: lose each room, one reactor out, digester down 30 d, no CO2 return 30 d, half loop lost 14 d; control none; decoy all rooms lost | Food passes in every single failure (worst G1: 548 kg over 146 d). O2 fails for room loss G2 to G4 (8.5 to 9.7 kg/d) and no CO2 return (13.0  [...]",
+    "E-201": "Experiments row: E-201 | Double failures and water-loss cases (E-199 instrument with DR-78) | prereg, inputs, script hashed in FROZEN_HASHES_E201.txt | R1 reserve draw at most 1,574.6 kg; R2 habitat O2 at most 10 kg/d (IR-10, DR-78); R3 crop CO2 at least 14 d; W1 growth reserve at least 7 d at plan make-up; W2 one room's condensate failure must not take the shared reserve below 7 d. Cases: room pairs, room plus reactor, room plus no CO2 return, reactor plus no CO2 return; control single rooms; decoy all rooms | Food passes in every double (worst 1,099 kg). O2 fails in most doubles (11 to 15 kg/d; G1 plus reactor passes at 9.4). W1 passes at plan (9.4 d; bound 2.3 d). W2 fails in every room:  [...]"
+   },
+   "named_fix_text": "OpenItems row: OI-292 | CONTROLS AND INSTRUMENTATION (question ledger): performance requirements for sensors and actuators, written control logic under version control, loop stability, delay, noise, drift and sensor failure, safe states, alarms and operator response, control-system cybersecurity, and hardware-in-the-loop tests | Claude | Open (question ledger, 2026-12-01)",
+   "closest_open_items": {
+    "OI-420": "OI-420 RESERVE DRAW-DOWN GUARD (E-314 stage 3): a rule that stops routine use from drawing down the 2.0 t Earth food reserve (a floor, who may release it, and how use is logged); OI-296 covers rebuilding the reserve after a failure, not routine draw-down Claude Open (2026-12-07), from E-314 stage 3 ",
+    "OI-382": "OI-382 THERMAL SURVIVAL AND BACKUP COOLING (E-311): Show the crew can hold a survival thermal state at reduced power, work out the time to an unacceptable temperature in every space after cooling loss, and show the backup cooling starts and has the capacity claimed. Claude Open (2026-12-06), from th",
+    "OI-330": "OI-330 LIFE SUPPORT WITH AGRICULTURE SHUT DOWN (question ledger review, P123): test in the Earth twin that life-support equipment holds O2, CO2 and water for the crew with crop lights and the growth-room O2 collector off, for a stated period, with a pass rule written first; E-292 shows it in the Bio"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P514-002"
+  },
+  {
+   "qid": "Q-3227",
+   "question": "Review status: Has a qualified human reviewed the extracted and interpreted information?",
+   "context": [
+    "Research papers and external references",
+    "Meeting notes and unresolved questions",
+    "AI-generated analyses and recommendations"
+   ],
+   "answer": "No",
+   "basis": "No qualified human has reviewed extracted information. [Corrected after blind review P511 for release 2027-01-02-RevGZ-E-568: OI-273 is the packet on codes and qualification, and OI-369 is the one that asks for qualified reviewers, so the fix points there now; the No stands; chosen by Claude [CL].] [Shortened for release 2027-01-02-RevGZ-E-568: older notes and older struck wording stay, word for word, in this answer's history; chosen by Claude [CL].]",
+   "evidence": [
+    "DR-25",
+    "OI-369"
+   ],
+   "facts": [
+    "FACT-02"
+   ],
+   "maturity": null,
+   "codes": [
+    "ME"
+   ],
+   "fix": "OI-369",
+   "evidence_text": {
+    "DR-25": "Decision: The AI safety gate was not passed; publish the register and human review list; proceed with the concept under that label.",
+    "OI-369": "OpenItems row: OI-369 | HUMAN REVIEWERS AND THEIR AUTHORITY (E-311): Find and name qualified human reviewers, including the safety reviewer DR-25 requires, to independently review safety decisions, model outputs, test results and recovery claims, and write their rights to challenge acceptance criteria, reject a test conclusion and require a repeat, and who holds final authority over test conclusions. | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)"
+   },
+   "named_fix_text": "OpenItems row: OI-369 | HUMAN REVIEWERS AND THEIR AUTHORITY (E-311): Find and name qualified human reviewers, including the safety reviewer DR-25 requires, to independently review safety decisions, model outputs, test results and recovery claims, and write their rights to challenge acceptance criteria, reject a test conclusion and require a repeat, and who holds final authority over test conclusions. | Claude | Open (2026-12-06), from the E-311 pointer sweep (stage 2)",
+   "closest_open_items": {
+    "OI-511": "OI-511 FIX-TARGET SWEEP FOR OI-273 (blind review P276 to P280): 62 answers name OI-273 (the human code and qualification packet) as their fix; three that came up for a second look on 2026-12-10 (Q-1864, Q-1215, Q-2105) all pointed at it wrongly, and both reviewers named a better open item each time ",
+    "OI-654": "OI-654 GROWTH ROOMS: IS EVERYTHING THAT THE SHEETS PUT THERE IN THE 3D MODEL, AND WHO GETS TO IT? (from E-568): the alarm AT-Gn-148 of D-340 was missing, and nobody has gone through the sheets of a growth room one by one as E-566 did for one corner of the commons, where half was missing. Do that for",
+    "OI-107": "OI-107 Hazard rule amendment for the next run: a Catastrophic hazard needs at least one control that prevents the cause, not only consequence controls; plus a human safety review when a qualified reviewer is available Claude, Christopher ~~Open~~ APPLIED 2026-11-23 in E-059 (cause-acting control req"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P514-003"
+  },
+  {
+   "qid": "Q-1772",
+   "question": "Does the 157-day reserve represent edible calories or total stored food mass?",
+   "context": [
+    "Feeding Potential Futures — Complete Iterations 50–68 Export.txt",
+    "Required investigation"
+   ],
+   "answer": "No",
+   "basis": "Stored mass. The 157 days are 2,000 kg of Earth food divided by a shortfall of about 12.7 kg a day. That shortfall starts from the calories the crops no longer give and is turned into kg with 1.8 kg of Earth food per person and day (E-216, E-220). No record says how many edible calories the 2.0 t holds or how much of it is packaging (OI-301). [Corrected after blind review P511 for release 2027-01-02-RevGZ-E-568: both readers showed that the days are worked from mass and not from the calories of the reserve; the answer is now No; chosen by Claude [CL].] [Shortened for release 2027-01-02-RevGZ-E-568: older notes and older struck wording stay, word for word, in this answer's history; chosen by Claude [CL].]",
+   "evidence": [
+    "E-216",
+    "E-220",
+    "DR-36",
+    "OI-301"
+   ],
+   "facts": [],
+   "maturity": null,
+   "codes": [
+    "ND"
+   ],
+   "fix": "OI-301",
+   "follow_up": {
+    "why_not": {
+     "kind": "not done yet",
+     "text": "The reserve is given as 2.0 t of Earth food. Its edible calories and the share of packaging are in no record."
+    },
+    "to_yes": "A list of the reserve food gives mass with and without packaging and the edible calories, and the days are worked from the calories.",
+    "next_step": {
+     "action": "Work out the calories of a 2.0 t reserve from a food list with sources, and run E-220 again with them [CL].",
+     "who": "Claude",
+     "costs_money": "no"
+    },
+    "links": [
+     {
+      "id": "OI-301",
+      "why": "what the 2.0 t gives the crew"
+     },
+     {
+      "id": "E-216",
+      "why": "the 157 days"
+     },
+     {
+      "id": "E-220",
+      "why": "day by day"
+     },
+     {
+      "id": "Q-2080",
+      "why": "the same model"
+     }
+    ],
+    "recheck_when": "OI-301 gives the reserve a food list."
+   },
+   "evidence_text": {
+    "E-216": "Experiments row: E-216 | Moon and Mars load-shed tiers with the P10 crop load (DR-87, DR-88; OI-262 step 3) | prereg, e216_run.py (E-200 tier function unchanged) and every input hashed in FROZEN_HASHES_E216.txt | v8 rules: R1 one out, robots on, reserve at least 201.2 d; R2 one left reported against 171.2 d (DR-52 flight); R3 light above zero at the 10 kW peak; R4 full load fits with four units | Moon one out 84.0% paused, 80.8 to 82.9% robots on (was 90.0, 86.5 to 88.8); two out 48.8% (was 52.6); one left 13.5%, 157 d against 171.2 (was 15.2%, 166 d); Mars within 0.2 points. R1 (at least 702 d), R3, R4 pass; R2 covered by DR-52. K1 as frozen FAILED: my target was a superseded v6 table row ( [...]",
+    "E-220": "Experiments row: E-220 | Day-by-day food reserve with harvest lag (OI-265): how long does the 2.0 t Moon reserve last when crops already growing still give part of a harvest, and what does losing a whole crop cost? | e220_sim.py, inputs_frozen.json, E220_preregistration.md hashed in FROZEN_HASHES_E220.txt before the run; inputs E-213, E-047, E-216, E-200, E-136 | Covered with margin if the reserve lasts >= 201.2 d (171.2-d gap + 30 d); gap only if 171.2 to 201.2; else extra flight needed. Controls: lag off reproduces E-216 days (C1), no shortfall at full power (C2), P10 1,645.5 kcal (C3); decoy: longer cycles lengthen the reserve (D1) | C1, C2, C3, D1 pass. One unit left: 206 d (was 157 shor [...]",
+    "DR-36": "Decision: AI safety gate not passed; human review required. Decided by Christopher Blake Head (answer to OI-205: \"Reserve about 2.0 t (Recommended)\"). Decision: the Moon base carries about 2.0 t of Earth food in reserve. [struck: DR-32: 1.0 t reserve plus an extra food flight on need for three or four units out.] The 1.0 t of DR-32 is superseded; [struck: the extra food flight is now needed only if all four reactors fail.] [Superseded, E-223: DR-52 calls the extra food flight at one unit left.] Basis: E-099 R1 (no service backs a 60-day extra flight; best documented case 72 days with an existing vehicle; no lunar launch-on-need service) and E-093 shortfall rates. What 2.0 t covers (E-093 rat [...]",
+    "OI-301": "OpenItems row: OI-301 | STORES AND CONSUMABLES (question ledger review, 2026-12-01): nutritional sufficiency of the 2.0 t reserve; access to food if the C1 stores are isolated (G130); shelf life and storage conditions of spares and consumables; what stops when a consumable runs out; storage nutrient losses for the Earth half (C-105) | Claude | Open (question ledger review, 2026-12-01)"
+   },
+   "named_fix_text": "OpenItems row: OI-301 | STORES AND CONSUMABLES (question ledger review, 2026-12-01): nutritional sufficiency of the 2.0 t reserve; access to food if the C1 stores are isolated (G130); shelf life and storage conditions of spares and consumables; what stops when a consumable runs out; storage nutrient losses for the Earth half (C-105) | Claude | Open (question ledger review, 2026-12-01)",
+   "closest_open_items": {
+    "OI-407": "OI-407 TP-20 IN PROCEDURES v8 (R-09): replace TP-20's pre-P10 1.4% margin with the P10 margin (about 4.8%, E-213) and make TP-20 an integrated production test: edible and dry biomass, calories, protein, harvest index, water and nutrient use, light energy, temperature and humidity, CO2 uptake, O2 rel",
+    "OI-377": "OI-377 FOOD RESERVE READINESS AND CROP RESTART (E-311): State whether the reserve food is ready to eat and how it is prepared without the galley, check nutrient adequacy (not only calories) in partial crop failures, and plan how agriculture restarts without using food, power or nutrients held for su",
+    "OI-280": "OI-280 LOW-LIGHT YIELD CURVE (E-220): measure yield against light down to 10% and crop survival over 0 to 4 days of darkness (extend TP-26), so the one-unit-left reserve range (157 to 206 days) can narrow Claude Open (E-220, 2026-12-01)"
+   },
+   "polarity": "On this question Yes means the thing asked for is shown; No means it is not shown or not met.",
+   "item": "P514-004"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+"""E-568: what is added to the mass register (M-74, v1.30). AI safety gate not yet passed; human review required (DR-25)."""
+import json,csv,io
+W=json.load(open("weight568.json")); f=W["fan channels, every room, kg"]; kg=sum(W[g]["bars_and_channels_kg"]+W[g]["clips_kg"]+f for g in("G1","G2","G3","G4")); add=[round(kg/1000,2),round(1.5*kg/1000,2)]; print(kg)
+src=open("/home/claude/e558w/mass_GR.py",encoding="utf-8").read(); exec(src[src.index("def rng(x)"):src.index('print("v1.22')]); rows=list(csv.reader(open("/home/claude/e567w/mass_register_v1_29.csv",encoding="utf-8"))); n0=len(rows)
+rows.append(["M-74","Growth rooms: clips, short bars and channels that hold the cables","yes",f"{add[0]} to {add[1]}",f"{add[0]} to {add[1]}","E-568, D-424","1","Counted in the 3D model, four rooms; aluminium; clips 15 g each [CL]; high end half as heavy again for screws and pads","Claude","Costed as a range (E-568)","power distribution"])
+B,T=tot(rows[:n0]),tot(rows); O=json.load(open("/home/claude/e567w/register_total.json")); off=[[round(B[w][e]-O[k][e],1) for e in(0,1)] for w,k in((0,"moon_t"),(1,"mars_t"))]; N={k:[round(T[w][e]-off[w][e],1) for e in(0,1)] for w,k in((0,"moon_t"),(1,"mars_t"))}
+b=io.StringIO(); csv.writer(b,lineterminator="\n").writerows(rows[n0:]); t=open("/home/claude/e567w/mass_register_v1_29.csv",encoding="utf-8").read(); open("mass_register_v1_30.csv","w",encoding="utf-8").write(t+("" if t.endswith("\n") else "\n")+b.getvalue())
+json.dump(N,open("register_total.json","w")); json.dump(dict(add_t=add,totals=N,before=O),open("mass_GZ.json","w"),indent=1); print(json.load(open("mass_GZ.json")))
